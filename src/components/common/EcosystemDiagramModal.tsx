@@ -1284,12 +1284,14 @@ export const EcosystemDiagramModal: React.FC<EcosystemDiagramModalProps> = ({
               color: #F5C478 !important;
             }
 
-            /* Dark Glass, Iridescent Dark, Deep Ocean & Dark Flat/Neu Themes inside Ecosystem Diagram Modal */
+            /* Dark Glass, Iridescent Dark, Deep Ocean & Dark Flat/Neu/Mica Themes inside Ecosystem Diagram Modal */
             html:is(
               [data-card-style="dark-liquid-glass"],
               [data-card-style="dark-iridescent-liquid-glass"],
               [data-card-style="deep-ocean"],
               [data-card-style="dark-neumorphism-beyond"],
+              [data-card-style="dark-neumorphism-soft-ui"],
+              [data-card-style="dark-mica-fluent"],
               [data-card-style="dark-flat-soft-ui"]
             ) #ecosystem-diagram-modal .glass-flat,
             html:is(
@@ -1297,6 +1299,8 @@ export const EcosystemDiagramModal: React.FC<EcosystemDiagramModalProps> = ({
               [data-card-style="dark-iridescent-liquid-glass"],
               [data-card-style="deep-ocean"],
               [data-card-style="dark-neumorphism-beyond"],
+              [data-card-style="dark-neumorphism-soft-ui"],
+              [data-card-style="dark-mica-fluent"],
               [data-card-style="dark-flat-soft-ui"]
             ) #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {
               background: var(--surface-secondary-bg, var(--bg-card)) !important;
@@ -1309,6 +1313,8 @@ export const EcosystemDiagramModal: React.FC<EcosystemDiagramModalProps> = ({
               [data-card-style="dark-iridescent-liquid-glass"],
               [data-card-style="deep-ocean"],
               [data-card-style="dark-neumorphism-beyond"],
+              [data-card-style="dark-neumorphism-soft-ui"],
+              [data-card-style="dark-mica-fluent"],
               [data-card-style="dark-flat-soft-ui"]
             ) #ecosystem-diagram-modal :is(.glass-flat, .theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-slate-700, .text-slate-600) {
               color: var(--text-primary) !important;
@@ -1318,23 +1324,35 @@ export const EcosystemDiagramModal: React.FC<EcosystemDiagramModalProps> = ({
               [data-card-style="dark-iridescent-liquid-glass"],
               [data-card-style="deep-ocean"],
               [data-card-style="dark-neumorphism-beyond"],
+              [data-card-style="dark-neumorphism-soft-ui"],
+              [data-card-style="dark-mica-fluent"],
               [data-card-style="dark-flat-soft-ui"]
-            ) #ecosystem-diagram-modal :is(.bg-white, .bg-white\\/90, .bg-white\\/85, .bg-white\\/80, .bg-slate-50, .bg-slate-100) {
+            ) #ecosystem-diagram-modal :is(.bg-white, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-slate-50, .bg-slate-100) {
               background-color: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
               border-color: var(--surface-tertiary-border, var(--border-subcard)) !important;
               color: var(--text-primary) !important;
             }
 
-            /* Light Material & Glass Themes (Frost Ice Neu, Mica Fluent, Iridescent Light, Neumorphism Light) */
+            /* Light Material & Glass Themes */
             html:is(
               [data-card-style="frost-ice-neu"],
+              [data-card-style="neumorphism-soft-ui"],
               [data-card-style="mica-fluent"],
+              [data-card-style="light-glassmorphism"],
+              [data-card-style="light-cowhide-leather"],
+              [data-card-style="light-walnut-wood"],
+              [data-card-style="light-deep-ocean"],
               [data-card-style="iridescent-liquid-glass"],
               [data-card-style="neumorphism-beyond"]
             ) #ecosystem-diagram-modal .glass-flat,
             html:is(
               [data-card-style="frost-ice-neu"],
+              [data-card-style="neumorphism-soft-ui"],
               [data-card-style="mica-fluent"],
+              [data-card-style="light-glassmorphism"],
+              [data-card-style="light-cowhide-leather"],
+              [data-card-style="light-walnut-wood"],
+              [data-card-style="light-deep-ocean"],
               [data-card-style="iridescent-liquid-glass"],
               [data-card-style="neumorphism-beyond"]
             ) #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {

@@ -16,6 +16,8 @@ import { SampleQuestionButton } from '@/components/ai/SampleQuestionButton';
 import { SampleQuestionDropdown } from '@/components/ai/SampleQuestionDropdown';
 import { FormattedAiMessage } from '@/components/ai/FormattedAiMessage';
 import { VoiceTalkDotLoader } from '@/components/ai/VoiceTalkDotLoader';
+import { VideoBanner } from '@/components/common/VideoBanner';
+import { getDefaultBannerVideoConfig } from '@/data/driveBannerDefaults';
 import {
   AssistantVoiceLanguage,
   speakSiteText,
@@ -489,6 +491,8 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
     }
   };
 
+  const aiBannerVideo = getDefaultBannerVideoConfig('aiAssistant');
+
   return (
     <div
       id="ai-assistant-page-container"
@@ -520,6 +524,88 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
             id="ai-assistant-main-scroll-viewport"
             className="main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col items-stretch justify-start gap-2.5 sm:gap-[15px] overflow-y-auto lg:overflow-hidden overflow-x-hidden no-scrollbar box-border"
           >
+            {/* BANNER TRANG AI TRÍ NHÂN (Đồng bộ chuẩn Banner Dịch vụ) */}
+            <section
+              id="ai-assistant-hero-banner"
+              data-element-name="Banner card Trợ lý AI"
+              data-element-type="banner-card"
+              data-element-page="ai-assistant"
+              data-section-card="true"
+              className="banner-card hero-banner group w-full max-w-full min-h-[140px] h-auto lg:h-[164px] lg:min-h-[164px] lg:max-h-[164px] mx-0 rounded-[var(--radius-banner,14px)] overflow-visible relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 p-[var(--space-card-padding,16px)] z-30 transition-all duration-300 box-border"
+              style={{ padding: 'var(--space-card-padding, 16px)', width: '100%', maxWidth: '100%', borderRadius: 'var(--radius-banner, 14px)', boxSizing: 'border-box' }}
+            >
+              <div className="project-detail-banner-media absolute inset-0 z-0 rounded-[inherit] overflow-hidden pointer-events-none">
+                <VideoBanner
+                  videoId={aiBannerVideo.videoId}
+                  title={aiBannerVideo.title}
+                  className="rounded-[inherit]"
+                />
+              </div>
+              <div className="project-detail-banner-scrim absolute inset-0 pointer-events-none rounded-[inherit] z-0" />
+
+              <div className="banner-header-row relative z-10 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4 w-full min-w-0">
+                <div
+                  className="card-header-sync flex items-center gap-2 min-w-0"
+                  style={{ color: 'var(--text-link, var(--color-primary))' }}
+                >
+                  <WebIcon name="bot" className="w-[22px] h-[22px] shrink-0" />
+                  <h1
+                    className="typo-h3 card-title-synced font-bold font-play not-italic tracking-tight truncate m-0"
+                    data-card-title="true"
+                    style={{ fontWeight: 700, textTransform: 'none', fontStyle: 'normal', transform: 'none' }}
+                  >
+                    {isEn ? 'AI Assistant Tri Nhan' : 'Trợ lý AI Trí Nhân'}
+                  </h1>
+                </div>
+                <p
+                  className="banner-quote typo-h3 font-handwriting font-quote not-italic font-semibold select-none text-left sm:text-right sm:ml-auto whitespace-normal break-words overflow-visible max-w-full sm:max-w-[65%] m-0"
+                  style={{
+                    color: 'var(--text-secondary)',
+                    fontFamily: "var(--font-quote, 'Dancing Script', cursive)",
+                    fontWeight: 600,
+                    fontStyle: 'normal',
+                  }}
+                >
+                  &quot;{isEn ? '24/7 Digital Twin & Portfolio Intelligence ♡' : 'Trí tuệ nhân tạo đồng hành giải đáp hồ sơ năng lực 24/7 ♡'}&quot;
+                </p>
+              </div>
+
+              {/* Thanh điều khiển góc dưới Banner đồng bộ với Banner Dịch vụ */}
+              <div
+                id="ai-assistant-hero-banner-controls"
+                className="banner-desktop-controls relative z-30 flex flex-wrap items-center justify-between gap-2 mt-auto w-full"
+              >
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="banner-control-pill h-9 inline-flex items-center gap-2 px-3.5 py-0 rounded-full typo-button font-bold font-play">
+                    <WebIcon name="sparkles" className="w-4 h-4 shrink-0" />
+                    <span>{isEn ? 'CX & Operations AI Advisor' : 'Cố vấn AI CX & Vận hành'}</span>
+                    <span className="banner-count-pill px-2 py-0.5 rounded-full border typo-badge font-play font-semibold">
+                      22+ Năm
+                    </span>
+                  </span>
+                  <span className="banner-control-pill h-9 hidden sm:inline-flex items-center gap-2 px-3.5 py-0 rounded-full typo-button font-bold font-play">
+                    <WebIcon name="layers" className="w-4 h-4 shrink-0" />
+                    <span>{isEn ? 'Full Portfolio Knowledge Base' : 'Dữ liệu hồ sơ & dự án thực chiến'}</span>
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2 ml-auto">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      SoundEngine.playSelect();
+                      handleResetChat();
+                    }}
+                    className="banner-control-pill h-9 inline-flex items-center gap-2 px-3.5 py-0 rounded-full transition-colors cursor-pointer typo-button font-bold font-play"
+                    title={isEn ? 'Reset conversation' : 'Làm mới hội thoại'}
+                  >
+                    <WebIcon name="refresh-cw" className="w-3.5 h-3.5 shrink-0" />
+                    <span>{isEn ? 'New Chat' : 'Làm mới chat'}</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
       <div
         id="ai-assistant-split-stage"
         className="flex-1 min-h-0 h-full w-full flex flex-col items-stretch gap-2.5 sm:gap-[15px]"

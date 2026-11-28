@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { createAnimatedIcon } from '@/components/ui/MotionIcons';
 import { OrigamiUnfoldStage } from './experience/OrigamiUnfoldStage';
 import { ExperienceSliderView } from './experience/ExperienceSliderView';
+import { ExperienceSpatialRoomView } from './experience/ExperienceSpatialRoomView';
 import { ExperienceBentoStudioCard } from './experience/ExperienceBentoStudioCard';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
 import { COMPANY_LOGOS } from '@/utils/companyBrandAssets';
@@ -364,13 +365,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
 }) => {
   const { showToast } = useToast();
   const { isDark: themeIsDark, cardStyle } = useTheme();
-  const isDark =
-    themeIsDark ||
-    currentTheme === 'dark-liquid-glass' ||
-    currentTheme === 'cowhide-leather' ||
-    currentTheme === 'walnut-wood' ||
-    currentTheme === 'deep-ocean' ||
-    currentTheme === 'dark-neumorphism-beyond';
+  const isDark = themeIsDark;
   const isBrownLeather = cardStyle === 'cowhide-leather';
   const isDarkLeather = false;
   const isWalnutWood = cardStyle === 'walnut-wood';
@@ -380,6 +375,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
 
   const [internalActiveKey, setInternalActiveKey] = useState<string>(activeKeyProp || '2002');
   const [internalShowJobCard, setInternalShowJobCard] = useState<boolean>(Boolean(showJobCardProp));
+  const [taskFilterQuery, setTaskFilterQuery] = useState<string>('');
 
   const activeKey = activeKeyProp !== undefined ? activeKeyProp : internalActiveKey;
   const showJobCard = showJobCardProp !== undefined ? showJobCardProp : internalShowJobCard;
@@ -435,7 +431,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
   const [isClosingDetailContent, setIsClosingDetailContent] = useState<boolean>(false);
   const [isMobileFoldView, setIsMobileFoldView] = useState<boolean>(false);
   const [isDragging, setIsDragging] = useState<boolean>(false);
-  const [experienceViewMode, setExperienceViewMode] = useState<'origami' | 'slider'>('slider');
+  const [experienceViewMode, setExperienceViewMode] = useState<'spatial' | 'origami' | 'slider'>('spatial');
 
   const isFoldLocked = foldPhase === 'unfolding' || foldPhase === 'folding';
   const unfoldingFoldIdx = foldPhase === 'unfolding' ? origamiTargetIdx : null;
@@ -552,6 +548,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
   useEffect(() => {
     setFailedPhotoSrcs({});
     setBannerImgError(false);
+    setTaskFilterQuery('');
     if (showJobCard && detailCardRef.current) {
       detailCardRef.current.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -1576,26 +1573,65 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
           }
           transition={getCardSettleTransition(isReducedMotionActive())}
         >
-          <ExperienceSliderView
-            roadmapCards={roadmapCards.map((card) => {
-              const milestone = EXPERIENCE_MILESTONES[card.key];
-              return {
-                ...card,
-                period: milestone?.period,
-                tenure: milestone?.tenure,
-                roleTitle: milestone?.roleTitle || card.roleSummary,
-                bannerUrl: milestone?.bannerUrl || card.logo,
-              };
-            })}
-            activeKey={activeKey}
-            onSelectMilestone={(key, idx) => {
-              handleOpenJobCard(key, idx);
-            }}
-            isDarkSurface={isDarkSurface}
-            isWalnutWood={isWalnutWood}
-            isDarkLeather={isDarkLeather}
-            isBrownLeather={isBrownLeather}
-          />
+          {experienceViewMode === 'spatial' ? (
+            <ExperienceSpatialRoomView
+              roadmapCards={roadmapCards.map((card) => {
+                const milestone = EXPERIENCE_MILESTONES[card.key];
+                return {
+                  ...card,
+                  period: milestone?.period,
+                  tenure: milestone?.tenure,
+                  roleTitle: milestone?.roleTitle || card.roleSummary,
+                  bannerUrl: milestone?.bannerUrl || card.logo,
+                };
+              })}
+              activeKey={activeKey}
+              onSelectMilestone={(key, idx) => {
+                handleOpenJobCard(key, idx);
+              }}
+              isDarkSurface={isDarkSurface}
+              isWalnutWood={isWalnutWood}
+              isDarkLeather={isDarkLeather}
+              isBrownLeather={isBrownLeather}
+              onSwitchToSlider={() => setExperienceViewMode('slider')}
+            />
+          ) : (
+            <div className="relative w-full h-full">
+              <button
+                type="button"
+                onClick={() => setExperienceViewMode('spatial')}
+                className="absolute top-3 left-3 z-40 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shadow-md transition-all cursor-pointer"
+                style={{
+                  background: isDarkSurface ? 'rgba(15, 23, 42, 0.82)' : 'rgba(255, 255, 255, 0.92)',
+                  color: isDarkSurface ? '#f8fafc' : '#0f172a',
+                  border: isDarkSurface ? '1px solid rgba(255,255,255,0.18)' : '1px solid rgba(15,23,42,0.12)',
+                  backdropFilter: 'blur(10px)',
+                }}
+              >
+                <span>Không gian 360°</span>
+              </button>
+              <ExperienceSliderView
+                roadmapCards={roadmapCards.map((card) => {
+                  const milestone = EXPERIENCE_MILESTONES[card.key];
+                  return {
+                    ...card,
+                    period: milestone?.period,
+                    tenure: milestone?.tenure,
+                    roleTitle: milestone?.roleTitle || card.roleSummary,
+                    bannerUrl: milestone?.bannerUrl || card.logo,
+                  };
+                })}
+                activeKey={activeKey}
+                onSelectMilestone={(key, idx) => {
+                  handleOpenJobCard(key, idx);
+                }}
+                isDarkSurface={isDarkSurface}
+                isWalnutWood={isWalnutWood}
+                isDarkLeather={isDarkLeather}
+                isBrownLeather={isBrownLeather}
+              />
+            </div>
+          )}
         </motion.div>
       </div>
 
@@ -1961,6 +1997,139 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
 
         void taskCardPalettes;
         void introColumnStyles;
+        void projectCardPalettes;
+        void kpiBarGradients;
+        void ExperienceBentoStudioCard;
+        void Target;
+        void Zap;
+        void BarChart3;
+
+        // Hệ sinh thái thương hiệu kết hợp từ dữ liệu sản phẩm/thương hiệu của cột mốc
+        const brandEcosystemList: string[] = (() => {
+          if (contentKey === '2013') {
+            return ['Garena', 'GCafe', 'Shopee', 'AirPay', 'Liên Quân Mobile', 'LMHT'];
+          }
+          const rawProductNames = (activeMilestone.products || [])
+            .map((p) => p.alt.replace(/^Logo\s+/i, '').trim())
+            .filter(Boolean);
+          const roadmapProductNames = (currentRoadmapCard?.products || [])
+            .map((p) => p.name.trim())
+            .filter(Boolean);
+          const merged = Array.from(
+            new Set([...rawProductNames, ...roadmapProductNames, ...derivedServicesList])
+          );
+          return merged.length > 0 ? merged : [activeMilestone.subCompanies || activeMilestone.company];
+        })();
+
+        // Lọc danh sách công việc theo ô tìm kiếm
+        const filteredTasksWithIndex = tasksList
+          .map((rawTask, idx) => {
+            const stripped = rawTask.replace(/^\d+\.\s*/, '').trim();
+            const capitalized = stripped.charAt(0).toUpperCase() + stripped.slice(1);
+            return {
+              number: idx + 1,
+              text: `${idx + 1}. ${capitalized}`,
+            };
+          })
+          .filter((item) =>
+            !taskFilterQuery.trim()
+              ? true
+              : item.text.toLowerCase().includes(taskFilterQuery.trim().toLowerCase())
+          );
+
+        const kpiCardStyles = [
+          {
+            valueClass: 'text-emerald-300',
+            badgeClass: 'bg-emerald-500/20 text-emerald-300',
+          },
+          {
+            valueClass: 'text-amber-300',
+            badgeClass: 'bg-amber-500/20 text-amber-200',
+          },
+          {
+            valueClass: 'text-rose-300',
+            badgeClass: 'bg-rose-500/20 text-rose-200',
+          },
+          {
+            valueClass: 'text-cyan-300',
+            badgeClass: 'bg-cyan-500/20 text-cyan-200',
+          },
+        ];
+
+        const getKpiBadgeLabel = (kpiLabel: string, idx: number): string => {
+          if (contentKey === '2013') {
+            if (idx === 0) return 'Hoàn thành';
+            if (idx === 1) return '50.000 ticket/ngày';
+            if (idx === 2) return 'Mức độ hài lòng cao';
+            if (idx === 3) return 'CS Academy';
+          }
+          const lower = kpiLabel.toLowerCase();
+          if (lower.includes('sop') || lower.includes('quy trình') || lower.includes('hoàn thành')) {
+            return 'Hoàn thành';
+          }
+          if (lower.includes('sla') || lower.includes('tốc độ') || lower.includes('phản hồi')) {
+            return 'Đạt chuẩn SLA';
+          }
+          if (lower.includes('csat') || lower.includes('hài lòng') || lower.includes('nps')) {
+            return 'Mức độ hài lòng cao';
+          }
+          if (lower.includes('đào tạo') || lower.includes('onboarding') || lower.includes('chứng nhận')) {
+            return 'Đào tạo nội bộ';
+          }
+          return 'Hiệu quả cao';
+        };
+
+        const getCommitmentMeta = (cmtText: string, cIdx: number) => {
+          const colonIdx = cmtText.indexOf(':');
+          if (colonIdx > 0 && colonIdx < 40) {
+            return {
+              heading: cmtText.slice(0, colonIdx).trim(),
+              body: cmtText.slice(colonIdx + 1).trim(),
+            };
+          }
+          const lower = cmtText.toLowerCase();
+          let suffix = 'Chất lượng dịch vụ';
+          if (lower.includes('tốc độ') || lower.includes('phản hồi') || lower.includes('sla')) {
+            suffix = 'Tốc độ phản hồi';
+          } else if (lower.includes('bảo mật') || lower.includes('an toàn') || lower.includes('rủi ro')) {
+            suffix = 'Bảo mật';
+          } else if (lower.includes('quy trình') || lower.includes('chuẩn mực')) {
+            suffix = 'Chuẩn mực nghiệp vụ';
+          } else if (lower.includes('giữ chân') || lower.includes('retention') || lower.includes('gắn kết')) {
+            suffix = 'Gắn kết khách hàng';
+          }
+          return {
+            heading: `Tiêu chuẩn ${cIdx + 1} – ${suffix}`,
+            body: cmtText,
+          };
+        };
+
+        const heroDisplayLogo = inlineLogos[0] || {
+          src: activeMilestone.logo,
+          fallback: activeMilestone.logo,
+          alt: `Logo ${companyFullName}`,
+        };
+
+        const shortBrandBadge =
+          contentKey === '2013'
+            ? 'Garena'
+            : activeMilestone.subCompanies || activeMilestone.tag || activeMilestone.company;
+
+        const operationBadgeLabel =
+          contentKey === '2013'
+            ? 'Vietnam eSport'
+            : activeMilestone.subCompanies || activeMilestone.company;
+
+        const operationImageSrc =
+          (!bannerImgError && activeMilestone.bannerUrl) ||
+          photosList[0]?.src ||
+          activeMilestone.memoryImg ||
+          activeMilestone.logo;
+
+        const operationCaptionText =
+          contentKey === '2013'
+            ? 'Vận hành 130 nhân sự • 50.000 ticket/ngày • Garena & TMĐT'
+            : `Vận hành ${activeMilestone.headcount} nhân sự • ${activeMilestone.roleTitle} • ${activeMilestone.tag}`;
 
         return (
           <React.Fragment key={`experience-job-detail-${activeKey}`}>
@@ -2029,603 +2198,428 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
               </div>
             </motion.div>
 
-            {/* BỐ CỤC BENTO CHI TIẾT CÔNG VIỆC — 1 CSS GRID 4 CỘT (span 2 / row-span 2) */}
+            {/* BỐ CỤC BENTO CHI TIẾT CÔNG VIỆC THEO MẪU BENTOCARDITEM */}
             <motion.div
               id="experience-bento-grid"
               data-expand-motion="true"
-              data-layout-mode="bento-4col-grid"
-              data-card-layout="bento-4col-grid"
+              data-layout-mode="bento-detail-card"
+              data-card-layout="bento-detail-card"
               initial={reducedMotion ? false : { opacity: 0, y: 10, scale: originScale }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, transition: { duration: 0.12 } }}
               transition={getExpandDetailRevealTransition(reducedMotion, false)}
-              className="relative z-20 exp-studio-grid exp-bento-4col-grid ux-u214-grid w-full min-w-0"
+              className="bento-card exp-bento-detail-shell rounded-xl p-4 relative overflow-hidden md:col-span-3 bg-gradient-to-br from-slate-950 via-indigo-950/90 to-rose-950/90 border border-white/15 flex flex-col justify-between space-y-6 w-full min-w-0 z-20"
             >
-              {/* Ô NỔI BẬT (2x2): LOGO + ĐỊNH DANH CÔNG TY + BANNER */}
-              <ExperienceBentoStudioCard
-                id="experience-info-card"
-                variant="hero-purple"
-                u214RestText={`${companyFullName} · ${activeMilestone.period}`}
-                u214TypeText={`${companyFullName} · ${activeMilestone.roleTitle} (${activeMilestone.tenure})`}
-                onClick={(e) => {
-                  const target = e.target as HTMLElement;
-                  if (target.closest('button, a, video, .exp-bento-hero-banner, input')) return;
-                  handleCloseJobCard();
-                }}
-                title="Bấm vào vùng trống để thu gọn lại"
-                className="exp-bento-item exp-bento-span-2x2 cursor-pointer"
+              {/* HEADER ĐỊNH DANH DOANH NGHIỆP */}
+              <div
+                id="experience-company-name-card"
+                className="exp-bento-header-row relative z-10 flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10 pr-4 sm:pr-24"
               >
-                {/* Header Identity Row */}
-                <div
-                  id="experience-company-name-card"
-                  className="relative z-10 flex flex-col gap-3 pb-3 border-b border-white/10 min-w-0 shrink-0"
-                >
-                  <div className="flex items-start gap-3 sm:gap-3.5 min-w-0">
-                    <div className="u214-logo-gather flex items-center -space-x-2 shrink-0">
-                      {inlineLogos.map((logoItem, logoIdx) => (
-                        <div
-                          key={`${logoItem.src}-${logoIdx}`}
-                          style={{ zIndex: inlineLogos.length - logoIdx }}
-                          className={cn(
-                            'rounded-2xl bg-white p-1.5 shadow-sm border border-white/20 shrink-0 overflow-hidden flex items-center justify-center',
-                            inlineLogos.length >= 4
-                              ? 'w-10 h-10 sm:w-11 sm:h-11'
-                              : 'w-12 h-12 sm:w-14 sm:h-14'
-                          )}
-                        >
-                          <BlurUpImage
-                            src={logoItem.src}
-                            fallbackSrc={logoItem.fallback}
-                            alt={logoItem.alt || companyFullName}
-                            variant="contain"
-                            className="w-full h-full object-contain"
-                          />
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-semibold text-rose-200 mb-1 tabular-nums">
-                        <span>{activeMilestone.cardYearLabel || activeMilestone.year}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="text-amber-300">{activeMilestone.roleTitle}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{activeMilestone.tenure}</span>
-                      </div>
-                      <h1 className="text-xl sm:text-2xl font-bold text-white leading-tight [text-wrap:balance] break-words m-0">
-                        {companyFullName}
-                      </h1>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-gray-200">
-                    <span className="font-semibold text-white">{activeMilestone.tag}</span>
-                    {activeMilestone.location && (
-                      <>
-                        <span aria-hidden="true" className="opacity-50">·</span>
-                        <span className="text-emerald-300 font-semibold">{activeMilestone.location}</span>
-                      </>
-                    )}
-                    {shortTagLabel && shortTagLabel !== companyFullName && (
-                      <>
-                        <span aria-hidden="true" className="opacity-50">·</span>
-                        <span className="opacity-85">{shortTagLabel}</span>
-                      </>
-                    )}
-                  </div>
-                </div>
-
-                {/* Banner Video / Image Preview filling remaining vertical space of the 2x2 compartment */}
-                {activeMilestone.videoCard ? (
-                  <div className="exp-bento-hero-banner relative flex-1 min-h-[210px] sm:min-h-[240px] w-full rounded-[12px] overflow-hidden bg-slate-950 border border-white/15">
-                    <DualLayerVideoPlayer
-                      video1Id=""
-                      video2Id=""
-                      video1Src={activeMilestone.videoCard.idleUrl}
-                      video2Src={activeMilestone.videoCard.playUrl}
-                      autoPlayVideo1={true}
-                      muteVideo1={true}
-                      loopVideo1={true}
-                      capsuleVariant="about"
-                      className="w-full h-full z-0 pointer-events-auto"
-                    />
-                  </div>
-                ) : (
-                  !bannerImgError &&
-                  activeMilestone.bannerUrl && (
-                    <div className="exp-bento-hero-banner relative flex-1 min-h-[210px] sm:min-h-[240px] w-full rounded-[12px] overflow-hidden bg-slate-950 border border-white/15">
-                      <BlurUpImage
-                        src={activeMilestone.bannerUrl}
-                        alt={`Banner ${companyFullName}`}
-                        priority="eager"
-                        variant="cover"
-                        onError={() => setBannerImgError(true)}
-                        className="w-full h-full object-cover object-center brightness-105 contrast-105 saturate-105 block"
-                      />
-                    </div>
-                  )
-                )}
-              </ExperienceBentoStudioCard>
-
-              {/* Ô 1 (2x1): 1. THÔNG TIN CÔNG TY */}
-              <ExperienceBentoStudioCard
-                id="experience-general-info-card"
-                variant="amber-highlight"
-                u214MarqueeItems={derivedServicesList.map((srv, idx) => {
-                  const palette = ['#7B61FF', '#2F8FE0', '#119C72', '#D6731E', '#D93A55', '#E2B714'];
-                  return { label: srv, color: palette[idx % palette.length] };
-                })}
-                className="exp-bento-item exp-bento-span-2x1 justify-between"
-              >
-                <div className="min-w-0">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <Briefcase className="w-4 h-4 text-amber-300 shrink-0 exp-studio-icon" />
-                      <h2
-                        className="text-xs font-bold tracking-wide text-rose-200 truncate m-0"
-                        data-card-title="true"
-                      >
-                        1. Thông Tin Công Ty
-                      </h2>
-                    </div>
-                    <span className="text-[11px] font-semibold text-gray-200 tabular-nums shrink-0">
-                      {activeMilestone.tenure}
-                    </span>
-                  </div>
-
-                  <div className="space-y-2 text-xs">
-                    <div
-                      id="experience-company-services"
-                      className="exp-studio-subtile no-card-hover flex items-start gap-2 rounded-xl px-3 py-2 min-w-0"
-                    >
-                      <Layers className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2 mb-0.5">
-                          <span className="text-rose-200/80 block text-[11px]">Lĩnh vực</span>
-                          <button
-                            type="button"
-                            onClick={navigateToServices}
-                            className="inline-flex items-center gap-0.5 text-[11px] font-bold text-amber-300 hover:underline cursor-pointer shrink-0 whitespace-nowrap"
-                            title="Xem chi tiết Lĩnh vực & Dịch vụ"
-                          >
-                            <span>{derivedServicesList.length} dịch vụ</span>
-                            <ArrowUpRight className="w-3 h-3 shrink-0" />
-                          </button>
-                        </div>
-                        <span className="font-bold text-white block break-words">
-                          {activeMilestone.industry || activeMilestone.tag}
-                        </span>
-                        {derivedServicesList.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5 mt-1.5">
-                            {derivedServicesList.map((serviceName, idx) => {
-                              const { Icon } = getIndustryChipVisual(serviceName, idx);
-                              return (
-                                <button
-                                  key={serviceName}
-                                  type="button"
-                                  onClick={navigateToServices}
-                                  title={`${serviceName} — Click để xem chi tiết dịch vụ`}
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-[11px] font-semibold text-gray-100 hover:bg-white/20 cursor-pointer whitespace-nowrap"
-                                >
-                                  <Icon className="w-3 h-3 shrink-0" />
-                                  <span>{serviceName}</span>
-                                </button>
-                              );
-                            })}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {activeMilestone.location && (
-                        <div className="exp-studio-subtile no-card-hover flex items-start gap-2 rounded-xl px-3 py-2 min-w-0">
-                          <MapPin className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
-                          <div className="min-w-0">
-                            <span className="text-rose-200/80 block text-[11px]">Địa điểm</span>
-                            <span className="font-bold text-white break-words">
-                              {activeMilestone.location}
-                            </span>
-                          </div>
-                        </div>
-                      )}
-
-                      <div className="exp-studio-subtile no-card-hover flex items-start gap-2 rounded-xl px-3 py-2 min-w-0">
-                        <Clock className="w-4 h-4 text-sky-300 shrink-0 mt-0.5" />
-                        <div className="min-w-0">
-                          <span className="text-rose-200/80 block text-[11px]">Thời gian</span>
-                          <span className="font-bold text-white break-words tabular-nums">
-                            {activeMilestone.period}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="exp-studio-subtile no-card-hover flex items-start gap-2 rounded-xl px-3 py-2 min-w-0">
-                        <Award className="w-4 h-4 text-yellow-300 shrink-0 mt-0.5" />
-                        <div className="min-w-0">
-                          <span className="text-rose-200/80 block text-[11px]">Chức danh</span>
-                          <span className="font-bold text-amber-300 break-words">
-                            {activeMilestone.roleTitle}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="exp-studio-subtile no-card-hover flex items-start gap-2 rounded-xl px-3 py-2 min-w-0">
-                        <Users className="w-4 h-4 text-cyan-300 shrink-0 mt-0.5" />
-                        <div className="min-w-0">
-                          <span className="text-rose-200/80 block text-[11px]">Quy mô vận hành</span>
-                          <span className="font-bold text-white break-words">
-                            {activeMilestone.scaleDesc || `${activeMilestone.headcount} nhân sự`}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </ExperienceBentoStudioCard>
-
-              {/* Ô 2 (1x1): 5. CAM KẾT CỦA DOANH NGHIỆP */}
-              <ExperienceBentoStudioCard
-                id="experience-enterprise-commitment-card"
-                variant="commitment-amber"
-                u214RestText={activeMilestone.roleTitle}
-                u214TypeText={philosophyText.slice(0, 48)}
-                className="exp-bento-item exp-bento-span-1x1 justify-between"
-              >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 mb-2.5">
-                    <Award className="w-4 h-4 text-yellow-200 shrink-0 exp-studio-icon" />
-                    <h2
-                      className="text-xs font-bold tracking-wide text-amber-100 truncate m-0"
-                      data-card-title="true"
-                    >
-                      5. Cam Kết Doanh Nghiệp
-                    </h2>
-                  </div>
-                  <blockquote className="exp-studio-subtile no-card-hover text-xs font-semibold text-white leading-relaxed rounded-xl p-3 my-1 break-words">
-                    “{philosophyText}”
-                  </blockquote>
-                </div>
-
-                <div className="pt-2.5 border-t border-white/15 text-xs min-w-0">
-                  <div className="font-bold text-yellow-200 truncate">
-                    {companyFullName}
-                  </div>
-                  <div className="text-amber-100/85 mt-0.5 truncate tabular-nums">
-                    {activeMilestone.period}
-                  </div>
-                </div>
-              </ExperienceBentoStudioCard>
-
-              {/* Ô 3 (1x1): 4. CAM KẾT CHẤT LƯỢNG */}
-              <ExperienceBentoStudioCard
-                id="experience-commitments-card"
-                variant="emerald-trust"
-                className="exp-bento-item exp-bento-span-1x1 justify-between"
-              >
-                <div className="min-w-0">
-                  <div className="flex items-center justify-between gap-2 mb-2.5">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <Shield className="w-4 h-4 text-emerald-300 shrink-0 exp-studio-icon" />
-                      <h2
-                        className="text-xs font-bold tracking-wide text-emerald-200 truncate m-0"
-                        data-card-title="true"
-                      >
-                        4. Cam Kết Chất Lượng
-                      </h2>
-                    </div>
-                    <span className="text-[11px] font-semibold text-emerald-200 tabular-nums shrink-0">
-                      {commitmentsList.length} chuẩn
-                    </span>
-                  </div>
-
-                  <div className="space-y-2">
-                    {commitmentsList.map((cmtText, cIdx) => {
-                      const CmtIcon = cIdx % 2 === 0 ? Zap : Shield;
-                      const colonIdx = cmtText.indexOf(':');
-                      const hasCustomLabel = colonIdx > 0 && colonIdx < 36;
-                      const cmtHeading = hasCustomLabel
-                        ? cmtText.slice(0, colonIdx).trim()
-                        : `Tiêu chuẩn ${cIdx + 1}`;
-                      const cmtBody = hasCustomLabel
-                        ? cmtText.slice(colonIdx + 1).trim()
-                        : cmtText;
-                      return (
-                        <div
-                          key={cIdx}
-                          className="exp-studio-subtile no-card-hover rounded-xl p-2.5 min-w-0"
-                        >
-                          <div
-                            className={cn(
-                              'flex items-center gap-1.5 text-[11px] font-bold mb-0.5',
-                              cIdx % 2 === 0 ? 'text-amber-300' : 'text-cyan-300'
-                            )}
-                          >
-                            <CmtIcon className="w-3.5 h-3.5 shrink-0" />
-                            <span className="truncate">{cmtHeading}</span>
-                          </div>
-                          <p className="text-xs text-emerald-50/90 leading-snug break-words m-0">
-                            {cmtBody}
-                          </p>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </ExperienceBentoStudioCard>
-
-              {/* Ô NỔI BẬT (2x2): 3. DANH SÁCH CÔNG VIỆC */}
-              <ExperienceBentoStudioCard
-                id="experience-responsibility-card"
-                variant="slate-tasks"
-                u214RestText="Rê chuột xem hạng mục..."
-                u214TypeText={(tasksList[0] || activeMilestone.roleTitle).replace(/^\d+\.\s*/, '').slice(0, 42)}
-                className="exp-bento-item exp-bento-span-2x2 justify-between"
-              >
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2 border-b border-white/10">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <CheckCircle2 className="w-4 h-4 text-purple-300 shrink-0 exp-studio-icon" />
-                      <h4
-                        className="text-xs sm:text-sm font-bold text-white tracking-wide m-0"
-                        data-card-title="true"
-                      >
-                        3. Danh Sách Công Việc
-                      </h4>
-                    </div>
-                    <span className="text-xs font-semibold text-purple-300 shrink-0 tabular-nums">
-                      {tasksList.length} hạng mục
-                    </span>
-                  </div>
-
-                  <ul className="divide-y divide-white/10 text-xs sm:text-sm m-0 p-0 list-none">
-                    {tasksList.map((task, idx) => {
-                      const cleanTask = task.replace(/^\d+\.\s*/, '');
-                      return (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-3 py-2.5 px-1.5 rounded-lg hover:bg-white/5 transition-colors min-w-0"
-                        >
-                          <span className="w-6 h-6 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
-                            {idx + 1}
-                          </span>
-                          <span className="text-gray-100 leading-relaxed break-words [overflow-wrap:anywhere] min-w-0 flex-1">
-                            {cleanTask}
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              </ExperienceBentoStudioCard>
-
-              {/* Ô 5 (2x1): 2. GIỚI THIỆU HÀNH TRÌNH */}
-              <ExperienceBentoStudioCard
-                id="experience-banner-card"
-                variant="roadmap-violet"
-                u214RestText={narrativeTitle}
-                u214TypeText={philosophyText}
-                className="exp-bento-item exp-bento-span-2x1 justify-between"
-              >
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <Compass className="w-4 h-4 text-purple-300 shrink-0 exp-studio-icon" />
-                      <h2
-                        className="text-xs sm:text-sm font-bold tracking-wide text-purple-200 m-0"
-                        data-card-title="true"
-                      >
-                        2. Giới Thiệu Hành Trình
-                      </h2>
-                    </div>
-                    <span className="text-[11px] font-semibold text-purple-100 opacity-85 truncate">
-                      {narrativeTitle}
-                    </span>
-                  </div>
-
-                  {(activeMilestone.highlightText || activeMilestone.cardDescription) && (
-                    <p className="exp-studio-subtile no-card-hover text-xs sm:text-sm text-purple-100/95 leading-relaxed mb-3 rounded-xl p-3 break-words m-0">
-                      {activeMilestone.highlightText || activeMilestone.cardDescription}
-                    </p>
-                  )}
-
-                  {introBlocks.length > 0 && (
-                    <div
-                      className={cn(
-                        'grid gap-2.5',
-                        introBlocks.length === 1
-                          ? 'grid-cols-1'
-                          : 'grid-cols-1 sm:grid-cols-2'
-                      )}
-                    >
-                      {introBlocks.map((item, idx) => (
-                        <div
-                          key={idx}
-                          className={cn(
-                            'exp-studio-subtile no-card-hover rounded-xl p-3 min-w-0 flex flex-col gap-1',
-                            introBlocks.length === 3 && idx === 2 && 'sm:col-span-2'
-                          )}
-                        >
-                          <div
-                            className={cn(
-                              'text-xs font-bold mb-0.5 break-words',
-                              introPillarColors[idx % introPillarColors.length]
-                            )}
-                            data-subcard-title="true"
-                          >
-                            {item.title}
-                          </div>
-                          <p className="text-xs text-gray-200 leading-relaxed break-words m-0">
-                            {item.desc}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </ExperienceBentoStudioCard>
-
-              {/* Ô 6 (2x1): 6. DANH SÁCH DỰ ÁN */}
-              <ExperienceBentoStudioCard
-                id="experience-achievement-card"
-                variant="indigo-docs"
-                u214RestText="Tìm kiếm dự án..."
-                u214TypeText={
-                  projectsList[0]
-                    ? `${projectsList[0].code} · ${projectsList[0].title}`.slice(0, 42)
-                    : activeMilestone.company
-                }
-                className="exp-bento-item exp-bento-span-2x1 justify-between"
-              >
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <Folder className="w-4 h-4 text-cyan-400 shrink-0 exp-studio-icon" />
-                      <h4
-                        className="text-xs sm:text-sm font-bold text-white tracking-wide m-0"
-                        data-card-title="true"
-                      >
-                        6. Danh Sách Dự Án
-                      </h4>
-                      <span className="text-xs font-semibold text-cyan-300 tabular-nums">
-                        · {projectsList.length} dự án
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <img
+                    src={heroDisplayLogo.src}
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (heroDisplayLogo.fallback && target.src !== heroDisplayLogo.fallback) {
+                        target.src = heroDisplayLogo.fallback;
+                      }
+                    }}
+                    alt={heroDisplayLogo.alt || `Logo ${companyFullName}`}
+                    className="w-14 h-14 rounded-2xl object-contain bg-white p-1.5 shadow-lg border border-white/20 shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <span className="exp-badge-rose text-[11px] font-bold uppercase tracking-wider text-rose-200 bg-rose-500/20 border border-rose-400/30 px-2.5 py-0.5 rounded-full">
+                        {activeMilestone.period} ({activeMilestone.tenure.toLowerCase()}) • {shortBrandBadge}
+                      </span>
+                      <span className="exp-badge-amber text-[11px] font-bold text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2.5 py-0.5 rounded-full">
+                        {activeMilestone.roleTitle} ({activeMilestone.tenure.toLowerCase()})
                       </span>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => navigateToProjects()}
-                      className="min-h-[40px] sm:min-h-0 px-3 py-1.5 sm:py-1 rounded-lg text-xs font-bold bg-white/10 border border-white/20 text-sky-200 hover:bg-white/20 flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap"
-                      title="Chuyển đến trang Dự án"
-                    >
-                      <span>Tất cả dự án</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                    {projectsList.map((proj, pIdx) => (
-                      <button
-                        key={pIdx}
-                        type="button"
-                        onClick={() => navigateToProjects(proj.projectId)}
-                        title={`${proj.rawTitle} — Click để mở liên kết dự án`}
-                        className={cn(
-                          'exp-studio-subtile no-card-hover w-full rounded-xl p-2.5 cursor-pointer flex items-start gap-2 text-left transition-colors min-w-0',
-                          projectCardPalettes[pIdx % projectCardPalettes.length]
-                        )}
-                      >
-                        <span className="font-bold text-sm shrink-0 tabular-nums">
-                          {proj.code}
-                        </span>
-                        <span className="text-white font-bold leading-snug break-words min-w-0 flex-1">
-                          – {proj.title}
-                        </span>
-                      </button>
-                    ))}
+                    <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight break-words m-0">
+                      {companyFullName}
+                    </h3>
                   </div>
                 </div>
-              </ExperienceBentoStudioCard>
-
-              {/* Ô 7 (2x1): 7. KẾT QUẢ ĐẠT ĐƯỢC */}
-              {kpisList.length > 0 && (
-                <ExperienceBentoStudioCard
-                  id="experience-results-card"
-                  data-element-name="Thẻ Kết quả đạt được"
-                  data-element-type="card"
-                  variant="rose-kpi"
-                  u214BarHeights={kpisList.map((k) =>
-                    Math.min(1, Math.max(0.25, (Number(k.percent) || 75) / 100))
-                  )}
-                  className="exp-bento-item exp-bento-span-2x1 justify-between"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/10">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <Target className="w-4 h-4 text-emerald-400 shrink-0 exp-studio-icon" />
-                      <h4
-                        className="text-xs sm:text-sm font-bold text-white tracking-wide m-0"
-                        data-card-title="true"
-                      >
-                        7. Kết Quả Đạt Được
-                      </h4>
-                    </div>
-                    <span className="text-xs font-semibold text-emerald-300 shrink-0 tabular-nums">
-                      {kpisList.length} chỉ số nổi bật
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="exp-pill-tag px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 font-bold text-gray-100">
+                    {activeMilestone.tag}
+                  </span>
+                  {activeMilestone.location && (
+                    <span className="exp-pill-location px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 font-bold text-emerald-300">
+                      {activeMilestone.location}
                     </span>
-                  </div>
+                  )}
+                </div>
+              </div>
 
-                  <div className="grid grid-cols-1 gap-3 items-stretch min-w-0">
-                    {/* Bảng Chỉ số -> Kết quả */}
-                    <div className="exp-studio-subtile no-card-hover rounded-xl overflow-hidden flex flex-col justify-between min-w-0">
-                      <div className="grid grid-cols-3 bg-white/10 px-3.5 py-2 text-[11px] font-bold tracking-wide text-gray-300">
-                        <span className="col-span-2">Chỉ số</span>
-                        <span className="text-right">Kết quả</span>
+              {/* BENTO RESPONSIVE GRID 3 CARD VIEW CHO CHI TIẾT CÔNG VIỆC BUNG RỘNG */}
+              <div
+                id="experience-bento-3col-grid"
+                className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch"
+              >
+                <div
+                  id="experience-general-info-card"
+                  className="exp-section-card exp-section-card--rose md:col-span-2 lg:col-span-3 bg-gradient-to-br from-rose-900/50 via-red-950/50 to-slate-900/70 border border-rose-500/25 rounded-2xl p-4 flex flex-col justify-between space-y-3.5"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <div className="flex items-center gap-2">
+                        <Briefcase className="w-4 h-4 text-amber-300 shrink-0" />
+                        <span className="text-xs font-bold uppercase tracking-wider text-rose-200">
+                          1. Thông tin doanh nghiệp
+                        </span>
                       </div>
-                      <div className="divide-y divide-white/10 text-xs">
-                        {kpisList.map((kpi, kIdx) => (
+                      <span className="exp-badge-tenure text-[11px] font-bold bg-white/15 px-2.5 py-0.5 rounded-full text-amber-200">
+                        {activeMilestone.tenure.toLowerCase()} • {activeMilestone.headcount} nhân sự
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+                      <div
+                        id="experience-company-services"
+                        className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5"
+                      >
+                        <Layers className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+                        <div className="min-w-0">
+                          <span className="text-rose-200/80 block text-[11px]">
+                            Lĩnh vực
+                          </span>
+                          <span className="font-bold text-white break-words">
+                            {activeMilestone.tag || activeMilestone.industry}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5">
+                        <MapPin className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
+                        <div className="min-w-0">
+                          <span className="text-rose-200/80 block text-[11px]">
+                            Địa điểm
+                          </span>
+                          <span className="font-bold text-white break-words">
+                            {activeMilestone.location || 'TP. Hồ Chí Minh'}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5">
+                        <Clock className="w-4 h-4 text-sky-300 shrink-0 mt-0.5" />
+                        <div className="min-w-0">
+                          <span className="text-rose-200/80 block text-[11px]">
+                            Thời gian
+                          </span>
+                          <span className="font-bold text-white break-words">
+                            {activeMilestone.period} ({activeMilestone.tenure.toLowerCase()})
+                          </span>
+                        </div>
+                      </div>
+                      <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5">
+                        <Award className="w-4 h-4 text-yellow-300 shrink-0 mt-0.5" />
+                        <div className="min-w-0">
+                          <span className="text-rose-200/80 block text-[11px]">
+                            Chức danh
+                          </span>
+                          <span className="font-bold text-amber-300 break-words">
+                            {activeMilestone.roleTitle} ({activeMilestone.tenure.toLowerCase()})
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="pt-2.5 border-t border-white/10">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-rose-200/90 block">
+                        Hệ sinh thái thương hiệu
+                      </span>
+                      {derivedServicesList.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={navigateToServices}
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 hover:underline cursor-pointer"
+                          title="Xem chi tiết Lĩnh vực & Dịch vụ"
+                        >
+                          <span>{derivedServicesList.length} dịch vụ</span>
+                          <ArrowUpRight className="w-3 h-3 shrink-0" />
+                        </button>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {brandEcosystemList.map((brand) => (
+                        <span
+                          key={brand}
+                          onClick={navigateToServices}
+                          className="exp-brand-chip text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/30 text-rose-100 cursor-pointer hover:bg-rose-500/30 transition-colors"
+                        >
+                          {brand}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  id="experience-banner-card"
+                  className="exp-section-card exp-section-card--purple bg-gradient-to-br from-purple-950/60 via-indigo-950/60 to-slate-900/70 border border-purple-500/25 rounded-2xl p-4 flex flex-col justify-between space-y-3.5"
+                >
+                  <div>
+                    <div className="flex items-center gap-2 mb-2.5">
+                      <Compass className="w-4 h-4 text-purple-300 shrink-0" />
+                      <span className="text-xs font-bold uppercase tracking-wider text-purple-200">
+                        2. Giới thiệu hành trình
+                      </span>
+                    </div>
+                    {(activeMilestone.highlightText || activeMilestone.cardDescription) && (
+                      <p className="exp-inner-tile text-sm text-purple-100/95 leading-relaxed mb-3.5 bg-black/35 border border-white/10 rounded-xl p-3.5">
+                        {activeMilestone.highlightText || activeMilestone.cardDescription}
+                      </p>
+                    )}
+                    {introBlocks.length > 0 && (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        {introBlocks.map((item, idx) => (
                           <div
-                            key={`${kpi.label}-${kIdx}`}
-                            className="grid grid-cols-3 items-center px-3.5 py-2.5 gap-2 min-w-0"
+                            key={idx}
+                            className="exp-inner-tile bg-black/30 border border-white/10 rounded-xl p-3"
                           >
-                            <span className="col-span-2 text-gray-100 font-bold break-words min-w-0">
-                              {kpi.label}
-                            </span>
-                            <span
+                            <div
                               className={cn(
-                                'text-right font-bold text-sm tabular-nums break-words',
-                                kpiValueColors[kIdx % kpiValueColors.length]
+                                'text-xs font-bold mb-1',
+                                introPillarColors[idx % introPillarColors.length]
                               )}
                             >
-                              {kpi.displayValue}
-                            </span>
+                              {item.title}
+                            </div>
+                            <p className="text-xs text-gray-200 leading-relaxed m-0">
+                              {item.desc}
+                            </p>
                           </div>
                         ))}
                       </div>
+                    )}
+                  </div>
+                  <div
+                    id="experience-enterprise-commitment-card"
+                    className="exp-quote-box bg-gradient-to-r from-amber-500/15 via-rose-500/15 to-purple-500/15 border border-amber-400/30 rounded-xl p-3.5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                        Trích dẫn cam kết
+                      </span>
+                      <span className="text-[11px] text-gray-300">
+                        {companyFullName} • {activeMilestone.roleTitle} · {activeMilestone.period}
+                      </span>
                     </div>
+                    <blockquote className="text-xs sm:text-sm italic font-bold text-white leading-relaxed m-0">
+                      “{philosophyText}”
+                    </blockquote>
+                  </div>
+                </div>
 
-                    {/* Biểu đồ tăng trưởng KPI */}
-                    <div className="exp-studio-subtile no-card-hover rounded-xl p-3.5 flex flex-col justify-between min-w-0">
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <BarChart3 className="w-4 h-4 text-emerald-400 shrink-0" />
-                          <span className="text-xs font-bold tracking-wide text-emerald-300">
-                            Biểu đồ tăng trưởng KPI
-                          </span>
-                        </div>
-                        <span className="text-[11px] text-gray-300 font-semibold tabular-nums">
-                          {activeMilestone.cardYearLabel
-                            ? activeMilestone.cardYearLabel.replace(/\s*-\s*/, ' → ')
-                            : activeMilestone.period}
+                <div
+                  id="experience-info-card"
+                  className="exp-section-card exp-section-card--media bg-gradient-to-br from-rose-950/65 via-slate-900/80 to-indigo-950/75 border border-rose-400/30 rounded-2xl p-4 flex flex-col justify-between overflow-hidden min-h-[300px]"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <Camera className="w-4 h-4 text-rose-300 shrink-0" />
+                      <span className="text-xs font-bold uppercase tracking-wider text-rose-200 truncate">
+                        Hình ảnh vận hành {contentKey === '2013' ? 'eSport & CSKH' : '& CSKH'}
+                      </span>
+                    </div>
+                    <span className="exp-badge-rose text-[11px] font-bold bg-rose-500/20 border border-rose-400/35 text-rose-200 px-2.5 py-0.5 rounded-full shrink-0">
+                      {operationBadgeLabel}
+                    </span>
+                  </div>
+                  <div
+                    id="experience-memories-card"
+                    onClick={() => {
+                      if (photosList.length > 0) {
+                        SoundEngine.playTap();
+                        setCarouselSlideIdx(0);
+                        setIsPhotoLightboxOpen(true);
+                      }
+                    }}
+                    className={cn(
+                      'relative flex-1 min-h-[210px] rounded-xl overflow-hidden border border-white/15 bg-black/40 shadow-lg',
+                      photosList.length > 0 && 'cursor-pointer group'
+                    )}
+                  >
+                    {activeMilestone.videoCard ? (
+                      <DualLayerVideoPlayer
+                        video1Id=""
+                        video2Id=""
+                        video1Src={activeMilestone.videoCard.idleUrl}
+                        video2Src={activeMilestone.videoCard.playUrl}
+                        autoPlayVideo1={true}
+                        muteVideo1={true}
+                        loopVideo1={true}
+                        capsuleVariant="about"
+                        className="w-full h-full z-0 pointer-events-auto"
+                      />
+                    ) : (
+                      <img
+                        src={operationImageSrc}
+                        onError={() => setBannerImgError(true)}
+                        alt={`Hình ảnh vận hành ${companyFullName}`}
+                        className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none" />
+                    <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-xs font-bold text-white drop-shadow pointer-events-none">
+                      <span className="truncate">{operationCaptionText}</span>
+                      {photosList.length > 0 && (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/60 border border-white/20 text-[10px] text-amber-200 shrink-0">
+                          <ZoomIn className="w-3 h-3" />
+                          <span>{photosList.length} ảnh</span>
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  id="experience-responsibility-card"
+                  className="exp-section-card exp-section-card--dark bg-black/35 border border-white/15 rounded-2xl p-4 flex flex-col justify-between space-y-3"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-amber-300 shrink-0" />
+                        <span className="text-xs font-bold uppercase tracking-wider text-amber-200">
+                          4. Danh sách công việc
                         </span>
                       </div>
+                      <span className="exp-badge-amber text-[11px] font-bold bg-amber-500/20 border border-amber-400/35 text-amber-200 px-2.5 py-0.5 rounded-full">
+                        {tasksList.length} Hạng mục
+                      </span>
+                    </div>
+                    <div className="mb-3">
+                      <input
+                        type="text"
+                        value={taskFilterQuery}
+                        onChange={(e) => setTaskFilterQuery(e.target.value)}
+                        onClick={(e) => e.stopPropagation()}
+                        placeholder="Rà chuột hoặc nhập từ khóa tìm hạng mục..."
+                        className="exp-search-input w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-amber-400/60"
+                      />
+                    </div>
+                    <div className="space-y-2 text-xs">
+                      {filteredTasksWithIndex.map((taskItem) => (
+                        <div
+                          key={taskItem.number}
+                          className="exp-task-item bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3 py-2 text-gray-100 leading-relaxed transition-colors"
+                        >
+                          {taskItem.text}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
 
+                <div
+                  id="experience-achievement-card"
+                  className="exp-section-card exp-section-card--dark bg-black/35 border border-white/15 rounded-2xl p-4 flex flex-col justify-between space-y-3"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <div className="flex items-center gap-2">
+                        <Folder className="w-4 h-4 text-cyan-300 shrink-0" />
+                        <span className="text-xs font-bold uppercase tracking-wider text-cyan-200">
+                          5. Danh sách dự án
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => navigateToProjects()}
+                        className="exp-btn-cyan inline-flex items-center gap-1 text-[11px] font-bold bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/35 text-cyan-200 px-2.5 py-1 rounded-full cursor-pointer"
+                      >
+                        <span>Tất cả dự án</span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </button>
+                    </div>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left border-collapse text-xs">
+                        <thead>
+                          <tr className="border-b border-white/15 text-gray-400 text-[11px] uppercase">
+                            <th className="py-2 pr-2 font-bold">Mã</th>
+                            <th className="py-2 px-2 font-bold">Tên dự án</th>
+                            <th className="py-2 pl-2 text-right font-bold">Thao tác</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/10">
+                          {projectsList.map((proj, pIdx) => (
+                            <tr key={pIdx} className="hover:bg-white/5 transition-colors">
+                              <td className="py-2 pr-2 font-bold text-amber-300 whitespace-nowrap">
+                                {proj.code}
+                              </td>
+                              <td className="py-2 px-2 text-gray-100 font-bold">
+                                {proj.title}
+                              </td>
+                              <td className="py-2 pl-2 text-right whitespace-nowrap">
+                                <button
+                                  type="button"
+                                  onClick={() => navigateToProjects(proj.projectId)}
+                                  className="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-300 hover:text-cyan-200 cursor-pointer"
+                                >
+                                  <span>Mở link</span>
+                                  <ArrowUpRight className="w-3 h-3" />
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                {kpisList.length > 0 && (
+                  <div
+                    id="experience-results-card"
+                    className="exp-section-card exp-section-card--kpi bg-gradient-to-r from-indigo-950/75 via-purple-950/75 to-rose-950/75 border border-white/15 rounded-2xl p-4 flex flex-col justify-between space-y-4"
+                  >
+                    <div className="space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <TrendingUp className="w-4 h-4 text-emerald-300 shrink-0" />
+                          <span className="text-xs font-bold uppercase tracking-wider text-emerald-200">
+                            6. Kết quả đạt được
+                          </span>
+                        </div>
+                        <span className="exp-badge-emerald text-[11px] font-bold bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 px-2.5 py-0.5 rounded-full">
+                          {kpisList.length} Chỉ số • Biểu đồ tăng trưởng KPI
+                        </span>
+                      </div>
                       <div
-                        className="grid gap-2 sm:gap-3 items-end h-32 pt-2"
-                        style={{
-                          gridTemplateColumns: `repeat(${Math.max(1, kpisList.length)}, minmax(0, 1fr))`,
-                        }}
+                        className={cn(
+                          'grid gap-2.5',
+                          kpisList.length >= 4
+                            ? 'grid-cols-2 sm:grid-cols-4'
+                            : kpisList.length === 3
+                              ? 'grid-cols-1 sm:grid-cols-3'
+                              : 'grid-cols-2'
+                        )}
                       >
                         {kpisList.map((kpi, kIdx) => {
-                          const clampedPercent = Math.min(100, Math.max(12, Number(kpi.percent) || 75));
-                          const shortLabel =
-                            kpi.label.length > 16 ? `${kpi.label.slice(0, 14)}…` : kpi.label;
+                          const styleMeta = kpiCardStyles[kIdx % kpiCardStyles.length];
+                          const cleanValue = kpi.displayValue.replace(/^<\s*/, '');
                           return (
                             <div
-                              key={`${kpi.label}-bar-${kIdx}`}
-                              title={`${kpi.label}: ${kpi.displayValue}`}
-                              className="flex flex-col items-center gap-1 h-full justify-end min-w-0"
+                              key={`${kpi.label}-${kIdx}`}
+                              className="exp-inner-tile bg-black/35 border border-white/10 rounded-xl p-3 flex flex-col justify-between"
                             >
-                              <span className="text-[11px] font-bold text-white tabular-nums truncate max-w-full">
-                                {kpi.displayValue}
-                              </span>
-                              <div
+                              <div>
+                                <div className={cn('text-xl sm:text-2xl font-bold', styleMeta.valueClass)}>
+                                  {cleanValue}
+                                </div>
+                                <div className="text-[11px] font-bold text-white mt-1 leading-snug">
+                                  {kpi.label}
+                                </div>
+                              </div>
+                              <span
                                 className={cn(
-                                  'w-full rounded-t-lg bg-gradient-to-t transition-transform duration-200 hover:scale-[1.03]',
-                                  kpiBarGradients[kIdx % kpiBarGradients.length]
+                                  'exp-kpi-subbadge inline-block self-start mt-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full',
+                                  styleMeta.badgeClass
                                 )}
-                                style={{ height: `${clampedPercent}%` }}
-                              />
-                              <span className="text-[10.5px] text-gray-300 font-semibold text-center truncate max-w-full">
-                                {shortLabel}
+                              >
+                                {getKpiBadgeLabel(kpi.label, kIdx)}
                               </span>
                             </div>
                           );
@@ -2633,123 +2627,59 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                       </div>
                     </div>
                   </div>
-                </ExperienceBentoStudioCard>
-              )}
-
-              {/* Ô 8 (2x1 hoặc 4x1 nếu không có KPI): 8. HÌNH ẢNH KỶ NIỆM */}
-              <ExperienceBentoStudioCard
-                id="experience-memories-card"
-                variant="gallery-pink"
-                u214MarqueeItems={photosList.map((ph, idx) => {
-                  const palette = ['#F472B6', '#FB7185', '#E879F9', '#C084FC', '#38BDF8', '#34D399'];
-                  const captionText =
-                    ph.title || ('caption' in ph && ph.caption ? ph.caption : undefined) || `Kỷ niệm ${idx + 1}`;
-                  return {
-                    label: captionText,
-                    color: palette[idx % palette.length],
-                  };
-                })}
-                className={cn(
-                  'exp-bento-item justify-between',
-                  kpisList.length > 0 ? 'exp-bento-span-2x1' : 'exp-bento-span-4x1'
                 )}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
-                  <h4
-                    className="text-xs sm:text-sm font-bold tracking-wide flex items-center gap-2 text-white m-0"
-                    data-card-title="true"
-                  >
-                    <Camera className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-pink-300 exp-studio-icon" />
-                    <span>8. Hình Ảnh Kỷ Niệm</span>
-                  </h4>
-                  {photosList.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        SoundEngine.playTap();
-                        setCarouselSlideIdx(0);
-                        setIsPhotoLightboxOpen(true);
-                      }}
-                      className="min-h-[40px] sm:min-h-0 typo-badge flex items-center gap-1.5 shrink-0 cursor-pointer font-bold px-3 py-1.5 sm:py-1 rounded-lg bg-white/15 border border-white/25 text-white whitespace-nowrap"
-                      title="Phóng to thư viện ảnh kỷ niệm"
-                    >
-                      <ZoomIn className="w-3.5 h-3.5 shrink-0 text-amber-300" />
-                      <span>Phóng to ({photosList.length})</span>
-                    </button>
-                  )}
-                </div>
 
-                {photosList.length > 0 ? (
-                  <div
-                    className={cn(
-                      'grid gap-2.5 content-start items-start',
-                      kpisList.length === 0
-                        ? photosList.length >= 4
-                          ? 'grid-cols-1 min-[375px]:grid-cols-2 sm:grid-cols-4'
-                          : photosList.length === 3
-                            ? 'grid-cols-1 sm:grid-cols-3'
-                            : 'grid-cols-1 sm:grid-cols-2'
-                        : photosList.length === 1
-                          ? 'grid-cols-1'
-                          : 'grid-cols-1 min-[375px]:grid-cols-2'
-                    )}
-                  >
-                    {photosList.map((photo, pIdx) => {
-                      const hasImgFailed = Boolean(failedPhotoSrcs[photo.src]);
+                <div
+                  id="experience-commitments-card"
+                  className={cn(
+                    'exp-section-card exp-section-card--emerald bg-gradient-to-br from-emerald-950/65 via-teal-950/60 to-slate-900/70 border border-emerald-500/30 rounded-2xl p-4 flex flex-col justify-between space-y-3',
+                    kpisList.length > 0 ? '' : 'md:col-span-2'
+                  )}
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <ShieldCheck className="w-4 h-4 text-emerald-300 shrink-0" />
+                        <span className="text-xs font-bold uppercase tracking-wider text-emerald-200">
+                          3. Cam kết chất lượng
+                        </span>
+                      </div>
+                      <span className="exp-badge-emerald text-[11px] font-bold bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 px-2.5 py-0.5 rounded-full">
+                        {commitmentsList.length} Tiêu chuẩn
+                      </span>
+                    </div>
+                    {commitmentsList.map((cmtText, cIdx) => {
+                      const { heading, body } = getCommitmentMeta(cmtText, cIdx);
                       return (
-                        <button
-                          key={photo.src + pIdx}
-                          type="button"
-                          data-media-card="image"
-                          onClick={() => {
-                            SoundEngine.playTap();
-                            setCarouselSlideIdx(pIdx);
-                            setIsPhotoLightboxOpen(true);
-                          }}
-                          aria-label={`Phóng to hình kỷ niệm ${pIdx + 1}: ${photo.title || companyFullName}`}
-                          style={{ padding: '0px', borderRadius: '12px' }}
-                          className="exp-bento-rect-btn no-card-hover relative rounded-[12px] overflow-hidden border border-white/20 bg-slate-950 focus:outline-none cursor-pointer p-0 text-left w-full aspect-[16/10]"
+                        <div
+                          key={cIdx}
+                          className="exp-inner-tile bg-black/35 border border-emerald-400/20 rounded-xl p-3.5 space-y-1"
                         >
-                          {!hasImgFailed ? (
-                            <BlurUpImage
-                              src={photo.src}
-                              alt={photo.title || companyFullName}
-                              variant="cover"
-                              onError={() =>
-                                setFailedPhotoSrcs((prev) => ({ ...prev, [photo.src]: true }))
-                              }
-                              className="w-full h-full object-cover block"
-                            />
-                          ) : (
-                            <div className="w-full h-full flex flex-col items-center justify-center gap-2 p-3 bg-slate-900 text-slate-200">
-                              <Camera className="w-6 h-6 text-pink-300" />
-                              <span className="typo-caption font-semibold text-center truncate max-w-full">
-                                {photo.title || companyFullName}
-                              </span>
-                            </div>
-                          )}
-                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent flex items-end justify-between gap-2 p-2.5">
-                            <span className="typo-caption font-semibold text-white truncate">
-                              {photo.title || `Kỷ niệm #${pIdx + 1}`}
-                            </span>
-                            <ZoomIn className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                          <div
+                            className={cn(
+                              'text-xs font-bold',
+                              cIdx % 2 === 0 ? 'text-amber-300' : 'text-cyan-300'
+                            )}
+                          >
+                            {heading}
                           </div>
-                        </button>
+                          <p className="text-xs text-gray-200 leading-relaxed m-0">
+                            {body}
+                          </p>
+                        </div>
                       );
                     })}
                   </div>
-                ) : (
-                  <div className="exp-studio-subtile no-card-hover p-4 flex items-center justify-center text-white/80">
-                    <span className="typo-body-sm">
-                      Chưa có hình ảnh kỷ niệm cho cột mốc này.
-                    </span>
+                  <div className="pt-2.5 border-t border-white/10 flex items-center gap-2 text-xs font-bold text-emerald-300">
+                    <Shield className="w-4 h-4 shrink-0" />
+                    <span>Bảo chứng cam kết SLA & Bảo mật</span>
                   </div>
-                )}
-              </ExperienceBentoStudioCard>
+                </div>
+              </div>
             </motion.div>
           </React.Fragment>
-      );
-    })()}
+        );
+      })()}
       </AnimatePresence>
         </div>
       </div>

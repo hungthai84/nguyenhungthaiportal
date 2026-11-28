@@ -5,6 +5,20 @@
 /* Text: Primary #E6ECF5 · Secondary #A5B2C6                                 */
 /* ========================================================================= */
 
+.card-dark-neumorphism-soft-ui {
+  background: #202633 !important;
+  border: none !important;
+  border-radius: 22px !important;
+  box-shadow: -6px -6px 12px rgba(55, 66, 85, 0.55), 6px 6px 12px rgba(10, 14, 22, 0.70) !important;
+  color: #E6ECF5 !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.card-dark-neumorphism-soft-ui:hover {
+  transform: translateY(-2px);
+  box-shadow: -7px -7px 14px rgba(55, 66, 85, 0.65), 7px 7px 14px rgba(10, 14, 22, 0.80) !important;
+}
+
 :root,
 html[data-card-style="dark-neumorphism-beyond"],
 html[data-card-style="dark-neumorphism-soft-ui"],

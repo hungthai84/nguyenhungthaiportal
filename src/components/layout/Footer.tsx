@@ -22,8 +22,6 @@ const FAMILY_SWATCHES: Record<string, string[]> = {
   'neumorphism-soft-ui': ['#E0E5EC', '#4F46E5', '#1E293B'],
   'frost-ice-neu': ['#5B57E8', '#E0E8F2', '#94A3B8'],
   'flat-soft-ui': ['#8B5CF6', '#4F46E5', '#06B6D4', '#10B981', '#FFDF25', '#E64C72'],
-  'flat-ui': ['#3B82F6', '#10B981', '#F59E0B', '#F3F4F6'],
-  'nexus-bento': ['#090D16', '#111827', '#8B5CF6', '#38BDF8', '#EC4899', '#F4F7FB'],
   'mica-fluent': LETTER_14_LIGHT_HEXES,
   'iridescent-liquid-glass': ['#06B6D4', '#FB923C', '#8B5CF6', '#EC4899'],
 };
@@ -152,20 +150,21 @@ const FooterComponent: React.FC<FooterProps> = ({
   };
 
   const { cardStyle, setCardStyle, isDark } = useTheme();
-  const isWalnutTheme = cardStyle === 'walnut-wood';
-  const isLeatherTheme = cardStyle === 'cowhide-leather';
-  const isOceanTheme = cardStyle === 'deep-ocean';
-  const isMicaFluentTheme = cardStyle === 'mica-fluent';
+  const isWalnutTheme = cardStyle === 'walnut-wood' || cardStyle === 'light-walnut-wood';
+  const isLeatherTheme = cardStyle === 'cowhide-leather' || cardStyle === 'light-cowhide-leather';
+  const isOceanTheme = cardStyle === 'deep-ocean' || cardStyle === 'light-deep-ocean';
+  const isMicaFluentTheme = cardStyle === 'mica-fluent' || cardStyle === 'dark-mica-fluent';
   const isLetter14Theme = LETTER_14_PALETTE_THEME_STYLES.includes(cardStyle);
-  const leatherGoldAccent = isDark ? '#E5B87E' : '#D97706';
-  const walnutGoldAccent = '#F5C478';
+  const leatherGoldAccent = isDark ? '#E5B87E' : '#9A4B16';
+  const walnutGoldAccent = isDark ? '#F5C478' : '#92400E';
+  const oceanAccent = isDark ? '#38BDF8' : '#1951FC';
   const resolveFooterPillAccent = (defaultLight: string, defaultDark: string, letterLight: string, letterDark: string) =>
     isWalnutTheme
       ? walnutGoldAccent
       : isLeatherTheme
         ? leatherGoldAccent
         : isOceanTheme
-          ? '#38BDF8'
+          ? oceanAccent
           : isLetter14Theme
             ? isDark
               ? letterDark
@@ -182,9 +181,11 @@ const FooterComponent: React.FC<FooterProps> = ({
     : isLeatherTheme
       ? leatherGoldAccent
       : isOceanTheme
-        ? '#38BDF8'
+        ? oceanAccent
         : isMicaFluentTheme
-          ? '#DB2777'
+          ? isDark
+            ? '#F472B6'
+            : '#DB2777'
           : 'var(--color-primary)';
   const footerCardStyle = getCardStyleProperties(cardStyle);
   const {
@@ -547,11 +548,8 @@ const FooterComponent: React.FC<FooterProps> = ({
         borderBottomLeftRadius: '0px',
         borderBottomRightRadius: '0px',
         borderRadius: 'var(--radius-primary-surface, var(--radius-main, 14px)) var(--radius-primary-surface, var(--radius-main, 14px)) 0 0',
-        boxShadow: 'none',
-        filter: 'none',
-        transform: 'none',
       }}
-      className="mx-auto w-full h-full min-h-full flex flex-nowrap items-center justify-between px-2.5 sm:px-6 lg:px-[45px] z-50 relative flex-1 mb-0 overflow-visible pointer-events-auto"
+      className="floating-glass-surface floating-surface--footer mx-auto w-full h-full min-h-full flex flex-nowrap items-center justify-between px-2.5 sm:px-6 lg:px-[45px] z-50 relative flex-1 mb-0 overflow-visible pointer-events-auto"
     >
       <div
         className="w-full h-full relative flex flex-nowrap items-center justify-between gap-1 sm:gap-2 md:gap-0 overflow-visible"

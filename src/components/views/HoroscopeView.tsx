@@ -1224,18 +1224,6 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
             Hồ sơ Nguyễn Hùng Thái
           </h4>
         </div>
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            SoundEngine.playTap();
-            scrollToHoroscopeCard(5, true);
-          }}
-          className="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-colors cursor-pointer shrink-0 shadow-sm"
-          title="Chuyển sang 5. Kiểm Tra Tương Hợp Công Việc"
-        >
-          5. Tương hợp →
-        </button>
       </div>
 
       {/* Lưới 4 sub-card thông tin bản mệnh chuẩn màu sắc & bố cục Bento Studio */}

@@ -878,7 +878,7 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
       }
       className={`sys-bento-studio-card system-card bento-card ${
         isExpanded
-          ? 'sm:col-span-2 sm:row-span-3 lg:col-span-3 lg:row-span-2 ring-2 ring-indigo-500/40 p-4 sm:p-5 justify-start'
+          ? 'col-span-full sm:col-span-2 lg:col-span-4 ring-2 ring-indigo-500/40 p-4 sm:p-5 justify-start'
           : 'h-full min-h-[154px] sm:min-h-[164px] p-3.5 sm:px-4 sm:py-3.5 justify-between'
       } relative ${isDark ? 'text-white' : 'text-slate-900'} cursor-pointer flex flex-col text-left`}
     >
@@ -973,24 +973,6 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
               <ChevronDown className="w-4 h-4 shrink-0" />
             </motion.div>
           </h3>
-          <span
-            className={`sys-category-pill text-[11px] font-bold tracking-wide px-2.5 py-0.5 rounded-full border shrink-0 flex items-center gap-1.5 ${
-              isExpanded
-                ? 'bg-indigo-500/20 text-indigo-200 border-indigo-400/40 shadow-xs'
-                : isDark
-                  ? 'bg-black/25 text-white/90 border-white/15'
-                  : 'bg-white/90 text-slate-700 border-slate-200/90'
-            }`}
-          >
-            {isExpanded ? (
-              <>
-                <Minimize2 className="w-3 h-3 text-indigo-400 animate-pulse shrink-0" />
-                <span>{isEn ? 'Expanded Interactive View' : 'Đang mở rộng tương tác'}</span>
-              </>
-            ) : (
-              sys.category
-            )}
-          </span>
         </div>
 
         {isExpanded && (
@@ -1457,76 +1439,86 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
                 );
               })()}
 
-              {/* 1. 4 CHỈ SỐ KPI TRỌNG TÂM */}
-              {(detailTab === 'all' || detailTab === 'overview') && (
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
-                  <div className={`${subtileBoxCls} rounded-xl p-2.5 flex flex-col gap-0.5`}>
-                    <div className="flex items-center gap-1.5 min-w-0">
+              {/* BENTO RESPONSIVE GRID 3 CARD VIEW CHO CHI TIẾT THẺ HỆ THỐNG BUNG RỘNG */}
+              <div className="system-expanded-bento-3col grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 items-stretch">
+                {/* 1. 4 CHỈ SỐ KPI TRỌNG TÂM (Full width header strip of 4 metrics or 1 card in 3-col) */}
+                {(detailTab === 'all' || detailTab === 'overview') && (
+                  <div className={`${subtileBoxCls} rounded-xl p-3 flex flex-col justify-between gap-2`}>
+                    <div className="flex items-center gap-1.5 pb-1.5 border-b border-current/10">
                       <Activity className="w-3.5 h-3.5 shrink-0" style={{ color: activeAccent }} />
-                      <span
-                        className="text-xs font-bold truncate"
-                        style={{ color: activeAccent }}
-                        title={sys.metrics}
-                      >
-                        {sys.metrics}
+                      <span className="text-xs font-bold" style={{ color: activeAccent }}>
+                        {isEn ? 'Core KPI Metrics' : 'Chỉ số KPI trọng tâm'}
                       </span>
                     </div>
-                    <span className={`text-[10px] truncate ${subtileMutedCls}`}>
-                      {isEn ? 'Core Performance' : 'Hiệu năng cốt lõi'}
-                    </span>
-                  </div>
+                    <div className="grid grid-cols-2 gap-2 flex-1">
+                      <div className={`rounded-lg p-2 border flex flex-col justify-center gap-0.5 ${isDark ? 'bg-black/25 border-white/10' : 'bg-slate-50/90 border-slate-200/80'}`}>
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <Activity className="w-3.5 h-3.5 shrink-0" style={{ color: activeAccent }} />
+                          <span
+                            className="text-xs font-bold truncate"
+                            style={{ color: activeAccent }}
+                            title={sys.metrics}
+                          >
+                            {sys.metrics}
+                          </span>
+                        </div>
+                        <span className={`text-[10px] truncate ${subtileMutedCls}`}>
+                          {isEn ? 'Core Performance' : 'Hiệu năng cốt lõi'}
+                        </span>
+                      </div>
 
-                  <div className={`${subtileBoxCls} rounded-xl p-2.5 flex flex-col gap-0.5`}>
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <Server className="w-3.5 h-3.5 shrink-0" style={{ color: activeAccent }} />
-                      <span
-                        className="text-xs font-bold truncate"
-                        style={{ color: activeAccent }}
-                        title={techSpec.slaCommitment}
-                      >
-                        {techSpec.slaCommitment}
-                      </span>
+                      <div className={`rounded-lg p-2 border flex flex-col justify-center gap-0.5 ${isDark ? 'bg-black/25 border-white/10' : 'bg-slate-50/90 border-slate-200/80'}`}>
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <Server className="w-3.5 h-3.5 shrink-0" style={{ color: activeAccent }} />
+                          <span
+                            className="text-xs font-bold truncate"
+                            style={{ color: activeAccent }}
+                            title={techSpec.slaCommitment}
+                          >
+                            {techSpec.slaCommitment}
+                          </span>
+                        </div>
+                        <span className={`text-[10px] truncate ${subtileMutedCls}`}>
+                          {isEn ? 'SLA Commitment' : 'Cam kết SLA'}
+                        </span>
+                      </div>
+
+                      <div className={`rounded-lg p-2 border flex flex-col justify-center gap-0.5 ${isDark ? 'bg-black/25 border-white/10' : 'bg-slate-50/90 border-slate-200/80'}`}>
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <Users className="w-3.5 h-3.5 shrink-0" style={{ color: activeAccent }} />
+                          <span className="text-xs font-bold truncate" style={{ color: activeAccent }}>
+                            ~{techSpec.baseOnlineUsers}+{' '}
+                            {isEn ? techSpec.onlineRoleLabelEn : techSpec.onlineRoleLabel}
+                          </span>
+                        </div>
+                        <span className={`text-[10px] truncate ${subtileMutedCls}`}>
+                          {isEn ? 'Active Concurrency' : 'Quy mô trực tuyến'}
+                        </span>
+                      </div>
+
+                      <div className={`rounded-lg p-2 border flex flex-col justify-center gap-0.5 ${isDark ? 'bg-black/25 border-white/10' : 'bg-slate-50/90 border-slate-200/80'}`}>
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <ShieldCheck className="w-3.5 h-3.5 shrink-0" style={{ color: activeAccent }} />
+                          <span
+                            className="text-xs font-bold truncate"
+                            style={{ color: activeAccent }}
+                            title={techSpec.isoSecurity}
+                          >
+                            {techSpec.isoSecurity}
+                          </span>
+                        </div>
+                        <span className={`text-[10px] truncate ${subtileMutedCls}`}>
+                          {isEn ? 'Security Compliance' : 'Chuẩn bảo mật'}
+                        </span>
+                      </div>
                     </div>
-                    <span className={`text-[10px] truncate ${subtileMutedCls}`}>
-                      {isEn ? 'SLA Commitment' : 'Cam kết SLA'}
-                    </span>
                   </div>
+                )}
 
-                  <div className={`${subtileBoxCls} rounded-xl p-2.5 flex flex-col gap-0.5`}>
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <Users className="w-3.5 h-3.5 shrink-0" style={{ color: activeAccent }} />
-                      <span className="text-xs font-bold truncate" style={{ color: activeAccent }}>
-                        ~{techSpec.baseOnlineUsers}+{' '}
-                        {isEn ? techSpec.onlineRoleLabelEn : techSpec.onlineRoleLabel}
-                      </span>
-                    </div>
-                    <span className={`text-[10px] truncate ${subtileMutedCls}`}>
-                      {isEn ? 'Active Concurrency' : 'Quy mô trực tuyến'}
-                    </span>
-                  </div>
-
-                  <div className={`${subtileBoxCls} rounded-xl p-2.5 flex flex-col gap-0.5`}>
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <ShieldCheck className="w-3.5 h-3.5 shrink-0" style={{ color: activeAccent }} />
-                      <span
-                        className="text-xs font-bold truncate"
-                        style={{ color: activeAccent }}
-                        title={techSpec.isoSecurity}
-                      >
-                        {techSpec.isoSecurity}
-                      </span>
-                    </div>
-                    <span className={`text-[10px] truncate ${subtileMutedCls}`}>
-                      {isEn ? 'Security Compliance' : 'Chuẩn bảo mật'}
-                    </span>
-                  </div>
-                </div>
-              )}
-
-              {/* 2. TỔNG QUAN PHÂN HỆ + VIDEO / MINH HỌA + WIDGET CHUYÊN BIỆT */}
-              {(detailTab === 'all' || detailTab === 'overview') && (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch">
-                  <div className={`${subtileBoxCls} lg:col-span-7 rounded-xl p-3 flex flex-col justify-between gap-2.5`}>
+                {/* 2. TỔNG QUAN PHÂN HỆ + VIDEO / MINH HỌA + WIDGET CHUYÊN BIỆT */}
+                {(detailTab === 'all' || detailTab === 'overview') && (
+                  <>
+                    <div className={`${subtileBoxCls} rounded-xl p-3 flex flex-col justify-between gap-2.5`}>
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
                       {(sys.videoUrl || designMeta.illustrationSrc || sys.imageUrl) && (
                         <div
@@ -1622,103 +1614,103 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
                     />
                   </div>
 
-                  {/* Hạ tầng kỹ thuật 2x2 ngay bên phải trên Desktop */}
-                  <div className={`${subtileBoxCls} lg:col-span-5 rounded-xl p-3 flex flex-col justify-between gap-2`}>
-                    <div className="flex items-center gap-1.5 pb-1.5 border-b border-current/10">
-                      <Server className="w-3.5 h-3.5 shrink-0" style={{ color: activeAccent }} />
-                      <span className="text-xs font-bold" style={{ color: activeAccent }}>
-                        {isEn ? 'Technical Architecture' : 'Hạ tầng kỹ thuật'}
-                      </span>
+                    {/* Hạ tầng kỹ thuật 2x2 ngay bên phải trên Desktop */}
+                    <div className={`${subtileBoxCls} rounded-xl p-3 flex flex-col justify-between gap-2`}>
+                      <div className="flex items-center gap-1.5 pb-1.5 border-b border-current/10">
+                        <Server className="w-3.5 h-3.5 shrink-0" style={{ color: activeAccent }} />
+                        <span className="text-xs font-bold" style={{ color: activeAccent }}>
+                          {isEn ? 'Technical Architecture' : 'Hạ tầng kỹ thuật'}
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1">
+                        <div className={`rounded-lg p-2 border ${isDark ? 'bg-black/25 border-white/10' : 'bg-slate-50/90 border-slate-200/80'}`}>
+                          <span className={`block text-[10px] font-mono ${subtileMutedCls}`}>
+                            {isEn ? 'Database Stack' : 'Cơ sở dữ liệu (DB)'}
+                          </span>
+                          <span className={`text-xs font-bold break-words ${subtileHeadingCls}`}>
+                            {techSpec.database}
+                          </span>
+                        </div>
+
+                        <div className={`rounded-lg p-2 border ${isDark ? 'bg-black/25 border-white/10' : 'bg-slate-50/90 border-slate-200/80'}`}>
+                          <span className={`block text-[10px] font-mono ${subtileMutedCls}`}>
+                            {isEn ? 'API & Streaming Protocol' : 'Giao thức API kết nối'}
+                          </span>
+                          <span className="text-xs font-bold break-words" style={{ color: activeAccent }}>
+                            {techSpec.apiProtocol}
+                          </span>
+                        </div>
+
+                        <div className={`rounded-lg p-2 border ${isDark ? 'bg-black/25 border-white/10' : 'bg-slate-50/90 border-slate-200/80'}`}>
+                          <span className={`block text-[10px] font-mono ${subtileMutedCls}`}>
+                            {isEn ? 'Service Level & Availability' : 'Cam kết chất lượng (SLA)'}
+                          </span>
+                          <span className={`text-xs font-bold break-words ${isDark ? 'text-emerald-300' : 'text-emerald-700'}`}>
+                            {techSpec.slaCommitment}
+                          </span>
+                        </div>
+
+                        <div className={`rounded-lg p-2 border ${isDark ? 'bg-black/25 border-white/10' : 'bg-slate-50/90 border-slate-200/80'}`}>
+                          <span className={`block text-[10px] font-mono ${subtileMutedCls}`}>
+                            {isEn ? 'Compliance & Encryption' : 'Bảo mật & Tuân thủ ISO'}
+                          </span>
+                          <span className={`text-xs font-bold break-words ${subtileHeadingCls}`}>
+                            {techSpec.isoSecurity}
+                          </span>
+                        </div>
+                      </div>
                     </div>
+                  </>
+                )}
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1">
-                      <div className={`rounded-lg p-2 border ${isDark ? 'bg-black/25 border-white/10' : 'bg-slate-50/90 border-slate-200/80'}`}>
-                        <span className={`block text-[10px] font-mono ${subtileMutedCls}`}>
-                          {isEn ? 'Database Stack' : 'Cơ sở dữ liệu (DB)'}
-                        </span>
-                        <span className={`text-xs font-bold break-words ${subtileHeadingCls}`}>
-                          {techSpec.database}
+                {/* 3. TÍNH NĂNG TRỌNG TÂM & HẠ TẦNG (KHI TAB = ARCH HOẶC ALL) */}
+                {(detailTab === 'all' || detailTab === 'arch') && (
+                  <div className={`${subtileBoxCls} lg:col-span-2 rounded-xl p-3 space-y-2`}>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-current/10">
+                      <div className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" style={{ color: activeAccent }} />
+                        <span className="text-xs font-bold" style={{ color: activeAccent }}>
+                          {isEn ? 'Core Capabilities & Features' : 'Tính năng trọng tâm & Chỉ số vận hành'}
                         </span>
                       </div>
-
-                      <div className={`rounded-lg p-2 border ${isDark ? 'bg-black/25 border-white/10' : 'bg-slate-50/90 border-slate-200/80'}`}>
-                        <span className={`block text-[10px] font-mono ${subtileMutedCls}`}>
-                          {isEn ? 'API & Streaming Protocol' : 'Giao thức API kết nối'}
-                        </span>
-                        <span className="text-xs font-bold break-words" style={{ color: activeAccent }}>
-                          {techSpec.apiProtocol}
-                        </span>
-                      </div>
-
-                      <div className={`rounded-lg p-2 border ${isDark ? 'bg-black/25 border-white/10' : 'bg-slate-50/90 border-slate-200/80'}`}>
-                        <span className={`block text-[10px] font-mono ${subtileMutedCls}`}>
-                          {isEn ? 'Service Level & Availability' : 'Cam kết chất lượng (SLA)'}
-                        </span>
-                        <span className={`text-xs font-bold break-words ${isDark ? 'text-emerald-300' : 'text-emerald-700'}`}>
-                          {techSpec.slaCommitment}
-                        </span>
-                      </div>
-
-                      <div className={`rounded-lg p-2 border ${isDark ? 'bg-black/25 border-white/10' : 'bg-slate-50/90 border-slate-200/80'}`}>
-                        <span className={`block text-[10px] font-mono ${subtileMutedCls}`}>
-                          {isEn ? 'Compliance & Encryption' : 'Bảo mật & Tuân thủ ISO'}
-                        </span>
-                        <span className={`text-xs font-bold break-words ${subtileHeadingCls}`}>
-                          {techSpec.isoSecurity}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* 3. TÍNH NĂNG TRỌNG TÂM & HẠ TẦNG (KHI TAB = ARCH HOẶC ALL) */}
-              {(detailTab === 'all' || detailTab === 'arch') && (
-                <div className={`${subtileBoxCls} rounded-xl p-3 space-y-2`}>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-current/10">
-                    <div className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" style={{ color: activeAccent }} />
-                      <span className="text-xs font-bold" style={{ color: activeAccent }}>
-                        {isEn ? 'Core Capabilities & Features' : 'Tính năng trọng tâm & Chỉ số vận hành'}
-                      </span>
-                    </div>
-                    {sys.metrics && (
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${
-                          isDark
-                            ? 'bg-black/30 text-white border-white/15'
-                            : 'bg-slate-50 text-slate-800 border-slate-200'
-                        }`}
-                      >
-                        {sys.metrics}
-                      </span>
-                    )}
-                  </div>
-
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 m-0 p-0 list-none">
-                    {displayFeatures.map((feat, fIdx) => (
-                      <li
-                        key={fIdx}
-                        className={`rounded-lg p-2 border flex items-start gap-2 text-xs leading-snug ${
-                          isDark ? 'bg-black/25 border-white/10 text-white/92' : 'bg-slate-50/85 border-slate-200/80 text-slate-800'
-                        }`}
-                      >
+                      {sys.metrics && (
                         <span
-                          className="w-4 h-4 rounded-full text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5"
-                          style={{ background: designMeta.gradient }}
+                          className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${
+                            isDark
+                              ? 'bg-black/30 text-white border-white/15'
+                              : 'bg-slate-50 text-slate-800 border-slate-200'
+                          }`}
                         >
-                          {fIdx + 1}
+                          {sys.metrics}
                         </span>
-                        <span className="min-w-0 flex-1">{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+                      )}
+                    </div>
 
-              {/* 4. HỆ THỐNG LIÊN THÔNG & KIẾN TRÚC ESB */}
-              {(detailTab === 'all' || detailTab === 'sync') && (
-                <div className={`${subtileBoxCls} rounded-xl p-3 space-y-2.5`}>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 m-0 p-0 list-none">
+                      {displayFeatures.map((feat, fIdx) => (
+                        <li
+                          key={fIdx}
+                          className={`rounded-lg p-2 border flex items-start gap-2 text-xs leading-snug ${
+                            isDark ? 'bg-black/25 border-white/10 text-white/92' : 'bg-slate-50/85 border-slate-200/80 text-slate-800'
+                          }`}
+                        >
+                          <span
+                            className="w-4 h-4 rounded-full text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5"
+                            style={{ background: designMeta.gradient }}
+                          >
+                            {fIdx + 1}
+                          </span>
+                          <span className="min-w-0 flex-1">{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* 4. HỆ THỐNG LIÊN THÔNG & KIẾN TRÚC ESB */}
+                {(detailTab === 'all' || detailTab === 'sync') && (
+                  <div className={`${subtileBoxCls} rounded-xl p-3 space-y-2.5`}>
                   <div className="flex items-center justify-between gap-2 flex-wrap pb-1.5 border-b border-current/10">
                     <div className="flex items-center gap-1.5">
                       <Network className="w-3.5 h-3.5 shrink-0" style={{ color: activeAccent }} />
@@ -1809,7 +1801,8 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
                     </p>
                   </div>
                 </div>
-              )}
+                )}
+              </div>
             </div>
 
             {/* Footer Action Bar */}

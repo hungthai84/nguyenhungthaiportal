@@ -186,13 +186,7 @@ export const EducationView: React.FC<EducationViewProps> = ({ currentTheme }) =>
   const { isDark: themeIsDark, cardStyle } = useTheme();
   const { language } = useLanguage();
   const isEn = language === 'en';
-  const isDark =
-    themeIsDark ||
-    currentTheme === 'dark-liquid-glass' ||
-    currentTheme === 'cowhide-leather' ||
-    currentTheme === 'walnut-wood' ||
-    currentTheme === 'deep-ocean' ||
-    currentTheme === 'dark-neumorphism-beyond';
+  const isDark = themeIsDark;
 
   const [activeCategory, setActiveCategory] = useState<string>('all');
   // Bộ lọc năm tốt nghiệp Timeline (2005 - 2026)
@@ -354,99 +348,121 @@ export const EducationView: React.FC<EducationViewProps> = ({ currentTheme }) =>
       <div
         id="education-main-wrapper"
         className={cn(
-          'w-full max-w-full min-w-0 h-full max-h-full flex-1 min-h-0 flex flex-col gap-[15px] justify-start overflow-hidden box-border',
+          'relative w-full max-w-full min-w-0 h-full max-h-full flex-1 min-h-0 flex flex-col gap-[15px] justify-start overflow-hidden box-border',
           selectedCourse && 'gap-0'
         )}
       >
-      {selectedCourse ? (() => {
-        const course = selectedCourse;
-        const courseIdx = EDUCATION_COURSES.findIndex((c) => c.id === course.id);
-        const courseColor = getCourseColor(course, courseIdx >= 0 ? courseIdx : 0);
-        return (
-          <EducationBookView
-            course={course}
-            courseColor={courseColor}
-            categoryLabel={getShortCategoryLabel(course.category)}
-            getCourseIcon={getEducationIconByTitle}
-            isEn={isEn}
-            isDark={isDark}
-            getSkillTagIcon={getSkillTagIcon}
-            autoFlipOnMount={autoFlipBookOnOpen}
-            onClose={() => {
-              setAutoFlipBookOnOpen(false);
-              setSelectedCourse(null);
-            }}
-            onNavigateSkillToSwot={handleNavigateSkillToSwot}
-            onOpenVerifyModal={handleOpenVerifyModal}
-            onOpenLightbox={handleOpenLightbox}
-            disableKeyboardNav={isLightboxOpen || Boolean(verifyingCourse)}
-          />
-        );
-      })() : (() => {
-        const shelfVideoFrame = (
-          <figure
-            id="education-wall-video-frame"
-            className="edu-wall-video-frame edu-shelf-standing-frame m-0"
-            aria-label={isEn ? 'Bookshelf study video frame' : 'Khung hình video đặt trên kệ sách trang Học vấn'}
-          >
-            <div className="edu-shelf-frame-3d">
-              <span className="edu-shelf-frame-easel" aria-hidden="true" />
-              <div className="edu-wall-frame-assembly">
-                <div className="edu-wall-frame-outer">
-                  <div className="edu-wall-frame-mat">
-                    <div className="edu-wall-frame-canvas">
-                      <VideoBanner
-                        videoId={educationBannerVideo.videoId}
-                        title={educationBannerVideo.title}
-                        className="w-full h-full"
-                      />
-                      <div className="edu-wall-frame-glass" aria-hidden="true" />
+        {(() => {
+          const shelfVideoFrame = (
+            <figure
+              id="education-wall-video-frame"
+              className="edu-wall-video-frame edu-shelf-standing-frame m-0"
+              aria-label={isEn ? 'Bookshelf study video frame' : 'Khung hình video dựng đứng trên kệ sách trang Học vấn'}
+            >
+              <div className="edu-shelf-frame-3d">
+                <span className="edu-shelf-frame-easel" aria-hidden="true" />
+                <div className="edu-wall-frame-assembly">
+                  <div className="edu-wall-frame-outer">
+                    <div className="edu-wall-frame-mat">
+                      <div className="edu-wall-frame-canvas">
+                        <VideoBanner
+                          videoId={educationBannerVideo.videoId}
+                          title={educationBannerVideo.title}
+                          className="w-full h-full"
+                        />
+                        <div className="edu-wall-frame-glass" aria-hidden="true" />
+                      </div>
                     </div>
+                    <figcaption className="edu-wall-frame-plaque">
+                      {isEn ? 'Academy Gallery' : 'Góc Tri Thức'}
+                    </figcaption>
                   </div>
-                  <figcaption className="edu-wall-frame-plaque">
-                    {isEn ? 'Academy Gallery' : 'Góc Tri Thức'}
-                  </figcaption>
                 </div>
+                <span className="edu-shelf-frame-stand" aria-hidden="true" />
               </div>
-              <span className="edu-shelf-frame-stand" aria-hidden="true" />
-            </div>
-            <span className="edu-shelf-frame-shadow" aria-hidden="true" />
-          </figure>
-        );
+              <span className="edu-shelf-frame-shadow" aria-hidden="true" />
+            </figure>
+          );
 
-        return filteredCourses.length === 0 ? (
-          <div className="flex flex-col gap-[15px] w-full flex-1 min-h-0 items-center justify-center">
-            <div className="theme-muted-surface w-full max-w-md p-6 sm:p-8 rounded-[14px] text-center space-y-2 backdrop-blur-md">
-              <p className="typo-body font-semibold font-play" style={{ color: 'var(--text-primary)' }}>
-                Không tìm thấy chứng chỉ nào khớp với bộ lọc hiện tại.
-              </p>
-              <button
-                type="button"
-                onClick={handleResetFilters}
-                style={{ background: 'var(--bg-button-primary)', color: 'var(--text-button-primary, #FFFFFF)' }}
-                className="px-4 py-1.5 rounded-full typo-button hover:opacity-90 transition cursor-pointer"
-              >
-                Hiển thị tất cả 14 chứng chỉ
-              </button>
+          return filteredCourses.length === 0 ? (
+            <div className="flex flex-col gap-[15px] w-full flex-1 min-h-0 items-center justify-center">
+              <div className="theme-muted-surface w-full max-w-md p-6 sm:p-8 rounded-[14px] text-center space-y-2 backdrop-blur-md">
+                <p className="typo-body font-semibold font-play" style={{ color: 'var(--text-primary)' }}>
+                  Không tìm thấy chứng chỉ nào khớp với bộ lọc hiện tại.
+                </p>
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  style={{ background: 'var(--bg-button-primary)', color: 'var(--text-button-primary, #FFFFFF)' }}
+                  className="px-4 py-1.5 rounded-full typo-button hover:opacity-90 transition cursor-pointer"
+                >
+                  Hiển thị tất cả 14 chứng chỉ
+                </button>
+              </div>
             </div>
-          </div>
-        ) : (
-          <EducationBookshelfView
-            courses={filteredCourses}
-            getCourseColor={getCourseColor}
-            getShortCategoryLabel={getShortCategoryLabel}
-            getCourseIcon={getEducationIconByTitle}
-            isEn={isEn}
-            isDark={isDark}
-            cardStyle={cardStyle}
-            onSelectCourse={(course) => handleOpenDetail(course, { skipSound: true, autoFlip: true })}
-            selectedBookIndex={safeActiveBookIdx}
-            onSelectBookIndex={setActiveBookIdx}
-            hideTopTimeline={true}
-            shelfWallFrame={shelfVideoFrame}
-          />
-        );
-      })()}
+          ) : (
+            <EducationBookshelfView
+              courses={filteredCourses}
+              getCourseColor={getCourseColor}
+              getShortCategoryLabel={getShortCategoryLabel}
+              getCourseIcon={getEducationIconByTitle}
+              isEn={isEn}
+              isDark={isDark}
+              cardStyle={cardStyle}
+              onSelectCourse={(course) => handleOpenDetail(course, { skipSound: true, autoFlip: true })}
+              selectedBookIndex={safeActiveBookIdx}
+              onSelectBookIndex={setActiveBookIdx}
+              hideTopTimeline={true}
+              shelfWallFrame={shelfVideoFrame}
+            />
+          );
+        })()}
+
+        {selectedCourse && (() => {
+          const course = selectedCourse;
+          const courseIdx = EDUCATION_COURSES.findIndex((c) => c.id === course.id);
+          const courseColor = getCourseColor(course, courseIdx >= 0 ? courseIdx : 0);
+          return (
+            <div
+              id="education-book-transparent-overlay"
+              onClick={() => {
+                SoundEngine.playBookClose();
+                setAutoFlipBookOnOpen(false);
+                setSelectedCourse(null);
+              }}
+              style={{
+                background: 'rgba(15, 23, 42, 0.14)',
+                backdropFilter: 'blur(1px)',
+                WebkitBackdropFilter: 'blur(1px)',
+              }}
+              className="absolute inset-0 z-40 flex items-center justify-center p-1 sm:p-2 overflow-hidden animate-in fade-in duration-200"
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="w-full h-full flex items-center justify-center bg-transparent"
+              >
+                <EducationBookView
+                  course={course}
+                  courseColor={courseColor}
+                  categoryLabel={getShortCategoryLabel(course.category)}
+                  getCourseIcon={getEducationIconByTitle}
+                  isEn={isEn}
+                  isDark={isDark}
+                  getSkillTagIcon={getSkillTagIcon}
+                  autoFlipOnMount={autoFlipBookOnOpen}
+                  onClose={() => {
+                    setAutoFlipBookOnOpen(false);
+                    setSelectedCourse(null);
+                  }}
+                  onNavigateSkillToSwot={handleNavigateSkillToSwot}
+                  onOpenVerifyModal={handleOpenVerifyModal}
+                  onOpenLightbox={handleOpenLightbox}
+                  disableKeyboardNav={isLightboxOpen || Boolean(verifyingCourse)}
+                />
+              </div>
+            </div>
+          );
+        })()}
       </div>
       </div>
       </div>

@@ -258,6 +258,7 @@ html[data-card-style="mica-fluent"] :is(
   #app-footer,
   #el-p0-div-98 footer,
   .page-main-card,
+  .floating-glass-surface,
   [data-main-card="true"]:not(#pdf-page-container),
   #home-main-card,
   [id^="home-main-card-"],
@@ -267,14 +268,19 @@ html[data-card-style="mica-fluent"] :is(
   #about-intro-grid-2,
   #contact-main-card,
   [id^="letter-card-"],
-  [id^="horoscope-card-"]
+  [id^="horoscope-card-"],
+  #horoscope-page-container [data-section-card="true"],
+  #horoscope-page-container .bento-card,
+  #horoscope-page-container .glass-card,
+  #horoscope-page-container .sub-card,
+  #horoscope-page-container [data-subcard="true"]
 ) {
-  background: rgba(255, 255, 255, 0.30) !important;
-  background-color: rgba(255, 255, 255, 0.30) !important;
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
-  box-shadow: 0px 4px 7px 2px rgba(0, 0, 0, 0.09) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
+  background: var(--surface-primary-bg, rgba(255, 255, 255, 0.30)) !important;
+  background-color: var(--surface-primary-bg, rgba(255, 255, 255, 0.30)) !important;
+  border: 0.555px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
   color: #1c0708 !important;
 }
 

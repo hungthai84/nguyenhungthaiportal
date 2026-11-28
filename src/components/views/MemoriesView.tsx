@@ -539,7 +539,7 @@ export const MemoriesView: React.FC<MemoriesViewProps> = ({ currentTheme = 'liqu
             ) : (
               <div
                 id="memories-grid"
-                className="w-full columns-1 sm:columns-2 md:columns-3 xl:columns-4 gap-3.5 space-y-3.5 pt-1"
+                className="w-full columns-1 sm:columns-2 lg:columns-4 gap-3.5 space-y-3.5 pt-1"
               >
                 {filteredMemories.map((item, idx) => (
                   <ParallaxMemoryCard

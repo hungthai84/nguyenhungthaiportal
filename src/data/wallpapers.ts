@@ -87,25 +87,40 @@ export const THEME_BACKGROUND_CONFIGS: Record<string, ThemeBackground> = {
     dark:
       'radial-gradient(ellipse 56% 48% at 14% 16%, rgba(139, 92, 246, 0.22) 0%, transparent 56%), radial-gradient(ellipse 54% 48% at 86% 18%, rgba(6, 182, 212, 0.18) 0%, transparent 56%), radial-gradient(ellipse 52% 46% at 78% 84%, rgba(79, 70, 229, 0.18) 0%, transparent 54%), radial-gradient(ellipse 48% 44% at 18% 82%, rgba(16, 185, 129, 0.14) 0%, transparent 52%), linear-gradient(145deg, #090D16 0%, #0D1322 52%, #090D16 100%)',
   },
-  'flat-ui': {
-    light: '#FFFFFF',
-    dark: '#FFFFFF',
-  },
-  'nexus-bento': {
+  'light-glassmorphism': {
     light:
-      'radial-gradient(ellipse 48% 44% at 14% 16%, rgba(139, 92, 246, 0.14) 0%, transparent 62%), radial-gradient(ellipse 46% 42% at 86% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 60%), radial-gradient(ellipse 48% 44% at 72% 86%, rgba(236, 72, 153, 0.11) 0%, transparent 60%), linear-gradient(180deg, #F4F7FB 0%, #EEF3FA 100%)',
+      'radial-gradient(ellipse 62% 54% at 14% 18%, rgba(56, 189, 248, 0.38) 0%, transparent 58%), radial-gradient(ellipse 58% 52% at 86% 20%, rgba(244, 114, 182, 0.30) 0%, transparent 56%), radial-gradient(ellipse 64% 58% at 50% 52%, rgba(167, 139, 250, 0.26) 0%, transparent 62%), linear-gradient(135deg, #F8FAFC 0%, #EEF5FF 48%, #F5F0FF 100%)',
     dark:
-      'radial-gradient(ellipse 48% 44% at 14% 16%, rgba(139, 92, 246, 0.24) 0%, transparent 62%), radial-gradient(ellipse 46% 42% at 86% 20%, rgba(56, 189, 248, 0.20) 0%, transparent 60%), radial-gradient(ellipse 48% 44% at 72% 86%, rgba(236, 72, 153, 0.18) 0%, transparent 60%), linear-gradient(180deg, #090D16 0%, #0B1120 100%)',
+      'radial-gradient(ellipse 62% 56% at 14% 18%, rgba(6, 182, 212, 0.72) 0%, transparent 58%), radial-gradient(ellipse 58% 54% at 86% 20%, rgba(236, 72, 153, 0.68) 0%, transparent 56%), linear-gradient(135deg, #0D102B 0%, #17143D 46%, #131B3A 100%)',
   },
-  'light-nexus-bento': {
+  'light-cowhide-leather': {
     light:
-      'radial-gradient(ellipse 48% 44% at 14% 16%, rgba(139, 92, 246, 0.14) 0%, transparent 62%), radial-gradient(ellipse 46% 42% at 86% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 60%), radial-gradient(ellipse 48% 44% at 72% 86%, rgba(236, 72, 153, 0.11) 0%, transparent 60%), linear-gradient(180deg, #F4F7FB 0%, #EEF3FA 100%)',
+      'radial-gradient(circle at 18% 20%, rgba(245, 196, 120, 0.26) 0%, transparent 54%), radial-gradient(circle at 84% 24%, rgba(217, 119, 6, 0.14) 0%, transparent 52%), linear-gradient(145deg, #FBF5EA 0%, #F4E6CE 52%, #EAD5B5 100%)',
     dark:
-      'radial-gradient(ellipse 48% 44% at 14% 16%, rgba(139, 92, 246, 0.24) 0%, transparent 62%), radial-gradient(ellipse 46% 42% at 86% 20%, rgba(56, 189, 248, 0.20) 0%, transparent 60%), radial-gradient(ellipse 48% 44% at 72% 86%, rgba(236, 72, 153, 0.18) 0%, transparent 60%), linear-gradient(180deg, #090D16 0%, #0B1120 100%)',
+      'radial-gradient(circle at 20% 18%, rgba(217, 119, 6, 0.32) 0%, transparent 54%), linear-gradient(145deg, #3A1F0D 0%, #241206 50%, #4A2912 100%)',
+  },
+  'light-walnut-wood': {
+    light:
+      'radial-gradient(circle at 18% 20%, rgba(217, 155, 78, 0.20) 0%, transparent 52%), radial-gradient(circle at 82% 80%, rgba(168, 122, 82, 0.18) 0%, transparent 54%), linear-gradient(145deg, #FBF7F0 0%, #EFE2D0 52%, #E5D1B8 100%)',
+    dark: walnutWoodWallpaper,
+  },
+  'light-deep-ocean': {
+    light:
+      'radial-gradient(circle at 18% 20%, rgba(115, 191, 255, 0.45) 0%, transparent 55%), radial-gradient(circle at 82% 82%, rgba(55, 129, 252, 0.32) 0%, transparent 60%), linear-gradient(145deg, #CBE9FD 0%, #9BD2FE 52%, #73BFFF 100%)',
+    dark: deepOceanWallpaper,
+  },
+  'dark-neumorphism-soft-ui': {
+    light: '#E0E5EC',
+    dark: '#202633',
   },
   'mica-fluent': {
     light: 'https://assets.codepen.io/4927073/AdobeStock_78589840.jpeg',
     dark: 'https://assets.codepen.io/4927073/AdobeStock_78589840.jpeg',
+  },
+  'dark-mica-fluent': {
+    light: 'https://assets.codepen.io/4927073/AdobeStock_78589840.jpeg',
+    dark:
+      'radial-gradient(circle at 12% 16%, rgba(251, 146, 60, 0.22) 0%, transparent 44%), radial-gradient(circle at 88% 24%, rgba(34, 211, 238, 0.22) 0%, transparent 46%), radial-gradient(circle at 52% 86%, rgba(192, 132, 252, 0.24) 0%, transparent 48%), linear-gradient(145deg, #090D1A 0%, #12162B 48%, #10192D 100%)',
   },
   'iridescent-liquid-glass': {
     light:
@@ -587,44 +602,30 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     createdAt: 1794300000029,
   },
   {
-    id: 'theme-bg-flat-ui',
-    name: '⬜ Nền Trắng Phẳng Flat UI (#FFFFFF)',
-    type: 'css',
-    value: 'background: #FFFFFF;',
-    bg: '#FFFFFF',
-    previewStyle: {
-      background: '#FFFFFF',
-    },
-    isCustom: false,
-    createdAt: 1794300000031,
-  },
-  {
-    id: 'theme-bg-nexus-bento',
-    name: '🌌 Nền Nexus Bento Đêm Tối (#090D16)',
+    id: 'theme-bg-light-glassmorphism',
+    name: '🌤️ Nền Aurora Sáng Glassmorphism',
     type: 'css',
     value:
-      'background: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px) 0 0 / 24px 24px, radial-gradient(ellipse 48% 44% at 14% 16%, rgba(139, 92, 246, 0.24) 0%, transparent 62%), radial-gradient(ellipse 46% 42% at 86% 20%, rgba(56, 189, 248, 0.20) 0%, transparent 60%), radial-gradient(ellipse 48% 44% at 72% 86%, rgba(236, 72, 153, 0.18) 0%, transparent 60%), #090D16;',
-    bg: 'radial-gradient(ellipse 48% 44% at 14% 16%, rgba(139, 92, 246, 0.24) 0%, transparent 62%), radial-gradient(ellipse 46% 42% at 86% 20%, rgba(56, 189, 248, 0.20) 0%, transparent 60%), radial-gradient(ellipse 48% 44% at 72% 86%, rgba(236, 72, 153, 0.18) 0%, transparent 60%), #090D16',
+      'background: radial-gradient(ellipse 62% 54% at 14% 18%, rgba(56, 189, 248, 0.38) 0%, transparent 58%), radial-gradient(ellipse 58% 52% at 86% 20%, rgba(244, 114, 182, 0.30) 0%, transparent 56%), radial-gradient(ellipse 64% 58% at 50% 52%, rgba(167, 139, 250, 0.26) 0%, transparent 62%), linear-gradient(135deg, #F8FAFC 0%, #EEF5FF 48%, #F5F0FF 100%);',
+    bg: 'radial-gradient(ellipse 62% 54% at 14% 18%, rgba(56, 189, 248, 0.38) 0%, transparent 58%), radial-gradient(ellipse 58% 52% at 86% 20%, rgba(244, 114, 182, 0.30) 0%, transparent 56%), linear-gradient(135deg, #F8FAFC 0%, #EEF5FF 48%, #F5F0FF 100%)',
     previewStyle: {
       background:
-        'radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px) 0 0 / 16px 16px, radial-gradient(ellipse 48% 44% at 14% 16%, rgba(139, 92, 246, 0.28) 0%, transparent 62%), radial-gradient(ellipse 46% 42% at 86% 20%, rgba(56, 189, 248, 0.24) 0%, transparent 60%), radial-gradient(ellipse 48% 44% at 72% 86%, rgba(236, 72, 153, 0.22) 0%, transparent 60%), #090D16',
+        'radial-gradient(ellipse 62% 54% at 14% 18%, rgba(56, 189, 248, 0.42) 0%, transparent 58%), radial-gradient(ellipse 58% 52% at 86% 20%, rgba(244, 114, 182, 0.34) 0%, transparent 56%), linear-gradient(135deg, #F8FAFC 0%, #EEF5FF 48%, #F5F0FF 100%)',
     },
     isCustom: false,
-    createdAt: 1794300000032,
+    createdAt: 1794300000034,
   },
   {
-    id: 'theme-bg-light-nexus-bento',
-    name: '☁️ Nền Nexus Bento Sáng (#F4F7FB)',
+    id: 'theme-bg-dark-neumorphism-soft-ui',
+    name: '🌑 Nền Lì Neumorphism Tối (#202633)',
     type: 'css',
-    value:
-      'background: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px) 0 0 / 24px 24px, radial-gradient(ellipse 48% 44% at 14% 16%, rgba(139, 92, 246, 0.14) 0%, transparent 62%), radial-gradient(ellipse 46% 42% at 86% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 60%), radial-gradient(ellipse 48% 44% at 72% 86%, rgba(236, 72, 153, 0.11) 0%, transparent 60%), #F4F7FB;',
-    bg: 'radial-gradient(ellipse 48% 44% at 14% 16%, rgba(139, 92, 246, 0.14) 0%, transparent 62%), radial-gradient(ellipse 46% 42% at 86% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 60%), radial-gradient(ellipse 48% 44% at 72% 86%, rgba(236, 72, 153, 0.11) 0%, transparent 60%), #F4F7FB',
+    value: 'background: #202633;',
+    bg: '#202633',
     previewStyle: {
-      background:
-        'radial-gradient(rgba(15, 23, 42, 0.10) 1px, transparent 1px) 0 0 / 16px 16px, radial-gradient(ellipse 48% 44% at 14% 16%, rgba(139, 92, 246, 0.18) 0%, transparent 62%), radial-gradient(ellipse 46% 42% at 86% 20%, rgba(56, 189, 248, 0.16) 0%, transparent 60%), radial-gradient(ellipse 48% 44% at 72% 86%, rgba(236, 72, 153, 0.14) 0%, transparent 60%), #F4F7FB',
+      background: '#202633',
     },
     isCustom: false,
-    createdAt: 1794300000033,
+    createdAt: 1794300000035,
   },
   {
     id: 'theme-bg-color-flat-soft-ui',

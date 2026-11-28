@@ -1230,7 +1230,7 @@ export const WallpaperView: React.FC<WallpaperViewProps> = ({
           id="wallpaper-cards-grid"
           data-card-layout="responsive-grid"
           data-card-shape="horizontal-rect"
-          className="unified-cards-grid wallpaper-responsive-grid card-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 items-stretch flex-1 w-full min-w-0"
+          className="unified-cards-grid wallpaper-responsive-grid card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch flex-1 w-full min-w-0"
         >
           {filteredWallpapers.map((wp) => (
             <WallpaperGridCard

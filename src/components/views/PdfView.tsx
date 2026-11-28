@@ -183,30 +183,8 @@ const PDF_TOC_SECTIONS = [
 
 export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigateTab }) => {
   const [isExporting, setIsExporting] = useState<boolean>(false);
-  const [isTocOpen, setIsTocOpen] = useState<boolean>(false);
   const [activeSectionId, setActiveSectionId] = useState<string>('cv-section-01-home');
   const containerRef = useRef<HTMLDivElement>(null);
-  const tocMenuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!isTocOpen) return;
-    const handleClickOutside = (event: MouseEvent) => {
-      if (tocMenuRef.current && !tocMenuRef.current.contains(event.target as Node)) {
-        setIsTocOpen(false);
-      }
-    };
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setIsTocOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    window.addEventListener('keydown', handleEscape);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      window.removeEventListener('keydown', handleEscape);
-    };
-  }, [isTocOpen]);
 
   const handlePrintOrExport = (mode: 'print' | 'download') => {
     SoundEngine.playTap();
@@ -362,7 +340,7 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
         {/* Bento Studio glowing ambient orb */}
         <div className="absolute -right-12 -top-12 w-48 h-48 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="banner-header-row relative z-10 flex items-center justify-between gap-3 flex-wrap w-full">
+        <div className="banner-header-row relative z-10 flex items-center justify-between gap-2.5 flex-wrap w-full">
           <div className="card-header-sync flex items-center gap-2.5 min-w-0 text-blue-600 dark:text-sky-400">
             <WebIcon name="file-text" className="w-[22px] h-[22px] shrink-0" />
             <div className="flex flex-col min-w-0">
@@ -375,155 +353,18 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
             </div>
           </div>
 
-          <div className="banner-desktop-controls flex flex-1 items-center justify-between gap-2.5 flex-wrap min-w-0">
-            {/* Mục lục thu gọn thành 1 nút nằm gần Hồ sơ năng lực */}
-            <div ref={tocMenuRef} className="relative inline-block text-left shrink-0 z-30">
-              <button
-                id="pdf-toc-toggle-btn"
-                type="button"
-                onClick={() => {
-                  SoundEngine.playTap();
-                  setIsTocOpen((prev) => !prev);
-                }}
-                aria-expanded={isTocOpen}
-                aria-haspopup="menu"
-                aria-label="Mục lục điều hướng nhanh 9 phần"
-                title="Mục lục 9 phần CV"
-                className="banner-control-pill h-9 inline-flex items-center gap-2 px-3.5 py-0 rounded-full transition-all cursor-pointer typo-button font-play shrink-0 border border-white/10 hover:border-white/20 shadow-xs"
-              >
-                <WebIcon name="list" size={15} className="text-blue-600 dark:text-sky-400 shrink-0" />
-                <span>Mục lục</span>
-                <span className="banner-count-pill px-2 py-0.5 rounded-full typo-badge font-mono">
-                  9
-                </span>
-                <WebIcon
-                  name="chevron-down"
-                  size={14}
-                  className={cn(
-                    'text-blue-600 dark:text-sky-400 transition-transform duration-200 shrink-0',
-                    isTocOpen && 'rotate-180'
-                  )}
-                />
-              </button>
-
-              <AnimatePresence>
-                {isTocOpen && (
-                  <motion.div
-                    id="pdf-toc-dropdown-menu"
-                    role="menu"
-                    aria-label="Mục lục các phần CV"
-                    initial={{ opacity: 0, y: 6, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.96 }}
-                    transition={{ duration: 0.16 }}
-                    className="banner-dropdown-menu dropdown-menu-enter absolute left-0 top-[calc(100%+8px)] w-max min-w-[14rem] max-w-[min(280px,calc(100vw-48px))] rounded-[14px] p-2 z-50 flex flex-col gap-1 shadow-2xl backdrop-blur-md"
-                  >
-                    <div className="px-2.5 py-1 typo-label text-[var(--text-muted)] tracking-wider border-b border-[var(--border-subcard)] mb-1">
-                      Mục lục 9 phần CV
-                    </div>
-                    {PDF_TOC_SECTIONS.map((sec) => {
-                      const isCurrent = activeSectionId === sec.id;
-                      return (
-                        <button
-                          key={sec.id}
-                          type="button"
-                          role="menuitem"
-                          data-selected={isCurrent ? 'true' : 'false'}
-                          onClick={() => {
-                            SoundEngine.playTap();
-                            setActiveSectionId(sec.id);
-                            setIsTocOpen(false);
-                            document.getElementById(sec.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                          }}
-                          className="theme-dropdown-option flex items-center justify-between gap-2 w-full px-3 py-2 rounded-[14px] typo-nav font-play text-left transition-all cursor-pointer"
-                        >
-                          <span className="inline-flex items-center gap-2 min-w-0">
-                            <WebIcon name={sec.icon} size={14} className="shrink-0" />
-                            <span className="truncate">{sec.label}</span>
-                          </span>
-                          {isCurrent && <WebIcon name="check" className="w-3.5 h-3.5 shrink-0" />}
-                        </button>
-                      );
-                    })}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            <div className="flex items-center justify-end gap-2.5 shrink-0 flex-wrap ml-auto">
-              <button
-                type="button"
-                onClick={() => handlePrintOrExport('download')}
-                disabled={isExporting}
-                style={{ background: 'var(--bg-button-primary)', color: 'var(--text-button-primary, #FFFFFF)' }}
-                className="banner-primary-cta inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full typo-button font-bold transition-all duration-200 cursor-pointer disabled:opacity-60 shadow-md hover:scale-[1.02] active:scale-95"
-                title="Tải tệp CV Portfolio dưới dạng PDF"
-              >
-                <WebIcon name="download" size={16} />
-                <span>Tải PDF</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  SoundEngine.playTap();
-                  if (onNavigateTab) {
-                    onNavigateTab(0);
-                  } else {
-                    window.dispatchEvent(new CustomEvent('app:set-slide', { detail: { tabIndex: 0, slide: 0 } }));
-                  }
-                }}
-                className="banner-control-pill inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full typo-button font-bold transition-all duration-200 cursor-pointer shrink-0 border border-white/10 hover:border-white/20 shadow-xs"
-                title="Trở về Trang chủ"
-              >
-                <WebIcon name="arrow-left" size={15} />
-                <span>Trở về</span>
-              </button>
-            </div>
-          </div>
-
-          <CompactBannerMenu
-            id="pdf-compact-menu-btn"
-            label="Điều khiển"
-            ariaLabel="Mục lục và xuất PDF hồ sơ"
-          >
-            {(closeMenu) => (
-              <>
-                <div className="flex flex-col gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      handlePrintOrExport('download');
-                      closeMenu();
-                    }}
-                    disabled={isExporting}
-                    style={{ background: 'var(--bg-button-primary)', color: 'var(--text-button-primary, #FFFFFF)' }}
-                    className="banner-primary-cta h-9 w-full inline-flex items-center justify-center gap-2 px-4 rounded-full typo-button font-bold cursor-pointer disabled:opacity-60"
-                  >
-                    <WebIcon name="download" size={15} />
-                    <span>Tải PDF</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      SoundEngine.playTap();
-                      closeMenu();
-                      if (onNavigateTab) {
-                        onNavigateTab(0);
-                      } else {
-                        window.dispatchEvent(new CustomEvent('app:set-slide', { detail: { tabIndex: 0, slide: 0 } }));
-                      }
-                    }}
-                    className="banner-control-pill h-9 w-full inline-flex items-center justify-center gap-1.5 px-3.5 rounded-full typo-button font-bold cursor-pointer"
-                  >
-                    <WebIcon name="arrow-left" size={15} />
-                    <span>Trở về Trang chủ</span>
-                  </button>
-                </div>
-
-                <div className="flex flex-col gap-1 pt-2 border-t border-[var(--border-subcard)]">
-                  <span className="typo-label text-[var(--text-muted)] px-1">
+          <div className="flex items-center justify-end gap-2 sm:gap-2.5 shrink-0 flex-wrap ml-auto">
+            <CompactBannerMenu
+              id="pdf-compact-menu-btn"
+              label="Mục lục"
+              iconName="list"
+              activeCount={PDF_TOC_SECTIONS.length}
+              alwaysVisible={true}
+              ariaLabel="Mục lục 9 phần CV hồ sơ năng lực"
+            >
+              {(closeMenu) => (
+                <div className="flex flex-col gap-1">
+                  <span className="typo-label text-[var(--text-muted)] px-1 pb-1 border-b border-[var(--border-subcard)]">
                     Mục lục 9 phần CV
                   </span>
                   {PDF_TOC_SECTIONS.map((sec) => {
@@ -550,9 +391,40 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
                     );
                   })}
                 </div>
-              </>
-            )}
-          </CompactBannerMenu>
+              )}
+            </CompactBannerMenu>
+
+            <button
+              id="pdf-download-btn"
+              type="button"
+              onClick={() => handlePrintOrExport('download')}
+              disabled={isExporting}
+              style={{ background: 'var(--bg-button-primary)', color: 'var(--text-button-primary, #FFFFFF)' }}
+              className="banner-primary-cta h-9 inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-0 rounded-full typo-button font-bold transition-all duration-200 cursor-pointer disabled:opacity-60 shadow-md hover:scale-[1.02] active:scale-95 shrink-0 whitespace-nowrap"
+              title="Tải tệp CV Portfolio dưới dạng PDF"
+            >
+              <WebIcon name="download" size={15} />
+              <span>Tải PDF</span>
+            </button>
+
+            <button
+              id="pdf-back-home-btn"
+              type="button"
+              onClick={() => {
+                SoundEngine.playTap();
+                if (onNavigateTab) {
+                  onNavigateTab(0);
+                } else {
+                  window.dispatchEvent(new CustomEvent('app:set-slide', { detail: { tabIndex: 0, slide: 0 } }));
+                }
+              }}
+              className="banner-control-pill h-9 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-0 rounded-full typo-button font-bold transition-all duration-200 cursor-pointer shrink-0 border border-white/10 hover:border-white/20 shadow-xs whitespace-nowrap"
+              title="Trở về Trang chủ"
+            >
+              <WebIcon name="arrow-left" size={15} />
+              <span>Trở về trang chủ</span>
+            </button>
+          </div>
         </div>
       </header>
 

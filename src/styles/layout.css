@@ -152,16 +152,42 @@
   box-sizing: border-box !important;
   display: flex !important;
   align-items: center !important;
-  transition: box-shadow 220ms ease, border-color 220ms ease, background 220ms ease, color 220ms ease !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease !important;
   animation: none !important;
 }
 
-#app-header {
-  border-radius: 0 0 var(--header-radius, 18px) var(--header-radius, 18px) !important;
+/* ========================================================================= */
+/* THREE-LAYER UNIFIED GLASS SURFACE SYSTEM (Header – Main Card – Footer)    */
+/* ========================================================================= */
+.floating-glass-surface {
+  background: var(--surface-primary-bg, var(--glass-background, rgba(20, 24, 38, 0.56)));
+  border: var(--card-border-width, var(--glass-border-width, 0.555px)) solid var(--surface-primary-border, var(--glass-border, rgba(255, 255, 255, 0.16)));
+  backdrop-filter: blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%)));
+  -webkit-backdrop-filter: blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%)));
+  box-shadow: var(--layer-l1-shadow, var(--elevation-primary-surface, var(--shell-surface-shadow, var(--glass-shadow, 0 6px 18px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.18)), var(--glass-inset-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.10)))));
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
 }
 
-#app-footer {
-  border-radius: var(--footer-radius, 18px) var(--footer-radius, 18px) 0 0 !important;
+#app-header,
+.floating-surface--header {
+  border-radius: 0 0 14px 14px !important;
+  overflow: visible;
+}
+
+#education-main-card,
+.floating-surface--main {
+  border-radius: 14px !important;
+  overflow: hidden;
+}
+
+#app-footer,
+.floating-surface--footer {
+  border-radius: 14px 14px 0 0 !important;
+  overflow: visible;
 }
 
 #home-cards-track {
@@ -193,7 +219,7 @@
   padding-left: 0px !important;
   padding-right: 0px !important;
   border-radius: 0px !important;
-  overflow: hidden !important;
+  overflow: visible !important;
   scroll-behavior: smooth;
   transition: none !important;
 }
@@ -1115,9 +1141,14 @@
   }
 }
 
-/* Mặc định ẩn nút gom nhóm thu gọn trên màn hình lớn */
-.banner-compact-menu-anchor {
+/* Mặc định ẩn nút gom nhóm thu gọn trên màn hình lớn (trừ menu Mục lục cố định) */
+.banner-compact-menu-anchor:not([data-always-visible="true"]) {
   display: none !important;
+}
+.banner-compact-menu-anchor[data-always-visible="true"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
 }
 
 /* Khi kích thước thu gọn (<1200px, chiều cao <= 700px hoặc main-card < 960px):
@@ -1529,24 +1560,74 @@
   }
 }
 
-/* 3. Systems Card Grid Responsive Columns (Services & Projects unified in src/styles/cards.css via master tokens) */
-@media (min-width: 640px) and (max-width: 1023px) {
+/* 3. Responsive 4×2 Card Grid System (Desktop >=1200px: 4 cols | Laptop/Tablet 601-1199px: 2 cols | Mobile <=600px: 1 col | Gap: 15px) */
+#services-cards-grid,
+#systems-cards-grid,
+.systems-cards-grid,
+#projects-grid:not([data-view-mode="list"]),
+#education-courses-grid,
+.unified-cards-grid:not([data-view-mode="list"]) {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 15px !important;
+  row-gap: 15px !important;
+  column-gap: 15px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  align-items: stretch !important;
+}
+
+#services-cards-grid > *,
+#systems-cards-grid > *,
+.systems-cards-grid > *,
+#projects-grid:not([data-view-mode="list"]) > *,
+#education-courses-grid > *,
+.unified-cards-grid:not([data-view-mode="list"]) > * {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 601px) and (max-width: 1199px) {
+  #services-cards-grid,
   #systems-cards-grid,
-  .systems-cards-grid {
+  .systems-cards-grid,
+  #projects-grid:not([data-view-mode="list"]),
+  #education-courses-grid,
+  .unified-cards-grid:not([data-view-mode="list"]) {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: var(--space-subcard-gap, 12px) !important;
+    gap: 15px !important;
+    row-gap: 15px !important;
+    column-gap: 15px !important;
   }
 }
 
-/* 4-Column Responsive Bento Grid & Inner Tile Container Queries for Expanded Services */
+@media (max-width: 600px) {
+  #services-cards-grid,
+  #systems-cards-grid,
+  .systems-cards-grid,
+  #projects-grid:not([data-view-mode="list"]),
+  #education-courses-grid,
+  .unified-cards-grid:not([data-view-mode="list"]) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 15px !important;
+    row-gap: 15px !important;
+    column-gap: 15px !important;
+  }
+}
+
+/* 3-Column Responsive Bento Grid & Inner Tile Container Queries for Expanded Services */
 #services-expanded-card .bento-container,
 #services-expanded-card .service-bento-grid {
   display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-flow: dense;
   grid-auto-rows: minmax(min-content, auto);
   align-items: stretch;
-  gap: 16px;
+  gap: 15px;
   width: 100%;
   min-width: 0;
 }
@@ -1578,7 +1659,7 @@
   #services-expanded-card .bento-container,
   #services-expanded-card .service-bento-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 16px !important;
+    gap: 15px !important;
   }
 }
 
@@ -1909,3 +1990,136 @@ html[data-active-page="pdf"] #global-content-viewport,
     gap: 10px !important;
   }
 }
+
+/* ========================================================================= */
+/* 9. HEADER & FOOTER PIN / AUTO-HIDE MODE + EXTERNAL RIGHT PIN ICON BUTTON  */
+/* ========================================================================= */
+#app-header #header-pin-btn-wrapper {
+  position: absolute !important;
+  left: 100% !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  padding-left: 10px !important;
+  margin: 0 !important;
+  z-index: 60 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: auto !important;
+}
+
+#app-header button#header-pin-bars-btn {
+  width: 42px !important;
+  min-width: 42px !important;
+  max-width: 42px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 42px !important;
+}
+
+@media (min-width: 768px) {
+  #website-root[data-bars-pinned="true"] {
+    grid-template-rows: 14px minmax(0, 1fr) 14px !important;
+  }
+
+  #app-header-container[data-pinned="true"],
+  #el-p0-div-98[data-pinned="true"] {
+    height: 14px !important;
+    min-height: 14px !important;
+    max-height: 14px !important;
+    flex: 0 0 14px !important;
+    z-index: 120 !important;
+    overflow: visible !important;
+    transition:
+      height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      min-height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      max-height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      flex-basis 380ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  #website-root[data-bars-pinned="true"] #global-content-viewport:not(:has(#pdf-page-container)) {
+    flex: 1 1 calc(100dvh - 28px) !important;
+    height: calc(100dvh - 28px) !important;
+    max-height: calc(100dvh - 28px) !important;
+    min-height: 0 !important;
+    transition:
+      height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      max-height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      flex-basis 380ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  #app-header-container[data-pinned="true"] #app-header-wrapper {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: var(--shell-bar-h, clamp(68px, 9dvh, 84px)) !important;
+    min-height: 68px !important;
+    max-height: 84px !important;
+    z-index: 120 !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  #app-header-container[data-pinned="true"][data-hovered="false"] #app-header-wrapper {
+    transform: translateY(calc(-100% + 14px)) !important;
+  }
+
+  #app-header-container[data-pinned="true"][data-hovered="true"] #app-header-wrapper {
+    transform: translateY(0) !important;
+  }
+
+  #app-header-container[data-pinned="true"][data-hovered="false"] #app-header > :is(#header-center, #header-pin-btn-wrapper) {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 180ms ease !important;
+  }
+
+  #app-header-container[data-pinned="true"][data-hovered="true"] #app-header > :is(#header-center, #header-pin-btn-wrapper) {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transition: opacity 240ms ease 60ms !important;
+  }
+
+  #el-p0-div-98[data-pinned="true"] #app-footer-wrapper {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: var(--shell-bar-h, clamp(68px, 9dvh, 84px)) !important;
+    min-height: 68px !important;
+    max-height: 84px !important;
+    z-index: 120 !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  #el-p0-div-98[data-pinned="true"][data-hovered="false"] #app-footer-wrapper {
+    transform: translateY(calc(100% - 14px)) !important;
+  }
+
+  #el-p0-div-98[data-pinned="true"][data-hovered="true"] #app-footer-wrapper {
+    transform: translateY(0) !important;
+  }
+
+  #el-p0-div-98[data-pinned="true"][data-hovered="false"] #app-footer > * {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 180ms ease !important;
+  }
+
+  #el-p0-div-98[data-pinned="true"][data-hovered="true"] #app-footer > * {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transition: opacity 240ms ease 60ms !important;
+  }
+}
+

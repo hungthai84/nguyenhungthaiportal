@@ -52,7 +52,7 @@ body {
   }
 }
 
-@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *, [data-theme="dark-liquid-glass"], [data-theme="dark-liquid-glass"] *, [data-theme="cowhide-leather"], [data-theme="cowhide-leather"] *, [data-theme="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"] *, [data-theme="walnut-wood"], [data-theme="walnut-wood"] *, [data-theme="deep-ocean"], [data-theme="deep-ocean"] *, [data-theme="dark-flat-soft-ui"], [data-theme="dark-flat-soft-ui"] *, [data-theme="dark-iridescent-liquid-glass"], [data-theme="dark-iridescent-liquid-glass"] *));
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *, [data-theme="dark-liquid-glass"], [data-theme="dark-liquid-glass"] *, [data-theme="cowhide-leather"], [data-theme="cowhide-leather"] *, [data-theme="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"] *, [data-theme="walnut-wood"], [data-theme="walnut-wood"] *, [data-theme="deep-ocean"], [data-theme="deep-ocean"] *, [data-theme="dark-neumorphism-soft-ui"], [data-theme="dark-neumorphism-soft-ui"] *, [data-theme="dark-flat-soft-ui"], [data-theme="dark-flat-soft-ui"] *, [data-theme="dark-mica-fluent"], [data-theme="dark-mica-fluent"] *, [data-theme="dark-iridescent-liquid-glass"], [data-theme="dark-iridescent-liquid-glass"] *));
 
 @theme {
   --font-play: "Play", sans-serif;
@@ -78,17 +78,20 @@ body {
 @import "./styles/cards.css";
 @import "./styles/themes/liquid-glass.css";
 @import "./styles/themes/glassmorphism.css";
+@import "./styles/themes/light-glassmorphism.css";
 @import "./styles/themes/cowhide-leather.css";
 @import "./styles/themes/dark-cowhide-leather.css";
+@import "./styles/themes/light-cowhide-leather.css";
 @import "./styles/themes/walnut-wood.css";
+@import "./styles/themes/light-walnut-wood.css";
 @import "./styles/themes/deep-ocean.css";
+@import "./styles/themes/light-deep-ocean.css";
 @import "./styles/themes/neumorphism-soft-ui.css";
 @import "./styles/themes/neumorphism-soft-ui-dark.css";
 @import "./styles/themes/frost-ice-neu.css";
 @import "./styles/themes/flat-soft-ui.css";
-@import "./styles/themes/flat-ui.css";
-@import "./styles/themes/nexus-bento.css";
 @import "./styles/themes/mica-fluent.css";
+@import "./styles/themes/dark-mica-fluent.css";
 @import "./styles/themes/iridescent-liquid-glass.css";
 @import "./styles/layers.css";
 @import "./styles/container-system.css";
@@ -3010,7 +3013,7 @@ html:is([data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"], [
 }
 
 /* Default pill icon badges synced per theme family: unselected circle matches title color */
-html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="glassmorphism"]):not([data-card-style="deep-ocean"]):not([data-card-style="frost-ice-neu"]):not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-flat-soft-ui"]):not([data-card-style="color-flat-soft-ui"]):not([data-card-style="flat-ui"]):not([data-card-style="nexus-bento"]):not([data-card-style="light-nexus-bento"]):not(.dark) :is(
+html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="light-walnut-wood"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="glassmorphism"]):not([data-card-style="deep-ocean"]):not([data-card-style="frost-ice-neu"]):not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="dark-flat-soft-ui"]):not([data-card-style="color-flat-soft-ui"]):not([data-card-style="dark-mica-fluent"]):not(.dark) :is(
   #app-header button.nav-pill,
   #app-footer button.nav-pill,
   button.nav-pill,
@@ -3028,7 +3031,7 @@ html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide
   box-shadow: var(--pill-badge-shadow, 0 2px 7px color-mix(in srgb, var(--nav-pill-accent, var(--color-primary, #6D28D9)) 28%, transparent)) !important;
 }
 
-html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="glassmorphism"]):not([data-card-style="deep-ocean"]):not([data-card-style="frost-ice-neu"]):not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-flat-soft-ui"]):not([data-card-style="color-flat-soft-ui"]):not([data-card-style="flat-ui"]):not([data-card-style="nexus-bento"]):not([data-card-style="light-nexus-bento"]):not(.dark) :is(
+html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="light-walnut-wood"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="glassmorphism"]):not([data-card-style="deep-ocean"]):not([data-card-style="frost-ice-neu"]):not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="dark-flat-soft-ui"]):not([data-card-style="color-flat-soft-ui"]):not([data-card-style="dark-mica-fluent"]):not(.dark) :is(
   #app-header button.nav-pill,
   #app-footer button.nav-pill,
   button.nav-pill,
@@ -3043,7 +3046,7 @@ html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide
   stroke: currentColor !important;
 }
 
-html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="glassmorphism"], [data-card-style="deep-ocean"], [data-card-style="dark-flat-soft-ui"], [data-card-style="color-flat-soft-ui"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="frost-ice-neu"]) :is(
+html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="glassmorphism"], [data-card-style="deep-ocean"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="dark-flat-soft-ui"], [data-card-style="color-flat-soft-ui"], [data-card-style="dark-mica-fluent"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="light-walnut-wood"]):not([data-card-style="frost-ice-neu"]) :is(
   #app-header button.nav-pill,
   #app-footer button.nav-pill,
   button.nav-pill,
@@ -3062,7 +3065,7 @@ html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="glassmor
   box-shadow: var(--pill-badge-shadow, 0 3px 8px rgba(2, 6, 23, 0.44)) !important;
 }
 
-html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="glassmorphism"], [data-card-style="deep-ocean"], [data-card-style="dark-flat-soft-ui"], [data-card-style="color-flat-soft-ui"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="frost-ice-neu"]) :is(
+html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="glassmorphism"], [data-card-style="deep-ocean"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="dark-flat-soft-ui"], [data-card-style="color-flat-soft-ui"], [data-card-style="dark-mica-fluent"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="light-walnut-wood"]):not([data-card-style="frost-ice-neu"]) :is(
   #app-header button.nav-pill,
   #app-footer button.nav-pill,
   button.nav-pill,
@@ -8303,43 +8306,11 @@ div#root:nth-of-type(1) > div#website-root:nth-of-type(1) > main#global-content-
   padding-right: 0px !important;
 }
 
-/* AI Assistant: Mobile stack vertical cleanly; Desktop Banner width matches Booking (#contact-hero-banner: 235px >=1024px, 255px >=1280px) with smooth expand */
-@media (max-width: 1023px) {
-  #ai-assistant-hero-banner,
-  #ai-assistant-chat-container {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    flex: none !important;
-  }
-  #ai-assistant-chat-container {
-    flex: 1 1 auto !important;
-  }
-}
-
-@media (min-width: 1024px) {
-  #ai-assistant-hero-banner {
-    width: max(0px, calc(235px - var(--ai-chat-extra-w, 0px))) !important;
-    min-width: 0 !important;
-    max-width: 235px !important;
-    flex: 0 0 max(0px, calc(235px - var(--ai-chat-extra-w, 0px))) !important;
-    overflow: hidden !important;
-  }
-  #ai-assistant-chat-container {
-    width: auto !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    flex: 1 1 0% !important;
-  }
-}
-
-@media (min-width: 1280px) {
-  #ai-assistant-hero-banner {
-    width: max(0px, calc(255px - var(--ai-chat-extra-w, 0px))) !important;
-    min-width: 0 !important;
-    max-width: 255px !important;
-    flex: 0 0 max(0px, calc(255px - var(--ai-chat-extra-w, 0px))) !important;
-  }
+/* AI Assistant top hero banner stretches full width cleanly above the chat stage */
+#ai-assistant-chat-container {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
 }
 
 /* Projects main wrapper: grid dense layout & jitter-free smooth scale transition with center origin */
@@ -8985,74 +8956,71 @@ html.dark[data-card-style] body #services-page-container #services-expanded-card
 /* theo tên của từng giao diện trong 22 giao diện (không còn nút bật/tắt).   */
 /* ========================================================================= */
 
-/* 1. Kính Lỏng Mềm Sáng (Liquid Glass Light) — Quang học trong suốt + phản quang sáng */
+/* 1. Kính Lỏng Mềm Sáng (Liquid Glass Light) — Quang học trong suốt + phản quang sáng đồng nhất 3 lớp */
 html[data-card-style="liquid-glass"] {
   --shell-surface-shadow:
-    0 14px 36px -12px rgba(79, 70, 229, 0.16),
-    0 4px 12px -4px rgba(15, 23, 42, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.88),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.36);
+    0 4px 12px rgba(0, 0, 0, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
-/* 2. Kính Lỏng Mềm Tối (Liquid Glass Dark) — Quang học đêm + viền phản quang tím dịu */
+/* 2. Kính Lỏng Mềm Tối (Liquid Glass Dark) — Quang học đêm + viền phản quang đồng nhất 3 lớp */
 html[data-card-style="dark-liquid-glass"] {
   --shell-surface-shadow:
-    0 18px 44px -12px rgba(2, 6, 23, 0.72),
-    0 0 22px -10px rgba(181, 167, 244, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.20),
-    inset 0 -1px 0 rgba(2, 6, 23, 0.45);
+    0 6px 18px rgba(0, 0, 0, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-/* 5. Iridescent Liquid Glass (Sáng) — Kính lỏng ánh xà cừ viền Chrome cầu vồng */
+/* 5. Iridescent Liquid Glass (Sáng) — Kính lỏng ánh xà cừ viền Chrome cầu vồng đồng nhất 3 lớp */
 html[data-card-style="iridescent-liquid-glass"] {
   --shell-surface-shadow:
-    0 16px 40px -12px rgba(6, 182, 212, 0.22),
-    0 6px 20px -6px rgba(139, 92, 246, 0.16),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
-    inset 0 -1px 0 rgba(56, 189, 248, 0.24),
-    0 0 0 1px rgba(192, 132, 252, 0.18);
+    0 4px 12px rgba(6, 182, 212, 0.14),
+    0 1px 3px rgba(139, 92, 246, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
-/* 6. Iridescent Liquid Glass (Tối) — Kính tối bóng phản xạ cầu vồng */
+/* 6. Iridescent Liquid Glass (Tối) — Kính tối bóng phản xạ cầu vồng đồng nhất 3 lớp */
 html[data-card-style="dark-iridescent-liquid-glass"] {
   --shell-surface-shadow:
-    0 20px 48px -12px rgba(2, 6, 23, 0.80),
-    0 0 26px -8px rgba(34, 211, 238, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    inset 0 -1px 0 rgba(56, 189, 248, 0.24),
-    0 0 0 1px rgba(168, 85, 247, 0.22);
+    0 6px 18px rgba(2, 6, 23, 0.36),
+    0 2px 6px rgba(34, 211, 238, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 /* 7. Da Bò Cổ Điển (Cowhide Leather) — Da nâu thủ công chỉ kem */
-html[data-card-style="cowhide-leather"] {
+html[data-card-style="cowhide-leather"],
+html[data-card-style="light-cowhide-leather"] {
   --shell-surface-shadow:
-    0 16px 36px -10px rgba(20, 10, 4, 0.55),
-    inset 0 2px 4px rgba(255, 224, 184, 0.22),
-    inset 0 -3px 6px rgba(0, 0, 0, 0.50);
+    0 6px 16px -4px rgba(20, 10, 4, 0.36),
+    inset 0 1px 2px rgba(255, 224, 184, 0.20),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.32);
 }
 
 /* 8. Da Bò Tối Màu (Dark Cowhide Leather) — Da nâu sẫm trầm ấm chỉ kem */
 html[data-card-style="dark-cowhide-leather"] {
   --shell-surface-shadow:
-    0 18px 40px -10px rgba(0, 0, 0, 0.68),
-    inset 0 1.5px 3px rgba(255, 232, 200, 0.14),
-    inset 0 -3px 6px rgba(0, 0, 0, 0.68);
+    0 6px 18px -4px rgba(0, 0, 0, 0.48),
+    inset 0 1px 2px rgba(255, 232, 200, 0.14),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.48);
 }
 
 /* 9. Vân Gỗ Óc Chó (Walnut Wood) — Gỗ óc chó khảm đồng hổ phách */
-html[data-card-style="walnut-wood"] {
+html[data-card-style="walnut-wood"],
+html[data-card-style="light-walnut-wood"] {
   --shell-surface-shadow:
-    0 18px 38px -10px rgba(10, 5, 2, 0.64),
-    inset 0 1px 0 rgba(245, 196, 120, 0.24),
-    inset 0 -3px 6px rgba(0, 0, 0, 0.62);
+    0 6px 18px -4px rgba(10, 5, 2, 0.42),
+    inset 0 1px 0 rgba(245, 196, 120, 0.22),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.42);
 }
 
 /* 10. Đại Dương Sâu Thẳm (Deep Ocean) — Xanh biển sâu tỏa ánh sonar */
-html[data-card-style="deep-ocean"] {
+html[data-card-style="deep-ocean"],
+html[data-card-style="light-deep-ocean"] {
   --shell-surface-shadow:
-    0 18px 44px -12px rgba(2, 8, 22, 0.80),
-    0 0 22px -10px rgba(56, 189, 248, 0.26),
-    inset 0 1px 0 rgba(125, 211, 252, 0.22);
+    0 6px 18px rgba(2, 8, 22, 0.34),
+    0 2px 6px rgba(56, 189, 248, 0.14),
+    inset 0 1px 0 rgba(125, 211, 252, 0.18);
 }
 
 /* 13. Băng Tuyết Nổi Khối (Frost Ice Neu Light) — Nổi khối lì đối xứng chuẩn Neumorphism */
@@ -9065,8 +9033,14 @@ html[data-card-style="frost-ice-neu"] {
 /* 13b. Neumorphism Soft UI — Mặt lì #e0e5ec không viền, cặp bóng mềm kép */
 html[data-card-style="neumorphism-soft-ui"] {
   --shell-surface-shadow:
-    -9px -9px 18px var(--neu-shadow-light, rgba(255, 255, 255, 0.85)),
-    9px 9px 18px var(--neu-shadow-dark, rgba(163, 177, 198, 0.6));
+    -8px -8px 16px var(--neu-shadow-light, rgba(255, 255, 255, 0.85)),
+    8px 8px 16px var(--neu-shadow-dark, rgba(163, 177, 198, 0.6));
+}
+
+html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) {
+  --shell-surface-shadow:
+    -8px -8px 16px rgba(55, 66, 85, 0.58),
+    8px 8px 16px rgba(10, 14, 22, 0.72);
 }
 
 /* 14. Giao Diện Phẳng Sáng (Flat Soft UI) — Phẳng tinh khiết, không blur, không shadow */
@@ -9074,34 +9048,33 @@ html[data-card-style="flat-soft-ui"] {
   --shell-surface-shadow: none;
 }
 
-/* 15. Giao Diện Phẳng Tối, Phẳng Màu & Flat UI — Phẳng tuyệt đối, không blur, không shadow */
+/* 15. Giao Diện Phẳng Tối & Phẳng Màu — Phẳng tuyệt đối, không blur, không shadow */
 html[data-card-style="dark-flat-soft-ui"],
-html[data-card-style="color-flat-soft-ui"],
-html[data-card-style="flat-ui"] {
+html[data-card-style="color-flat-soft-ui"] {
   --shell-surface-shadow: none;
 }
 
-/* 16. Mica / Fluent Design — Lớp nền bán trong suốt Windows Fluent */
+/* 16. Mica / Fluent Design — Lớp nền bán trong suốt Windows Fluent đồng nhất 3 lớp */
 html[data-card-style="mica-fluent"] {
   --shell-surface-shadow:
-    0 6px 18px -4px rgba(15, 23, 42, 0.10),
+    0 4px 12px rgba(0, 0, 0, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
-/* 17. Glassmorphism — Kính mờ bán trong suốt, viền trắng 1px, bóng nổi rộng mềm */
-html[data-card-style="glassmorphism"] {
+html[data-card-style="dark-mica-fluent"] {
   --shell-surface-shadow:
-    0 24px 60px -14px rgba(5, 8, 24, 0.44),
-    0 10px 26px -8px rgba(15, 23, 42, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 6px 18px rgba(0, 0, 0, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
 /* ========================================================================= */
 /* HIGH-SPECIFICITY 3-WAY SHELL PARITY (HEADER = CENTER MAIN CARD = FOOTER)  */
 /* ========================================================================= */
 
-/* 1. Giao diện phẳng thuần (Flat Soft UI Sáng/Tối/Màu & Flat UI): đồng bộ phẳng sạch tuyệt đối */
-html:root:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"], [data-card-style="color-flat-soft-ui"], [data-card-style="flat-ui"]) body :is(
+/* 1. Giao diện phẳng thuần (Flat Soft UI Sáng/Tối/Màu): đồng bộ phẳng sạch tuyệt đối */
+html:root:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"], [data-card-style="color-flat-soft-ui"]) body :is(
   #app-header,
   #app-footer,
   .page-main-card,
@@ -9134,7 +9107,7 @@ html:root:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-
   #interface-main-card,
   #memories-main-card
 ):is(*, :hover, :focus-within),
-html:root.dark:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"], [data-card-style="color-flat-soft-ui"], [data-card-style="flat-ui"]) body :is(
+html:root.dark:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"], [data-card-style="color-flat-soft-ui"]) body :is(
   #app-header,
   #app-footer,
   .page-main-card,
@@ -9176,8 +9149,8 @@ html:root.dark:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-
   transform: none !important;
 }
 
-/* 2. Giao diện chất liệu thủ công (Da Bò & Gỗ Óc Chó): không kính mờ, bóng & bề mặt đồng nhất */
-html:root:is([data-card-style="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-card-style="walnut-wood"]) body :is(
+/* 2. Giao diện chất liệu thủ công (Da Bò Sáng/Tối & Gỗ Óc Chó Sáng/Tối): không kính mờ, bóng & bề mặt đồng nhất */
+html:root:is([data-card-style="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-card-style="light-cowhide-leather"], [data-card-style="walnut-wood"], [data-card-style="light-walnut-wood"]) body :is(
   #app-header,
   #app-footer,
   .page-main-card,
@@ -9210,7 +9183,7 @@ html:root:is([data-card-style="cowhide-leather"], [data-card-style="dark-cowhide
   #interface-main-card,
   #memories-main-card
 ):is(*, :hover, :focus-within),
-html:root.dark:is([data-card-style="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-card-style="walnut-wood"]) body :is(
+html:root.dark:is([data-card-style="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-card-style="light-cowhide-leather"], [data-card-style="walnut-wood"], [data-card-style="light-walnut-wood"]) body :is(
   #app-header,
   #app-footer,
   .page-main-card,
@@ -9454,7 +9427,7 @@ html:root.dark[data-card-style="glassmorphism"] body :is(
 }
 
 /* 5. Toàn bộ các giao diện kính lỏng, đại dương, nổi khối kính mờ, xà cừ: đồng nhất tuyệt đối */
-html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-card-style="dark-flat-soft-ui"]):not([data-card-style="color-flat-soft-ui"]):not([data-card-style="flat-ui"]):not([data-card-style="nexus-bento"]):not([data-card-style="light-nexus-bento"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="frost-ice-neu"]):not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="mica-fluent"]):not([data-card-style="glassmorphism"]) body :is(
+html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-card-style="dark-flat-soft-ui"]):not([data-card-style="color-flat-soft-ui"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="light-walnut-wood"]):not([data-card-style="frost-ice-neu"]):not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="mica-fluent"]):not([data-card-style="glassmorphism"]) body :is(
   #app-header,
   #app-footer,
   .page-main-card,
@@ -9487,7 +9460,7 @@ html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-card-
   #interface-main-card,
   #memories-main-card
 ):is(*, :hover, :focus-within),
-html:root.dark[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-card-style="dark-flat-soft-ui"]):not([data-card-style="color-flat-soft-ui"]):not([data-card-style="flat-ui"]):not([data-card-style="nexus-bento"]):not([data-card-style="light-nexus-bento"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="frost-ice-neu"]):not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="mica-fluent"]):not([data-card-style="glassmorphism"]) body :is(
+html:root.dark[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-card-style="dark-flat-soft-ui"]):not([data-card-style="color-flat-soft-ui"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="light-walnut-wood"]):not([data-card-style="frost-ice-neu"]):not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="mica-fluent"]):not([data-card-style="glassmorphism"]) body :is(
   #app-header,
   #app-footer,
   .page-main-card,
@@ -9832,10 +9805,11 @@ html:root[data-card-style] body #skills-languages-grid [id^="skills-language-car
 /* INTERFACE PAGE: SYSTEMS CARD LAYOUT                                       */
 /* ========================================================================= */
 
-/* Match SystemsView 3-col / 2-col / 1-col showcase grid on Interface page (auto mode) */
-#interface-page-container #interface-themes-grid.interface-themes-grid[data-cols="auto"] {
+/* Responsive 4-col desktop / 2-col tablet / 1-col mobile grid on Interface page */
+#interface-page-container #interface-themes-grid.interface-themes-grid[data-cols="auto"],
+#interface-page-container #interface-themes-grid.interface-themes-grid {
   display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   grid-auto-rows: 1fr !important;
   gap: 15px !important;
   align-items: stretch !important;
@@ -9844,14 +9818,16 @@ html:root[data-card-style] body #skills-languages-grid [id^="skills-language-car
   min-width: 0 !important;
 }
 
-@media (max-width: 960px) {
-  #interface-page-container #interface-themes-grid.interface-themes-grid[data-cols="auto"] {
+@media (max-width: 1023px) {
+  #interface-page-container #interface-themes-grid.interface-themes-grid[data-cols="auto"],
+  #interface-page-container #interface-themes-grid.interface-themes-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 
 @media (max-width: 600px) {
-  #interface-page-container #interface-themes-grid.interface-themes-grid[data-cols="auto"] {
+  #interface-page-container #interface-themes-grid.interface-themes-grid[data-cols="auto"],
+  #interface-page-container #interface-themes-grid.interface-themes-grid {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
@@ -9905,9 +9881,23 @@ html:root[data-card-style] body #skills-languages-grid [id^="skills-language-car
 /* ========================================================================= */
 /* HOME PAGE: FULL-BLEED CIRCULAR VIDEO FILL (#home-hero-circle-frame)       */
 /* ========================================================================= */
+html:root body #el-p0-div-96,
+html:root[data-card-style] body #el-p0-div-96 {
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+}
+
+html:root body #home-u270-parallax-stage,
+html:root[data-card-style] body #home-u270-parallax-stage {
+  aspect-ratio: 1 / 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
 html:root body #home-hero-circle-frame,
 html:root[data-card-style] body #home-hero-circle-frame {
-  border-radius: 9999px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
   padding: 0 !important;
 }
 
@@ -9919,10 +9909,11 @@ html:root[data-card-style] body #home-hero-circle-frame .home-circle-video-media
   height: 100% !important;
   min-width: 100% !important;
   min-height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
   padding: 0 !important;
   margin: 0 !important;
   container-type: size !important;
-  border-radius: 9999px !important;
+  border-radius: 50% !important;
   -webkit-clip-path: circle(50% at 50% 50%) !important;
   clip-path: circle(50% at 50% 50%) !important;
   overflow: hidden !important;
@@ -9939,9 +9930,10 @@ html:root[data-card-style] body #home-hero-circle-frame .home-circle-video-media
   min-height: 100% !important;
   max-width: none !important;
   max-height: none !important;
+  aspect-ratio: 1 / 1 !important;
   object-fit: cover !important;
   object-position: 50% 20% !important;
-  border-radius: 9999px !important;
+  border-radius: 50% !important;
   -webkit-clip-path: circle(50% at 50% 50%) !important;
   clip-path: circle(50% at 50% 50%) !important;
   transform: translateZ(0) scale(1.06) !important;
@@ -9977,15 +9969,17 @@ html:root[data-card-style] body #home-hero-circle-frame .home-circle-video-media
 }
 
 /* ========================================================================= */
-/* HEADER & FOOTER STANDARDIZATION: 5PX PADDING + FLAT FOOTER (NO ELEVATION) */
+/* HEADER & FOOTER STANDARDIZATION: 5PX PADDING + UNIFIED 3-LAYER ELEVATION  */
 /* ========================================================================= */
 #app-header,
 #app-footer {
   padding-top: 5px !important;
   padding-bottom: 5px !important;
+  transform: none !important;
+  filter: none !important;
 }
 
-#app-footer,
+#app-header-container,
 #el-p0-div-98 {
   box-shadow: none !important;
   -webkit-box-shadow: none !important;
@@ -10783,6 +10777,154 @@ html #experience-main-card[data-momentum-active="true"],
 html #project-detail-layout[data-momentum-active="true"],
 html #about-intro-card-2-scroll-viewport[data-momentum-active="true"] {
   scroll-behavior: auto !important;
+}
+
+/* ========================================================================= */
+/* FINAL OVERRIDE: HEADER & FOOTER PIN / AUTO-HIDE & EXTERNAL PIN BUTTON     */
+/* ========================================================================= */
+html:root body #app-header #header-pin-btn-wrapper,
+html:root[data-card-style] body #app-header #header-pin-btn-wrapper {
+  position: absolute !important;
+  left: 100% !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  padding-left: 10px !important;
+  margin: 0 !important;
+  z-index: 60 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: auto !important;
+}
+
+html:root body #app-header button#header-pin-bars-btn,
+html:root[data-card-style] body #app-header button#header-pin-bars-btn {
+  width: 42px !important;
+  min-width: 42px !important;
+  max-width: 42px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 42px !important;
+}
+
+@media (min-width: 768px) {
+  html:root body #website-root[data-bars-pinned="true"],
+  html:root[data-card-style] body #website-root[data-bars-pinned="true"] {
+    grid-template-rows: 14px minmax(0, 1fr) 14px !important;
+  }
+
+  html:root body #app-header-container[data-pinned="true"],
+  html:root[data-card-style] body #app-header-container[data-pinned="true"],
+  html:root body #el-p0-div-98[data-pinned="true"],
+  html:root[data-card-style] body #el-p0-div-98[data-pinned="true"] {
+    height: 14px !important;
+    min-height: 14px !important;
+    max-height: 14px !important;
+    flex: 0 0 14px !important;
+    z-index: 120 !important;
+    overflow: visible !important;
+    transition:
+      height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      min-height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      max-height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      flex-basis 380ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  html:root body #website-root[data-bars-pinned="true"] #global-content-viewport:not(:has(#pdf-page-container)),
+  html:root[data-card-style] body #website-root[data-bars-pinned="true"] #global-content-viewport:not(:has(#pdf-page-container)) {
+    flex: 1 1 calc(100dvh - 28px) !important;
+    height: calc(100dvh - 28px) !important;
+    max-height: calc(100dvh - 28px) !important;
+    min-height: 0 !important;
+    transition:
+      height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      max-height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      flex-basis 380ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  html:root body #app-header-container[data-pinned="true"] #app-header-wrapper,
+  html:root[data-card-style] body #app-header-container[data-pinned="true"] #app-header-wrapper {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: var(--shell-bar-h, clamp(68px, 9dvh, 84px)) !important;
+    min-height: 68px !important;
+    max-height: 84px !important;
+    z-index: 120 !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  html:root body #app-header-container[data-pinned="true"][data-hovered="false"] #app-header-wrapper,
+  html:root[data-card-style] body #app-header-container[data-pinned="true"][data-hovered="false"] #app-header-wrapper {
+    transform: translateY(calc(-100% + 14px)) !important;
+  }
+
+  html:root body #app-header-container[data-pinned="true"][data-hovered="true"] #app-header-wrapper,
+  html:root[data-card-style] body #app-header-container[data-pinned="true"][data-hovered="true"] #app-header-wrapper {
+    transform: translateY(0) !important;
+  }
+
+  html:root body #app-header-container[data-pinned="true"][data-hovered="false"] #app-header > :is(#header-center, #header-pin-btn-wrapper),
+  html:root[data-card-style] body #app-header-container[data-pinned="true"][data-hovered="false"] #app-header > :is(#header-center, #header-pin-btn-wrapper) {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 180ms ease !important;
+  }
+
+  html:root body #app-header-container[data-pinned="true"][data-hovered="true"] #app-header > :is(#header-center, #header-pin-btn-wrapper),
+  html:root[data-card-style] body #app-header-container[data-pinned="true"][data-hovered="true"] #app-header > :is(#header-center, #header-pin-btn-wrapper) {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transition: opacity 240ms ease 60ms !important;
+  }
+
+  html:root body #el-p0-div-98[data-pinned="true"] #app-footer-wrapper,
+  html:root[data-card-style] body #el-p0-div-98[data-pinned="true"] #app-footer-wrapper {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: var(--shell-bar-h, clamp(68px, 9dvh, 84px)) !important;
+    min-height: 68px !important;
+    max-height: 84px !important;
+    z-index: 120 !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  html:root body #el-p0-div-98[data-pinned="true"][data-hovered="false"] #app-footer-wrapper,
+  html:root[data-card-style] body #el-p0-div-98[data-pinned="true"][data-hovered="false"] #app-footer-wrapper {
+    transform: translateY(calc(100% - 14px)) !important;
+  }
+
+  html:root body #el-p0-div-98[data-pinned="true"][data-hovered="true"] #app-footer-wrapper,
+  html:root[data-card-style] body #el-p0-div-98[data-pinned="true"][data-hovered="true"] #app-footer-wrapper {
+    transform: translateY(0) !important;
+  }
+
+  html:root body #el-p0-div-98[data-pinned="true"][data-hovered="false"] #app-footer > *,
+  html:root[data-card-style] body #el-p0-div-98[data-pinned="true"][data-hovered="false"] #app-footer > * {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 180ms ease !important;
+  }
+
+  html:root body #el-p0-div-98[data-pinned="true"][data-hovered="true"] #app-footer > *,
+  html:root[data-card-style] body #el-p0-div-98[data-pinned="true"][data-hovered="true"] #app-footer > * {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transition: opacity 240ms ease 60ms !important;
+  }
 }
 
 /* End of index.css */

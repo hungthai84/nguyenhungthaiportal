@@ -94,6 +94,8 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
         effectiveStyle === 'dark-neumorphism-beyond' ||
         effectiveStyle === 'dark-frost-ice-neu' ||
         effectiveStyle === 'dark-flat-soft-ui' ||
+        effectiveStyle === 'dark-mica-fluent' ||
+        effectiveStyle === 'dark-neumorphism-soft-ui' ||
         effectiveStyle === 'dark-luxury' ||
         effectiveStyle === 'dark-neon-glass' ||
         effectiveStyle === 'neumorphism-soft-ui-dark';

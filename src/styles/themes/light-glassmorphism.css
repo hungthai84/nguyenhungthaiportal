@@ -1,0 +1,439 @@
+/* ==========================================================================
+   LIGHT GLASSMORPHISM THEME (light-glassmorphism)
+   Bright frosted glass panels with soft pastel aurora bleed-through:
+   - Translucent milky glass: rgba(255, 255, 255, 0.56)
+   - Backdrop blur: blur(16px) saturate(145%)
+   - Luminous 1px crystal edge border: rgba(255, 255, 255, 0.82)
+   - Crisp WCAG dark ink typography: #0F172A / #334155
+   ========================================================================== */
+
+.card-light-glassmorphism {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-card, 18px);
+  box-shadow:
+    0 16px 38px -10px rgba(79, 70, 229, 0.14),
+    0 6px 16px -4px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 220ms ease;
+}
+
+.card-light-glassmorphism:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 24px 48px -12px rgba(79, 70, 229, 0.20),
+    0 10px 22px -6px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+[data-theme="light-glassmorphism"],
+html[data-card-style="light-glassmorphism"],
+html[data-theme-mode="light"][data-card-style="light-glassmorphism"] {
+  color-scheme: light;
+
+  --lgm-surface-l1: rgba(255, 255, 255, 0.54);
+  --lgm-surface-l2: rgba(255, 255, 255, 0.62);
+  --lgm-surface-l2-hover: rgba(255, 255, 255, 0.78);
+  --lgm-surface-l3: rgba(255, 255, 255, 0.48);
+  --lgm-surface-l3-hover: rgba(255, 255, 255, 0.68);
+  --lgm-surface-control: rgba(255, 255, 255, 0.66);
+  --lgm-surface-control-hover: rgba(255, 255, 255, 0.88);
+  --lgm-surface-input: rgba(255, 255, 255, 0.78);
+  --lgm-surface-popup: rgba(255, 255, 255, 0.92);
+  --lgm-border: rgba(255, 255, 255, 0.84);
+  --lgm-border-strong: rgba(2, 132, 199, 0.34);
+  --lgm-blur: 16px;
+  --lgm-shadow-l1:
+    0 20px 48px -12px rgba(59, 130, 246, 0.14),
+    0 8px 20px -6px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --lgm-shadow-l2:
+    0 14px 34px -10px rgba(79, 70, 229, 0.12),
+    0 6px 16px -6px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --lgm-shadow-l2-hover:
+    0 22px 46px -10px rgba(79, 70, 229, 0.18),
+    0 10px 22px -6px rgba(15, 23, 42, 0.10);
+  --lgm-shadow-l3:
+    0 8px 22px -6px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --lgm-shadow-popup:
+    0 24px 56px -12px rgba(15, 23, 42, 0.18),
+    0 8px 22px -6px rgba(79, 70, 229, 0.12);
+
+  /* Sunlit Pastel Aurora Backdrop */
+  --app-bg-base: #eff6ff;
+  --app-bg-gradient:
+    radial-gradient(ellipse 62% 54% at 14% 18%, rgba(56, 189, 248, 0.38) 0%, transparent 58%),
+    radial-gradient(ellipse 58% 52% at 86% 20%, rgba(244, 114, 182, 0.30) 0%, transparent 56%),
+    radial-gradient(ellipse 64% 58% at 50% 52%, rgba(167, 139, 250, 0.26) 0%, transparent 62%),
+    radial-gradient(ellipse 56% 50% at 82% 84%, rgba(251, 146, 60, 0.22) 0%, transparent 56%),
+    radial-gradient(ellipse 58% 54% at 18% 84%, rgba(52, 211, 153, 0.24) 0%, transparent 58%),
+    linear-gradient(135deg, #f8fafc 0%, #eef5ff 48%, #f5f0ff 100%);
+  --ambient-base-bg: var(--app-bg-gradient);
+  --ambient-wallpaper-opacity: 0.96;
+  --ambient-depth-vignette: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(226, 232, 240, 0.18) 100%);
+  --app-bg-depth-veil: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(226, 232, 240, 0.18) 100%);
+
+  /* High-Contrast Ink & Color Tokens */
+  --color-bg: #f1f5f9;
+  --color-bg-soft: rgba(255, 255, 255, 0.56);
+  --color-surface: rgba(255, 255, 255, 0.62);
+  --color-surface-elevated: rgba(255, 255, 255, 0.78);
+
+  --color-heading: #0f172a;
+  --color-text: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-muted: #475569;
+  --color-text-inverse: #ffffff;
+
+  --color-primary: #0284c7;
+  --color-secondary: #6366f1;
+  --color-tertiary: #db2777;
+  --color-accent: #0284c7;
+  --color-focus-ring: #0284c7;
+
+  --text-primary: #0f172a;
+  --text-heading: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-link: #0369a1;
+  --text-accent: #0284c7;
+  --text-input: #0f172a;
+  --text-placeholder: #64748b;
+  --text-on-dark: #ffffff;
+  --text-button-primary: #ffffff;
+  --text-button-secondary: #0f172a;
+  --text-badge: #0f172a;
+  --text-highlight: #4f46e5;
+  --text-header-title: #0f172a;
+  --text-header-sub: #334155;
+  --text-nav-default: #0f172a;
+  --text-nav-active: #ffffff;
+  --text-nav-arrow: #0f172a;
+  --text-banner-pill: #0f172a;
+  --text-banner-input: #0f172a;
+  --text-banner-placeholder: #64748b;
+  --pillar-heading: #0f172a;
+  --pillar-body: #334155;
+  --pillar-progress-track: rgba(15, 23, 42, 0.12);
+
+  --bg-main: var(--lgm-surface-l1);
+  --bg-header: var(--lgm-surface-l1);
+  --bg-footer: var(--lgm-surface-l1);
+  --bg-card: var(--lgm-surface-l2);
+  --bg-card-hover: var(--lgm-surface-l2-hover);
+  --bg-subcard: var(--lgm-surface-l3);
+  --bg-subcard-hover: var(--lgm-surface-l3-hover);
+  --bg-nested: var(--lgm-surface-l3);
+  --bg-nested-card: var(--lgm-surface-l3);
+  --bg-modal: var(--lgm-surface-popup);
+  --bg-popup: var(--lgm-surface-popup);
+  --bg-dropdown: var(--lgm-surface-popup);
+  --bg-tooltip: rgba(15, 23, 42, 0.94);
+  --bg-input: var(--lgm-surface-input);
+  --bg-table: rgba(255, 255, 255, 0.72);
+  --bg-table-head: rgba(226, 232, 240, 0.65);
+  --bg-banner: var(--lgm-surface-l2);
+
+  --bg-nav-button-opaque: rgba(255, 255, 255, 0.92);
+  --bg-nav-pill: var(--lgm-surface-control);
+  --bg-nav-pill-hover: var(--lgm-surface-control-hover);
+  --bg-nav-arrow: var(--lgm-surface-control);
+  --border-nav-arrow: rgba(15, 23, 42, 0.12);
+  --bg-button-primary: linear-gradient(135deg, #0284c7 0%, #4f46e5 55%, #db2777 100%);
+  --bg-button-secondary: var(--lgm-surface-control);
+  --bg-button-hover: var(--lgm-surface-control-hover);
+  --bg-badge: rgba(255, 255, 255, 0.72);
+  --bg-highlight: rgba(2, 132, 199, 0.14);
+  --bg-banner-pill: var(--lgm-surface-control);
+  --border-banner-pill: rgba(15, 23, 42, 0.12);
+  --bg-banner-cta: linear-gradient(135deg, #0284c7 0%, #4f46e5 55%, #db2777 100%);
+  --text-banner-cta: #ffffff;
+  --bg-banner-input: var(--lgm-surface-input);
+  --border-banner-input: rgba(15, 23, 42, 0.14);
+  --bg-nested-badge: rgba(255, 255, 255, 0.76);
+
+  --card-border-width: 1px;
+  --color-border: rgba(255, 255, 255, 0.82);
+  --color-border-soft: rgba(15, 23, 42, 0.10);
+  --border-color: rgba(255, 255, 255, 0.82);
+  --border-card: rgba(255, 255, 255, 0.82);
+  --border-subcard: rgba(15, 23, 42, 0.10);
+  --border-nested-badge: rgba(15, 23, 42, 0.12);
+  --border-modal: rgba(255, 255, 255, 0.90);
+  --border-input: rgba(15, 23, 42, 0.16);
+  --border-popup: rgba(255, 255, 255, 0.90);
+
+  --bg-blur: 16px;
+  --glass-blur: 16px;
+  --glass-card-blur: 16px;
+  --blur-subcard: 16px;
+  --blur-nav-pill: 16px;
+  --blur-modal: 22px;
+  --glass-saturate: 145%;
+  --glass-card-saturate: 145%;
+  --lg-clear-backdrop: blur(16px) saturate(145%);
+
+  --shadow-card: var(--lgm-shadow-l2);
+  --shadow-card-hover: var(--lgm-shadow-l2-hover);
+  --shadow-subcard: var(--lgm-shadow-l3);
+  --shadow-subcard-hover: var(--lgm-shadow-l2);
+  --shadow-nav-pill: 0 6px 16px -4px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-button: 0 10px 24px -6px rgba(79, 70, 229, 0.34);
+  --shadow-popup: var(--lgm-shadow-popup);
+
+  --surface-primary-bg: var(--lgm-surface-l1);
+  --surface-primary-border: var(--lgm-border);
+  --surface-primary-shadow: var(--lgm-shadow-l1);
+  --surface-primary-blur: 16px;
+  --surface-primary-saturate: 145%;
+  --surface-header-shadow: var(--lgm-shadow-l1);
+  --surface-footer-shadow: var(--lgm-shadow-l1);
+  --shadow-header: var(--lgm-shadow-l1);
+  --shadow-main-card: var(--lgm-shadow-l1);
+  --shadow-footer: var(--lgm-shadow-l1);
+  --shell-surface-shadow: var(--lgm-shadow-l1);
+  --elevation-primary-surface: var(--lgm-shadow-l1);
+
+  --surface-secondary-bg: var(--lgm-surface-l2);
+  --surface-secondary-border: var(--lgm-border);
+  --surface-secondary-shadow: var(--lgm-shadow-l2);
+  --surface-secondary-blur: 16px;
+  --surface-secondary-saturate: 145%;
+
+  --surface-tertiary-bg: var(--lgm-surface-l3);
+  --surface-tertiary-border: rgba(15, 23, 42, 0.10);
+  --surface-tertiary-shadow: var(--lgm-shadow-l3);
+  --surface-tertiary-blur: 16px;
+  --surface-tertiary-saturate: 145%;
+
+  --surface-nested-bg: var(--lgm-surface-l3);
+  --surface-nested-border: rgba(15, 23, 42, 0.10);
+  --surface-nested-shadow: var(--lgm-shadow-l3);
+  --surface-nested-blur: 16px;
+  --surface-nested-saturate: 145%;
+
+  --surface-interactive-bg: var(--lgm-surface-control);
+  --surface-interactive-hover: var(--lgm-surface-control-hover);
+  --surface-interactive-active: var(--bg-button-primary);
+  --surface-interactive-border: rgba(15, 23, 42, 0.12);
+  --surface-interactive-shadow: var(--shadow-nav-pill);
+  --surface-interactive-blur: 16px;
+
+  --radius-main: 18px;
+  --radius-primary-surface: var(--radius-main, 18px);
+  --radius-header: var(--radius-primary-surface);
+  --radius-footer: var(--radius-primary-surface);
+  --radius-card: 16px;
+  --radius-subcard: 14px;
+  --radius-banner: 16px;
+  --radius-modal: 18px;
+  --radius-popup: 16px;
+  --radius-widget: 16px;
+  --radius-input: 12px;
+  --radius-button: 9999px;
+  --radius-pill: 9999px;
+  --radius-badge: 9999px;
+}
+
+/* Level 1: Shell & Main Containers */
+html:root[data-card-style="light-glassmorphism"] body :is(
+  #app-header,
+  #app-footer,
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  #home-main-card-1,
+  [id^="home-main-card-"],
+  .home-screen-main-card,
+  #letter-main-card,
+  #about-main-card,
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #experience-main-card,
+  #education-main-card,
+  #skills-main-card,
+  #service-main-card,
+  #services-main-card,
+  #systems-main-card,
+  #projects-main-card,
+  #interview-main-card,
+  #horoscope-card-1,
+  #horoscope-cards-track > .page-main-card,
+  #horoscope-cards-track > [data-main-card="true"],
+  #horoscope-cards-track > [id^="horoscope-card-"],
+  #contact-main-card,
+  #ai-assistant-main-card,
+  #wallpaper-main-card,
+  #interface-main-card,
+  #memories-main-card
+):not(#pdf-page-container) {
+  background: var(--lgm-surface-l1, rgba(255, 255, 255, 0.54)) !important;
+  background-color: var(--lgm-surface-l1, rgba(255, 255, 255, 0.54)) !important;
+  background-image: none !important;
+  backdrop-filter: blur(var(--lgm-blur, 16px)) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(var(--lgm-blur, 16px)) saturate(145%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.84) !important;
+  box-shadow: var(--lgm-shadow-l1) !important;
+  color: #0f172a !important;
+}
+
+html:root[data-card-style="light-glassmorphism"] body #home-u270-parallax-stage {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Level 2: Content Cards & Bento Cards */
+html:root[data-card-style="light-glassmorphism"] body :is(
+  [data-section-card="true"],
+  .home-hero-card,
+  #home-intro-card,
+  #home-stats-card,
+  #home-capabilities-card,
+  #home-achievements-card,
+  .bento-card,
+  .bento-studio-card,
+  .banner-card,
+  .hero-banner,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .swot-quadrant-card,
+  .exp-bento-surface-card,
+  .exp-studio-card,
+  .education-course-card,
+  .sys-bento-studio-card,
+  .horoscope-bento-studio-card,
+  .service-bento-tile,
+  #letter-page-container #pageContainer.nht-letter-sheet,
+  #letter-page-container #letter-profile-capability-card,
+  #letter-page-container [data-letter-card],
+  #about-page-container .bento-card,
+  #services-page-container #services-expanded-card,
+  #services-page-container #services-expanded-card .bento-item,
+  #experience-main-card #experience-bento-grid .exp-studio-card
+):not(.page-main-card):not([data-main-card="true"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(#footer-theme-popup):not(#footer-lang-popup):not(.education-book-paper):not(.company-logo-surface):not(#contact-calendar-viewport):not(#pdf-page-container):not(#pdf-page-container *):not([data-bento-styled="true"]) {
+  background: var(--lgm-surface-l2, rgba(255, 255, 255, 0.62)) !important;
+  background-color: var(--lgm-surface-l2, rgba(255, 255, 255, 0.62)) !important;
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.48) 100%
+  ) !important;
+  backdrop-filter: blur(var(--lgm-blur, 16px)) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(var(--lgm-blur, 16px)) saturate(145%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.86) !important;
+  border-radius: var(--radius-card, 16px) !important;
+  box-shadow: var(--lgm-shadow-l2) !important;
+  color: #0f172a !important;
+}
+
+/* Level 3: Subcards & Nested Tiles */
+html:root[data-card-style="light-glassmorphism"] body :is(
+  [data-subcard="true"],
+  .sub-card,
+  .skill-swot-subcard,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .education-subcard,
+  .project-detail-subcard,
+  #experience-job-detail-card,
+  .about-stack-card,
+  .about-tab-info-chip,
+  #about-page-container #about-box-tabs-shell [role="tabpanel"],
+  #services-page-container #services-expanded-card .bento-item .service-bento-subtile,
+  #experience-main-card #experience-bento-grid .exp-studio-card .exp-studio-subtile,
+  #systems-page-container #systems-cards-grid .sys-bento-studio-card .sys-category-pill
+):not(.company-logo-surface):not(#contact-calendar-viewport):not(.education-book-paper):not(#pdf-page-container):not(#pdf-page-container *) {
+  background: var(--lgm-surface-l3, rgba(255, 255, 255, 0.54)) !important;
+  background-color: var(--lgm-surface-l3, rgba(255, 255, 255, 0.54)) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.80) !important;
+  box-shadow: var(--lgm-shadow-l3) !important;
+  color: #0f172a !important;
+}
+
+/* Typography & Banner Readability */
+html:root[data-card-style="light-glassmorphism"] body :is(.hero-banner, .banner-card, [id$="-hero-banner"]) .project-detail-banner-scrim {
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.72) 0%, rgba(241, 245, 249, 0.56) 100%) !important;
+  opacity: 1 !important;
+}
+
+html:root[data-card-style="light-glassmorphism"] body :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill,
+  button.nav-pill,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-ai-btn,
+  #footer-theme-mode-btn,
+  .radial-contact-pill,
+  .banner-control-pill
+):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]) {
+  background: rgba(255, 255, 255, 0.68) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: var(--shadow-nav-pill) !important;
+  color: #0f172a !important;
+}
+
+html:root[data-card-style="light-glassmorphism"] body :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill,
+  button.nav-pill,
+  .radial-contact-pill
+):is([aria-current="page"], [data-active="true"]) {
+  background: var(--bg-button-primary) !important;
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  color: #ffffff !important;
+}
+
+html:root[data-card-style="light-glassmorphism"] body :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select,
+  .theme-input
+) {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+}
+
+html:root[data-card-style="light-glassmorphism"] body :is(
+  [role="dialog"],
+  .theme-modal-card,
+  .theme-popup,
+  .banner-dropdown-menu,
+  [role="listbox"],
+  #footer-theme-popup,
+  #footer-lang-popup
+) {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(22px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(145%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.94) !important;
+  box-shadow: var(--lgm-shadow-popup) !important;
+  color: #0f172a !important;
+}

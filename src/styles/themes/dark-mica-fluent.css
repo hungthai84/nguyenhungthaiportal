@@ -1,0 +1,337 @@
+/* ========================================================================= */
+/* THEME SYSTEM: DARK FROSTED MICA FLUENT (KÍNH MỜ PHÂN LỚP TỐI)            */
+/* Obsidian translucent Mica layers (blur 20px) + 10/14-Hue Night Spectrum   */
+/* ========================================================================= */
+
+.card-dark-mica-fluent {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(20, 24, 38, 0.58);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  backdrop-filter: blur(20px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.5rem;
+  box-shadow: 0 14px 32px rgba(2, 6, 23, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card-dark-mica-fluent:hover {
+  transform: translateY(-4px);
+  border-color: rgba(244, 114, 182, 0.38);
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.68), 0 0 20px rgba(139, 92, 246, 0.20);
+}
+
+html[data-card-style="dark-mica-fluent"],
+html[data-card-style="dark-mica-fluent"] body,
+html[data-theme="dark-mica-fluent"] {
+  color-scheme: dark;
+
+  --mica-c1: #FB923C;
+  --mica-c2: #FBBF24;
+  --mica-c3: #FDE047;
+  --mica-c4: #A3E635;
+  --mica-c5: #34D399;
+  --mica-c6: #22D3EE;
+  --mica-c7: #60A5FA;
+  --mica-c8: #C084FC;
+  --mica-c9: #F472B6;
+  --mica-c10: #FB7185;
+
+  --color-bg: #0b0f1d;
+  --color-bg-soft: #14192d;
+  --color-surface: rgba(24, 28, 46, 0.56);
+  --color-surface-elevated: rgba(32, 38, 62, 0.68);
+
+  --color-heading: #f8fafc;
+  --color-text: #f1f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-text-inverse: #090d16;
+
+  --color-primary: #f472b6;
+  --color-secondary: #60a5fa;
+  --color-tertiary: #22d3ee;
+  --color-accent: #c084fc;
+  --color-focus-ring: #60a5fa;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-heading: #ffffff;
+  --text-link: #60a5fa;
+  --text-accent: #f472b6;
+  --text-input: #f8fafc;
+  --text-placeholder: #94a3b8;
+  --text-on-dark: #ffffff;
+  --text-button-primary: #ffffff;
+  --text-button-secondary: #f8fafc;
+  --text-badge: #f8fafc;
+  --text-highlight: #c084fc;
+
+  --app-bg-base: #0b0f1d;
+  --app-bg-gradient:
+    radial-gradient(circle at 12% 16%, rgba(251, 146, 60, 0.22) 0%, transparent 44%),
+    radial-gradient(circle at 38% 12%, rgba(253, 224, 71, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 66% 18%, rgba(52, 211, 153, 0.16) 0%, transparent 44%),
+    radial-gradient(circle at 88% 24%, rgba(34, 211, 238, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 82% 78%, rgba(96, 165, 250, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 52% 86%, rgba(192, 132, 252, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 18% 82%, rgba(244, 114, 182, 0.22) 0%, transparent 46%),
+    linear-gradient(145deg, #090d1a 0%, #12162b 48%, #10192d 100%);
+  --ambient-base-bg: var(--app-bg-gradient);
+  --ambient-wallpaper-opacity: 0.96;
+  --ambient-depth-vignette: radial-gradient(circle at center, rgba(6, 8, 18, 0.16) 0%, rgba(4, 6, 14, 0.44) 100%);
+  --app-bg-depth-veil: var(--ambient-depth-vignette);
+
+  --liquid-specular-rim: rgba(255, 255, 255, 0.20);
+  --liquid-rim-soft: rgba(255, 255, 255, 0.12);
+  --liquid-rim-inset: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+
+  --bg-main: rgba(20, 24, 38, 0.56);
+  --bg-header: rgba(20, 24, 38, 0.56);
+  --bg-footer: rgba(20, 24, 38, 0.56);
+  --bg-card: rgba(24, 29, 46, 0.58);
+  --bg-card-hover: rgba(32, 39, 62, 0.72);
+  --bg-subcard: rgba(28, 34, 54, 0.56);
+  --bg-subcard-hover: rgba(38, 46, 72, 0.72);
+  --bg-nested-card: rgba(24, 29, 46, 0.62);
+  --bg-popup: rgba(15, 20, 36, 0.90);
+  --bg-dropdown: rgba(15, 20, 36, 0.92);
+  --bg-tooltip: rgba(8, 12, 24, 0.96);
+
+  --bg-nav-button-opaque: #171d31;
+  --bg-nav-pill: rgba(30, 36, 58, 0.66);
+  --bg-nav-pill-hover: rgba(44, 53, 84, 0.84);
+  --bg-nav-arrow: rgba(30, 36, 58, 0.74);
+  --border-nav-arrow: rgba(255, 255, 255, 0.18);
+  --bg-button-primary: linear-gradient(135deg, #F472B6 0%, #C084FC 52%, #60A5FA 100%);
+  --bg-button-secondary: rgba(30, 36, 58, 0.72);
+  --bg-button-hover: rgba(44, 53, 84, 0.86);
+
+  --bg-input: rgba(15, 20, 36, 0.76);
+  --bg-badge: rgba(30, 36, 58, 0.76);
+  --bg-highlight: rgba(244, 114, 182, 0.18);
+  --bg-banner: rgba(24, 29, 46, 0.58);
+  --bg-banner-pill: rgba(30, 36, 58, 0.76);
+  --bg-banner-cta: linear-gradient(135deg, #F472B6 0%, #C084FC 52%, #60A5FA 100%);
+  --text-banner-cta: #ffffff;
+  --bg-banner-input: rgba(15, 20, 36, 0.78);
+  --bg-nested-badge: rgba(30, 36, 58, 0.76);
+
+  --border-color: rgba(255, 255, 255, 0.16);
+  --border-card: rgba(255, 255, 255, 0.16);
+  --border-subcard: rgba(255, 255, 255, 0.18);
+  --border-input: rgba(96, 165, 250, 0.28);
+  --border-popup: rgba(255, 255, 255, 0.22);
+  --border-banner-pill: rgba(255, 255, 255, 0.20);
+  --border-banner-input: rgba(255, 255, 255, 0.20);
+
+  --bg-blur: 20px;
+  --glass-blur: 20px;
+  --blur-subcard: 20px;
+  --blur-nav-pill: 20px;
+  --blur-modal: 20px;
+  --glass-saturate: 135%;
+  --card-border-width: 1px;
+
+  --shadow-card: 0 12px 28px -6px rgba(2, 6, 23, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-card-hover: 0 18px 38px -6px rgba(2, 6, 23, 0.68), 0 0 20px rgba(192, 132, 252, 0.18);
+  --shadow-subcard: 0 8px 20px -4px rgba(2, 6, 23, 0.44);
+  --shadow-nav-pill: 0 6px 16px -4px rgba(2, 6, 23, 0.48);
+  --shadow-button: 0 10px 24px -6px rgba(244, 114, 182, 0.36);
+  --shadow-popup: 0 20px 44px rgba(2, 6, 23, 0.72);
+
+  --surface-primary-bg: rgba(20, 24, 38, 0.56);
+  --surface-primary-border: rgba(255, 255, 255, 0.16);
+  --surface-primary-shadow: var(--shadow-card);
+  --surface-primary-blur: 20px;
+  --surface-primary-saturate: 135%;
+  --surface-secondary-bg: rgba(24, 29, 46, 0.58);
+  --surface-secondary-border: rgba(255, 255, 255, 0.16);
+  --surface-secondary-shadow: var(--shadow-card);
+  --surface-secondary-blur: 20px;
+  --surface-tertiary-bg: rgba(28, 34, 54, 0.56);
+  --surface-tertiary-border: rgba(255, 255, 255, 0.16);
+  --surface-tertiary-shadow: var(--shadow-subcard);
+  --surface-tertiary-blur: 20px;
+  --surface-interactive-bg: rgba(30, 36, 58, 0.70);
+  --surface-interactive-hover: rgba(44, 53, 84, 0.86);
+  --surface-interactive-active: #F472B6;
+  --surface-interactive-border: rgba(255, 255, 255, 0.18);
+  --surface-interactive-shadow: var(--shadow-nav-pill);
+  --surface-interactive-blur: 20px;
+
+  --radius-main: 14px;
+  --radius-primary-surface: var(--radius-main, 14px);
+  --radius-card: 14px;
+  --radius-subcard: 14px;
+  --radius-banner: 14px;
+  --radius-modal: 14px;
+  --radius-popup: 14px;
+  --radius-widget: 14px;
+  --radius-header: var(--radius-primary-surface);
+  --radius-footer: var(--radius-primary-surface);
+  --radius-button: 999px;
+  --radius-pill: 999px;
+  --radius-badge: 999px;
+  --radius-input: 14px;
+
+  --text-header-title: #f8fafc;
+  --text-header-sub: #cbd5e1;
+  --text-nav-default: #f1f5f9;
+  --text-nav-active: #ffffff;
+  --text-nav-arrow: #f1f5f9;
+  --text-banner-pill: #f1f5f9;
+  --text-banner-input: #f8fafc;
+  --text-banner-placeholder: #94a3b8;
+  --pillar-heading: #f8fafc;
+  --pillar-body: #cbd5e1;
+  --pillar-progress-track: rgba(255, 255, 255, 0.16);
+}
+
+html[data-card-style="dark-mica-fluent"] :is(
+  #app-header,
+  #app-header-container header,
+  #app-footer,
+  #el-p0-div-98 footer,
+  .page-main-card,
+  .floating-glass-surface,
+  [data-main-card="true"]:not(#pdf-page-container),
+  #home-main-card,
+  [id^="home-main-card-"],
+  [id$="-main-card"]:not(#pdf-page-container),
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #contact-main-card,
+  [id^="letter-card-"],
+  [id^="horoscope-card-"],
+  #horoscope-page-container [data-section-card="true"],
+  #horoscope-page-container .bento-card,
+  #horoscope-page-container .glass-card,
+  #horoscope-page-container .sub-card,
+  #horoscope-page-container [data-subcard="true"]
+) {
+  background: rgba(20, 24, 38, 0.56) !important;
+  background-color: rgba(20, 24, 38, 0.56) !important;
+  border: 0.555px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+  color: #f8fafc !important;
+}
+
+html[data-card-style="dark-mica-fluent"] :is(
+  [data-section-card="true"],
+  .bento-card,
+  .glass-card,
+  .project-card,
+  .education-card,
+  .education-course-card,
+  .system-card-tile,
+  .exp-bento-surface-card,
+  .project-detail-section-card,
+  .domain-card,
+  .service-card
+):not(.page-main-card):not([data-main-card="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#weather-card):not(#weather-widget-card):not(.weather-card):not(#app-header):not(#app-footer):not(#card-main-letter-content):not([id^="horoscope-card-"]):not(#horoscope-page-container *) {
+  background: rgba(20, 24, 38, 0.56) !important;
+  background-color: rgba(20, 24, 38, 0.56) !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+  border: 0.555px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  color: #f8fafc !important;
+}
+
+html[data-card-style="dark-mica-fluent"] :is(
+  [data-subcard="true"],
+  .sub-card,
+  .nested-card,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .education-subcard,
+  .letter-subcard,
+  .project-detail-subcard,
+  .pillar-gradient-card,
+  .experience-milestone-card,
+  #experience-job-detail-card,
+  .swot-quadrant-card
+) {
+  background: rgba(28, 34, 54, 0.58) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  box-shadow: var(--shadow-subcard) !important;
+  color: #f8fafc !important;
+}
+
+html[data-card-style="dark-mica-fluent"] :is(
+  .hero-banner,
+  .banner-card,
+  [data-element-type="banner-card"],
+  #services-hero-banner,
+  #project-detail-banner,
+  #contact-hero-banner,
+  #ai-assistant-hero-banner,
+  #interview-questions-card,
+  #pdf-hero-banner,
+  [id$="-hero-banner"]
+) {
+  background: rgba(24, 29, 46, 0.58) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: var(--shadow-card) !important;
+  backdrop-filter: blur(20px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(135%) !important;
+  color: #f8fafc !important;
+}
+
+html[data-card-style="dark-mica-fluent"] :is(.hero-banner, .banner-card, [id$="-hero-banner"]) .project-detail-banner-scrim {
+  background: linear-gradient(180deg, rgba(11, 15, 29, 0.62) 0%, rgba(11, 15, 29, 0.44) 100%) !important;
+  opacity: 1 !important;
+}
+
+html[data-card-style="dark-mica-fluent"] :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill,
+  button#header-btn-hungthai-avatar,
+  #app-footer #footer-nav-capsule,
+  #el-p0-div-16,
+  .banner-control-pill,
+  .nav-arrow-btn,
+  .theme-prev-next-btn,
+  .theme-capsule-btn
+):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]) {
+  background: rgba(30, 36, 58, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: var(--shadow-nav-pill) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  color: #f8fafc !important;
+}
+
+html[data-card-style="dark-mica-fluent"] :is(
+  .banner-dropdown-menu,
+  [role="listbox"],
+  [role="dialog"] .glass-card,
+  .theme-popup,
+  .theme-modal-card,
+  .theme-pip-player,
+  #footer-theme-popup,
+  #footer-lang-popup
+) {
+  background: rgba(15, 20, 36, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: var(--shadow-popup) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  color: #f8fafc !important;
+}
+
+html[data-card-style="dark-mica-fluent"] :is(input, textarea, select):not([type="range"]):not([type="checkbox"]):not([type="radio"]) {
+  background: rgba(15, 20, 36, 0.78) !important;
+  border: 1px solid rgba(96, 165, 250, 0.28) !important;
+  color: #f8fafc !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}

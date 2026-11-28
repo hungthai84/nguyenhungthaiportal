@@ -203,7 +203,10 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
       return sampleProps;
     })();
 
-    const isMatteNeu = preset.id === 'frost-ice-neu';
+    const isMatteNeu =
+      preset.id === 'frost-ice-neu' ||
+      preset.id === 'neumorphism-soft-ui' ||
+      preset.id === 'dark-neumorphism-soft-ui';
 
     const safeMiniWrapStyle: React.CSSProperties | undefined = (() => {
       if (!preset.miniPreviewWrapStyle) return undefined;

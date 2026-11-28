@@ -13,6 +13,7 @@ export interface CompactBannerMenuProps {
   ariaLabel?: string;
   iconName?: string;
   activeCount?: number;
+  alwaysVisible?: boolean;
   className?: string;
   children: React.ReactNode | ((close: () => void) => React.ReactNode);
 }
@@ -23,6 +24,7 @@ export const CompactBannerMenu: React.FC<CompactBannerMenuProps> = ({
   ariaLabel,
   iconName = 'sliders',
   activeCount = 0,
+  alwaysVisible = false,
   className,
   children,
 }) => {
@@ -57,7 +59,12 @@ export const CompactBannerMenu: React.FC<CompactBannerMenuProps> = ({
   return (
     <div
       ref={containerRef}
-      className={cn('banner-compact-menu-anchor relative z-50 shrink-0 ml-auto', className)}
+      data-always-visible={alwaysVisible ? 'true' : undefined}
+      className={cn(
+        'banner-compact-menu-anchor relative z-50 shrink-0',
+        !alwaysVisible && 'ml-auto',
+        className
+      )}
     >
       <button
         id={id}

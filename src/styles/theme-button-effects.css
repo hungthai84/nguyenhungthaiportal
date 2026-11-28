@@ -164,16 +164,19 @@
     [data-card-style="iridescent-liquid-glass"],
     [data-card-style="dark-iridescent-liquid-glass"],
     [data-card-style="glassmorphism"],
+    [data-card-style="light-glassmorphism"],
     [data-card-style="deep-ocean"],
+    [data-card-style="light-deep-ocean"],
     [data-card-style="cowhide-leather"],
     [data-card-style="dark-cowhide-leather"],
+    [data-card-style="light-cowhide-leather"],
     [data-card-style="walnut-wood"],
+    [data-card-style="light-walnut-wood"],
     [data-card-style="flat-soft-ui"],
     [data-card-style="dark-flat-soft-ui"],
     [data-card-style="color-flat-soft-ui"],
-    [data-card-style="nexus-bento"],
-    [data-card-style="light-nexus-bento"],
-    [data-card-style="mica-fluent"]
+    [data-card-style="mica-fluent"],
+    [data-card-style="dark-mica-fluent"]
   ) :where(
     .banner-control-pill,
     .edu-bento-action-btn,
@@ -186,8 +189,8 @@
   }
 }
 
-/* 1C. FROST ICE NEUMORPHISM (Pure Matte, Zero Gloss, Dual Soft Shadows) */
-html[data-card-style="frost-ice-neu"] :where(
+/* 1C. FROST ICE NEUMORPHISM & NEUMORPHISM SOFT UI (Pure Matte, Zero Gloss, Dual Soft Shadows) */
+html:is([data-card-style="frost-ice-neu"], [data-card-style="neumorphism-soft-ui"], [data-card-style="dark-neumorphism-soft-ui"]) :where(
   button,
   a[role="button"],
   .nav-pill,
@@ -199,7 +202,7 @@ html[data-card-style="frost-ice-neu"] :where(
   .sys-bento-action-btn,
   [data-element-type="button"]
 ):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([disabled])::before,
-html[data-card-style="frost-ice-neu"] :where(
+html:is([data-card-style="frost-ice-neu"], [data-card-style="neumorphism-soft-ui"], [data-card-style="dark-neumorphism-soft-ui"]) :where(
   button.nav-pill,
   .banner-control-pill,
   .edu-bento-action-btn,
@@ -211,7 +214,7 @@ html[data-card-style="frost-ice-neu"] :where(
   content: none !important;
 }
 
-html[data-card-style="frost-ice-neu"] :where(
+html:is([data-card-style="frost-ice-neu"], [data-card-style="neumorphism-soft-ui"], [data-card-style="dark-neumorphism-soft-ui"]) :where(
   button,
   a[role="button"],
   [role="tab"],
@@ -233,7 +236,7 @@ html[data-card-style="frost-ice-neu"] :where(
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html[data-card-style="frost-ice-neu"] :where(
+  html:is([data-card-style="frost-ice-neu"], [data-card-style="neumorphism-soft-ui"]) :where(
     button,
     a[role="button"],
     [role="tab"],
@@ -255,9 +258,32 @@ html[data-card-style="frost-ice-neu"] :where(
       -6px -6px 13px rgba(255, 255, 255, 0.92),
       6px 6px 13px rgba(163, 179, 199, 0.64) !important;
   }
+
+  html[data-card-style="dark-neumorphism-soft-ui"] :where(
+    button,
+    a[role="button"],
+    [role="tab"],
+    [role="option"],
+    [role="switch"],
+    .nav-pill,
+    .banner-control-pill,
+    .theme-capsule-btn,
+    .radial-contact-pill,
+    .education-skill-chip,
+    .edu-bento-action-btn,
+    .sys-bento-action-btn,
+    [data-element-type="button"]
+  ):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([disabled]):hover {
+    transform: none !important;
+    border: none !important;
+    border-width: 0 !important;
+    box-shadow:
+      -6px -6px 14px rgba(48, 58, 78, 0.72),
+      6px 6px 14px rgba(10, 14, 22, 0.88) !important;
+  }
 }
 
-html[data-card-style="frost-ice-neu"] :where(
+html:is([data-card-style="frost-ice-neu"], [data-card-style="neumorphism-soft-ui"]) :where(
   button,
   a[role="button"],
   [role="tab"],
@@ -280,12 +306,35 @@ html[data-card-style="frost-ice-neu"] :where(
     inset -4px -4px 8px rgba(255, 255, 255, 0.88) !important;
 }
 
+html[data-card-style="dark-neumorphism-soft-ui"] :where(
+  button,
+  a[role="button"],
+  [role="tab"],
+  [role="option"],
+  [role="switch"],
+  .nav-pill,
+  .banner-control-pill,
+  .theme-capsule-btn,
+  .radial-contact-pill,
+  .education-skill-chip,
+  .edu-bento-action-btn,
+  .sys-bento-action-btn,
+  [data-element-type="button"]
+):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([aria-current="page"]):not([data-active="true"]):not([disabled]):is(:active, [aria-pressed="true"]) {
+  transform: none !important;
+  border: none !important;
+  border-width: 0 !important;
+  box-shadow:
+    inset 4px 4px 8px rgba(10, 14, 22, 0.85),
+    inset -4px -4px 8px rgba(48, 58, 78, 0.65) !important;
+}
+
 
 
 /* ------------------------------------------------------------------------- */
 /* 2. LIQUID GLASS (Sáng) & DARK LIQUID GLASS (Tối) — Optical Specular Sheen */
 /* ------------------------------------------------------------------------- */
-html:is([data-card-style="liquid-glass"], [data-card-style="iridescent-liquid-glass"]) :where(
+html:is([data-card-style="liquid-glass"], [data-card-style="light-glassmorphism"], [data-card-style="iridescent-liquid-glass"]) :where(
   button,
   a[role="button"],
   .nav-pill,
@@ -326,7 +375,7 @@ html:is([data-card-style="dark-liquid-glass"], [data-card-style="dark-iridescent
   );
 }
 
-html:is([data-card-style="liquid-glass"], [data-card-style="dark-liquid-glass"], [data-card-style="glassmorphism"], [data-card-style="iridescent-liquid-glass"], [data-card-style="dark-iridescent-liquid-glass"]) :where(
+html:is([data-card-style="liquid-glass"], [data-card-style="dark-liquid-glass"], [data-card-style="glassmorphism"], [data-card-style="light-glassmorphism"], [data-card-style="iridescent-liquid-glass"], [data-card-style="dark-iridescent-liquid-glass"]) :where(
   button.nav-pill,
   .banner-control-pill,
   .edu-bento-action-btn,
@@ -343,7 +392,7 @@ html:is([data-card-style="liquid-glass"], [data-card-style="dark-liquid-glass"],
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html:is([data-card-style="liquid-glass"], [data-card-style="iridescent-liquid-glass"]) :where(
+  html:is([data-card-style="liquid-glass"], [data-card-style="light-glassmorphism"], [data-card-style="iridescent-liquid-glass"]) :where(
     button,
     a[role="button"],
     .nav-pill,
@@ -386,14 +435,10 @@ html:is([data-card-style="liquid-glass"], [data-card-style="dark-liquid-glass"],
 
 
 
-
-
-
-
 /* ------------------------------------------------------------------------- */
-/* 4. COWHIDE LEATHER (Brown & Black) — Burnished Stitch & Leather Deboss    */
+/* 4. COWHIDE LEATHER (Brown, Dark & Light) — Burnished Stitch & Deboss      */
 /* ------------------------------------------------------------------------- */
-html[data-card-style="cowhide-leather"] :where(
+html:is([data-card-style="cowhide-leather"], [data-card-style="light-cowhide-leather"]) :where(
   button,
   a[role="button"],
   .nav-pill,
@@ -413,7 +458,7 @@ html[data-card-style="cowhide-leather"] :where(
   );
 }
 
-html[data-card-style="cowhide-leather"] :where(
+html:is([data-card-style="cowhide-leather"], [data-card-style="light-cowhide-leather"]) :where(
   button.nav-pill,
   .banner-control-pill,
   .edu-bento-action-btn,
@@ -430,7 +475,7 @@ html[data-card-style="cowhide-leather"] :where(
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html[data-card-style="cowhide-leather"] :where(
+  html:is([data-card-style="cowhide-leather"], [data-card-style="light-cowhide-leather"]) :where(
     button,
     a[role="button"],
     .nav-pill,
@@ -443,9 +488,9 @@ html[data-card-style="cowhide-leather"] :where(
     [data-element-type="button"]
   ):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([disabled]):hover {
     transform: translate3d(0, -1px, 0) !important;
-    border-color: rgba(253, 230, 138, 0.78) !important;
+    border-color: rgba(217, 119, 6, 0.65) !important;
     box-shadow:
-      0 8px 18px rgba(15, 7, 2, 0.56),
+      0 8px 18px rgba(180, 83, 9, 0.22),
       0 0 0 1px rgba(245, 158, 11, 0.38),
       inset 0 1px 0 rgba(253, 230, 138, 0.34) !important;
   }
@@ -512,8 +557,8 @@ html[data-card-style="dark-cowhide-leather"] :where(
   }
 }
 
-/* 4B. WALNUT WOOD GRAIN (Vân Gỗ Óc Chó) — Honey Brass Inlay & Warm Timber Press */
-html[data-card-style="walnut-wood"] :where(
+/* 4B. WALNUT WOOD GRAIN (Vân Gỗ Óc Chó Sáng & Tối) — Honey Brass Inlay & Warm Timber Press */
+html:is([data-card-style="walnut-wood"], [data-card-style="light-walnut-wood"]) :where(
   button,
   a[role="button"],
   .nav-pill,
@@ -533,7 +578,7 @@ html[data-card-style="walnut-wood"] :where(
   );
 }
 
-html[data-card-style="walnut-wood"] :where(
+html:is([data-card-style="walnut-wood"], [data-card-style="light-walnut-wood"]) :where(
   button.nav-pill,
   .banner-control-pill,
   .edu-bento-action-btn,
@@ -550,7 +595,7 @@ html[data-card-style="walnut-wood"] :where(
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html[data-card-style="walnut-wood"] :where(
+  html:is([data-card-style="walnut-wood"], [data-card-style="light-walnut-wood"]) :where(
     button,
     a[role="button"],
     .nav-pill,
@@ -565,14 +610,14 @@ html[data-card-style="walnut-wood"] :where(
     transform: translate3d(0, -1px, 0) !important;
     border-color: rgba(245, 196, 120, 0.78) !important;
     box-shadow:
-      0 8px 18px rgba(10, 5, 2, 0.68),
+      0 8px 18px rgba(180, 83, 9, 0.24),
       0 0 0 1px rgba(245, 196, 120, 0.28),
       inset 0 1px 0 rgba(253, 230, 138, 0.26) !important;
   }
 }
 
-/* 4C. MICA FLUENT — Warm Tactile Acrylic Halo & Coral-Orange Hover Lift */
-html[data-card-style="mica-fluent"] :where(
+/* 4C. MICA FLUENT (Sáng & Tối) — Warm Tactile Acrylic Halo & Coral-Rose Hover Lift */
+html:is([data-card-style="mica-fluent"], [data-card-style="dark-mica-fluent"]) :where(
   button,
   a[role="button"],
   .nav-pill,
@@ -586,13 +631,13 @@ html[data-card-style="mica-fluent"] :where(
 ):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([disabled])::before {
   background: radial-gradient(
     96px circle at var(--btn-mx, 50%) var(--btn-my, 50%),
-    rgba(232, 65, 24, 0.16) 0%,
-    rgba(255, 255, 255, 0.36) 48%,
+    rgba(234, 26, 127, 0.18) 0%,
+    rgba(255, 255, 255, 0.30) 48%,
     transparent 80%
   );
 }
 
-html[data-card-style="mica-fluent"] :where(
+html:is([data-card-style="mica-fluent"], [data-card-style="dark-mica-fluent"]) :where(
   button.nav-pill,
   .banner-control-pill,
   .edu-bento-action-btn,
@@ -604,13 +649,13 @@ html[data-card-style="mica-fluent"] :where(
     112deg,
     transparent 20%,
     rgba(255, 255, 255, 0.45) 48%,
-    rgba(232, 65, 24, 0.14) 64%,
+    rgba(234, 26, 127, 0.16) 64%,
     transparent 85%
   );
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html[data-card-style="mica-fluent"] :where(
+  html:is([data-card-style="mica-fluent"], [data-card-style="dark-mica-fluent"]) :where(
     button,
     a[role="button"],
     .nav-pill,
@@ -623,19 +668,19 @@ html[data-card-style="mica-fluent"] :where(
     [data-element-type="button"]
   ):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([disabled]):hover {
     transform: translate3d(0, -1px, 0) !important;
-    border-color: rgba(232, 65, 24, 0.42) !important;
+    border-color: rgba(234, 26, 127, 0.48) !important;
     box-shadow:
       0 14px 28px -8px rgba(0, 0, 0, 0.30),
-      0 0 0 1px rgba(255, 255, 255, 0.45) !important;
+      0 0 0 1px rgba(255, 255, 255, 0.35) !important;
   }
 }
 
 
 
 /* ------------------------------------------------------------------------- */
-/* 5. DEEP OCEAN (Đại Dương Sâu) — Bioluminescent Sonar Rim & Buoyant Press  */
+/* 5. DEEP OCEAN (Đại Dương Sâu Sáng & Tối) — Bioluminescent Sonar Rim        */
 /* ------------------------------------------------------------------------- */
-html[data-card-style="deep-ocean"] :where(
+html:is([data-card-style="deep-ocean"], [data-card-style="light-deep-ocean"]) :where(
   button,
   a[role="button"],
   .nav-pill,
@@ -655,7 +700,7 @@ html[data-card-style="deep-ocean"] :where(
   );
 }
 
-html[data-card-style="deep-ocean"] :where(
+html:is([data-card-style="deep-ocean"], [data-card-style="light-deep-ocean"]) :where(
   button.nav-pill,
   .banner-control-pill,
   .edu-bento-action-btn,
@@ -672,7 +717,7 @@ html[data-card-style="deep-ocean"] :where(
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html[data-card-style="deep-ocean"] :where(
+  html:is([data-card-style="deep-ocean"], [data-card-style="light-deep-ocean"]) :where(
     button,
     a[role="button"],
     .nav-pill,
@@ -687,7 +732,7 @@ html[data-card-style="deep-ocean"] :where(
     transform: translate3d(0, -1.5px, 0) !important;
     border-color: rgba(56, 189, 248, 0.72) !important;
     box-shadow:
-      0 10px 22px rgba(2, 6, 23, 0.66),
+      0 10px 22px rgba(2, 132, 199, 0.25),
       0 0 20px rgba(56, 189, 248, 0.34),
       inset 0 1px 0 rgba(125, 211, 252, 0.36) !important;
   }
@@ -1150,6 +1195,167 @@ html:root[data-theme] body :is(#app-header, #app-footer, #mobile-nav-menu-popup)
   background: color-mix(in srgb, var(--nav-pill-accent, var(--color-primary, #4F46E5)) 60%, var(--text-primary, transparent) 22%) !important;
 }
 
+/* ========================================================================= */
+/* 7. GIAO DIỆN NEUMORPHISM SÁNG & TỐI: NÚT MENU ICON, NÚT BÊN PHẢI FOOTER,  */
+/*    NÚT CHUYỂN TRANG Ở FOOTER ÁP DỤNG CHUẨN NEUMORPHISM SÁNG / TỐI         */
+/* ========================================================================= */
 
+/* A. NEUMORPHISM SÁNG (neumorphism-soft-ui & frost-ice-neu) */
+html:root:is([data-card-style="neumorphism-soft-ui"], [data-card-style="frost-ice-neu"], [data-theme="neumorphism-soft-ui"], [data-theme="frost-ice-neu"]) body :is(
+  #app-header button.nav-pill,
+  #app-header #header-pin-bars-btn,
+  #app-header #mobile-menu-trigger-btn,
+  #app-footer button.nav-pill,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-appearance-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-ai-btn,
+  #app-footer #footer-nav-capsule,
+  #app-footer #footer-prev-btn,
+  #app-footer #footer-next-btn
+) {
+  background: var(--neu-base, #e0e5ec) !important;
+  background-color: var(--neu-base, #e0e5ec) !important;
+  background-image: none !important;
+  border: none !important;
+  outline: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow:
+    -4px -4px 9px var(--neu-shadow-light, rgba(255, 255, 255, 0.85)),
+    4px 4px 9px var(--neu-shadow-dark, rgba(163, 177, 198, 0.6)) !important;
+  color: var(--nav-pill-accent, #1e293b) !important;
+}
 
+html:root:is([data-card-style="neumorphism-soft-ui"], [data-card-style="frost-ice-neu"], [data-theme="neumorphism-soft-ui"], [data-theme="frost-ice-neu"]) body :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill:not(#footer-nav-capsule)
+) .nav-pill-icon-badge {
+  background: var(--neu-base, #e0e5ec) !important;
+  background-color: var(--neu-base, #e0e5ec) !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow:
+    inset -3px -3px 6px var(--neu-shadow-light, rgba(255, 255, 255, 0.85)),
+    inset 3px 3px 6px var(--neu-shadow-dark, rgba(163, 177, 198, 0.6)) !important;
+}
 
+html:root:is([data-card-style="neumorphism-soft-ui"], [data-card-style="frost-ice-neu"], [data-theme="neumorphism-soft-ui"], [data-theme="frost-ice-neu"]) body :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill:not(#footer-nav-capsule)
+) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg, .nav-pill-title) {
+  color: var(--nav-pill-accent, #4f46e5) !important;
+  stroke: var(--nav-pill-accent, #4f46e5) !important;
+  -webkit-text-fill-color: var(--nav-pill-accent, #4f46e5) !important;
+}
+
+html:root:is([data-card-style="neumorphism-soft-ui"], [data-card-style="frost-ice-neu"], [data-theme="neumorphism-soft-ui"], [data-theme="frost-ice-neu"]) body :is(
+  #app-header button.nav-pill,
+  #app-header #header-pin-bars-btn,
+  #app-header #mobile-menu-trigger-btn,
+  #app-footer button.nav-pill:not(#footer-nav-capsule),
+  #app-footer #footer-prev-btn,
+  #app-footer #footer-next-btn
+):is(:hover, [aria-current="page"], [data-active="true"], [aria-pressed="true"], :active) {
+  background: var(--neu-base, #e0e5ec) !important;
+  background-color: var(--neu-base, #e0e5ec) !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow:
+    inset -4px -4px 8px var(--neu-shadow-light, rgba(255, 255, 255, 0.85)),
+    inset 4px 4px 8px var(--neu-shadow-dark, rgba(163, 177, 198, 0.6)) !important;
+}
+
+/* B. NEUMORPHISM TỐI (dark-neumorphism-beyond, dark-neumorphism-soft-ui, neumorphism-soft-ui-dark) */
+html:root:is(
+  [data-card-style="dark-neumorphism-beyond"],
+  [data-card-style="dark-neumorphism-soft-ui"],
+  [data-card-style="neumorphism-soft-ui-dark"],
+  [data-theme="dark-neumorphism-beyond"],
+  [data-theme="dark-neumorphism-soft-ui"],
+  [data-theme="neumorphism-soft-ui-dark"]
+) body :is(
+  #app-header button.nav-pill,
+  #app-header #header-pin-bars-btn,
+  #app-header #mobile-menu-trigger-btn,
+  #app-footer button.nav-pill,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-appearance-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-ai-btn,
+  #app-footer #footer-nav-capsule,
+  #app-footer #footer-prev-btn,
+  #app-footer #footer-next-btn
+) {
+  background: var(--neu-dark-bg, #202633) !important;
+  background-color: var(--neu-dark-bg, #202633) !important;
+  background-image: none !important;
+  border: none !important;
+  outline: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow:
+    -4px -4px 8px rgba(55, 66, 85, 0.55),
+    4px 4px 8px rgba(10, 14, 22, 0.72) !important;
+  color: var(--nav-pill-accent, #E6ECF5) !important;
+}
+
+html:root:is(
+  [data-card-style="dark-neumorphism-beyond"],
+  [data-card-style="dark-neumorphism-soft-ui"],
+  [data-card-style="neumorphism-soft-ui-dark"],
+  [data-theme="dark-neumorphism-beyond"],
+  [data-theme="dark-neumorphism-soft-ui"],
+  [data-theme="neumorphism-soft-ui-dark"]
+) body :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill:not(#footer-nav-capsule)
+) .nav-pill-icon-badge {
+  background: var(--neu-dark-bg, #202633) !important;
+  background-color: var(--neu-dark-bg, #202633) !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow:
+    inset -3px -3px 6px rgba(55, 66, 85, 0.42),
+    inset 3px 3px 6px rgba(10, 14, 22, 0.68) !important;
+}
+
+html:root:is(
+  [data-card-style="dark-neumorphism-beyond"],
+  [data-card-style="dark-neumorphism-soft-ui"],
+  [data-card-style="neumorphism-soft-ui-dark"],
+  [data-theme="dark-neumorphism-beyond"],
+  [data-theme="dark-neumorphism-soft-ui"],
+  [data-theme="neumorphism-soft-ui-dark"]
+) body :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill:not(#footer-nav-capsule)
+) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg, .nav-pill-title) {
+  color: var(--nav-pill-accent, #7185FF) !important;
+  stroke: var(--nav-pill-accent, #7185FF) !important;
+  -webkit-text-fill-color: var(--nav-pill-accent, #7185FF) !important;
+}
+
+html:root:is(
+  [data-card-style="dark-neumorphism-beyond"],
+  [data-card-style="dark-neumorphism-soft-ui"],
+  [data-card-style="neumorphism-soft-ui-dark"],
+  [data-theme="dark-neumorphism-beyond"],
+  [data-theme="dark-neumorphism-soft-ui"],
+  [data-theme="neumorphism-soft-ui-dark"]
+) body :is(
+  #app-header button.nav-pill,
+  #app-header #header-pin-bars-btn,
+  #app-header #mobile-menu-trigger-btn,
+  #app-footer button.nav-pill:not(#footer-nav-capsule),
+  #app-footer #footer-prev-btn,
+  #app-footer #footer-next-btn
+):is(:hover, [aria-current="page"], [data-active="true"], [aria-pressed="true"], :active) {
+  background: var(--neu-dark-bg, #202633) !important;
+  background-color: var(--neu-dark-bg, #202633) !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow:
+    inset -4px -4px 8px rgba(55, 66, 85, 0.45),
+    inset 4px 4px 8px rgba(10, 14, 22, 0.72) !important;
+}

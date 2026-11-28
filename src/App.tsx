@@ -261,6 +261,60 @@ export default function App() {
 
   }, []);
 
+  // Trạng thái Ghim / Tự động thu gọn thanh Header và Footer
+  const [isBarsPinned, setIsBarsPinned] = useState<boolean>(false);
+  const [isHeaderHovered, setIsHeaderHovered] = useState<boolean>(false);
+  const [isFooterHovered, setIsFooterHovered] = useState<boolean>(false);
+
+  const handleTogglePinBars = () => {
+    setIsBarsPinned((prev) => {
+      const next = !prev;
+      showNotification(
+        next
+          ? 'Đã bật chế độ thu gọn Header & Footer — Rê chuột lên mép trên/dưới để mở thanh điều hướng'
+          : 'Đã tắt chế độ thu gọn — Hiển thị đầy đủ thanh Header & Footer'
+      );
+      return next;
+    });
+  };
+
+  // Âm thanh toàn cục khi click chuột và khi chọn phần tử tương tác
+  useEffect(() => {
+    const handleGlobalMouseDown = (e: MouseEvent) => {
+      if (e.button !== 0) return;
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      const interactiveEl = target.closest(
+        'button, a, [role="button"], [role="tab"], [role="menuitem"], [role="option"], input[type="checkbox"], input[type="radio"], select, summary, [data-selectable="true"]'
+      ) as HTMLElement | null;
+
+      if (interactiveEl) {
+        const isSelectionControl =
+          interactiveEl.matches(
+            '[role="tab"], [role="option"], [role="menuitem"], input[type="checkbox"], input[type="radio"], select, [data-selectable="true"], .nav-pill'
+          );
+        if (isSelectionControl) {
+          SoundEngine.playSelect();
+        } else {
+          SoundEngine.playClick();
+        }
+      } else {
+        SoundEngine.playClick();
+      }
+    };
+
+    const handleGlobalChange = () => {
+      SoundEngine.playSelect();
+    };
+
+    document.addEventListener('mousedown', handleGlobalMouseDown, true);
+    document.addEventListener('change', handleGlobalChange, true);
+    return () => {
+      document.removeEventListener('mousedown', handleGlobalMouseDown, true);
+      document.removeEventListener('change', handleGlobalChange, true);
+    };
+  }, []);
+
   // Kết nối hệ thống Typography tập trung & đánh giá bố cục tổng thể (src/config/typographyScale.ts)
   useEffect(() => {
     applyTypographyScaleToDocument();
@@ -331,7 +385,9 @@ export default function App() {
         const targetWidth =
           vw < 640
             ? Math.max(260, vw - 16)
-            : Math.min(targetMaxW, Math.max(260, vw - 32));
+            : vw < 768
+              ? Math.min(targetMaxW, Math.max(260, vw - 32))
+              : Math.min(targetMaxW, Math.max(260, vw - 116));
 
         const hVal = `${Math.max(0, headerMeasured)}px`;
         rootEl.style.setProperty('--header-bar-h', hVal);
@@ -657,6 +713,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
     <div
       id="website-root"
+      data-bars-pinned={isBarsPinned ? 'true' : 'false'}
       data-element-name="Khung chứa toàn bộ trang web"
       data-element-type="container"
       data-element-page="global"
@@ -853,11 +910,15 @@ export default function App() {
       {currentTabIndex !== 16 && (
         <div
           id="app-header-container"
+          data-pinned={isBarsPinned ? 'true' : 'false'}
+          data-hovered={isHeaderHovered ? 'true' : 'false'}
+          onMouseEnter={() => setIsHeaderHovered(true)}
+          onMouseLeave={() => setIsHeaderHovered(false)}
           style={{
             flex: '0 0 auto',
-            height: 'var(--shell-bar-h, clamp(68px, 9dvh, 84px))',
-            maxHeight: '88px',
-            minHeight: '68px',
+            height: isBarsPinned ? '14px' : 'var(--shell-bar-h, clamp(68px, 9dvh, 84px))',
+            maxHeight: isBarsPinned ? '14px' : '88px',
+            minHeight: isBarsPinned ? '14px' : '68px',
             padding: '0px',
             boxSizing: 'border-box',
             maxWidth: '100%',
@@ -867,9 +928,32 @@ export default function App() {
             marginTop: '0px',
             marginBottom: '0px',
             borderRadius: '0px',
+            transition:
+              'height 380ms cubic-bezier(0.22, 1, 0.36, 1), min-height 380ms cubic-bezier(0.22, 1, 0.36, 1), max-height 380ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
-          className="w-full relative z-40 hidden md:flex items-stretch justify-center bg-transparent border-0 shadow-none"
+          className="w-full relative z-50 hidden md:flex items-stretch justify-center bg-transparent border-0 shadow-none overflow-visible"
         >
+          {/* Dấu gạch màu ở chính giữa phần nhỏ của Header khi Header thụt lên phía trên */}
+          {isBarsPinned && (
+            <div
+              id="header-pin-hover-handle"
+              onMouseEnter={() => setIsHeaderHovered(true)}
+              title="Rê chuột để trượt thanh Header từ trên xuống"
+              className={`absolute top-0 left-1/2 -translate-x-1/2 z-[130] h-[14px] px-6 flex items-center justify-center cursor-pointer transition-opacity duration-200 ${
+                isHeaderHovered ? 'opacity-0 pointer-events-none' : 'opacity-100'
+              }`}
+            >
+              <span
+                className="w-14 h-[4px] rounded-full block"
+                style={{
+                  background:
+                    'linear-gradient(90deg, #F59E0B 0%, #EC4899 35%, #6366F1 70%, #06B6D4 100%)',
+                  boxShadow: '0 0 8px rgba(236, 72, 153, 0.45)',
+                }}
+              />
+            </div>
+          )}
+
           <div
             id="app-header-wrapper"
             data-element-name="Khung DIV bọc Header"
@@ -878,13 +962,24 @@ export default function App() {
             data-element-parent="app-header-container"
             style={{
               width: '100%',
-              height: '100%',
+              height: 'var(--shell-bar-h, clamp(68px, 9dvh, 84px))',
+              minHeight: '68px',
+              maxHeight: '88px',
               display: 'flex',
               alignItems: 'stretch',
               justifyContent: 'center',
               boxSizing: 'border-box',
+              position: isBarsPinned ? 'absolute' : 'relative',
+              top: 0,
+              left: 0,
+              right: 0,
+              transform:
+                isBarsPinned && !isHeaderHovered ? 'translateY(calc(-100% + 14px))' : 'translateY(0)',
+              opacity: 1,
+              pointerEvents: 'auto',
+              transition: 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
             }}
-            className="w-full h-full flex items-stretch justify-center bg-transparent border-0 shadow-none"
+            className="w-full flex items-stretch justify-center bg-transparent border-0 shadow-none"
           >
             <Header
               pages={TABS_DATA}
@@ -892,6 +987,8 @@ export default function App() {
               currentTheme={activeTheme}
               onSelectPage={handleSelectTabWithSound}
               onShowNotification={showNotification}
+              isBarsPinned={isBarsPinned}
+              onTogglePinBars={handleTogglePinBars}
             />
           </div>
         </div>
@@ -970,11 +1067,15 @@ export default function App() {
           data-element-name="Phần tử DIV (#el-p0-div-98)"
           data-element-type="container"
           data-element-page="p0"
+          data-pinned={isBarsPinned ? 'true' : 'false'}
+          data-hovered={isFooterHovered ? 'true' : 'false'}
+          onMouseEnter={() => setIsFooterHovered(true)}
+          onMouseLeave={() => setIsFooterHovered(false)}
           style={{
             flex: '0 0 auto',
-            height: 'var(--shell-bar-h, clamp(68px, 9dvh, 84px))',
-            maxHeight: '88px',
-            minHeight: '68px',
+            height: isBarsPinned ? '14px' : 'var(--shell-bar-h, clamp(68px, 9dvh, 84px))',
+            maxHeight: isBarsPinned ? '14px' : '88px',
+            minHeight: isBarsPinned ? '14px' : '68px',
             padding: '0px',
             boxSizing: 'border-box',
             maxWidth: '100%',
@@ -984,9 +1085,32 @@ export default function App() {
             marginTop: '0px',
             marginBottom: '0px',
             borderRadius: '0px',
+            transition:
+              'height 380ms cubic-bezier(0.22, 1, 0.36, 1), min-height 380ms cubic-bezier(0.22, 1, 0.36, 1), max-height 380ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
-          className="w-full relative z-50 hidden md:flex items-stretch justify-center bg-transparent border-0 shadow-none"
+          className="w-full relative z-50 hidden md:flex items-stretch justify-center bg-transparent border-0 shadow-none overflow-visible"
         >
+          {/* Dấu gạch màu ở chính giữa phần nhỏ của Footer khi Footer thụt xuống phía dưới */}
+          {isBarsPinned && (
+            <div
+              id="footer-pin-hover-handle"
+              onMouseEnter={() => setIsFooterHovered(true)}
+              title="Rê chuột để trượt thanh Footer từ dưới lên"
+              className={`absolute bottom-0 left-1/2 -translate-x-1/2 z-[130] h-[14px] px-6 flex items-center justify-center cursor-pointer transition-opacity duration-200 ${
+                isFooterHovered ? 'opacity-0 pointer-events-none' : 'opacity-100'
+              }`}
+            >
+              <span
+                className="w-14 h-[4px] rounded-full block"
+                style={{
+                  background:
+                    'linear-gradient(90deg, #06B6D4 0%, #6366F1 35%, #EC4899 70%, #F59E0B 100%)',
+                  boxShadow: '0 0 8px rgba(99, 102, 241, 0.45)',
+                }}
+              />
+            </div>
+          )}
+
           <div
             id="app-footer-wrapper"
             data-element-name="Khung DIV bọc Footer"
@@ -995,13 +1119,24 @@ export default function App() {
             data-element-parent="el-p0-div-98"
             style={{
               width: '100%',
-              height: '100%',
+              height: 'var(--shell-bar-h, clamp(68px, 9dvh, 84px))',
+              minHeight: '68px',
+              maxHeight: '88px',
               display: 'flex',
               alignItems: 'stretch',
               justifyContent: 'center',
               boxSizing: 'border-box',
+              position: isBarsPinned ? 'absolute' : 'relative',
+              bottom: 0,
+              left: 0,
+              right: 0,
+              transform:
+                isBarsPinned && !isFooterHovered ? 'translateY(calc(100% - 14px))' : 'translateY(0)',
+              opacity: 1,
+              pointerEvents: 'auto',
+              transition: 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
             }}
-            className="w-full h-full flex items-stretch justify-center bg-transparent border-0 shadow-none"
+            className="w-full flex items-stretch justify-center bg-transparent border-0 shadow-none"
           >
             <Footer
               currentTabIndex={currentTabIndex >= TABS_DATA.length ? 0 : currentTabIndex}

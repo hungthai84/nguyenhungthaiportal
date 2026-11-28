@@ -14,18 +14,21 @@ export type CardStyleMode =
   | 'liquid-glass'
   | 'dark-liquid-glass'
   | 'glassmorphism'
+  | 'light-glassmorphism'
   | 'cowhide-leather'
+  | 'light-cowhide-leather'
   | 'walnut-wood'
+  | 'light-walnut-wood'
   | 'deep-ocean'
+  | 'light-deep-ocean'
   | 'frost-ice-neu'
   | 'neumorphism-soft-ui'
+  | 'dark-neumorphism-soft-ui'
   | 'flat-soft-ui'
   | 'dark-flat-soft-ui'
   | 'color-flat-soft-ui'
-  | 'flat-ui'
-  | 'nexus-bento'
-  | 'light-nexus-bento'
   | 'mica-fluent'
+  | 'dark-mica-fluent'
   | 'iridescent-liquid-glass'
   | 'dark-iridescent-liquid-glass';
 
@@ -39,8 +42,6 @@ export type ThemeFamilyId =
   | 'frost-ice-neu'
   | 'neumorphism-soft-ui'
   | 'flat-soft-ui'
-  | 'flat-ui'
-  | 'nexus-bento'
   | 'mica-fluent';
 
 export interface CardStyleConfig {

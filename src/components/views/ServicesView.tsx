@@ -428,7 +428,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
   const { serviceAssignments } = useBannerVideo();
   const servicesBannerVideo = getDefaultBannerVideoConfig('services');
   const isEn = language === 'en';
-  const isFlatSoftLight = cardStyle === 'flat-soft-ui';
+  const isFlatSoftLight = !isDark;
   const isLeatherTheme =
     cardStyle === 'cowhide-leather' || cardStyle === 'walnut-wood';
   const micaServiceAccents = ['#C65927', '#FF7C17', '#3ABA8F', '#EA1A7F', '#16D6FA', '#5274FF'];
@@ -797,21 +797,26 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
 
         html #services-page-container .service-card.domain-card[data-multicolor-bento="true"],
         html[data-card-style] #services-page-container .service-card.domain-card[data-multicolor-bento="true"],
-        html.dark[data-card-style] #services-page-container .service-card.domain-card[data-multicolor-bento="true"],
-        html #services-page-container.services-bento-light-mode .service-card.domain-card[data-multicolor-bento="true"] {
+        html.dark[data-card-style] #services-page-container .service-card.domain-card[data-multicolor-bento="true"] {
           font-family: 'Play', sans-serif;
           background: var(--bento-card-bg) !important;
           color: #ffffff !important;
           border-radius: 12px !important;
           border: 1px solid rgba(255, 255, 255, 0.12) !important;
+          border-top: none !important;
           box-shadow:
             0 12px 26px -8px rgba(0, 0, 0, 0.48),
-            0 4px 12px -3px rgba(0, 0, 0, 0.32),
-            inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+            0 4px 12px -3px rgba(0, 0, 0, 0.32) !important;
           transition:
             transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1),
             box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
             border-color 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+        }
+
+        html #services-page-container .service-card.domain-card::before,
+        html #services-page-container .service-card.domain-card::after {
+          border-top: none !important;
+          box-shadow: none !important;
         }
 
         html #services-page-container .service-card.domain-card[data-multicolor-bento="true"]:not([data-dark-text-card="true"]) .service-title-text:not(.has-gradient-title),
@@ -837,10 +842,9 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
           html #services-page-container .service-card.domain-card.u420-t[data-multicolor-bento="true"]:not([data-expanded-active="true"]):hover {
             transform: translateY(-4px) scale(1.055) !important;
             border-color: rgba(255, 255, 255, 0.26) !important;
+            border-top: none !important;
             box-shadow:
-              0 0 0 1px rgba(255, 255, 255, 0.22),
-              0 18px 32px -18px rgba(0, 0, 0, 0.65),
-              inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+              0 18px 32px -18px rgba(0, 0, 0, 0.65) !important;
           }
         }
 
@@ -848,10 +852,9 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
         html #services-page-container .service-card.domain-card[data-multicolor-bento="true"]:not([data-expanded-active="true"]):active {
           transform: translateY(-2px) scale(1.045) !important;
           border-color: rgba(255, 255, 255, 0.44) !important;
+          border-top: none !important;
           box-shadow:
-            0 0 0 1.5px rgba(255, 255, 255, 0.36),
-            0 24px 48px -12px rgba(0, 0, 0, 0.72),
-            inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+            0 24px 48px -12px rgba(0, 0, 0, 0.72) !important;
           z-index: 25 !important;
         }
 
@@ -916,10 +919,9 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
           z-index: 28 !important;
           filter: brightness(1.06);
           border-color: rgba(255, 255, 255, 0.48) !important;
+          border-top: none !important;
           box-shadow:
-            0 0 0 2px rgba(255, 255, 255, 0.38),
-            0 28px 56px -12px rgba(0, 0, 0, 0.78),
-            inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
+            0 28px 56px -12px rgba(0, 0, 0, 0.78) !important;
         }
 
         html #services-page-container .service-card.domain-card[data-multicolor-bento="true"]:not([data-dark-text-card="true"]) .service-title-text:not(.has-gradient-title),
@@ -942,7 +944,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
           background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-multicolor-bento="true"] {
+        html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-multicolor-bento="true"] {
           --mx: 50%;
           --my: 50%;
           --rx: 0deg;
@@ -953,30 +955,30 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
           border-radius: 12px !important;
           padding: 15px !important;
           border: 1px solid var(--bento-card-border, rgba(148, 163, 184, 0.28)) !important;
+          border-top: none !important;
           box-shadow:
             0 4px 14px -4px rgba(15, 23, 42, 0.08),
-            0 10px 24px -8px rgba(15, 23, 42, 0.07),
-            inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+            0 10px 24px -8px rgba(15, 23, 42, 0.07) !important;
           transition:
             transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
             box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
             border-color 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-dark-text-card="true"] {
+        html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-dark-text-card="true"] {
           color: #0f172a !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-dark-text-card="true"] .service-title-text,
-        html[data-card-style="flat-soft-ui"] #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-dark-text-card="true"] .service-title-text > span {
+        html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-dark-text-card="true"] .service-title-text,
+        html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-dark-text-card="true"] .service-title-text > span {
           color: #0f172a !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-dark-text-card="true"] .service-desc-text {
+        html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-dark-text-card="true"] .service-desc-text {
           color: #334155 !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-multicolor-bento="true"]::before {
+        html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-multicolor-bento="true"]::before {
           content: "";
           position: absolute;
           inset: 0;
@@ -993,29 +995,29 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
           ) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-multicolor-bento="true"]::after {
+        html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-multicolor-bento="true"]::after {
           display: none !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #services-page-container.services-flat-soft-bento-studio .service-card.domain-card .service-card-header svg {
+        html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card .service-card-header svg {
           transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         @media (hover: hover) and (pointer: fine) {
-          html[data-card-style="flat-soft-ui"] #services-page-container.services-flat-soft-bento-studio .service-card.domain-card.u420-t[data-multicolor-bento="true"]:not([data-expanded-active="true"]):hover {
+          html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card.u420-t[data-multicolor-bento="true"]:not([data-expanded-active="true"]):hover {
             transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-8px) scale(1.018) !important;
             border-color: var(--bento-card-border, rgba(99, 102, 241, 0.36)) !important;
+            border-top: none !important;
             box-shadow:
               0 22px 42px -12px rgba(15, 23, 42, 0.16),
-              0 10px 20px -6px rgba(15, 23, 42, 0.09),
-              inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+              0 10px 20px -6px rgba(15, 23, 42, 0.09) !important;
           }
 
-          html[data-card-style="flat-soft-ui"] #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-multicolor-bento="true"]:hover::before {
+          html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-multicolor-bento="true"]:hover::before {
             opacity: 1 !important;
           }
 
-          html[data-card-style="flat-soft-ui"] #services-page-container.services-flat-soft-bento-studio .service-card.domain-card:hover .service-card-header svg {
+          html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card:hover .service-card-header svg {
             transform: scale(1.14) rotate(-5deg);
           }
         }
@@ -1030,34 +1032,44 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
           flex-direction: row !important;
           flex-wrap: nowrap !important;
           align-items: center !important;
-          gap: 8px !important;
+          gap: 10px !important;
           min-width: 0 !important;
         }
 
         html #services-page-container .service-partner-logos-row .service-partner-logo {
+          width: 45px !important;
+          height: 45px !important;
+          min-width: 45px !important;
+          min-height: 45px !important;
+          border: 0 !important;
+          outline: none !important;
+          box-shadow: none !important;
+          --tw-ring-shadow: 0 0 #0000 !important;
+          background: var(--surface-primary-bg, var(--bg-main, var(--app-bg-base, var(--bg-card)))) !important;
           margin-left: 0 !important;
+          padding: 3px !important;
           transition:
             margin-left 220ms cubic-bezier(0.22, 1, 0.36, 1),
             transform 220ms ease !important;
         }
 
-        @container service-card-box (max-width: 315px) {
+        @container service-card-box (max-width: 340px) {
           html #services-page-container .service-partner-logos-row {
             gap: 0px !important;
           }
 
           html #services-page-container .service-partner-logos-row .service-partner-logo + .service-partner-logo {
-            margin-left: -10px !important;
+            margin-left: -14px !important;
           }
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 640px) {
           html #services-page-container .service-partner-logos-row {
             gap: 0px !important;
           }
 
           html #services-page-container .service-partner-logos-row .service-partner-logo + .service-partner-logo {
-            margin-left: -10px !important;
+            margin-left: -14px !important;
           }
         }
 
@@ -1700,7 +1712,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                                   <div
                                     key={partner.name || pIdx}
                                     title={partner.name}
-                                    className="company-logo-surface service-partner-logo w-[30px] h-[30px] aspect-square rounded-full overflow-hidden flex items-center justify-center shrink-0 shadow-sm"
+                                    className="company-logo-surface service-partner-logo w-[45px] h-[45px] aspect-square rounded-full overflow-hidden flex items-center justify-center shrink-0 border-0 ring-0 shadow-none"
                                   >
                                     <BlurUpImage
                                       src={partner.logo}

@@ -23,6 +23,8 @@ export interface HeaderProps {
   onSelectPage: (index: number) => void;
   onOpenAiChat?: () => void;
   onShowNotification?: (msg: string) => void;
+  isBarsPinned?: boolean;
+  onTogglePinBars?: () => void;
 }
 
 // Cấu hình giao diện chuẩn theo định dạng nút bên phải của Footer cho tất cả 15 trang
@@ -280,6 +282,8 @@ export const Header: React.FC<HeaderProps> = ({
   currentTheme = 'liquid-glass',
   onSelectPage,
   onShowNotification,
+  isBarsPinned = false,
+  onTogglePinBars,
 }) => {
   const { language } = useLanguage();
 
@@ -299,11 +303,13 @@ export const Header: React.FC<HeaderProps> = ({
 
   const { cardStyle, isDark } = useTheme();
   void currentTheme;
-  const isWalnutTheme = cardStyle === 'walnut-wood';
-  const isLeatherTheme = cardStyle === 'cowhide-leather';
-  const isOceanTheme = cardStyle === 'deep-ocean';
+  const isWalnutTheme = cardStyle === 'walnut-wood' || cardStyle === 'light-walnut-wood';
+  const isLeatherTheme =
+    cardStyle === 'cowhide-leather' ||
+    cardStyle === 'light-cowhide-leather';
+  const isOceanTheme = cardStyle === 'deep-ocean' || cardStyle === 'light-deep-ocean';
   const isLetter14PaletteTheme = LETTER_14_PALETTE_THEME_STYLES.includes(cardStyle);
-  const leatherGoldAccent = isDark ? '#E5B87E' : '#D97706';
+  const leatherGoldAccent = isDark ? '#E5B87E' : '#B45309';
   const activeLetter14Palette = isDark ? LETTER_14_DARK_HEXES : LETTER_14_LIGHT_HEXES;
 
   const headerRef = useRef<HTMLElement>(null);
@@ -343,9 +349,9 @@ export const Header: React.FC<HeaderProps> = ({
 
   const resolvePillAccent = (pageId: number, paletteIndex: number) => {
     const styleCfg = PAGE_FOOTER_STYLE_MAP[pageId] || PAGE_FOOTER_STYLE_MAP[0];
-    if (isWalnutTheme) return '#F5C478';
+    if (isWalnutTheme) return isDark ? '#F5C478' : '#9A5B25';
     if (isLeatherTheme) return leatherGoldAccent;
-    if (isOceanTheme) return '#38BDF8';
+    if (isOceanTheme) return isDark ? '#38BDF8' : '#0284C7';
     if (isLetter14PaletteTheme) {
       return activeLetter14Palette[paletteIndex % activeLetter14Palette.length];
     }
@@ -781,7 +787,7 @@ export const Header: React.FC<HeaderProps> = ({
         borderBottomRightRadius: 'var(--radius-primary-surface, var(--radius-main, 14px))',
         borderRadius: '0 0 var(--radius-primary-surface, var(--radius-main, 14px)) var(--radius-primary-surface, var(--radius-main, 14px))',
       }}
-      className={`neonav-bar mx-auto py-[5px] flex items-center ${
+      className={`neonav-bar floating-glass-surface floating-surface--header mx-auto py-[5px] flex items-center ${
         isCompactMobile ? 'justify-start' : 'justify-center'
       } px-2.5 sm:px-6 lg:px-[45px] ${
         isRadialMenuOpen || isMobileMenuOpen ? 'z-[99999]' : 'z-40'
@@ -1114,6 +1120,77 @@ export const Header: React.FC<HeaderProps> = ({
           </>
         )}
       </nav>
+
+      {/* Nút Icon Ghim nằm bên ngoài phía bên phải Header, cách Header 10px, chỉ hiển thị Icon */}
+      {onTogglePinBars && (
+        <div
+          id="header-pin-btn-wrapper"
+          style={{
+            position: 'absolute',
+            left: '100%',
+            top: '50%',
+            transform: 'translateY(-50%)',
+            paddingLeft: '10px',
+          }}
+          className="shrink-0 flex items-center z-30 pointer-events-auto"
+        >
+          <button
+            id="header-pin-bars-btn"
+            type="button"
+            aria-pressed={isBarsPinned}
+            data-active={isBarsPinned ? 'true' : 'false'}
+            onClick={(e) => {
+              e.stopPropagation();
+              SoundEngine.playSelect();
+              onTogglePinBars();
+            }}
+            title={
+              language === 'en'
+                ? isBarsPinned
+                  ? 'Auto-hide Header & Footer: ON (Click to show full bars)'
+                  : 'Auto-hide Header & Footer: OFF (Click to retract bars on hover)'
+                : isBarsPinned
+                  ? 'Đang bật ghim thu gọn Header & Footer (Nhấn để hiển thị đầy đủ)'
+                  : 'Ghim thu gọn Header & Footer (Nhấn để tự động ẩn khi không rê chuột)'
+            }
+            aria-label={
+              language === 'en'
+                ? 'Toggle auto-hide Header and Footer'
+                : 'Bật/tắt ghim thu gọn thanh Header và Footer'
+            }
+            style={
+              {
+                '--nav-pill-accent': isBarsPinned ? '#10B981' : mobileTriggerAccent,
+                width: '42px',
+                minWidth: '42px',
+                maxWidth: '42px',
+                height: '42px',
+                minHeight: '42px',
+                maxHeight: '42px',
+                padding: '0px',
+              } as React.CSSProperties
+            }
+            className="nav-pill relative inline-flex items-center justify-center rounded-full cursor-pointer border transition-all duration-200 select-none"
+          >
+            <div className="nav-pill-icon-badge relative z-10 w-[32px] h-[32px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={`nav-pill-icon-svg w-[17px] h-[17px] transition-transform duration-200 ${
+                  isBarsPinned ? 'rotate-45' : 'rotate-0'
+                }`}
+              >
+                <line x1="12" y1="17" x2="12" y2="22" />
+                <path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z" />
+              </svg>
+            </div>
+          </button>
+        </div>
+      )}
     </header>
   );
 

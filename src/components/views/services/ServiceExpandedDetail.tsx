@@ -440,9 +440,9 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
       <style>{`
         html #services-page-container #services-expanded-card .bento-container {
           display: grid !important;
-          grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+          grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
           grid-auto-flow: dense !important;
-          gap: 16px !important;
+          gap: 15px !important;
           width: 100% !important;
           min-width: 0 !important;
           align-items: stretch !important;
@@ -731,8 +731,8 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             0 6px 16px -4px rgba(15, 23, 42, 0.08) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item,
-        html[data-card-style="flat-soft-ui"] #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item.u420-t {
+        html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item,
+        html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item.u420-t {
           border-radius: 14px !important;
           padding: 16px !important;
           transition:
@@ -741,7 +741,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             border-color 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item::before {
+        html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item::before {
           content: "";
           position: absolute;
           inset: 0;
@@ -758,12 +758,12 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           ) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item::after {
+        html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item::after {
           display: none !important;
         }
 
         @media (hover: hover) and (pointer: fine) {
-          html[data-card-style="flat-soft-ui"] #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item.u420-t:hover {
+          html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item.u420-t:hover {
             border-color: rgba(99, 102, 241, 0.34) !important;
             box-shadow:
               0 22px 38px -12px rgba(15, 23, 42, 0.16),
@@ -771,24 +771,24 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
               inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
           }
 
-          html[data-card-style="flat-soft-ui"] #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="spotlight-3d"]:hover {
+          html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="spotlight-3d"]:hover {
             transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-8px) scale(1.015) !important;
           }
 
-          html[data-card-style="flat-soft-ui"] #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="spotlight-3d"]:hover::before,
-          html[data-card-style="flat-soft-ui"] #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="neon"]:hover::before {
+          html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="spotlight-3d"]:hover::before,
+          html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="neon"]:hover::before {
             opacity: 1 !important;
           }
 
-          html[data-card-style="flat-soft-ui"] #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="float-shadow"]:hover {
+          html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="float-shadow"]:hover {
             transform: translateY(-8px) scale(1.012) !important;
           }
 
-          html[data-card-style="flat-soft-ui"] #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="float-shadow"]:hover::before {
+          html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="float-shadow"]:hover::before {
             opacity: 0.72 !important;
           }
 
-          html[data-card-style="flat-soft-ui"] #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="neon"]:hover {
+          html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="neon"]:hover {
             transform: translateY(-6px) scale(1.012) !important;
             border-color: rgba(244, 63, 94, 0.42) !important;
             box-shadow:
@@ -797,16 +797,16 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
               0 0 14px -4px rgba(168, 85, 247, 0.2) !important;
           }
 
-          html[data-card-style="flat-soft-ui"] #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="minimal"]:hover {
+          html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="minimal"]:hover {
             transform: translateY(-4px) !important;
           }
 
-          html[data-card-style="flat-soft-ui"] #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item:hover svg.shrink-0 {
+          html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item:hover svg.shrink-0 {
             transform: scale(1.14) rotate(-5deg);
           }
         }
 
-        html[data-card-style="flat-soft-ui"] #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item svg.shrink-0 {
+        html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item svg.shrink-0 {
           transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -836,7 +836,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             padding: 18px !important;
             height: auto !important;
           }
-          html[data-card-style="flat-soft-ui"] #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item {
+          html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item {
             border-radius: 14px !important;
             padding: 15px !important;
           }
@@ -1076,13 +1076,13 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           </span>
         </ExpandedBentoTile>
 
-        {/* BENTO ITEM 3 (Col 4, Rows 1-2): Năng lực & Phạm vi — row-span-2 */}
+        {/* BENTO ITEM 3 (Col 1, Row 2): Năng lực & Phạm vi — 1x1 */}
         <ExpandedBentoTile
           tileId="capability"
           fxMode="spotlight-3d"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #0891b2 0%, #1d4ed8 52%, #312e81 100%)"
-          className="row-span-2 justify-start gap-3.5 bg-gradient-to-br from-cyan-600 via-blue-700 to-indigo-900"
+          className="justify-start gap-3.5 bg-gradient-to-br from-cyan-600 via-blue-700 to-indigo-900"
         >
           <div className="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none" />
 
@@ -1119,13 +1119,13 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           )}
         </ExpandedBentoTile>
 
-        {/* BENTO ITEM 4 (Cols 1-2, Row 2): Kết quả đạt được & Chỉ số KPI — col-span-2 */}
+        {/* BENTO ITEM 4 (Col 2, Row 2): Kết quả đạt được & Chỉ số KPI — 1x1 */}
         <ExpandedBentoTile
           tileId="kpis"
           fxMode="neon"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #be123c 0%, #9d174d 50%, #3b0764 100%)"
-          className="col-span-2 justify-between gap-3.5 bg-gradient-to-br from-rose-700 via-pink-800 to-purple-950"
+          className="justify-between gap-3.5 bg-gradient-to-br from-rose-700 via-pink-800 to-purple-950"
         >
           <div className="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-amber-300/20 blur-3xl pointer-events-none" />
 
@@ -1337,13 +1337,13 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           </ol>
         </ExpandedBentoTile>
 
-        {/* BENTO ITEM 8 (Cols 3-4, Row 3): Giải pháp công nghệ — col-span-2 (Thẻ 25 + Thẻ 16 + Thẻ 78) */}
+        {/* BENTO ITEM 8 (Col 3, Row 3): Giải pháp công nghệ — 1x1 */}
         <ExpandedBentoTile
           tileId="tech"
           fxMode="spotlight-3d"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #1e293b 0%, #1f2937 52%, #022c22 100%)"
-          className="col-span-2 justify-between gap-3.5 bg-gradient-to-br from-slate-800 via-gray-800 to-emerald-950"
+          className="justify-between gap-3.5 bg-gradient-to-br from-slate-800 via-gray-800 to-emerald-950"
         >
           <div className="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none" />
 

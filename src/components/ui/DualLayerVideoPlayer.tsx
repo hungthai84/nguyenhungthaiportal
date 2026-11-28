@@ -600,13 +600,14 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
     objectFit: 'cover',
     objectPosition: isHomeCircle ? '50% 20%' : '50% 22%',
     transform: isHomeCircle ? 'translateZ(0) scale(1.06)' : 'translateZ(0) scale(1.02)',
-    borderRadius: isHomeCircle ? '9999px' : undefined,
+    borderRadius: isHomeCircle ? '50%' : undefined,
+    aspectRatio: isHomeCircle ? '1 / 1' : undefined,
     backfaceVisibility: 'hidden',
   };
 
   const sharedVideoClass = cn(
     'absolute inset-0 w-full h-full min-w-full min-h-full object-cover banner-video-sharp select-none pointer-events-none transition-opacity duration-300',
-    isHomeCircle ? 'rounded-full' : 'rounded-[inherit]'
+    isHomeCircle ? 'rounded-full aspect-square' : 'rounded-[inherit]'
   );
 
   const hasPositionClass = /\b(absolute|fixed|sticky|static)\b/.test(className || '');
@@ -616,11 +617,11 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
       ref={rootRef}
       className={cn(
         !hasPositionClass && 'relative',
-        isHomeCircle ? 'overflow-visible rounded-full' : 'overflow-hidden rounded-[inherit]',
+        isHomeCircle ? 'overflow-visible rounded-full aspect-square' : 'overflow-hidden rounded-[inherit]',
         'w-full h-full min-w-full min-h-full flex items-center justify-center',
         className
       )}
-      style={isHomeCircle ? { borderRadius: '9999px', ...style } : style}
+      style={isHomeCircle ? { borderRadius: '50%', aspectRatio: '1 / 1', ...style } : style}
     >
       {/* Dual Video Layer container */}
       <div
@@ -628,14 +629,15 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
           isHomeCircle
             ? {
                 containerType: 'size',
-                borderRadius: '9999px',
+                aspectRatio: '1 / 1',
+                borderRadius: '50%',
                 clipPath: 'circle(50% at 50% 50%)',
                 WebkitClipPath: 'circle(50% at 50% 50%)',
               }
             : { containerType: 'size' }
         }
         className={cn(
-          isHomeCircle ? 'home-circle-video-media rounded-full' : 'project-detail-banner-media rounded-[inherit]',
+          isHomeCircle ? 'home-circle-video-media rounded-full aspect-square' : 'project-detail-banner-media rounded-[inherit]',
           'absolute inset-0 pointer-events-none overflow-hidden w-full h-full z-0'
         )}
       >

@@ -62,8 +62,6 @@ function readInterfaceUiPrefs(): InterfaceUiPrefs {
       rawFamily === 'frost-ice-neu' ||
       rawFamily === 'neumorphism-soft-ui' ||
       rawFamily === 'flat-soft-ui' ||
-      rawFamily === 'flat-ui' ||
-      rawFamily === 'nexus-bento' ||
       rawFamily === 'mica-fluent' ||
       rawFamily === 'iridescent-liquid-glass'
         ? rawFamily
@@ -458,101 +456,202 @@ const THEME_VISUAL_META: Record<CardStyleMode, ThemeVisualMeta> = {
       { name: '12 · POS Sky', hex: '#3BB8E6' },
     ],
   },
-  'flat-ui': {
-    radius: '8px',
-    activeRingColor: '#3B82F6',
-    activeBorderClass: 'border-2 border-[#3B82F6]',
-    idleBorderClass: 'border-0',
-    activeBadgeClass: 'bg-[#3B82F6] text-white border-0',
-    iconColor: '#3B82F6',
-    titleTextClass: 'text-[#111827]',
-    bodyTextClass: 'text-[#374151]',
-    accentTextClass: 'text-[#2563EB]',
-    previewBorderClass: 'border-0',
-    dividerClass: 'border-[#E5E7EB]',
-    ctaIdleClass: 'bg-[#F3F4F6] text-[#111827] hover:bg-[#E5E7EB] hover:scale-105 border-0 rounded-md transition-all duration-200',
-    ctaActiveClass: 'bg-[#3B82F6] text-white hover:bg-[#2563EB] hover:scale-105 border-0 rounded-md transition-all duration-200',
-    toggleTrackDarkClass: 'bg-[#111827] border-0',
-    toggleTrackLightClass: 'bg-[#F3F4F6] border-0',
-    toggleThumbDarkClass: 'bg-[#3B82F6] text-white',
-    toggleThumbLightClass: 'bg-[#3B82F6] text-white',
+  'light-glassmorphism': {
+    radius: '18px',
+    activeRingColor: '#0284C7',
+    activeBorderClass: 'border-[#0284C7]',
+    idleBorderClass: 'border-white/80 hover:border-sky-400/70',
+    activeBadgeClass: 'bg-sky-50/90 text-[#0284C7] border-sky-300/60 shadow-xs backdrop-blur-[16px]',
+    iconColor: '#0284C7',
+    titleTextClass: 'text-[#0F172A]',
+    bodyTextClass: 'text-[#334155]',
+    accentTextClass: 'text-[#0284C7]',
+    previewBorderClass: 'border-white/80',
+    dividerClass: 'border-sky-200/60',
+    ctaIdleClass: 'bg-white/85 text-[#0284C7] hover:bg-white border border-sky-200/80 shadow-xs backdrop-blur-[16px]',
+    ctaActiveClass: 'bg-gradient-to-r from-[#0284C7] via-[#6366F1] to-[#EC4899] text-white font-bold shadow-xs border border-white/60',
+    toggleTrackDarkClass: 'bg-slate-900 border-slate-700',
+    toggleTrackLightClass: 'bg-sky-50 border-sky-200',
+    toggleThumbDarkClass: 'bg-gradient-to-br from-[#38BDF8] to-[#8B5CF6] text-white',
+    toggleThumbLightClass: 'bg-gradient-to-br from-[#0284C7] to-[#6366F1] text-white',
     demoVideoUrl: 'https://cdn.dribbble.com/userupload/13498087/file/original-b120f6a1a15d71e493f8d4b2d13b0296.mp4',
     gradientBars: [
-      { label: 'Primary', width: '92%', gradient: '#3B82F6' },
-      { label: 'Secondary', width: '78%', gradient: '#10B981' },
-      { label: 'Accent', width: '64%', gradient: '#F59E0B' },
+      { label: 'Sky Frost', width: '94%', gradient: 'linear-gradient(90deg, #0284C7, #6366F1)' },
+      { label: 'Prism', width: '82%', gradient: 'linear-gradient(90deg, #6366F1, #EC4899)' },
+      { label: 'Aqua', width: '70%', gradient: 'linear-gradient(90deg, #0D9488, #0284C7)' },
     ],
     primaryPalette: [
-      { name: 'Action Blue', hex: '#3B82F6' },
-      { name: 'Emerald 500', hex: '#10B981' },
-      { name: 'Amber 500', hex: '#F59E0B' },
-      { name: 'Gray 100', hex: '#F3F4F6' },
-      { name: 'Pure White', hex: '#FFFFFF' },
-      { name: 'Gray 900', hex: '#111827' },
+      { name: 'Daylight Frost', hex: '#F0F9FF' },
+      { name: 'Sky Prism', hex: '#0284C7' },
+      { name: 'Indigo Glass', hex: '#6366F1' },
+      { name: 'Slate Ink', hex: '#0F172A' },
     ],
   },
-  'nexus-bento': {
-    radius: '12px',
-    activeRingColor: '#8B5CF6',
-    activeBorderClass: 'border border-[#8B5CF6]/70',
-    idleBorderClass: 'border border-white/10 hover:border-[#8B5CF6]/50',
-    activeBadgeClass: 'bg-[#111827] text-[#38BDF8] border border-white/15 shadow-xs backdrop-blur-xl',
-    iconColor: '#8B5CF6',
+  'light-cowhide-leather': {
+    radius: '14px',
+    activeRingColor: '#B45309',
+    activeBorderClass: 'border-[#B45309]',
+    idleBorderClass: 'border-[#D4A373]/60 hover:border-[#B45309]',
+    activeBadgeClass: 'bg-[#FEF3C7] text-[#92400E] border-[#D97706]/50',
+    iconColor: '#B45309',
+    titleTextClass: 'text-[#2C1808]',
+    bodyTextClass: 'text-[#5C3A1D]',
+    accentTextClass: 'text-[#B45309]',
+    previewBorderClass: 'border-[#D4A373]/55 border-dashed',
+    dividerClass: 'border-[#D4A373]/40 border-dashed',
+    ctaIdleClass: 'bg-[#FDF8EE] text-[#78350F] hover:bg-[#FEF3C7] border border-[#D4A373]/60',
+    ctaActiveClass: 'bg-gradient-to-r from-[#D97706] to-[#92400E] text-white shadow-xs border border-[#B45309]',
+    toggleTrackDarkClass: 'bg-[#3D210B] border-[#F5DEB3]/55',
+    toggleTrackLightClass: 'bg-[#FEF3C7] border-[#D97706]/60',
+    toggleThumbDarkClass: 'bg-gradient-to-br from-[#FDE68A] to-[#D97706] text-[#3D210B]',
+    toggleThumbLightClass: 'bg-gradient-to-br from-[#D97706] to-[#92400E] text-white',
+    outlineStyle: (isActive) => ({
+      outline: isActive ? '2px dashed #B45309' : '1.5px dashed rgba(180, 83, 9, 0.38)',
+      outlineOffset: '-6px',
+    }),
+    demoVideoUrl:
+      'https://cdn.scena.ai/project/10223/50b7b30031d4b9124af4948a069cdf530ca8f0942767f6e6b713c350cb8bd6b2.mp4',
+    gradientBars: [
+      { label: 'Cream Hide', width: '88%', gradient: 'linear-gradient(90deg, #D97706, #B45309)' },
+      { label: 'Saddle Stitch', width: '72%', gradient: 'linear-gradient(90deg, #92400E, #D97706)' },
+    ],
+    primaryPalette: [
+      { name: 'Cream Leather', hex: '#FAF3E8' },
+      { name: 'Saddle Amber', hex: '#D97706' },
+      { name: 'Cognac Stitch', hex: '#92400E' },
+      { name: 'Espresso Ink', hex: '#2C1808' },
+    ],
+  },
+  'light-walnut-wood': {
+    radius: '14px',
+    activeRingColor: '#9A5B25',
+    activeBorderClass: 'border-[#9A5B25]',
+    idleBorderClass: 'border-[#D6B892]/70 hover:border-[#9A5B25]',
+    activeBadgeClass: 'bg-[#F5E9D6] text-[#5A341C] border-[#9A5B25]/45',
+    iconColor: '#9A5B25',
+    titleTextClass: 'text-[#26150B]',
+    bodyTextClass: 'text-[#52341E]',
+    accentTextClass: 'text-[#9A5B25]',
+    previewBorderClass: 'border-[#D6B892]/60 border-solid',
+    dividerClass: 'border-[#D6B892]/45 border-solid',
+    ctaIdleClass: 'bg-[#FBF7F0] text-[#5A341C] hover:bg-[#F5E9D6] border border-[#D6B892]/70',
+    ctaActiveClass: 'bg-gradient-to-r from-[#9A5B25] to-[#6B3B16] text-white font-bold shadow-xs border border-[#7C471C]',
+    toggleTrackDarkClass: 'bg-[#1B1009] border-[#F5C478]/50',
+    toggleTrackLightClass: 'bg-[#F5E9D6] border-[#9A5B25]/50',
+    toggleThumbDarkClass: 'bg-gradient-to-br from-[#FDE68A] to-[#D97706] text-[#1A0E07]',
+    toggleThumbLightClass: 'bg-gradient-to-br from-[#9A5B25] to-[#6B3B16] text-white',
+    outlineStyle: (isActive) => ({
+      outline: isActive ? '1.5px solid #9A5B25' : '1px solid rgba(154, 91, 37, 0.28)',
+      outlineOffset: '-6px',
+    }),
+    demoVideoUrl:
+      'https://cdn.scena.ai/project/10223/50b7b30031d4b9124af4948a069cdf530ca8f0942767f6e6b713c350cb8bd6b2.mp4',
+    gradientBars: [
+      { label: 'Maple Grain', width: '92%', gradient: 'linear-gradient(90deg, #B47236, #7C471C)' },
+      { label: 'Warm Oak', width: '78%', gradient: 'linear-gradient(90deg, #D97706, #9A5B25)' },
+    ],
+    primaryPalette: [
+      { name: 'Natural Ash', hex: '#FBF7F0' },
+      { name: 'Warm Oak', hex: '#9A5B25' },
+      { name: 'Heartwood', hex: '#5A341C' },
+      { name: 'Timber Ink', hex: '#26150B' },
+    ],
+  },
+  'light-deep-ocean': {
+    radius: '14px',
+    activeRingColor: '#0284C7',
+    activeBorderClass: 'border-[#0284C7]',
+    idleBorderClass: 'border-sky-200 hover:border-sky-400',
+    activeBadgeClass: 'bg-sky-100 text-[#0369A1] border-sky-300',
+    iconColor: '#0284C7',
+    titleTextClass: 'text-[#0C2D48]',
+    bodyTextClass: 'text-[#1E4E79]',
+    accentTextClass: 'text-[#0284C7]',
+    previewBorderClass: 'border-sky-300/70 border-solid',
+    dividerClass: 'border-sky-200/70 border-solid',
+    ctaIdleClass: 'bg-[#F0F9FF] text-[#0369A1] hover:bg-sky-100 border border-sky-200',
+    ctaActiveClass: 'bg-gradient-to-r from-[#0284C7] to-[#0891B2] text-white shadow-xs border border-sky-500',
+    toggleTrackDarkClass: 'bg-[#0A1128] border-sky-500/40',
+    toggleTrackLightClass: 'bg-sky-100 border-sky-300',
+    toggleThumbDarkClass: 'bg-sky-400 text-slate-950',
+    toggleThumbLightClass: 'bg-[#0284C7] text-white',
+    outlineStyle: (isActive) => ({
+      outline: isActive ? '2px solid #0284C7' : '1.5px solid rgba(2, 132, 199, 0.28)',
+      outlineOffset: '-6px',
+    }),
+    demoVideoUrl: 'https://cdn.scena.ai/project/10223/cc5a8e558d2380dc8bfb96fd26cd877e444d63b6a7036a8530abd823d6d6da63.mp4',
+    gradientBars: [
+      { label: 'Lagoon', width: '92%', gradient: 'linear-gradient(90deg, #0284C7, #06B6D4)' },
+      { label: 'Coral Reef', width: '78%', gradient: 'linear-gradient(90deg, #0891B2, #38BDF8)' },
+    ],
+    primaryPalette: [
+      { name: 'Lagoon Mist', hex: '#F0F9FF' },
+      { name: 'Pacific Blue', hex: '#0284C7' },
+      { name: 'Reef Aqua', hex: '#0891B2' },
+      { name: 'Marine Ink', hex: '#0C2D48' },
+    ],
+  },
+  'dark-neumorphism-soft-ui': {
+    radius: '22px',
+    activeRingColor: '#818CF8',
+    activeBorderClass: 'border-0',
+    idleBorderClass: 'border-0',
+    activeBadgeClass:
+      'bg-[#1E2430] text-[#A5B4FC] border-0 shadow-[-4px_-4px_8px_rgba(45,55,72,0.55),4px_4px_10px_rgba(8,11,16,0.85)]',
+    iconColor: '#818CF8',
+    titleTextClass: 'text-[#F1F5F9]',
+    bodyTextClass: 'text-[#CBD5E1]',
+    accentTextClass: 'text-[#A5B4FC]',
+    previewBorderClass: 'border-0',
+    dividerClass: 'border-0',
+    ctaIdleClass:
+      'bg-[#1E2430] text-[#F1F5F9] hover:text-[#A5B4FC] border-0 shadow-[-5px_-5px_10px_rgba(45,55,72,0.52),5px_5px_12px_rgba(8,11,16,0.85)] active:shadow-[inset_-4px_-4px_8px_rgba(45,55,72,0.5),inset_4px_4px_8px_rgba(8,11,16,0.85)]',
+    ctaActiveClass:
+      'bg-[#6366F1] text-white border-0 shadow-[-4px_-4px_10px_rgba(45,55,72,0.45),5px_5px_12px_rgba(8,11,16,0.85)]',
+    toggleTrackDarkClass: 'bg-[#171C26] border-0',
+    toggleTrackLightClass: 'bg-[#6366F1] border-0',
+    toggleThumbDarkClass: 'bg-[#252D3D] text-[#A5B4FC]',
+    toggleThumbLightClass: 'bg-[#FFFFFF] text-[#4F46E5]',
+    demoVideoUrl: 'https://cdn.dribbble.com/userupload/18230475/file/original-d7ab36998c2277e97c1996d837a4673c.mp4',
+    gradientBars: [
+      { label: 'Dark Neu', width: '86%', gradient: 'linear-gradient(90deg, #6366F1, #818CF8)' },
+      { label: 'Soft Slate', width: '70%', gradient: 'linear-gradient(90deg, #38BDF8, #6366F1)' },
+    ],
+    primaryPalette: [
+      { name: 'Dark Clay', hex: '#1E2430' },
+      { name: 'Electric Indigo', hex: '#6366F1' },
+      { name: 'Deep Shadow', hex: '#0D1017' },
+      { name: 'Soft Frost', hex: '#F1F5F9' },
+    ],
+  },
+  'dark-mica-fluent': {
+    radius: '18px',
+    activeRingColor: '#38BDF8',
+    activeBorderClass: 'border-[#38BDF8]',
+    idleBorderClass: 'border-white/15 hover:border-[#38BDF8]/65',
+    activeBadgeClass: 'bg-[#182032]/90 text-[#38BDF8] border-[#38BDF8]/40 shadow-xs backdrop-blur-[20px]',
+    iconColor: '#38BDF8',
     titleTextClass: 'text-[#F8FAFC]',
     bodyTextClass: 'text-[#CBD5E1]',
     accentTextClass: 'text-[#38BDF8]',
-    previewBorderClass: 'border-white/10',
-    dividerClass: 'border-white/10',
-    ctaIdleClass: 'bg-[#111827]/85 text-[#F8FAFC] hover:bg-[#1E293B] border border-white/10 rounded-xl transition-all duration-200',
-    ctaActiveClass: 'bg-gradient-to-r from-[#8B5CF6] via-[#38BDF8] to-[#EC4899] text-white border border-white/20 rounded-xl shadow-md transition-all duration-200',
-    toggleTrackDarkClass: 'bg-[#111827] border border-white/15',
-    toggleTrackLightClass: 'bg-[#F4F7FB] border border-slate-200',
-    toggleThumbDarkClass: 'bg-gradient-to-br from-[#8B5CF6] to-[#38BDF8] text-white',
-    toggleThumbLightClass: 'bg-gradient-to-br from-[#7C3AED] to-[#EC4899] text-white',
-    demoVideoUrl: 'https://cdn.dribbble.com/userupload/13498087/file/original-b120f6a1a15d71e493f8d4b2d13b0296.mp4',
+    previewBorderClass: 'border-white/20',
+    dividerClass: 'border-white/15',
+    ctaIdleClass: 'bg-[#182032]/85 text-[#F8FAFC] hover:bg-[#222D45] border border-white/20 shadow-xs',
+    ctaActiveClass: 'bg-gradient-to-r from-[#EA1A7F] via-[#8B5CF6] to-[#38BDF8] text-white shadow-xs border border-[#38BDF8]/60',
+    toggleTrackDarkClass: 'bg-[#101624] border-white/20',
+    toggleTrackLightClass: 'bg-[#5274FF] border-[#AF64E8]',
+    toggleThumbDarkClass: 'bg-gradient-to-br from-[#38BDF8] to-[#8B5CF6] text-white',
+    toggleThumbLightClass: 'bg-gradient-to-br from-[#EA1A7F] to-[#5274FF] text-white',
+    demoVideoUrl: 'https://cdn.dribbble.com/userupload/18230475/file/original-d7ab36998c2277e97c1996d837a4673c.mp4',
     gradientBars: [
-      { label: 'Violet Halo', width: '94%', gradient: 'linear-gradient(90deg, #8B5CF6, #38BDF8)' },
-      { label: 'Pink Halo', width: '82%', gradient: 'linear-gradient(90deg, #38BDF8, #EC4899)' },
+      { label: 'Mica Dark', width: '92%', gradient: 'linear-gradient(90deg, #38BDF8, #8B5CF6)' },
+      { label: 'Fluent Bloom', width: '78%', gradient: 'linear-gradient(90deg, #EA1A7F, #8B5CF6)' },
     ],
     primaryPalette: [
-      { name: 'Dark Canvas', hex: '#090D16' },
-      { name: 'Frosted Nav', hex: '#111827' },
-      { name: 'Violet Halo', hex: '#8B5CF6' },
-      { name: 'Sky Halo', hex: '#38BDF8' },
-      { name: 'Pink Halo', hex: '#EC4899' },
-      { name: 'Light Canvas', hex: '#F4F7FB' },
-    ],
-  },
-  'light-nexus-bento': {
-    radius: '12px',
-    activeRingColor: '#7C3AED',
-    activeBorderClass: 'border border-[#7C3AED]/60',
-    idleBorderClass: 'border border-slate-200 hover:border-[#7C3AED]/45',
-    activeBadgeClass: 'bg-white text-[#7C3AED] border border-[#7C3AED]/30 shadow-xs backdrop-blur-xl',
-    iconColor: '#7C3AED',
-    titleTextClass: 'text-[#0F172A]',
-    bodyTextClass: 'text-[#334155]',
-    accentTextClass: 'text-[#7C3AED]',
-    previewBorderClass: 'border-slate-200',
-    dividerClass: 'border-slate-200',
-    ctaIdleClass: 'bg-white/90 text-[#0F172A] hover:bg-[#F5F3FF] border border-slate-200 rounded-xl transition-all duration-200',
-    ctaActiveClass: 'bg-gradient-to-r from-[#7C3AED] via-[#0284C7] to-[#EC4899] text-white border border-white/25 rounded-xl shadow-md transition-all duration-200',
-    toggleTrackDarkClass: 'bg-[#111827] border border-white/15',
-    toggleTrackLightClass: 'bg-[#F4F7FB] border border-slate-200',
-    toggleThumbDarkClass: 'bg-gradient-to-br from-[#8B5CF6] to-[#38BDF8] text-white',
-    toggleThumbLightClass: 'bg-gradient-to-br from-[#7C3AED] to-[#EC4899] text-white',
-    demoVideoUrl: 'https://cdn.dribbble.com/userupload/13498087/file/original-b120f6a1a15d71e493f8d4b2d13b0296.mp4',
-    gradientBars: [
-      { label: 'Violet Halo', width: '92%', gradient: 'linear-gradient(90deg, #7C3AED, #0284C7)' },
-      { label: 'Pink Halo', width: '80%', gradient: 'linear-gradient(90deg, #0284C7, #EC4899)' },
-    ],
-    primaryPalette: [
-      { name: 'Light Canvas', hex: '#F4F7FB' },
-      { name: 'Pure Card', hex: '#FFFFFF' },
-      { name: 'Violet Halo', hex: '#7C3AED' },
-      { name: 'Sky Halo', hex: '#0284C7' },
-      { name: 'Pink Halo', hex: '#EC4899' },
-      { name: 'Dark Canvas', hex: '#090D16' },
+      { name: 'Mica Obsidian', hex: '#101624' },
+      { name: 'Fluent Sky', hex: '#38BDF8' },
+      { name: 'Mica Violet', hex: '#8B5CF6' },
+      { name: 'Fluent Magenta', hex: '#EA1A7F' },
     ],
   },
   'mica-fluent': {
@@ -792,7 +891,7 @@ export const InterfaceView: React.FC<InterfaceViewProps> = ({ onShowNotification
       } catch {
         // ignore storage errors
       }
-      const targetNeuStyle: CardStyleMode = 'neumorphism-soft-ui';
+      const targetNeuStyle: CardStyleMode = isDark ? 'dark-neumorphism-soft-ui' : 'neumorphism-soft-ui';
       const targetCfg = getCardStyleConfig(targetNeuStyle);
       setCardStyle(targetNeuStyle);
       onShowNotification?.(
@@ -1422,7 +1521,7 @@ export const InterfaceView: React.FC<InterfaceViewProps> = ({ onShowNotification
               <div
                 role="group"
                 aria-label={isEn ? 'Select individual interface theme' : 'Danh sách từng giao diện riêng biệt'}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 w-full min-w-0"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 w-full min-w-0"
               >
                 {UNIFIED_INTERFACE_THEMES.map((preset) => {
                   const isActiveTheme = cardStyle === preset.id;
@@ -1528,13 +1627,13 @@ export const InterfaceView: React.FC<InterfaceViewProps> = ({ onShowNotification
             ) : (
               <div
                 id="interface-themes-grid"
-                data-cols="auto"
+                data-cols="4"
                 data-card-layout="responsive-grid"
                 data-card-shape="horizontal-rect"
                 data-element-name="Danh sách tất cả thẻ giao diện"
                 data-element-type="container"
                 data-element-page="interface"
-                className="interface-themes-grid unified-cards-grid card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch w-full max-w-full min-w-0"
+                className="interface-themes-grid unified-cards-grid card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch w-full max-w-full min-w-0"
               >
                 {visibleThemeEntries.map(({ preset, group }) => {
                   const groupIcon = group.icon || 'palette';

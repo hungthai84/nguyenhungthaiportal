@@ -43,8 +43,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const effectiveCardStyle = cardStyle || currentTheme;
   const isLeatherTheme =
     effectiveCardStyle === 'cowhide-leather' ||
-    effectiveCardStyle === 'walnut-wood';
-  const isOceanTheme = effectiveCardStyle === 'deep-ocean';
+    effectiveCardStyle === 'light-cowhide-leather' ||
+    effectiveCardStyle === 'walnut-wood' ||
+    effectiveCardStyle === 'light-walnut-wood';
+  const isOceanTheme =
+    effectiveCardStyle === 'deep-ocean' ||
+    effectiveCardStyle === 'light-deep-ocean';
 
   const homeContainerRef = useRef<HTMLDivElement | null>(null);
   const isDark = themeIsDark || getCardStyleConfig(normalizeCardStyle(effectiveCardStyle)).isDark;
@@ -440,18 +444,20 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                className="md:col-span-6 flex items-center justify-center order-1 md:order-2 py-0 sm:py-2"
+                className="w-full min-w-0 md:col-span-6 flex items-center justify-center order-1 md:order-2 py-0 sm:py-2"
               >
                 <div
                   id="el-p0-div-96"
-                  className="relative flex items-center justify-center w-[min(276px,72vw)] h-[min(276px,72vw)] sm:w-[min(420px,76vw)] sm:h-[min(420px,76vw)] md:w-[min(440px,46vw,66vh)] md:h-[min(440px,46vw,66vh)] lg:w-[min(520px,48vw,70vh)] lg:h-[min(520px,48vw,70vh)] xl:w-[min(560px,50vw,74vh)] xl:h-[min(560px,50vw,74vh)] shrink-0"
+                  style={{ aspectRatio: '1 / 1' }}
+                  className="relative flex items-center justify-center w-full max-w-[min(268px,72vw)] sm:max-w-[min(370px,72vw)] md:max-w-[min(390px,40vw,58vh)] lg:max-w-[min(450px,41vw,64vh)] xl:max-w-[min(480px,42vw,68vh)] aspect-square shrink-0 mx-auto"
                 >
                   <HomeCursorParallaxFloatingHero isEn={isEn} isDark={isDark}>
                     <div
                       id="home-hero-circle-frame"
-                      className="relative w-[calc(100%-34px)] h-[calc(100%-34px)] sm:w-[calc(100%-44px)] sm:h-[calc(100%-44px)] rounded-full overflow-visible flex items-center justify-center bg-transparent border-0 shadow-none"
+                      className="relative w-[88%] h-[88%] aspect-square m-auto rounded-full overflow-visible flex items-center justify-center bg-transparent border-0 shadow-none"
                       style={{
-                        borderRadius: '9999px',
+                        aspectRatio: '1 / 1',
+                        borderRadius: '50%',
                         background: 'transparent',
                         backgroundColor: 'transparent',
                         border: 'none',
@@ -468,7 +474,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         muteVideo1={true}
                         loopVideo1={true}
                         capsuleVariant="home"
-                        className="absolute inset-0 z-0 pointer-events-auto rounded-full"
+                        className="absolute inset-0 z-0 w-full h-full aspect-square pointer-events-auto rounded-full"
                       />
                     </div>
                   </HomeCursorParallaxFloatingHero>

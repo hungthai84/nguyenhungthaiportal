@@ -17,14 +17,14 @@ html body :is(
   #contact-main-card,
   [id^="letter-card-"]
 ):not(#pdf-page-container):not(#app-header):not(#app-footer) {
-  background: var(--surface-primary-bg, var(--bg-main)) !important;
-  border: var(--card-border-width, 1px) solid var(--surface-primary-border, var(--border-color)) !important;
-  border-radius: 0px !important;
+  background: var(--surface-primary-bg, var(--glass-background, var(--bg-main))) !important;
+  border: var(--card-border-width, var(--glass-border-width, 0.555px)) solid var(--surface-primary-border, var(--glass-border, var(--border-color))) !important;
+  border-radius: var(--radius-primary-surface, var(--radius-main, 14px)) !important;
   color: var(--text-primary) !important;
-  backdrop-filter: var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 18px))) saturate(var(--surface-primary-saturate, var(--glass-saturate, 140%)))) !important;
-  -webkit-backdrop-filter: var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 18px))) saturate(var(--surface-primary-saturate, var(--glass-saturate, 140%)))) !important;
-  box-shadow: var(--layer-l1-shadow, var(--elevation-primary-surface)) !important;
-  transition: var(--surface-primary-transition, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease, color 220ms ease) !important;
+  backdrop-filter: var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%)))) !important;
+  -webkit-backdrop-filter: var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%)))) !important;
+  box-shadow: var(--layer-l1-shadow, var(--elevation-primary-surface, var(--glass-shadow))) !important;
+  transition: var(--surface-primary-transition, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease) !important;
   transform: none !important;
 }
 

@@ -111,9 +111,10 @@ export const EducationBookPresentationOverlay: React.FC<
     h: typeof window !== 'undefined' ? window.innerHeight : 800,
   }));
 
-  const bookElRef = useRef<HTMLButtonElement | null>(null);
+  const bookElRef = useRef<HTMLDivElement | null>(null);
   const activeAnimRef = useRef<Animation | null>(null);
   const lightTimerRef = useRef<number | null>(null);
+  const pullFallbackTimerRef = useRef<number | null>(null);
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
 
@@ -121,6 +122,10 @@ export const EducationBookPresentationOverlay: React.FC<
     if (lightTimerRef.current !== null) {
       window.clearTimeout(lightTimerRef.current);
       lightTimerRef.current = null;
+    }
+    if (pullFallbackTimerRef.current !== null) {
+      window.clearTimeout(pullFallbackTimerRef.current);
+      pullFallbackTimerRef.current = null;
     }
     if (activeAnimRef.current) {
       try {
@@ -187,6 +192,27 @@ export const EducationBookPresentationOverlay: React.FC<
     const midScaleX = sx + (1 - sx) * 0.72;
     const midScaleY = sy + (1 - sy) * 0.72;
 
+    const finalizePullIn = () => {
+      if (pullFallbackTimerRef.current !== null) {
+        window.clearTimeout(pullFallbackTimerRef.current);
+        pullFallbackTimerRef.current = null;
+      }
+      if (activeAnimRef.current) {
+        const currentAnim = activeAnimRef.current;
+        activeAnimRef.current = null;
+        try {
+          currentAnim.commitStyles();
+          currentAnim.cancel();
+        } catch {
+          // fallback if commitStyles is unsupported
+        }
+      }
+      el.style.transform =
+        'translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateY(0deg) rotateX(0deg)';
+      setPhase('presented');
+      setIsLit(true);
+    };
+
     const anim = el.animate(
       [
         {
@@ -224,20 +250,14 @@ export const EducationBookPresentationOverlay: React.FC<
     }, 560);
 
     anim.onfinish = () => {
-      if (activeAnimRef.current === anim) {
-        activeAnimRef.current = null;
-        try {
-          anim.commitStyles();
-          anim.cancel();
-        } catch {
-          // fallback if commitStyles is unsupported
-        }
-        el.style.transform =
-          'translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateY(0deg) rotateX(0deg)';
-      }
-      setPhase('presented');
-      setIsLit(true);
+      finalizePullIn();
     };
+
+    pullFallbackTimerRef.current = window.setTimeout(() => {
+      if (phaseRef.current === 'pulling') {
+        finalizePullIn();
+      }
+    }, 860);
 
     return () => {
       clearTimersAndAnim();
@@ -384,8 +404,13 @@ export const EducationBookPresentationOverlay: React.FC<
       {/* Top-right floating Close (X) button */}
       <button
         type="button"
-        className="edu-book-presentation-close"
+        className="edu-book-presentation-close fixed no-theme-btn"
         data-visible={backdropVisible ? 'true' : 'false'}
+        style={{
+          position: 'fixed',
+          top: 'max(18px, env(safe-area-inset-top, 18px))',
+          right: 'max(18px, env(safe-area-inset-right, 18px))',
+        }}
         onClick={(e) => {
           e.stopPropagation();
           handleClose();
@@ -398,14 +423,17 @@ export const EducationBookPresentationOverlay: React.FC<
 
       {/* Center Stage: Only the 3D book itself (no large enclosing card or extra borders) */}
       <div className="edu-book-presentation-stage">
-        <button
+        <div
           ref={bookElRef}
-          type="button"
-          className="edu-presented-book-3d"
+          role="button"
+          tabIndex={0}
+          data-rect-button="true"
+          className="edu-presented-book-3d no-theme-btn"
           data-lit={isLit ? 'true' : 'false'}
           style={{
             width: `${targetBox.width}px`,
             height: `${targetBox.height}px`,
+            borderRadius: '6px 14px 14px 6px',
           }}
           aria-label={
             isEn
@@ -419,9 +447,16 @@ export const EducationBookPresentationOverlay: React.FC<
           }
           onClick={(e) => {
             e.stopPropagation();
-            if (phaseRef.current !== 'presented') return;
             SoundEngine.playBookOpen?.();
             onOpenInterior(presented.course);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              e.stopPropagation();
+              SoundEngine.playBookOpen?.();
+              onOpenInterior(presented.course);
+            }
           }}
         >
           {/* Soft ambient + contact drop shadow behind and beneath book */}
@@ -438,7 +473,10 @@ export const EducationBookPresentationOverlay: React.FC<
           <span className="edu-presented-book-pages" aria-hidden="true" />
 
           {/* Crisp front-facing cover preserving exact design, textures, motifs & data */}
-          <div className="edu-presented-book-cover-shell">
+          <div
+            className="edu-presented-book-cover-shell"
+            style={{ borderRadius: '6px 14px 14px 6px' }}
+          >
             <EducationBookCoverArt
               course={presented.course}
               courseColor={presented.accentHex}
@@ -452,7 +490,7 @@ export const EducationBookPresentationOverlay: React.FC<
             />
             <span className="edu-presented-book-lighting" aria-hidden="true" />
           </div>
-        </button>
+        </div>
       </div>
     </div>,
     document.body

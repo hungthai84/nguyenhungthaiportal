@@ -81,16 +81,21 @@ const PROJECTS_UX_308_050_CSS = `
   box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
 }
 
-/* #308 Responsive Grid Card View */
+/* #308 Responsive Grid Card View (4 Columns on Desktop) */
 html body #projects-page-container #projects-grid[data-view="grid"] {
   display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)) !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   grid-auto-rows: 1fr !important;
   gap: var(--grid-cards-gap, 16px) !important;
   row-gap: var(--grid-cards-gap, 16px) !important;
   column-gap: var(--grid-cards-gap, 16px) !important;
   align-items: stretch !important;
   justify-items: stretch !important;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  html body #projects-page-container #projects-grid[data-view="grid"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
 }
 @media (max-width: 639px) {
   html body #projects-page-container #projects-grid[data-view="grid"] {
@@ -460,12 +465,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
 }) => {
   const { isDark: themeIsDark } = useTheme();
   const projectsBannerVideo = getDefaultBannerVideoConfig('projects');
-  const isDark =
-    themeIsDark ||
-    currentTheme === 'dark-liquid-glass' ||
-    currentTheme === 'cowhide-leather' ||
-    currentTheme === 'walnut-wood' ||
-    currentTheme === 'deep-ocean';
+  const isDark = themeIsDark;
   const isLight = !isDark;
 
   const [activeCategory, setActiveCategory] = useState<string>('all');
@@ -1181,18 +1181,18 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                   )}
                 </div>
 
-                {/* Lucian UX/UI #308 Grid / List / Phase / Campaign switcher */}
+                {/* Lucian UX/UI #308 Grid / List switcher */}
                 <div
                   className="u308-vs shrink-0 relative"
                   role="group"
-                  aria-label="Chuyển đổi chế độ hiển thị Lưới, Danh sách, Giai đoạn hoặc Chiến dịch"
+                  aria-label="Chuyển đổi chế độ hiển thị Lưới hoặc Danh sách"
                 >
                   <button
                     id="projects-view-grid-btn"
                     type="button"
                     className="u308-v"
                     data-v="grid"
-                    aria-pressed={viewLayoutMode === 'grid'}
+                    aria-pressed={viewLayoutMode !== 'list'}
                     aria-label="Chế độ dạng lưới (Grid view)"
                     title="Hiển thị dạng lưới (Grid)"
                     onClick={() => handleSwitchViewLayout('grid')}
@@ -1211,8 +1211,8 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                     className="u308-v"
                     data-v="list"
                     aria-pressed={viewLayoutMode === 'list'}
-                    aria-label="Chế độ dạng danh sách 2 cột (List view)"
-                    title="Hiển thị dạng danh sách 2 cột"
+                    aria-label="Chế độ dạng danh sách (List view)"
+                    title="Hiển thị dạng danh sách"
                     onClick={() => handleSwitchViewLayout('list')}
                   >
                     <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -1223,244 +1223,13 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                     </svg>
                     <span className="hidden sm:inline">Danh sách</span>
                   </button>
-
-                  <div className="relative inline-flex">
-                    <button
-                      id="projects-view-phase-btn"
-                      type="button"
-                      className="u308-v"
-                      data-v="phase"
-                      aria-pressed={viewLayoutMode === 'phase'}
-                      aria-expanded={isPhaseDropdownOpen}
-                      aria-haspopup="listbox"
-                      aria-label="Hiển thị theo giai đoạn"
-                      title="Nhóm dự án theo giai đoạn"
-                      onClick={() => {
-                        handleSwitchViewLayout('phase');
-                        setIsCampaignDropdownOpen(false);
-                        setIsPhaseDropdownOpen((prev) => (viewLayoutMode === 'phase' ? !prev : true));
-                      }}
-                    >
-                      <WebIcon name="git-branch" className="w-3.5 h-3.5 shrink-0" />
-                      <span className="hidden sm:inline">
-                        {selectedPhaseFilter === 'all' ? 'Giai đoạn' : selectedPhaseFilter}
-                      </span>
-                      <WebIcon
-                        name="chevron-down"
-                        className={cn(
-                          'w-3 h-3 shrink-0 transition-transform duration-200',
-                          isPhaseDropdownOpen && 'rotate-180'
-                        )}
-                      />
-                    </button>
-
-                    <AnimatePresence>
-                      {isPhaseDropdownOpen && (
-                        <SpringDropdownMenu
-                          id="projects-phase-listbox"
-                          data-element-type="card"
-                          placement="down"
-                          origin="100% 0%"
-                          role="listbox"
-                          className="banner-dropdown-menu bento-card glass-card absolute right-0 top-[calc(100%+8px)] w-max min-w-[13rem] max-w-xs rounded-[14px] py-2 px-2 z-50 flex flex-col gap-1"
-                        >
-                          {[
-                            { id: 'all', label: 'Tất cả giai đoạn' },
-                            { id: 'Giai đoạn 1', label: 'Giai đoạn 1' },
-                            { id: 'Giai đoạn 2', label: 'Giai đoạn 2' },
-                            { id: 'Giai đoạn 3', label: 'Giai đoạn 3' },
-                            { id: 'Xuyên suốt', label: 'Xuyên suốt' },
-                          ].map((phaseOpt) => {
-                            const isSelected = selectedPhaseFilter === phaseOpt.id;
-                            return (
-                              <button
-                                key={phaseOpt.id}
-                                type="button"
-                                role="option"
-                                aria-selected={isSelected}
-                                data-selected={isSelected ? 'true' : undefined}
-                                onClick={() => {
-                                  SoundEngine.playTap();
-                                  setSelectedPhaseFilter(phaseOpt.id);
-                                  setViewLayoutMode('phase');
-                                  setIsPhaseDropdownOpen(false);
-                                }}
-                                className={cn(
-                                  'theme-dropdown-option w-full flex items-center justify-between px-3 py-1.5 rounded-[12px] typo-nav font-semibold font-play transition-all cursor-pointer text-left',
-                                  isSelected ? 'shadow-xs font-bold' : ''
-                                )}
-                              >
-                                <span className="truncate">{phaseOpt.label}</span>
-                                {isSelected && <SpringTick active={isSelected} />}
-                              </button>
-                            );
-                          })}
-                        </SpringDropdownMenu>
-                      )}
-                    </AnimatePresence>
-                  </div>
-
-                  <div className="relative inline-flex">
-                    <button
-                      id="projects-view-fan-btn"
-                      type="button"
-                      className="u308-v"
-                      data-v="fan"
-                      aria-pressed={viewLayoutMode === 'fan'}
-                      aria-expanded={isCampaignDropdownOpen}
-                      aria-haspopup="listbox"
-                      aria-label="Nhóm theo chiến dịch (Fan Card)"
-                      title="Nhóm dự án theo chiến dịch"
-                      onClick={() => {
-                        handleSwitchViewLayout('fan');
-                        setIsPhaseDropdownOpen(false);
-                        setIsCampaignDropdownOpen((prev) => (viewLayoutMode === 'fan' ? !prev : true));
-                      }}
-                    >
-                      <WebIcon name="layers" className="w-3.5 h-3.5 shrink-0" />
-                      <span className="hidden sm:inline">
-                        {selectedCampaignFilter === 'all'
-                          ? 'Chiến dịch'
-                          : PROJECT_CARD_GROUPS.find((g) => g.id === selectedCampaignFilter)?.code || 'Chiến dịch'}
-                      </span>
-                      <WebIcon
-                        name="chevron-down"
-                        className={cn(
-                          'w-3 h-3 shrink-0 transition-transform duration-200',
-                          isCampaignDropdownOpen && 'rotate-180'
-                        )}
-                      />
-                    </button>
-
-                    <AnimatePresence>
-                      {isCampaignDropdownOpen && (
-                        <SpringDropdownMenu
-                          id="projects-campaign-listbox"
-                          data-element-type="card"
-                          placement="down"
-                          origin="100% 0%"
-                          role="listbox"
-                          className="banner-dropdown-menu bento-card glass-card absolute right-0 top-[calc(100%+8px)] w-max min-w-[15rem] max-w-xs rounded-[14px] py-2 px-2 z-50 flex flex-col gap-1"
-                        >
-                          <button
-                            type="button"
-                            role="option"
-                            aria-selected={selectedCampaignFilter === 'all'}
-                            data-selected={selectedCampaignFilter === 'all' ? 'true' : undefined}
-                            onClick={() => {
-                              SoundEngine.playTap();
-                              setSelectedCampaignFilter('all');
-                              setViewLayoutMode('fan');
-                              setIsCampaignDropdownOpen(false);
-                            }}
-                            className={cn(
-                              'theme-dropdown-option w-full flex items-center justify-between px-3 py-1.5 rounded-[12px] typo-nav font-semibold font-play transition-all cursor-pointer text-left',
-                              selectedCampaignFilter === 'all' ? 'shadow-xs font-bold' : ''
-                            )}
-                          >
-                            <span className="truncate">Tất cả chiến dịch</span>
-                            {selectedCampaignFilter === 'all' && <SpringTick active />}
-                          </button>
-                          {PROJECT_CARD_GROUPS.map((group) => {
-                            const isSelected = selectedCampaignFilter === group.id;
-                            return (
-                              <button
-                                key={group.id}
-                                type="button"
-                                role="option"
-                                aria-selected={isSelected}
-                                data-selected={isSelected ? 'true' : undefined}
-                                onClick={() => {
-                                  SoundEngine.playTap();
-                                  setSelectedCampaignFilter(group.id);
-                                  setViewLayoutMode('fan');
-                                  setIsCampaignDropdownOpen(false);
-                                }}
-                                className={cn(
-                                  'theme-dropdown-option w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-[12px] typo-nav font-semibold font-play transition-all cursor-pointer text-left',
-                                  isSelected ? 'shadow-xs font-bold' : ''
-                                )}
-                              >
-                                <span className="truncate">
-                                  {group.code} · {group.fourWordTitle}
-                                </span>
-                                {isSelected && <SpringTick active={isSelected} />}
-                              </button>
-                            );
-                          })}
-                        </SpringDropdownMenu>
-                      )}
-                    </AnimatePresence>
-                  </div>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* NỘI DUNG CHÍNH: DẠNG LƯỚI, DANH SÁCH, GIAI ĐOẠN HOẶC CHIẾN DỊCH FAN CARD */}
-          {viewLayoutMode === 'phase' ? (
-            PHASE_GROUPS.length === 0 ? (
-              <ViewState
-                variant="empty"
-                icon="folder-kanban"
-                title="Không tìm thấy dự án nào trong giai đoạn đã chọn."
-                actionLabel="Hiển thị tất cả giai đoạn"
-                onAction={() => {
-                  SoundEngine.playTap();
-                  setSelectedPhaseFilter('all');
-                  setActiveCategory('all');
-                  setSearchQuery('');
-                }}
-              />
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full py-4">
-                {PHASE_GROUPS.map((fanGroup, idx) => (
-                  <ProjectFanGroupCard
-                    key={fanGroup.id}
-                    group={fanGroup}
-                    groupIdx={idx}
-                    isDark={isDark}
-                    onSelectProject={(proj) => {
-                      const parentGroup = PROJECT_CARD_GROUPS.find((g) => g.projects.some((p) => p.id === proj.id)) || null;
-                      setSelectedGroup(parentGroup);
-                      setSelectedArticle(proj);
-                    }}
-                  />
-                ))}
-              </div>
-            )
-          ) : viewLayoutMode === 'fan' ? (
-            CAMPAIGN_GROUPS.length === 0 ? (
-              <ViewState
-                variant="empty"
-                icon="folder-kanban"
-                title="Không tìm thấy dự án nào trong chiến dịch đã chọn."
-                actionLabel="Hiển thị tất cả chiến dịch"
-                onAction={() => {
-                  SoundEngine.playTap();
-                  setSelectedCampaignFilter('all');
-                  setActiveCategory('all');
-                  setSearchQuery('');
-                }}
-              />
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full py-4">
-                {CAMPAIGN_GROUPS.map((fanGroup, idx) => (
-                  <ProjectFanGroupCard
-                    key={fanGroup.id}
-                    group={fanGroup}
-                    groupIdx={idx}
-                    isDark={isDark}
-                    onSelectProject={(proj) => {
-                      const parentGroup = PROJECT_CARD_GROUPS.find((g) => g.projects.some((p) => p.id === proj.id)) || null;
-                      setSelectedGroup(parentGroup);
-                      setSelectedArticle(proj);
-                    }}
-                  />
-                ))}
-              </div>
-            )
-          ) : filteredProjects.length === 0 ? (
+          {/* NỘI DUNG CHÍNH: CHỈ HIỂN THỊ DẠNG LƯỚI VÀ DANH SÁCH */}
+          {filteredProjects.length === 0 ? (
             <ViewState
               variant="empty"
               icon="folder-kanban"

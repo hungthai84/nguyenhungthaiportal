@@ -1189,10 +1189,10 @@ html[data-card-style="dark-neumorphism-beyond"] section#el-p3-section-2 > .edu-w
   outline-offset: 4px;
 }
 
-/* Stage 1: Neighbor books subtly dim when a book is pulled from the shelf */
+/* Stage 1: Neighbor books remain clearly visible when a book is pulled from the shelf */
 #education-disc-bookshelf-view[data-has-pulled-book="true"] .edu-book-slot:not([data-pulled="true"]) {
-  opacity: 0.48;
-  filter: saturate(0.76) brightness(0.92);
+  opacity: 0.92;
+  filter: none;
 }
 
 /* Hide original book visuals while its 3D FLIP twin is pulled out, keeping shelf slot geometry intact */
@@ -1846,7 +1846,7 @@ html[data-card-style="dark-cowhide-leather"] .edu-book-shelf-year-icon {
   flex: 1 1 240px;
 }
 
-/* Standing Picture Frame Slot (matches .edu-book-slot plank offset) */
+/* Standing Picture Frame Slot (upright vertical standing frame on the shelf plank) */
 .edu-wall-video-frame,
 .edu-shelf-standing-frame {
   position: relative;
@@ -1856,8 +1856,9 @@ html[data-card-style="dark-cowhide-leather"] .edu-book-shelf-year-icon {
   justify-content: flex-end;
   align-self: flex-end;
   flex-shrink: 0;
-  width: var(--edu-frame-w, 198px);
-  max-width: 56vw;
+  width: var(--edu-book-w, 148px);
+  height: calc(var(--edu-book-h, 208px) + var(--edu-slot-pb, 32px));
+  max-width: 48vw;
   padding: 0 0 var(--edu-slot-pb, 32px);
   margin: 0 0 0 6px;
   z-index: 10;
@@ -1867,15 +1868,17 @@ html[data-card-style="dark-cowhide-leather"] .edu-book-shelf-year-icon {
 }
 
 #education-disc-bookshelf-view[data-has-pulled-book="true"] .edu-shelf-standing-frame {
-  opacity: 0.62;
+  opacity: 0.92;
 }
 
 .edu-shelf-frame-3d {
   position: relative;
   width: 100%;
+  height: var(--edu-book-h, 208px);
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-end;
   transform-style: preserve-3d;
   transform: translate3d(0, 0, 0);
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1889,14 +1892,14 @@ html[data-card-style="dark-cowhide-leather"] .edu-book-shelf-year-icon {
 .edu-shelf-frame-easel {
   position: absolute;
   bottom: 4px;
-  right: 18px;
-  width: 26px;
-  height: 74%;
+  right: 12px;
+  width: 20px;
+  height: 78%;
   border-radius: 3px 3px 2px 2px;
   background: linear-gradient(160deg, #5a3317 0%, #3d1f0b 65%, #241105 100%);
   border: 1px solid rgba(28, 12, 3, 0.72);
   transform-origin: bottom center;
-  transform: skewX(11deg) translate3d(10px, 0, -14px);
+  transform: skewX(6deg) translate3d(6px, 0, -10px);
   box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.36);
   pointer-events: none;
   z-index: 0;
@@ -1905,21 +1908,27 @@ html[data-card-style="dark-cowhide-leather"] .edu-book-shelf-year-icon {
 .edu-wall-frame-assembly {
   position: relative;
   width: 100%;
+  height: calc(100% - 8px);
+  display: flex;
+  flex-direction: column;
   z-index: 2;
   transform-origin: bottom center;
-  transform: rotateX(4deg);
+  transform: rotateX(0deg);
   transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease;
 }
 
 .edu-shelf-standing-frame:hover .edu-wall-frame-assembly {
-  transform: rotateX(1deg);
+  transform: rotateX(0deg) translateY(-2px);
 }
 
-/* Outer Handcrafted Walnut Wooden Picture Frame */
+/* Outer Handcrafted Walnut Wooden Picture Frame (Standing Upright) */
 .edu-wall-frame-outer {
   position: relative;
   width: 100%;
-  padding: 6px 6px 11px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 6px 13px;
   border-radius: 5px 5px 3px 3px;
   box-sizing: border-box;
   background:
@@ -1950,6 +1959,10 @@ html[data-card-style="dark-cowhide-leather"] .edu-book-shelf-year-icon {
 .edu-wall-frame-mat {
   position: relative;
   width: 100%;
+  flex: 1 1 0%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   padding: 4px;
   border-radius: 3px;
   box-sizing: border-box;
@@ -1964,11 +1977,13 @@ html[data-card-style="dark-cowhide-leather"] .edu-book-shelf-year-icon {
   background: linear-gradient(155deg, #e7dfd0 0%, #d4c8b3 100%);
 }
 
-/* Video Artwork Aperture */
+/* Video Artwork Aperture (Upright Portrait Canvas) */
 .edu-wall-frame-canvas {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 100%;
+  flex: 1 1 0%;
+  min-height: 0;
   border-radius: 2px;
   overflow: hidden;
   background: #0f172a;
@@ -2145,9 +2160,9 @@ html.dark #education-disc-bookshelf-view[data-glass-shelf="true"] .edu-wood-plan
 .edu-book-presentation-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(6, 10, 22, 0.44);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(15, 23, 42, 0.14);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
   opacity: 0;
   transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: auto;
@@ -2157,23 +2172,26 @@ html.dark #education-disc-bookshelf-view[data-glass-shelf="true"] .edu-wood-plan
   opacity: 1;
 }
 
-.edu-book-presentation-close {
-  position: fixed;
-  top: max(16px, env(safe-area-inset-top, 16px));
-  right: max(16px, env(safe-area-inset-right, 16px));
-  z-index: 1220;
-  width: 42px;
-  height: 42px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(15, 23, 42, 0.62);
-  color: #ffffff;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+.edu-book-presentation-close,
+#education-book-presentation-overlay .edu-book-presentation-close {
+  position: fixed !important;
+  top: max(18px, env(safe-area-inset-top, 18px)) !important;
+  right: max(18px, env(safe-area-inset-right, 18px)) !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 1220 !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  background: rgba(15, 23, 42, 0.68) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35) !important;
   cursor: pointer;
   opacity: 0;
   transform: scale(0.9);
@@ -2183,23 +2201,27 @@ html.dark #education-disc-bookshelf-view[data-glass-shelf="true"] .edu-wood-plan
     background-color 180ms ease;
 }
 
-.edu-book-presentation-close[data-visible="true"] {
+.edu-book-presentation-close[data-visible="true"],
+#education-book-presentation-overlay .edu-book-presentation-close[data-visible="true"] {
   opacity: 1;
   transform: scale(1);
 }
 
-.edu-book-presentation-close:hover {
-  background: rgba(225, 29, 72, 0.88);
+.edu-book-presentation-close:hover,
+#education-book-presentation-overlay .edu-book-presentation-close:hover {
+  background: rgba(225, 29, 72, 0.88) !important;
   transform: scale(1.06);
 }
 
-.edu-book-presentation-close:active {
+.edu-book-presentation-close:active,
+#education-book-presentation-overlay .edu-book-presentation-close:active {
   transform: scale(0.94);
 }
 
-.edu-book-presentation-close:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
+.edu-book-presentation-close:focus-visible,
+#education-book-presentation-overlay .edu-book-presentation-close:focus-visible {
+  outline: 2px solid #ffffff !important;
+  outline-offset: 3px !important;
 }
 
 .edu-book-presentation-stage {
@@ -2213,32 +2235,37 @@ html.dark #education-disc-bookshelf-view[data-glass-shelf="true"] .edu-wood-plan
   pointer-events: none;
 }
 
-.edu-presented-book-3d {
-  position: relative;
-  transform-style: preserve-3d;
+.edu-presented-book-3d,
+#education-book-presentation-overlay .edu-presented-book-3d {
+  position: relative !important;
+  display: block !important;
+  isolation: auto !important;
+  transform-style: preserve-3d !important;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   will-change: transform, opacity;
   pointer-events: auto;
   cursor: pointer;
-  border: none;
-  padding: 0;
-  background: transparent;
+  border: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
   outline: none;
   text-align: left;
-  border-radius: var(--radius-global, var(--radius-primary-surface, var(--radius-card, 14px)));
+  border-radius: 6px 14px 14px 6px !important;
 }
 
-.edu-presented-book-3d:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.85);
-  outline-offset: 6px;
+.edu-presented-book-3d:focus-visible,
+#education-book-presentation-overlay .edu-presented-book-3d:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85) !important;
+  outline-offset: 6px !important;
 }
 
 /* Multi-layered physical book ambient + contact shadow */
 .edu-presented-book-shadow {
   position: absolute;
   inset: 4% 2% -6% 2%;
-  border-radius: inherit;
+  border-radius: 6px 14px 14px 6px !important;
   background: radial-gradient(
     ellipse at 50% 60%,
     rgba(2, 6, 23, 0.58) 0%,
@@ -2257,20 +2284,30 @@ html.dark #education-disc-bookshelf-view[data-glass-shelf="true"] .edu-wood-plan
 }
 
 /* Front cover volume shell with crisp multi-layer depth shadow */
-.edu-presented-book-cover-shell {
+.edu-presented-book-cover-shell,
+#education-book-presentation-overlay .edu-presented-book-cover-shell {
   position: relative;
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: inherit;
+  border-radius: 6px 14px 14px 6px !important;
+  overflow: hidden !important;
   box-shadow:
     0 24px 54px -12px rgba(2, 6, 23, 0.62),
     0 12px 26px -8px rgba(2, 6, 23, 0.42),
     -8px 0 18px -6px rgba(2, 6, 23, 0.36),
     inset 0 1px 0 rgba(255, 255, 255, 0.34);
   transition: filter 250ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#education-book-presentation-overlay .edu-presented-book-cover-shell > .education-book-cover {
+  border-radius: 6px 14px 14px 6px !important;
+}
+
+#education-book-view .education-book-media-rounded {
+  border-radius: 10px !important;
 }
 
 .edu-presented-book-3d[data-lit="true"] .edu-presented-book-cover-shell {
@@ -2320,7 +2357,7 @@ html.dark #education-disc-bookshelf-view[data-glass-shelf="true"] .edu-wood-plan
 .edu-presented-book-lighting {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
+  border-radius: 6px 14px 14px 6px !important;
   pointer-events: none;
   z-index: 25;
   overflow: hidden;

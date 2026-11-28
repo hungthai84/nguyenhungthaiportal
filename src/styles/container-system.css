@@ -1292,7 +1292,7 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   /* Services Cards responsive columns are governed strictly by viewport @media rules */
 
   #systems-page-container .systems-cards-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     grid-auto-rows: auto !important;
     height: auto !important;
     flex: 0 0 auto !important;
@@ -1302,16 +1302,12 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 
   /* Project Cards responsive columns are governed strictly by viewport @media rules */
 
-  /* Interface theme cards 4-column (or user-selected 5-column) grid on desktop */
+  /* Interface theme cards 4-column grid on desktop */
   #interface-page-container .interface-group-grid,
   #interface-themes-grid.interface-themes-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     grid-auto-rows: 1fr !important;
     align-items: stretch !important;
-  }
-
-  #interface-themes-grid.interface-themes-grid[data-cols="5"] {
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
   }
 
   #interview-main-content {
@@ -1385,18 +1381,11 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   }
 }
 
-/* === E. WIDE DESKTOP 5-COLUMN VIEW (>= 1260px inside Main Card) === */
+/* === E. WIDE DESKTOP 4-COLUMN VIEW (>= 1260px inside Main Card) === */
 @container main-card (min-width: 1260px) {
+  #interface-page-container .interface-group-grid,
   #interface-themes-grid.interface-themes-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-  }
-
-  #interface-themes-grid.interface-themes-grid[data-cols="4"] {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  }
-
-  #interface-themes-grid.interface-themes-grid[data-cols="5"] {
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
   }
 }
 

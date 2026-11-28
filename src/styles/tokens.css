@@ -183,9 +183,9 @@
   --bento-amber: #F59E0B;
   --bento-teal: #14B8A6;
 
-  /* Unified Responsive 6-Card Grid Tokens (Projects & Services: 3x2 -> 2x3 -> 1x6) */
-  --grid-cards-columns: 3;
-  --grid-cards-gap: var(--space-card-gap, 14px);
+  /* Unified Responsive Card Grid Tokens (Desktop >=1200px: 4 cols | Laptop/Tablet 601-1199px: 2 cols | Mobile <=600px: 1 col | Gap: 15px) */
+  --grid-cards-columns: 4;
+  --grid-cards-gap: 15px;
   --grid-cards-padding: var(--space-card-padding, 16px);
   --grid-cards-auto-rows: 1fr;
   --grid-services-row-min: 220px;
@@ -249,13 +249,21 @@
   --color-error: var(--semantic-error);
   --color-info: var(--semantic-info);
 
-  /* 6. MÀU VIỀN, FOCUS VÀ GLASS */
+  /* 6. MÀU VIỀN, FOCUS VÀ THREE-LAYER UNIFIED GLASS TOKENS (LIGHT MODE) */
   --color-border: rgba(255, 255, 255, 0.56);
   --color-border-soft: rgba(118, 102, 216, 0.14);
   --color-focus-ring: #7666D8;
-  --glass-bg: rgba(255, 255, 255, 0.22);
-  --glass-border: rgba(255, 255, 255, 0.50);
-  --glass-blur: 24px;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-background: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.45);
+  --glass-border-width: 0.555px;
+  --glass-blur: 20px;
+  --glass-saturation: 140%;
+  --glass-opacity: 0.72;
+  --glass-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
+  --glass-shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.14), 0 2px 5px rgba(0, 0, 0, 0.09);
+  --glass-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --main-content-width: 1027px;
 
   /* GLOBAL MOTION SYSTEM – MOTION TOKENS */
   --motion-instant: 100ms;
@@ -814,10 +822,20 @@ html.dark, [data-theme="dark"], [data-theme="dark-liquid-glass"], [data-theme="c
   --color-error: var(--semantic-error);
   --color-info: var(--semantic-info);
 
-  --color-border: rgba(225, 235, 255, 0.16);
+  --color-border: rgba(255, 255, 255, 0.16);
   --color-border-soft: rgba(225, 235, 255, 0.10);
   --color-focus-ring: #B5A7F4;
-  --glass-blur: 24px;
+  --glass-bg: rgba(20, 24, 38, 0.56);
+  --glass-background: rgba(20, 24, 38, 0.56);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-border-width: 0.555px;
+  --glass-blur: 20px;
+  --glass-saturation: 140%;
+  --glass-opacity: 0.56;
+  --glass-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.18);
+  --glass-shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.34), 0 3px 8px rgba(0, 0, 0, 0.22);
+  --glass-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --main-content-width: 1027px;
   --card-highlight: rgba(225, 235, 255, 0.16);
   --glass-highlight: rgba(225, 235, 255, 0.16);
   --neon-cyan: #4E9EAA;

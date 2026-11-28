@@ -169,38 +169,60 @@ const THEME_ACOUSTIC_PROFILES: Record<string, ThemeAcousticProfile> = {
     chimeNotes: [1240, 1620, 2080],
     flipNotes: [580, 880],
   },
-  'flat-ui': {
+  'light-glassmorphism': {
+    oscType: 'sine',
+    pitchScale: 1.18,
+    tapStartFreq: 1020,
+    tapEndFreq: 680,
+    tapDur: 0.04,
+    popStartFreq: 720,
+    popEndFreq: 1380,
+    chimeNotes: [1300, 1700, 2160],
+    flipNotes: [600, 910],
+  },
+  'light-cowhide-leather': {
     oscType: 'triangle',
-    pitchScale: 1.02,
-    tapStartFreq: 820,
-    tapEndFreq: 560,
-    tapDur: 0.028,
-    popStartFreq: 620,
+    pitchScale: 0.84,
+    tapStartFreq: 480,
+    tapEndFreq: 260,
+    tapDur: 0.048,
+    popStartFreq: 380,
+    popEndFreq: 700,
+    chimeNotes: [620, 810, 1020],
+    flipNotes: [360, 540],
+  },
+  'light-walnut-wood': {
+    oscType: 'triangle',
+    pitchScale: 0.80,
+    tapStartFreq: 440,
+    tapEndFreq: 230,
+    tapDur: 0.046,
+    popStartFreq: 350,
+    popEndFreq: 640,
+    chimeNotes: [580, 760, 960],
+    flipNotes: [340, 510],
+  },
+  'light-deep-ocean': {
+    oscType: 'sine',
+    pitchScale: 1.06,
+    tapStartFreq: 680,
+    tapEndFreq: 980,
+    tapDur: 0.052,
+    popStartFreq: 560,
     popEndFreq: 1120,
-    chimeNotes: [1100, 1440, 1820],
-    flipNotes: [540, 800],
+    chimeNotes: [1040, 1360, 1740],
+    flipNotes: [500, 760],
   },
-  'nexus-bento': {
+  'dark-neumorphism-soft-ui': {
     oscType: 'sine',
-    pitchScale: 1.08,
-    tapStartFreq: 900,
-    tapEndFreq: 600,
-    tapDur: 0.036,
-    popStartFreq: 640,
-    popEndFreq: 1240,
-    chimeNotes: [1180, 1540, 1980],
-    flipNotes: [560, 860],
-  },
-  'light-nexus-bento': {
-    oscType: 'sine',
-    pitchScale: 1.12,
-    tapStartFreq: 940,
-    tapEndFreq: 630,
-    tapDur: 0.034,
-    popStartFreq: 660,
-    popEndFreq: 1280,
-    chimeNotes: [1220, 1580, 2040],
-    flipNotes: [580, 890],
+    pitchScale: 0.84,
+    tapStartFreq: 590,
+    tapEndFreq: 380,
+    tapDur: 0.046,
+    popStartFreq: 460,
+    popEndFreq: 840,
+    chimeNotes: [840, 1120, 1440],
+    flipNotes: [420, 630],
   },
   'mica-fluent': {
     oscType: 'triangle',
@@ -212,6 +234,17 @@ const THEME_ACOUSTIC_PROFILES: Record<string, ThemeAcousticProfile> = {
     popEndFreq: 1180,
     chimeNotes: [1160, 1520, 1940],
     flipNotes: [520, 790],
+  },
+  'dark-mica-fluent': {
+    oscType: 'triangle',
+    pitchScale: 0.90,
+    tapStartFreq: 740,
+    tapEndFreq: 460,
+    tapDur: 0.046,
+    popStartFreq: 520,
+    popEndFreq: 980,
+    chimeNotes: [980, 1280, 1640],
+    flipNotes: [460, 690],
   },
   'iridescent-liquid-glass': {
     oscType: 'sine',
@@ -246,10 +279,10 @@ class SoundEngineClass {
   private lastBookSoundTime: number = 0;
   private studioOverrideActive: boolean = false;
   private activeThemeMode: string = 'liquid-glass';
-  private globalMuted: boolean = getSavedMutedPref(true);
+  private globalMuted: boolean = getSavedMutedPref(false);
   private settings: SoundEngineSettings = {
-    enabled: false,
-    volume: 45,
+    enabled: true,
+    volume: 55,
     theme: 'soft-glass',
     hoverSound: false,
     clickSound: true,
@@ -274,7 +307,7 @@ class SoundEngineClass {
       window.addEventListener(AUDIO_PREF_EVENT, (evt: Event) => {
         const detail = (evt as CustomEvent<{ muted?: boolean }>).detail;
         this.globalMuted =
-          typeof detail?.muted === 'boolean' ? detail.muted : getSavedMutedPref(true);
+          typeof detail?.muted === 'boolean' ? detail.muted : getSavedMutedPref(false);
       });
     }
   }
@@ -513,7 +546,7 @@ class SoundEngineClass {
         return;
       }
       const now = Date.now();
-      if (now - this.lastTapTime < 55) return;
+      if (now - this.lastTapTime < 45) return;
       this.lastTapTime = now;
       const ctx = this.getContext();
       if (!ctx) return;
@@ -523,12 +556,70 @@ class SoundEngineClass {
       osc.type = profile.oscType;
       osc.frequency.setValueAtTime(profile.tapStartFreq, ctx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(profile.tapEndFreq, ctx.currentTime + profile.tapDur);
-      gain.gain.setValueAtTime(0.09, ctx.currentTime);
+      gain.gain.setValueAtTime(0.11, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + profile.tapDur);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start();
       osc.stop(ctx.currentTime + profile.tapDur);
+    } catch {}
+  }
+
+  /**
+   * Crisp tactile mouse click sound
+   */
+  playClick() {
+    try {
+      if (!this.canPlaySound(false)) return;
+      const now = Date.now();
+      if (now - this.lastTapTime < 35) return;
+      this.lastTapTime = now;
+      const ctx = this.getContext();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+      const profile = this.getActiveAcousticProfile();
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = profile.oscType;
+      osc.frequency.setValueAtTime(profile.tapStartFreq * 1.05, t);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(120, profile.tapEndFreq * 0.85), t + 0.042);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(0.11, t + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.048);
+    } catch {}
+  }
+
+  /**
+   * Distinct dual-note harmonic chime when selecting an item, tab, card, or option
+   */
+  playSelect() {
+    try {
+      if (!this.canPlaySound(false)) return;
+      const ctx = this.getContext();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+      const profile = this.getActiveAcousticProfile();
+      const notes = [profile.popStartFreq, profile.popEndFreq * 0.92];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = profile.oscType;
+        const start = t + idx * 0.032;
+        osc.frequency.setValueAtTime(freq, start);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.12, start + 0.065);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.095, start + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.075);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.08);
+      });
     } catch {}
   }
 

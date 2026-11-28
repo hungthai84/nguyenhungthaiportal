@@ -522,6 +522,7 @@ export const EducationBookView: React.FC<EducationBookViewProps> = ({
             </div>
             <button
               type="button"
+              data-rect-button="true"
               onClick={(e) =>
                 onOpenLightbox(
                   course.courseImg || course.image,
@@ -529,8 +530,9 @@ export const EducationBookView: React.FC<EducationBookViewProps> = ({
                   e
                 )
               }
+              style={{ borderRadius: '10px' }}
               className={cn(
-                'education-book-media-rounded relative flex-1 min-h-0 w-full rounded-[10px] overflow-hidden bg-zinc-950/90 border cursor-zoom-in block p-0',
+                'education-book-media-rounded no-theme-btn relative flex-1 min-h-0 w-full rounded-[10px] overflow-hidden bg-zinc-950/90 border cursor-zoom-in block p-0',
                 paperDivider
               )}
               title="Nhấn để phóng to hình ảnh khóa học"
@@ -569,6 +571,7 @@ export const EducationBookView: React.FC<EducationBookViewProps> = ({
             </div>
             <button
               type="button"
+              data-rect-button="true"
               onClick={(e) =>
                 onOpenLightbox(
                   course.certImg || course.image,
@@ -576,8 +579,9 @@ export const EducationBookView: React.FC<EducationBookViewProps> = ({
                   e
                 )
               }
+              style={{ borderRadius: '10px' }}
               className={cn(
-                'education-book-media-rounded relative flex-1 min-h-0 w-full rounded-[10px] overflow-hidden bg-zinc-950/90 border cursor-zoom-in block p-0',
+                'education-book-media-rounded no-theme-btn relative flex-1 min-h-0 w-full rounded-[10px] overflow-hidden bg-zinc-950/90 border cursor-zoom-in block p-0',
                 paperDivider
               )}
               title="Nhấn để phóng to hình ảnh bằng cấp"

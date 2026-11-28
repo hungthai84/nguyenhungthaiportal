@@ -104,21 +104,11 @@ interface ToastMessage {
 // ============================================================================
 
 export function AboutView({ currentTheme, onShowNotification }: AboutViewProps = {}) {
-  const { isDark: themeIsDark, cardStyle } = useTheme();
-  const effectiveTheme = currentTheme || cardStyle;
-  const isFlatLight = effectiveTheme === 'flat-soft-ui';
-  const isFlatDark = effectiveTheme === 'dark-flat-soft-ui';
-  const isDark =
-    themeIsDark ||
-    currentTheme === 'dark-liquid-glass' ||
-    currentTheme === 'cowhide-leather' ||
-    currentTheme === 'dark-cowhide-leather' ||
-    currentTheme === 'walnut-wood' ||
-    currentTheme === 'deep-ocean' ||
-    currentTheme === 'dark-neumorphism-beyond' ||
-    currentTheme === 'dark-flat-soft-ui' ||
-    currentTheme === 'dark-iridescent-liquid-glass';
-  const useStudioDarkCard = isFlatDark;
+  const { isDark: themeIsDark } = useTheme();
+  const isDark = themeIsDark;
+  const isFlatLight = !isDark;
+  const isFlatDark = isDark;
+  const useStudioDarkCard = isDark;
   const useBrightStackIcons = isDark;
 
   // Hệ thống thông báo Toast
@@ -896,7 +886,7 @@ export function AboutView({ currentTheme, onShowNotification }: AboutViewProps =
         /* GIAO DIỆN PHẲNG SÁNG (flat-soft-ui) — BENTO CARD SÁNG PASTEL          */
         /* Áp dụng 6 dải màu pastel sáng hài hòa cho trang Giới thiệu            */
         /* ===================================================================== */
-        html[data-card-style="flat-soft-ui"] #about-page-container .bento-card {
+        html:not(.dark) #about-page-container .bento-card {
           --text-primary: #0f172a;
           --text-heading: #0f172a;
           --text-secondary: #334155;
@@ -922,7 +912,7 @@ export function AboutView({ currentTheme, onShowNotification }: AboutViewProps =
           will-change: transform;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container .bento-card:hover {
+        html:not(.dark) #about-page-container .bento-card:hover {
           border-color: rgba(99, 102, 241, 0.34) !important;
           box-shadow:
             0 20px 38px -12px rgba(15, 23, 42, 0.13),
@@ -930,15 +920,15 @@ export function AboutView({ currentTheme, onShowNotification }: AboutViewProps =
             inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container .bento-card :is(h1, h2, h3, h4, h5, h6, .bento-card-label) {
+        html:not(.dark) #about-page-container .bento-card :is(h1, h2, h3, h4, h5, h6, .bento-card-label) {
           color: #0f172a !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container .bento-card :is(p, .bento-card-body, li) {
+        html:not(.dark) #about-page-container .bento-card :is(p, .bento-card-body, li) {
           color: #334155 !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container .bento-studio-card[data-fx-mode="spotlight-3d"]::before {
+        html:not(.dark) #about-page-container .bento-studio-card[data-fx-mode="spotlight-3d"]::before {
           content: '';
           position: absolute;
           inset: 0;
@@ -955,37 +945,37 @@ export function AboutView({ currentTheme, onShowNotification }: AboutViewProps =
           z-index: 2;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container .bento-studio-card[data-fx-mode="spotlight-3d"]:hover::before {
+        html:not(.dark) #about-page-container .bento-studio-card[data-fx-mode="spotlight-3d"]:hover::before {
           opacity: 1;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container .bento-studio-card[data-fx-mode="spotlight-3d"]:hover {
+        html:not(.dark) #about-page-container .bento-studio-card[data-fx-mode="spotlight-3d"]:hover {
           transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px) scale(1.01) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-hero-video-container:hover,
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-personal-info-card-right:hover {
+        html:not(.dark) #about-page-container #about-hero-video-container:hover,
+        html:not(.dark) #about-page-container #about-personal-info-card-right:hover {
           transform: translateY(-3px) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container .bento-card:hover svg.lucide.shrink-0 {
+        html:not(.dark) #about-page-container .bento-card:hover svg.lucide.shrink-0 {
           transform: scale(1.1) rotate(-4deg);
           transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         /* Card 1 — Media Video/Map Showcase (Light Pastel Sky Ice) */
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-hero-video-container {
+        html:not(.dark) #about-page-container #about-hero-video-container {
           background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 56%, #e0f2fe 100%) !important;
           border-color: rgba(14, 165, 233, 0.24) !important;
         }
 
         /* Card 2 — Thông Tin Chi Tiết & Box Tabs (Light Pastel Teal Aqua) */
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-personal-info-card-right {
+        html:not(.dark) #about-page-container #about-personal-info-card-right {
           background: linear-gradient(145deg, #ffffff 0%, #f0fdfa 56%, #ccfbf1 100%) !important;
           border-color: rgba(20, 184, 166, 0.24) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-box-tabs-shell [role="tab"][aria-selected="true"] {
+        html:not(.dark) #about-page-container #about-box-tabs-shell [role="tab"][aria-selected="true"] {
           background: #ffffff !important;
           border-top: 1px solid rgba(20, 184, 166, 0.34) !important;
           border-left: 1px solid rgba(20, 184, 166, 0.34) !important;
@@ -994,11 +984,11 @@ export function AboutView({ currentTheme, onShowNotification }: AboutViewProps =
           box-shadow: none !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-box-tabs-shell [role="tab"][aria-selected="true"]::after {
+        html:not(.dark) #about-page-container #about-box-tabs-shell [role="tab"][aria-selected="true"]::after {
           background: #ffffff !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-box-tabs-shell [role="tab"][aria-selected="false"] {
+        html:not(.dark) #about-page-container #about-box-tabs-shell [role="tab"][aria-selected="false"] {
           background: rgba(255, 255, 255, 0.62) !important;
           border-top: 1px solid rgba(148, 163, 184, 0.26) !important;
           border-left: 1px solid rgba(148, 163, 184, 0.26) !important;
@@ -1008,13 +998,13 @@ export function AboutView({ currentTheme, onShowNotification }: AboutViewProps =
           opacity: 0.92 !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-box-tabs-shell [role="tab"][aria-selected="false"]:hover {
+        html:not(.dark) #about-page-container #about-box-tabs-shell [role="tab"][aria-selected="false"]:hover {
           background: rgba(255, 255, 255, 0.90) !important;
           color: #0f172a !important;
           opacity: 1 !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-box-tabs-shell [role="tabpanel"] {
+        html:not(.dark) #about-page-container #about-box-tabs-shell [role="tabpanel"] {
           background: rgba(255, 255, 255, 0.92) !important;
           border: 1px solid rgba(20, 184, 166, 0.24) !important;
           box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.05) !important;
@@ -1023,7 +1013,7 @@ export function AboutView({ currentTheme, onShowNotification }: AboutViewProps =
           border-top-right-radius: 12px !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-box-tabs-shell .about-stack-card {
+        html:not(.dark) #about-page-container #about-box-tabs-shell .about-stack-card {
           background: #ffffff !important;
           border: 1px solid rgba(226, 232, 240, 0.95) !important;
           border-radius: 12px !important;
@@ -1031,41 +1021,41 @@ export function AboutView({ currentTheme, onShowNotification }: AboutViewProps =
           color: #0f172a !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-box-tabs-shell .about-stack-card:hover {
+        html:not(.dark) #about-page-container #about-box-tabs-shell .about-stack-card:hover {
           background: #f8fafc !important;
           border-color: rgba(20, 184, 166, 0.36) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-box-tabs-shell .about-stack-card p:first-child {
+        html:not(.dark) #about-page-container #about-box-tabs-shell .about-stack-card p:first-child {
           color: #0f172a !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-box-tabs-shell .about-stack-card p:last-child {
+        html:not(.dark) #about-page-container #about-box-tabs-shell .about-stack-card p:last-child {
           color: #475569 !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-box-tabs-shell .about-stack-card span.tabular-nums {
+        html:not(.dark) #about-page-container #about-box-tabs-shell .about-stack-card span.tabular-nums {
           color: #0f766e !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-box-tabs-shell .about-stack-card button[type="button"] {
+        html:not(.dark) #about-page-container #about-box-tabs-shell .about-stack-card button[type="button"] {
           background: #f1f5f9 !important;
           border-color: rgba(203, 213, 225, 0.90) !important;
           color: #0f172a !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-box-tabs-shell .about-stack-card button[type="button"]:hover {
+        html:not(.dark) #about-page-container #about-box-tabs-shell .about-stack-card button[type="button"]:hover {
           color: #0f766e !important;
           background: #e2e8f0 !important;
         }
 
         /* Card 3 — Hero Giới Thiệu Bản Thân + 4 Dấu Ấn Năng Lực (Light Pastel Lavender) */
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-career-goal-card {
+        html:not(.dark) #about-page-container #about-career-goal-card {
           background: linear-gradient(145deg, #ffffff 0%, #faf5ff 54%, #f3e8ff 100%) !important;
           border-color: rgba(168, 85, 247, 0.24) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-career-goal-card [data-subcard="true"] {
+        html:not(.dark) #about-page-container #about-career-goal-card [data-subcard="true"] {
           background: rgba(255, 255, 255, 0.90) !important;
           border: 1px solid rgba(168, 85, 247, 0.22) !important;
           border-radius: 12px !important;
@@ -1073,70 +1063,70 @@ export function AboutView({ currentTheme, onShowNotification }: AboutViewProps =
           color: #0f172a !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-career-goal-card [data-subcard="true"]:hover {
+        html:not(.dark) #about-page-container #about-career-goal-card [data-subcard="true"]:hover {
           background: #ffffff !important;
           border-color: rgba(168, 85, 247, 0.42) !important;
           transform: translateY(-2px);
         }
 
         /* Card 4 — Trụ Cột Vận Hành (Light Pastel Sky + 3 Luminous Pastel Subcards) */
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-operating-pillars-card {
+        html:not(.dark) #about-page-container #about-operating-pillars-card {
           background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 56%, #e0f2fe 100%) !important;
           border-color: rgba(14, 165, 233, 0.24) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-operating-pillars-card [data-subcard="true"] {
+        html:not(.dark) #about-page-container #about-operating-pillars-card [data-subcard="true"] {
           border-radius: 12px !important;
           border: 1px solid rgba(203, 213, 225, 0.85) !important;
           box-shadow: 0 3px 10px -3px rgba(15, 23, 42, 0.06) !important;
           color: #0f172a !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-operating-pillars-card [data-pillar-slot="1"] {
+        html:not(.dark) #about-page-container #about-operating-pillars-card [data-pillar-slot="1"] {
           background: linear-gradient(145deg, #ffffff 0%, #f0fdfa 55%, #ccfbf1 100%) !important;
           border-color: rgba(20, 184, 166, 0.26) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-operating-pillars-card [data-pillar-slot="2"] {
+        html:not(.dark) #about-page-container #about-operating-pillars-card [data-pillar-slot="2"] {
           background: linear-gradient(145deg, #ffffff 0%, #fff1f2 55%, #ffe4e6 100%) !important;
           border-color: rgba(244, 63, 94, 0.24) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-operating-pillars-card [data-pillar-slot="3"] {
+        html:not(.dark) #about-page-container #about-operating-pillars-card [data-pillar-slot="3"] {
           background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 55%, #d1fae5 100%) !important;
           border-color: rgba(16, 185, 129, 0.26) !important;
         }
 
         /* Card 5 — Giá Trị Cốt Lõi (Light Pastel Emerald + 3 Luminous Pastel Subcards) */
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-core-values-card {
+        html:not(.dark) #about-page-container #about-core-values-card {
           background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 56%, #d1fae5 100%) !important;
           border-color: rgba(16, 185, 129, 0.24) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-core-values-card [data-subcard="true"] {
+        html:not(.dark) #about-page-container #about-core-values-card [data-subcard="true"] {
           border-radius: 12px !important;
           border: 1px solid rgba(203, 213, 225, 0.85) !important;
           box-shadow: 0 3px 10px -3px rgba(15, 23, 42, 0.06) !important;
           color: #0f172a !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-core-values-card [data-value-slot="1"] {
+        html:not(.dark) #about-page-container #about-core-values-card [data-value-slot="1"] {
           background: linear-gradient(145deg, #ffffff 0%, #fffbeb 55%, #fef3c7 100%) !important;
           border-color: rgba(245, 158, 11, 0.28) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-core-values-card [data-value-slot="2"] {
+        html:not(.dark) #about-page-container #about-core-values-card [data-value-slot="2"] {
           background: linear-gradient(145deg, #ffffff 0%, #fff1f2 55%, #ffe4e6 100%) !important;
           border-color: rgba(244, 63, 94, 0.24) !important;
         }
 
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-core-values-card [data-value-slot="3"] {
+        html:not(.dark) #about-page-container #about-core-values-card [data-value-slot="3"] {
           background: linear-gradient(145deg, #ffffff 0%, #faf5ff 55%, #f3e8ff 100%) !important;
           border-color: rgba(168, 85, 247, 0.24) !important;
         }
 
         /* Card 6 — Triết Lý Tầm Nhìn & Câu Nói Hay (Light Pastel Amber Cream) */
-        html[data-card-style="flat-soft-ui"] #about-page-container #about-philosophy-card {
+        html:not(.dark) #about-page-container #about-philosophy-card {
           background: linear-gradient(145deg, #ffffff 0%, #fffbeb 54%, #fef3c7 100%) !important;
           border: 1px solid rgba(245, 158, 11, 0.28) !important;
         }

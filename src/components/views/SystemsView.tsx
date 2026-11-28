@@ -59,17 +59,13 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
   const isEn = language === 'en';
   const { isDark: themeIsDark, cardStyle } = useTheme();
 
-  const isDark =
-    themeIsDark ||
-    currentTheme === 'dark-liquid-glass' ||
-    currentTheme === 'dark-iridescent-liquid-glass' ||
-    currentTheme === 'cowhide-leather' ||
-    currentTheme === 'walnut-wood' ||
-    currentTheme === 'deep-ocean' ||
-    currentTheme === 'dark-neumorphism-beyond' ||
-    currentTheme === 'dark-flat-soft-ui';
+  const isDark = themeIsDark;
   const isLight = !isDark;
-  const isLeatherTheme = cardStyle === 'cowhide-leather' || cardStyle === 'walnut-wood';
+  const isLeatherTheme =
+    cardStyle === 'cowhide-leather' ||
+    cardStyle === 'light-cowhide-leather' ||
+    cardStyle === 'walnut-wood' ||
+    cardStyle === 'light-walnut-wood';
 
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -82,9 +78,9 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
   // Unified In-Grid 6-Card Bento Expansion
   const [expandedBentoId, setExpandedBentoId] = useState<string | null>(null);
   const [baseCardHeight, setBaseCardHeight] = useState<number>(172);
-  const [gridCols, setGridCols] = useState<1 | 2 | 3>(() => {
-    if (typeof window === 'undefined') return 3;
-    if (window.innerWidth >= 1024) return 3;
+  const [gridCols, setGridCols] = useState<1 | 2 | 4>(() => {
+    if (typeof window === 'undefined') return 4;
+    if (window.innerWidth >= 1024) return 4;
     if (window.innerWidth >= 640) return 2;
     return 1;
   });
@@ -196,7 +192,7 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
   useEffect(() => {
     const updateGridGeometry = () => {
       const w = typeof window !== 'undefined' ? window.innerWidth : 1280;
-      const nextCols: 1 | 2 | 3 = w >= 1024 ? 3 : w >= 640 ? 2 : 1;
+      const nextCols: 1 | 2 | 4 = w >= 1024 ? 4 : w >= 640 ? 2 : 1;
       setGridCols(nextCols);
 
       const collapsedSample = Object.entries(cardRefs.current).find(
@@ -225,8 +221,8 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
 
   const expandedSixCardHeight = useMemo(() => {
     const h = Math.max(156, baseCardHeight);
-    if (gridCols === 3) {
-      // Desktop: 3 cols x 2 rows = 6 system cards combined
+    if (gridCols === 4) {
+      // Desktop: 4 cols x 2 rows
       return h * 2 + 16;
     }
     if (gridCols === 2) {
@@ -259,8 +255,8 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
     const cardRect = firstCardEl?.getBoundingClientRect();
 
     const cols =
-      gridRect.width >= 960 ? 3 : gridRect.width >= 600 ? 2 : 1;
-    const targetCols = Math.min(3, cols);
+      gridRect.width >= 960 ? 4 : gridRect.width >= 600 ? 2 : 1;
+    const targetCols = Math.min(4, cols);
     const targetRows = Math.ceil(9 / targetCols);
 
     const singleCardW =
@@ -1184,7 +1180,7 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
                       ? { gridAutoRows: `${baseCardHeight}px` }
                       : undefined
                   }
-                  className="unified-cards-grid systems-cards-grid systems-responsive-grid sys-bento-studio-grid card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 grid-flow-dense items-stretch w-full min-w-0"
+                  className="unified-cards-grid systems-cards-grid systems-responsive-grid sys-bento-studio-grid card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 grid-flow-dense items-stretch w-full min-w-0"
                 >
                   {filteredSystems.map((item) => (
                     <SystemBentoCard

@@ -176,6 +176,20 @@ const ALLOWED_DRIVE_VIDEO_IDS = new Set<string>([
   '1rbcqxl4WUeZvXg98OfQUIxOO1ja5_vIY',
   '1e1yYVIngi93onbPdKdKL9TdiI_lIOfzP',
   '1Hj-mzRUy2Z_XX4pXEVfCMIwpHV9KYL2U',
+  // System Videos (13 Systems)
+  '179Ba81_6ykQAMjp1ogyaolfPIhyz32kk',
+  '1JmFAmjRUqwNdknEfy4oonMDPodj64TdW',
+  '1-e9vmijUSHcSPN-oNORtJNQw5lHICGGD',
+  '1dvllOsJN5SBN1SeR2r6QUunJFzkdLSuO',
+  '1k7n3D4HotTBkh-34wRQRU6MYad6IHbsH',
+  '1fcBeTT6Fao9y_Mzfkb3bU3w0tb_kacKf',
+  '1yxonN-6inK6xMiRRsJEiE-WgSCaWRssV',
+  '1NQ3i1GT3qB8_bQ-TUoCax6fs8m1noLqY',
+  '1eF17zSBBDouSURRjL57rUon_tvlycPsi',
+  '1VYVxFPSyVZlH8yRBpXFeWiBrkq_lDPdB',
+  '1Ma_e0nYubC0zWdwV3vuiFgKJlDi54BfJ',
+  '1u2LeXzU83AIf_qMsOM6sYVP7xjzQ9Yr9',
+  '1i3aEPWdyRSoOQCy3zIv5r7w4MjL2bpcH',
 ]);
 
 const WEBP_CACHE_MAX_ENTRIES = 160;

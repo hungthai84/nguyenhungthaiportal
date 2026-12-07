@@ -22,13 +22,13 @@ import { useLanguage } from '@/context/LanguageContext';
 import { InterfaceHeroBanner } from './interface/InterfaceHeroBanner';
 import { ThemeGallery } from './interface/ThemeGallery';
 import { NeumorphismUiKitPanel } from './interface/NeumorphismUiKitPanel';
-import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 
 const INTERFACE_UI_PREFS_KEY = 'hungthai_interface_ui_prefs_v1';
 
 interface InterfaceUiPrefs {
   selectedFamilyFilter: 'all' | ActiveThemeFamilyId;
   selectedMechanismFilter: 'all' | ThemeMechanismMode;
+  themeGridCols: 2 | 1;
   isSandboxOpen: boolean;
   neuSliders: number[];
 }
@@ -37,6 +37,7 @@ function readInterfaceUiPrefs(): InterfaceUiPrefs {
   const fallback: InterfaceUiPrefs = {
     selectedFamilyFilter: 'all',
     selectedMechanismFilter: 'all',
+    themeGridCols: 2,
     isSandboxOpen: false,
     neuSliders: [68, 38, 92, 54, 82, 70],
   };
@@ -53,6 +54,7 @@ function readInterfaceUiPrefs(): InterfaceUiPrefs {
     return {
       selectedFamilyFilter: migratedFamily,
       selectedMechanismFilter: parsed.selectedMechanismFilter ?? fallback.selectedMechanismFilter,
+      themeGridCols: parsed.themeGridCols === 1 ? 1 : 2,
       isSandboxOpen: typeof parsed.isSandboxOpen === 'boolean' ? parsed.isSandboxOpen : fallback.isSandboxOpen,
       neuSliders:
         Array.isArray(parsed.neuSliders) && parsed.neuSliders.length === 6
@@ -72,7 +74,6 @@ export const InterfaceView: React.FC<InterfaceViewProps> = React.memo(({ onShowN
   const { cardStyle, setCardStyle, isDark } = useTheme();
   const { language, t } = useLanguage();
   const isEn = language === 'en';
-  const interfaceIntro = usePageIntroState();
 
   const initialPrefs = useMemo(() => readInterfaceUiPrefs(), []);
   const [selectedFamilyFilter, setSelectedFamilyFilter] = useState<'all' | ActiveThemeFamilyId>(
@@ -81,6 +82,7 @@ export const InterfaceView: React.FC<InterfaceViewProps> = React.memo(({ onShowN
   const [selectedMechanismFilter, setSelectedMechanismFilter] = useState<'all' | ThemeMechanismMode>(
     initialPrefs.selectedMechanismFilter
   );
+  const [themeGridCols, setThemeGridCols] = useState<2 | 1>(initialPrefs.themeGridCols);
   const [isSandboxOpen, setIsSandboxOpen] = useState<boolean>(initialPrefs.isSandboxOpen);
   const [activeVideoPreviewId, setActiveVideoPreviewId] = useState<CardStyleMode | null>(null);
   const [failedVideoIds, setFailedVideoIds] = useState<Record<string, boolean>>({});
@@ -103,6 +105,7 @@ export const InterfaceView: React.FC<InterfaceViewProps> = React.memo(({ onShowN
       const payload: InterfaceUiPrefs = {
         selectedFamilyFilter,
         selectedMechanismFilter,
+        themeGridCols,
         isSandboxOpen,
         neuSliders,
       };
@@ -110,7 +113,7 @@ export const InterfaceView: React.FC<InterfaceViewProps> = React.memo(({ onShowN
     } catch {
       // ignore storage quota errors
     }
-  }, [selectedFamilyFilter, selectedMechanismFilter, isSandboxOpen, neuSliders]);
+  }, [selectedFamilyFilter, selectedMechanismFilter, themeGridCols, isSandboxOpen, neuSliders]);
 
   const handleToggleVisualThemeMode = useCallback(() => {
     SoundEngine.playGlassChime();
@@ -191,6 +194,11 @@ export const InterfaceView: React.FC<InterfaceViewProps> = React.memo(({ onShowN
     setIsSandboxOpen((prev) => !prev);
   }, []);
 
+  const handleToggleThemeGridCols = useCallback(() => {
+    SoundEngine.playTap();
+    setThemeGridCols((prev) => (prev === 2 ? 1 : 2));
+  }, []);
+
   const handleCloseSandbox = useCallback(() => {
     setIsSandboxOpen(false);
   }, []);
@@ -266,24 +274,10 @@ export const InterfaceView: React.FC<InterfaceViewProps> = React.memo(({ onShowN
           data-element-type="card"
           data-element-page="interface"
           data-element-parent="interface-cards-track"
-          className={`page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start p-[15px] gap-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] overflow-x-hidden glass-scrollbar font-play select-none text-left box-border ${
-            interfaceIntro.introState === 'active' ? 'overflow-hidden' : 'overflow-y-auto'
-          }`}
+          className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start p-[15px] gap-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] overflow-x-hidden overflow-y-auto glass-scrollbar font-play select-none text-left box-border"
         >
-          {interfaceIntro.showIntroOverlay && (
-            <PageOpeningIntro
-              variant="interface"
-              isVi={!isEn}
-              onRevealStart={interfaceIntro.onRevealStart}
-              onComplete={interfaceIntro.onComplete}
-            />
-          )}
           <div
-            className={`w-full flex flex-col justify-start gap-[15px] transition-all duration-500 ${
-              interfaceIntro.introState === 'active'
-                ? 'opacity-0 scale-[0.97] pointer-events-none'
-                : 'opacity-100 scale-100'
-            }`}
+            className="w-full flex flex-col justify-start gap-[15px] transition-all duration-500 opacity-100 scale-100"
           >
           <InterfaceHeroBanner
             isEn={isEn}
@@ -297,6 +291,8 @@ export const InterfaceView: React.FC<InterfaceViewProps> = React.memo(({ onShowN
             onSelectMechanismFilter={setSelectedMechanismFilter}
             onClearFilters={handleClearFilters}
             onToggleVisualThemeMode={handleToggleVisualThemeMode}
+            themeGridCols={themeGridCols}
+            onToggleThemeGridCols={handleToggleThemeGridCols}
             isSandboxOpen={isSandboxOpen}
             onToggleSandbox={handleToggleSandbox}
           />
@@ -305,6 +301,7 @@ export const InterfaceView: React.FC<InterfaceViewProps> = React.memo(({ onShowN
             entries={visibleThemeEntries}
             activeCardStyle={cardStyle}
             isEn={isEn}
+            themeGridCols={themeGridCols}
             isNeumorphismActive={isNeumorphismActive}
             presetSampleStyles={presetSampleStyles}
             activeVideoPreviewId={activeVideoPreviewId}

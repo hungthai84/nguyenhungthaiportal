@@ -18,7 +18,6 @@ import { ViewState } from '@/components/common/ViewState';
 import { getDefaultBannerVideoConfig } from '@/data/driveBannerDefaults';
 import { CompactBannerMenu } from '@/components/ui/CompactBannerMenu';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
-import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 
 export interface MemoriesViewProps {
   currentTheme?: string;
@@ -213,7 +212,6 @@ export const MemoriesView: React.FC<MemoriesViewProps> = ({ currentTheme = 'liqu
   const { language } = useLanguage();
   const isEn = language === 'en';
   const isDark = themeIsDark || currentTheme.includes('dark');
-  const memoriesIntro = usePageIntroState();
   const [companyFilter, setCompanyFilter] = useState<string>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -352,26 +350,10 @@ export const MemoriesView: React.FC<MemoriesViewProps> = ({ currentTheme = 'liqu
           data-element-type="card"
           data-element-page="memories"
           data-element-parent="memories-cards-track"
-          className={cn(
-            'page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start p-2.5 sm:p-[15px] gap-3 rounded-[var(--radius-global,var(--radius-main,14px))] overflow-x-hidden glass-scrollbar font-play select-none text-left box-border',
-            memoriesIntro.introState === 'active' ? 'overflow-hidden' : 'overflow-y-auto'
-          )}
+          className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start p-2.5 sm:p-[15px] gap-3 rounded-[var(--radius-global,var(--radius-main,14px))] overflow-x-hidden overflow-y-auto glass-scrollbar font-play select-none text-left box-border"
         >
-          {memoriesIntro.showIntroOverlay && (
-            <PageOpeningIntro
-              variant="memories"
-              isVi={!isEn}
-              onRevealStart={memoriesIntro.onRevealStart}
-              onComplete={memoriesIntro.onComplete}
-            />
-          )}
           <div
-            className={cn(
-              'w-full flex flex-col justify-start gap-3 transition-all duration-500',
-              memoriesIntro.introState === 'active'
-                ? 'opacity-0 scale-[0.97] pointer-events-none'
-                : 'opacity-100 scale-100'
-            )}
+            className="w-full flex flex-col justify-start gap-3 transition-all duration-500 opacity-100 scale-100"
           >
           {/* 1. HERO BANNER TRANG KỶ NIM */}
           <section

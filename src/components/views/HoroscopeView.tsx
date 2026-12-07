@@ -16,7 +16,6 @@ import { getDefaultBannerVideoConfig } from '@/data/driveBannerDefaults';
 import TuViBookCard from '@/components/views/horoscope/TuViBookCard';
 import { CompactBannerMenu } from '@/components/ui/CompactBannerMenu';
 import { BentoCard } from '@/components/ui/BentoCard';
-import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 
 const HOROSCOPE_CARD_GAP_PX = 10;
 
@@ -107,7 +106,6 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
   const { showToast } = useToast();
   const { language, t } = useLanguage();
   const shouldReduceMotion = useReducedMotion();
-  const horoscopeIntro = usePageIntroState();
 
   // Trạng thái chế độ hiệu ứng Bento Studio (Ánh sáng 3D / Nổi khối / Viền Neon / Tối giản)
   const [fxIndex, setFxIndex] = useState<number>(0);
@@ -702,21 +700,8 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
           isActive ? 'opacity-100' : 'cursor-pointer opacity-45 hover:opacity-80'
         )}
       >
-        {horoscopeIntro.showIntroOverlay && isActive && (
-          <PageOpeningIntro
-            variant="horoscope"
-            isVi={language !== 'en'}
-            onRevealStart={horoscopeIntro.onRevealStart}
-            onComplete={horoscopeIntro.onComplete}
-          />
-        )}
         <div
-          className={cn(
-            'w-full flex-1 min-h-0 flex flex-col justify-start gap-[15px] transition-all duration-500',
-            horoscopeIntro.introState === 'active' && isActive
-              ? 'opacity-0 scale-[0.97] pointer-events-none'
-              : 'opacity-100 scale-100'
-          )}
+          className="w-full flex-1 min-h-0 flex flex-col justify-start gap-[15px] transition-all duration-500 opacity-100 scale-100"
         >
         {renderHeroBanner()}
 

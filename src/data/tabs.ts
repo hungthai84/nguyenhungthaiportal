@@ -33,4 +33,4 @@ export const TABS_DATA: TabItem[] = [
 ];
 
 // Thứ tự chính xác các trang trên thanh Menu Icon (Header): Trang chủ (0) -> ... -> Kỷ niệm (11) -> Tải PDF (16) -> Liên hệ (12)
-export const MENU_ICON_PAGE_ORDER: readonly number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 12];
+export const MENU_ICON_PAGE_ORDER: readonly number[] = [0, 1, 2, 3, 6, 4, 5, 7, 8, 9, 10, 11, 16, 12];

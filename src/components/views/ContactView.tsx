@@ -629,11 +629,13 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                         position: 'absolute',
                         top: 0,
                         left: 0,
+                        right: 0,
+                        bottom: 'auto',
                         display: 'block',
                         border: 0,
                         borderRadius: 'var(--subcard-radius, 11px)',
                         width: '100%',
-                        height: 'calc(100% + 58px)',
+                        height: '132%',
                         minWidth: 0,
                         minHeight: 0,
                         padding: '0px',
@@ -641,16 +643,36 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                         backgroundColor: '#ffffff',
                       }}
                       width="100%"
-                      height="calc(100% + 58px)"
+                      height="132%"
                       title={
                         isEn
                           ? 'Google Calendar Appointment Schedule'
                           : 'Đặt lịch hẹn Google Calendar'
                       }
-                      className={`absolute top-0 left-0 w-full h-[calc(100%+58px)] rounded-[var(--subcard-radius,11px)] p-0 m-0 block transition-opacity duration-300 ${
+                      className={`absolute top-0 left-0 right-0 w-full h-[132%] rounded-[var(--subcard-radius,11px)] p-0 m-0 block transition-opacity duration-300 ${
                         isCalendarLoaded ? 'opacity-100' : 'opacity-0'
                       }`}
                     />
+                  </div>
+
+                  {/* Thanh tóm tắt quy trình đặt lịch gọn thay thế khoảng trắng thừa phía dưới khung lịch */}
+                  <div
+                    id="contact-calendar-footer-strip"
+                    className="relative z-10 hidden sm:flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-[var(--subcard-radius,10px)] border border-[var(--border-subcard)] bg-[var(--bg-subcard)] typo-badge text-[var(--text-secondary)] shrink-0"
+                  >
+                    <div className="flex flex-wrap items-center gap-3 min-w-0">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
+                        <WebIcon name="check-circle" className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
+                        <span>{isEn ? 'Instant Email Confirmation' : 'Xác nhận tự động qua Email'}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <WebIcon name="video" className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
+                        <span>{isEn ? 'Google Meet link attached' : 'Kèm liên kết Google Meet'}</span>
+                      </span>
+                    </div>
+                    <span className="font-semibold text-[var(--color-primary)] shrink-0">
+                      {isEn ? '1:1 Session · GMT+7' : 'Trao đổi 1:1 · GMT+7'}
+                    </span>
                   </div>
                 </BentoCard>
               </div>

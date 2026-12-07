@@ -21,7 +21,6 @@ import { cn } from '@/lib/utils';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/context/LanguageContext';
-import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 import { resolveTheme } from '@/config/ui/themeResolver';
 import { DualLayerVideoPlayer } from '@/components/ui/DualLayerVideoPlayer';
 import {
@@ -204,7 +203,6 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
 }) => {
   const { showToast } = useToast();
   const { language } = useLanguage();
-  const expIntro = usePageIntroState(Boolean(showJobCardProp));
   const { isDark: themeIsDark, cardStyle } = useTheme();
   const resolvedExpTheme = resolveTheme(cardStyle);
   const isDark = themeIsDark;
@@ -934,24 +932,12 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
         );
       })()}
 
-      {expIntro.showIntroOverlay && !showJobCard && (
-        <PageOpeningIntro
-          variant="experience"
-          isVi={language !== 'en'}
-          onRevealStart={expIntro.onRevealStart}
-          onComplete={expIntro.onComplete}
-        />
-      )}
-
       {/* KHUNG TIMELINE SLIDER CARD — lùi mượt theo cơ chế Expand Card khi mở chi tiết */}
       <div
         aria-hidden={showJobCard}
         className={cn(
-          'w-full h-full min-h-0 transition-all duration-500',
-          showJobCard ? 'absolute inset-0 pointer-events-none z-0' : 'relative z-10',
-          expIntro.introState === 'active' && !showJobCard
-            ? 'opacity-0 scale-[0.97] pointer-events-none'
-            : 'opacity-100 scale-100'
+          'w-full h-full min-h-0 transition-all duration-500 opacity-100 scale-100',
+          showJobCard ? 'absolute inset-0 pointer-events-none z-0' : 'relative z-10'
         )}
       >
         <motion.div

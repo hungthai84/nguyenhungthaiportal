@@ -47,7 +47,6 @@ import {
   type ServiceInteractionState,
   type ServiceScaleOrigin,
 } from '@/components/views/services/ServiceExpandedDetail';
-import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 
 export interface ServicesViewProps {
   currentTheme?: SiteTheme;
@@ -430,12 +429,6 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
   const { serviceAssignments } = useBannerVideo();
   const servicesBannerVideo = getDefaultBannerVideoConfig('services');
   const isEn = language === 'en';
-  const servicesIntro = {
-    introState: 'revealed' as const,
-    showIntroOverlay: false,
-    onRevealStart: () => {},
-    onComplete: () => {},
-  };
   const resolvedServicesTheme = resolveTheme(cardStyle);
   const isFlatSoftLight = !isDark;
   const isLeatherTheme =
@@ -830,9 +823,10 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
           box-shadow: none !important;
         }
 
-        html #services-page-container .service-card.domain-card[data-multicolor-bento="true"]:not([data-dark-text-card="true"]) .service-title-text:not(.has-gradient-title),
-        html #services-page-container .service-card.domain-card[data-multicolor-bento="true"]:not([data-dark-text-card="true"]) .service-title-text:not(.has-gradient-title) > span {
-          color: #ffffff !important;
+        html #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-title-text,
+        html #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-title-text > span {
+          color: var(--service-card-icon-color, currentColor) !important;
+          -webkit-text-fill-color: var(--service-card-icon-color, currentColor) !important;
         }
 
         html #services-page-container .service-card.domain-card[data-multicolor-bento="true"]:not([data-dark-text-card="true"]) .service-desc-text {
@@ -941,10 +935,11 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
             0 28px 56px -12px rgba(0, 0, 0, 0.78) !important;
         }
 
-        html #services-page-container .service-card.domain-card[data-multicolor-bento="true"]:not([data-dark-text-card="true"]) .service-title-text:not(.has-gradient-title),
-        html[data-card-style] #services-page-container .service-card.domain-card[data-multicolor-bento="true"]:not([data-dark-text-card="true"]) .service-title-text:not(.has-gradient-title),
-        html.dark[data-card-style] #services-page-container .service-card.domain-card[data-multicolor-bento="true"]:not([data-dark-text-card="true"]) .service-title-text:not(.has-gradient-title) > span {
-          color: #ffffff !important;
+        html #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-title-text,
+        html[data-card-style] #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-title-text,
+        html.dark[data-card-style] #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-title-text > span {
+          color: var(--service-card-icon-color, currentColor) !important;
+          -webkit-text-fill-color: var(--service-card-icon-color, currentColor) !important;
         }
 
         /* =================================================================== */
@@ -979,7 +974,8 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
 
         html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-dark-text-card="true"] .service-title-text,
         html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-dark-text-card="true"] .service-title-text > span {
-          color: #0f172a !important;
+          color: var(--service-card-icon-color, #0f172a) !important;
+          -webkit-text-fill-color: var(--service-card-icon-color, #0f172a) !important;
         }
 
         html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-dark-text-card="true"] .service-desc-text {
@@ -1110,14 +1106,6 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
           className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start p-[var(--main-card-padding,20px)] gap-0 rounded-[var(--radius-global,var(--radius-main,14px))] overflow-hidden box-border"
           style={{ padding: 'var(--main-card-padding, 20px)', gap: '0px', borderRadius: 'var(--radius-global, var(--radius-main, 14px))' }}
         >
-          {servicesIntro.showIntroOverlay && (
-            <PageOpeningIntro
-              variant="services"
-              isVi={language !== 'en'}
-              onRevealStart={servicesIntro.onRevealStart}
-              onComplete={servicesIntro.onComplete}
-            />
-          )}
           <div
             id="services-main-scroll-viewport"
             ref={scrollViewportRef}
@@ -1617,6 +1605,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                         }}
                         style={{
                           borderRadius: 12,
+                          '--service-card-icon-color': effectiveIconColor,
                           '--bento-card-bg': bentoTpl.cardBgCss,
                           '--bento-card-border': bentoTpl.borderColor,
                           '--service-card-accent': meta.accentLight,
@@ -1653,27 +1642,16 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                                   effectiveIconColor
                                 )}
                                 <h3
-                                  className={cn(
-                                    'service-title-text bento-unified-title font-play typo-h4 font-bold tracking-tight leading-snug m-0 min-w-0 flex-1 line-clamp-2 [text-wrap:balance]',
-                                    bentoTpl.titleGradient && 'has-gradient-title'
-                                  )}
+                                  className="service-title-text bento-unified-title font-play typo-h4 font-bold tracking-tight leading-snug m-0 min-w-0 flex-1 line-clamp-2 [text-wrap:balance]"
                                   title={fullTitle}
+                                  style={{
+                                    color: effectiveIconColor,
+                                  }}
                                 >
                                   <span
                                     style={{
-                                      color: bentoTpl.titleGradient
-                                        ? undefined
-                                        : isFlatSoftLight && bentoTpl.isDarkTextCard
-                                          ? '#0f172a'
-                                          : '#ffffff',
+                                      color: effectiveIconColor,
                                     }}
-                                    className={
-                                      bentoTpl.titleGradient
-                                        ? 'gradient-text bg-gradient-to-r from-yellow-200 via-yellow-300 to-pink-200'
-                                        : isFlatSoftLight && bentoTpl.isDarkTextCard
-                                          ? 'text-slate-900'
-                                          : 'text-white'
-                                    }
                                   >
                                     {displayTitle}
                                   </span>

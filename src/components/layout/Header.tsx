@@ -289,7 +289,7 @@ const HEADER_14_COLORS: Record<number, string> = {
 };
 
 const HIDDEN_HEADER_PAGE_IDS = [13, 14, 15];
-const HEADER_ORDER_IDS = [0, 1, 2, 3, 6, 5, 8, 4, 7, 9, 10, 11, 16, 12];
+const HEADER_ORDER_IDS = [0, 1, 2, 3, 6, 4, 5, 7, 8, 9, 10, 11, 16, 12];
 
 const NAV_KEY_BY_PAGE_ID: Record<number, string> = {
   0: 'home',

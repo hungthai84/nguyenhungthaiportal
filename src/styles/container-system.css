@@ -180,7 +180,11 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 @container about-info-panel (min-width: 420px) {
   #about-personal-info-card-right .about-info-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-    gap: 8px !important;
+    gap: 6px !important;
+  }
+
+  #about-personal-info-card-right .about-info-chip {
+    padding: 7px 10px !important;
   }
 
   #about-personal-info-card-right .about-info-chip[data-chip-span="half"] {
@@ -199,7 +203,7 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   #about-personal-info-card-right .about-stats-strip {
     grid-column: 1 / -1 !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 8px !important;
+    gap: 6px !important;
   }
 }
 
@@ -721,7 +725,8 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   #letter-slide-2-grid > *,
   #letter-slide-3-grid > *,
   #letter-slide-4-bento-grid > *,
-  #about-intro-grid-2 > * {
+  #about-intro-grid-2 > *,
+  #about-intro-card-2-scroll-viewport > * {
     grid-column: 1 / -1 !important;
   }
 
@@ -931,30 +936,36 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     flex-direction: column !important;
   }
 
-  #about-intro-grid-2 {
+  #about-intro-grid-2,
+  #about-intro-card-2-scroll-viewport {
+    display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     align-items: stretch !important;
   }
 
-  #about-intro-grid-2 > #about-career-goal-card {
+  #about-intro-grid-2 > #about-career-goal-card,
+  #about-intro-card-2-scroll-viewport > #about-career-goal-card {
     order: 1 !important;
     grid-column: span 1 / span 1 !important;
     height: 100% !important;
   }
 
-  #about-intro-grid-2 > #about-philosophy-card {
+  #about-intro-grid-2 > #about-philosophy-card,
+  #about-intro-card-2-scroll-viewport > #about-philosophy-card {
     order: 2 !important;
     grid-column: span 1 / span 1 !important;
     height: 100% !important;
   }
 
-  #about-intro-grid-2 > #about-operating-pillars-card {
+  #about-intro-grid-2 > #about-operating-pillars-card,
+  #about-intro-card-2-scroll-viewport > #about-operating-pillars-card {
     order: 3 !important;
     grid-column: 1 / -1 !important;
     height: auto !important;
   }
 
-  #about-intro-grid-2 > #about-core-values-card {
+  #about-intro-grid-2 > #about-core-values-card,
+  #about-intro-card-2-scroll-viewport > #about-core-values-card {
     order: 4 !important;
     grid-column: 1 / -1 !important;
     height: auto !important;
@@ -1023,12 +1034,16 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 
   /* Project Cards responsive columns are governed strictly by viewport @media rules (768px / 1024px / 1440px) */
 
-  /* Interface theme cards 2-column grid */
-  #interface-page-container .interface-group-grid,
-  #interface-themes-grid.interface-themes-grid {
+  /* Interface theme cards 2-column grid (unless 1-col toggle is active) */
+  #interface-page-container .interface-group-grid:not([data-cols="1"]),
+  #interface-themes-grid.interface-themes-grid:not([data-cols="1"]) {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     grid-auto-rows: 1fr !important;
     align-items: stretch !important;
+  }
+
+  #interface-themes-grid.interface-themes-grid[data-cols="1"] {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 
   #skills-languages-grid {
@@ -1137,7 +1152,9 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     flex-direction: column !important;
   }
 
-  #about-intro-grid-2 {
+  #about-intro-grid-2,
+  #about-intro-card-2-scroll-viewport {
+    display: grid !important;
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
     align-items: stretch !important;
   }
@@ -1149,25 +1166,29 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     flex: 1 0 auto !important;
   }
 
-  #about-intro-grid-2 > #about-career-goal-card {
+  #about-intro-grid-2 > #about-career-goal-card,
+  #about-intro-card-2-scroll-viewport > #about-career-goal-card {
     order: 1 !important;
     grid-column: span 5 / span 5 !important;
     height: 100% !important;
   }
 
-  #about-intro-grid-2 > #about-operating-pillars-card {
+  #about-intro-grid-2 > #about-operating-pillars-card,
+  #about-intro-card-2-scroll-viewport > #about-operating-pillars-card {
     order: 2 !important;
     grid-column: span 7 / span 7 !important;
     height: 100% !important;
   }
 
-  #about-intro-grid-2 > #about-core-values-card {
+  #about-intro-grid-2 > #about-core-values-card,
+  #about-intro-card-2-scroll-viewport > #about-core-values-card {
     order: 3 !important;
     grid-column: span 7 / span 7 !important;
     height: 100% !important;
   }
 
-  #about-intro-grid-2 > #about-philosophy-card {
+  #about-intro-grid-2 > #about-philosophy-card,
+  #about-intro-card-2-scroll-viewport > #about-philosophy-card {
     order: 4 !important;
     grid-column: span 5 / span 5 !important;
     height: 100% !important;
@@ -1179,12 +1200,16 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 
   /* Project Cards responsive columns are governed strictly by viewport @media rules */
 
-  /* Interface theme cards 3-column grid in transition zone */
-  #interface-page-container .interface-group-grid,
-  #interface-themes-grid.interface-themes-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  /* Interface theme cards 2-column grid in transition zone */
+  #interface-page-container .interface-group-grid:not([data-cols="1"]),
+  #interface-themes-grid.interface-themes-grid:not([data-cols="1"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     grid-auto-rows: 1fr !important;
     align-items: stretch !important;
+  }
+
+  #interface-themes-grid.interface-themes-grid[data-cols="1"] {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 
   #interview-main-content {
@@ -1309,7 +1334,9 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     flex-direction: column !important;
   }
 
-  #about-intro-grid-2 {
+  #about-intro-grid-2,
+  #about-intro-card-2-scroll-viewport {
+    display: grid !important;
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
     align-items: stretch !important;
   }
@@ -1321,25 +1348,29 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     flex: 1 0 auto !important;
   }
 
-  #about-intro-grid-2 > #about-career-goal-card {
+  #about-intro-grid-2 > #about-career-goal-card,
+  #about-intro-card-2-scroll-viewport > #about-career-goal-card {
     order: 1 !important;
     grid-column: span 5 / span 5 !important;
     height: 100% !important;
   }
 
-  #about-intro-grid-2 > #about-operating-pillars-card {
+  #about-intro-grid-2 > #about-operating-pillars-card,
+  #about-intro-card-2-scroll-viewport > #about-operating-pillars-card {
     order: 2 !important;
     grid-column: span 7 / span 7 !important;
     height: 100% !important;
   }
 
-  #about-intro-grid-2 > #about-core-values-card {
+  #about-intro-grid-2 > #about-core-values-card,
+  #about-intro-card-2-scroll-viewport > #about-core-values-card {
     order: 3 !important;
     grid-column: span 7 / span 7 !important;
     height: 100% !important;
   }
 
-  #about-intro-grid-2 > #about-philosophy-card {
+  #about-intro-grid-2 > #about-philosophy-card,
+  #about-intro-card-2-scroll-viewport > #about-philosophy-card {
     order: 4 !important;
     grid-column: span 5 / span 5 !important;
     height: 100% !important;
@@ -1351,12 +1382,16 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 
   /* Project Cards responsive columns are governed strictly by viewport @media rules */
 
-  /* Interface theme cards 4-column grid on desktop */
-  #interface-page-container .interface-group-grid,
-  #interface-themes-grid.interface-themes-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  /* Interface theme cards 2-column grid on desktop */
+  #interface-page-container .interface-group-grid:not([data-cols="1"]),
+  #interface-themes-grid.interface-themes-grid:not([data-cols="1"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     grid-auto-rows: 1fr !important;
     align-items: stretch !important;
+  }
+
+  #interface-themes-grid.interface-themes-grid[data-cols="1"] {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 
   #interview-main-content {
@@ -1403,11 +1438,15 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   }
 }
 
-/* === E. WIDE DESKTOP 4-COLUMN VIEW (>= 1260px inside Main Card) === */
+/* === E. WIDE DESKTOP 2-COLUMN VIEW (>= 1260px inside Main Card) === */
 @container main-card (min-width: 1260px) {
-  #interface-page-container .interface-group-grid,
-  #interface-themes-grid.interface-themes-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  #interface-page-container .interface-group-grid:not([data-cols="1"]),
+  #interface-themes-grid.interface-themes-grid:not([data-cols="1"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  #interface-themes-grid.interface-themes-grid[data-cols="1"] {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 }
 

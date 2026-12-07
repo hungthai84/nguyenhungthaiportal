@@ -10,6 +10,8 @@ import { resolveTheme } from '@/config/ui/themeResolver';
 import { cn } from '@/lib/utils';
 import {
   enforceBgVideoAttributes,
+  ensureBgVideoPlaying,
+  restartBgVideoLoop,
   normalizePlayableMp4Src,
 } from '@/utils/videoPlayback';
 
@@ -768,11 +770,8 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
             }}
             onEnded={(e) => {
               if (isPlayingIntroRef.current || !loopVideo1 || !isInViewportRef.current) return;
-              const v = e.currentTarget;
               const audioOn = isAudioOnRef.current;
-              enforceVideoAttributes(v, !audioOn, autoPlayVideo1, loopVideo1);
-              v.currentTime = 0;
-              tryStartVideo1(v, audioOn);
+              restartBgVideoLoop(e.currentTarget, { muted: !audioOn, autoplay: autoPlayVideo1, loop: loopVideo1 });
             }}
             onPause={(e) => {
               if (!autoPlayVideo1 || isPlayingIntroRef.current || !isInViewportRef.current) return;
@@ -845,11 +844,8 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
             }}
             onEnded={(e) => {
               if (!isPlayingIntroRef.current || !isInViewportRef.current) return;
-              const v = e.currentTarget;
               const audioOn = isAudioOnRef.current;
-              enforceVideoAttributes(v, !audioOn, true, true);
-              v.currentTime = 0;
-              tryStartVideo2(v, audioOn);
+              restartBgVideoLoop(e.currentTarget, { muted: !audioOn, autoplay: true, loop: true });
             }}
             onPause={(e) => {
               if (!isPlayingIntroRef.current || !isInViewportRef.current) return;

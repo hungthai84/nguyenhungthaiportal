@@ -1,7 +1,7 @@
 /* ========================================================================= */
-/* THEME FAMILY: GỐM SỨ — PORCELAIN CERAMIC                                  */
+/* THEME FAMILY: GỐM SỨ THANH HOA — QINGHUA PORCELAIN CERAMIC                */
 /* Presets: porcelain-ceramic-light & porcelain-ceramic-dark                 */
-/* Surface Kind: crafted (Opaque Glazed Ceramic, blur: 0px, glass: false)    */
+/* Surface Kind: crafted (Opaque Glazed Qinghua Porcelain, blur: 0px)        */
 /* ========================================================================= */
 
 html[data-card-style="porcelain-ceramic-light"],
@@ -9,96 +9,98 @@ html[data-theme="porcelain-ceramic-light"],
 .card-porcelain-ceramic-light {
   color-scheme: light;
 
-  /* 1. Color Tokens (Warm Ivory, Porcelain White, Celadon Green, Jade, Soft Champagne) */
-  --color-bg: #F6F2EA;
-  --color-bg-soft: #EFEAE0;
-  --color-primary: #2F6F62;
-  --color-primary-rgb: 47, 111, 98;
-  --color-secondary: #1E5B4F;
-  --color-accent: #C9AD82;
-  --color-focus-ring: #2F6F62;
+  /* 1. Color Tokens (Porcelain White, Qinghua Cobalt Blue, Imperial Indigo, Antique Gold Rim) */
+  --color-bg: #F4F8FF;
+  --color-bg-soft: #E9F1FD;
+  --color-primary: #1D4ED8;
+  --color-primary-rgb: 29, 78, 216;
+  --color-secondary: #1E3A8A;
+  --color-accent: #C59B4E;
+  --color-focus-ring: #1D4ED8;
 
-  --text-primary: #1C2E2A;
-  --text-heading: #12221E;
-  --text-secondary: #425853;
-  --text-muted: #687D78;
-  --text-link: #2F6F62;
+  --text-primary: #102143;
+  --text-heading: #0A1633;
+  --text-secondary: #334C7A;
+  --text-muted: #586F99;
+  --text-link: #1D4ED8;
 
-  /* 2. Material Tokens (Glazed Porcelain Ceramic) */
-  --material-base: #FCFBF7;
-  --material-highlight: rgba(255, 255, 255, 0.96);
-  --material-shadow: rgba(24, 41, 36, 0.12);
+  /* 2. Material Tokens (Glazed Qinghua Blue-and-White Porcelain) */
+  --material-base: #FFFFFF;
+  --material-highlight: rgba(255, 255, 255, 0.98);
+  --material-shadow: rgba(15, 38, 92, 0.14);
   --material-texture:
-    radial-gradient(circle at 16% 10%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.28) 38%, transparent 66%),
-    radial-gradient(circle at 86% 88%, rgba(201, 173, 130, 0.12) 0%, transparent 56%),
-    linear-gradient(145deg, #FFFFFF 0%, #FCFBF7 52%, #F6F2EA 100%);
+    radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.35) 36%, transparent 64%),
+    radial-gradient(circle at 88% 86%, rgba(29, 78, 216, 0.10) 0%, transparent 56%),
+    radial-gradient(circle at 82% 14%, rgba(197, 155, 78, 0.08) 0%, transparent 48%),
+    linear-gradient(145deg, #FFFFFF 0%, #F7FAFF 56%, #ECF3FE 100%);
   --material-texture-opacity: 1;
-  --material-reflection: inset 0 2px 3px rgba(255, 255, 255, 0.98), inset 0 -1px 2px rgba(201, 173, 130, 0.18);
-  --material-border: #D8D2C5;
-  --material-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 46%);
+  --material-reflection: inset 0 2px 3px rgba(255, 255, 255, 0.98), inset 0 -1px 2px rgba(29, 78, 216, 0.14);
+  --material-border: #B6CCF0;
+  --material-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 48%);
 
   /* 3. Surface Tokens */
   --surface-primary-bg: var(--material-texture);
-  --surface-primary-border: #D8D2C5;
+  --surface-primary-border: #B6CCF0;
   --surface-primary-shadow:
-    0 18px 38px -12px rgba(24, 41, 36, 0.14),
-    0 6px 16px -4px rgba(47, 111, 98, 0.08),
+    0 18px 38px -12px rgba(15, 38, 92, 0.16),
+    0 6px 16px -4px rgba(29, 78, 216, 0.10),
     inset 0 2px 3px rgba(255, 255, 255, 0.98),
-    inset 0 -1px 2px rgba(201, 173, 130, 0.18);
+    inset 0 -1px 2px rgba(29, 78, 216, 0.14);
   --surface-primary-shadow-hover:
-    0 22px 44px -12px rgba(24, 41, 36, 0.18),
-    0 8px 20px -4px rgba(47, 111, 98, 0.11),
+    0 22px 44px -12px rgba(15, 38, 92, 0.20),
+    0 8px 20px -4px rgba(29, 78, 216, 0.16),
     inset 0 2px 4px rgba(255, 255, 255, 1),
-    inset 0 -1px 2px rgba(201, 173, 130, 0.24);
+    inset 0 -1px 2px rgba(197, 155, 78, 0.24);
 
   --surface-secondary-bg:
     radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 52%),
-    linear-gradient(145deg, #FFFFFF 0%, #FCFBF7 58%, #F4EFE5 100%);
-  --surface-secondary-border: #D8D2C5;
+    linear-gradient(145deg, #FFFFFF 0%, #F6FAFF 58%, #EBF2FE 100%);
+  --surface-secondary-border: #BED2F3;
   --surface-secondary-shadow:
-    0 12px 26px -8px rgba(24, 41, 36, 0.10),
+    0 12px 26px -8px rgba(15, 38, 92, 0.12),
     inset 0 1.5px 2px rgba(255, 255, 255, 0.96),
-    inset 0 -1px 2px rgba(201, 173, 130, 0.14);
+    inset 0 -1px 2px rgba(29, 78, 216, 0.10);
 
-  --surface-tertiary-bg: linear-gradient(145deg, #F6F2EA 0%, #EFE9DD 100%);
-  --surface-tertiary-border: #E0D9CA;
+  --surface-tertiary-bg: linear-gradient(145deg, #F5F9FF 0%, #E9F1FD 100%);
+  --surface-tertiary-border: #C7D9F6;
   --surface-tertiary-shadow:
-    0 6px 14px -4px rgba(24, 41, 36, 0.06),
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.90);
+    0 6px 14px -4px rgba(15, 38, 92, 0.08),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.92);
 
-  --surface-nested-bg: #F2EDE2;
+  --surface-nested-bg: #EEF4FE;
   --surface-interactive-bg: #FFFFFF;
-  --surface-interactive-hover: #F4EFE4;
+  --surface-interactive-hover: #EAF1FE;
 
   /* 4. Component Tokens */
-  --bg-main: #FCFBF7;
+  --bg-main: #FFFFFF;
   --bg-header: var(--material-texture);
   --bg-footer: var(--material-texture);
   --bg-card: var(--surface-secondary-bg);
-  --bg-card-hover: linear-gradient(145deg, #FFFFFF 0%, #F7F2E7 100%);
-  --bg-subcard: #F4EFE5;
+  --bg-card-hover: linear-gradient(145deg, #FFFFFF 0%, #EAF2FE 100%);
+  --bg-subcard: #F0F6FF;
   --bg-input: #FFFFFF;
-  --bg-popup: #FCFBF7;
-  --bg-modal: #FCFBF7;
-  --bg-button-primary: linear-gradient(135deg, #2F6F62 0%, #1E5B4F 100%);
+  --bg-popup: #F9FBFF;
+  --bg-modal: #F9FBFF;
+  --bg-nav-pill: linear-gradient(145deg, #FFFFFF 0%, #EDF4FF 100%);
+  --bg-button-primary: linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%);
   --text-button-primary: #FFFFFF;
 
-  --border-color: #D8D2C5;
-  --border-card: #D8D2C5;
-  --border-subcard: #E3DDD0;
-  --border-input: #D0C8B8;
-  --border-popup: #D8D2C5;
+  --border-color: #B6CCF0;
+  --border-card: #BED2F3;
+  --border-subcard: #C7D9F6;
+  --border-input: #A8C1EC;
+  --border-popup: #B6CCF0;
 
-  --app-bg-base: #F6F2EA;
+  --app-bg-base: #F4F8FF;
   --app-bg-gradient:
-    radial-gradient(circle at 16% 18%, rgba(47, 111, 98, 0.14) 0%, transparent 52%),
-    radial-gradient(circle at 84% 80%, rgba(201, 173, 130, 0.15) 0%, transparent 54%),
-    linear-gradient(145deg, #F6F2EA 0%, #EFEAE0 52%, #E8E1D3 100%);
+    radial-gradient(circle at 16% 18%, rgba(29, 78, 216, 0.14) 0%, transparent 52%),
+    radial-gradient(circle at 84% 80%, rgba(197, 155, 78, 0.13) 0%, transparent 54%),
+    linear-gradient(145deg, #F4F8FF 0%, #E9F1FD 52%, #DFEAFC 100%);
 
   /* 5. Shell Parity Tokens (Header === Main Card === Footer) */
   --shell-surface-bg: var(--surface-primary-bg);
   --shell-surface-border: var(--surface-primary-border);
-  --shell-surface-border-width: 1px;
+  --shell-surface-border-width: 1.5px;
   --shell-surface-shadow: var(--surface-primary-shadow);
   --shell-surface-shadow-hover: var(--surface-primary-shadow-hover);
   --shell-surface-radius: var(--radius-primary-surface, 14px);
@@ -122,96 +124,97 @@ html[data-theme="porcelain-ceramic-dark"],
 .card-porcelain-ceramic-dark {
   color-scheme: dark;
 
-  /* 1. Color Tokens (Deep Jade, Midnight Teal, Black Porcelain, Dark Emerald, Muted Gold) */
-  --color-bg: #0D1716;
-  --color-bg-soft: #12201E;
-  --color-primary: #52B79A;
-  --color-primary-rgb: 82, 183, 154;
-  --color-secondary: #2D8A70;
-  --color-accent: #D4AF6A;
-  --color-focus-ring: #52B79A;
+  /* 1. Color Tokens (Deep Kiln Navy, Midnight Cobalt Glaze, Sky Cobalt, Warm Qinghua Gold) */
+  --color-bg: #071022;
+  --color-bg-soft: #0D1930;
+  --color-primary: #60A5FA;
+  --color-primary-rgb: 96, 165, 250;
+  --color-secondary: #3B82F6;
+  --color-accent: #E2B86B;
+  --color-focus-ring: #60A5FA;
 
-  --text-primary: #E7F3EF;
-  --text-heading: #F3FAF7;
-  --text-secondary: #A9C4BC;
-  --text-muted: #78988F;
-  --text-link: #52B79A;
+  --text-primary: #EFF5FF;
+  --text-heading: #FFFFFF;
+  --text-secondary: #B7CCE8;
+  --text-muted: #84A1C9;
+  --text-link: #60A5FA;
 
-  /* 2. Material Tokens (Black Porcelain & Midnight Teal Glazed Ceramic) */
-  --material-base: #142220;
-  --material-highlight: rgba(82, 183, 154, 0.22);
-  --material-shadow: rgba(2, 8, 7, 0.74);
+  /* 2. Material Tokens (Deep Cobalt Qinghua Porcelain) */
+  --material-base: #0F1D38;
+  --material-highlight: rgba(96, 165, 250, 0.24);
+  --material-shadow: rgba(2, 7, 18, 0.80);
   --material-texture:
-    radial-gradient(circle at 16% 12%, rgba(82, 183, 154, 0.16) 0%, transparent 50%),
-    radial-gradient(circle at 86% 88%, rgba(212, 175, 106, 0.10) 0%, transparent 55%),
-    linear-gradient(145deg, #1C312D 0%, #142220 54%, #0E1817 100%);
+    radial-gradient(circle at 16% 12%, rgba(96, 165, 250, 0.16) 0%, transparent 50%),
+    radial-gradient(circle at 86% 88%, rgba(226, 184, 107, 0.10) 0%, transparent 55%),
+    linear-gradient(145deg, #16294C 0%, #0F1D38 54%, #091326 100%);
   --material-texture-opacity: 1;
-  --material-reflection: inset 0 1.5px 2px rgba(255, 255, 255, 0.16), inset 0 -1px 2px rgba(212, 175, 106, 0.18);
-  --material-border: rgba(82, 183, 154, 0.28);
-  --material-sheen: linear-gradient(125deg, rgba(82, 183, 154, 0.14) 0%, rgba(82, 183, 154, 0) 48%);
+  --material-reflection: inset 0 1.5px 2px rgba(191, 219, 254, 0.18), inset 0 -1px 2px rgba(226, 184, 107, 0.16);
+  --material-border: rgba(96, 165, 250, 0.32);
+  --material-sheen: linear-gradient(125deg, rgba(96, 165, 250, 0.14) 0%, rgba(96, 165, 250, 0) 48%);
 
   /* 3. Surface Tokens */
   --surface-primary-bg: var(--material-texture);
-  --surface-primary-border: rgba(82, 183, 154, 0.28);
+  --surface-primary-border: rgba(96, 165, 250, 0.32);
   --surface-primary-shadow:
-    0 20px 42px -12px rgba(2, 8, 7, 0.78),
-    0 6px 18px -4px rgba(82, 183, 154, 0.10),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.15),
-    inset 0 -1px 2px rgba(212, 175, 106, 0.16);
+    0 20px 42px -12px rgba(2, 7, 18, 0.82),
+    0 6px 18px -4px rgba(59, 130, 246, 0.14),
+    inset 0 1.5px 2px rgba(191, 219, 254, 0.18),
+    inset 0 -1px 2px rgba(226, 184, 107, 0.14);
   --surface-primary-shadow-hover:
-    0 24px 48px -12px rgba(2, 8, 7, 0.84),
-    0 8px 22px -4px rgba(82, 183, 154, 0.16),
-    inset 0 1.5px 3px rgba(255, 255, 255, 0.20),
-    inset 0 -1px 2px rgba(212, 175, 106, 0.22);
+    0 24px 48px -12px rgba(2, 7, 18, 0.88),
+    0 8px 22px -4px rgba(96, 165, 250, 0.20),
+    inset 0 1.5px 3px rgba(191, 219, 254, 0.24),
+    inset 0 -1px 2px rgba(226, 184, 107, 0.22);
 
   --surface-secondary-bg:
-    radial-gradient(circle at 18% 12%, rgba(82, 183, 154, 0.12) 0%, transparent 50%),
-    linear-gradient(145deg, #1E3430 0%, #172724 58%, #111D1B 100%);
-  --surface-secondary-border: rgba(82, 183, 154, 0.25);
+    radial-gradient(circle at 18% 12%, rgba(96, 165, 250, 0.12) 0%, transparent 50%),
+    linear-gradient(145deg, #192F56 0%, #112140 58%, #0B162C 100%);
+  --surface-secondary-border: rgba(96, 165, 250, 0.28);
   --surface-secondary-shadow:
-    0 14px 30px -8px rgba(2, 8, 7, 0.66),
-    inset 0 1px 2px rgba(255, 255, 255, 0.12),
-    inset 0 -1px 2px rgba(212, 175, 106, 0.12);
+    0 14px 30px -8px rgba(2, 7, 18, 0.68),
+    inset 0 1px 2px rgba(191, 219, 254, 0.14),
+    inset 0 -1px 2px rgba(226, 184, 107, 0.12);
 
-  --surface-tertiary-bg: linear-gradient(145deg, #1B2E2B 0%, #13211F 100%);
-  --surface-tertiary-border: rgba(82, 183, 154, 0.20);
+  --surface-tertiary-bg: linear-gradient(145deg, #15284A 0%, #0E1B33 100%);
+  --surface-tertiary-border: rgba(96, 165, 250, 0.22);
   --surface-tertiary-shadow:
-    0 8px 18px -6px rgba(2, 8, 7, 0.52),
-    inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    0 8px 18px -6px rgba(2, 7, 18, 0.56),
+    inset 0 1px 1px rgba(191, 219, 254, 0.10);
 
-  --surface-nested-bg: #111D1B;
-  --surface-interactive-bg: #1F3430;
-  --surface-interactive-hover: #263E3A;
+  --surface-nested-bg: #0C172D;
+  --surface-interactive-bg: #172B50;
+  --surface-interactive-hover: #1E3763;
 
   /* 4. Component Tokens */
-  --bg-main: #142220;
+  --bg-main: #0F1D38;
   --bg-header: var(--material-texture);
   --bg-footer: var(--material-texture);
   --bg-card: var(--surface-secondary-bg);
-  --bg-card-hover: linear-gradient(145deg, #253D38 0%, #182926 100%);
-  --bg-subcard: #182926;
-  --bg-input: #111D1B;
-  --bg-popup: #182926;
-  --bg-modal: #142220;
-  --bg-button-primary: linear-gradient(135deg, #52B79A 0%, #2D8A70 100%);
-  --text-button-primary: #081210;
+  --bg-card-hover: linear-gradient(145deg, #1F3967 0%, #132546 100%);
+  --bg-subcard: #132546;
+  --bg-input: #0B162C;
+  --bg-popup: #122343;
+  --bg-modal: #0F1D38;
+  --bg-nav-pill: linear-gradient(145deg, #182C51 0%, #101F3B 100%);
+  --bg-button-primary: linear-gradient(135deg, #60A5FA 0%, #2563EB 100%);
+  --text-button-primary: #061021;
 
-  --border-color: rgba(82, 183, 154, 0.28);
-  --border-card: rgba(82, 183, 154, 0.28);
-  --border-subcard: rgba(82, 183, 154, 0.20);
-  --border-input: rgba(82, 183, 154, 0.30);
-  --border-popup: rgba(82, 183, 154, 0.32);
+  --border-color: rgba(96, 165, 250, 0.30);
+  --border-card: rgba(96, 165, 250, 0.28);
+  --border-subcard: rgba(96, 165, 250, 0.22);
+  --border-input: rgba(96, 165, 250, 0.34);
+  --border-popup: rgba(96, 165, 250, 0.36);
 
-  --app-bg-base: #0D1716;
+  --app-bg-base: #071022;
   --app-bg-gradient:
-    radial-gradient(circle at 18% 18%, rgba(82, 183, 154, 0.16) 0%, transparent 52%),
-    radial-gradient(circle at 82% 82%, rgba(212, 175, 106, 0.12) 0%, transparent 54%),
-    linear-gradient(145deg, #0D1716 0%, #13211F 52%, #091110 100%);
+    radial-gradient(circle at 18% 18%, rgba(59, 130, 246, 0.18) 0%, transparent 52%),
+    radial-gradient(circle at 82% 82%, rgba(226, 184, 107, 0.12) 0%, transparent 54%),
+    linear-gradient(145deg, #071022 0%, #0E1B33 52%, #050B18 100%);
 
   /* 5. Shell Parity Tokens (Header === Main Card === Footer) */
   --shell-surface-bg: var(--surface-primary-bg);
   --shell-surface-border: var(--surface-primary-border);
-  --shell-surface-border-width: 1px;
+  --shell-surface-border-width: 1.5px;
   --shell-surface-shadow: var(--surface-primary-shadow);
   --shell-surface-shadow-hover: var(--surface-primary-shadow-hover);
   --shell-surface-radius: var(--radius-primary-surface, 14px);
@@ -230,42 +233,287 @@ html[data-theme="porcelain-ceramic-dark"],
   --surface-tertiary-blur: 0px;
 }
 
-/* Enforce Glazed Ceramic Surface Geometry (Zero Glass Blur) */
-html[data-card-style="porcelain-ceramic-light"],
-html[data-card-style="porcelain-ceramic-dark"] {
-  & :is(
-    #app-header,
-    #app-footer,
-    [data-shell-surface="header"],
-    [data-shell-surface="main"]:not(#pdf-page-container),
-    [data-shell-surface="footer"],
-    .page-main-card:not(#pdf-page-container),
-    [data-main-card="true"]:not(#pdf-page-container)
-  ) {
-    background: var(--shell-surface-bg) !important;
-    border: 1px solid var(--shell-surface-border) !important;
-    box-shadow: var(--shell-surface-shadow) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
+/* ========================================================================= */
+/* QINGHUA PORCELAIN FULL PARITY: HEADER, MAIN CARD, FOOTER & ALL CARDS      */
+/* ========================================================================= */
+html[data-card-style="porcelain-ceramic-light"] :is(
+  #app-header,
+  #app-footer,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  #home-main-card-1,
+  [id^="home-main-card-"],
+  #letter-main-card,
+  #about-main-card,
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #experience-main-card,
+  #education-main-card,
+  #skills-main-card,
+  #service-main-card,
+  #services-main-card,
+  #systems-main-card,
+  #projects-main-card,
+  #interview-main-card,
+  #horoscope-card-1,
+  #contact-main-card,
+  #ai-assistant-main-card,
+  #wallpaper-main-card,
+  #interface-main-card,
+  #memories-main-card
+):not(#pdf-page-container) {
+  background: var(--shell-surface-bg) !important;
+  border: 1.5px solid #B6CCF0 !important;
+  color: #102143 !important;
+  box-shadow: var(--shell-surface-shadow) !important;
+  outline: 1px solid rgba(29, 78, 216, 0.16);
+  outline-offset: -5px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
 
-  & :is(
-    [data-section-card="true"],
-    .bento-card:not(.page-main-card):not([data-main-card="true"]),
-    .glass-card:not(.page-main-card):not([data-main-card="true"])
-  ) {
-    background: var(--surface-secondary-bg) !important;
-    border: 1px solid var(--surface-secondary-border) !important;
-    box-shadow: var(--surface-secondary-shadow) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
+html[data-card-style="porcelain-ceramic-dark"] :is(
+  #app-header,
+  #app-footer,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  #home-main-card-1,
+  [id^="home-main-card-"],
+  #letter-main-card,
+  #about-main-card,
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #experience-main-card,
+  #education-main-card,
+  #skills-main-card,
+  #service-main-card,
+  #services-main-card,
+  #systems-main-card,
+  #projects-main-card,
+  #interview-main-card,
+  #horoscope-card-1,
+  #contact-main-card,
+  #ai-assistant-main-card,
+  #wallpaper-main-card,
+  #interface-main-card,
+  #memories-main-card
+):not(#pdf-page-container) {
+  background: var(--shell-surface-bg) !important;
+  border: 1.5px solid rgba(96, 165, 250, 0.34) !important;
+  color: #EFF5FF !important;
+  box-shadow: var(--shell-surface-shadow) !important;
+  outline: 1px solid rgba(226, 184, 107, 0.18);
+  outline-offset: -5px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
 
-  & :is([data-subcard="true"], .exp-detail-subcard) {
-    background: var(--surface-tertiary-bg) !important;
-    border: 1px solid var(--surface-tertiary-border) !important;
-    box-shadow: var(--surface-tertiary-shadow) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
+html[data-card-style="porcelain-ceramic-light"] :is(
+  .home-hero-card,
+  #home-intro-card,
+  #home-stats-card,
+  #home-capabilities-card,
+  #home-achievements-card,
+  [data-section-card="true"],
+  .bento-card,
+  .glass-card,
+  .theme-preset-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .education-course-card,
+  .exp-bento-surface-card,
+  .banner-card,
+  .hero-banner
+):not(.page-main-card):not([data-main-card="true"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(#pdf-page-container):not(#pdf-page-container *):not([data-bento-styled="true"]) {
+  background: var(--surface-secondary-bg) !important;
+  border: 1.5px solid #BED2F3 !important;
+  box-shadow: var(--surface-secondary-shadow) !important;
+  color: #102143 !important;
+  outline: 1px solid rgba(29, 78, 216, 0.14);
+  outline-offset: -5px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="porcelain-ceramic-dark"] :is(
+  .home-hero-card,
+  #home-intro-card,
+  #home-stats-card,
+  #home-capabilities-card,
+  #home-achievements-card,
+  [data-section-card="true"],
+  .bento-card,
+  .glass-card,
+  .theme-preset-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .education-course-card,
+  .exp-bento-surface-card,
+  .banner-card,
+  .hero-banner
+):not(.page-main-card):not([data-main-card="true"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(#pdf-page-container):not(#pdf-page-container *):not([data-bento-styled="true"]) {
+  background: var(--surface-secondary-bg) !important;
+  border: 1.5px solid rgba(96, 165, 250, 0.30) !important;
+  box-shadow: var(--surface-secondary-shadow) !important;
+  color: #EFF5FF !important;
+  outline: 1px solid rgba(226, 184, 107, 0.16);
+  outline-offset: -5px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="porcelain-ceramic-light"] :is(
+  [data-subcard="true"],
+  .sub-card,
+  .skill-swot-subcard,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .education-subcard,
+  .project-detail-subcard,
+  #experience-job-detail-card
+):not(#pdf-page-container):not(#pdf-page-container *) {
+  background: var(--surface-tertiary-bg) !important;
+  border: 1px solid #C7D9F6 !important;
+  box-shadow: var(--surface-tertiary-shadow) !important;
+  color: #102143 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="porcelain-ceramic-dark"] :is(
+  [data-subcard="true"],
+  .sub-card,
+  .skill-swot-subcard,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .education-subcard,
+  .project-detail-subcard,
+  #experience-job-detail-card
+):not(#pdf-page-container):not(#pdf-page-container *) {
+  background: var(--surface-tertiary-bg) !important;
+  border: 1px solid rgba(96, 165, 250, 0.24) !important;
+  box-shadow: var(--surface-tertiary-shadow) !important;
+  color: #EFF5FF !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="porcelain-ceramic-light"] :is(.hero-banner, .banner-card, [id$="-hero-banner"]) .project-detail-banner-scrim {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(235, 242, 254, 0.62) 100%) !important;
+  opacity: 1 !important;
+}
+
+html[data-card-style="porcelain-ceramic-dark"] :is(.hero-banner, .banner-card, [id$="-hero-banner"]) .project-detail-banner-scrim {
+  background: linear-gradient(180deg, rgba(15, 29, 56, 0.78) 0%, rgba(7, 16, 34, 0.68) 100%) !important;
+  opacity: 1 !important;
+}
+
+html[data-card-style="porcelain-ceramic-light"] :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill,
+  button.nav-pill,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-ai-btn,
+  #footer-theme-mode-btn,
+  .radial-contact-pill,
+  .banner-control-pill
+):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]) {
+  background: linear-gradient(145deg, #FFFFFF 0%, #EDF4FF 100%) !important;
+  border: 1.5px solid #BED2F3 !important;
+  color: #102143 !important;
+  box-shadow: var(--surface-tertiary-shadow) !important;
+}
+
+html[data-card-style="porcelain-ceramic-dark"] :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill,
+  button.nav-pill,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-ai-btn,
+  #footer-theme-mode-btn,
+  .radial-contact-pill,
+  .banner-control-pill
+):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]) {
+  background: linear-gradient(145deg, #182C51 0%, #101F3B 100%) !important;
+  border: 1px solid rgba(96, 165, 250, 0.30) !important;
+  color: #EFF5FF !important;
+  box-shadow: var(--surface-tertiary-shadow) !important;
+}
+
+html[data-card-style="porcelain-ceramic-light"] :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill,
+  button.nav-pill,
+  .radial-contact-pill
+):is([aria-current="page"], [data-active="true"]) {
+  background: var(--bg-button-primary) !important;
+  border-color: #1E3A8A !important;
+  color: #FFFFFF !important;
+}
+
+html[data-card-style="porcelain-ceramic-dark"] :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill,
+  button.nav-pill,
+  .radial-contact-pill
+):is([aria-current="page"], [data-active="true"]) {
+  background: var(--bg-button-primary) !important;
+  border-color: #93C5FD !important;
+  color: #061021 !important;
+}
+
+html[data-card-style="porcelain-ceramic-light"] :is(
+  [role="dialog"],
+  .theme-modal-card,
+  .theme-popup,
+  .banner-dropdown-menu,
+  [role="listbox"],
+  #footer-theme-popup,
+  #footer-lang-popup
+) {
+  background: linear-gradient(145deg, #FFFFFF 0%, #F0F6FF 100%) !important;
+  border: 1.5px solid #B6CCF0 !important;
+  box-shadow: var(--shadow-popup, var(--surface-primary-shadow)) !important;
+  color: #102143 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="porcelain-ceramic-dark"] :is(
+  [role="dialog"],
+  .theme-modal-card,
+  .theme-popup,
+  .banner-dropdown-menu,
+  [role="listbox"],
+  #footer-theme-popup,
+  #footer-lang-popup
+) {
+  background: linear-gradient(145deg, #16294C 0%, #0D1930 100%) !important;
+  border: 1.5px solid rgba(96, 165, 250, 0.36) !important;
+  box-shadow: var(--shadow-popup, var(--surface-primary-shadow)) !important;
+  color: #EFF5FF !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }

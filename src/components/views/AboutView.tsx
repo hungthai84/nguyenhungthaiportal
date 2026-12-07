@@ -37,7 +37,6 @@ import { motion, useReducedMotion } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/context/LanguageContext';
-import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 import { BentoCard } from '@/components/ui/BentoCard';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { SoundEngine } from '@/components/ui/SoundEngine';
@@ -60,8 +59,6 @@ const ABOUT_SLIDES = [
 
 const ABOUT_VIDEO_1_STREAM_URL =
   'https://cdn.scena.ai/project/8606/e48a67884f3a52e8a68cf06b97979f3b22835ec92bf466a058c0d78da97c83b0.mp4';
-const ABOUT_VIDEO_1_POSTER_URL =
-  'https://lh3.googleusercontent.com/d/1QsrsSttLLg_AtUxWiWc4WOe0EWLZ-kPm';
 const ABOUT_VIDEO_2_STREAM_URL =
   'https://cdn.scena.ai/project/9626/42eba857297b415c8be72327102671129b5ebbdbaab55ac9eb6897411b4bdeda.mp4';
 
@@ -124,7 +121,6 @@ interface ToastMessage {
 const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {}) => {
   const { isDark } = useTheme();
   const { language } = useLanguage();
-  const aboutIntro = usePageIntroState();
   const shouldReduceMotion = useReducedMotion();
 
   const [activeCardIndex, setActiveCardIndex] = useState<number>(0);
@@ -399,9 +395,6 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
       window.removeEventListener('touchstart', resumeActiveVideo);
     };
   }, [activeHeroMedia]);
-
-  // Box Tabs trong Card Thông tin chi tiết ('personal' | 'contact')
-  const [detailInfoTab, setDetailInfoTab] = useState<'personal' | 'contact'>('personal');
 
   // Cross-Highlight Connection giữa 3 Trụ Cột & 3 Giá Trị Cốt Lõi
   const [hoveredPillarOrValue, setHoveredPillarOrValue] = useState<string | null>(null);
@@ -741,8 +734,8 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
               : 'ring-2 ring-cyan-500'
             : ''
         ),
-        chipSpan: 'full' as const,
-        colSpan: 'col-span-1 sm:col-span-6',
+        chipSpan: 'half' as const,
+        colSpan: 'col-span-1 sm:col-span-3',
         action: () => {
           setActiveHeroMedia('map');
           setActiveHeroMapType('tam_tru');
@@ -765,8 +758,8 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
               : 'ring-2 ring-teal-500'
             : ''
         ),
-        chipSpan: 'full' as const,
-        colSpan: 'col-span-1 sm:col-span-6',
+        chipSpan: 'half' as const,
+        colSpan: 'col-span-1 sm:col-span-3',
         action: () => {
           setActiveHeroMedia('map');
           setActiveHeroMapType('cu_tru');
@@ -961,27 +954,15 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
             title={activeCardIndex !== 0 ? 'Nhấn để quay lại Thẻ chính Giới thiệu 1' : undefined}
             style={aboutMainCardStyle}
             className={cn(
-              'floating-glass-surface floating-surface--main bento-app-root relative z-10 shrink-0 flex flex-col justify-start overflow-x-hidden no-scrollbar font-play text-left text-[var(--text-primary)] antialiased selection:bg-purple-500 selection:text-white transition-opacity duration-200',
-              aboutIntro.introState === 'active' ? 'overflow-hidden' : 'overflow-y-auto',
+              'floating-glass-surface floating-surface--main bento-app-root relative z-10 shrink-0 flex flex-col justify-start overflow-x-hidden overflow-y-auto no-scrollbar font-play text-left text-[var(--text-primary)] antialiased selection:bg-purple-500 selection:text-white transition-opacity duration-200',
               activeCardIndex === 0 ? 'opacity-100' : 'cursor-pointer opacity-70 hover:opacity-95'
             )}
           >
-            {aboutIntro.showIntroOverlay && activeCardIndex === 0 && (
-              <PageOpeningIntro
-                variant="about"
-                isVi={language !== 'en'}
-                onRevealStart={aboutIntro.onRevealStart}
-                onComplete={aboutIntro.onComplete}
-              />
-            )}
             <div
               id="about-intro-grid-1"
               className={cn(
-                'grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch w-full min-w-0 transition-all duration-500',
-                activeCardIndex !== 0 && 'pointer-events-none select-none',
-                aboutIntro.introState === 'active' && activeCardIndex === 0
-                  ? 'opacity-0 scale-[0.97] pointer-events-none'
-                  : 'opacity-100 scale-100'
+                'grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch w-full min-w-0 transition-all duration-500 opacity-100 scale-100',
+                activeCardIndex !== 0 && 'pointer-events-none select-none'
               )}
             >
                 {/* ------------------------------------------------------------------- */}
@@ -1010,13 +991,6 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                   <div className="about-hero-media-frame relative w-full h-full flex-1 rounded-xl overflow-hidden min-h-[240px] flex items-center justify-center border border-white/15 bg-gray-950 shadow-inner">
                     {activeHeroMedia === 'video' ? (
                       <div className="absolute inset-0 w-full h-full overflow-hidden">
-                        {/* Ảnh nền chân dung tải trước */}
-                        <img
-                          src={ABOUT_VIDEO_1_POSTER_URL}
-                          alt="Hình nền chân dung chuyên gia Nguyễn Hùng Thái"
-                          className="absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none z-0"
-                        />
-
                         {/* VIDEO 1 — Hình nền mặc định (tự động phát, tắt âm thanh, phát vòng lặp) */}
                         <video
                           ref={(el) => {
@@ -1030,7 +1004,6 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                             }
                           }}
                           src={ABOUT_VIDEO_1_STREAM_URL}
-                          poster={ABOUT_VIDEO_1_POSTER_URL}
                           autoPlay
                           loop
                           muted={!(!isPlayingIntro && isAudioOn)}
@@ -1358,7 +1331,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                 </BentoCard>
 
                 {/* ------------------------------------------------------------------- */}
-                {/* THẺ 2: CARD THÔNG TIN CHI TIẾT (BOX TABS: CÁ NHÂN & LIÊN HỆ)        */}
+                {/* THẺ 2: CARD THÔNG TIN CHI TIẾT (CÁ NHÂN & LIÊN HỆ GỘP CHUNG)        */}
                 {/* ------------------------------------------------------------------- */}
                 <BentoCard
                   id="about-personal-info-card-right"
@@ -1373,199 +1346,69 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                   isDarkText={!isDark}
                   data-section-card="true"
                   className={cn(
-                    'lg:col-span-5 flex flex-col justify-between gap-0',
+                    'lg:col-span-5 flex flex-col justify-between gap-2',
                     isDark
                       ? 'bg-gradient-to-br from-slate-800 via-gray-800 to-slate-900 text-white'
                       : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
                   )}
                 >
-                  {/* Box Tabs Header */}
-                  <div className="flex items-end justify-between gap-2 relative z-20">
-                    <div
-                      role="tablist"
-                      aria-label="Thông tin chi tiết"
-                      className="flex items-end gap-1.5"
-                    >
-                      <button
-                        type="button"
-                        role="tab"
-                        aria-selected={detailInfoTab === 'personal'}
-                        onClick={() => setDetailInfoTab('personal')}
-                        className={cn(
-                          'relative inline-flex items-start gap-1.5 px-4 py-2 rounded-t-xl text-xs sm:text-sm font-bold cursor-pointer',
-                          detailInfoTab === 'personal'
-                            ? isDark
-                              ? 'bg-[#0b101b] text-sky-300 border-t border-l border-r border-white/15 z-20 after:content-[""] after:absolute after:left-0 after:right-0 after:-bottom-[2px] after:h-[3px] after:bg-[#0b101b]'
-                              : 'bg-[var(--bg-subcard)] text-sky-700 border-t border-l border-r border-[var(--border-subcard,var(--border-color))] z-20 after:content-[""] after:absolute after:left-0 after:right-0 after:-bottom-[2px] after:h-[3px] after:bg-[var(--bg-subcard)]'
-                            : isDark
-                              ? 'bg-white/5 hover:bg-white/10 text-gray-400 hover:text-gray-200 border border-transparent mb-[1px]'
-                              : 'bg-black/5 hover:bg-black/10 text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent mb-[1px]'
-                        )}
-                      >
-                        <User
-                          className={cn(
-                            'w-4 h-4 shrink-0 mt-0.5',
-                            detailInfoTab === 'personal'
-                              ? isDark
-                                ? 'text-sky-300'
-                                : 'text-sky-700'
-                              : 'text-current'
-                          )}
-                        />
-                        <span className="leading-tight">Cá nhân</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        role="tab"
-                        aria-selected={detailInfoTab === 'contact'}
-                        onClick={() => setDetailInfoTab('contact')}
-                        className={cn(
-                          'relative inline-flex items-start gap-1.5 px-4 py-2 rounded-t-xl text-xs sm:text-sm font-bold cursor-pointer',
-                          detailInfoTab === 'contact'
-                            ? isDark
-                              ? 'bg-[#0b101b] text-emerald-300 border-t border-l border-r border-white/15 z-20 after:content-[""] after:absolute after:left-0 after:right-0 after:-bottom-[2px] after:h-[3px] after:bg-[#0b101b]'
-                              : 'bg-[var(--bg-subcard)] text-emerald-700 border-t border-l border-r border-[var(--border-subcard,var(--border-color))] z-20 after:content-[""] after:absolute after:left-0 after:right-0 after:-bottom-[2px] after:h-[3px] after:bg-[var(--bg-subcard)]'
-                            : isDark
-                              ? 'bg-white/5 hover:bg-white/10 text-gray-400 hover:text-gray-200 border border-transparent mb-[1px]'
-                              : 'bg-black/5 hover:bg-black/10 text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent mb-[1px]'
-                        )}
-                      >
-                        <Phone
-                          className={cn(
-                            'w-4 h-4 shrink-0 mt-0.5',
-                            detailInfoTab === 'contact'
-                              ? isDark
-                                ? 'text-emerald-300'
-                                : 'text-emerald-700'
-                              : 'text-current'
-                          )}
-                        />
-                        <span className="leading-tight">Liên hệ</span>
-                      </button>
+                  <div className="flex items-center justify-between gap-2 px-1 shrink-0">
+                    <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--color-primary)]">
+                      <User className="w-4 h-4 shrink-0" />
+                      <span>Thông tin Cá nhân &amp; Liên hệ</span>
                     </div>
                   </div>
 
-                  {/* Box Tabs Content Container (Liền mạch hoàn toàn với tab đang chọn, không có line ngăn) */}
                   <div
-                    role="tabpanel"
                     className={cn(
-                      'flex-1 -mt-[1px] rounded-b-xl rounded-tr-xl p-2.5 sm:p-3 border flex flex-col justify-between gap-2 relative z-10 min-w-0',
-                      detailInfoTab === 'contact' ? 'rounded-tl-xl' : 'rounded-tl-none',
+                      'flex-1 rounded-xl p-2 sm:p-2.5 border flex flex-col justify-between gap-2 relative z-10 min-w-0 overflow-y-auto no-scrollbar',
                       isDark
                         ? 'bg-[#0b101b] border-white/15'
                         : 'bg-[var(--bg-subcard)] border-[var(--border-subcard,var(--border-color))]'
                     )}
                   >
-                    {detailInfoTab === 'personal' ? (
-                      <div className="about-info-grid flex-1 content-evenly grid grid-cols-1 sm:grid-cols-6 gap-2.5 w-full min-w-0">
-                        {personalItems.map((item) => {
-                          const IconComp = item.icon;
-                          return (
-                            <div
-                              key={item.id}
-                              onClick={item.action}
-                              data-chip-span={item.chipSpan}
-                              title={`${item.label}: ${item.value}`}
-                              className={`about-info-chip flex flex-col justify-center gap-1 p-2.5 rounded-xl border cursor-pointer min-w-0 ${item.colSpan} ${item.chipCls}`}
-                            >
-                              <div className="flex items-center gap-1.5 min-w-0">
-                                <IconComp className={`w-3.5 h-3.5 shrink-0 ${item.iconCls}`} />
-                                <span className={`about-chip-label font-bold truncate ${item.iconCls}`}>
-                                  {item.label}
-                                </span>
-                              </div>
-                              <div
-                                className={cn(
-                                  'about-chip-value font-bold leading-snug break-words',
-                                  isDark ? 'text-white' : 'text-[var(--text-primary)]'
-                                )}
-                              >
-                                {item.value}
-                              </div>
+                    <div className="about-info-grid flex-1 content-evenly grid grid-cols-1 sm:grid-cols-6 gap-1.5 w-full min-w-0">
+                      {personalItems.map((item) => {
+                        const IconComp = item.icon;
+                        return (
+                          <div
+                            key={item.id}
+                            onClick={item.action}
+                            data-chip-span={item.chipSpan}
+                            title={`${item.label}: ${item.value}`}
+                            className={`about-info-chip flex flex-col justify-center gap-0.5 p-2 rounded-xl border cursor-pointer min-w-0 ${item.colSpan} ${item.chipCls}`}
+                          >
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <IconComp className={`w-3.5 h-3.5 shrink-0 ${item.iconCls}`} />
+                              <span className={`about-chip-label font-bold truncate ${item.iconCls}`}>
+                                {item.label}
+                              </span>
                             </div>
-                          );
-                        })}
-
-                        {/* Quick Stats Strip (4 chỉ số cốt lõi) */}
-                        <div className="about-stats-strip col-span-1 sm:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1.5 min-w-0">
-                          {ABOUT_PROFILE_STATS.map((st) => (
-                            <button
-                              key={st.id}
-                              type="button"
-                              onClick={() => setFocusedBentoCard('stats')}
+                            <div
                               className={cn(
-                                'about-stat-tile p-2 rounded-xl border text-center cursor-pointer min-w-0',
-                                isDark
-                                  ? 'bg-gray-900/75 hover:bg-gray-800 border-white/10'
-                                  : 'bg-[var(--bg-card)] hover:bg-[var(--surface-hover-bg,var(--bg-subcard))] border-[var(--border-subcard,var(--border-color))]'
+                                'about-chip-value font-bold leading-snug break-words',
+                                isDark ? 'text-white' : 'text-[var(--text-primary)]'
                               )}
-                              title={st.desc}
                             >
-                              <div
-                                className="text-sm sm:text-base font-bold leading-tight"
-                                style={{ color: st.color }}
-                              >
-                                {st.metric}
-                              </div>
-                              <div
-                                className={cn(
-                                  'about-stat-caption font-bold truncate mt-0.5',
-                                  isDark ? 'text-gray-300' : 'text-[var(--text-secondary)]'
-                                )}
-                              >
-                                {st.id === 'experience'
-                                  ? 'Kinh nghiệm'
-                                  : st.id === 'scale'
-                                  ? 'Quy mô lớn'
-                                  : st.id === 'automation'
-                                  ? 'AI CRM'
-                                  : 'Hài lòng'}
-                              </div>
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="about-info-grid flex-1 content-evenly grid grid-cols-1 sm:grid-cols-6 gap-2.5 w-full min-w-0">
-                        {contactItems.map((item) => {
-                          const IconComp = item.icon;
-                          if (item.href) {
-                            return (
-                              <a
-                                key={item.id}
-                                href={item.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                data-chip-span={item.chipSpan}
-                                onClick={() => item.action?.()}
-                                title={`${item.label}: ${item.value}`}
-                                className={`about-info-chip flex flex-col justify-center gap-1 p-2.5 rounded-xl border cursor-pointer min-w-0 no-underline ${item.colSpan} ${item.chipCls}`}
-                              >
-                                <div className="flex items-center gap-1.5 min-w-0">
-                                  <IconComp className={`w-3.5 h-3.5 shrink-0 ${item.iconCls}`} />
-                                  <span className={`about-chip-label font-bold truncate ${item.iconCls}`}>
-                                    {item.label}
-                                  </span>
-                                </div>
-                                <div
-                                  className={cn(
-                                    'about-chip-value font-bold leading-snug break-words',
-                                    isDark ? 'text-white' : 'text-[var(--text-primary)]'
-                                  )}
-                                >
-                                  {item.value}
-                                </div>
-                              </a>
-                            );
-                          }
+                              {item.value}
+                            </div>
+                          </div>
+                        );
+                      })}
+
+                      {contactItems.map((item) => {
+                        const IconComp = item.icon;
+                        if (item.href) {
                           return (
-                            <div
+                            <a
                               key={item.id}
-                              onClick={item.action}
+                              href={item.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
                               data-chip-span={item.chipSpan}
+                              onClick={() => item.action?.()}
                               title={`${item.label}: ${item.value}`}
-                              className={`about-info-chip flex flex-col justify-center gap-1 p-2.5 rounded-xl border cursor-pointer min-w-0 ${item.colSpan} ${item.chipCls}`}
+                              className={`about-info-chip flex flex-col justify-center gap-0.5 p-2 rounded-xl border cursor-pointer min-w-0 no-underline ${item.colSpan} ${item.chipCls}`}
                             >
                               <div className="flex items-center gap-1.5 min-w-0">
                                 <IconComp className={`w-3.5 h-3.5 shrink-0 ${item.iconCls}`} />
@@ -1581,16 +1424,79 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                               >
                                 {item.value}
                               </div>
-                            </div>
+                            </a>
                           );
-                        })}
+                        }
+                        return (
+                          <div
+                            key={item.id}
+                            onClick={item.action}
+                            data-chip-span={item.chipSpan}
+                            title={`${item.label}: ${item.value}`}
+                            className={`about-info-chip flex flex-col justify-center gap-0.5 p-2 rounded-xl border cursor-pointer min-w-0 ${item.colSpan} ${item.chipCls}`}
+                          >
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <IconComp className={`w-3.5 h-3.5 shrink-0 ${item.iconCls}`} />
+                              <span className={`about-chip-label font-bold truncate ${item.iconCls}`}>
+                                {item.label}
+                              </span>
+                            </div>
+                            <div
+                              className={cn(
+                                'about-chip-value font-bold leading-snug break-words',
+                                isDark ? 'text-white' : 'text-[var(--text-primary)]'
+                              )}
+                            >
+                              {item.value}
+                            </div>
+                          </div>
+                        );
+                      })}
+
+                      {/* Quick Stats Strip (4 chỉ số cốt lõi) */}
+                      <div className="about-stats-strip col-span-1 sm:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1 min-w-0">
+                        {ABOUT_PROFILE_STATS.map((st) => (
+                          <button
+                            key={st.id}
+                            type="button"
+                            onClick={() => setFocusedBentoCard('stats')}
+                            className={cn(
+                              'about-stat-tile p-1.5 sm:p-2 rounded-xl border text-center cursor-pointer min-w-0',
+                              isDark
+                                ? 'bg-gray-900/75 hover:bg-gray-800 border-white/10'
+                                : 'bg-[var(--bg-card)] hover:bg-[var(--surface-hover-bg,var(--bg-subcard))] border-[var(--border-subcard,var(--border-color))]'
+                            )}
+                            title={st.desc}
+                          >
+                            <div
+                              className="text-sm sm:text-base font-bold leading-tight"
+                              style={{ color: st.color }}
+                            >
+                              {st.metric}
+                            </div>
+                            <div
+                              className={cn(
+                                'about-stat-caption font-bold truncate mt-0.5',
+                                isDark ? 'text-gray-300' : 'text-[var(--text-secondary)]'
+                              )}
+                            >
+                              {st.id === 'experience'
+                                ? 'Kinh nghiệm'
+                                : st.id === 'scale'
+                                ? 'Quy mô lớn'
+                                : st.id === 'automation'
+                                ? 'AI CRM'
+                                : 'Hài lòng'}
+                            </div>
+                          </button>
+                        ))}
                       </div>
-                    )}
+                    </div>
                   </div>
                 </BentoCard>
 
                 {/* ------------------------------------------------------------------- */}
-                {/* THẺ 2: CARD THÔNG TIN CHI TIẾT (BOX TABS: CÁ NHÂN & LIÊN HỆ)        */}
+                {/* THẺ 2: CARD THÔNG TIN CHI TIẾT (CÁ NHÂN & LIÊN HỆ GỘP CHUNG)        */}
                 {/* ------------------------------------------------------------------- */}
               </div>
           </div>
@@ -1621,7 +1527,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                 scrollToAboutCard(1);
               }
             }}
-            title={activeCardIndex !== 1 ? 'Nhấn để mở Thẻ chính Giới thiệu 2' : undefined}
+            title={activeCardIndex !== 1 ? 'Xem Thẻ chính Giới thiệu 2' : undefined}
             style={aboutMainCardStyle}
             className={cn(
               'floating-glass-surface floating-surface--main bento-app-root relative z-10 shrink-0 flex flex-col justify-start overflow-hidden font-play text-left text-[var(--text-primary)] antialiased selection:bg-purple-500 selection:text-white transition-opacity duration-200',
@@ -1632,14 +1538,10 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
               id="about-intro-card-2-scroll-viewport"
               data-no-wheel-horizontal="true"
               className={cn(
-                'main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col items-stretch justify-start gap-[14px] overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y no-scrollbar box-border',
+                'main-card-scroll-viewport w-full h-full flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch content-start overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y no-scrollbar box-border',
                 activeCardIndex !== 1 && 'pointer-events-none select-none'
               )}
             >
-              <div
-                id="about-intro-grid-2"
-                className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch w-full min-w-0"
-              >
                 {/* ------------------------------------------------------------------- */}
                 {/* THẺ 3: CARD GIỚI THIỆU BẢN THÂN CHUYÊN GIA                          */}
                 {/* ------------------------------------------------------------------- */}
@@ -2369,7 +2271,6 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                     </blockquote>
                   </div>
                 </BentoCard>
-              </div>
             </div>
           </div>
         </div>

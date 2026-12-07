@@ -670,13 +670,13 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
   },
   {
     id: 'theme-bg-porcelain-ceramic-light',
-    name: '🏺 Nền Gốm Sứ Men Trắng Thanh Hoa (Giao diện riêng)',
+    name: '🏺 Nền Gốm Sứ Thanh Hoa Men Lam Trắng (Giao diện riêng)',
     type: 'image',
     value: porcelainCeramicWallpaper,
     bg: `url('${porcelainCeramicWallpaper}') center/cover no-repeat`,
     previewStyle: {
       background:
-        'radial-gradient(circle at 16% 18%, rgba(59, 122, 110, 0.18) 0%, transparent 52%), linear-gradient(145deg, #F6F3EC 0%, #EFEAE0 52%, #E8E2D5 100%)',
+        'radial-gradient(circle at 16% 18%, rgba(29, 78, 216, 0.16) 0%, transparent 52%), linear-gradient(145deg, #F4F8FF 0%, #EBF2FE 52%, #E1ECFC 100%)',
       backgroundImage: `url('${porcelainCeramicWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
@@ -686,14 +686,14 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
   },
   {
     id: 'theme-bg-porcelain-ceramic-dark',
-    name: '🏺 Nền Gốm Sứ Men Ngọc Đêm (Giao diện riêng)',
+    name: '🏺 Nền Gốm Sứ Thanh Hoa Men Lam Đêm (Giao diện riêng)',
     type: 'image',
     value: porcelainCeramicWallpaper,
     bg: `url('${porcelainCeramicWallpaper}') center/cover no-repeat`,
     previewStyle: {
       background:
-        'radial-gradient(circle at 18% 18%, rgba(79, 191, 168, 0.22) 0%, transparent 52%), linear-gradient(145deg, #0B1514 0%, #101E1D 52%, #091110 100%)',
-      backgroundImage: `linear-gradient(145deg, rgba(11, 21, 20, 0.76) 0%, rgba(16, 30, 29, 0.82) 100%), url('${porcelainCeramicWallpaper}')`,
+        'radial-gradient(circle at 18% 18%, rgba(96, 165, 250, 0.22) 0%, transparent 52%), linear-gradient(145deg, #071022 0%, #0F1D38 52%, #050B18 100%)',
+      backgroundImage: `linear-gradient(145deg, rgba(7, 16, 34, 0.78) 0%, rgba(15, 29, 56, 0.84) 100%), url('${porcelainCeramicWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },

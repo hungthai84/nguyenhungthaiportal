@@ -252,42 +252,283 @@ html[data-theme="brushed-metal-dark"],
   --surface-tertiary-blur: 0px;
 }
 
-/* Enforce Brushed Metal Surface Geometry (Zero Glass Blur) */
-html[data-card-style="brushed-metal-light"],
-html[data-card-style="brushed-metal-dark"] {
-  & :is(
-    #app-header,
-    #app-footer,
-    [data-shell-surface="header"],
-    [data-shell-surface="main"]:not(#pdf-page-container),
-    [data-shell-surface="footer"],
-    .page-main-card:not(#pdf-page-container),
-    [data-main-card="true"]:not(#pdf-page-container)
-  ) {
-    background: var(--shell-surface-bg) !important;
-    border: 1px solid var(--shell-surface-border) !important;
-    box-shadow: var(--shell-surface-shadow) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
+/* ========================================================================= */
+/* BRUSHED METAL FULL PARITY: HEADER, MAIN CARD, FOOTER & ALL CARDS          */
+/* ========================================================================= */
+html[data-card-style="brushed-metal-light"] :is(
+  #app-header,
+  #app-footer,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  #home-main-card-1,
+  [id^="home-main-card-"],
+  #letter-main-card,
+  #about-main-card,
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #experience-main-card,
+  #education-main-card,
+  #skills-main-card,
+  #service-main-card,
+  #services-main-card,
+  #systems-main-card,
+  #projects-main-card,
+  #interview-main-card,
+  #horoscope-card-1,
+  #contact-main-card,
+  #ai-assistant-main-card,
+  #wallpaper-main-card,
+  #interface-main-card,
+  #memories-main-card
+):not(#pdf-page-container) {
+  background: var(--shell-surface-bg) !important;
+  border: 1.5px solid #C3CCD7 !important;
+  color: #161D26 !important;
+  box-shadow: var(--shell-surface-shadow) !important;
+  outline: 1px solid rgba(59, 82, 107, 0.14);
+  outline-offset: -4px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
 
-  & :is(
-    [data-section-card="true"],
-    .bento-card:not(.page-main-card):not([data-main-card="true"]),
-    .glass-card:not(.page-main-card):not([data-main-card="true"])
-  ) {
-    background: var(--surface-secondary-bg) !important;
-    border: 1px solid var(--surface-secondary-border) !important;
-    box-shadow: var(--surface-secondary-shadow) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
+html[data-card-style="brushed-metal-dark"] :is(
+  #app-header,
+  #app-footer,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  #home-main-card-1,
+  [id^="home-main-card-"],
+  #letter-main-card,
+  #about-main-card,
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #experience-main-card,
+  #education-main-card,
+  #skills-main-card,
+  #service-main-card,
+  #services-main-card,
+  #systems-main-card,
+  #projects-main-card,
+  #interview-main-card,
+  #horoscope-card-1,
+  #contact-main-card,
+  #ai-assistant-main-card,
+  #wallpaper-main-card,
+  #interface-main-card,
+  #memories-main-card
+):not(#pdf-page-container) {
+  background: var(--shell-surface-bg) !important;
+  border: 1.5px solid rgba(197, 206, 217, 0.30) !important;
+  color: #E6EBF2 !important;
+  box-shadow: var(--shell-surface-shadow) !important;
+  outline: 1px solid rgba(255, 255, 255, 0.08);
+  outline-offset: -4px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
 
-  & :is([data-subcard="true"], .exp-detail-subcard) {
-    background: var(--surface-tertiary-bg) !important;
-    border: 1px solid var(--surface-tertiary-border) !important;
-    box-shadow: var(--surface-tertiary-shadow) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
+html[data-card-style="brushed-metal-light"] :is(
+  .home-hero-card,
+  #home-intro-card,
+  #home-stats-card,
+  #home-capabilities-card,
+  #home-achievements-card,
+  [data-section-card="true"],
+  .bento-card,
+  .glass-card,
+  .theme-preset-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .education-course-card,
+  .exp-bento-surface-card,
+  .banner-card,
+  .hero-banner
+):not(.page-main-card):not([data-main-card="true"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(#pdf-page-container):not(#pdf-page-container *):not([data-bento-styled="true"]) {
+  background: var(--surface-secondary-bg) !important;
+  border: 1.5px solid #C3CCD7 !important;
+  box-shadow: var(--surface-secondary-shadow) !important;
+  color: #161D26 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="brushed-metal-dark"] :is(
+  .home-hero-card,
+  #home-intro-card,
+  #home-stats-card,
+  #home-capabilities-card,
+  #home-achievements-card,
+  [data-section-card="true"],
+  .bento-card,
+  .glass-card,
+  .theme-preset-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .education-course-card,
+  .exp-bento-surface-card,
+  .banner-card,
+  .hero-banner
+):not(.page-main-card):not([data-main-card="true"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(#pdf-page-container):not(#pdf-page-container *):not([data-bento-styled="true"]) {
+  background: var(--surface-secondary-bg) !important;
+  border: 1.5px solid rgba(197, 206, 217, 0.26) !important;
+  box-shadow: var(--surface-secondary-shadow) !important;
+  color: #E6EBF2 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="brushed-metal-light"] :is(
+  [data-subcard="true"],
+  .sub-card,
+  .skill-swot-subcard,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .education-subcard,
+  .project-detail-subcard,
+  #experience-job-detail-card
+):not(#pdf-page-container):not(#pdf-page-container *) {
+  background: var(--surface-tertiary-bg) !important;
+  border: 1px solid #CFD7E2 !important;
+  box-shadow: var(--surface-tertiary-shadow) !important;
+  color: #161D26 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="brushed-metal-dark"] :is(
+  [data-subcard="true"],
+  .sub-card,
+  .skill-swot-subcard,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .education-subcard,
+  .project-detail-subcard,
+  #experience-job-detail-card
+):not(#pdf-page-container):not(#pdf-page-container *) {
+  background: var(--surface-tertiary-bg) !important;
+  border: 1px solid rgba(197, 206, 217, 0.22) !important;
+  box-shadow: var(--surface-tertiary-shadow) !important;
+  color: #E6EBF2 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="brushed-metal-light"] :is(.hero-banner, .banner-card, [id$="-hero-banner"]) .project-detail-banner-scrim {
+  background: linear-gradient(180deg, rgba(245, 247, 250, 0.78) 0%, rgba(225, 230, 238, 0.62) 100%) !important;
+  opacity: 1 !important;
+}
+
+html[data-card-style="brushed-metal-dark"] :is(.hero-banner, .banner-card, [id$="-hero-banner"]) .project-detail-banner-scrim {
+  background: linear-gradient(180deg, rgba(28, 33, 41, 0.78) 0%, rgba(18, 21, 26, 0.68) 100%) !important;
+  opacity: 1 !important;
+}
+
+html[data-card-style="brushed-metal-light"] :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill,
+  button.nav-pill,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-ai-btn,
+  #footer-theme-mode-btn,
+  .radial-contact-pill,
+  .banner-control-pill
+):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]) {
+  background: linear-gradient(135deg, #F8FAFC 0%, #E1E6EE 100%) !important;
+  border: 1.5px solid #C3CCD7 !important;
+  color: #161D26 !important;
+  box-shadow: var(--surface-tertiary-shadow) !important;
+}
+
+html[data-card-style="brushed-metal-dark"] :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill,
+  button.nav-pill,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-ai-btn,
+  #footer-theme-mode-btn,
+  .radial-contact-pill,
+  .banner-control-pill
+):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]) {
+  background: linear-gradient(135deg, #272E3A 0%, #191D25 100%) !important;
+  border: 1px solid rgba(197, 206, 217, 0.28) !important;
+  color: #E6EBF2 !important;
+  box-shadow: var(--surface-tertiary-shadow) !important;
+}
+
+html[data-card-style="brushed-metal-light"] :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill,
+  button.nav-pill,
+  .radial-contact-pill
+):is([aria-current="page"], [data-active="true"]) {
+  background: var(--bg-button-primary) !important;
+  border-color: #2B3E52 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-card-style="brushed-metal-dark"] :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill,
+  button.nav-pill,
+  .radial-contact-pill
+):is([aria-current="page"], [data-active="true"]) {
+  background: var(--bg-button-primary) !important;
+  border-color: #C5CED9 !important;
+  color: #0E1116 !important;
+}
+
+html[data-card-style="brushed-metal-light"] :is(
+  [role="dialog"],
+  .theme-modal-card,
+  .theme-popup,
+  .banner-dropdown-menu,
+  [role="listbox"],
+  #footer-theme-popup,
+  #footer-lang-popup
+) {
+  background: linear-gradient(135deg, #F8FAFC 0%, #E6EBF1 100%) !important;
+  border: 1.5px solid #C3CCD7 !important;
+  box-shadow: var(--shadow-popup, var(--surface-primary-shadow)) !important;
+  color: #161D26 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="brushed-metal-dark"] :is(
+  [role="dialog"],
+  .theme-modal-card,
+  .theme-popup,
+  .banner-dropdown-menu,
+  [role="listbox"],
+  #footer-theme-popup,
+  #footer-lang-popup
+) {
+  background: linear-gradient(135deg, #272E3A 0%, #171B22 100%) !important;
+  border: 1.5px solid rgba(197, 206, 217, 0.34) !important;
+  box-shadow: var(--shadow-popup, var(--surface-primary-shadow)) !important;
+  color: #E6EBF2 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }

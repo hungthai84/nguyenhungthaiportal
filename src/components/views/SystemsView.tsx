@@ -36,7 +36,6 @@ import {
   ensureBgVideoPlaying,
   restartBgVideoLoop,
 } from '@/utils/videoPlayback';
-import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 
 export interface SystemsViewProps {
   currentTheme?: SiteTheme;
@@ -53,7 +52,6 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
   const { language } = useLanguage();
   const isEn = language === 'en';
   const { isDark: themeIsDark, cardStyle } = useTheme();
-  const systemsIntro = usePageIntroState();
 
   const isDark = themeIsDark;
   const isLight = !isDark;
@@ -342,22 +340,9 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
             borderRadius: 'var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))',
           }}
         >
-          {systemsIntro.showIntroOverlay && (
-            <PageOpeningIntro
-              variant="systems"
-              isVi={!isEn}
-              onRevealStart={systemsIntro.onRevealStart}
-              onComplete={systemsIntro.onComplete}
-            />
-          )}
           <div
             id="systems-main-scroll-viewport"
-            className={cn(
-              'main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col items-center justify-start gap-[15px] overflow-y-auto overflow-x-hidden no-scrollbar box-border transition-all duration-500',
-              systemsIntro.introState === 'active'
-                ? 'opacity-0 scale-[0.97] pointer-events-none'
-                : 'opacity-100 scale-100'
-            )}
+            className="main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col items-center justify-start gap-[15px] overflow-y-auto overflow-x-hidden no-scrollbar box-border transition-all duration-500 opacity-100 scale-100"
           >
           {/* 1. HERO BANNER ĐẦU TRANG HỆ THỐNG — ẨN KHI PHÁT VIDEO */}
           {!isCircleVideoPlaying && (

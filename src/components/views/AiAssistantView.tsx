@@ -25,7 +25,6 @@ import {
   DEFAULT_PUCK_VOICE_PERSONA,
   ENGLISH_PUCK_VOICE_PERSONA,
 } from '@/utils/speechVoice';
-import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 
 export { TRI_NHAN_CATEGORIES } from '@/data/aiSampleQuestions';
 
@@ -65,10 +64,9 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
   const { language } = useLanguage();
   const isEn = language === 'en';
   const { isDark } = useTheme();
-  const aiIntro = usePageIntroState();
 
-  // Chế độ hiển thị trong khung trò chuyện: 'trinhan' (Hỏi đáp Trí Nhân) hoặc 'talk' (Talk AI · Voice-reactive dot loader #084)
-  const [chatViewMode, setChatViewMode] = useState<'trinhan' | 'talk'>('trinhan');
+  // Trạng thái bật/tắt Talk AI giọng nói ngay trong mục nhập câu hỏi
+  const [isVoiceRecorderOpen, setIsVoiceRecorderOpen] = useState<boolean>(false);
 
   const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
   const [inputValue, setInputValue] = useState('');
@@ -424,21 +422,9 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
           data-element-parent="ai-assistant-cards-track"
           className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col items-stretch p-2.5 sm:p-[15px] gap-0 rounded-[var(--radius-global,var(--radius-main,14px))] overflow-hidden font-play text-left justify-start box-border"
         >
-          {aiIntro.showIntroOverlay && (
-            <PageOpeningIntro
-              variant="ai-assistant"
-              isVi={!isEn}
-              onRevealStart={aiIntro.onRevealStart}
-              onComplete={aiIntro.onComplete}
-            />
-          )}
           <div
             id="ai-assistant-main-scroll-viewport"
-            className={`main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col lg:flex-row items-stretch justify-start gap-2.5 sm:gap-[15px] overflow-y-auto lg:overflow-hidden overflow-x-hidden no-scrollbar box-border transition-all duration-500 ${
-              aiIntro.introState === 'active'
-                ? 'opacity-0 scale-[0.97] pointer-events-none'
-                : 'opacity-100 scale-100'
-            }`}
+            className="main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col lg:flex-row items-stretch justify-start gap-2.5 sm:gap-[15px] overflow-y-auto lg:overflow-hidden overflow-x-hidden no-scrollbar box-border transition-all duration-500 opacity-100 scale-100"
           >
             {/* BANNER TRANG AI TRÍ NHÂN — BANNER DỌC BÊN TRÁI TRÊN DESKTOP */}
             <section
@@ -552,59 +538,22 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
         }}
       >
 
-        {/* Thanh chuyển chế độ trong khung chat: Hỏi đáp Trí Nhân <-> Talk AI */}
+        {/* Thanh tiêu đề khung chat Hỏi đáp Trí Nhân */}
         <div
           id="ai-assistant-mode-bar"
           className="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subcard)] shrink-0"
         >
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full border border-[var(--border-subcard)] bg-[var(--bg-subcard)]/80 backdrop-blur-md">
-            <button
-              id="ai-mode-tab-trinhan"
-              type="button"
-              onClick={() => {
-                SoundEngine.playTap();
-                setChatViewMode('trinhan');
-              }}
-              aria-pressed={chatViewMode === 'trinhan'}
-              style={
-                chatViewMode === 'trinhan'
-                  ? { background: 'var(--bg-button-primary)', color: 'var(--text-button-primary, #FFFFFF)' }
-                  : { color: 'var(--text-primary)' }
-              }
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full typo-badge font-bold transition-all cursor-pointer"
-            >
-              <WebIcon name="message-square" className="w-3.5 h-3.5 shrink-0" />
-              <span>
-                {isEn
-                  ? `Tri Nhan Q&A (${ALL_SAMPLE_QUESTIONS.length})`
-                  : `Hỏi đáp Trí Nhân (${ALL_SAMPLE_QUESTIONS.length})`}
-              </span>
-            </button>
-
-            <button
-              id="ai-mode-tab-talk"
-              type="button"
-              onClick={() => {
-                SoundEngine.playTap();
-                stopActiveSpeech();
-                setSpeakingMessageId(null);
-                setChatViewMode('talk');
-              }}
-              aria-pressed={chatViewMode === 'talk'}
-              style={
-                chatViewMode === 'talk'
-                  ? { background: 'var(--bg-button-primary)', color: 'var(--text-button-primary, #FFFFFF)' }
-                  : { color: 'var(--text-primary)' }
-              }
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full typo-badge font-bold transition-all cursor-pointer"
-            >
-              <WebIcon name="mic" className="w-3.5 h-3.5 shrink-0" />
-              <span>{isEn ? 'Talk AI · Voice' : 'Talk AI · Giọng nói'}</span>
-            </button>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-subcard)] bg-[var(--bg-subcard)]/80 typo-badge font-bold text-[var(--color-primary)]">
+            <WebIcon name="message-square" className="w-3.5 h-3.5 shrink-0" />
+            <span>
+              {isEn
+                ? `Tri Nhan Q&A (${ALL_SAMPLE_QUESTIONS.length})`
+                : `Hỏi đáp Trí Nhân (${ALL_SAMPLE_QUESTIONS.length})`}
+            </span>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0 ml-auto">
-            {chatViewMode === 'trinhan' && messages.length > 1 && (
+            {messages.length > 1 && (
               <button
                 id="ai-chat-reset-btn"
                 type="button"
@@ -619,32 +568,8 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
           </div>
         </div>
 
-        {chatViewMode === 'talk' ? (
-          /* CHẾ ĐỘ TALK AI: LUCIAN UX/UI #084 VOICE-REACTIVE DOT LOADER */
-          <div
-            id="ai-assistant-talk-mode-panel"
-            data-element-name="Khung Talk AI Giọng nói (Voice-reactive dot loader #084)"
-            className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center overflow-y-auto no-scrollbar py-2 px-1"
-          >
-            <VoiceTalkDotLoader
-              isEn={isEn}
-              onTranscribedQuestion={(questionText, autoSend) => {
-                setInputValue(questionText);
-                if (autoSend) {
-                  setChatViewMode('trinhan');
-                  setTimeout(() => {
-                    handleSend(questionText);
-                  }, 60);
-                } else {
-                  setChatViewMode('trinhan');
-                  focusChatInputAtEnd();
-                }
-              }}
-            />
-          </div>
-        ) : (
-          /* CHẾ ĐỘ 2: HỘI THOẠI TRÍ NHÂN Q&A VỚI 47 CÂU HỎI MẪU & GIỌNG ĐỌC PUCK */
-          <>
+        {/* HỘI THOẠI TRÍ NHÂN Q&A VỚI 47 CÂU HỎI MẪU, TALK AI GIỌNG NÓI & GIỌNG ĐỌC PUCK */}
+        <>
             <div className="relative z-10 flex-1 min-h-0 flex flex-col">
               <div
                 id="ai-assistant-messages-viewport"
@@ -819,6 +744,32 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
               </div>
             </div>
 
+            {/* TALK AI GIỌNG NÓI GỌN TRONG KHU VỰC NHẬP CÂU HỎI */}
+            {isVoiceRecorderOpen && (
+              <div
+                id="ai-assistant-inline-voice-panel"
+                data-element-name="Khung Talk AI Giọng nói gọn trong ô nhập"
+                className="relative z-20 shrink-0 pt-1"
+              >
+                <VoiceTalkDotLoader
+                  compactInline
+                  isEn={isEn}
+                  onClose={() => setIsVoiceRecorderOpen(false)}
+                  onTranscribedQuestion={(questionText, autoSend) => {
+                    setInputValue(questionText);
+                    if (autoSend) {
+                      setIsVoiceRecorderOpen(false);
+                      setTimeout(() => {
+                        handleSend(questionText);
+                      }, 60);
+                    } else {
+                      focusChatInputAtEnd();
+                    }
+                  }}
+                />
+              </div>
+            )}
+
             {/* FORM NHẬP TIN NHẮN */}
             <form
               id="ai-assistant-input-form"
@@ -893,20 +844,32 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
               <button
                 id="ai-assistant-talk-toggle-button"
                 type="button"
+                aria-pressed={isVoiceRecorderOpen}
                 onClick={() => {
                   SoundEngine.playTap();
                   stopActiveSpeech();
                   setSpeakingMessageId(null);
-                  setChatViewMode('talk');
+                  setIsVoiceRecorderOpen((prev) => !prev);
                 }}
-                title={isEn ? 'Open Talk AI voice input' : 'Mở Talk AI giao tiếp bằng giọng nói'}
-                aria-label={isEn ? 'Open Talk AI voice input' : 'Mở Talk AI giao tiếp bằng giọng nói'}
-                style={{
-                  height: `${chatControlHeight}px`,
-                  minHeight: `${chatControlHeight}px`,
-                  maxHeight: `${chatControlHeight}px`,
-                  width: `${chatControlHeight}px`,
-                }}
+                title={isEn ? 'Toggle Talk AI voice input' : 'Bật/tắt Talk AI giọng nói'}
+                aria-label={isEn ? 'Toggle Talk AI voice input' : 'Bật/tắt Talk AI giọng nói'}
+                style={
+                  isVoiceRecorderOpen
+                    ? {
+                        background: 'var(--bg-button-primary)',
+                        color: 'var(--text-button-primary, #FFFFFF)',
+                        height: `${chatControlHeight}px`,
+                        minHeight: `${chatControlHeight}px`,
+                        maxHeight: `${chatControlHeight}px`,
+                        width: `${chatControlHeight}px`,
+                      }
+                    : {
+                        height: `${chatControlHeight}px`,
+                        minHeight: `${chatControlHeight}px`,
+                        maxHeight: `${chatControlHeight}px`,
+                        width: `${chatControlHeight}px`,
+                      }
+                }
                 className="box-border rounded-full border border-[var(--border-subcard)] bg-[var(--bg-subcard)]/90 text-[var(--text-primary)] hover:text-[var(--color-primary)] shadow-sm cursor-pointer transition flex items-center justify-center shrink-0"
               >
                 <WebIcon name="mic" className="w-4 h-4 shrink-0" />
@@ -934,7 +897,6 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
               </button>
             </form>
           </>
-        )}
       </div>
       </div>
           </div>

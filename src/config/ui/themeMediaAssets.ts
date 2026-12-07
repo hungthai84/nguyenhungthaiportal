@@ -4,7 +4,7 @@ import deepOceanWallpaper from '@/assets/images/wallpaper_deep_ocean_17951757732
 import wpFlatSoftUi from '@/assets/images/wp_flat_soft_ui_1795447887016.jpg';
 import wpDarkFlatSoftUi from '@/assets/images/wp_dark_flat_soft_ui_1795447886342.jpg';
 import wpLiquidGlass from '@/assets/images/wp_liquid_glass_1795447886339.jpg';
-import wpPorcelainCeramic from '@/assets/images/wp_porcelain_ceramic_1796588915880.jpg';
+import wpPorcelainCeramic from '@/assets/images/thanh_hoa_porcelain_bg_1796647722851.jpg';
 import wpBrushedMetal from '@/assets/images/wp_brushed_metal_1796588915857.jpg';
 import wpVelvetFabric from '@/assets/images/wp_velvet_fabric_1796588917854.jpg';
 import wpMarbleStone from '@/assets/images/wp_marble_stone_1796588918840.jpg';

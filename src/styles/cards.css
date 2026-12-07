@@ -723,20 +723,6 @@ html.dark .pillar-gradient-card[data-accent="purple"] .pillar-sub {
   transform: none !important;
 }
 
-#about-intro-grid-2 {
-  box-sizing: border-box !important;
-  width: 100% !important;
-  max-width: var(--main-card-target-w, 1200px) !important;
-  min-width: 0 !important;
-  margin: 0 auto !important;
-  padding: var(--main-card-padding, clamp(10px, 1.4vw, 16px)) !important;
-  border-radius: var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))) !important;
-  background: var(--bg-card, rgba(255, 255, 255, 0.78)) !important;
-  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.35)) !important;
-  box-shadow: var(--shadow-card, 0 16px 36px rgba(0, 0, 0, 0.12)) !important;
-  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(140%) !important;
-}
 
 #interview-main-card {
   overflow: hidden !important;
@@ -5992,7 +5978,7 @@ html body #projects-grid :is(.project-card, article.project-card, [id^="project-
 #interface-page-container .interface-themes-grid,
 #interface-themes-grid {
   display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   grid-auto-rows: 1fr !important;
   width: 100% !important;
   max-width: 100% !important;
@@ -6003,20 +5989,9 @@ html body #projects-grid :is(.project-card, article.project-card, [id^="project-
   column-gap: 15px !important;
 }
 
-@media (min-width: 1024px) {
-  #interface-page-container .interface-group-grid,
-  #interface-page-container .interface-themes-grid,
-  #interface-themes-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  }
-}
-
-@media (max-width: 1023px) {
-  #interface-page-container .interface-group-grid,
-  #interface-page-container .interface-themes-grid,
-  #interface-themes-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
+#interface-page-container .interface-themes-grid[data-cols="1"],
+#interface-themes-grid[data-cols="1"] {
+  grid-template-columns: minmax(0, 1fr) !important;
 }
 
 @media (max-width: 639px) {

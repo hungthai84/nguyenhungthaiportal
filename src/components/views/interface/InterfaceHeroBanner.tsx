@@ -21,6 +21,8 @@ export interface InterfaceHeroBannerProps {
   onSelectMechanismFilter: (mechanism: 'all' | ThemeMechanismMode) => void;
   onClearFilters: () => void;
   onToggleVisualThemeMode: () => void;
+  themeGridCols: 2 | 1;
+  onToggleThemeGridCols: () => void;
   isSandboxOpen: boolean;
   onToggleSandbox: () => void;
 }
@@ -49,6 +51,8 @@ export const InterfaceHeroBanner: React.FC<InterfaceHeroBannerProps> = React.mem
     onSelectMechanismFilter,
     onClearFilters,
     onToggleVisualThemeMode,
+    themeGridCols,
+    onToggleThemeGridCols,
     isSandboxOpen,
     onToggleSandbox,
   }) => {
@@ -248,6 +252,27 @@ export const InterfaceHeroBanner: React.FC<InterfaceHeroBannerProps> = React.mem
                         : isNeumorphismActive
                           ? 'Chế độ: Nổi khối'
                           : 'Chế độ: Chuẩn'}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    aria-pressed={themeGridCols === 1}
+                    onClick={() => {
+                      onToggleThemeGridCols();
+                      closeMenu();
+                    }}
+                    className="banner-control-pill h-9 w-full inline-flex items-center justify-center gap-1.5 px-3 rounded-full typo-button font-bold cursor-pointer transition-all"
+                  >
+                    <WebIcon name={themeGridCols === 2 ? 'layout-grid' : 'list'} className="w-3.5 h-3.5 shrink-0" />
+                    <span>
+                      {isEn
+                        ? themeGridCols === 2
+                          ? 'View: 2 Columns'
+                          : 'View: 1 Column'
+                        : themeGridCols === 2
+                          ? 'Hiển thị: 2 cột'
+                          : 'Hiển thị: 1 cột'}
                     </span>
                   </button>
 
@@ -487,6 +512,36 @@ export const InterfaceHeroBanner: React.FC<InterfaceHeroBannerProps> = React.mem
                   : isNeumorphismActive
                     ? 'Chế độ: Nổi khối'
                     : 'Chế độ: Chuẩn'}
+              </span>
+            </button>
+
+            <button
+              id="interface-grid-cols-toggle-btn"
+              type="button"
+              aria-pressed={themeGridCols === 1}
+              onClick={onToggleThemeGridCols}
+              className={`banner-control-pill h-9 inline-flex items-center gap-1.5 px-3 py-0 rounded-full typo-button font-bold cursor-pointer transition-all whitespace-nowrap shrink-0 ${
+                isNeumorphismActive ? 'border-0' : 'border'
+              }`}
+              title={
+                isEn
+                  ? themeGridCols === 2
+                    ? 'Switch to 1-column card view'
+                    : 'Switch to 2-column card view'
+                  : themeGridCols === 2
+                    ? 'Đổi kích thước thẻ sang 1 cột'
+                    : 'Đổi kích thước thẻ sang 2 cột'
+              }
+            >
+              <WebIcon name={themeGridCols === 2 ? 'layout-grid' : 'list'} className="w-3.5 h-3.5 shrink-0" />
+              <span>
+                {isEn
+                  ? themeGridCols === 2
+                    ? '2 Cols'
+                    : '1 Col'
+                  : themeGridCols === 2
+                    ? '2 cột'
+                    : '1 cột'}
               </span>
             </button>
 

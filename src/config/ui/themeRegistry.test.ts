@@ -1198,19 +1198,19 @@ test('Dynamic Website Color System & 48 Theme Palette Tokens normalize all 25 th
     assert.equal(preview.swatches[4].color, resolved.colorPalette.brand.accent);
   }
 
-  // 2. Verify Section 4 characteristic Color Identities for Porcelain Ceramic, Brushed Metal, Velvet Fabric, Marble Stone
+  // 2. Verify Section 4 characteristic Color Identities for Porcelain Ceramic (Qinghua), Brushed Metal, Velvet Fabric, Marble Stone
   const porcelainLight = resolveTheme('porcelain-ceramic-light').colorPalette;
   const porcelainDark = resolveTheme('porcelain-ceramic-dark').colorPalette;
-  assert.equal(porcelainLight.background.pageBg, '#F6F2EA'); // Warm Ivory
-  assert.equal(porcelainLight.surface.surface, '#FCFBF7'); // Porcelain White
-  assert.equal(porcelainLight.brand.primary, '#2F6F62'); // Celadon Green
-  assert.equal(porcelainLight.brand.secondary, '#1E5B4F'); // Jade
-  assert.equal(porcelainLight.brand.accent, '#C9AD82'); // Soft Champagne
-  assert.equal(porcelainDark.background.pageBg, '#0D1716'); // Black Porcelain
-  assert.equal(porcelainDark.surface.surface, '#142220'); // Midnight Teal
-  assert.equal(porcelainDark.brand.primary, '#52B79A'); // Deep Jade
-  assert.equal(porcelainDark.brand.secondary, '#2D8A70'); // Dark Emerald
-  assert.equal(porcelainDark.brand.accent, '#D4AF6A'); // Muted Gold
+  assert.equal(porcelainLight.background.pageBg, '#F4F8FF'); // Porcelain Sky Ivory
+  assert.equal(porcelainLight.surface.surface, '#FFFFFF'); // Pure Qinghua Porcelain
+  assert.equal(porcelainLight.brand.primary, '#1D4ED8'); // Imperial Cobalt Blue
+  assert.equal(porcelainLight.brand.secondary, '#1E3A8A'); // Deep Kiln Navy Cobalt
+  assert.equal(porcelainLight.brand.accent, '#C59B4E'); // Kiln Gold Trim
+  assert.equal(porcelainDark.background.pageBg, '#071022'); // Deep Kiln Indigo
+  assert.equal(porcelainDark.surface.surface, '#0F1D38'); // Night Porcelain Navy
+  assert.equal(porcelainDark.brand.primary, '#60A5FA'); // Luminous Azure Cobalt
+  assert.equal(porcelainDark.brand.secondary, '#3B82F6'); // Sapphire Glaze
+  assert.equal(porcelainDark.brand.accent, '#E2B86B'); // Imperial Gold Rim
 
   const metalLight = resolveTheme('brushed-metal-light').colorPalette;
   const metalDark = resolveTheme('brushed-metal-dark').colorPalette;

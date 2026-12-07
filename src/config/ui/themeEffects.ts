@@ -564,18 +564,18 @@ export const THEME_EFFECT_DEFINITIONS: Record<ThemeEffectId, ThemeEffectDefiniti
     },
     footerAccents: {
       light: {
-        langPillAccent: '#2F6F62',
-        appearancePillAccent: '#1E5B4F',
-        wallpaperPillAccent: '#C9AD82',
-        aiPillAccent: '#2F6F62',
-        rightPillAccent: '#2F6F62',
+        langPillAccent: '#1D4ED8',
+        appearancePillAccent: '#1E3A8A',
+        wallpaperPillAccent: '#C59B4E',
+        aiPillAccent: '#1D4ED8',
+        rightPillAccent: '#1D4ED8',
       },
       dark: {
-        langPillAccent: '#52B79A',
-        appearancePillAccent: '#D4AF6A',
-        wallpaperPillAccent: '#2D8A70',
-        aiPillAccent: '#52B79A',
-        rightPillAccent: '#52B79A',
+        langPillAccent: '#60A5FA',
+        appearancePillAccent: '#E2B86B',
+        wallpaperPillAccent: '#3B82F6',
+        aiPillAccent: '#60A5FA',
+        rightPillAccent: '#60A5FA',
       },
     },
   },
@@ -1073,27 +1073,27 @@ function buildWeatherIconPaletteForEffect(
 
     case 'porcelain-ceramic':
       return {
-        sunCoreStops: ['#FFFDF7', '#FDE68A', '#D4AF6A', '#2F6F62'],
-        sunCoronaStop: isDark ? '#52B79A' : '#2F6F62',
-        sunStroke: isDark ? '#D4AF6A' : '#FDE68A',
-        cloudWarmStops: isDark ? ['#ECF7F4', '#A7DBD0', '#52B79A'] : ['#FFFFFF', '#F3F8F6', '#B9D8CF'],
-        cloudCoolStops: isDark ? ['#DFF2ED', '#79C7B2', '#2D8A70'] : ['#FCFBF7', '#E2EFEA', '#8AB7AA'],
-        boltStops: ['#FEF9C3', '#D4AF6A', '#9A7432'],
+        sunCoreStops: ['#FFFDF7', '#FDE68A', '#C59B4E', '#1D4ED8'],
+        sunCoronaStop: isDark ? '#60A5FA' : '#1D4ED8',
+        sunStroke: isDark ? '#E2B86B' : '#FDE68A',
+        cloudWarmStops: isDark ? ['#EFF6FF', '#BFDBFE', '#60A5FA'] : ['#FFFFFF', '#F4F8FF', '#C9D9F2'],
+        cloudCoolStops: isDark ? ['#DBEAFE', '#93C5FD', '#3B82F6'] : ['#FFFFFF', '#E6EFFD', '#93B4E8'],
+        boltStops: ['#FEF9C3', '#E2B86B', '#C59B4E'],
         boltStroke: '#FFFDF7',
-        rainDrops: isDark ? ['#86E3CE', '#52B79A', '#2D8A70'] : ['#52B79A', '#2F6F62', '#1E5B4F'],
-        ambientGlow: isDark ? 'rgba(82, 183, 154, 0.34)' : 'rgba(47, 111, 98, 0.22)',
+        rainDrops: isDark ? ['#93C5FD', '#60A5FA', '#3B82F6'] : ['#60A5FA', '#1D4ED8', '#1E3A8A'],
+        ambientGlow: isDark ? 'rgba(96, 165, 250, 0.36)' : 'rgba(29, 78, 216, 0.22)',
         pedestalBg: isDark
-          ? 'linear-gradient(145deg, #1E322F 0%, #142220 100%)'
-          : 'linear-gradient(145deg, #FFFFFF 0%, #F4EFE6 100%)',
+          ? 'linear-gradient(145deg, #182C52 0%, #0F1D38 100%)'
+          : 'linear-gradient(145deg, #FFFFFF 0%, #EEF4FD 100%)',
         pedestalBorder: isDark
-          ? '1px solid rgba(82, 183, 154, 0.42)'
-          : '1px solid rgba(47, 111, 98, 0.28)',
+          ? '1px solid rgba(96, 165, 250, 0.44)'
+          : '1px solid rgba(29, 78, 216, 0.28)',
         pedestalShadow: isDark
-          ? '0 8px 16px -4px rgba(5, 11, 10, 0.68), inset 0 1.5px 2px rgba(212, 175, 106, 0.28)'
-          : '0 7px 14px -4px rgba(47, 111, 98, 0.16), inset 0 1.5px 2px rgba(255, 255, 255, 0.96)',
+          ? '0 8px 16px -4px rgba(3, 8, 20, 0.72), inset 0 1.5px 2px rgba(226, 184, 107, 0.30)'
+          : '0 7px 14px -4px rgba(29, 78, 216, 0.16), inset 0 1.5px 2px rgba(255, 255, 255, 0.98)',
         glyphShadow: isDark
-          ? 'drop-shadow(0 5px 8px rgba(5, 11, 10, 0.56))'
-          : 'drop-shadow(0 4px 7px rgba(47, 111, 98, 0.24))',
+          ? 'drop-shadow(0 5px 8px rgba(3, 8, 20, 0.58))'
+          : 'drop-shadow(0 4px 7px rgba(29, 78, 216, 0.24))',
       };
 
     case 'brushed-metal':
@@ -1402,39 +1402,39 @@ export function buildThemeComponentPresets(
 
     case 'porcelain-ceramic': {
       const ceramicBg = isDark
-        ? 'linear-gradient(135deg, #52B79A 0%, #2D8A70 100%)'
-        : 'linear-gradient(135deg, #2F6F62 0%, #1E5B4F 100%)';
-      const ceramicBorder = isDark ? 'rgba(82, 183, 154, 0.44)' : 'rgba(47, 111, 98, 0.30)';
+        ? 'linear-gradient(135deg, #60A5FA 0%, #3B82F6 100%)'
+        : 'linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)';
+      const ceramicBorder = isDark ? 'rgba(96, 165, 250, 0.45)' : 'rgba(29, 78, 216, 0.30)';
       const ceramicShadow = isDark
-        ? '0 8px 18px rgba(5, 11, 10, 0.62), inset 0 1px 1px rgba(212, 175, 106, 0.25)'
-        : '0 8px 18px rgba(47, 111, 98, 0.18), inset 0 1.5px 1px rgba(255, 255, 255, 0.94)';
+        ? '0 8px 18px rgba(3, 8, 20, 0.65), inset 0 1px 1px rgba(226, 184, 107, 0.28)'
+        : '0 8px 18px rgba(29, 78, 216, 0.18), inset 0 1.5px 1px rgba(255, 255, 255, 0.96)';
       buttons = {
         ...buttons,
         primaryBg: ceramicBg,
-        primaryText: isDark ? '#0D1716' : '#FFFFFF',
+        primaryText: isDark ? '#071022' : '#FFFFFF',
         primaryBorder: ceramicBorder,
         primaryShadow: ceramicShadow,
-        secondaryBg: isDark ? '#182826' : '#FFFFFF',
-        secondaryText: isDark ? '#ECF5F2' : '#18322E',
+        secondaryBg: isDark ? '#132444' : '#FFFFFF',
+        secondaryText: isDark ? '#EAF2FF' : '#0F1E3D',
         secondaryBorder: ceramicBorder,
       };
       socialIconVariants = {
-        emailBg: isDark ? 'linear-gradient(135deg, #327B67 0%, #1D493D 100%)' : ceramicBg,
-        phoneBg: isDark ? 'linear-gradient(135deg, #2E6F65 0%, #1B433D 100%)' : ceramicBg,
-        linkedinBg: isDark ? 'linear-gradient(135deg, #398374 0%, #204A42 100%)' : ceramicBg,
-        websiteBg: isDark ? 'linear-gradient(135deg, #52B79A 0%, #2D8A70 100%)' : ceramicBg,
-        pdfBg: isDark ? 'linear-gradient(135deg, #D4AF6A 0%, #8A6B2F 100%)' : 'linear-gradient(135deg, #C9AD82 0%, #9A7848 100%)',
+        emailBg: isDark ? 'linear-gradient(135deg, #2563EB 0%, #1E3A8A 100%)' : ceramicBg,
+        phoneBg: isDark ? 'linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%)' : ceramicBg,
+        linkedinBg: isDark ? 'linear-gradient(135deg, #60A5FA 0%, #2563EB 100%)' : ceramicBg,
+        websiteBg: isDark ? 'linear-gradient(135deg, #38BDF8 0%, #1D4ED8 100%)' : ceramicBg,
+        pdfBg: isDark ? 'linear-gradient(135deg, #E2B86B 0%, #9E7730 100%)' : 'linear-gradient(135deg, #C59B4E 0%, #96722E 100%)',
         borderColor: ceramicBorder,
         glowShadow: ceramicShadow,
         iconColor: '#FFFFFF',
       };
-      sparklineStroke = isDark ? '#52B79A' : '#2F6F62';
-      starColor = isDark ? '#D4AF6A' : '#C9AD82';
-      kpiBadgeBg = isDark ? '#2D8A70' : '#2F6F62';
-      magneticCursorColor = isDark ? 'rgba(82, 183, 154, 0.92)' : 'rgba(47, 111, 98, 0.88)';
+      sparklineStroke = isDark ? '#60A5FA' : '#1D4ED8';
+      starColor = isDark ? '#E2B86B' : '#C59B4E';
+      kpiBadgeBg = isDark ? '#3B82F6' : '#1D4ED8';
+      magneticCursorColor = isDark ? 'rgba(96, 165, 250, 0.94)' : 'rgba(29, 78, 216, 0.90)';
       magneticCursorGlow = isDark
-        ? '0 0 10px rgba(82, 183, 154, 0.8)'
-        : '0 0 10px rgba(47, 111, 98, 0.65)';
+        ? '0 0 10px rgba(96, 165, 250, 0.82)'
+        : '0 0 10px rgba(29, 78, 216, 0.65)';
       break;
     }
 
@@ -1694,130 +1694,130 @@ export function buildThemeColorPalette(
 
   switch (effectId) {
     case 'porcelain-ceramic': {
-      // Porcelain Ceramic:
-      // Light: Warm Ivory, Porcelain White, Celadon Green, Jade, Soft Champagne
-      // Dark: Deep Jade, Midnight Teal, Black Porcelain, Dark Emerald, Muted Gold
+      // Porcelain Ceramic (Gốm Sứ Thanh Hoa):
+      // Light: Porcelain Sky Ivory (#F4F8FF), Pure Qinghua Porcelain (#FFFFFF), Imperial Cobalt (#1D4ED8), Deep Kiln Navy (#1E3A8A), Kiln Gold Trim (#C59B4E)
+      // Dark: Deep Kiln Indigo (#071022), Night Porcelain (#0F1D38), Azure Cobalt (#60A5FA), Sapphire Glaze (#3B82F6), Imperial Gold Rim (#E2B86B)
       if (!isDark) {
         return {
           background: {
-            pageBg: '#F6F2EA', // Warm Ivory
-            pageBgSecondary: '#EFEAE0',
+            pageBg: '#F4F8FF', // Porcelain Sky Ivory
+            pageBgSecondary: '#EBF2FE',
             pageBgGradient:
               ctx?.fallbackGradient ||
-              'radial-gradient(circle at 16% 18%, rgba(47, 111, 98, 0.14) 0%, transparent 52%), radial-gradient(circle at 84% 80%, rgba(201, 173, 130, 0.16) 0%, transparent 54%), linear-gradient(145deg, #F6F2EA 0%, #EFEAE0 52%, #E8E1D3 100%)',
-            pageOverlay: ctx?.overlayBg || 'rgba(246, 242, 234, 0.06)',
-            ambientColor: 'rgba(47, 111, 98, 0.12)',
-            wallpaperOverlay: 'rgba(246, 242, 234, 0.08)',
+              'radial-gradient(circle at 16% 18%, rgba(29, 78, 216, 0.14) 0%, transparent 52%), radial-gradient(circle at 84% 80%, rgba(197, 155, 78, 0.14) 0%, transparent 54%), linear-gradient(145deg, #F4F8FF 0%, #EBF2FE 52%, #E1ECFC 100%)',
+            pageOverlay: ctx?.overlayBg || 'rgba(244, 248, 255, 0.06)',
+            ambientColor: 'rgba(29, 78, 216, 0.12)',
+            wallpaperOverlay: 'rgba(244, 248, 255, 0.08)',
           },
           brand: {
-            primary: '#2F6F62', // Celadon Green
-            primaryHover: '#24584E',
-            primaryActive: '#1B453D',
-            primarySoft: 'rgba(47, 111, 98, 0.12)',
+            primary: '#1D4ED8', // Imperial Cobalt Blue
+            primaryHover: '#1E40AF',
+            primaryActive: '#1E3A8A',
+            primarySoft: 'rgba(29, 78, 216, 0.11)',
             primaryContrast: '#FFFFFF',
-            secondary: '#1E5B4F', // Jade
-            secondaryHover: '#17493F',
-            secondarySoft: 'rgba(30, 91, 79, 0.12)',
+            secondary: '#1E3A8A', // Deep Kiln Navy Cobalt
+            secondaryHover: '#172E6E',
+            secondarySoft: 'rgba(30, 58, 138, 0.12)',
             secondaryContrast: '#FFFFFF',
-            accent: '#C9AD82', // Soft Champagne
-            accentHover: '#B59668',
-            accentSoft: 'rgba(201, 173, 130, 0.18)',
-            accentContrast: '#1C2E2A',
+            accent: '#C59B4E', // Kiln Gold Trim
+            accentHover: '#B0873E',
+            accentSoft: 'rgba(197, 155, 78, 0.16)',
+            accentContrast: '#0F1E3D',
           },
           surface: {
-            surface: '#FCFBF7', // Porcelain White
-            surfaceSecondary: '#F8F5EE',
-            surfaceTertiary: '#F2EDE2',
+            surface: '#FFFFFF', // Pure Qinghua Porcelain
+            surfaceSecondary: '#F8FBFF',
+            surfaceTertiary: '#EEF4FD',
             surfaceElevated: '#FFFFFF',
-            surfaceNested: '#EFE9DD',
+            surfaceNested: '#E8F0FC',
             surfaceInteractive: '#FFFFFF',
           },
           text: {
-            textPrimary: '#1C2E2A',
-            textHeading: '#12221E',
-            textSecondary: '#425853',
-            textMuted: '#687D78',
-            textInverse: '#FCFBF7',
-            textLink: '#2F6F62',
+            textPrimary: '#0F1E3D',
+            textHeading: '#091530',
+            textSecondary: '#364A70',
+            textMuted: '#5C7096',
+            textInverse: '#FFFFFF',
+            textLink: '#1D4ED8',
           },
           border: {
-            border: '#D8D2C5',
-            borderSubtle: '#E3DDD0',
-            borderStrong: '#B8B09F',
-            borderFocus: '#2F6F62',
-            divider: 'rgba(47, 111, 98, 0.14)',
+            border: '#C9D9F2',
+            borderSubtle: '#DCE7F8',
+            borderStrong: '#9AB6E5',
+            borderFocus: '#1D4ED8',
+            divider: 'rgba(29, 78, 216, 0.14)',
           },
           interactive: {
-            buttonPrimary: 'linear-gradient(135deg, #2F6F62 0%, #1E5B4F 100%)',
-            buttonPrimaryHover: 'linear-gradient(135deg, #24584E 0%, #17493F 100%)',
-            buttonSecondary: '#F2EDE2',
-            tabActive: '#2F6F62',
-            tabHover: 'rgba(47, 111, 98, 0.10)',
-            link: '#2F6F62',
-            selection: 'rgba(47, 111, 98, 0.18)',
-            focusRing: '#2F6F62',
+            buttonPrimary: 'linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)',
+            buttonPrimaryHover: 'linear-gradient(135deg, #1E40AF 0%, #172E6E 100%)',
+            buttonSecondary: '#EEF4FD',
+            tabActive: '#1D4ED8',
+            tabHover: 'rgba(29, 78, 216, 0.10)',
+            link: '#1D4ED8',
+            selection: 'rgba(29, 78, 216, 0.18)',
+            focusRing: '#1D4ED8',
           },
           status,
         };
       }
       return {
         background: {
-          pageBg: '#0D1716', // Black Porcelain
-          pageBgSecondary: '#12201E',
+          pageBg: '#071022', // Deep Kiln Indigo
+          pageBgSecondary: '#0C1830',
           pageBgGradient:
             ctx?.fallbackGradient ||
-            'radial-gradient(circle at 18% 18%, rgba(82, 183, 154, 0.16) 0%, transparent 52%), radial-gradient(circle at 82% 82%, rgba(212, 175, 106, 0.12) 0%, transparent 54%), linear-gradient(145deg, #0D1716 0%, #142220 52%, #091110 100%)',
-          pageOverlay: ctx?.overlayBg || 'rgba(13, 23, 22, 0.14)',
-          ambientColor: 'rgba(82, 183, 154, 0.15)',
-          wallpaperOverlay: 'rgba(13, 23, 22, 0.24)',
+            'radial-gradient(circle at 18% 18%, rgba(96, 165, 250, 0.18) 0%, transparent 52%), radial-gradient(circle at 82% 82%, rgba(226, 184, 107, 0.13) 0%, transparent 54%), linear-gradient(145deg, #071022 0%, #0F1D38 52%, #050B18 100%)',
+          pageOverlay: ctx?.overlayBg || 'rgba(7, 16, 34, 0.14)',
+          ambientColor: 'rgba(96, 165, 250, 0.16)',
+          wallpaperOverlay: 'rgba(7, 16, 34, 0.24)',
         },
         brand: {
-          primary: '#52B79A', // Deep Jade
-          primaryHover: '#68C7AC',
-          primaryActive: '#3D9E82',
-          primarySoft: 'rgba(82, 183, 154, 0.16)',
-          primaryContrast: '#0D1716',
-          secondary: '#2D8A70', // Dark Emerald
-          secondaryHover: '#38A184',
-          secondarySoft: 'rgba(45, 138, 112, 0.20)',
-          secondaryContrast: '#F4FBF9',
-          accent: '#D4AF6A', // Muted Gold
-          accentHover: '#E0BF80',
-          accentSoft: 'rgba(212, 175, 106, 0.18)',
-          accentContrast: '#0D1716',
+          primary: '#60A5FA', // Luminous Azure Cobalt
+          primaryHover: '#7BB6FC',
+          primaryActive: '#3B82F6',
+          primarySoft: 'rgba(96, 165, 250, 0.16)',
+          primaryContrast: '#071022',
+          secondary: '#3B82F6', // Sapphire Glaze
+          secondaryHover: '#60A5FA',
+          secondarySoft: 'rgba(59, 130, 246, 0.20)',
+          secondaryContrast: '#F8FBFF',
+          accent: '#E2B86B', // Imperial Gold Rim
+          accentHover: '#EDC985',
+          accentSoft: 'rgba(226, 184, 107, 0.18)',
+          accentContrast: '#071022',
         },
         surface: {
-          surface: '#142220', // Midnight Teal
-          surfaceSecondary: '#182826',
-          surfaceTertiary: '#1C2E2B',
-          surfaceElevated: '#213633',
-          surfaceNested: '#111D1B',
-          surfaceInteractive: '#1E322F',
+          surface: '#0F1D38', // Night Porcelain Navy
+          surfaceSecondary: '#132444',
+          surfaceTertiary: '#182C52',
+          surfaceElevated: '#1D3460',
+          surfaceNested: '#0B162C',
+          surfaceInteractive: '#162A4F',
         },
         text: {
-          textPrimary: '#ECF5F2',
-          textHeading: '#F7FCFA',
-          textSecondary: '#B2C9C3',
-          textMuted: '#7E9992',
-          textInverse: '#0D1716',
-          textLink: '#52B79A',
+          textPrimary: '#EAF2FF',
+          textHeading: '#F8FBFF',
+          textSecondary: '#B6C8E8',
+          textMuted: '#839AC4',
+          textInverse: '#071022',
+          textLink: '#60A5FA',
         },
         border: {
-          border: 'rgba(82, 183, 154, 0.28)',
-          borderSubtle: 'rgba(82, 183, 154, 0.20)',
-          borderStrong: 'rgba(82, 183, 154, 0.44)',
-          borderFocus: '#52B79A',
-          divider: 'rgba(82, 183, 154, 0.18)',
+          border: 'rgba(96, 165, 250, 0.30)',
+          borderSubtle: 'rgba(96, 165, 250, 0.20)',
+          borderStrong: 'rgba(96, 165, 250, 0.48)',
+          borderFocus: '#60A5FA',
+          divider: 'rgba(96, 165, 250, 0.18)',
         },
         interactive: {
-          buttonPrimary: 'linear-gradient(135deg, #52B79A 0%, #2D8A70 100%)',
-          buttonPrimaryHover: 'linear-gradient(135deg, #68C7AC 0%, #38A184 100%)',
-          buttonSecondary: '#1C2E2B',
-          tabActive: '#52B79A',
-          tabHover: 'rgba(82, 183, 154, 0.14)',
-          link: '#52B79A',
-          selection: 'rgba(82, 183, 154, 0.24)',
-          focusRing: '#52B79A',
+          buttonPrimary: 'linear-gradient(135deg, #60A5FA 0%, #3B82F6 100%)',
+          buttonPrimaryHover: 'linear-gradient(135deg, #7BB6FC 0%, #60A5FA 100%)',
+          buttonSecondary: '#182C52',
+          tabActive: '#60A5FA',
+          tabHover: 'rgba(96, 165, 250, 0.14)',
+          link: '#60A5FA',
+          selection: 'rgba(96, 165, 250, 0.24)',
+          focusRing: '#60A5FA',
         },
         status,
       };

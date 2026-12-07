@@ -562,6 +562,60 @@ class SoundEngineClass {
     } catch {}
   }
 
+  private lastShelfLandTime: number = 0;
+
+  /**
+   * Soft tactile wooden tap + subtle paper settle synced with each book landing on the bookshelf plank
+   */
+  playBookShelfLand(variationIdx = 0) {
+    try {
+      if (!this.canPlaySound()) return;
+      const now = Date.now();
+      if (now - this.lastShelfLandTime < 28) return;
+      this.lastShelfLandTime = now;
+
+      const ctx = this.getContext();
+      if (!ctx) return;
+
+      const t = ctx.currentTime;
+      const noiseBuf = this.getNoiseBuffer(ctx);
+      // Subtle organic pitch variation per book slot (5-step wooden plank resonance)
+      const pitchFactors = [1, 1.07, 0.94, 1.12, 0.97];
+      const factor = pitchFactors[Math.abs(variationIdx) % pitchFactors.length];
+
+      // 1. Hollow wooden plank tap
+      const woodOsc = ctx.createOscillator();
+      const woodGain = ctx.createGain();
+      woodOsc.type = 'triangle';
+      woodOsc.frequency.setValueAtTime(245 * factor, t);
+      woodOsc.frequency.exponentialRampToValueAtTime(92 * factor, t + 0.042);
+      woodGain.gain.setValueAtTime(0.001, t);
+      woodGain.gain.linearRampToValueAtTime(0.068, t + 0.004);
+      woodGain.gain.exponentialRampToValueAtTime(0.001, t + 0.048);
+      woodOsc.connect(woodGain);
+      woodGain.connect(ctx.destination);
+      woodOsc.start(t);
+      woodOsc.stop(t + 0.052);
+
+      // 2. Crisp tactile wood-edge clack transient
+      const clickSrc = ctx.createBufferSource();
+      clickSrc.buffer = noiseBuf;
+      const clickFilter = ctx.createBiquadFilter();
+      clickFilter.type = 'bandpass';
+      clickFilter.Q.setValueAtTime(2.4, t);
+      clickFilter.frequency.setValueAtTime(1280 * factor, t);
+      const clickGain = ctx.createGain();
+      clickGain.gain.setValueAtTime(0.001, t);
+      clickGain.gain.linearRampToValueAtTime(0.082, t + 0.003);
+      clickGain.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
+      clickSrc.connect(clickFilter);
+      clickFilter.connect(clickGain);
+      clickGain.connect(ctx.destination);
+      clickSrc.start(t, (variationIdx % 4) * 0.08);
+      clickSrc.stop(t + 0.032);
+    } catch {}
+  }
+
   playCardFlip() {
     this.playPageFlip();
   }

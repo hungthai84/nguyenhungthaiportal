@@ -109,9 +109,15 @@ export function restartBgVideoLoop(
     loop: true,
   });
   try {
-    el.currentTime = 0;
+    if (Number.isFinite(el.duration) && el.duration > 0) {
+      el.currentTime = 0;
+    } else {
+      el.currentTime = 0;
+    }
   } catch {
-    // Ignore seek error before metadata
+    try {
+      el.load();
+    } catch {}
   }
   ensureBgVideoPlaying(el, {
     ...options,

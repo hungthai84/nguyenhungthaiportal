@@ -8,6 +8,8 @@ import { WebIcon } from '@/components/ui/WebIcon';
 
 export interface VoiceTalkDotLoaderProps {
   isEn?: boolean;
+  compactInline?: boolean;
+  onClose?: () => void;
   onTranscribedQuestion?: (question: string, autoSend?: boolean) => void;
 }
 
@@ -80,6 +82,50 @@ html[data-theme-mode="dark"] .u084-host,
   text-align: center;
   color: var(--ux-ink);
   box-sizing: border-box;
+}
+
+.u084--compact {
+  max-width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px var(--ux-line), 0 12px 28px -12px var(--ux-shadow-strong);
+}
+
+.u084--compact .u084-dots {
+  height: 38px;
+  margin-top: 0;
+  gap: 7px;
+}
+
+.u084--compact .u084-dots i {
+  width: 11px;
+  height: calc(11px + var(--h, 0) * 26px);
+}
+
+.u084--compact[data-s="think"] .u084-dots i {
+  height: 11px;
+}
+
+.u084--compact .u084-mic {
+  width: 44px;
+  height: 44px;
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+.u084--compact .u084-mic svg {
+  width: 20px;
+  height: 20px;
+}
+
+.u084--compact .u084-say {
+  min-height: 0;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.35;
+  text-align: left;
 }
 
 .u084-lab {
@@ -246,6 +292,8 @@ html[data-theme-mode="dark"] .u084-host,
 
 export const VoiceTalkDotLoader: React.FC<VoiceTalkDotLoaderProps> = ({
   isEn = false,
+  compactInline = false,
+  onClose,
   onTranscribedQuestion,
 }) => {
   const [phase, setPhase] = useState<'idle' | 'listen' | 'think'>('idle');
@@ -470,6 +518,114 @@ export const VoiceTalkDotLoader: React.FC<VoiceTalkDotLoaderProps> = ({
 
     timersRef.current.push(thinkTimer);
   }, [getNextSamplePrompt, isEn, onTranscribedQuestion]);
+
+  if (compactInline) {
+    return (
+      <div className="u084-host w-full">
+        <div
+          ref={rootRef}
+          className="ux u084 u084--compact"
+          data-s={phase}
+        >
+          <div className="w-full flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+            <button
+              ref={micRef}
+              id="ai-talk-mic-hold-btn"
+              className="u084-mic"
+              type="button"
+              aria-label={isEn ? 'Hold to talk to AI Tri Nhan' : 'Nhấn và giữ để nói với AI Trí Nhân'}
+              onPointerDown={(e) => {
+                if (e.button !== 0 && e.pointerType === 'mouse') return;
+                try {
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                } catch {
+                  // ignore
+                }
+                handleDown();
+              }}
+              onPointerUp={handleUp}
+              onPointerCancel={handleUp}
+              onKeyDown={(e) => {
+                if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+                  e.preventDefault();
+                  handleDown();
+                }
+              }}
+              onKeyUp={(e) => {
+                if (e.key === ' ' || e.key === 'Enter') {
+                  e.preventDefault();
+                  handleUp();
+                }
+              }}
+              onContextMenu={(e) => e.preventDefault()}
+            >
+              <svg viewBox="0 0 28 28" aria-hidden="true">
+                <rect x="10" y="4" width="8" height="13" rx="4" />
+                <path d="M6.5 13.5a7.5 7.5 0 0 0 15 0M14 21v3" />
+              </svg>
+            </button>
+
+            <div className="u084-dots shrink-0" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((idx) => (
+                <i
+                  key={idx}
+                  ref={(el) => {
+                    dotRefs.current[idx] = el;
+                  }}
+                  style={{ '--i': idx } as React.CSSProperties}
+                />
+              ))}
+            </div>
+
+            <div className="flex-1 min-w-[160px] flex flex-col items-start justify-center gap-0.5 text-left">
+              <span className="u084-lab text-[11px]" aria-live="polite">
+                {statusLabel}
+              </span>
+              <p className={`u084-say truncate w-full ${isDimText ? 'dim' : ''}`} aria-live="polite">
+                {displayText}
+                {isTypingCaret && <span className="c" />}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+              {lastTranscribed && phase === 'idle' && !isTypingCaret && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    SoundEngine.playTap();
+                    onTranscribedQuestion?.(lastTranscribed, true);
+                  }}
+                  style={{
+                    background: 'var(--bg-button-primary)',
+                    color: 'var(--text-button-primary, #FFFFFF)',
+                  }}
+                  className="px-3 py-1.5 rounded-full typo-badge font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer transition hover:opacity-95 whitespace-nowrap"
+                >
+                  <WebIcon name="send" className="w-3.5 h-3.5" />
+                  <span>{isEn ? 'Ask Now' : 'Gửi ngay'}</span>
+                </button>
+              )}
+
+              {onClose && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    SoundEngine.playTap();
+                    onClose();
+                  }}
+                  aria-label={isEn ? 'Close voice input' : 'Đóng nhập giọng nói'}
+                  title={isEn ? 'Close voice input' : 'Đóng nhập giọng nói'}
+                  className="w-8 h-8 rounded-full border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center justify-center cursor-pointer transition"
+                >
+                  <WebIcon name="x" className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="u084-host w-full flex flex-col items-center justify-center py-2">

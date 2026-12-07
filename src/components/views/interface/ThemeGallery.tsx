@@ -18,6 +18,7 @@ export interface ThemeGalleryProps {
   entries: readonly VisibleThemeEntry[];
   activeCardStyle: CardStyleMode;
   isEn: boolean;
+  themeGridCols: 2 | 1;
   isNeumorphismActive: boolean;
   presetSampleStyles: Record<CardStyleMode, React.CSSProperties>;
   activeVideoPreviewId: CardStyleMode | null;
@@ -36,6 +37,7 @@ export const ThemeGallery: React.FC<ThemeGalleryProps> = React.memo(
     entries,
     activeCardStyle,
     isEn,
+    themeGridCols,
     isNeumorphismActive,
     presetSampleStyles,
     activeVideoPreviewId,
@@ -82,13 +84,15 @@ export const ThemeGallery: React.FC<ThemeGalleryProps> = React.memo(
         ) : (
           <div
             id="interface-themes-grid"
-            data-cols="4"
+            data-cols={String(themeGridCols)}
             data-card-layout="responsive-grid"
             data-card-shape="horizontal-rect"
             data-element-name="Danh sách tất cả thẻ giao diện"
             data-element-type="container"
             data-element-page="interface"
-            className="interface-themes-grid unified-cards-grid card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch w-full max-w-full min-w-0"
+            className={`interface-themes-grid unified-cards-grid card-grid grid gap-4 items-stretch w-full max-w-full min-w-0 ${
+              themeGridCols === 1 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'
+            }`}
           >
             {entries.map(({ preset, group }) => {
               const groupIcon = group.icon || 'palette';

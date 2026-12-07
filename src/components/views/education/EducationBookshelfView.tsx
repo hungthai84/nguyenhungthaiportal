@@ -42,28 +42,34 @@ interface ShelfTierConfig {
   match: (course: EducationCourse) => boolean;
 }
 
-const SHELF_CATEGORIES: ShelfTierConfig[] = [
+const YEAR_SHELF_TIERS: ShelfTierConfig[] = [
   {
     id: 'tier-1',
     boardStyle: 'wood',
-    titleVi: 'Chính quy, Kỹ thuật & Tự học',
-    titleEn: 'Degree, Tech & Self-Taught',
-    icon: 'graduation-cap',
-    match: (course) => course.category === 'degree' || course.category === 'tech',
+    titleVi: 'Giai đoạn 2014 – 2026 · Chuyển đổi & Quản trị',
+    titleEn: '2014 – 2026 · Modern & Leadership',
+    icon: 'calendar',
+    match: (course) => (parseInt(course.year, 10) || 0) >= 2014,
   },
   {
     id: 'tier-2',
     boardStyle: 'chalkboard',
-    titleVi: 'Doanh nghiệp, Nghiệp vụ & Kỹ năng',
-    titleEn: 'Corporate, Operations & Skills',
-    icon: 'briefcase',
-    match: (course) => course.category !== 'degree' && course.category !== 'tech',
+    titleVi: 'Giai đoạn 2005 – 2013 · Nền tảng & Chuyên môn',
+    titleEn: '2005 – 2013 · Foundation & Craft',
+    icon: 'clock',
+    match: (course) => (parseInt(course.year, 10) || 0) < 2014,
   },
 ];
+
+function computeFlyDelaySec(tierIdx: number, slotIdx: number): number {
+  return Number((0.52 + tierIdx * 0.26 + slotIdx * 0.075).toFixed(3));
+}
 
 interface BookItemProps {
   course: EducationCourse;
   globalIdx: number;
+  tierIdx: number;
+  slotIdx: number;
   template: BookTemplate;
   pattern: ArtPattern;
   palette: BookPalette;
@@ -77,9 +83,16 @@ interface BookItemProps {
   onOpen: () => void;
 }
 
+const BOOK_FLY_X_OFFSETS = ['110px', '-88px', '145px', '64px', '-115px', '165px'];
+const BOOK_FLY_Y_OFFSETS = ['-220px', '-255px', '-195px', '-240px'];
+const BOOK_FLY_ROT_OFFSETS = ['18deg', '-15deg', '22deg', '-19deg'];
+const BOOK_FLY_RY_OFFSETS = ['-26deg', '22deg', '-18deg', '28deg'];
+
 const ShelfBookItem: React.FC<BookItemProps> = ({
   course,
   globalIdx,
+  tierIdx,
+  slotIdx,
   template,
   pattern,
   palette,
@@ -94,6 +107,17 @@ const ShelfBookItem: React.FC<BookItemProps> = ({
 }) => {
   const title = formatCardTitle(course.title);
   const shortCode = course.code || `EDU-${course.year}`;
+  const isFeatured = course.category === 'degree';
+  const isFormalDegree =
+    isFeatured && (course.type?.toLowerCase().includes('chính quy') || course.id === 11);
+
+  const featuredLabel = isFormalDegree
+    ? isEn
+      ? 'Formal Degree'
+      : 'Chính quy'
+    : isEn
+      ? 'Featured'
+      : 'Tiêu biểu';
 
   const renderBookVisual = () => {
     // 1. SIDE-SPINE: Vertical standing hardcover spine facing outward
@@ -366,19 +390,41 @@ const ShelfBookItem: React.FC<BookItemProps> = ({
     );
   };
 
+  const flyDelaySec = computeFlyDelaySec(tierIdx, slotIdx).toFixed(3);
+  const flyX = BOOK_FLY_X_OFFSETS[(globalIdx + slotIdx) % BOOK_FLY_X_OFFSETS.length];
+  const flyY = BOOK_FLY_Y_OFFSETS[(globalIdx + tierIdx) % BOOK_FLY_Y_OFFSETS.length];
+  const flyRot = BOOK_FLY_ROT_OFFSETS[(globalIdx + slotIdx) % BOOK_FLY_ROT_OFFSETS.length];
+  const flyRy = BOOK_FLY_RY_OFFSETS[(globalIdx + slotIdx) % BOOK_FLY_RY_OFFSETS.length];
+
   return (
     <button
       ref={registerRef}
       type="button"
       className={isActive ? 'edu-book-slot is-active' : 'edu-book-slot'}
+      data-course-id={course.id}
       data-book-template={template}
+      data-featured={isFeatured ? 'true' : undefined}
+      data-formal-degree={isFormalDegree ? 'true' : undefined}
       data-pulled={isPulled ? 'true' : undefined}
-      style={{ '--book-idx': globalIdx } as React.CSSProperties}
-      aria-label={`${title} — ${course.issuer} (${course.year}). ${
-        isEn ? 'Open course book' : 'Mở sách khóa học'
-      }`}
+      style={
+        {
+          '--book-idx': globalIdx,
+          '--tier-idx': tierIdx,
+          '--slot-idx': slotIdx,
+          '--book-fly-delay': `${flyDelaySec}s`,
+          '--fly-x': flyX,
+          '--fly-y': flyY,
+          '--fly-rot': flyRot,
+          '--fly-ry': flyRy,
+        } as React.CSSProperties
+      }
+      aria-label={`${title} — ${course.issuer} (${course.year})${
+        isFeatured ? ` · ${featuredLabel}` : ''
+      }. ${isEn ? 'Open course book' : 'Mở sách khóa học'}`}
       aria-pressed={isActive}
-      title={`${title} · ${course.issuer} (${course.year})`}
+      title={`${title} · ${course.issuer} (${course.year})${
+        isFeatured ? ` · ★ ${featuredLabel}` : ''
+      }`}
       onFocus={onActivate}
       onClick={() => {
         onActivate();
@@ -387,6 +433,18 @@ const ShelfBookItem: React.FC<BookItemProps> = ({
     >
       <div className="edu-tilt-book">
         {renderBookVisual()}
+
+        {isFeatured && (
+          <span
+            className="edu-featured-ribbon"
+            data-formal={isFormalDegree ? 'true' : 'false'}
+            data-template={template}
+            aria-hidden="true"
+            title={featuredLabel}
+          >
+            <WebIcon name={isFormalDegree ? 'award' : 'sparkles'} className="edu-featured-ribbon-icon" />
+          </span>
+        )}
       </div>
 
       {/* Contact shadow on wooden ledge */}
@@ -394,7 +452,11 @@ const ShelfBookItem: React.FC<BookItemProps> = ({
 
       {/* Calendar year badge mounted on the wooden plank fascia */}
       <span className="edu-book-shelf-year" aria-hidden="true">
-        <WebIcon name="calendar" className="edu-book-shelf-year-icon w-3 h-3 shrink-0" />
+        {isFeatured ? (
+          <span className="edu-book-shelf-year-star" aria-hidden="true" />
+        ) : (
+          <WebIcon name="calendar" className="edu-book-shelf-year-icon w-3 h-3 shrink-0" />
+        )}
         <span>{isEn ? course.year : `Năm ${course.year}`}</span>
       </span>
     </button>
@@ -403,9 +465,11 @@ const ShelfBookItem: React.FC<BookItemProps> = ({
 
 interface TierShelfProps {
   tier: ShelfTierConfig;
+  tierIdx: number;
   items: Array<{ course: EducationCourse; globalIdx: number }>;
   safeSel: number;
   pulledGlobalIdx: number | null;
+  isIntroFlyin: boolean;
   getDistinctBookColor: (course: EducationCourse, idx: number) => string;
   getShortCategoryLabel: (category: EducationCourse['category']) => string;
   getCourseIcon?: (title: string) => string;
@@ -413,6 +477,7 @@ interface TierShelfProps {
   bookRefs: React.MutableRefObject<Record<number, HTMLButtonElement | null>>;
   shelfWallFrame?: React.ReactNode;
   onSelectBookIndex: (idx: number) => void;
+  onReplayAnimation: () => void;
   onPullOutBook: (payload: {
     course: EducationCourse;
     globalIdx: number;
@@ -427,9 +492,11 @@ interface TierShelfProps {
 
 const WoodenShelfTier: React.FC<TierShelfProps> = ({
   tier,
+  tierIdx,
   items,
   safeSel,
   pulledGlobalIdx,
+  isIntroFlyin,
   getDistinctBookColor,
   getShortCategoryLabel,
   getCourseIcon,
@@ -437,6 +504,7 @@ const WoodenShelfTier: React.FC<TierShelfProps> = ({
   bookRefs,
   shelfWallFrame,
   onSelectBookIndex,
+  onReplayAnimation,
   onPullOutBook,
 }) => {
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -525,36 +593,58 @@ const WoodenShelfTier: React.FC<TierShelfProps> = ({
         {isEn ? tier.titleEn : tier.titleVi}
       </h2>
       <span className="edu-shelf-board-count">{countLabel}</span>
+      {tierIdx === 0 && (
+        <button
+          id="edu-replay-shelf-btn"
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            SoundEngine.playTap?.();
+            onReplayAnimation();
+          }}
+          className={`edu-shelf-replay-btn${isIntroFlyin ? ' is-replaying' : ''}`}
+          title={isEn ? 'Replay shelf fly-in animation' : 'Phát lại hiệu ứng xếp sách'}
+          aria-label={isEn ? 'Replay shelf fly-in animation' : 'Phát lại hiệu ứng xếp sách'}
+        >
+          <WebIcon name="rotate-ccw" className="w-3.5 h-3.5 shrink-0" />
+        </button>
+      )}
     </div>
   );
 
-  const navControlsEl = (canScrollLeft || canScrollRight) ? (
-    <div className="edu-wood-nav-group">
-      <button
-        type="button"
-        className="edu-wood-nav-btn"
-        disabled={!canScrollLeft}
-        onClick={() => scrollByAmount(-1)}
-        aria-label={isEn ? 'Scroll shelf left' : 'Cuộn kệ sang trái'}
-      >
-        <WebIcon name="chevron-left" className="w-4 h-4" />
-      </button>
-      <button
-        type="button"
-        className="edu-wood-nav-btn"
-        disabled={!canScrollRight}
-        onClick={() => scrollByAmount(1)}
-        aria-label={isEn ? 'Scroll shelf right' : 'Cuộn kệ sang phải'}
-      >
-        <WebIcon name="chevron-right" className="w-4 h-4" />
-      </button>
-    </div>
-  ) : null;
+  const navControlsEl =
+    canScrollLeft || canScrollRight ? (
+      <div className="edu-wood-nav-group">
+        {(canScrollLeft || canScrollRight) && (
+          <>
+            <button
+              type="button"
+              className="edu-wood-nav-btn"
+              disabled={!canScrollLeft}
+              onClick={() => scrollByAmount(-1)}
+              aria-label={isEn ? 'Scroll shelf left' : 'Cuộn kệ sang trái'}
+            >
+              <WebIcon name="chevron-left" className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              className="edu-wood-nav-btn"
+              disabled={!canScrollRight}
+              onClick={() => scrollByAmount(1)}
+              aria-label={isEn ? 'Scroll shelf right' : 'Cuộn kệ sang phải'}
+            >
+              <WebIcon name="chevron-right" className="w-4 h-4" />
+            </button>
+          </>
+        )}
+      </div>
+    ) : null;
 
   return (
     <section
       id={tier.id === 'tier-1' ? 'el-p3-section-1' : 'el-p3-section-2'}
       className="edu-wood-tier"
+      style={{ '--tier-idx': tierIdx } as React.CSSProperties}
       aria-label={isEn ? tier.titleEn : tier.titleVi}
     >
       {/* Sign Board Header + Horizontal Scroll Controls */}
@@ -583,7 +673,7 @@ const WoodenShelfTier: React.FC<TierShelfProps> = ({
             const hasMcsaBook = items.some(({ course }) => course.id === 14);
             return (
               <>
-                {items.map(({ course, globalIdx }) => {
+                {items.map(({ course, globalIdx }, slotIdx) => {
                   const accentHex = getDistinctBookColor(course, globalIdx);
                   const { palette, template, pattern } = getCourseShelfDesign(
                     course,
@@ -597,6 +687,8 @@ const WoodenShelfTier: React.FC<TierShelfProps> = ({
                       <ShelfBookItem
                         course={course}
                         globalIdx={globalIdx}
+                        tierIdx={tierIdx}
+                        slotIdx={slotIdx}
                         template={template}
                         pattern={pattern}
                         palette={palette}
@@ -659,16 +751,115 @@ export const EducationBookshelfView: React.FC<EducationBookshelfViewProps> = ({
   const [internalSel, setInternalSel] = useState<number>(0);
   const [presentedBook, setPresentedBook] = useState<PresentedBookData | null>(null);
   const [isIntroFlyin, setIsIntroFlyin] = useState<boolean>(true);
+
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const bookRefs = useRef<Record<number, HTMLButtonElement | null>>({});
   const timelineScrollRef = useRef<HTMLDivElement | null>(null);
   const timelineNodeRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const introTimerRef = useRef<number | null>(null);
+  const introRafRef = useRef<number | null>(null);
+  const shelfSoundTimersRef = useRef<number[]>([]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsIntroFlyin(false);
-    }, 2000);
-    return () => clearTimeout(timer);
+  const clearShelfLandingTimers = useCallback(() => {
+    shelfSoundTimersRef.current.forEach((id) => window.clearTimeout(id));
+    shelfSoundTimersRef.current = [];
   }, []);
+
+  const clearIntroTimers = useCallback(() => {
+    if (introTimerRef.current !== null) {
+      window.clearTimeout(introTimerRef.current);
+      introTimerRef.current = null;
+    }
+    if (introRafRef.current !== null) {
+      window.cancelAnimationFrame(introRafRef.current);
+      introRafRef.current = null;
+    }
+  }, []);
+
+  // Partition courses into YEAR_SHELF_TIERS while preserving global indices
+  const populatedTiers = useMemo(() => {
+    const indexed = courses.map((course, globalIdx) => ({ course, globalIdx }));
+    return YEAR_SHELF_TIERS
+      .map((tier) => {
+        const tierItems = indexed.filter(({ course }) => tier.match(course));
+        const sortedItems = [...tierItems].sort((a, b) => {
+          const yearA = parseInt(a.course.year, 10) || 0;
+          const yearB = parseInt(b.course.year, 10) || 0;
+          if (yearB !== yearA) return yearB - yearA;
+          return a.course.id - b.course.id;
+        });
+        return {
+          tier,
+          items: sortedItems,
+        };
+      })
+      .filter((group) => group.items.length > 0);
+  }, [courses]);
+
+  const scheduleShelfLandingSounds = useCallback(
+    (tiersSnapshot: typeof populatedTiers) => {
+      clearShelfLandingTimers();
+      if (
+        typeof window !== 'undefined' &&
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      ) {
+        return;
+      }
+      tiersSnapshot.forEach((group, tierIdx) => {
+        group.items.forEach(({ globalIdx }, slotIdx) => {
+          const delaySec = computeFlyDelaySec(tierIdx, slotIdx);
+          // Landing contact happens at ~58% of the 720ms fly-in curve (~418ms after delay)
+          const landingMs = Math.round(delaySec * 1000 + 418);
+          const timerId = window.setTimeout(() => {
+            if (typeof SoundEngine?.playBookShelfLand === 'function') {
+              SoundEngine.playBookShelfLand(globalIdx + slotIdx);
+            } else {
+              SoundEngine?.playTap?.();
+            }
+          }, landingMs);
+          shelfSoundTimersRef.current.push(timerId);
+        });
+      });
+    },
+    [clearShelfLandingTimers]
+  );
+
+  // Initial opening entrance fly-in + synchronized landing taps
+  useEffect(() => {
+    const durationMs = Math.max(2450, 1250 + courses.length * 90);
+    scheduleShelfLandingSounds(populatedTiers);
+    introTimerRef.current = window.setTimeout(() => {
+      setIsIntroFlyin(false);
+      introTimerRef.current = null;
+    }, durationMs);
+
+    return () => {
+      clearIntroTimers();
+      clearShelfLandingTimers();
+    };
+    // Only run on initial mount; subsequent replays go through handleReplayAnimation
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleReplayAnimation = useCallback(() => {
+    clearIntroTimers();
+    clearShelfLandingTimers();
+    setIsIntroFlyin(false);
+
+    // Double rAF ensures browser clears previous keyframe state cleanly before restarting
+    introRafRef.current = window.requestAnimationFrame(() => {
+      introRafRef.current = window.requestAnimationFrame(() => {
+        introRafRef.current = null;
+        setIsIntroFlyin(true);
+        scheduleShelfLandingSounds(populatedTiers);
+        const durationMs = Math.max(2450, 1250 + courses.length * 90);
+        introTimerRef.current = window.setTimeout(() => {
+          setIsIntroFlyin(false);
+          introTimerRef.current = null;
+        }, durationMs);
+      });
+    });
+  }, [clearIntroTimers, clearShelfLandingTimers, courses.length, populatedTiers, scheduleShelfLandingSounds]);
 
   const total = courses.length || 1;
   const lastIdx = Math.max(0, total - 1);
@@ -685,7 +876,7 @@ export const EducationBookshelfView: React.FC<EducationBookshelfViewProps> = ({
     [safeSel, lastIdx, onSelectBookIndex]
   );
 
-  // Sync horizontal scroll on the matching wooden shelf tier when selectedBookIndex changes (without triggering vertical scroll)
+  // Sync horizontal scroll on the matching wooden shelf tier when selectedBookIndex changes
   useEffect(() => {
     const activeBookEl = bookRefs.current[safeSel];
     if (!activeBookEl) return;
@@ -794,15 +985,6 @@ export const EducationBookshelfView: React.FC<EducationBookshelfViewProps> = ({
     [getCourseColor]
   );
 
-  // Partition courses into the 2 wooden shelf tiers while preserving global indices for timeline sync
-  const populatedTiers = useMemo(() => {
-    const indexed = courses.map((course, globalIdx) => ({ course, globalIdx }));
-    return SHELF_CATEGORIES.map((tier) => ({
-      tier,
-      items: indexed.filter(({ course }) => tier.match(course)),
-    })).filter((group) => group.items.length > 0);
-  }, [courses]);
-
   const handleOpenInterior = useCallback(
     (course: EducationCourse) => {
       setPresentedBook(null);
@@ -813,6 +995,7 @@ export const EducationBookshelfView: React.FC<EducationBookshelfViewProps> = ({
 
   return (
     <div
+      ref={rootRef}
       id="education-disc-bookshelf-view"
       data-theme={isDark ? 'dark' : 'light'}
       data-has-pulled-book={presentedBook ? 'true' : 'false'}
@@ -870,9 +1053,11 @@ export const EducationBookshelfView: React.FC<EducationBookshelfViewProps> = ({
           <WoodenShelfTier
             key={tier.id}
             tier={tier}
+            tierIdx={tierIdx}
             items={items}
             safeSel={safeSel}
             pulledGlobalIdx={presentedBook?.globalIdx ?? null}
+            isIntroFlyin={isIntroFlyin}
             getDistinctBookColor={getDistinctBookColor}
             getShortCategoryLabel={getShortCategoryLabel}
             getCourseIcon={getCourseIcon}
@@ -880,6 +1065,7 @@ export const EducationBookshelfView: React.FC<EducationBookshelfViewProps> = ({
             bookRefs={bookRefs}
             shelfWallFrame={tierIdx === 0 ? shelfWallFrame : undefined}
             onSelectBookIndex={setSel}
+            onReplayAnimation={handleReplayAnimation}
             onPullOutBook={handlePullOutBook}
           />
         ))}

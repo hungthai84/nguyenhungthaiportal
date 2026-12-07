@@ -1,0 +1,271 @@
+/* ========================================================================= */
+/* THEME FAMILY: GỐM SỨ — PORCELAIN CERAMIC                                  */
+/* Presets: porcelain-ceramic-light & porcelain-ceramic-dark                 */
+/* Surface Kind: crafted (Opaque Glazed Ceramic, blur: 0px, glass: false)    */
+/* ========================================================================= */
+
+html[data-card-style="porcelain-ceramic-light"],
+html[data-theme="porcelain-ceramic-light"],
+.card-porcelain-ceramic-light {
+  color-scheme: light;
+
+  /* 1. Color Tokens (Warm Ivory, Porcelain White, Celadon Green, Jade, Soft Champagne) */
+  --color-bg: #F6F2EA;
+  --color-bg-soft: #EFEAE0;
+  --color-primary: #2F6F62;
+  --color-primary-rgb: 47, 111, 98;
+  --color-secondary: #1E5B4F;
+  --color-accent: #C9AD82;
+  --color-focus-ring: #2F6F62;
+
+  --text-primary: #1C2E2A;
+  --text-heading: #12221E;
+  --text-secondary: #425853;
+  --text-muted: #687D78;
+  --text-link: #2F6F62;
+
+  /* 2. Material Tokens (Glazed Porcelain Ceramic) */
+  --material-base: #FCFBF7;
+  --material-highlight: rgba(255, 255, 255, 0.96);
+  --material-shadow: rgba(24, 41, 36, 0.12);
+  --material-texture:
+    radial-gradient(circle at 16% 10%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.28) 38%, transparent 66%),
+    radial-gradient(circle at 86% 88%, rgba(201, 173, 130, 0.12) 0%, transparent 56%),
+    linear-gradient(145deg, #FFFFFF 0%, #FCFBF7 52%, #F6F2EA 100%);
+  --material-texture-opacity: 1;
+  --material-reflection: inset 0 2px 3px rgba(255, 255, 255, 0.98), inset 0 -1px 2px rgba(201, 173, 130, 0.18);
+  --material-border: #D8D2C5;
+  --material-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 46%);
+
+  /* 3. Surface Tokens */
+  --surface-primary-bg: var(--material-texture);
+  --surface-primary-border: #D8D2C5;
+  --surface-primary-shadow:
+    0 18px 38px -12px rgba(24, 41, 36, 0.14),
+    0 6px 16px -4px rgba(47, 111, 98, 0.08),
+    inset 0 2px 3px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 2px rgba(201, 173, 130, 0.18);
+  --surface-primary-shadow-hover:
+    0 22px 44px -12px rgba(24, 41, 36, 0.18),
+    0 8px 20px -4px rgba(47, 111, 98, 0.11),
+    inset 0 2px 4px rgba(255, 255, 255, 1),
+    inset 0 -1px 2px rgba(201, 173, 130, 0.24);
+
+  --surface-secondary-bg:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(145deg, #FFFFFF 0%, #FCFBF7 58%, #F4EFE5 100%);
+  --surface-secondary-border: #D8D2C5;
+  --surface-secondary-shadow:
+    0 12px 26px -8px rgba(24, 41, 36, 0.10),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 2px rgba(201, 173, 130, 0.14);
+
+  --surface-tertiary-bg: linear-gradient(145deg, #F6F2EA 0%, #EFE9DD 100%);
+  --surface-tertiary-border: #E0D9CA;
+  --surface-tertiary-shadow:
+    0 6px 14px -4px rgba(24, 41, 36, 0.06),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.90);
+
+  --surface-nested-bg: #F2EDE2;
+  --surface-interactive-bg: #FFFFFF;
+  --surface-interactive-hover: #F4EFE4;
+
+  /* 4. Component Tokens */
+  --bg-main: #FCFBF7;
+  --bg-header: var(--material-texture);
+  --bg-footer: var(--material-texture);
+  --bg-card: var(--surface-secondary-bg);
+  --bg-card-hover: linear-gradient(145deg, #FFFFFF 0%, #F7F2E7 100%);
+  --bg-subcard: #F4EFE5;
+  --bg-input: #FFFFFF;
+  --bg-popup: #FCFBF7;
+  --bg-modal: #FCFBF7;
+  --bg-button-primary: linear-gradient(135deg, #2F6F62 0%, #1E5B4F 100%);
+  --text-button-primary: #FFFFFF;
+
+  --border-color: #D8D2C5;
+  --border-card: #D8D2C5;
+  --border-subcard: #E3DDD0;
+  --border-input: #D0C8B8;
+  --border-popup: #D8D2C5;
+
+  --app-bg-base: #F6F2EA;
+  --app-bg-gradient:
+    radial-gradient(circle at 16% 18%, rgba(47, 111, 98, 0.14) 0%, transparent 52%),
+    radial-gradient(circle at 84% 80%, rgba(201, 173, 130, 0.15) 0%, transparent 54%),
+    linear-gradient(145deg, #F6F2EA 0%, #EFEAE0 52%, #E8E1D3 100%);
+
+  /* 5. Shell Parity Tokens (Header === Main Card === Footer) */
+  --shell-surface-bg: var(--surface-primary-bg);
+  --shell-surface-border: var(--surface-primary-border);
+  --shell-surface-border-width: 1px;
+  --shell-surface-shadow: var(--surface-primary-shadow);
+  --shell-surface-shadow-hover: var(--surface-primary-shadow-hover);
+  --shell-surface-radius: var(--radius-primary-surface, 14px);
+  --shell-surface-transition: var(--surface-primary-transition);
+
+  --shadow-header: var(--shell-surface-shadow);
+  --shadow-main-card: var(--shell-surface-shadow);
+  --shadow-footer: var(--shell-surface-shadow);
+  --shadow-card: var(--surface-secondary-shadow);
+  --shadow-subcard: var(--surface-tertiary-shadow);
+
+  --bg-blur: 0px;
+  --glass-blur: 0px;
+  --surface-primary-blur: 0px;
+  --surface-secondary-blur: 0px;
+  --surface-tertiary-blur: 0px;
+}
+
+html[data-card-style="porcelain-ceramic-dark"],
+html[data-theme="porcelain-ceramic-dark"],
+.card-porcelain-ceramic-dark {
+  color-scheme: dark;
+
+  /* 1. Color Tokens (Deep Jade, Midnight Teal, Black Porcelain, Dark Emerald, Muted Gold) */
+  --color-bg: #0D1716;
+  --color-bg-soft: #12201E;
+  --color-primary: #52B79A;
+  --color-primary-rgb: 82, 183, 154;
+  --color-secondary: #2D8A70;
+  --color-accent: #D4AF6A;
+  --color-focus-ring: #52B79A;
+
+  --text-primary: #E7F3EF;
+  --text-heading: #F3FAF7;
+  --text-secondary: #A9C4BC;
+  --text-muted: #78988F;
+  --text-link: #52B79A;
+
+  /* 2. Material Tokens (Black Porcelain & Midnight Teal Glazed Ceramic) */
+  --material-base: #142220;
+  --material-highlight: rgba(82, 183, 154, 0.22);
+  --material-shadow: rgba(2, 8, 7, 0.74);
+  --material-texture:
+    radial-gradient(circle at 16% 12%, rgba(82, 183, 154, 0.16) 0%, transparent 50%),
+    radial-gradient(circle at 86% 88%, rgba(212, 175, 106, 0.10) 0%, transparent 55%),
+    linear-gradient(145deg, #1C312D 0%, #142220 54%, #0E1817 100%);
+  --material-texture-opacity: 1;
+  --material-reflection: inset 0 1.5px 2px rgba(255, 255, 255, 0.16), inset 0 -1px 2px rgba(212, 175, 106, 0.18);
+  --material-border: rgba(82, 183, 154, 0.28);
+  --material-sheen: linear-gradient(125deg, rgba(82, 183, 154, 0.14) 0%, rgba(82, 183, 154, 0) 48%);
+
+  /* 3. Surface Tokens */
+  --surface-primary-bg: var(--material-texture);
+  --surface-primary-border: rgba(82, 183, 154, 0.28);
+  --surface-primary-shadow:
+    0 20px 42px -12px rgba(2, 8, 7, 0.78),
+    0 6px 18px -4px rgba(82, 183, 154, 0.10),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.15),
+    inset 0 -1px 2px rgba(212, 175, 106, 0.16);
+  --surface-primary-shadow-hover:
+    0 24px 48px -12px rgba(2, 8, 7, 0.84),
+    0 8px 22px -4px rgba(82, 183, 154, 0.16),
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.20),
+    inset 0 -1px 2px rgba(212, 175, 106, 0.22);
+
+  --surface-secondary-bg:
+    radial-gradient(circle at 18% 12%, rgba(82, 183, 154, 0.12) 0%, transparent 50%),
+    linear-gradient(145deg, #1E3430 0%, #172724 58%, #111D1B 100%);
+  --surface-secondary-border: rgba(82, 183, 154, 0.25);
+  --surface-secondary-shadow:
+    0 14px 30px -8px rgba(2, 8, 7, 0.66),
+    inset 0 1px 2px rgba(255, 255, 255, 0.12),
+    inset 0 -1px 2px rgba(212, 175, 106, 0.12);
+
+  --surface-tertiary-bg: linear-gradient(145deg, #1B2E2B 0%, #13211F 100%);
+  --surface-tertiary-border: rgba(82, 183, 154, 0.20);
+  --surface-tertiary-shadow:
+    0 8px 18px -6px rgba(2, 8, 7, 0.52),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08);
+
+  --surface-nested-bg: #111D1B;
+  --surface-interactive-bg: #1F3430;
+  --surface-interactive-hover: #263E3A;
+
+  /* 4. Component Tokens */
+  --bg-main: #142220;
+  --bg-header: var(--material-texture);
+  --bg-footer: var(--material-texture);
+  --bg-card: var(--surface-secondary-bg);
+  --bg-card-hover: linear-gradient(145deg, #253D38 0%, #182926 100%);
+  --bg-subcard: #182926;
+  --bg-input: #111D1B;
+  --bg-popup: #182926;
+  --bg-modal: #142220;
+  --bg-button-primary: linear-gradient(135deg, #52B79A 0%, #2D8A70 100%);
+  --text-button-primary: #081210;
+
+  --border-color: rgba(82, 183, 154, 0.28);
+  --border-card: rgba(82, 183, 154, 0.28);
+  --border-subcard: rgba(82, 183, 154, 0.20);
+  --border-input: rgba(82, 183, 154, 0.30);
+  --border-popup: rgba(82, 183, 154, 0.32);
+
+  --app-bg-base: #0D1716;
+  --app-bg-gradient:
+    radial-gradient(circle at 18% 18%, rgba(82, 183, 154, 0.16) 0%, transparent 52%),
+    radial-gradient(circle at 82% 82%, rgba(212, 175, 106, 0.12) 0%, transparent 54%),
+    linear-gradient(145deg, #0D1716 0%, #13211F 52%, #091110 100%);
+
+  /* 5. Shell Parity Tokens (Header === Main Card === Footer) */
+  --shell-surface-bg: var(--surface-primary-bg);
+  --shell-surface-border: var(--surface-primary-border);
+  --shell-surface-border-width: 1px;
+  --shell-surface-shadow: var(--surface-primary-shadow);
+  --shell-surface-shadow-hover: var(--surface-primary-shadow-hover);
+  --shell-surface-radius: var(--radius-primary-surface, 14px);
+  --shell-surface-transition: var(--surface-primary-transition);
+
+  --shadow-header: var(--shell-surface-shadow);
+  --shadow-main-card: var(--shell-surface-shadow);
+  --shadow-footer: var(--shell-surface-shadow);
+  --shadow-card: var(--surface-secondary-shadow);
+  --shadow-subcard: var(--surface-tertiary-shadow);
+
+  --bg-blur: 0px;
+  --glass-blur: 0px;
+  --surface-primary-blur: 0px;
+  --surface-secondary-blur: 0px;
+  --surface-tertiary-blur: 0px;
+}
+
+/* Enforce Glazed Ceramic Surface Geometry (Zero Glass Blur) */
+html[data-card-style="porcelain-ceramic-light"],
+html[data-card-style="porcelain-ceramic-dark"] {
+  & :is(
+    #app-header,
+    #app-footer,
+    [data-shell-surface="header"],
+    [data-shell-surface="main"]:not(#pdf-page-container),
+    [data-shell-surface="footer"],
+    .page-main-card:not(#pdf-page-container),
+    [data-main-card="true"]:not(#pdf-page-container)
+  ) {
+    background: var(--shell-surface-bg) !important;
+    border: 1px solid var(--shell-surface-border) !important;
+    box-shadow: var(--shell-surface-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  & :is(
+    [data-section-card="true"],
+    .bento-card:not(.page-main-card):not([data-main-card="true"]),
+    .glass-card:not(.page-main-card):not([data-main-card="true"])
+  ) {
+    background: var(--surface-secondary-bg) !important;
+    border: 1px solid var(--surface-secondary-border) !important;
+    box-shadow: var(--surface-secondary-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  & :is([data-subcard="true"], .exp-detail-subcard) {
+    background: var(--surface-tertiary-bg) !important;
+    border: 1px solid var(--surface-tertiary-border) !important;
+    box-shadow: var(--surface-tertiary-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

@@ -6,7 +6,7 @@ interface MapModalProps {
   onClose: () => void;
 }
 
-export const MapModal: React.FC<MapModalProps> = ({ location, onClose }) => {
+export const MapModal: React.FC<MapModalProps> = React.memo(({ location, onClose }) => {
   useEffect(() => {
     if (!location) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -111,4 +111,4 @@ export const MapModal: React.FC<MapModalProps> = ({ location, onClose }) => {
       </div>
     </div>
   );
-};
+});

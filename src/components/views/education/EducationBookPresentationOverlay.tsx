@@ -485,10 +485,9 @@ export const EducationBookPresentationOverlay: React.FC<
               isEn={isEn}
               variant="book"
               showSpine={true}
-              showGlint={isLit}
+              showGlint={false}
               imageLoading="eager"
             />
-            <span className="edu-presented-book-lighting" aria-hidden="true" />
           </div>
         </div>
       </div>

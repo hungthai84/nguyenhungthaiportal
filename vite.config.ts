@@ -1,20 +1,31 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, type Plugin} from 'vite';
+import {injectThemeBootScriptIntoHtml} from './src/config/ui/themeBootScript';
+import {resolveViteAllowedHosts} from './src/server/security';
+
+function themeBootScriptPlugin(): Plugin {
+  return {
+    name: 'theme-boot-script-sync',
+    transformIndexHtml(html) {
+      return injectThemeBootScriptIntoHtml(html);
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), themeBootScriptPlugin()],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, './src'),
+        '@': path.resolve(import.meta.dirname, './src'),
       },
     },
     server: {
       host: '0.0.0.0',
       port: 3000,
-      allowedHosts: true as const,
+      allowedHosts: resolveViteAllowedHosts(process.env),
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

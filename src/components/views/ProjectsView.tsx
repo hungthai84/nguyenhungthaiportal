@@ -5,7 +5,7 @@
 import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
-import { motion, AnimatePresence } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
 import { PROJECTS_DATA } from '@/data/projects';
 import { getProjectCloudinaryBanner } from '@/utils/projectBanner';
 import { ProjectData, SiteTheme } from '@/types';
@@ -19,7 +19,6 @@ import { getDefaultBannerVideoConfig } from '@/data/driveBannerDefaults';
 import { CompactBannerMenu } from '@/components/ui/CompactBannerMenu';
 import { SpringDropdownMenu, SpringTick } from '@/components/ui/SpringDropdown';
 import { ViewState } from '@/components/common/ViewState';
-import { ProjectFanGroupCard, ProjectFanGroup } from './projects/ProjectFanGroupCard';
 
 let projectsUxStyleInjected = false;
 
@@ -81,7 +80,7 @@ const PROJECTS_UX_308_050_CSS = `
   box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
 }
 
-/* #308 Responsive Grid Card View (4 Columns on Desktop) */
+/* #308 Responsive Equal Grid Card View (Desktop 4 cols | Desktop~Tablet 3 cols | Tablet 2 cols | Mobile 1 col) */
 html body #projects-page-container #projects-grid[data-view="grid"] {
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
@@ -92,9 +91,24 @@ html body #projects-page-container #projects-grid[data-view="grid"] {
   align-items: stretch !important;
   justify-items: stretch !important;
 }
-@media (min-width: 640px) and (max-width: 1023px) {
+html body #projects-page-container #projects-grid[data-view="grid"] .project-card {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  border-radius: var(--radius-card, 14px) !important;
+  overflow: hidden !important;
+}
+@media (min-width: 960px) and (max-width: 1279px) {
+  html body #projects-page-container #projects-grid[data-view="grid"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-auto-rows: 1fr !important;
+  }
+}
+@media (min-width: 640px) and (max-width: 959px) {
   html body #projects-page-container #projects-grid[data-view="grid"] {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: 1fr !important;
   }
 }
 @media (max-width: 639px) {
@@ -458,7 +472,7 @@ export interface ProjectsViewProps {
   onReturnToOrigin?: () => void;
 }
 
-export const ProjectsView: React.FC<ProjectsViewProps> = ({
+export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
   currentTheme = 'liquid-glass',
   requestedProject,
   onReturnToOrigin,
@@ -474,18 +488,12 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
   const [selectedArticle, setSelectedArticle] = useState<ProjectData | null>(null);
   const [mindmapProject, setMindmapProject] = useState<ProjectData | null>(null);
   const [activeSection, setActiveSection] = useState<string>('sec-mindmap');
-  const [isBannerMuted, setIsBannerMuted] = useState<boolean>(true);
   const [isFilterDropdownOpen, setIsFilterDropdownOpen] = useState<boolean>(false);
-  const [isPhaseDropdownOpen, setIsPhaseDropdownOpen] = useState<boolean>(false);
-  const [isCampaignDropdownOpen, setIsCampaignDropdownOpen] = useState<boolean>(false);
-  // Lucian UX/UI #308 Grid / List / Phase / Campaign view switcher
-  const [viewLayoutMode, setViewLayoutMode] = useState<'grid' | 'list' | 'phase' | 'fan'>('grid');
-  const [selectedPhaseFilter, setSelectedPhaseFilter] = useState<string>('all');
-  const [selectedCampaignFilter, setSelectedCampaignFilter] = useState<string>('all');
+  // Lucian UX/UI #308 Grid / List view switcher
+  const [viewLayoutMode, setViewLayoutMode] = useState<'grid' | 'list'>('grid');
   const [readProjectIds, setReadProjectIds] = useState<Record<string, boolean>>({});
 
   const filterMenuRef = useRef<HTMLDivElement | null>(null);
-  const bannerVideoRef = useRef<HTMLVideoElement | null>(null);
   const projectsGridRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -505,16 +513,10 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
 
   // Lucian UX/UI #308 Web Animations API FLIP morphing between Grid, List, Phase, and Campaign
   const handleSwitchViewLayout = useCallback(
-    (nextMode: 'grid' | 'list' | 'phase' | 'fan') => {
+    (nextMode: 'grid' | 'list') => {
       if (nextMode !== viewLayoutMode) {
         SoundEngine.playTap();
       }
-      if (nextMode === 'phase' || nextMode === 'fan') {
-        setViewLayoutMode(nextMode);
-        return;
-      }
-      setIsPhaseDropdownOpen(false);
-      setIsCampaignDropdownOpen(false);
       if (nextMode === viewLayoutMode) return;
 
       const gridEl = projectsGridRef.current;
@@ -593,25 +595,21 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
     const handleClickOutside = (event: MouseEvent) => {
       if (filterMenuRef.current && !filterMenuRef.current.contains(event.target as Node)) {
         setIsFilterDropdownOpen(false);
-        setIsPhaseDropdownOpen(false);
-        setIsCampaignDropdownOpen(false);
       }
     };
-    if (isFilterDropdownOpen || isPhaseDropdownOpen || isCampaignDropdownOpen) {
+    if (isFilterDropdownOpen) {
       document.addEventListener('mousedown', handleClickOutside);
     }
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isFilterDropdownOpen, isPhaseDropdownOpen, isCampaignDropdownOpen]);
+  }, [isFilterDropdownOpen]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       if (mindmapProject) {
         setMindmapProject(null);
-      } else if (isFilterDropdownOpen || isPhaseDropdownOpen || isCampaignDropdownOpen) {
+      } else if (isFilterDropdownOpen) {
         setIsFilterDropdownOpen(false);
-        setIsPhaseDropdownOpen(false);
-        setIsCampaignDropdownOpen(false);
       } else if (selectedArticle || selectedGroup) {
         setSelectedArticle(null);
         setSelectedGroup(null);
@@ -619,7 +617,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [mindmapProject, isFilterDropdownOpen, isPhaseDropdownOpen, isCampaignDropdownOpen, selectedArticle, selectedGroup]);
+  }, [mindmapProject, isFilterDropdownOpen, selectedArticle, selectedGroup]);
 
   // Tự động kiểm tra URL / Hash để mở trang chi tiết dự án tương ứng
   useEffect(() => {
@@ -778,15 +776,6 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
     }
   };
 
-  const getVisualConfigForProject = (proj: ProjectData) => {
-    if (proj.groupKey === 'strategy') return getCardVisualConfig('01');
-    if (proj.groupKey === 'sop') return getCardVisualConfig('03');
-    if (proj.groupKey === 'cx') return getCardVisualConfig('02');
-    if (proj.groupKey === 'tech') return getCardVisualConfig('04');
-    if (proj.groupKey === 'learning') return getCardVisualConfig('06');
-    return getCardVisualConfig('01');
-  };
-
   const getParentGroupForProject = (proj: ProjectData): ProjectCardGroup => {
     return (
       PROJECT_CARD_GROUPS.find((g) => g.projects.some((p) => p.id === proj.id)) ||
@@ -806,81 +795,6 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
     });
   }, [activeCategory, searchQuery]);
 
-  const PHASE_GROUPS: ProjectFanGroup[] = useMemo(() => {
-    const phaseMeta: Array<{
-      phase: string;
-      badge: string;
-      title: string;
-      subtitle: string;
-      accentColor: string;
-      artIndex: number;
-    }> = [
-      {
-        phase: 'Giai đoạn 1',
-        badge: 'Giai đoạn 1',
-        title: 'Nền tảng & Cấu trúc CSKH',
-        subtitle: 'Xây dựng phòng ban, thiết lập OKR/KPI và chuẩn hóa quy trình SOP lõi',
-        accentColor: isLight ? '#0284c7' : '#38bdf8',
-        artIndex: 1,
-      },
-      {
-        phase: 'Giai đoạn 2',
-        badge: 'Giai đoạn 2',
-        title: 'Tối ưu Đa kênh & Dữ liệu',
-        subtitle: 'Omnichannel, CRM 360, báo cáo BI, khung năng lực & trung tâm tự phục vụ',
-        accentColor: isLight ? '#7c3aed' : '#c084fc',
-        artIndex: 2,
-      },
-      {
-        phase: 'Giai đoạn 3',
-        badge: 'Giai đoạn 3',
-        title: 'Trải nghiệm & Tự động hóa AI',
-        subtitle: 'CJM, VoC, kiểm soát rời bỏ, Chatbot/Voicebot AI, RPA & CS Academy',
-        accentColor: isLight ? '#ea580c' : '#fb923c',
-        artIndex: 3,
-      },
-      {
-        phase: 'Xuyên suốt',
-        badge: 'Xuyên suốt',
-        title: 'Văn hóa Dịch vụ & Đổi mới AI',
-        subtitle: 'Customer-Centric COPC, quản trị khủng hoảng & AI Copilot nâng cao hiệu suất',
-        accentColor: isLight ? '#059669' : '#34d399',
-        artIndex: 4,
-      },
-    ];
-
-    return phaseMeta
-      .map((meta) => {
-        const projects = filteredProjects.filter((p) => (p.phase || 'Xuyên suốt') === meta.phase);
-        return {
-          id: `phase-${meta.phase}`,
-          title: meta.title,
-          subtitle: meta.subtitle,
-          badge: meta.badge,
-          accentColor: meta.accentColor,
-          artIndex: meta.artIndex,
-          projects,
-        };
-      })
-      .filter((g) => g.projects.length > 0 && (selectedPhaseFilter === 'all' || g.badge === selectedPhaseFilter));
-  }, [filteredProjects, isLight, selectedPhaseFilter]);
-
-  const CAMPAIGN_GROUPS: ProjectFanGroup[] = useMemo(() => {
-    return PROJECT_CARD_GROUPS.map((group, idx) => {
-      const matchedIds = new Set(filteredProjects.map((p) => p.id));
-      const projects = group.projects.filter((p) => matchedIds.has(p.id));
-      return {
-        id: group.id,
-        title: group.fourWordTitle,
-        subtitle: group.badgeText,
-        badge: group.code,
-        accentColor: getCardVisualConfig(group.visualId).accentColor,
-        artIndex: (idx % 12) + 1,
-        projects,
-      };
-    }).filter((g) => g.projects.length > 0 && (selectedCampaignFilter === 'all' || g.id === selectedCampaignFilter));
-  }, [filteredProjects, selectedCampaignFilter, isLight]);
-
   const handleOpenGroup = (group: ProjectCardGroup, initialProject?: ProjectData) => {
     SoundEngine.playTap();
     setSelectedGroup(group);
@@ -891,14 +805,6 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
     SoundEngine.playTap();
     setSelectedArticle(null);
     setSelectedGroup(null);
-  };
-
-  const handleToggleBannerMute = () => {
-    const video = bannerVideoRef.current;
-    if (!video) return;
-    const next = !isBannerMuted;
-    setIsBannerMuted(next);
-    video.muted = next;
   };
 
   return (
@@ -921,7 +827,13 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
         <div
           id="projects-main-card"
           data-main-card="true"
+          data-shell-surface="main"
           data-floating-surface="main"
+          data-card-level="1"
+          data-card-type="hero"
+          data-card-surface="glass"
+          data-card-elevation="floating"
+          data-card-interaction="static"
           data-detail-open={selectedArticle ? 'true' : 'false'}
           data-detail-overlay="true"
           data-element-name="Thẻ chính Trang Dự Án"
@@ -1263,6 +1175,11 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                   key={proj.id}
                   data-element-type="card"
                   data-section-card="true"
+                  data-card-level="2"
+                  data-card-type="media"
+                  data-card-surface="glass"
+                  data-card-elevation="elevated"
+                  data-card-interaction="clickable"
                   data-read={isRead ? '1' : '0'}
                   role="button"
                   tabIndex={0}
@@ -1504,4 +1421,4 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
       )}
     </div>
   );
-};
+});

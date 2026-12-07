@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useCallback, useLayoutEffect } from 'react';
+import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { SiteTheme } from '@/types';
@@ -10,6 +10,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { evaluateOverallLayoutTypography } from '@/config/typographyScale';
 import { DualLayerVideoPlayer } from '@/components/ui/DualLayerVideoPlayer';
 import { getCardStyleConfig, normalizeCardStyle } from '@/config/ui/cardStyles';
+import { resolveTheme } from '@/config/ui/themeResolver';
 import { HomeCursorParallaxFloatingHero } from '@/components/views/home/HomeCursorParallaxFloatingHero';
 
 export interface HomeViewProps {
@@ -29,7 +30,7 @@ export const HOME_VIDEO_2_ID = '12SPR7GJR0iw-bo4hWuJHKSNJjb4X_TIm';
 export const HOME_VIDEO_2_SRC =
   'https://cdn.scena.ai/project/10169/0f6e39f01533134c70012f61be38d29126100c0300c9c0ea607adb305b5f7102.mp4';
 
-export const HomeView: React.FC<HomeViewProps> = ({
+export const HomeView: React.FC<HomeViewProps> = React.memo(({
   currentTheme = 'liquid-glass',
   onNavigateContact,
   onNavigatePage,
@@ -41,14 +42,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const prefersReducedMotion = useReducedMotion();
 
   const effectiveCardStyle = cardStyle || currentTheme;
-  const isLeatherTheme =
-    effectiveCardStyle === 'cowhide-leather' ||
-    effectiveCardStyle === 'light-cowhide-leather' ||
-    effectiveCardStyle === 'walnut-wood' ||
-    effectiveCardStyle === 'light-walnut-wood';
-  const isOceanTheme =
-    effectiveCardStyle === 'deep-ocean' ||
-    effectiveCardStyle === 'light-deep-ocean';
+  const resolvedHomeTheme = resolveTheme(effectiveCardStyle);
+  const { buttons: btnPresets, circleStage } = resolvedHomeTheme.componentPresets;
+  const { socialIconVariants } = circleStage;
 
   const homeContainerRef = useRef<HTMLDivElement | null>(null);
   const isDark = themeIsDark || getCardStyleConfig(normalizeCardStyle(effectiveCardStyle)).isDark;
@@ -122,6 +118,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
     gradient: string;
     glow: string;
     borderColor: string;
+    iconColor: string;
     onClick?: (e: React.MouseEvent) => void;
   }> = [
     {
@@ -129,21 +126,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
       icon: 'mail',
       label: 'Email · hungthai84@gmail.com',
       href: 'mailto:hungthai84@gmail.com',
-      gradient: isLeatherTheme
-        ? 'linear-gradient(135deg, #7A4A20 0%, #4E2B10 100%)'
-        : isOceanTheme
-          ? 'linear-gradient(145deg, rgba(14, 34, 68, 0.92) 0%, rgba(8, 20, 44, 0.96) 100%)'
-          : 'linear-gradient(135deg, #F43F5E 0%, #E11D48 100%)',
-      glow: isLeatherTheme
-        ? '0 4px 12px rgba(0, 0, 0, 0.45)'
-        : isOceanTheme
-          ? '0 4px 14px rgba(3, 9, 20, 0.55)'
-          : '0 6px 16px rgba(244, 63, 94, 0.34)',
-      borderColor: isLeatherTheme
-        ? 'rgba(245, 222, 179, 0.55)'
-        : isOceanTheme
-          ? 'rgba(56, 189, 248, 0.45)'
-          : 'rgba(255, 255, 255, 0.42)',
+      gradient: socialIconVariants.emailBg,
+      glow: socialIconVariants.glowShadow,
+      borderColor: socialIconVariants.borderColor,
+      iconColor: socialIconVariants.iconColor,
     },
     {
       id: 'home-social-phone',
@@ -151,21 +137,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
       label: 'Zalo & Điện thoại · +84 0909097882',
       href: 'https://zalo.me/0909097882',
       external: true,
-      gradient: isLeatherTheme
-        ? 'linear-gradient(135deg, #7A4A20 0%, #4E2B10 100%)'
-        : isOceanTheme
-          ? 'linear-gradient(145deg, rgba(14, 34, 68, 0.92) 0%, rgba(8, 20, 44, 0.96) 100%)'
-          : 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
-      glow: isLeatherTheme
-        ? '0 4px 12px rgba(0, 0, 0, 0.45)'
-        : isOceanTheme
-          ? '0 4px 14px rgba(3, 9, 20, 0.55)'
-          : '0 6px 16px rgba(16, 185, 129, 0.34)',
-      borderColor: isLeatherTheme
-        ? 'rgba(245, 222, 179, 0.55)'
-        : isOceanTheme
-          ? 'rgba(56, 189, 248, 0.45)'
-          : 'rgba(255, 255, 255, 0.42)',
+      gradient: socialIconVariants.phoneBg,
+      glow: socialIconVariants.glowShadow,
+      borderColor: socialIconVariants.borderColor,
+      iconColor: socialIconVariants.iconColor,
     },
     {
       id: 'home-social-linkedin',
@@ -173,21 +148,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
       label: 'LinkedIn · linkedin.com/in/hungthai84',
       href: 'https://www.linkedin.com/in/hungthai84/',
       external: true,
-      gradient: isLeatherTheme
-        ? 'linear-gradient(135deg, #7A4A20 0%, #4E2B10 100%)'
-        : isOceanTheme
-          ? 'linear-gradient(145deg, rgba(14, 34, 68, 0.92) 0%, rgba(8, 20, 44, 0.96) 100%)'
-          : 'linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%)',
-      glow: isLeatherTheme
-        ? '0 4px 12px rgba(0, 0, 0, 0.45)'
-        : isOceanTheme
-          ? '0 4px 14px rgba(3, 9, 20, 0.55)'
-          : '0 6px 16px rgba(14, 165, 233, 0.34)',
-      borderColor: isLeatherTheme
-        ? 'rgba(245, 222, 179, 0.55)'
-        : isOceanTheme
-          ? 'rgba(56, 189, 248, 0.45)'
-          : 'rgba(255, 255, 255, 0.42)',
+      gradient: socialIconVariants.linkedinBg,
+      glow: socialIconVariants.glowShadow,
+      borderColor: socialIconVariants.borderColor,
+      iconColor: socialIconVariants.iconColor,
     },
     {
       id: 'home-social-website',
@@ -195,41 +159,19 @@ export const HomeView: React.FC<HomeViewProps> = ({
       label: 'Trang web · nguyenhungthai.powerservice.one',
       href: 'https://nguyenhungthai.powerservice.one/',
       external: true,
-      gradient: isLeatherTheme
-        ? 'linear-gradient(135deg, #7A4A20 0%, #4E2B10 100%)'
-        : isOceanTheme
-          ? 'linear-gradient(145deg, rgba(14, 34, 68, 0.92) 0%, rgba(8, 20, 44, 0.96) 100%)'
-          : 'linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%)',
-      glow: isLeatherTheme
-        ? '0 4px 12px rgba(0, 0, 0, 0.45)'
-        : isOceanTheme
-          ? '0 4px 14px rgba(3, 9, 20, 0.55)'
-          : '0 6px 16px rgba(139, 92, 246, 0.34)',
-      borderColor: isLeatherTheme
-        ? 'rgba(245, 222, 179, 0.55)'
-        : isOceanTheme
-          ? 'rgba(56, 189, 248, 0.45)'
-          : 'rgba(255, 255, 255, 0.42)',
+      gradient: socialIconVariants.websiteBg,
+      glow: socialIconVariants.glowShadow,
+      borderColor: socialIconVariants.borderColor,
+      iconColor: socialIconVariants.iconColor,
     },
     {
       id: 'home-social-pdf',
       icon: 'file-text',
       label: isEn ? 'View & Download CV Profile' : 'Xem & Tải Hồ sơ năng lực',
-      gradient: isLeatherTheme
-        ? 'linear-gradient(135deg, #7A4A20 0%, #4E2B10 100%)'
-        : isOceanTheme
-          ? 'linear-gradient(145deg, rgba(14, 34, 68, 0.92) 0%, rgba(8, 20, 44, 0.96) 100%)'
-          : 'linear-gradient(135deg, #F59E0B 0%, #EA580C 100%)',
-      glow: isLeatherTheme
-        ? '0 4px 12px rgba(0, 0, 0, 0.45)'
-        : isOceanTheme
-          ? '0 4px 14px rgba(3, 9, 20, 0.55)'
-          : '0 6px 16px rgba(245, 158, 11, 0.34)',
-      borderColor: isLeatherTheme
-        ? 'rgba(245, 222, 179, 0.55)'
-        : isOceanTheme
-          ? 'rgba(56, 189, 248, 0.45)'
-          : 'rgba(255, 255, 255, 0.42)',
+      gradient: socialIconVariants.pdfBg,
+      glow: socialIconVariants.glowShadow,
+      borderColor: socialIconVariants.borderColor,
+      iconColor: socialIconVariants.iconColor,
       onClick: handleQuickNavigatePdf,
     },
   ];
@@ -288,7 +230,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div
           id="home-main-card-1"
           data-main-card="true"
+          data-shell-surface="main"
           data-floating-surface="main"
+          data-card-level="1"
+          data-card-type="hero"
+          data-card-surface="glass"
+          data-card-elevation="floating"
+          data-card-interaction="static"
           data-element-name="Thẻ chính Trang chủ 1 - Tầm nhìn Lãnh đạo"
           data-element-type="card"
           data-element-page="home"
@@ -318,13 +266,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <div
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border typo-badge font-semibold"
                   style={{
-                    background: isDark
-                      ? 'rgba(255, 255, 255, 0.08)'
-                      : 'rgba(255, 255, 255, 0.65)',
-                    borderColor: isDark
-                      ? 'rgba(255, 255, 255, 0.16)'
-                      : 'rgba(255, 255, 255, 0.85)',
-                    color: 'var(--text-link, var(--color-primary))',
+                    background: circleStage.badgeBg,
+                    borderColor: circleStage.badgeBorder,
+                    color: circleStage.badgeText,
                   }}
                 >
                   <WebIcon name="award" className="w-3.5 h-3.5 shrink-0" />
@@ -366,6 +310,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     type="button"
                     onClick={handleQuickNavigateAbout}
                     onMouseEnter={() => SoundEngine.playTap()}
+                    style={{
+                      background: btnPresets.primaryBg,
+                      color: btnPresets.primaryText,
+                      borderColor: btnPresets.primaryBorder,
+                      boxShadow: btnPresets.primaryShadow,
+                    }}
                     className="w-full sm:w-[190px] min-w-[185px] h-[48px] min-h-[48px] px-4 py-2.5 rounded-[var(--radius-global,14px)] font-extrabold typo-button hover:brightness-105 hover:-translate-y-0.5 transition-all duration-200 inline-flex items-center justify-center gap-2 cursor-pointer border"
                   >
                     <WebIcon name="user-round" strokeWidth={2.6} className="w-4 h-4 shrink-0" />
@@ -377,6 +327,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     type="button"
                     onClick={handleQuickNavigateContact}
                     onMouseEnter={() => SoundEngine.playTap()}
+                    style={{
+                      background: btnPresets.secondaryBg,
+                      color: btnPresets.secondaryText,
+                      borderColor: btnPresets.secondaryBorder,
+                      boxShadow: btnPresets.secondaryShadow,
+                    }}
                     className="w-full sm:w-[190px] min-w-[185px] h-[48px] min-h-[48px] px-4 py-2.5 rounded-[var(--radius-global,14px)] border font-extrabold typo-button hover:-translate-y-0.5 transition-all duration-200 inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <WebIcon
@@ -399,7 +355,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       background: item.gradient,
                       borderColor: item.borderColor,
                       boxShadow: item.glow,
-                      color: '#FFFFFF',
+                      color: item.iconColor,
                     };
 
                     if (item.href) {
@@ -416,7 +372,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                           className={sharedClasses}
                           style={itemStyle}
                         >
-                          <WebIcon name={item.icon} className="w-[17px] h-[17px] text-white" />
+                          <WebIcon name={item.icon} className="w-[17px] h-[17px] text-current" />
                         </a>
                       );
                     }
@@ -432,7 +388,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         className={sharedClasses}
                         style={itemStyle}
                       >
-                        <WebIcon name={item.icon} className="w-[17px] h-[17px] text-white" />
+                        <WebIcon name={item.icon} className="w-[17px] h-[17px] text-current" />
                       </button>
                     );
                   })}
@@ -486,5 +442,5 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </div>
     </div>
   );
-};
+});
 

@@ -1,0 +1,1056 @@
+# MASTER PROMPT — AUDIT, REFACTOR & STANDARDIZE GLOBAL THEME ENGINE + ADD 4 MATERIAL THEMES
+
+## I. VAI TRÒ
+
+Bạn là Principal Frontend Architect, Design System Engineer và Senior React/TypeScript Developer.
+
+Nhiệm vụ: Phân tích trực tiếp toàn bộ source code hiện tại, đánh giá kết quả chuẩn hóa Theme Engine, khắc phục các điểm chưa hoàn chỉnh, áp dụng đồng bộ tất cả giao diện hiện có lên toàn bộ thành phần website và bổ sung 4 nhóm giao diện chất liệu mới:
+
+1. Gốm Sứ — Porcelain Ceramic.
+2. Kim Loại — Brushed Metal.
+3. Vải Nhung — Velvet Fabric.
+4. Đá Cẩm Thạch — Marble Stone.
+
+Đây là nhiệm vụ triển khai trực tiếp trên codebase, không chỉ đưa ra báo cáo hoặc ví dụ minh họa.
+
+Phải đọc và hiểu kiến trúc hiện tại trước khi chỉnh sửa. Ưu tiên tái sử dụng Theme Engine, Theme Registry, Theme Resolver, Theme Runtime, Card Design System và các Component đang có.
+
+## II. NGUYÊN TẮC BẮT BUỘC
+
+### 1. Bảo toàn toàn bộ website
+
+- Không xóa, đổi tên hoặc làm mất các theme hiện tại.
+- Không đổi ID, route, Tab ID, dữ liệu, nội dung CV, nội dung công việc, thông tin doanh nghiệp hoặc nội dung các trang.
+- Không thay thế các bố cục thiết kế riêng bằng một mẫu Card chung.
+- Không làm mất các tương tác, animation, audio, popup, modal, dashboard, biểu đồ, timeline, bookshelf, thư viện hình ảnh, PDF hoặc các tính năng hiện hành.
+- Không thay đổi vị trí các thành phần nếu không thực sự cần thiết để sửa lỗi.
+- Không tạo Theme Engine thứ hai hoặc Card Engine thứ hai.
+- Không sửa dữ liệu chỉ để phù hợp với CSS mới.
+
+### 2. Phải duy trì một nguồn quản lý theme thống nhất
+
+Sử dụng Theme Registry hiện hành làm trung tâm.
+
+Phân biệt rõ:
+
+- Theme Structure: cấu trúc, bố cục, phân cấp, kích thước, khoảng cách.
+- Theme Appearance: màu sắc, chất liệu, bề mặt, đường viền, bóng đổ, texture, ánh sáng.
+- Theme Behavior: animation, transition, hover, active, focus, disabled.
+- Theme Customization: tùy chỉnh riêng của từng theme và trạng thái sáng/tối.
+
+Theme chỉ được quyền thay đổi diện mạo. Không được tự ý thay đổi cấu trúc hoặc phá vỡ bố cục từng trang.
+
+## III. GIAI ĐOẠN 1 — AUDIT SOURCE CODE HIỆN TẠI
+
+Trước khi chỉnh sửa, đọc các file sau và truy tìm đầy đủ các file liên quan:
+
+### Theme Engine
+
+- `src/config/ui/theme.types.ts`
+- `src/config/ui/themeRegistry.ts`
+- `src/config/ui/themeResolver.ts`
+- `src/config/ui/themeRuntime.ts`
+- `src/config/ui/themeEffects.ts`
+- `src/config/ui/themeValidation.ts`
+- `src/config/ui/themeDefaults.ts`
+- `src/config/ui/themeTokens.ts`
+- `src/config/ui/themeMigration.ts`
+- `src/config/ui/themePersistence.ts`
+- `src/config/ui/themeBootScript.ts`
+- `src/config/ui/themeMediaAssets.ts`
+- `src/context/ThemeContext.tsx`
+- `src/hooks/useTheme.ts`
+
+### Card Design System
+
+- `src/config/ui/cardSystemTokens.ts`
+- `src/config/ui/cardStyles.ts`
+- `src/components/ui/BentoCard.tsx`
+- `src/components/ui/CardGrid.tsx`
+- `src/styles/tokens.css`
+- `src/styles/cards.css`
+- `src/styles/bento-design-system.css`
+- `src/styles/container-system.css`
+- `src/styles/layout.css`
+- `src/styles/runtime-theme.css`
+- `src/styles/layers.css`
+
+### Theme Stylesheets
+
+Đọc tất cả file trong:
+
+`src/styles/themes/`
+
+### Theme Gallery và toàn bộ giao diện
+
+Đọc:
+
+- `src/components/views/InterfaceView.tsx`
+- `src/components/views/interface/ThemeGallery.tsx`
+- `src/components/views/interface/ThemePresetCard.tsx`
+- `src/components/layout/Header.tsx`
+- `src/components/layout/Footer.tsx`
+- `src/App.tsx`
+
+Tiếp tục rà soát tất cả View, Common Component, UI Component và các component con.
+
+### Yêu cầu audit
+
+Lập bản đồ:
+
+1. Danh sách tất cả Theme Family và Theme Preset hiện tại.
+2. Danh sách CSS file và preset ID tương ứng.
+3. Các biến CSS đang được khai báo ở nhiều nơi.
+4. Các selector có độ đặc hiệu quá cao, selector lồng nhau, selector phụ thuộc ID.
+5. Các component đang dùng màu, background, shadow, border hoặc blur viết cứng.
+6. Các trang chưa nhận đủ style từ theme.
+7. Các thành phần đang có style riêng cần được bảo tồn.
+8. Các thành phần bị style ghi đè hoặc có xung đột cascade.
+9. Những nơi đang sử dụng token cấu trúc như một token diện mạo và ngược lại.
+10. Khả năng chuyển đổi Sáng/Tối, lưu theme và khôi phục theme sau khi tải lại trang.
+
+Phân loại kết quả thành:
+
+- Đã chuẩn hóa.
+- Đã chuẩn hóa nhưng chưa được kiểm thử đầy đủ.
+- Chưa chuẩn hóa.
+- Có xung đột.
+- Có nguy cơ ảnh hưởng khi thêm theme mới.
+
+Không được xem một kiểm thử kiểm tra chuỗi CSS hoặc metadata là bằng chứng đầy đủ rằng giao diện thực tế đã được áp dụng đúng.
+
+## IV. GIAI ĐOẠN 2 — CHUẨN HÓA THEME DESIGN SYSTEM
+
+### 1. Kiến trúc mục tiêu
+
+Duy trì một Theme Engine duy nhất với cấu trúc:
+
+Theme Registry
+→ Theme Family
+→ Theme Preset
+→ Theme Runtime Tokens
+→ Theme Resolver
+→ Theme DOM Adapter
+→ Component Appearance
+
+Theme Registry là nơi quản lý định danh, family, preset, chế độ màu, counterpart, năng lực và token của theme.
+
+Theme CSS chỉ đảm nhiệm những hiệu ứng hoặc chi tiết vật liệu thực sự cần CSS chuyên biệt.
+
+Không để cùng một thuộc tính diện mạo có nhiều nguồn giá trị không được kiểm soát.
+
+### 2. Chuẩn hóa Semantic Design Tokens
+
+Xây dựng một tập token nhất quán để mọi component đọc từ một nguồn.
+
+**Color Tokens**
+
+- `--color-primary`
+- `--color-secondary`
+- `--color-accent`
+- `--color-focus-ring`
+- `--color-bg`
+- `--color-bg-soft`
+- `--text-primary`
+- `--text-heading`
+- `--text-secondary`
+- `--text-muted`
+- `--text-link`
+
+**Surface Tokens**
+
+- `--surface-primary-bg`
+- `--surface-primary-border`
+- `--surface-primary-shadow`
+- `--surface-secondary-bg`
+- `--surface-secondary-border`
+- `--surface-secondary-shadow`
+- `--surface-tertiary-bg`
+- `--surface-tertiary-border`
+- `--surface-tertiary-shadow`
+- `--surface-nested-bg`
+- `--surface-interactive-bg`
+- `--surface-interactive-hover`
+
+**Material Tokens**
+
+- `--material-base`
+- `--material-highlight`
+- `--material-shadow`
+- `--material-texture`
+- `--material-texture-opacity`
+- `--material-reflection`
+- `--material-border`
+- `--material-sheen`
+
+**Component Tokens**
+
+- `--bg-header`
+- `--bg-footer`
+- `--bg-card`
+- `--bg-subcard`
+- `--bg-input`
+- `--bg-popup`
+- `--bg-modal`
+- `--bg-button-primary`
+- `--border-card`
+- `--border-subcard`
+- `--border-input`
+- `--border-popup`
+
+Theme Runtime phải quản lý những token phù hợp với cơ chế hiện hành. Theme CSS chuyên biệt chỉ được phép bổ sung hiệu ứng vật liệu, không tùy tiện định nghĩa lại các thuộc tính cấu trúc toàn cục.
+
+Đối với theme đang sử dụng dedicated CSS, cần có cơ chế kiểm tra sự tương ứng giữa runtime tokens và các CSS variables thực tế.
+
+Không để validator tự động bổ sung baseline rồi báo PASS nếu CSS của theme chưa có dữ liệu tương ứng.
+
+### 3. Chuẩn hóa cấu trúc Card
+
+Giữ Card Design System hiện tại:
+
+- Level 1: Main Card.
+- Level 2: Section Card.
+- Level 3: Subcard.
+- Level 4: Mini Card / Element.
+
+Giữ các loại Card hiện có:
+
+- Hero.
+- Information.
+- Metric.
+- Media.
+- Timeline.
+- Interactive.
+- Nested.
+- Action.
+
+Giữ 5 chế độ Surface:
+
+- Solid.
+- Glass.
+- Gradient.
+- Transparent.
+- Nested.
+
+Giữ 3 cấp Elevation:
+
+- Flat.
+- Elevated.
+- Floating.
+
+Quy tắc:
+
+- Main Card là bề mặt cấp 1.
+- Section Card có độ nổi thấp hơn Main Card.
+- Subcard và Mini Card không được có bóng nổi mạnh hơn Section Card.
+- Material theme phải áp dụng nhất quán trên cả bốn cấp.
+- Không ép các trang có bố cục riêng thành một lưới Card giống nhau.
+
+Sử dụng token hiện hành trong `cardSystemTokens.ts` và `tokens.css`; chỉ điều chỉnh khi phát hiện thực sự có xung đột.
+
+## V. GIAI ĐOẠN 3 — ĐẶC BIỆT ƯU TIÊN HEADER, MAIN CARD VÀ FOOTER
+
+Đây là yêu cầu quan trọng nhất, phải thực hiện trên tất cả theme.
+
+### 1. Thiết lập một hợp đồng thị giác chung
+
+Header, Main Card và Footer phải được xem là ba bề mặt chính cùng cấp độ thị giác.
+
+Định danh rõ:
+
+- Header: `#app-header`
+- Main Card: xác định đúng bề mặt cấp 1 thực tế của từng View.
+- Footer: `#app-footer`
+
+Sử dụng metadata thống nhất, ví dụ:
+
+- `data-shell-surface="header"`
+- `data-shell-surface="main"`
+- `data-shell-surface="footer"`
+- `data-card-level="1"`
+- `data-card-elevation="floating"`
+
+Đối với Main Card, không được mặc định `#global-content-viewport` là Main Card nếu nó chỉ là khung chứa layout trong suốt. Phải tìm đúng bề mặt Card cấp 1 đang hiển thị trên từng trang.
+
+Nếu các trang sử dụng Main Card khác nhau, hãy tạo một hợp đồng metadata chung để nhận diện chúng. Không phụ thuộc vào danh sách ID cố định ngày càng dài.
+
+Không tạo thêm một lớp Main Card mới nếu trang đã có Main Card thực tế.
+
+### 2. Một nguồn shadow duy nhất
+
+Tạo một nhóm token shell dùng chung:
+
+- `--shell-surface-bg`
+- `--shell-surface-border`
+- `--shell-surface-border-width`
+- `--shell-surface-shadow`
+- `--shell-surface-shadow-hover`
+- `--shell-surface-radius`
+- `--shell-surface-transition`
+
+Bắt buộc cả Header, Main Card và Footer đọc cùng token.
+
+Quy tắc quan trọng:
+
+`box-shadow: var(--shell-surface-shadow);`
+
+Cả ba vùng phải sử dụng cùng công thức bóng đổ trong cùng một theme.
+
+Không để Header dùng một shadow token, Main Card dùng token thứ hai, Footer dùng token thứ ba mà không có cơ chế ánh xạ về cùng một giá trị.
+
+Không dùng `filter: drop-shadow()` riêng cho một vùng để tạo cảm giác nổi mạnh hơn các vùng còn lại.
+
+Không thêm transform, translateY hoặc hover lift cho riêng một trong ba vùng khi nó làm thay đổi cảm nhận về độ cao.
+
+Khi bật hover, chỉ thay đổi độ nổi một cách nhất quán và có kiểm soát; không làm một vùng nổi mạnh hơn hẳn hai vùng còn lại.
+
+### 3. Đồng bộ kích thước và căn chỉnh ngang
+
+Dùng một biến bề ngang chuẩn, ưu tiên tái sử dụng:
+
+`--main-card-target-w`
+
+Đảm bảo:
+
+- Header nằm đúng trục giữa với Main Card.
+- Main Card nằm đúng trục giữa với Header và Footer.
+- Footer nằm đúng trục giữa với Header và Main Card.
+- Cùng giới hạn chiều rộng theo viewport và cùng nguyên tắc responsive.
+- Không để Header hoặc Footer rộng hơn đáng kể so với Main Card.
+- Không để Main Card bị co lại khác biệt giữa các theme do padding, border hoặc box-sizing.
+
+Dùng `box-sizing: border-box`.
+
+Kiểm tra Desktop, Laptop, Tablet và Mobile.
+
+Chiều cao có thể khác nhau theo chức năng. Yêu cầu là độ nổi, độ đậm bóng đổ, đường viền, bề mặt, căn chỉnh và cảm nhận thị giác phải cân bằng.
+
+### 4. Xử lý đúng khi ghim Header/Footer
+
+Giữ nguyên chức năng pin/unpin hiện có.
+
+Khi Header hoặc Footer thu gọn:
+
+- Không làm bóng đổ biến mất bất thường.
+- Không tạo một dải shadow quá đậm hoặc bị cắt.
+- Không để Header và Footer có độ nổi khác nhau.
+- Không che Main Card.
+- Không tạo layout shift hoặc nhảy kích thước ngoài chủ đích.
+
+### 5. Tránh bóng đổ kép
+
+`#global-content-viewport` là khung layout; chỉ áp dụng shadow nếu nó thực sự là bề mặt Main Card.
+
+Nếu một Main Card nằm bên trong viewport đã có bề mặt riêng thì không được áp dụng đồng thời hai shadow cấp 1.
+
+Mỗi trang chỉ được có đúng một bề mặt chính tương ứng với Main Card cấp 1.
+
+### 6. Kiểm thử trực quan bắt buộc
+
+Kiểm tra từng theme ở trạng thái:
+
+- Bình thường.
+- Hover.
+- Focus.
+- Đổi theme.
+- Header/Footer pinned.
+- Sáng.
+- Tối.
+
+So sánh computed style của ba vùng:
+
+- `box-shadow`
+- `border`
+- `border-width`
+- `background`
+- `filter`
+- `backdrop-filter`
+- `border-radius`
+- `width`
+- `max-width`
+- Vị trí tâm theo trục ngang.
+
+Nếu có thể dùng browser automation sẵn có, hãy tạo kiểm thử computed-style. Nếu môi trường không có browser automation, tạo checklist kiểm thử thủ công có ảnh chụp đối chiếu, không được tuyên bố đã kiểm chứng trực quan khi chưa thực hiện.
+
+## VI. GIAI ĐOẠN 4 — ÁP DỤNG TẤT CẢ THEME HIỆN CÓ CHO TOÀN BỘ THÀNH PHẦN
+
+Không chỉ thay màu nền Card. Phải rà soát và bảo đảm mỗi theme có khả năng điều khiển nhất quán các nhóm thành phần sau:
+
+### A. Website Shell
+
+- Website background.
+- Ambient background.
+- Wallpaper overlay.
+- Header.
+- Header navigation.
+- Header menu.
+- Main Card.
+- Footer.
+- Footer navigation.
+- Utility buttons.
+
+### B. Card System
+
+- Main Card.
+- Hero Card.
+- Section Card.
+- Information Card.
+- Metric Card.
+- Media Card.
+- Timeline Card.
+- Interactive Card.
+- Nested Card.
+- Mini Card.
+- Expandable Card.
+- Flipped Card.
+- Bento Card.
+- Project Card.
+- Service Card.
+- Experience Card.
+- Education Card.
+- Contact Card.
+- System Card.
+
+### C. Navigation và Controls
+
+- Tab.
+- Box Tab.
+- Navigation Pill.
+- Active Navigation.
+- Menu.
+- Dropdown.
+- Segmented Control.
+- Button.
+- Icon Button.
+- Floating Action Button.
+- Carousel Controls.
+- Pagination.
+- Toggle.
+- Switch.
+
+### D. Form và Input
+
+- Input.
+- Textarea.
+- Select.
+- Date Picker.
+- Checkbox.
+- Radio.
+- Search.
+- Form Container.
+- Validation Message.
+- Disabled State.
+- Focus State.
+
+### E. Popup và Overlay
+
+- Modal.
+- Dialog.
+- Popover.
+- Tooltip.
+- Context Menu.
+- Dropdown Popup.
+- Notification.
+- Toast.
+- Confirm Dialog.
+- Loading Overlay.
+- Skeleton.
+- Error State.
+- Empty State.
+
+### F. Các thành phần nội dung
+
+- Typography.
+- Heading.
+- Body.
+- Caption.
+- Badge.
+- Tag.
+- Chip.
+- Divider.
+- Progress Bar.
+- Progress Ring.
+- Chart.
+- Table.
+- Timeline.
+- Accordion.
+- Video Player.
+- Image Gallery.
+- Audio Control.
+- Slider.
+- Scrollbar.
+
+### G. Các thành phần riêng theo trang
+
+Rà soát tất cả Views hiện có, tối thiểu:
+
+- Home.
+- About.
+- Letter.
+- Education.
+- Skills.
+- Services.
+- Experience.
+- Projects.
+- Project Detail.
+- Interview.
+- Horoscope.
+- Memories.
+- Systems.
+- Interface.
+- Contact.
+- AI Assistant.
+- PDF.
+- Wallpaper.
+
+Với các trang đặc thù như Bookshelf, Horoscope, Timeline, Project Detail, Diagram, PDF, Spatial Layout và Media Gallery: giữ nguyên thiết kế riêng, chỉ chuẩn hóa chất liệu, màu sắc, độ nổi, viền và trạng thái tương tác.
+
+### Quy tắc
+
+Mọi component phải lấy diện mạo từ semantic tokens và metadata.
+
+Không tiếp tục tạo thêm hàng loạt selector dạng:
+
+`html[data-card-style="..."] #specific-id:not(...):not(...):hover`
+
+Chỉ giữ ngoại lệ khi thực sự cần thiết và phải ghi rõ lý do.
+
+Không dùng một màu nền cố định cho tất cả theme.
+
+Không để các thành phần như input, popup, modal, tab hoặc button giữ màu của theme trước sau khi đổi theme.
+
+Giữ nguyên các màu thương hiệu, màu cảnh báo, trạng thái thành công, lỗi và thông tin của nội dung khi chúng mang ý nghĩa chức năng. Không để material theme làm mất tín hiệu trạng thái.
+
+## VII. GIAI ĐOẠN 5 — THÊM 4 NHÓM GIAO DIỆN CHẤT LIỆU MỚI
+
+Bổ sung 4 Theme Family mới vào hệ thống giao diện hiện có.
+
+Mỗi family gồm hai preset: Light và Dark.
+
+Tổng cộng thêm 8 preset.
+
+### 1. GỐM SỨ — PORCELAIN CERAMIC
+
+Family ID:
+
+`porcelain-ceramic`
+
+Preset:
+
+- `porcelain-ceramic-light`
+- `porcelain-ceramic-dark`
+
+Đặc trưng chất liệu:
+
+**Light:**
+
+- Trắng sứ ngà.
+- Men ngọc.
+- Kem sữa.
+- Ánh men bóng nhẹ.
+- Viền sứ sáng tinh tế.
+- Nền có chiều sâu và sạch sẽ.
+
+**Dark:**
+
+- Sứ men xanh đậm.
+- Men đen bóng.
+- Xanh ngọc trầm.
+- Viền phản quang nhẹ.
+- Ánh sáng tập trung ở cạnh và góc.
+
+Hiệu ứng:
+
+- Glossy ceramic glaze.
+- Subtle porcelain reflection.
+- Soft ceramic highlights.
+- Micro speckle hoặc crackle texture rất nhẹ.
+- Bề mặt mịn, có độ bóng như men sứ thật.
+
+Không biến giao diện thành Glassmorphism. Không sử dụng blur kính để giả lập men sứ.
+
+### 2. KIM LOẠI — BRUSHED METAL
+
+Family ID:
+
+`brushed-metal`
+
+Preset:
+
+- `brushed-metal-light`
+- `brushed-metal-dark`
+
+Đặc trưng chất liệu:
+
+**Light:**
+
+- Brushed Aluminum.
+- Champagne Silver.
+- Titanium Silver.
+- Platinum Gray.
+
+**Dark:**
+
+- Gunmetal.
+- Dark Titanium.
+- Graphite.
+- Black Chrome.
+
+Hiệu ứng:
+
+- Brushed Metal Grain.
+- Directional Hairline Texture.
+- Metallic Edge Highlight.
+- Specular Reflection.
+- Subtle Anisotropic Shine.
+- Controlled Metallic Gradient.
+
+Bề mặt phải có cảm giác kim loại thật, không phải chỉ đổi background thành màu xám.
+
+Không sử dụng phản chiếu quá sáng gây mất chữ. Không tạo gương phản chiếu quá mức.
+
+### 3. VẢI NHUNG — VELVET FABRIC
+
+Family ID:
+
+`velvet-fabric`
+
+Preset:
+
+- `velvet-fabric-light`
+- `velvet-fabric-dark`
+
+Đặc trưng chất liệu:
+
+**Light:**
+
+- Champagne Velvet.
+- Rose Beige.
+- Dusty Pink.
+- Warm Cream.
+
+**Dark:**
+
+- Burgundy Velvet.
+- Emerald Velvet.
+- Midnight Blue.
+- Royal Purple.
+
+Hiệu ứng:
+
+- Velvet Pile Texture.
+- Soft Directional Sheen.
+- Micro Fabric Grain.
+- Diffuse Light.
+- Deep Soft Shadow.
+- Rich Color Depth.
+
+Bề mặt phải có cảm giác nhung, mềm, sâu, sang trọng.
+
+Ánh sáng thay đổi nhẹ theo hướng, nhưng không làm chữ bị chìm.
+
+Không sử dụng backdrop blur để giả lập vải.
+
+### 4. ĐÁ CẨM THẠCH — MARBLE STONE
+
+Family ID:
+
+`marble-stone`
+
+Preset:
+
+- `marble-stone-light`
+- `marble-stone-dark`
+
+Đặc trưng chất liệu:
+
+**Light:**
+
+- Carrara White.
+- Calacatta.
+- Ivory Marble.
+- Soft Gray Veins.
+
+**Dark:**
+
+- Nero Marquina.
+- Black Marble.
+- Deep Graphite Stone.
+- Subtle Gold/White Veins.
+
+Hiệu ứng:
+
+- Natural Marble Veins.
+- Mineral Layering.
+- Stone Grain.
+- Polished Stone Reflection.
+- Subtle Surface Depth.
+- Natural Vein Direction.
+
+Vân đá phải tự nhiên, thanh lịch, có kiểm soát.
+
+Không làm vân đá quá đậm hoặc dày đặc trên vùng nội dung dài.
+
+### 5. Cách triển khai texture
+
+Ưu tiên:
+
+- CSS gradients.
+- Layered background.
+- Pseudo-elements.
+- Repeating gradients.
+- Local SVG texture.
+- Local optimized assets nếu thực sự cần.
+
+Không phụ thuộc vào ảnh texture từ URL bên ngoài.
+
+Không tải ảnh texture độ phân giải lớn cho từng Card.
+
+Texture phải được tạo theo hướng dùng lại, nhẹ, tối ưu GPU và không ảnh hưởng hiệu năng scroll.
+
+Các lớp texture phải hỗ trợ `pointer-events: none`, không che nội dung, button, input hoặc chức năng tương tác.
+
+Với thiết bị cấu hình thấp hoặc `prefers-reduced-motion`, giảm hoặc tắt animation không thiết yếu.
+
+## VIII. GIAI ĐOẠN 6 — TÍCH HỢP 4 THEME MỚI VÀO THEME ENGINE
+
+Không chỉ tạo CSS.
+
+Phải cập nhật đầy đủ các lớp TypeScript và cấu hình liên quan:
+
+1. `theme.types.ts`
+2. `themeRegistry.ts`
+3. `themeEffects.ts`
+4. `themeResolver.ts`
+5. `themeRuntime.ts` nếu cần.
+6. `themeValidation.ts`
+7. `themeMigration.ts`
+8. `themeDefaults.ts`
+9. `themeTokens.ts`
+10. `themeMediaAssets.ts` nếu dùng asset.
+11. `themePersistence.ts` nếu có dữ liệu phải mở rộng.
+12. `themeBootScript.ts` nếu có định danh cần đồng bộ.
+13. `InterfaceView.tsx`
+14. `ThemeGallery.tsx`
+15. `ThemePresetCard.tsx`
+16. `src/index.css` để import stylesheet.
+17. Các CSS theme mới trong `src/styles/themes/`.
+
+Mở rộng đúng các Type Union hiện hành:
+
+- `ThemeEffectId`
+- `ActiveThemeFamilyId`
+- `BuiltInActiveCardStyleMode`
+- Các loại ID hoặc media asset có liên quan.
+
+Không sử dụng ép kiểu `as any` để né lỗi TypeScript.
+
+### Mỗi preset phải khai báo đầy đủ
+
+- ID.
+- Family ID.
+- Tên tiếng Việt.
+- Tên tiếng Anh.
+- Four-word name.
+- Light/Dark mechanism.
+- Counterpart mode.
+- Effect ID.
+- Card class.
+- Default Card effect.
+- Default wallpaper hoặc fallback background.
+- Card spec.
+- Visual meta.
+- Swatches.
+- Theme capabilities.
+- Runtime semantic tokens.
+- Preview style.
+- Theme Gallery metadata.
+
+Đối với material theme, dùng `surfaceKind: 'crafted'` nếu phù hợp với quy tắc hiện có.
+
+Không bật blur/glass capability khi theme không thực sự là kính.
+
+Có thể bật texture và shadow tùy theo chất liệu; animation phải nhẹ và không liên tục gây rối mắt.
+
+Nếu CSS texture riêng vẫn cần thiết, giữ dedicated stylesheet nhưng phải đồng bộ các token với Theme Registry và có kiểm thử phát hiện sai lệch.
+
+### Theme Gallery
+
+Các nhóm mới phải tự động xuất hiện trong trang Cấu hình Giao diện.
+
+Mỗi nhóm phải có:
+
+- Tên Việt/Anh.
+- Mô tả.
+- Icon phù hợp.
+- Swatches.
+- Hai preset Sáng/Tối.
+- Preview.
+- Nút áp dụng.
+- Trạng thái đang sử dụng.
+- Chuyển đổi Light/Dark.
+- Hiển thị đầy đủ trên Desktop, Tablet và Mobile.
+
+Giữ nguyên thiết kế Theme Gallery hiện tại.
+
+Không tạo một trang quản lý theme thứ hai.
+
+## IX. GIAI ĐOẠN 7 — ĐỒNG BỘ CHUYỂN THEME TRÊN TOÀN WEBSITE
+
+Khi chuyển bất kỳ theme nào:
+
+- Tất cả thành phần phải cập nhật ngay.
+- Không còn màu hoặc shadow của theme cũ.
+- Không flash trắng hoặc nháy giao diện.
+- Không xảy ra layout shift.
+- Không đổi kích thước Card ngoài chủ đích.
+- Không làm mất dữ liệu tùy chỉnh.
+- Không reset các cài đặt khác không liên quan.
+- Không làm sai chế độ Light/Dark.
+- Theme đang dùng phải khôi phục chính xác sau khi F5.
+
+Kiểm tra lần lượt toàn bộ 23 preset.
+
+Kiểm tra chuyển đổi từ một theme sang một theme hoàn toàn khác về chất liệu, ví dụ:
+
+- Liquid Glass → Kim Loại.
+- Kim Loại → Vải Nhung.
+- Vải Nhung → Đá Cẩm Thạch.
+- Đá Cẩm Thạch → Gốm Sứ.
+- Gốm Sứ → Neumorphism.
+- Neumorphism → Mica Fluent.
+- Mica Fluent → Deep Ocean.
+
+Đảm bảo không bị tồn dư texture, blur, gradient, border hoặc shadow của theme trước.
+
+## X. GIAI ĐOẠN 8 — RESPONSIVE VÀ ACCESSIBILITY
+
+Kiểm tra:
+
+- Desktop ≥ 1200px.
+- Laptop.
+- Tablet 768–1199px.
+- Mobile < 768px.
+
+Không tự ý áp dụng một Grid chung cho tất cả trang. Giữ đúng layout riêng của từng View.
+
+Đảm bảo:
+
+- Không tràn ngang.
+- Không mất nội dung.
+- Không che modal/popup.
+- Không cắt texture ở các góc Card.
+- Không làm mất focus-visible.
+- Button có trạng thái hover, active, disabled rõ ràng.
+- Text và icon đủ tương phản.
+- Không sử dụng màu chỉ làm tín hiệu duy nhất cho trạng thái.
+
+Kiểm tra WCAG AA:
+
+- Text thông thường: contrast tối thiểu 4.5:1.
+- Text lớn: contrast tối thiểu 3:1.
+
+Kiểm thử contrast trên màu bề mặt thực tế sau khi đã áp dụng texture và transparency, không chỉ dựa trên màu nền mẫu trong Registry.
+
+## XI. GIAI ĐOẠN 9 — KIỂM THỬ VÀ KHẮC PHỤC
+
+### 1. Sửa cấu hình kiểm thử hiện tại
+
+Kiểm tra `package.json`.
+
+Hiện tại lệnh test sử dụng `node --test` trực tiếp trên file TypeScript, gây lỗi `ERR_UNKNOWN_FILE_EXTENSION` khi chạy trên Node hiện tại.
+
+Sử dụng `tsx` đã có trong devDependencies để chạy test đúng cách. Ví dụ:
+
+`"test": "tsx --test src/utils/*.test.ts src/config/ui/*.test.ts src/server/*.test.ts"`
+
+Không được bỏ các test hiện có chỉ để làm cho lệnh test chạy thành công.
+
+### 2. Cập nhật tất cả kiểm thử đang hard-code số lượng theme
+
+Sau khi bổ sung:
+
+- 23 active theme presets.
+- 11 theme families.
+- 8 preset mới.
+- 4 family mới.
+
+Kiểm tra và cập nhật các file:
+
+- `src/config/ui/themeRegistry.test.ts`
+- `src/config/ui/cardSystem.test.ts`
+- `src/utils/coreDesignHelpers.test.ts`
+- Các test và validation khác có số lượng theme cố định.
+
+Với `ALL_THEME_STYLE_MODES`, ưu tiên tính số lượng từ active IDs và legacy IDs thay vì viết số cố định ở nhiều nơi. Nếu legacy hiện giữ nguyên 5 ID, tổng dự kiến là 28 mode.
+
+Không xóa test hoặc giảm điều kiện kiểm tra để đạt PASS giả.
+
+### 3. Registry Tests
+
+Phải có kiểm thử:
+
+- Đủ 23 preset.
+- Đủ 11 family.
+- ID không trùng.
+- Không có preset thiếu counterpart.
+- Counterpart cùng Family.
+- Light/Dark đúng cơ chế.
+- Theme Gallery nhận được tất cả preset.
+- Migration không làm hỏng theme cũ.
+- Persistence không mất tùy chỉnh.
+- Runtime Resolver hoạt động với mọi preset.
+- Capability blur được kiểm soát chính xác.
+- Không tồn dư token runtime sau khi đổi theme.
+- CSS selector coverage đủ cho toàn bộ preset.
+
+### 4. Component Coverage Tests
+
+Có ma trận kiểm thử áp dụng theme cho:
+
+- Header.
+- Main Card.
+- Footer.
+- Section Card.
+- Subcard.
+- Mini Card.
+- Navigation.
+- Tab.
+- Button.
+- Input.
+- Select.
+- Modal.
+- Popup.
+- Tooltip.
+- Notification.
+- Table.
+- Chart.
+- Media.
+- Timeline.
+- Loading/Skeleton.
+
+Không chỉ kiểm tra component có chứa `data-card-level=`. Phải kiểm tra đúng giá trị metadata và đúng vị trí DOM cần được áp dụng.
+
+### 5. Shell Visual Parity Tests
+
+Bổ sung test để xác nhận:
+
+- Header, Main Card và Footer căn đúng trục ngang.
+- Cùng token shadow.
+- Cùng border thickness.
+- Cùng quy tắc surface.
+- Không có shadow kép.
+- Không có theme nào khiến một trong ba vùng nổi bật quá mức.
+- Responsive không phá vỡ căn chỉnh.
+
+Kiểm thử computed style khi có browser automation. Nếu chưa có công cụ phù hợp, xuất checklist kiểm thử và ảnh chụp thực tế.
+
+### 6. Chạy đầy đủ
+
+- `npm test`
+- `npm run typecheck`
+- `npm run build`
+
+Khắc phục lỗi thực tế phát sinh.
+
+Không báo PASS nếu chỉ chạy thành công một phần.
+
+Không sửa bằng cách xóa tính năng hoặc nới lỏng kiểm thử.
+
+## XII. GIAI ĐOẠN 10 — TỐI ƯU HIỆU NĂNG VÀ CSS
+
+Rà soát:
+
+- CSS selector quá dài.
+- CSS trùng lặp.
+- `!important` không cần thiết.
+- Inline background viết cứng.
+- Inline shadow không cần thiết.
+- Animation gây repaint/reflow.
+- Texture sử dụng nhiều layer.
+- Backdrop filter gây tải GPU.
+- Theme switching gây layout shift.
+- CSS import bị lặp.
+- CSS variable không được sử dụng.
+
+Ưu tiên metadata và semantic tokens.
+
+Không xóa ngoại lệ CSS của các trang đặc thù khi chưa hiểu mục đích của nó.
+
+Không ép tất cả component dùng cùng một background.
+
+Không áp dụng blur cho các theme vật liệu không phải kính.
+
+## XIII. KẾT QUẢ BẮT BUỘC
+
+Sau khi hoàn thành, xuất báo cáo gồm:
+
+### A. Theme Engine
+
+- Kiến trúc đã chỉnh sửa.
+- Số lượng preset cũ được bảo toàn.
+- Số lượng preset mới.
+- Số lượng family.
+- Cơ chế Light/Dark.
+- Cơ chế lưu/khôi phục theme.
+
+### B. Theme Component Coverage
+
+Bảng đánh dấu việc áp dụng thành công cho từng nhóm component.
+
+Không ghi hoàn thành nếu chưa kiểm tra.
+
+### C. Shell Parity
+
+Báo cáo riêng về Header – Main Card – Footer:
+
+- Căn chỉnh ngang.
+- Chiều rộng.
+- Border.
+- Background.
+- Shadow.
+- Hover.
+- Pinned state.
+- Responsive.
+- Ảnh đối chiếu nếu có.
+
+### D. Bốn giao diện mới
+
+Có ảnh preview và xác nhận hoạt động:
+
+- Gốm Sứ Sáng/Tối.
+- Kim Loại Sáng/Tối.
+- Vải Nhung Sáng/Tối.
+- Đá Cẩm Thạch Sáng/Tối.
+
+### E. Kiểm thử
+
+Báo cáo:
+
+- Test passed.
+- Test failed.
+- Typecheck.
+- Build.
+- Lỗi còn tồn tại.
+- Những điểm chưa thể kiểm chứng.
+
+### F. Danh sách file đã thay đổi
+
+Liệt kê các file mới và file sửa đổi, lý do thay đổi và ảnh hưởng của chúng.
+
+## XIV. ĐIỀU KIỆN HOÀN THÀNH
+
+Chỉ được xem là hoàn thành khi:
+
+1. 15 preset cũ vẫn hoạt động.
+2. Có thêm 8 preset mới thuộc 4 nhóm chất liệu.
+3. Tổng cộng 23 preset thuộc 11 nhóm.
+4. Các preset mới xuất hiện trong Theme Gallery.
+5. Tất cả component chính có khả năng nhận diện và áp dụng token của theme.
+6. Chuyển đổi Light/Dark và lưu trạng thái hoạt động chính xác.
+7. Header – Main Card – Footer có cùng cấp độ thị giác, sử dụng cùng một token bóng đổ và căn chỉnh bề ngang đúng.
+8. Không ảnh hưởng dữ liệu, chức năng và bố cục riêng của các trang.
+9. Các kiểm thử, typecheck và build chạy thành công hoặc nêu chính xác lỗi không thể xử lý.
+10. Không còn lỗi CSS nghiêm trọng hoặc theme cũ để lại style sau khi chuyển giao diện.
+
+**Hãy thực hiện theo từng giai đoạn, kiểm tra kết quả sau mỗi giai đoạn rồi tiếp tục. Không chỉ viết kế hoạch hoặc đưa ví dụ. Hãy sửa trực tiếp source code hiện tại, giữ nguyên toàn bộ tính năng và dữ liệu, sau đó chạy kiểm thử và báo cáo kết quả thực tế.**

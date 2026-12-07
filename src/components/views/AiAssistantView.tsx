@@ -58,17 +58,6 @@ export interface AiAssistantViewProps {
   onShowNotification?: (msg: string) => void;
 }
 
-const DID_AGENT_SCRIPT_URL = 'https://agent.d-id.com/v2/index.js';
-const DID_AGENT_ID = 'v2_agt_1tkm8qYc';
-const DID_CLIENT_KEY = 'ck_aNohELomFnIRmYfOmUR4u';
-const DID_SHARE_URL =
-  'https://studio.d-id.com/agents/share?id=v2_agt_1tkm8qYc&utm_source=copy&key=WjI5dloyeGxMVzloZFhSb01ud3hNRGMzTkRnMk5qUTNPVGt4T1RZeU16QTJOVFk2UkVkNldUaDFXR3R3VEUxTGVWTlpObkp5VUU1UQ==';
-
-interface DidAgentModule {
-  init: (config: Record<string, unknown>) => Promise<{ destroy?: () => void }> | { destroy?: () => void };
-  getAuth?: (opts: { clientKey: string }) => unknown;
-}
-
 export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
   onShowNotification,
 }) => {
@@ -76,11 +65,8 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
   const isEn = language === 'en';
   const { isDark } = useTheme();
 
-  // Chế độ hiển thị trong khung trò chuyện: 'trinhan' (Hỏi đáp Trí Nhân), 'talk' (Talk AI · Voice-reactive dot loader #084) hoặc 'did' (Nhúng trực tiếp D-ID AI Agent)
-  const [chatViewMode, setChatViewMode] = useState<'did' | 'trinhan' | 'talk'>('trinhan');
-  const [didStatus, setDidStatus] = useState<'loading' | 'ready' | 'error'>('loading');
-  const [didErrorMsg, setDidErrorMsg] = useState<string>('');
-  const [didMountNonce, setDidMountNonce] = useState<number>(0);
+  // Chế độ hiển thị trong khung trò chuyện: 'trinhan' (Hỏi đáp Trí Nhân) hoặc 'talk' (Talk AI · Voice-reactive dot loader #084)
+  const [chatViewMode, setChatViewMode] = useState<'trinhan' | 'talk'>('trinhan');
 
   const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
   const [inputValue, setInputValue] = useState('');
@@ -108,8 +94,6 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
   const dropTopOverlayRef = useRef<HTMLDivElement>(null);
   const chatCardRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const didEmbedHostRef = useRef<HTMLDivElement>(null);
-  const didInstanceRef = useRef<{ destroy?: () => void } | null>(null);
   const [chatControlHeight, setChatControlHeight] = useState<number>(44);
   const [copiedMessageId, setCopiedMessageId] = useState<string | null>(null);
 
@@ -156,94 +140,6 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
     showToast(isEn ? 'Started a new conversation' : 'Đã làm mới cuộc trò chuyện với Trí Nhân');
   };
 
-  // Nhúng trực tiếp D-ID Agent SDK v2 vào khung #did-agent-embed-container bên trong khung trò chuyện
-  useEffect(() => {
-    if (chatViewMode !== 'did') {
-      if (didInstanceRef.current?.destroy) {
-        try {
-          didInstanceRef.current.destroy();
-        } catch {
-          // ignore cleanup errors
-        }
-        didInstanceRef.current = null;
-      }
-      return;
-    }
-
-    let cancelled = false;
-    const hostEl = didEmbedHostRef.current;
-    if (!hostEl) return;
-
-    setDidStatus('loading');
-    setDidErrorMsg('');
-
-    const mountDidAgent = async () => {
-      try {
-        // Nạp module D-ID SDK v2 qua dynamic import runtime để tái khởi tạo sạch sẽ mỗi lần quay lại trang
-        const importer = new Function('u', 'return import(u)') as (u: string) => Promise<DidAgentModule>;
-        const mod = await importer(DID_AGENT_SCRIPT_URL);
-        if (cancelled || !didEmbedHostRef.current) return;
-
-        if (!mod || typeof mod.init !== 'function') {
-          throw new Error('Không tìm thấy hàm khởi tạo D-ID Agent.');
-        }
-
-        const authConfig =
-          typeof mod.getAuth === 'function'
-            ? mod.getAuth({ clientKey: DID_CLIENT_KEY })
-            : { type: 'key', clientKey: DID_CLIENT_KEY };
-
-        const instance = await mod.init({
-          mode: 'full',
-          targetElement: didEmbedHostRef.current,
-          auth: authConfig,
-          agentId: DID_AGENT_ID,
-          name: 'did-agent',
-          monitor: true,
-          lightMode: false,
-          orientation: 'horizontal',
-          position: 'right',
-          openMode: 'expanded',
-          onError: (err: unknown) => {
-            if (cancelled) return;
-            const detail = err instanceof Error ? err.message : String(err || '');
-            setDidErrorMsg(detail);
-            setDidStatus('error');
-          },
-        });
-
-        if (cancelled) {
-          instance?.destroy?.();
-          return;
-        }
-
-        didInstanceRef.current = instance || null;
-        setDidStatus('ready');
-      } catch (err) {
-        if (cancelled) return;
-        const msg = err instanceof Error ? err.message : 'Không thể kết nối máy chủ D-ID Agent.';
-        setDidErrorMsg(msg);
-        setDidStatus('error');
-      }
-    };
-
-    mountDidAgent();
-
-    return () => {
-      cancelled = true;
-      if (didInstanceRef.current?.destroy) {
-        try {
-          didInstanceRef.current.destroy();
-        } catch {
-          // ignore cleanup errors
-        }
-        didInstanceRef.current = null;
-      }
-      if (hostEl) {
-        hostEl.innerHTML = '';
-      }
-    };
-  }, [chatViewMode, didMountNonce]);
 
   // Measure rendered height of #ai-assistant-droptop-menu-btn so input & submit match it across all viewports
   useEffect(() => {
@@ -513,7 +409,13 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
         <div
           id="ai-assistant-main-card"
           data-main-card="true"
+          data-shell-surface="main"
           data-floating-surface="main"
+          data-card-level="1"
+          data-card-type="hero"
+          data-card-surface="glass"
+          data-card-elevation="floating"
+          data-card-interaction="static"
           data-element-name="Thẻ chính Trang Trợ lý AI"
           data-element-type="card"
           data-element-page="ai-assistant"
@@ -522,17 +424,23 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
         >
           <div
             id="ai-assistant-main-scroll-viewport"
-            className="main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col items-stretch justify-start gap-2.5 sm:gap-[15px] overflow-y-auto lg:overflow-hidden overflow-x-hidden no-scrollbar box-border"
+            className="main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col lg:flex-row items-stretch justify-start gap-2.5 sm:gap-[15px] overflow-y-auto lg:overflow-hidden overflow-x-hidden no-scrollbar box-border"
           >
-            {/* BANNER TRANG AI TRÍ NHÂN (Đồng bộ chuẩn Banner Dịch vụ) */}
+            {/* BANNER TRANG AI TRÍ NHÂN — BANNER DỌC BÊN TRÁI TRÊN DESKTOP */}
             <section
               id="ai-assistant-hero-banner"
               data-element-name="Banner card Trợ lý AI"
               data-element-type="banner-card"
               data-element-page="ai-assistant"
               data-section-card="true"
-              className="banner-card hero-banner group w-full max-w-full min-h-[140px] h-auto lg:h-[164px] lg:min-h-[164px] lg:max-h-[164px] mx-0 rounded-[var(--radius-banner,14px)] overflow-visible relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 p-[var(--space-card-padding,16px)] z-30 transition-all duration-300 box-border"
-              style={{ padding: 'var(--space-card-padding, 16px)', width: '100%', maxWidth: '100%', borderRadius: 'var(--radius-banner, 14px)', boxSizing: 'border-box' }}
+              data-card-level="2"
+              data-card-type="hero"
+              data-card-surface="glass"
+              data-card-elevation="elevated"
+              data-card-interaction="static"
+              data-banner-orientation="vertical-left"
+              className="banner-card hero-banner group w-full lg:w-[235px] xl:w-[255px] lg:min-w-[235px] xl:min-w-[255px] lg:max-w-[235px] xl:max-w-[255px] min-h-[150px] h-auto lg:h-full lg:min-h-full lg:max-h-full mx-0 rounded-[var(--radius-banner,14px)] overflow-hidden relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-3 lg:gap-4 p-[var(--space-card-padding,16px)] z-30 transition-all duration-300 box-border"
+              style={{ padding: 'var(--space-card-padding, 16px)', borderRadius: 'var(--radius-banner, 14px)', boxSizing: 'border-box' }}
             >
               <div className="project-detail-banner-media absolute inset-0 z-0 rounded-[inherit] overflow-hidden pointer-events-none">
                 <VideoBanner
@@ -543,14 +451,14 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
               </div>
               <div className="project-detail-banner-scrim absolute inset-0 pointer-events-none rounded-[inherit] z-0" />
 
-              <div className="banner-header-row relative z-10 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4 w-full min-w-0">
+              <div className="banner-header-row relative z-10 flex flex-col items-start justify-start gap-2.5 w-full min-w-0">
                 <div
-                  className="card-header-sync flex items-center gap-2 min-w-0"
+                  className="card-header-sync flex items-start gap-2 w-full min-w-0"
                   style={{ color: 'var(--text-link, var(--color-primary))' }}
                 >
-                  <WebIcon name="bot" className="w-[22px] h-[22px] shrink-0" />
+                  <WebIcon name="bot" className="w-[22px] h-[22px] shrink-0 mt-0.5" />
                   <h1
-                    className="typo-h3 card-title-synced font-bold font-play not-italic tracking-tight truncate m-0"
+                    className="typo-h3 card-title-synced font-bold font-play not-italic tracking-tight whitespace-normal break-words leading-snug m-0"
                     data-card-title="true"
                     style={{ fontWeight: 700, textTransform: 'none', fontStyle: 'normal', transform: 'none' }}
                   >
@@ -558,7 +466,7 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
                   </h1>
                 </div>
                 <p
-                  className="banner-quote typo-h3 font-handwriting font-quote not-italic font-semibold select-none text-left sm:text-right sm:ml-auto whitespace-normal break-words overflow-visible max-w-full sm:max-w-[65%] m-0"
+                  className="banner-quote typo-h3 font-handwriting font-quote not-italic font-semibold select-none text-left whitespace-normal break-words overflow-visible w-full max-w-full m-0"
                   style={{
                     color: 'var(--text-secondary)',
                     fontFamily: "var(--font-quote, 'Dancing Script', cursive)",
@@ -570,33 +478,35 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
                 </p>
               </div>
 
-              {/* Thanh điều khiển góc dưới Banner đồng bộ với Banner Dịch vụ */}
+              {/* Thanh điều khiển xếp dọc ở đáy Banner bên trái */}
               <div
                 id="ai-assistant-hero-banner-controls"
-                className="banner-desktop-controls relative z-30 flex flex-wrap items-center justify-between gap-2 mt-auto w-full"
+                className="banner-desktop-controls relative z-30 flex flex-wrap lg:flex-col items-stretch justify-between lg:justify-end gap-2 mt-auto w-full"
               >
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="banner-control-pill h-9 inline-flex items-center gap-2 px-3.5 py-0 rounded-full typo-button font-bold font-play">
-                    <WebIcon name="sparkles" className="w-4 h-4 shrink-0" />
-                    <span>{isEn ? 'CX & Operations AI Advisor' : 'Cố vấn AI CX & Vận hành'}</span>
-                    <span className="banner-count-pill px-2 py-0.5 rounded-full border typo-badge font-play font-semibold">
+                <div className="flex flex-wrap lg:flex-col items-stretch gap-2 w-full">
+                  <span className="banner-control-pill min-h-9 inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-full typo-button font-bold font-play">
+                    <span className="inline-flex items-center gap-2 min-w-0">
+                      <WebIcon name="sparkles" className="w-4 h-4 shrink-0" />
+                      <span className="truncate">{isEn ? 'CX AI Advisor' : 'Cố vấn AI CX'}</span>
+                    </span>
+                    <span className="banner-count-pill px-2 py-0.5 rounded-full border typo-badge font-play font-semibold shrink-0">
                       22+ Năm
                     </span>
                   </span>
-                  <span className="banner-control-pill h-9 hidden sm:inline-flex items-center gap-2 px-3.5 py-0 rounded-full typo-button font-bold font-play">
+                  <span className="banner-control-pill min-h-9 hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full typo-button font-bold font-play">
                     <WebIcon name="layers" className="w-4 h-4 shrink-0" />
-                    <span>{isEn ? 'Full Portfolio Knowledge Base' : 'Dữ liệu hồ sơ & dự án thực chiến'}</span>
+                    <span className="truncate">{isEn ? 'Portfolio Knowledge Base' : 'Dữ liệu hồ sơ & dự án'}</span>
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2 ml-auto">
+                <div className="flex items-stretch w-full">
                   <button
                     type="button"
                     onClick={() => {
                       SoundEngine.playSelect();
                       handleResetChat();
                     }}
-                    className="banner-control-pill h-9 inline-flex items-center gap-2 px-3.5 py-0 rounded-full transition-colors cursor-pointer typo-button font-bold font-play"
+                    className="banner-control-pill w-full min-h-9 inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full transition-colors cursor-pointer typo-button font-bold font-play"
                     title={isEn ? 'Reset conversation' : 'Làm mới hội thoại'}
                   >
                     <WebIcon name="refresh-cw" className="w-3.5 h-3.5 shrink-0" />
@@ -608,7 +518,7 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
 
       <div
         id="ai-assistant-split-stage"
-        className="flex-1 min-h-0 h-full w-full flex flex-col items-stretch gap-2.5 sm:gap-[15px]"
+        className="flex-1 min-w-0 min-h-0 h-full w-full flex flex-col items-stretch gap-2.5 sm:gap-[15px]"
       >
       {/* KHUNG TRÒ CHUYỆN AI TRÍ NHÂN */}
       <div
@@ -628,7 +538,7 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
         }}
       >
 
-        {/* Thanh chuyển chế độ trong khung chat: Hỏi đáp Trí Nhân <-> AI Trực quan D-ID */}
+        {/* Thanh chuyển chế độ trong khung chat: Hỏi đáp Trí Nhân <-> Talk AI */}
         <div
           id="ai-assistant-mode-bar"
           className="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subcard)] shrink-0"
@@ -655,27 +565,6 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
                   ? `Tri Nhan Q&A (${ALL_SAMPLE_QUESTIONS.length})`
                   : `Hỏi đáp Trí Nhân (${ALL_SAMPLE_QUESTIONS.length})`}
               </span>
-            </button>
-
-            <button
-              id="ai-mode-tab-did"
-              type="button"
-              onClick={() => {
-                SoundEngine.playTap();
-                stopActiveSpeech();
-                setSpeakingMessageId(null);
-                setChatViewMode('did');
-              }}
-              aria-pressed={chatViewMode === 'did'}
-              style={
-                chatViewMode === 'did'
-                  ? { background: 'var(--bg-button-primary)', color: 'var(--text-button-primary, #FFFFFF)' }
-                  : { color: 'var(--text-primary)' }
-              }
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full typo-badge font-bold transition-all cursor-pointer"
-            >
-              <WebIcon name="video" className="w-3.5 h-3.5 shrink-0" />
-              <span>{isEn ? 'AI Support Agent (D-ID)' : 'Trợ lý AI Hỗ trợ (D-ID)'}</span>
             </button>
 
             <button
@@ -713,113 +602,10 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
                 <span className="hidden sm:inline">{isEn ? 'New chat' : 'Làm mới'}</span>
               </button>
             )}
-
-            {chatViewMode === 'did' && (
-              <button
-                type="button"
-                onClick={() => {
-                  SoundEngine.playTap();
-                  setDidMountNonce((n) => n + 1);
-                }}
-                title={isEn ? 'Reload D-ID Agent' : 'Tải lại khung AI Hỗ trợ'}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] typo-badge font-semibold transition cursor-pointer"
-              >
-                <WebIcon name="refresh" className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden sm:inline">{isEn ? 'Reload' : 'Tải lại'}</span>
-              </button>
-            )}
           </div>
         </div>
 
-        {/* CHẾ ĐỘ 1: NHÚNG TRỰC TIẾP D-ID AGENT VÀO KHUNG CHAT */}
-        {chatViewMode === 'did' ? (
-          <div
-            id="did-agent-embed-wrapper"
-            data-element-name="Khung nhúng AI Hỗ trợ D-ID Agent"
-            className="relative z-10 flex-1 min-h-[340px] lg:min-h-0 w-full rounded-[14px] overflow-hidden border border-[var(--border-subcard)] bg-slate-950/90 flex flex-col"
-          >
-            {/* Vùng DOM mount ShadowRoot của D-ID SDK v2 (mode: full, agentId: v2_agt_1tkm8qYc) */}
-            <div
-              id="did-agent-embed-container"
-              ref={didEmbedHostRef}
-              data-mode="fabio"
-              data-client-key={DID_CLIENT_KEY}
-              data-agent-id={DID_AGENT_ID}
-              data-name="did-agent"
-              data-monitor="true"
-              data-light-mode="false"
-              data-orientation="horizontal"
-              data-position="right"
-              data-open-mode="expanded"
-              className="w-full h-full flex-1 min-h-0 relative"
-            />
-
-            {didStatus === 'loading' && (
-              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 p-6 text-center bg-slate-950/85 backdrop-blur-md text-white pointer-events-none">
-                <WebIcon name="bot" className="w-9 h-9 text-sky-400 animate-spin" />
-                <p className="typo-body font-semibold text-white/95 m-0">
-                  {isEn
-                    ? 'Connecting interactive AI Support Agent...'
-                    : 'Đang kết nối Trợ lý AI hỗ trợ trực quan Trí Nhân...'}
-                </p>
-                <span className="typo-caption text-slate-300">
-                  Agent ID: {DID_AGENT_ID}
-                </span>
-              </div>
-            )}
-
-            {didStatus === 'error' && (
-              <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 p-6 text-center bg-slate-950/92 backdrop-blur-md text-white">
-                <WebIcon name="alert-circle" className="w-9 h-9 text-amber-400" />
-                <div className="space-y-1 max-w-md">
-                  <p className="typo-h4 font-bold text-white m-0">
-                    {isEn ? 'Unable to load embedded D-ID Agent' : 'Không thể tải trực tiếp khung D-ID Agent'}
-                  </p>
-                  <p className="typo-caption text-slate-300 leading-relaxed m-0">
-                    {didErrorMsg ||
-                      (isEn
-                        ? 'Please check network access or open the Agent directly, or switch to Tri Nhan Q&A.'
-                        : 'Miền xem trước hoặc trình duyệt hiện chặn nhúng trực tiếp. Anh Chị có thể mở trực tiếp trên D-ID Studio hoặc chuyển sang tab Hỏi đáp Trí Nhân.')}
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      SoundEngine.playTap();
-                      setDidMountNonce((n) => n + 1);
-                    }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full typo-button font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition cursor-pointer"
-                  >
-                    <WebIcon name="refresh" className="w-4 h-4" />
-                    <span>{isEn ? 'Retry' : 'Thử kết nối lại'}</span>
-                  </button>
-                  <a
-                    href={DID_SHARE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => SoundEngine.playTap()}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full typo-button font-bold text-white bg-gradient-to-r from-blue-600 to-cyan-500 shadow-md hover:brightness-110 transition cursor-pointer"
-                  >
-                    <WebIcon name="external-link" className="w-4 h-4" />
-                    <span>{isEn ? 'Open D-ID Agent' : 'Mở D-ID Agent'}</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      SoundEngine.playTap();
-                      setChatViewMode('trinhan');
-                    }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full typo-button font-semibold bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/35 transition cursor-pointer"
-                  >
-                    <WebIcon name="message-square" className="w-4 h-4" />
-                    <span>{isEn ? 'Use Tri Nhan Q&A' : 'Dùng Hỏi đáp Trí Nhân'}</span>
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        ) : chatViewMode === 'talk' ? (
+        {chatViewMode === 'talk' ? (
           /* CHẾ ĐỘ TALK AI: LUCIAN UX/UI #084 VOICE-REACTIVE DOT LOADER */
           <div
             id="ai-assistant-talk-mode-panel"

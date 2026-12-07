@@ -453,7 +453,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
               }}
             />
             <p
-              className="text-[11px] sm:text-[12px] italic font-medium m-0 leading-snug min-w-0"
+              className="typo-caption italic font-medium m-0 leading-snug min-w-0"
               style={{
                 color:
                   isWalnutWood || isDarkLeather || isBrownLeather
@@ -559,21 +559,29 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                       isPeekSlide && 'swiper-slide-peek'
                     )}
                   >
-                    {/* Merged Timeline Node Cap: Continuous Rail + Logo Halo + Year Pill + Pointer directly attached to Milestone Card */}
+                    {/* Merged Timeline Node Cap: Continuous Dashed Rail + Logo Halo + Year & Year Pill + Pointer directly attached to Milestone Card */}
                     <div className="exp-merged-timeline-cap relative w-full flex flex-col items-center shrink-0 pt-2 pb-0.5 select-none">
-                      {/* Continuous horizontal timeline rail connecting adjacent slides */}
+                      {/* Continuous horizontal dashed timeline rail connecting adjacent slides */}
                       {extendedSlides.length > 1 && (
                         <span
                           aria-hidden="true"
                           className={cn(
-                            'pointer-events-none absolute top-[34px] sm:top-[37px] h-[3px]',
+                            'pointer-events-none absolute top-[34px] sm:top-[37px] h-0 border-t-2 border-dashed',
                             isFirstSlide
-                              ? 'left-1/2 right-0 rounded-l-full'
+                              ? 'left-1/2 right-0'
                               : isLastSlide
-                                ? 'left-0 right-1/2 rounded-r-full'
+                                ? 'left-0 right-1/2'
                                 : 'inset-x-0'
                           )}
-                          style={{ background: railGradient }}
+                          style={{
+                            borderColor: isWalnutWood
+                              ? 'rgba(245, 196, 120, 0.85)'
+                              : isDarkLeather || isBrownLeather
+                                ? 'rgba(229, 184, 126, 0.85)'
+                                : isDarkSurface
+                                  ? 'rgba(56, 189, 248, 0.78)'
+                                  : 'rgba(37, 99, 235, 0.68)',
+                          }}
                         />
                       )}
 
@@ -628,14 +636,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                             </>
                           )}
                           <span
-                            className={cn(
-                              'relative z-10 w-full h-full rounded-full p-1.5 flex items-center justify-center overflow-hidden transition-transform duration-200',
-                              isActiveCenter
-                                ? 'bg-white shadow-md'
-                                : isDarkSurface
-                                  ? 'bg-slate-900/90 border border-white/25'
-                                  : 'bg-white border border-sky-300/80 shadow-xs'
-                            )}
+                            className="relative z-10 w-full h-full rounded-full p-0 flex items-center justify-center overflow-hidden bg-transparent border-0 ring-0 shadow-none transition-transform duration-200"
                           >
                             <BlurUpImage
                               src={item.logo}
@@ -652,7 +653,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                         <div className="relative flex flex-col items-center">
                           <span
                             className={cn(
-                              'inline-flex items-center justify-center gap-1 text-[11px] sm:text-[12px] leading-none tabular-nums whitespace-nowrap transition-all duration-200',
+                              'inline-flex items-center justify-center gap-1 typo-badge leading-none tabular-nums whitespace-nowrap transition-all duration-200',
                               isActiveCenter
                                 ? 'px-3 py-1 rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#2563EB] text-white font-bold shadow-md border border-white/40'
                                 : 'px-2 py-0.5 rounded-full font-bold'
@@ -670,14 +671,16 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                                   }
                             }
                           >
+                            <WebIcon
+                              name="calendar"
+                              className={cn(
+                                'w-3 h-3 shrink-0',
+                                isActiveCenter ? 'text-amber-300' : 'text-[#2563EB] dark:text-sky-400'
+                              )}
+                            />
+                            <span>{item.period || shortYear}</span>
                             {isActiveCenter && (
-                              <span aria-hidden="true" className="text-amber-300 text-[11px]">
-                                ★
-                              </span>
-                            )}
-                            <span>{shortYear}</span>
-                            {isActiveCenter && (
-                              <span className="text-[10.5px] font-semibold opacity-95">
+                              <span className="typo-badge font-semibold opacity-95">
                                 · Đang xem
                               </span>
                             )}
@@ -738,7 +741,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                               {item.yearBadge}
                             </span>
                           </span>
-                          <span className="news-card-date-txt inline-flex items-center gap-1 !text-[11px] font-semibold opacity-90 truncate">
+                          <span className="news-card-date-txt inline-flex items-center gap-1 typo-caption font-semibold opacity-90 truncate">
                             <WebIcon name="calendar" className="w-3 h-3 shrink-0 opacity-75" />
                             <span className="truncate">
                               {item.period && item.tenure
@@ -764,7 +767,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                                 key={`${item.key}-logo-${lgIdx}`}
                                 className={cn(
                                   logoSizeClass,
-                                  'rounded-full bg-white border border-sky-200/80 ring-2 ring-white/90 p-1 shadow-xs overflow-hidden flex items-center justify-center shrink-0'
+                                  'rounded-full bg-transparent border-0 ring-0 p-0 shadow-none overflow-hidden flex items-center justify-center shrink-0'
                                 )}
                                 title={lg.alt}
                               >
@@ -783,14 +786,14 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                       </div>
 
                       {/* 4 Sub-row đồng bộ: Công ty, Chức vụ (#EE2A7B), Quản lý, Giới thiệu */}
-                      <div className="news-card-txt !mb-0 w-full !flex flex-col gap-1 text-[12px] leading-snug shrink-0">
+                      <div className="news-card-txt !mb-0 w-full !flex flex-col gap-1 typo-caption leading-snug shrink-0">
                         <div
                           className="exp-card-framed-box news-card-title !my-0 w-full rounded-[9px] border-0 px-2.5 py-1.5 flex flex-row items-center gap-2 shrink-0 min-w-0"
                           title={item.shortName}
                           style={{ border: 'none', outline: 'none' }}
                         >
                           <WebIcon name="building-2" className="w-3.5 h-3.5 shrink-0 text-[#EC4899]" />
-                          <h3 className="truncate min-w-0 flex-1 text-[13.5px] font-bold leading-snug m-0">
+                          <h3 className="truncate min-w-0 flex-1 typo-body-sm font-bold leading-snug m-0">
                             {item.shortName}
                           </h3>
                         </div>
@@ -800,7 +803,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                           style={{ border: 'none', outline: 'none' }}
                         >
                           <WebIcon name="user-check" className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
-                          <span className="min-w-0 truncate !text-[12px]">
+                          <span className="min-w-0 truncate typo-caption">
                             <strong className="font-bold">Chức vụ:</strong>{' '}
                             <span className="font-bold text-[#EE2A7B]">
                               {item.roleTitle || item.roleSummary}
@@ -813,7 +816,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                           style={{ border: 'none', outline: 'none' }}
                         >
                           <WebIcon name="users" className="w-3.5 h-3.5 shrink-0 text-amber-500" />
-                          <span className="min-w-0 truncate !text-[12px]">
+                          <span className="min-w-0 truncate typo-caption">
                             <strong className="font-bold">Quản lý:</strong>{' '}
                             <span>{item.headcountLabel}</span>
                           </span>
@@ -825,7 +828,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                           style={{ border: 'none', outline: 'none' }}
                         >
                           <WebIcon name="info" className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#2563EB] dark:text-sky-400" />
-                          <span className="min-w-0 line-clamp-2 leading-[1.35] !text-[12px]">
+                          <span className="min-w-0 line-clamp-2 typo-caption">
                             <strong className="font-bold">Giới thiệu:</strong>{' '}
                             <span>{item.description}</span>
                           </span>

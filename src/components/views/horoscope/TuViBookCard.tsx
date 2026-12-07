@@ -131,23 +131,27 @@ const AUDIO_SYNC_SEGMENTS: AudioSyncSegment[] = [
 const CORE_PROFILE_ITEMS = [
   {
     label: 'Ngày sinh dương lịch',
-    value: '22/06/1984 (17:00)',
-    meaning: 'Tứ trụ: Giáp Tý • Canh Ngọ • Quý Dậu',
+    badge: 'Dương',
+    value: '22/06/1984',
+    meaning: '(17:00 • Giáp Tý • Canh Ngọ • Quý Dậu)',
   },
   {
     label: 'Ngày sinh âm lịch',
+    badge: 'Âm',
     value: '24/05/1984',
-    meaning: 'Năm Giáp Tý • Tam Hợp Thân - Tý - Thìn',
+    meaning: '(Năm Giáp Tý 1984)',
   },
   {
-    label: 'Giờ sinh & Nhịp điều phối',
+    label: 'Giờ sinh can chi',
+    badge: 'Hoàng Đạo',
     value: 'Giờ Quý Dậu (17h - 19h)',
-    meaning: 'Tư duy tổng kết ca & tối ưu vận hành cuối ngày',
+    meaning: '(Thiên Can: Quý, Địa Chi: Dậu)',
   },
   {
-    label: 'Nạp âm & Thế sự nghiệp',
+    label: 'Năm sinh nạp âm',
+    badge: 'Mệnh Kim',
     value: 'Hải Trung Kim',
-    meaning: 'Bản lĩnh kín đáo · Vững vàng trước bài toán lớn',
+    meaning: '(Vàng Ròng Đáy Biển Sâu)',
   },
 ];
 
@@ -155,7 +159,7 @@ const CORE_PROFILE_ITEMS = [
  * BỘ MÁY VẬT LÝ LẬT TRANG SÁCH
  * ============================================================================ */
 
-const SINGLE_BELOW = 520;
+const SINGLE_BELOW = 560;
 const HIDDEN = Symbol('hidden');
 const PEEK_ZONE = 64;
 const PEEK_MAX = 34;
@@ -426,6 +430,7 @@ interface TalismanPageFlipHandle {
 
 interface TalismanPageFlipProps {
   pages: React.ReactNode[];
+  forceSingleMode?: boolean;
   onSpreadChange?: (nextSpread: number) => void;
   onWillOpenBook?: () => void;
   onRequestOpenBook?: () => void;
@@ -434,14 +439,14 @@ interface TalismanPageFlipProps {
 
 const TalismanPageFlip = forwardRef<TalismanPageFlipHandle, TalismanPageFlipProps>(
   function TalismanPageFlip(
-    { pages, onSpreadChange, onWillOpenBook, onRequestOpenBook, onInteractionStateChange },
+    { pages, forceSingleMode, onSpreadChange, onWillOpenBook, onRequestOpenBook, onInteractionStateChange },
     ref
   ) {
     const frameRef = useRef<HTMLDivElement>(null);
     const bookRef = useRef<HTMLDivElement>(null);
-    const [size, setSize] = useState({ w: 340, h: 500 });
-    const [single, setSingle] = useState(false);
-    const singleRef = useRef(false);
+    const [size, setSize] = useState({ w: 510, h: 720 });
+    const [single, setSingle] = useState(Boolean(forceSingleMode));
+    const singleRef = useRef(Boolean(forceSingleMode));
     const [spread, setSpread] = useState(0);
     const [turn, setTurn] = useState<TurnState | null>(null);
     const [heading, setHeading] = useState<number | null>(null);
@@ -464,7 +469,10 @@ const TalismanPageFlip = forwardRef<TalismanPageFlipHandle, TalismanPageFlipProp
       const frame = frameRef.current;
       if (!(book && frame)) return;
       const measure = () => {
-        const narrow = window.innerWidth < SINGLE_BELOW;
+        const narrow =
+          typeof forceSingleMode === 'boolean'
+            ? forceSingleMode
+            : window.innerWidth < SINGLE_BELOW;
         if (narrow !== singleRef.current) {
           singleRef.current = narrow;
           setSingle(narrow);
@@ -483,7 +491,7 @@ const TalismanPageFlip = forwardRef<TalismanPageFlipHandle, TalismanPageFlipProp
         observer.disconnect();
         window.removeEventListener('resize', measure);
       };
-    }, []);
+    }, [forceSingleMode]);
 
     useEffect(() => () => animRef.current?.stop(), []);
 
@@ -775,7 +783,7 @@ const TalismanPageFlip = forwardRef<TalismanPageFlipHandle, TalismanPageFlipProp
     const { left, right, turning, back } = single
       ? onePage(pages, spread, turn?.dir)
       : twoPages(pages, spread, turn?.dir);
-    const shift = single ? 0 : centerShift(twoPages(pages, heading ?? spread));
+    const shift = single ? -0.25 : centerShift(twoPages(pages, heading ?? spread));
 
     const lastIdx = pages.length - 1;
     const isCoverIndex = (idx: number) => idx === 0 || idx === lastIdx;
@@ -806,7 +814,7 @@ const TalismanPageFlip = forwardRef<TalismanPageFlipHandle, TalismanPageFlipProp
       <div className="pf-frame" ref={frameRef}>
         <div
           className={`pf-slider ${single ? 'is-single-mode' : ''}`}
-          style={{ transform: `translateX(${single ? -50 : shift * 100}%)` }}
+          style={{ transform: `translateX(${shift * 100}%)` }}
         >
           <div
             className="pf-book"
@@ -1194,7 +1202,6 @@ export default function TuViBookCard({
   const [activeModal, setActiveModal] = useState<ModalKind>(null);
   const [scale, setScale] = useState(0.5);
 
-  const [mp3Duration, setMp3Duration] = useState(MP3_TOTAL_SECONDS);
   const [mp3CurrentTime, setMp3CurrentTime] = useState(0);
   const [isMp3Playing, setIsMp3Playing] = useState(false);
 
@@ -1222,6 +1229,10 @@ export default function TuViBookCard({
     onMp3PlayingChangeRef.current?.(isMp3Playing);
   }, [isMp3Playing]);
 
+  const [isSingleMode, setIsSingleMode] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < SINGLE_BELOW : false
+  );
+
   // Đồng bộ tự động Light / Dark từ tài liệu gốc
   useEffect(() => {
     if (typeof isDark === 'boolean' || typeof document === 'undefined') return;
@@ -1237,18 +1248,21 @@ export default function TuViBookCard({
     return () => observer.disconnect();
   }, [isDark]);
 
-  // Tự động co giãn sân khấu lấp đầy diện tích thực tế của Card tử vi 6 (padding 5px)
+  // Tự động co giãn sân khấu nằm gọn hoàn toàn trong thẻ chính ở mọi kích thước
   useEffect(() => {
     const updateScale = () => {
       const container = stageWrapperRef.current;
       if (!container) return;
-      const availW = Math.max(200, container.clientWidth);
+      const availW = Math.max(120, container.clientWidth - 8);
       const rawH = container.clientHeight;
-      const availH = rawH > 120 ? Math.max(200, rawH) : 460;
-      const baseW = isBookOpen ? 1040 : 530;
-      const baseH = isBookOpen ? 736 : 732;
+      const availH = rawH > 0 ? Math.max(80, rawH - 8) : 360;
+      const singleNow = availW < SINGLE_BELOW || window.innerWidth < SINGLE_BELOW;
+      setIsSingleMode((prev) => (prev === singleNow ? prev : singleNow));
+      const showingTwoPages = isBookOpen && !singleNow;
+      const baseW = showingTwoPages ? 1056 : 548;
+      const baseH = 758;
       const nextScale = Math.min(1.6, availW / baseW, availH / baseH);
-      setScale(Math.max(0.2, nextScale));
+      setScale(Math.max(0.14, nextScale));
     };
     updateScale();
     const rafId = requestAnimationFrame(updateScale);
@@ -1660,7 +1674,7 @@ export default function TuViBookCard({
         >
           <div
             className="thien-co-medallion"
-            style={{ width: 176, height: 176, margin: '2px auto 0', flexShrink: 0 }}
+            style={{ width: 152, height: 152, margin: '0 auto', flexShrink: 0 }}
           >
             <svg className="thien-co-ring-svg spin-slow" viewBox="0 0 200 200" aria-hidden="true">
               <circle
@@ -1685,7 +1699,7 @@ export default function TuViBookCard({
                 <use href="#q-ton" transform="translate(41, 41) rotate(315) scale(0.55)" />
               </g>
             </svg>
-            <div className="thien-co-video-circle" style={{ width: 132, height: 132 }}>
+            <div className="thien-co-video-circle" style={{ width: 114, height: 114 }}>
               <video
                 className="thien-co-video"
                 src={THIEN_CO_VIDEO_URL}
@@ -1722,11 +1736,16 @@ export default function TuViBookCard({
             <div className="subcard-two-col-grid">
               {CORE_PROFILE_ITEMS.map((item) => (
                 <div className="data-card-compact subcard-two-col-item" key={item.label}>
-                  <div className="data-card-label">{item.label}</div>
-                  <div className="data-card-val" style={{ marginTop: 2 }}>
+                  <div className="data-card-top">
+                    <span className="data-card-label">{item.label}</span>
+                    <span className="pillar-badge" style={{ fontSize: 9.5, padding: '1px 6px' }}>
+                      {item.badge}
+                    </span>
+                  </div>
+                  <div className="data-card-val" style={{ marginTop: 3 }}>
                     {item.value}
                   </div>
-                  <div className="data-card-sub" style={{ fontSize: 11.2, marginTop: 2 }}>
+                  <div className="data-card-sub" style={{ fontSize: 11, marginTop: 2 }}>
                     {item.meaning}
                   </div>
                 </div>
@@ -2119,11 +2138,16 @@ export default function TuViBookCard({
           <div className="subcard-two-col-grid">
             {CORE_PROFILE_ITEMS.map((item) => (
               <div className="data-card-compact subcard-two-col-item" key={item.label}>
-                <div className="data-card-label">{item.label}</div>
-                <div className="data-card-val" style={{ marginTop: 2 }}>
+                <div className="data-card-top">
+                  <span className="data-card-label">{item.label}</span>
+                  <span className="pillar-badge" style={{ fontSize: 9.5, padding: '1px 6px' }}>
+                    {item.badge}
+                  </span>
+                </div>
+                <div className="data-card-val" style={{ marginTop: 3 }}>
                   {item.value}
                 </div>
-                <div className="data-card-sub" style={{ fontSize: 11.2, marginTop: 2 }}>
+                <div className="data-card-sub" style={{ fontSize: 11, marginTop: 2 }}>
                   {item.meaning}
                 </div>
               </div>
@@ -2962,10 +2986,6 @@ export default function TuViBookCard({
         ref={bookAudioRef}
         src={BOOK_OPEN_SOUND_URL}
         preload="auto"
-        onLoadedMetadata={(e) => {
-          const d = e.currentTarget.duration;
-          if (Number.isFinite(d) && d > 0) setMp3Duration(d);
-        }}
         onTimeUpdate={handleAudioTimeUpdate}
         onPlay={() => setIsMp3Playing(true)}
         onPause={() => setIsMp3Playing(false)}
@@ -3106,6 +3126,7 @@ export default function TuViBookCard({
           flex: 1 1 0%;
           min-height: 0;
           overflow: hidden;
+          padding: 4px;
           display: flex;
           justify-content: center;
           align-items: center;
@@ -3219,8 +3240,7 @@ export default function TuViBookCard({
           transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
         }
         .pf-slider.is-single-mode {
-          width: 200%;
-          align-self: flex-start;
+          width: 100%;
         }
 
         .pf-book {
@@ -3996,6 +4016,7 @@ export default function TuViBookCard({
           <TalismanPageFlip
             ref={pageFlipRef}
             pages={bookPages}
+            forceSingleMode={isSingleMode}
             onSpreadChange={handleSpreadChange}
             onWillOpenBook={handleWillOpenBook}
             onRequestOpenBook={handleRequestOpenBook}

@@ -131,7 +131,7 @@ const PAGE_ACCENT_MAP: Record<
 const CONTACT_COPY_PAYLOAD =
   'Nguyễn Hùng Thái | Email: hungthai84@gmail.com | Hotline/Zalo: +84 0909097882 | LinkedIn: https://www.linkedin.com/in/hungthai84/';
 
-export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProps> = ({
+export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProps> = React.memo(({
   currentTabIndex,
   hasPrevPage,
   hasNextPage,
@@ -143,7 +143,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
 }) => {
   const { language, setLanguageMode, t } = useLanguage();
   const isEn = language === 'en';
-  const { cardStyle, setCardStyle, cardEffect, setCardEffect, isDark } = useTheme();
+  const { cardStyle, setCardStyle, cardEffect, setCardEffect, isDark, colorSchemeMode, setColorSchemeMode } = useTheme();
 
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -556,7 +556,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
           >
             <WebIcon name={isOpen ? 'x' : 'layout-grid'} className="w-4 h-4 text-white shrink-0" />
           </span>
-          <span className="text-[12.5px] font-bold tracking-tight truncate text-[var(--text-primary)] pr-1">
+          <span className="typo-nav font-bold tracking-tight truncate text-[var(--text-primary)] pr-1">
             {activePageTitle}
           </span>
         </motion.button>
@@ -625,10 +625,10 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                           <WebIcon name="layout-grid" className="w-4 h-4 text-white" />
                         </span>
                         <div className="flex flex-col min-w-0">
-                          <span className="text-[14.5px] font-bold tracking-tight truncate leading-tight text-[var(--text-heading,var(--text-primary))]">
+                          <span className="typo-h5 font-bold tracking-tight truncate leading-tight text-[var(--text-heading,var(--text-primary))]">
                             {isEn ? 'Directory & Tools' : 'Danh Mục & Tiện Ích'}
                           </span>
-                          <span className="text-[11px] font-medium text-[var(--text-secondary)] truncate">
+                          <span className="typo-caption text-[var(--text-secondary)] truncate">
                             {isEn ? 'Nguyen Hung Thai Portfolio' : 'Nguyễn Hùng Thái · Hồ sơ năng lực'}
                           </span>
                         </div>
@@ -663,7 +663,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                         placeholder={
                           isEn ? 'Search pages or tools...' : 'Tìm kiếm trang, tiện ích...'
                         }
-                        className="w-full h-[40px] pl-9 pr-9 rounded-full bg-[var(--bg-subcard)] border border-[var(--border-subcard)] text-[13px] font-medium text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--color-primary)]"
+                        className="w-full h-[40px] pl-9 pr-9 rounded-full bg-[var(--bg-subcard)] border border-[var(--border-subcard)] typo-input text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--color-primary)]"
                       />
                       {searchQuery && (
                         <button
@@ -686,7 +686,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                     {/* NHÓM 1 – ĐIỀU HƯỚNG */}
                     {(showNavQuickRow || filteredPages.length > 0) && (
                       <section aria-label={isEn ? 'Group 1 – Navigation' : 'Nhóm 1 – Điều Hướng'}>
-                        <div className="px-1.5 pb-1.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                        <div className="px-1.5 pb-1.5 flex items-center justify-between typo-overline font-bold uppercase tracking-wider text-[var(--text-muted)]">
                           <span>{isEn ? 'Group 1 · Navigation' : 'Nhóm 1 · Điều Hướng'}</span>
                           <span className="tabular-nums">{filteredPages.length}/13</span>
                         </div>
@@ -708,7 +708,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                 className="w-4 h-4 shrink-0"
                                 style={{ color: '#F59E0B' }}
                               />
-                              <span className="text-[12.5px] truncate">
+                              <span className="typo-nav truncate">
                                 {isEn ? 'Home' : 'Trang Chủ'}
                               </span>
                             </button>
@@ -726,7 +726,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                 name="arrow-up"
                                 className="w-4 h-4 shrink-0 text-[var(--color-primary)]"
                               />
-                              <span className="text-[12.5px] truncate">
+                              <span className="typo-nav truncate">
                                 {isEn ? 'Back to Top' : 'Lên đầu trang'}
                               </span>
                             </button>
@@ -749,16 +749,21 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                 key={`mobile-drawer-page-${page.id}`}
                                 id={`mobile-nav-item-${page.id}`}
                                 type="button"
+                                aria-current={isSelected ? 'page' : undefined}
+                                data-active={isSelected ? 'true' : 'false'}
                                 onClick={() => handleSelectPageAndClose(page.id)}
                                 style={
-                                  isSelected
-                                    ? {
-                                        backgroundColor: `color-mix(in srgb, ${meta.color} 15%, transparent)`,
-                                        borderColor: meta.color,
-                                      }
-                                    : undefined
+                                  {
+                                    '--nav-pill-accent': meta.color,
+                                    ...(isSelected
+                                      ? {
+                                          backgroundColor: `color-mix(in srgb, ${meta.color} 15%, transparent)`,
+                                          borderColor: meta.color,
+                                        }
+                                      : {}),
+                                  } as React.CSSProperties
                                 }
-                                className={`w-full min-h-[44px] px-2.5 py-1.5 rounded-[13px] border flex items-center justify-between gap-2 text-left cursor-pointer transition-colors ${
+                                className={`mobile-drawer-nav-item group w-full min-h-[44px] px-2.5 py-1.5 rounded-[13px] border flex items-center justify-between gap-2 text-left cursor-pointer transition-colors ${
                                   isSelected
                                     ? ''
                                     : 'border-transparent hover:bg-[var(--bg-subcard)]/80'
@@ -775,16 +780,16 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                     />
                                   </span>
                                   <div className="flex items-center gap-1.5 min-w-0 flex-1">
-                                    <span className="text-[11px] font-mono font-bold text-[var(--text-muted)] shrink-0 tabular-nums">
+                                    <span className="typo-caption font-mono font-bold text-[var(--text-muted)] shrink-0 tabular-nums">
                                       {String(index + 1).padStart(2, '0')}
                                     </span>
-                                    <span className="text-[13.5px] font-bold tracking-tight truncate text-[var(--text-primary)]">
+                                    <span className="mobile-drawer-nav-title typo-nav font-bold tracking-tight truncate text-[var(--text-primary)] transition-colors">
                                       {title}
                                     </span>
                                   </div>
                                 </div>
                                 <div className="flex items-center gap-1.5 shrink-0">
-                                  <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-[var(--bg-subcard)] text-[var(--text-secondary)]">
+                                  <span className="typo-badge font-bold px-2 py-0.5 rounded-full bg-[var(--bg-subcard)] text-[var(--text-secondary)]">
                                     {sub}
                                   </span>
                                   {isSelected && (
@@ -808,7 +813,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                         aria-label={isEn ? 'Group 2 – Appearance' : 'Nhóm 2 – Giao Diện'}
                         className="pt-2.5 border-t border-[var(--border-subcard)] flex flex-col gap-1.5"
                       >
-                        <div className="px-1.5 pb-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                        <div className="px-1.5 pb-0.5 typo-overline font-bold uppercase tracking-wider text-[var(--text-muted)]">
                           {isEn ? 'Group 2 · Appearance' : 'Nhóm 2 · Giao Diện'}
                         </div>
 
@@ -831,7 +836,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                   />
                                 </span>
                                 <div className="flex flex-col min-w-0">
-                                  <span className="text-[13px] font-bold leading-tight truncate">
+                                  <span className="typo-nav font-bold leading-tight truncate">
                                     {isDark
                                       ? isEn
                                         ? 'Dark Mode'
@@ -840,10 +845,37 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                         ? 'Light Mode'
                                         : 'Chế độ Sáng'}
                                   </span>
-                                  <span className="text-[10.5px] text-[var(--text-secondary)] truncate">
+                                  <span className="typo-caption text-[var(--text-secondary)] truncate">
                                     {currentThemeBadge}
                                   </span>
                                 </div>
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  SoundEngine.playGlassChime();
+                                  setColorSchemeMode('system');
+                                }}
+                                aria-pressed={colorSchemeMode === 'system'}
+                                title={isEn ? 'Follow OS color scheme' : 'Theo giao diện hệ thống'}
+                                className="min-h-[44px] px-2.5 rounded-[11px] border typo-badge font-bold inline-flex items-center gap-1 cursor-pointer shrink-0 transition-colors"
+                                style={
+                                  colorSchemeMode === 'system'
+                                    ? {
+                                        background: 'var(--bg-button-primary)',
+                                        borderColor: 'transparent',
+                                        color: 'var(--text-button-primary, #FFFFFF)',
+                                      }
+                                    : {
+                                        background: 'var(--bg-card)',
+                                        borderColor: 'var(--border-subcard)',
+                                        color: 'var(--text-primary)',
+                                      }
+                                }
+                              >
+                                <WebIcon name="monitor" className="w-3.5 h-3.5 shrink-0" />
+                                <span>{isEn ? 'Auto' : 'Hệ thống'}</span>
                               </button>
 
                               <button
@@ -853,7 +885,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                   setShowThemePicker((prev) => !prev);
                                 }}
                                 aria-expanded={showThemePicker}
-                                className="min-h-[44px] px-3 rounded-[11px] bg-[var(--bg-card)]/70 border border-[var(--border-subcard)] text-[11.5px] font-bold inline-flex items-center gap-1 cursor-pointer shrink-0"
+                                className="min-h-[44px] px-3 rounded-[11px] bg-[var(--bg-card)]/70 border border-[var(--border-subcard)] typo-badge font-bold inline-flex items-center gap-1 cursor-pointer shrink-0"
                               >
                                 <span>{isEn ? 'Theme' : 'Mẫu'}</span>
                                 <WebIcon
@@ -887,7 +919,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                           setCardStyle(target);
                                         }
                                       }}
-                                      className={`w-full min-h-[38px] px-2.5 rounded-[10px] text-left text-[12px] font-semibold flex items-center justify-between cursor-pointer ${
+                                      className={`w-full min-h-[38px] px-2.5 rounded-[10px] text-left typo-caption font-bold flex items-center justify-between cursor-pointer ${
                                         isGroupActive
                                           ? 'bg-[var(--color-primary)]/15 text-[var(--color-primary)] font-bold'
                                           : 'text-[var(--text-primary)] hover:bg-[var(--bg-subcard)]'
@@ -903,7 +935,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                 <button
                                   type="button"
                                   onClick={() => handleSelectPageAndClose(15)}
-                                  className="w-full min-h-[38px] px-2.5 rounded-[10px] text-[12px] font-bold text-[var(--color-primary)] flex items-center justify-between cursor-pointer hover:bg-[var(--bg-subcard)]"
+                                  className="w-full min-h-[38px] px-2.5 rounded-[10px] typo-caption font-bold text-[var(--color-primary)] flex items-center justify-between cursor-pointer hover:bg-[var(--bg-subcard)]"
                                 >
                                   <span>
                                     {isEn
@@ -937,10 +969,10 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                   <WebIcon name="sparkles" className="w-3.5 h-3.5 text-white" />
                                 </span>
                                 <div className="flex flex-col min-w-0">
-                                  <span className="text-[13px] font-bold leading-tight truncate">
+                                  <span className="typo-nav font-bold leading-tight truncate">
                                     {isEn ? 'Interface Effects' : 'Hiệu ứng giao diện'}
                                   </span>
-                                  <span className="text-[10.5px] text-[var(--text-secondary)] truncate">
+                                  <span className="typo-caption text-[var(--text-secondary)] truncate">
                                     {isEn
                                       ? activeEffectPreset.labelEn
                                       : activeEffectPreset.labelVi}
@@ -967,7 +999,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                         SoundEngine.playGlassChime();
                                         setCardEffect(preset.id);
                                       }}
-                                      className={`min-h-[36px] px-2.5 py-1 rounded-full border text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                                      className={`min-h-[36px] px-2.5 py-1 rounded-full border typo-badge font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
                                         isActiveEffect
                                           ? 'bg-[var(--color-primary)] text-white border-transparent font-bold'
                                           : 'bg-[var(--bg-card)]/75 border-[var(--border-subcard)] text-[var(--text-primary)]'
@@ -1002,7 +1034,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                               >
                                 <WebIcon name="image" className="w-3.5 h-3.5 text-white" />
                               </span>
-                              <span className="text-[13px] font-bold truncate">
+                              <span className="typo-nav font-bold truncate">
                                 {isEn ? 'Wallpaper Settings' : 'Cài đặt Hình nền'}
                               </span>
                             </div>
@@ -1035,7 +1067,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                       className="w-3.5 h-3.5 text-white"
                                     />
                                   </span>
-                                  <span className="text-[12.5px] font-bold truncate">
+                                  <span className="typo-nav font-bold truncate">
                                     {isEn
                                       ? isMuted
                                         ? 'Sound Off'
@@ -1055,7 +1087,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                     name="languages"
                                     className="w-4 h-4 shrink-0 text-emerald-500"
                                   />
-                                  <span className="text-[12px] font-bold truncate">
+                                  <span className="typo-caption font-bold truncate">
                                     {isEn ? 'Lang' : 'Ngôn ngữ'}
                                   </span>
                                 </span>
@@ -1066,7 +1098,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                       SoundEngine.playGlassChime();
                                       setLanguageMode('vi');
                                     }}
-                                    className={`px-2 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
+                                    className={`px-2 py-1 rounded-full typo-badge font-bold cursor-pointer ${
                                       language === 'vi'
                                         ? 'bg-emerald-600 text-white'
                                         : 'text-[var(--text-secondary)]'
@@ -1080,7 +1112,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                       SoundEngine.playGlassChime();
                                       setLanguageMode('en');
                                     }}
-                                    className={`px-2 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
+                                    className={`px-2 py-1 rounded-full typo-badge font-bold cursor-pointer ${
                                       language === 'en'
                                         ? 'bg-emerald-600 text-white'
                                         : 'text-[var(--text-secondary)]'
@@ -1102,7 +1134,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                         aria-label={isEn ? 'Group 3 – Utilities' : 'Nhóm 3 – Tiện Ích'}
                         className="pt-2.5 border-t border-[var(--border-subcard)] flex flex-col gap-1.5"
                       >
-                        <div className="px-1.5 pb-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                        <div className="px-1.5 pb-0.5 typo-overline font-bold uppercase tracking-wider text-[var(--text-muted)]">
                           {isEn ? 'Group 3 · Utilities' : 'Nhóm 3 · Tiện Ích'}
                         </div>
 
@@ -1120,7 +1152,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                               >
                                 <WebIcon name="sun" className="w-3.5 h-3.5 text-white" />
                               </span>
-                              <span className="text-[13px] font-bold truncate">
+                              <span className="typo-nav font-bold truncate">
                                 {isEn ? 'Weather & Forecast' : 'Thời tiết & Dự báo'}
                               </span>
                             </div>
@@ -1149,11 +1181,11 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                               >
                                 <WebIcon name="bot" className="w-3.5 h-3.5 text-white" />
                               </span>
-                              <span className="text-[13px] font-bold truncate">
+                              <span className="typo-nav font-bold truncate">
                                 {isEn ? 'AI Tri Nhan Assistant' : 'Trợ lý AI Trí Nhân'}
                               </span>
                             </div>
-                            <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 shrink-0">
+                            <span className="typo-badge font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 shrink-0">
                               24/7
                             </span>
                           </button>
@@ -1167,7 +1199,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                         aria-label={isEn ? 'Group 4 – Documents' : 'Nhóm 4 · Tài Liệu'}
                         className="pt-2.5 border-t border-[var(--border-subcard)] flex flex-col gap-1.5"
                       >
-                        <div className="px-1.5 pb-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                        <div className="px-1.5 pb-0.5 typo-overline font-bold uppercase tracking-wider text-[var(--text-muted)]">
                           {isEn ? 'Group 4 · Documents' : 'Nhóm 4 · Tài Liệu'}
                         </div>
 
@@ -1187,7 +1219,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                 name="file-text"
                                 className="w-4 h-4 shrink-0 text-blue-500"
                               />
-                              <span className="text-[12.5px] font-bold truncate">
+                              <span className="typo-nav font-bold truncate">
                                 {isEn ? 'View CV' : 'Xem CV'}
                               </span>
                             </button>
@@ -1204,7 +1236,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                 name="download"
                                 className="w-4 h-4 shrink-0 text-emerald-500"
                               />
-                              <span className="text-[12.5px] font-bold truncate">
+                              <span className="typo-nav font-bold truncate">
                                 {isEn ? 'Download PDF' : 'Tải CV PDF'}
                               </span>
                             </button>
@@ -1221,7 +1253,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                 name="folder"
                                 className="w-4 h-4 shrink-0 text-teal-500"
                               />
-                              <span className="text-[12.5px] font-bold truncate">
+                              <span className="typo-nav font-bold truncate">
                                 {isEn ? 'Portfolio' : 'Xem Portfolio'}
                               </span>
                             </button>
@@ -1240,7 +1272,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                   copiedContact ? 'text-emerald-500' : 'text-indigo-500'
                                 }`}
                               />
-                              <span className="text-[12.5px] font-bold truncate">
+                              <span className="typo-nav font-bold truncate">
                                 {copiedContact
                                   ? isEn
                                     ? '✓ Copied'
@@ -1257,7 +1289,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
 
                     {/* Empty search state */}
                     {filteredPages.length === 0 && !showGroup2 && !showGroup3 && !showGroup4 && (
-                      <div className="py-8 px-4 text-center text-[13px] text-[var(--text-secondary)]">
+                      <div className="py-8 px-4 text-center typo-body-sm text-[var(--text-secondary)]">
                         {isEn
                           ? 'No matching pages or tools found.'
                           : 'Không tìm thấy trang hoặc tiện ích phù hợp.'}
@@ -1358,7 +1390,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
               />
             </svg>
             <span
-              className="relative z-10 text-[9.5px] font-play font-extrabold tabular-nums leading-none"
+              className="relative z-10 typo-micro font-play font-bold tabular-nums leading-none"
               style={{ color: activeAccent }}
             >
               {String(badgeNumerator).padStart(2, '0')}/
@@ -1391,4 +1423,4 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
       </div>
     </>
   );
-};
+});

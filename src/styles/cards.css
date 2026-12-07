@@ -1,28 +1,7 @@
 /* ========================================================================= */
 /* BASE CARDS STYLING & COMMON CARD CONTAINER PROPORTIONS                  */
+/* Canonical Card Structural Tokens are owned solely by src/styles/tokens.css */
 /* ========================================================================= */
-
-:root {
-  --card-radius: 15px;
-  --subcard-radius: 11px;
-  --radius-main: 15px;
-  --radius-card: 15px;
-  --radius-subcard: 11px;
-  --radius-banner: 15px;
-  --radius-modal: 15px;
-  --radius-popup: 15px;
-  --radius-widget: 15px;
-  --radius-input: 12px;
-  --radius-primary-surface: var(--radius-main, 15px);
-  --radius-header: var(--radius-primary-surface);
-  --radius-footer: var(--radius-primary-surface);
-  --radius-button: 999px;
-  --space-card-padding: 16px;
-  --space-card-gap: 14px;
-  --card-padding: 16px;
-  --subcard-padding: 12px;
-  --card-gap: 14px;
-}
 
 .hero-banner,
 #contact-hero-banner,
@@ -83,12 +62,12 @@ article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multico
   box-shadow: var(--surface-secondary-shadow, var(--shadow-card-glass, var(--shadow-card))) !important;
   backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, var(--bg-blur, 19px)))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
   -webkit-backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, var(--bg-blur, 19px)))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
-  border-radius: var(--card-radius, var(--radius-card, 15px)) !important;
+  border-radius: var(--card-radius, var(--radius-card, 14px)) !important;
   padding: var(--card-padding, var(--space-card-padding, 16px));
   gap: var(--card-gap, 14px);
   row-gap: var(--card-gap, 14px);
   column-gap: var(--card-gap, 14px);
-  transition: transform var(--motion-normal) var(--motion-ease), box-shadow 300ms ease-in-out, border-color 300ms ease-in-out, background 300ms ease-in-out, background-color 300ms ease-in-out, color 300ms ease-in-out !important;
+  transition: transform var(--card-transition-duration, 260ms) var(--card-transition-ease, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow 280ms ease-in-out, border-color 260ms ease-in-out, background 260ms ease-in-out, background-color 260ms ease-in-out, color 260ms ease-in-out !important;
 }
 
 [data-framer-bento="true"] {
@@ -154,9 +133,9 @@ article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multico
   box-shadow: var(--shadow-card) !important;
   backdrop-filter: blur(var(--bg-blur)) !important;
   -webkit-backdrop-filter: blur(var(--bg-blur)) !important;
-  border-radius: var(--radius-card) !important;
-  padding: 15px !important;
-  gap: 15px !important;
+  border-radius: var(--radius-card, 14px) !important;
+  padding: var(--card-padding, 16px) !important;
+  gap: var(--card-gap, 14px) !important;
 }
 
 #card-main-letter-content,
@@ -208,7 +187,6 @@ article:not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):no
 #about-operating-pillars-card:hover,
 #about-core-values-card:hover,
 #about-philosophy-card:hover,
-#experience-main-card:hover,
 #systems-admin-card:hover,
 #systems-workflow-card:hover,
 #systems-tech-card:hover,
@@ -220,10 +198,7 @@ article:not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):no
 #contact-form-card:hover,
 .banner-card:hover,
 .hero-banner:hover,
-[id$="-hero-banner"]:hover,
-.page-main-card:hover,
-[data-main-card="true"]:hover,
-.main-card:hover {
+[id$="-hero-banner"]:hover {
   transform: translateY(-2px) !important;
   box-shadow: var(--shadow-card-hover, var(--shadow-card)) !important;
   border-color: color-mix(in srgb, var(--color-primary, #4973FF) 28%, var(--surface-secondary-border, var(--border-color))) !important;
@@ -486,10 +461,10 @@ html.dark .bento-tone-sky {
   outline: var(--outline-subcard, none);
   outline-offset: var(--outline-offset-subcard, 0px);
   padding: var(--subcard-padding, 12px);
-  gap: 12px;
-  row-gap: 12px;
-  column-gap: 12px;
-  transition: transform var(--motion-normal) var(--motion-ease), box-shadow var(--motion-normal) var(--motion-ease), border-color var(--motion-normal) var(--motion-ease);
+  gap: var(--subcard-gap, 10px);
+  row-gap: var(--subcard-gap, 10px);
+  column-gap: var(--subcard-gap, 10px);
+  transition: transform var(--card-transition-duration, 260ms) var(--card-transition-ease, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow var(--card-transition-duration, 260ms) var(--card-transition-ease, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--card-transition-fast, 180ms) ease;
 }
 
 [data-subcard="true"]:hover,
@@ -891,11 +866,11 @@ html.dark .pillar-gradient-card[data-accent="purple"] .pillar-sub {
 }
 
 #horoscope-card-1 #horoscope-row-1-horizontal {
-  flex: 1 1 0% !important;
-  height: 100% !important;
+  flex: 0 0 auto !important;
+  height: auto !important;
   min-height: 0 !important;
   display: grid !important;
-  align-items: stretch !important;
+  align-items: start !important;
   gap: 15px !important;
   row-gap: 15px !important;
   column-gap: 15px !important;
@@ -903,15 +878,17 @@ html.dark .pillar-gradient-card[data-accent="purple"] .pillar-sub {
   padding: 0 !important;
 }
 
-#horoscope-card-1 #horoscope-row-1-horizontal > #horoscope-card-6,
 #horoscope-card-1 #horoscope-row-1-horizontal > #horoscope-card-profile {
-  height: 100% !important;
-  min-height: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
   box-sizing: border-box !important;
-  align-self: stretch !important;
+  align-self: start !important;
 }
 
 #horoscope-card-1 #horoscope-row-1-horizontal > #horoscope-card-6 {
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  align-self: start !important;
   padding: 5px !important;
 }
 
@@ -1198,7 +1175,7 @@ html.dark[data-card-style] #weather-widget-card:hover {
 }
 
 /* BUTTON & HOME SCREEN SWITCHER DOCK BORDER RADIUS 999PX FORMAT */
-button:not(#weather-widget-card):not([data-weather-card="true"]):not([data-box-tab="true"]):not(#el-p2-button-4):not(#el-p2-button-5):not(.edu-presented-book-3d):not(.edu-book-slot):not(.education-book-media-rounded):not(.no-theme-btn):not([data-rect-button="true"]):not(.exp-bento-rect-btn):not(.exp-spatial-card-btn),
+button:not(#weather-widget-card):not([data-weather-card="true"]):not([data-box-tab="true"]):not(#el-p2-button-4):not(#el-p2-button-5):not(.edu-presented-book-3d):not(.edu-book-slot):not(.education-book-media-rounded):not(.no-theme-btn):not([data-rect-button="true"]):not(.exp-bento-rect-btn),
 [data-element-type="button"],
 .btn-pill,
 .theme-capsule-btn,
@@ -1560,16 +1537,7 @@ h3.card-title,
   -webkit-backdrop-filter: blur(var(--glass-card-blur, 18px)) saturate(var(--glass-card-saturate, 145%));
 }
 
-html[data-card-style="frost-ice-neu"]
-  #skills-swot-grid .swot-quadrant-card[data-swot] {
-  background: color-mix(in srgb, var(--swot-accent) 8%, var(--surface-secondary-bg, var(--bg-card))) !important;
-  border: 1px solid color-mix(in srgb, var(--swot-accent) 32%, var(--surface-secondary-border, transparent)) !important;
-  box-shadow: var(--neu-raised-shadow, var(--elev-card-l2)) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-html:is([data-card-style="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-card-style="walnut-wood"])
+html:is([data-card-style="cowhide-leather"], [data-card-style="walnut-wood"])
   #skills-swot-grid .swot-quadrant-card[data-swot] {
   background: linear-gradient(
     145deg,
@@ -1743,23 +1711,7 @@ html[data-card-style="mica-fluent"] .swot-quadrant-card .swot-corner-inner {
   -webkit-backdrop-filter: blur(18px);
 }
 
-/* Frost Ice Neumorphism — Authentic Matte Soft UI (No Borders, Dual Shadows) */
-html[data-card-style="frost-ice-neu"] .swot-quadrant-card .swot-corner-outer {
-  background: var(--surface-primary-bg, #E0E5EC);
-  border: none;
-  box-shadow: -6px -6px 12px rgba(255, 255, 255, 0.85), 6px 6px 12px rgba(163, 177, 198, 0.60);
-}
-html[data-card-style="frost-ice-neu"] .swot-quadrant-card .swot-corner-inner {
-  background: var(--surface-primary-bg, #E0E5EC);
-  border: none;
-  box-shadow: inset -4px -4px 8px rgba(255, 255, 255, 0.85), inset 4px 4px 8px rgba(163, 177, 198, 0.60);
-}
-html[data-card-style="frost-ice-neu"] .swot-quadrant-card .swot-corner-letter {
-  color: var(--swot-accent);
-  text-shadow: none;
-}
-
-/* Cowhide Leather, Dark Cowhide Leather & Walnut Wood */
+/* Cowhide Leather & Walnut Wood */
 html[data-card-style="cowhide-leather"] .swot-quadrant-card .swot-corner-outer {
   background: color-mix(in srgb, var(--swot-accent) 32%, rgba(120, 66, 22, 0.82));
   border: 1.5px solid color-mix(in srgb, var(--swot-accent) 55%, #522E10);
@@ -1781,7 +1733,7 @@ html[data-card-style="cowhide-leather"] .swot-quadrant-card .swot-corner-letter 
   text-shadow: 0 2px 4px rgba(42, 18, 4, 0.72);
 }
 
-html:is([data-card-style="dark-cowhide-leather"], [data-card-style="walnut-wood"]) .swot-quadrant-card .swot-corner-outer {
+html[data-card-style="walnut-wood"] .swot-quadrant-card .swot-corner-outer {
   background: color-mix(in srgb, var(--swot-accent) 28%, rgba(24, 24, 27, 0.88));
   border: 1.5px solid color-mix(in srgb, var(--swot-accent) 58%, rgba(245, 196, 120, 0.42));
   outline: 1px dashed rgba(245, 196, 120, 0.45);
@@ -1789,7 +1741,7 @@ html:is([data-card-style="dark-cowhide-leather"], [data-card-style="walnut-wood"
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-html:is([data-card-style="dark-cowhide-leather"], [data-card-style="walnut-wood"]) .swot-quadrant-card .swot-corner-inner {
+html[data-card-style="walnut-wood"] .swot-quadrant-card .swot-corner-inner {
   background: linear-gradient(145deg, color-mix(in srgb, var(--swot-accent) 72%, #27272A) 0%, color-mix(in srgb, var(--swot-accent) 55%, #09090B) 100%);
   border: 1.5px solid #F5C478;
   outline: 1px dashed rgba(245, 196, 120, 0.55);
@@ -1797,7 +1749,7 @@ html:is([data-card-style="dark-cowhide-leather"], [data-card-style="walnut-wood"
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-html:is([data-card-style="dark-cowhide-leather"], [data-card-style="walnut-wood"]) .swot-quadrant-card .swot-corner-letter {
+html[data-card-style="walnut-wood"] .swot-quadrant-card .swot-corner-letter {
   color: #FFFFFF;
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
 }
@@ -1921,10 +1873,10 @@ html[data-card-style="deep-ocean"] :is(
   gap: 8px !important;
   box-sizing: border-box !important;
   border-radius: var(--radius-global, var(--radius-primary-surface, var(--radius-card, 14px))) !important;
-  font-family: var(--font-play, 'Play', sans-serif) !important;
-  font-weight: 800 !important;
-  font-size: 14px !important;
-  line-height: 1 !important;
+  font-family: var(--font-primary, 'Play', sans-serif) !important;
+  font-weight: var(--fw-bold, 700) !important;
+  font-size: var(--fs-button, 14px) !important;
+  line-height: var(--lh-button, 1.35) !important;
   letter-spacing: 0.01em !important;
   white-space: nowrap !important;
   text-align: center !important;
@@ -2370,8 +2322,8 @@ html[data-card-style="cowhide-leather"] .themed-image-card-badge {
 .banner-card:hover .project-detail-banner-media img,
 .banner-card:hover .project-detail-banner-media video,
 #project-detail-banner:hover .project-detail-banner-media img,
-#contact-hero-banner:hover .project-detail-banner-media img,
-#ai-assistant-hero-banner:hover .project-detail-banner-media video {
+#contact-hero-banner:hover .project-detail-banner-media :is(img, video),
+#ai-assistant-hero-banner:hover .project-detail-banner-media :is(img, video) {
   opacity: 1 !important;
   transform: translateZ(0) scale(1.02);
 }
@@ -3538,70 +3490,70 @@ html:is([data-card-style="liquid-glass"], [data-card-style="dark-liquid-glass"])
 }
 
 /* Chi tiết công việc (#experience-main-card): Đa màu nền cho từng subcard trên các giao diện kính/sáng/tối (trừ da bò) */
-html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="indigo"] {
+html:not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="indigo"] {
   background: linear-gradient(145deg, rgba(238, 242, 255, 0.78) 0%, rgba(224, 231, 255, 0.64) 100%) !important;
   border: 1px solid rgba(165, 180, 252, 0.56) !important;
 }
-html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="blue"] {
+html:not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="blue"] {
   background: linear-gradient(145deg, rgba(239, 246, 255, 0.80) 0%, rgba(219, 234, 254, 0.66) 100%) !important;
   border: 1px solid rgba(147, 197, 253, 0.58) !important;
 }
-html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="sky"] {
+html:not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="sky"] {
   background: linear-gradient(145deg, rgba(240, 249, 255, 0.82) 0%, rgba(224, 242, 254, 0.68) 100%) !important;
   border: 1px solid rgba(125, 211, 252, 0.58) !important;
 }
-html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="amber"] {
+html:not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="amber"] {
   background: linear-gradient(145deg, rgba(255, 247, 237, 0.82) 0%, rgba(254, 243, 199, 0.68) 100%) !important;
   border: 1px solid rgba(252, 211, 77, 0.58) !important;
 }
-html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="emerald"] {
+html:not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="emerald"] {
   background: linear-gradient(145deg, rgba(236, 253, 245, 0.80) 0%, rgba(209, 250, 229, 0.66) 100%) !important;
   border: 1px solid rgba(110, 231, 183, 0.58) !important;
 }
-html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="teal"],
-html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="cyan"] {
+html:not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="teal"],
+html:not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="cyan"] {
   background: linear-gradient(145deg, rgba(236, 254, 255, 0.80) 0%, rgba(204, 251, 241, 0.66) 100%) !important;
   border: 1px solid rgba(94, 234, 212, 0.58) !important;
 }
-html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="purple"] {
+html:not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="purple"] {
   background: linear-gradient(145deg, rgba(245, 243, 255, 0.80) 0%, rgba(237, 233, 254, 0.66) 100%) !important;
   border: 1px solid rgba(196, 181, 253, 0.58) !important;
 }
-html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="pink"] {
+html:not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="pink"] {
   background: linear-gradient(145deg, rgba(253, 242, 248, 0.80) 0%, rgba(252, 231, 243, 0.66) 100%) !important;
   border: 1px solid rgba(249, 168, 212, 0.58) !important;
 }
 
-html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="indigo"] {
+html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="indigo"] {
   background: linear-gradient(145deg, rgba(30, 27, 75, 0.64) 0%, rgba(15, 23, 42, 0.72) 100%) !important;
   border: 1px solid rgba(129, 140, 248, 0.30) !important;
 }
-html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="blue"] {
+html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="blue"] {
   background: linear-gradient(145deg, rgba(23, 37, 84, 0.64) 0%, rgba(15, 23, 42, 0.72) 100%) !important;
   border: 1px solid rgba(96, 165, 250, 0.30) !important;
 }
-html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="sky"] {
+html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="sky"] {
   background: linear-gradient(145deg, rgba(12, 74, 110, 0.62) 0%, rgba(15, 23, 42, 0.72) 100%) !important;
   border: 1px solid rgba(56, 189, 248, 0.30) !important;
 }
-html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="amber"] {
+html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="amber"] {
   background: linear-gradient(145deg, rgba(69, 26, 3, 0.60) 0%, rgba(15, 23, 42, 0.72) 100%) !important;
   border: 1px solid rgba(251, 191, 36, 0.30) !important;
 }
-html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="emerald"] {
+html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="emerald"] {
   background: linear-gradient(145deg, rgba(6, 78, 59, 0.62) 0%, rgba(15, 23, 42, 0.72) 100%) !important;
   border: 1px solid rgba(52, 211, 153, 0.30) !important;
 }
-html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="teal"],
-html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="cyan"] {
+html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="teal"],
+html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="cyan"] {
   background: linear-gradient(145deg, rgba(19, 78, 74, 0.62) 0%, rgba(15, 23, 42, 0.72) 100%) !important;
   border: 1px solid rgba(45, 212, 191, 0.30) !important;
 }
-html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="purple"] {
+html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="purple"] {
   background: linear-gradient(145deg, rgba(46, 16, 101, 0.62) 0%, rgba(15, 23, 42, 0.72) 100%) !important;
   border: 1px solid rgba(192, 132, 252, 0.30) !important;
 }
-html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="pink"] {
+html:is(.dark, [data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #experience-main-card .exp-bento-item-card[data-bento-subtone="pink"] {
   background: linear-gradient(145deg, rgba(80, 7, 36, 0.60) 0%, rgba(15, 23, 42, 0.72) 100%) !important;
   border: 1px solid rgba(251, 113, 133, 0.30) !important;
 }
@@ -3823,35 +3775,6 @@ html[data-card-style="cowhide-leather"] #skills-languages-section [id^="skills-l
 html[data-card-style="cowhide-leather"] #skills-languages-section [id^="skills-language-card-"] .skills-lang-ring-arc,
 html[data-card-style="cowhide-leather"] #skills-languages-section [id^="skills-language-card-"] .skills-lang-level {
   color: #FDE68A !important;
-}
-
-/* Dark Cowhide Leather (Da Bò Tối Màu) surface & subcard styling */
-html[data-card-style="dark-cowhide-leather"] :is([id^="services-detail-panel-"], #services-expanded-card, #systems-expanded-card, [id^="system-expanded-card-"], [id^="system-detail-modal-"], #skills-languages-section) {
-  background: linear-gradient(145deg, #2B221E 0%, #1C1613 52%, #140F0D 100%) !important;
-  border: 1.5px solid #3E3028 !important;
-  outline: 1.5px dashed rgba(245, 222, 179, 0.42);
-  outline-offset: -7px;
-  color: #FFF8EE !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-html[data-card-style="dark-cowhide-leather"] :is([id^="services-detail-panel-"], #services-expanded-card, #systems-expanded-card, [id^="system-expanded-card-"], [id^="system-detail-modal-"]) [data-subcard="true"]:not([data-multicolor-bento="true"]):not([data-bento-styled="true"]),
-html[data-card-style="dark-cowhide-leather"] #skills-languages-section [id^="skills-language-card-"],
-html[data-card-style="dark-cowhide-leather"] #el-p3-div-90 {
-  background: linear-gradient(145deg, rgba(36, 28, 24, 0.96) 0%, rgba(20, 15, 13, 0.98) 100%) !important;
-  border: 1.5px solid #3E3028 !important;
-  outline: 1px dashed rgba(245, 222, 179, 0.30);
-  outline-offset: -5px;
-  color: #FFF8EE !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-html[data-card-style="dark-cowhide-leather"] #skills-languages-section [id^="skills-language-card-"] .skills-lang-title,
-html[data-card-style="dark-cowhide-leather"] #skills-languages-section [id^="skills-language-card-"] .skills-lang-ring-arc,
-html[data-card-style="dark-cowhide-leather"] #skills-languages-section [id^="skills-language-card-"] .skills-lang-level {
-  color: #E5B87E !important;
 }
 
 /* Walnut Wood Grain (Vân Gỗ Óc Chó) surface & subcard styling */
@@ -4083,7 +4006,7 @@ html.dark #skills-languages-section #skills-language-card-ai :is(.skills-lang-ti
 .card-grid {
   --card-min-width: 265px;
   --card-max-width: 1fr;
-  --card-grid-gap: var(--space-card-gap, 16px);
+  --card-grid-gap: var(--card-gap, 14px);
   --card-aspect-ratio: auto;
   --card-padding: var(--space-card-padding, 16px);
   --card-grid-align: stretch;
@@ -4095,9 +4018,9 @@ html.dark #skills-languages-section #skills-language-card-ai :is(.skills-lang-ti
     minmax(min(100%, var(--card-min-width, 265px)), var(--card-max-width, 1fr))
   ) !important;
   grid-auto-rows: 1fr !important;
-  gap: var(--card-grid-gap, 16px) !important;
-  row-gap: var(--card-grid-gap, 16px) !important;
-  column-gap: var(--card-grid-gap, 16px) !important;
+  gap: var(--card-grid-gap, 14px) !important;
+  row-gap: var(--card-grid-gap, 14px) !important;
+  column-gap: var(--card-grid-gap, 14px) !important;
   width: 100% !important;
   min-width: 0 !important;
   align-items: var(--card-grid-align, stretch) !important;
@@ -4280,8 +4203,12 @@ html.dark #skills-languages-section #skills-language-card-ai :is(.skills-lang-ti
   box-sizing: border-box !important;
   background: transparent !important;
   background-color: transparent !important;
+  background-image: none !important;
   border: none !important;
+  outline: none !important;
   box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 #services-page-container .services-cards-grid,
@@ -4289,6 +4216,14 @@ html.dark #skills-languages-section #skills-language-card-ai :is(.skills-lang-ti
   grid-area: 1 / 1 !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   grid-auto-rows: minmax(var(--grid-services-row-min, 220px), 1fr) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 @media (max-width: 1023px) {
@@ -4306,27 +4241,34 @@ html.dark #skills-languages-section #skills-language-card-ai :is(.skills-lang-ti
   }
 }
 
-/* Thẻ hệ thống: Desktop 4 cột, Tablet 2 cột, Mobile 1 cột, tất cả thẻ có chiều cao bằng nhau */
+/* Thẻ hệ thống Equal Grid: Desktop 3 cột, Desktop ~ Tablet 2 cột, Tablet 2 cột, Mobile 1 cột, cùng chiều cao mỗi hàng & bo góc đồng nhất */
 #systems-page-container .systems-cards-grid {
   display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  grid-auto-rows: 1fr !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-rows: auto !important;
   align-items: stretch !important;
+  justify-items: stretch !important;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
   #systems-page-container .systems-cards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-auto-rows: 1fr !important;
+    grid-auto-rows: auto !important;
     align-items: stretch !important;
   }
 }
 
-@media (max-width: 599px) {
+@media (max-width: 639px) {
   #systems-page-container .systems-cards-grid {
     grid-template-columns: minmax(0, 1fr) !important;
-    grid-auto-rows: 1fr !important;
+    grid-auto-rows: auto !important;
     align-items: stretch !important;
+  }
+
+  #systems-page-container .systems-cards-grid > *,
+  #systems-page-container .system-card-tile {
+    height: auto !important;
+    min-height: 0 !important;
   }
 }
 
@@ -4353,7 +4295,16 @@ html.dark #skills-languages-section #skills-language-card-ai :is(.skills-lang-ti
   height: 100% !important;
   min-height: 160px !important;
   align-self: stretch !important;
+  border-radius: var(--radius-card, 14px) !important;
   box-sizing: border-box !important;
+}
+
+@media (max-width: 639px) {
+  #systems-page-container .systems-cards-grid > *,
+  #systems-page-container .system-card-tile {
+    height: auto !important;
+    min-height: 0 !important;
+  }
 }
 
 /* Unified Project Card geometry & token spacing */
@@ -4705,134 +4656,27 @@ html[data-card-style] #services-page-container .domain-card:not([data-multicolor
 /* ========================================================================= */
 /* HIỆU ỨNG 1: LIQUID COLOR REVEAL ON HOVER (IMAGE-COLOR HARMONIZED)         */
 /* ========================================================================= */
-#services-page-container .domain-card .service-card-hover-flood {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  pointer-events: none;
-  overflow: hidden;
-  clip-path: circle(0% at var(--hover-x, 50%) var(--hover-y, 50%));
-  opacity: 0;
-  transform: scale(0.97);
-  transition:
-    clip-path 460ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: clip-path, opacity, transform;
-}
-
-/* Tầng 1: Chiết xuất sắc độ thực tế từ chính hình ảnh minh họa của thẻ dịch vụ */
+#services-page-container .domain-card .service-card-hover-flood,
+#services-page-container .domain-card .service-card-hover-flood::before,
+#services-page-container .domain-card .service-card-hover-flood::after,
 #services-page-container .domain-card .service-card-hover-image-aura {
-  position: absolute;
-  inset: -24%;
-  background-image: var(--service-card-img-url);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  filter: blur(34px) saturate(1.55) brightness(1.06);
-  opacity: 0.44;
-  transform: scale(1.12);
-  pointer-events: none;
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
-html.dark #services-page-container .domain-card .service-card-hover-image-aura {
-  filter: blur(36px) saturate(1.45) brightness(0.76);
-  opacity: 0.42;
-}
-
-/* Tầng 2: Lớp chất lỏng màu đồng bộ với hình ảnh & độ tương phản của Theme */
-#services-page-container .domain-card .service-card-hover-flood::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle at var(--hover-x, 50%) var(--hover-y, 50%),
-    color-mix(in srgb, var(--service-card-accent, var(--color-primary, #6D28D9)) 26%, transparent) 0%,
-    color-mix(
-      in srgb,
-      var(--service-card-accent, var(--color-primary, #6D28D9)) 18%,
-      var(--bg-card, rgba(255, 255, 255, 0.78))
-    ) 56%,
-    color-mix(
-      in srgb,
-      var(--service-card-accent, var(--color-primary, #6D28D9)) 14%,
-      var(--bg-card, rgba(255, 255, 255, 0.86))
-    ) 100%
-  );
-  opacity: 0.92;
-}
-
-html.dark #services-page-container .domain-card .service-card-hover-flood::before {
-  background: radial-gradient(
-    circle at var(--hover-x, 50%) var(--hover-y, 50%),
-    color-mix(in srgb, var(--service-card-accent-dark, var(--color-primary, #38BDF8)) 30%, rgba(15, 23, 42, 0.48)) 0%,
-    color-mix(in srgb, var(--service-card-accent-dark, var(--color-primary, #38BDF8)) 20%, rgba(15, 23, 42, 0.72)) 58%,
-    color-mix(in srgb, var(--service-card-accent-dark, var(--color-primary, #38BDF8)) 14%, rgba(15, 23, 42, 0.84)) 100%
-  );
-}
-
-/* Tầng 3: Lớp ánh sáng phản chiếu kính mềm đồng bộ viền theo màu ảnh */
-#services-page-container .domain-card .service-card-hover-flood::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle at var(--hover-x, 50%) var(--hover-y, 50%),
-    color-mix(in srgb, var(--glass-highlight, rgba(255, 255, 255, 0.85)) 38%, transparent) 0%,
-    transparent 62%
-  );
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--service-card-accent, var(--color-primary, #6D28D9)) 38%, transparent),
-    inset 0 1px 0 var(--glass-highlight, rgba(255, 255, 255, 0.55));
-  opacity: 0.95;
-}
-
-/* Chỉ kích hoạt Hover Liquid Color Reveal trên thiết bị có con trỏ hover & khi không ở trạng thái mở rộng */
 @media (hover: hover) and (pointer: fine) {
-  #services-page-container .domain-card:not([data-expanded-active="true"]):hover .service-card-hover-flood {
-    opacity: 1;
-    clip-path: circle(155% at var(--hover-x, 50%) var(--hover-y, 50%));
-    transform: scale(1);
-    transition:
-      clip-path 580ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
   #services-page-container .domain-card:not([data-expanded-active="true"]):hover {
-    transform: translateY(-3px) !important;
     border-color: var(--service-card-border-light, var(--service-hover-border)) !important;
-    box-shadow:
-      0 20px 42px -12px color-mix(in srgb, var(--service-card-accent, var(--color-primary, #4F46E5)) 34%, rgba(15, 23, 42, 0.22)),
-      0 0 0 1px color-mix(in srgb, var(--service-card-accent, var(--color-primary, #6D28D9)) 34%, transparent),
-      inset 0 1px 0 var(--glass-highlight, rgba(255, 255, 255, 0.72)) !important;
   }
 
   html.dark #services-page-container .domain-card:not([data-expanded-active="true"]):hover {
     border-color: var(--service-card-border-dark, var(--service-hover-border)) !important;
-    box-shadow:
-      0 24px 50px -12px color-mix(in srgb, var(--service-card-accent-dark, var(--color-primary, #38BDF8)) 38%, rgba(2, 6, 23, 0.75)),
-      0 0 24px -4px color-mix(in srgb, var(--service-card-accent-dark, var(--color-primary, #38BDF8)) 32%, transparent),
-      inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
   }
 
   #services-page-container .domain-card:not([data-expanded-active="true"]):hover .service-desc-text {
     color: var(--text-primary) !important;
   }
-
-  #services-page-container .domain-card:not([data-expanded-active="true"]):hover .service-img-pop {
-    transform: translate3d(0px, -3px, 0) scale(1.08) !important;
-  }
-}
-
-/* Keyboard Focus Reveal for Accessibility */
-#services-page-container .domain-card:not([data-expanded-active="true"]):focus-visible .service-card-hover-flood {
-  opacity: 1;
-  clip-path: circle(155% at 50% 50%);
-  transform: scale(1);
 }
 #services-page-container .domain-card:not([data-expanded-active="true"]):focus-visible {
   outline: 2px solid var(--service-card-accent, var(--color-focus-ring, var(--color-primary)));
@@ -4841,11 +4685,11 @@ html.dark #services-page-container .domain-card .service-card-hover-flood::befor
 }
 
 /* Tinh chỉnh vật liệu Liquid Color Reveal đồng bộ ảnh trên các họ Theme đặc thù */
-html:is([data-card-style="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-card-style="walnut-wood"]) #services-page-container .domain-card .service-card-hover-image-aura {
+html:is([data-card-style="cowhide-leather"], [data-card-style="walnut-wood"]) #services-page-container .domain-card .service-card-hover-image-aura {
   opacity: 0.34;
   filter: blur(36px) saturate(1.25) brightness(0.75);
 }
-html:is([data-card-style="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-card-style="walnut-wood"]) #services-page-container .domain-card .service-card-hover-flood::before {
+html:is([data-card-style="cowhide-leather"], [data-card-style="walnut-wood"]) #services-page-container .domain-card .service-card-hover-flood::before {
   background: radial-gradient(
     circle at var(--hover-x, 50%) var(--hover-y, 50%),
     color-mix(in srgb, var(--service-card-accent-dark, #F5C478) 28%, rgba(66, 36, 14, 0.42)) 0%,
@@ -4853,7 +4697,7 @@ html:is([data-card-style="cowhide-leather"], [data-card-style="dark-cowhide-leat
     rgba(28, 16, 8, 0.72) 100%
   );
 }
-html:is([data-card-style="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-card-style="walnut-wood"]) #services-page-container {
+html:is([data-card-style="cowhide-leather"], [data-card-style="walnut-wood"]) #services-page-container {
   --service-expanded-surface: var(--bg-card);
   --service-expanded-border: var(--border-strong, #522E10);
 }
@@ -4966,9 +4810,9 @@ html.dark #services-page-container .domain-card-sub {
   align-items: center;
   justify-content: space-between;
   padding: 14px 16px !important;
-  height: 100% !important;
-  min-height: 132px !important;
-  align-self: stretch !important;
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: start !important;
   box-sizing: border-box !important;
   border-radius: var(--radius-card, 14px);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.45));
@@ -5033,28 +4877,11 @@ html.dark #services-page-container .domain-card-sub {
   transition: none !important;
 }
 
-/* Hiệu ứng Color Reveal: Màu sắc lan dần khắp thẻ Hệ thống từ vị trí trỏ chuột / focus */
+/* Đã vô hiệu hóa hiệu ứng rê chuột lóe sáng cho thẻ Hệ thống */
 #systems-page-container .system-card-tile .system-card-hover-flood {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  clip-path: circle(0% at var(--hover-x, 50%) var(--hover-y, 50%));
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--reveal-accent, #6366f1) 38%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.42);
-  transition:
-    clip-path 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.42s ease;
-  will-change: clip-path, opacity;
-}
-
-#systems-page-container .system-card-tile:hover .system-card-hover-flood,
-#systems-page-container .system-card-tile:focus-visible .system-card-hover-flood {
-  opacity: 1;
-  clip-path: circle(165% at var(--hover-x, 50%) var(--hover-y, 50%));
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 #systems-page-container .system-card-tile:hover {
@@ -5216,6 +5043,10 @@ html[data-card-style] .video-play-btn {
 #home-hero-video-play-btn.db-magnetic-play-btn,
 html[data-card-style] #home-hero-video-play-btn.db-magnetic-play-btn {
   animation: none !important;
+  border-radius: 50% !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
+  min-width: 0 !important;
   transition:
     background 260ms ease,
     border-color 260ms ease,
@@ -5426,38 +5257,6 @@ html[data-card-style="cowhide-leather"] .video-play-btn--interview {
   --vp-bg-hover: linear-gradient(145deg, #a6692f 0%, #713e15 100%);
 }
 
-/* --- Da bò tối màu (Dark Cowhide Leather & Cream Stitch) --- */
-html[data-card-style="dark-cowhide-leather"] .video-play-btn::before {
-  display: none !important;
-  content: none !important;
-}
-html[data-card-style="dark-cowhide-leather"] .video-play-btn {
-  --vp-backdrop: none;
-  --vp-outline: 1.5px dashed rgba(245, 222, 179, 0.48);
-  --vp-outline-offset: -3px;
-  --vp-border: #3E3028;
-  --vp-text: #FFF8EE;
-  --vp-specular: rgba(245, 222, 179, 0.22);
-  --vp-shadow-ambient: 0 10px 22px rgba(10, 6, 4, 0.70);
-  --vp-shadow-hover: 0 14px 30px rgba(10, 6, 4, 0.84);
-  --vp-sound-bg: rgba(229, 184, 126, 0.16);
-  --vp-sound-border: rgba(245, 222, 179, 0.42);
-  --vp-sound-hover: rgba(229, 184, 126, 0.28);
-}
-html[data-card-style="dark-cowhide-leather"] .video-play-btn:hover,
-html[data-card-style="dark-cowhide-leather"] .video-play-btn:focus-visible {
-  --vp-outline: 1.5px dashed rgba(245, 222, 179, 0.82);
-  border-color: #E5B87E !important;
-}
-html[data-card-style="dark-cowhide-leather"] .video-play-btn--home,
-html[data-card-style="dark-cowhide-leather"] .video-play-btn--about,
-html[data-card-style="dark-cowhide-leather"] .video-play-btn--letter,
-html[data-card-style="dark-cowhide-leather"] .video-play-btn--systems,
-html[data-card-style="dark-cowhide-leather"] .video-play-btn--interview {
-  --vp-bg: linear-gradient(145deg, #3A2E28 0%, #1C1613 100%);
-  --vp-bg-hover: linear-gradient(145deg, #4A3B33 0%, #2B221E 100%);
-}
-
 /* --- Vân gỗ óc chó (Walnut Wood Grain & Solid Brass Hairline) --- */
 html[data-card-style="walnut-wood"] .video-play-btn::before {
   display: none !important;
@@ -5516,39 +5315,6 @@ html[data-card-style="deep-ocean"] .video-play-btn--letter {
   --vp-bg: linear-gradient(135deg, #06b6d4 0%, #0284c7 60%, #1d4ed8 100%);
   --vp-bg-hover: linear-gradient(135deg, #22d3ee 0%, #0ea5e9 60%, #2563eb 100%);
   --vp-text: #FFFFFF;
-}
-
-/* --- Theme 13: Băng Tuyết Nổi Khối (Sáng & Tối · Pure Matte Neumorphism) --- */
-html[data-card-style="frost-ice-neu"] .video-play-btn {
-  --vp-backdrop: none;
-  --vp-border: transparent;
-  --vp-text: #22344A;
-  --vp-specular: transparent;
-  --vp-chase-a: transparent;
-  --vp-chase-b: transparent;
-  --vp-shadow-ambient: -5px -5px 10px rgba(255, 255, 255, 0.86), 5px 5px 10px rgba(163, 179, 199, 0.56);
-  --vp-shadow-hover: -6px -6px 13px rgba(255, 255, 255, 0.92), 6px 6px 13px rgba(163, 179, 199, 0.64);
-  --vp-sound-bg: #E0E8F2;
-  --vp-sound-border: transparent;
-  --vp-sound-hover: #E0E8F2;
-  animation: none !important;
-}
-html[data-card-style="frost-ice-neu"] .video-play-btn::before {
-  display: none !important;
-  content: none !important;
-}
-html[data-card-style="frost-ice-neu"] .video-play-btn--home,
-html[data-card-style="frost-ice-neu"] .video-play-btn--about,
-html[data-card-style="frost-ice-neu"] .video-play-btn--interview,
-html[data-card-style="frost-ice-neu"] .video-play-btn--systems {
-  --vp-bg: #E0E8F2;
-  --vp-bg-hover: #E0E8F2;
-}
-html[data-card-style="frost-ice-neu"] .video-play-btn--letter {
-  --vp-bg: #5B57E8;
-  --vp-bg-hover: #4B46D6;
-  --vp-text: #FFFFFF;
-  animation: none !important;
 }
 
 /* --- Theme 15: Mica Fluent (Kính Mica Phẳng) --- */
@@ -5676,7 +5442,7 @@ html[data-card-style="dark-flat-soft-ui"] .video-play-btn--letter {
     background-color var(--motion-normal, 220ms) ease;
 }
 
-html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="frost-ice-neu"]) :is(
+html:not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) :is(
   button[data-element-type="button"],
   .banner-control-pill,
   .nav-arrow-btn,
@@ -5692,11 +5458,12 @@ html:not([data-card-style="cowhide-leather"]):not([data-card-style="dark-cowhide
 /* ========================================================================= */
 /* THEME-AWARE TIER RADII ACROSS ALL THEMES (DEFAULT 14PX, CUSTOM RADIUS)    */
 /* ========================================================================= */
+.u420-unified-surface:not(#pdf-page-container),
 .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
 [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
 .page-cards-track,
 [id$="-cards-track"] {
-  border-radius: var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))) !important;
+  border-radius: var(--unified-surface-radius, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) !important;
 }
 
 [data-section-card="true"]:not(.page-main-card):not([data-main-card="true"]):not(#pdf-page-container):not(#app-header):not(#app-footer):not(#weather-widget-card):not(#weather-card):not(.weather-card),
@@ -5818,36 +5585,31 @@ html[data-card-style] #education-book-view .education-book-paper--right {
   border-radius: var(--radius-video, var(--radius-banner, 14px)) !important;
 }
 
-#app-header {
-  border-top-left-radius: 0px !important;
-  border-top-right-radius: 0px !important;
-  border-bottom-left-radius: var(--radius-global, 14px) !important;
-  border-bottom-right-radius: var(--radius-global, 14px) !important;
-  border-radius: 0 0 var(--radius-global, 14px) var(--radius-global, 14px) !important;
+#app-header,
+#mobile-menu-trigger-btn,
+#mobile-floating-page-nav > div {
+  border-radius: var(--unified-surface-radius, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
 }
 
 #app-footer {
-  border-top-left-radius: var(--radius-global, 14px) !important;
-  border-top-right-radius: var(--radius-global, 14px) !important;
-  border-bottom-left-radius: 0px !important;
-  border-bottom-right-radius: 0px !important;
-  border-radius: var(--radius-global, 14px) var(--radius-global, 14px) 0 0 !important;
+  border-radius: var(--unified-surface-radius, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
 }
 
 /* ========================================================================= */
-/* UNIFIED SHELL WIDTH (1000PX) FOR HEADER/FOOTER/MAIN CARDS; PDF 1250PX     */
+/* UNIFIED SHELL WIDTH FOR HEADER/FOOTER/MAIN CARDS                          */
 /* ========================================================================= */
 #pdf-page-container {
-  max-width: var(--home-main-card-w, var(--main-card-target-w, 1200px)) !important;
+  max-width: var(--unified-shell-max-w, var(--home-main-card-w, var(--main-card-target-w, 1200px))) !important;
   box-sizing: border-box !important;
 }
 
 #app-header,
 #app-footer,
+.u420-unified-surface:not(#pdf-page-container),
 .page-main-card:not(#pdf-page-container),
 [data-main-card="true"]:not(#pdf-page-container),
 #main-card-container {
-  max-width: var(--main-card-target-w, 1200px) !important;
+  max-width: var(--unified-shell-max-w, var(--main-card-target-w, 1200px)) !important;
   box-sizing: border-box !important;
 }
 
@@ -5957,19 +5719,19 @@ html[data-card-style="cowhide-leather"] :is(.bento-color-blue, .bento-color-emer
 
 /* ========================================================================= */
 /* SUB-CARDS 3 TRỤ CỘT VẬN HÀNH & GIÁ TRỊ CỐT LÕI                           */
-/* Kích thước bằng nội dung bên trong card, các sub card bằng nhau         */
+/* Số cột thích ứng qua @container about-triplet-card trong container-system */
 /* ========================================================================= */
-#about-operating-pillars-card .grid,
-#about-core-values-card .grid {
+#about-operating-pillars-card .about-triplet-grid,
+#about-core-values-card .about-triplet-grid {
   display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  grid-template-rows: minmax(0, 1fr) !important;
   align-items: stretch !important;
   height: auto !important;
 }
 
 #about-operating-pillars-card .pillar-gradient-card,
-#about-core-values-card .pillar-gradient-card {
+#about-core-values-card .pillar-gradient-card,
+#about-operating-pillars-card .about-triplet-item,
+#about-core-values-card .about-triplet-item {
   height: 100% !important;
   display: flex !important;
   flex-direction: column !important;
@@ -6078,61 +5840,37 @@ html body #projects-grid :is(.project-card, article.project-card, [id^="project-
   min-width: 0 !important;
 }
 
-/* Trang Dịch vụ: Responsive Grid 3 Card View (Desktop 3x2 -> Tablet 2x3 -> Mobile 1x6) */
+/* Trang Dịch vụ: Đồng bộ hoàn toàn Responsive Grid với Trang Hệ thống (Mobile 1 cột -> >=640px 2 cột -> >=1280px 3 cột) */
 #services-page-container #services-cards-grid.services-responsive-grid,
 #services-page-container .services-cards-grid.services-responsive-grid {
   display: grid !important;
   grid-area: 1 / 1 !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  grid-auto-rows: minmax(var(--grid-services-row-min, 220px), 1fr) !important;
-  gap: clamp(12px, 1.4vw, 18px) !important;
-  row-gap: clamp(12px, 1.4vw, 18px) !important;
-  column-gap: clamp(12px, 1.4vw, 18px) !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-auto-rows: auto !important;
+  gap: 16px !important;
+  row-gap: 16px !important;
+  column-gap: 16px !important;
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
-  align-items: stretch !important;
+  align-items: start !important;
   justify-items: stretch !important;
   align-content: start !important;
   padding-bottom: 4px !important;
 }
 
-@container services-grid (min-width: 820px) {
-  #services-page-container #services-cards-grid.services-responsive-grid,
-  #services-page-container .services-cards-grid.services-responsive-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    grid-auto-rows: minmax(var(--grid-services-row-min, 220px), 1fr) !important;
-  }
-}
-
-@container services-grid (min-width: 560px) and (max-width: 819.98px) {
+@media (min-width: 640px) {
   #services-page-container #services-cards-grid.services-responsive-grid,
   #services-page-container .services-cards-grid.services-responsive-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-auto-rows: minmax(var(--grid-services-row-min, 208px), 1fr) !important;
-  }
-}
-
-@container services-grid (max-width: 559.98px) {
-  #services-page-container #services-cards-grid.services-responsive-grid,
-  #services-page-container .services-cards-grid.services-responsive-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
     grid-auto-rows: auto !important;
   }
 }
 
-@media (max-width: 1023.98px) {
+@media (min-width: 1280px) {
   #services-page-container #services-cards-grid.services-responsive-grid,
   #services-page-container .services-cards-grid.services-responsive-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-auto-rows: minmax(var(--grid-services-row-min, 208px), 1fr) !important;
-  }
-}
-
-@media (max-width: 767.98px) {
-  #services-page-container #services-cards-grid.services-responsive-grid,
-  #services-page-container .services-cards-grid.services-responsive-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     grid-auto-rows: auto !important;
   }
 }
@@ -7262,7 +7000,7 @@ html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-sh
 }
 
 html.dark .bento-studio-card,
-html:is([data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"], [data-card-style="dark-flat-soft-ui"], [data-card-style="dark-iridescent-liquid-glass"]) .bento-studio-card {
+html:is([data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"], [data-card-style="dark-flat-soft-ui"]) .bento-studio-card {
   background: var(--bg-subcard, rgba(15, 23, 42, 0.78));
   border-color: rgba(255, 255, 255, 0.14);
   box-shadow:
@@ -7281,69 +7019,24 @@ html:is([data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"], [
 }
 
 .bento-studio-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 15;
-  opacity: 0;
-  transition: opacity 0.28s ease;
-  background: radial-gradient(
-    360px circle at var(--mx) var(--my),
-    rgba(99, 102, 241, 0.11),
-    rgba(56, 189, 248, 0.06) 42%,
-    transparent 72%
-  );
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .bento-studio-card[data-fx-mode="spotlight-3d"]:hover {
-    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px) scale(1.008);
-    border-color: rgba(99, 102, 241, 0.36);
-    box-shadow:
-      0 20px 38px -10px rgba(15, 23, 42, 0.15),
-      0 8px 18px -6px rgba(99, 102, 241, 0.16),
-      inset 0 1px 0 rgba(255, 255, 255, 0.98);
-  }
-
-  .bento-studio-card[data-fx-mode="spotlight-3d"]:hover::before {
-    opacity: 1;
-  }
-
-  .bento-studio-card[data-fx-mode="float-shadow"]:hover {
-    transform: translateY(-6px) scale(1.01);
-    border-color: rgba(59, 130, 246, 0.34);
-    box-shadow:
-      0 24px 44px -12px rgba(15, 23, 42, 0.18),
-      0 10px 20px -6px rgba(15, 23, 42, 0.09),
-      inset 0 1px 0 rgba(255, 255, 255, 0.98);
-  }
-
-  .bento-studio-card[data-fx-mode="float-shadow"]:hover::before {
-    opacity: 0.65;
-  }
-
-  .bento-studio-card[data-fx-mode="neon"]::before {
-    background: radial-gradient(
-      340px circle at var(--mx) var(--my),
-      rgba(56, 189, 248, 0.18),
-      rgba(168, 85, 247, 0.12) 45%,
-      transparent 74%
-    );
-  }
-
+  .bento-studio-card[data-fx-mode="spotlight-3d"]:hover,
+  .bento-studio-card[data-fx-mode="float-shadow"]:hover,
   .bento-studio-card[data-fx-mode="neon"]:hover {
-    transform: translateY(-5px) scale(1.01);
-    border-color: rgba(139, 92, 246, 0.56);
-    box-shadow:
-      0 20px 38px -10px rgba(15, 23, 42, 0.16),
-      0 0 22px -4px rgba(56, 189, 248, 0.32),
-      0 0 14px -4px rgba(139, 92, 246, 0.28);
+    transform: translateY(-2px);
+    border-color: rgba(99, 102, 241, 0.34);
   }
 
+  .bento-studio-card[data-fx-mode="spotlight-3d"]:hover::before,
+  .bento-studio-card[data-fx-mode="float-shadow"]:hover::before,
   .bento-studio-card[data-fx-mode="neon"]:hover::before {
-    opacity: 1;
+    display: none !important;
+    opacity: 0 !important;
   }
 
   .bento-studio-card[data-fx-mode="minimal"]:hover {

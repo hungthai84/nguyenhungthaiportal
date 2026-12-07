@@ -208,7 +208,7 @@ function getActiveFeaturesForTarget(item: PinnedTarget) {
   return features;
 }
 
-export const XRayInspector: React.FC<XRayInspectorProps> = ({
+export const XRayInspector: React.FC<XRayInspectorProps> = React.memo(({
   onShowNotification,
 }) => {
   const [isActive, setIsActive] = useState<boolean>(false);
@@ -825,4 +825,4 @@ export const XRayInspector: React.FC<XRayInspectorProps> = ({
       })}
     </div>
   );
-};
+});

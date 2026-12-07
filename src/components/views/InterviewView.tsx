@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   INTERVIEW_QUESTIONS,
   INTERVIEW_VIDEO_1_ALT_STREAM_URL,
@@ -58,18 +58,8 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
   const [isVideo2Ready, setIsVideo2Ready] = useState<boolean>(false);
   const [video2PlayNonce, setVideo2PlayNonce] = useState<number>(0);
   const [isAudioOn, setIsAudioOn] = useState<boolean>(false);
-  const [video2TimeSec, setVideo2TimeSec] = useState<number>(0);
 
   const currentQ = INTERVIEW_QUESTIONS[currentQIdx] || INTERVIEW_QUESTIONS[0];
-
-  const progressPct = useMemo(() => {
-    if (isPlayingVideo2) {
-      const segDuration = Math.max(1, currentQ.endSec - currentQ.startSec);
-      const elapsed = Math.max(0, Math.min(segDuration, video2TimeSec - currentQ.startSec));
-      return Math.max(0, Math.min(100, (elapsed / segDuration) * 100));
-    }
-    return ((currentQIdx + 1) / Math.max(1, INTERVIEW_QUESTIONS.length)) * 100;
-  }, [isPlayingVideo2, currentQ, video2TimeSec, currentQIdx]);
 
   const getVideo1StreamUrl = useCallback((stage: InterviewStreamStage): string => {
     return stage === 'alt' ? INTERVIEW_VIDEO_1_ALT_STREAM_URL : INTERVIEW_VIDEO_1_STREAM_URL;
@@ -244,7 +234,6 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
     setIsAudioOn(true);
     setIsVideo2Ready(false);
     setVideo2PlayNonce((prev) => prev + 1);
-    setVideo2TimeSec(0);
     pendingSeekSecRef.current = null;
 
     if (video2StageRef.current === 'iframe') {
@@ -301,7 +290,6 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
     setIsPlayingVideo2(false);
     setIsVideo2Ready(false);
     setIsAudioOn(false);
-    setVideo2TimeSec(0);
 
     const v2 = video2Ref.current;
     if (v2) {
@@ -378,7 +366,6 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
               const maxDur = Number.isFinite(v2.duration) && v2.duration > 0 ? v2.duration : q.startSec;
               const target = Math.min(q.startSec, Math.max(0, maxDur - 0.5));
               v2.currentTime = target;
-              setVideo2TimeSec(target);
               pendingSeekSecRef.current = null;
             } catch {
               pendingSeekSecRef.current = q.startSec;
@@ -474,7 +461,13 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
         <div
           id="interview-main-card"
           data-main-card="true"
+          data-shell-surface="main"
           data-floating-surface="main"
+          data-card-level="1"
+          data-card-type="hero"
+          data-card-surface="glass"
+          data-card-elevation="floating"
+          data-card-interaction="static"
           data-element-name="Thẻ chính Trang Phỏng Vấn"
           data-element-type="card"
           data-element-page="interview"
@@ -494,6 +487,11 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
           data-element-type="card"
           data-media-card="video"
           data-section-card="true"
+          data-card-level="2"
+          data-card-type="media"
+          data-card-surface="glass"
+          data-card-elevation="elevated"
+          data-card-interaction="static"
           data-video-slot={activeVideoSlot}
           data-video-id={activeVideoId}
           style={{
@@ -628,7 +626,6 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
                     shouldResetVideo2StartRef.current = false;
                     try {
                       v.currentTime = pendingSeekSecRef.current;
-                      setVideo2TimeSec(pendingSeekSecRef.current);
                     } catch {
                       // Ignore seek errors
                     }
@@ -676,7 +673,6 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
                   const v = e.currentTarget;
                   if (shouldResetVideo2StartRef.current && v.currentTime <= 0.15) {
                     shouldResetVideo2StartRef.current = false;
-                    setVideo2TimeSec(0);
                     enforceVideoAttributes(v, !isAudioOnRef.current, true);
                     if (v.paused) tryStartVideo2(v, isAudioOnRef.current);
                   }
@@ -704,17 +700,12 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
                     v1.pause();
                   }
                 }}
-                onTimeUpdate={(e) => {
-                  if (!isPlayingVideo2Ref.current) return;
-                  setVideo2TimeSec(e.currentTarget.currentTime);
-                }}
                 onEnded={(e) => {
                   if (!isPlayingVideo2Ref.current) return;
                   const v = e.currentTarget;
                   const audioOn = isAudioOnRef.current;
                   enforceVideoAttributes(v, !audioOn, true);
                   v.currentTime = 0;
-                  setVideo2TimeSec(0);
                   tryStartVideo2(v, audioOn);
                 }}
                 onPause={(e) => {

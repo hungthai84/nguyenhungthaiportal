@@ -574,9 +574,12 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
         >
           <div
             id="skills-swot-grid"
+            data-single-selected={selectedSwot ? "true" : "false"}
             className={cn(
               "grid grid-cols-1 md:grid-cols-2 gap-[15px] items-stretch w-full",
-              selectedSwot && "flex-1 min-h-0 h-full grid-rows-[minmax(0,1fr)]"
+              selectedSwot
+                ? "flex-1 min-h-0 h-full grid-rows-[minmax(0,1fr)]"
+                : "md:auto-rows-fr"
             )}
             style={{ gap: selectedSwot ? "0px" : "15px" }}
           >
@@ -598,7 +601,7 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.35, delay: qIdx * 0.05 }}
                     className={cn(
-                      "swot-quadrant-card bento-card glass-card w-full relative text-[var(--text-primary)] transition-all duration-300 flex flex-col justify-between p-[15px] gap-[15px] min-h-[300px]",
+                      "swot-quadrant-card bento-card glass-card w-full h-full relative text-[var(--text-primary)] transition-all duration-300 flex flex-col justify-start p-[15px] gap-[15px] min-h-[300px]",
                       isSelected
                         ? "md:col-span-2 h-full min-h-full flex-1 overflow-y-auto glass-scrollbar rounded-[var(--radius-main,14px)] border-0"
                         : "rounded-[14px] overflow-hidden"
@@ -616,7 +619,7 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
                     <div
                       id={`${quad.id}-content`}
                       className={cn(
-                        "relative z-10 flex flex-col justify-between w-full h-full min-w-0",
+                        "relative z-10 flex flex-col justify-start w-full h-full flex-1 min-w-0",
                         quad.key === "S" && (isSelected ? "pr-8 sm:pr-12" : "pr-4 sm:pr-7"),
                         quad.key === "W" && (isSelected ? "pl-8 sm:pl-12" : "pl-4 sm:pl-7"),
                         quad.key === "O" && (isSelected ? "pr-8 sm:pr-12" : "pr-4 sm:pr-7"),
@@ -674,7 +677,7 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
                       </div>
 
                       {/* Danh sách kỹ năng: Icon kỹ năng & Số thứ tự & "." & Tên kỹ năng & Thanh % & Số % & Accordion Disclosure */}
-                      <ul id={`${quad.id}-list`} className="flex flex-col gap-2 list-none p-0 m-0 my-auto">
+                      <ul id={`${quad.id}-list`} className="flex flex-col flex-1 justify-start gap-2 list-none p-0 m-0">
                         {quad.data.map((item, idx) => {
                           const skillIcon = getWebSkillIconName(item.iconName);
                           const formattedName = isVi ? (item.labelVi || '') : (item.labelEn || t(item.labelVi || ''));
@@ -951,7 +954,13 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
         <div
           id="skills-main-card"
           data-main-card="true"
+          data-shell-surface="main"
           data-floating-surface="main"
+          data-card-level="1"
+          data-card-type="hero"
+          data-card-surface="glass"
+          data-card-elevation="floating"
+          data-card-interaction="static"
           data-detail-open={selectedSwot ? 'true' : 'false'}
           data-detail-overlay="true"
           data-element-name="Thẻ chính Trang Kỹ Năng"
@@ -972,5 +981,5 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
   );
 }
 
-export const SkillsView = Skills;
-export default Skills;
+export const SkillsView = React.memo(Skills);
+export default SkillsView;

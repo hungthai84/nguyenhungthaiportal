@@ -1154,8 +1154,8 @@ html[data-card-style="walnut-wood"] .hero-banner .project-detail-banner-media vi
 html[data-card-style="walnut-wood"] .banner-card .project-detail-banner-media img,
 html[data-card-style="walnut-wood"] .banner-card .project-detail-banner-media video,
 html[data-card-style="walnut-wood"] #project-detail-banner .project-detail-banner-media img,
-html[data-card-style="walnut-wood"] #contact-hero-banner .project-detail-banner-media img,
-html[data-card-style="walnut-wood"] #ai-assistant-hero-banner .project-detail-banner-media video,
+html[data-card-style="walnut-wood"] #contact-hero-banner .project-detail-banner-media :is(img, video),
+html[data-card-style="walnut-wood"] #ai-assistant-hero-banner .project-detail-banner-media :is(img, video),
 html[data-card-style="walnut-wood"] #pdf-hero-banner .project-detail-banner-media img,
 html[data-card-style="walnut-wood"] [id$="-hero-banner"] .project-detail-banner-media :is(img, video),
 html[data-card-style="walnut-wood"] .hero-banner:hover .project-detail-banner-media img,
@@ -1163,8 +1163,8 @@ html[data-card-style="walnut-wood"] .hero-banner:hover .project-detail-banner-me
 html[data-card-style="walnut-wood"] .banner-card:hover .project-detail-banner-media img,
 html[data-card-style="walnut-wood"] .banner-card:hover .project-detail-banner-media video,
 html[data-card-style="walnut-wood"] #project-detail-banner:hover .project-detail-banner-media img,
-html[data-card-style="walnut-wood"] #contact-hero-banner:hover .project-detail-banner-media img,
-html[data-card-style="walnut-wood"] #ai-assistant-hero-banner:hover .project-detail-banner-media video,
+html[data-card-style="walnut-wood"] #contact-hero-banner:hover .project-detail-banner-media :is(img, video),
+html[data-card-style="walnut-wood"] #ai-assistant-hero-banner:hover .project-detail-banner-media :is(img, video),
 html[data-card-style="walnut-wood"] #pdf-hero-banner:hover .project-detail-banner-media img,
 html[data-card-style="walnut-wood"] [id$="-hero-banner"]:hover .project-detail-banner-media :is(img, video) {
   opacity: 1 !important;

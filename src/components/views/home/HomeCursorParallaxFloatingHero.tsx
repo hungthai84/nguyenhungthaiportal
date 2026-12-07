@@ -2,6 +2,8 @@
 'use client';
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { useTheme } from '@/hooks/useTheme';
+import { resolveTheme } from '@/config/ui/themeResolver';
 
 export interface HomeCursorParallaxFloatingHeroProps {
   isEn?: boolean;
@@ -55,29 +57,31 @@ const U270_STYLES = `
 }
 
 .dark .u270-stage,
+[data-theme-appearance="dark"] .u270-stage,
+[data-theme-mode="dark"] .u270-stage,
 [data-theme="dark"] .u270-stage,
 .u270-stage[data-theme="dark"] {
-  --ux-page: #07080D;
-  --ux-surface: rgba(19, 20, 28, 0.92);
-  --ux-surface-2: rgba(26, 27, 37, 0.92);
+  --ux-page: var(--app-bg-base, #07080D);
+  --ux-surface: var(--surface-secondary-bg, rgba(19, 20, 28, 0.92));
+  --ux-surface-2: var(--surface-tertiary-bg, rgba(26, 27, 37, 0.92));
   --ux-surface-3: #252632;
-  --ux-ink: #F4F0E8;
-  --ux-ink-2: rgba(244, 240, 232, 0.72);
-  --ux-ink-3: rgba(244, 240, 232, 0.48);
-  --ux-line: rgba(255, 255, 255, 0.12);
+  --ux-ink: var(--text-primary, #F4F0E8);
+  --ux-ink-2: var(--text-secondary, rgba(244, 240, 232, 0.72));
+  --ux-ink-3: var(--text-muted, rgba(244, 240, 232, 0.48));
+  --ux-line: var(--border-subcard, rgba(255, 255, 255, 0.12));
   --ux-line-2: rgba(255, 255, 255, 0.2);
-  --ux-accent: #B7A4FF;
+  --ux-accent: var(--color-primary, #B7A4FF);
   --ux-accent-2: #7DB4FF;
-  --ux-accent-soft: rgba(183, 164, 255, 0.15);
+  --ux-accent-soft: color-mix(in srgb, var(--color-primary, #B7A4FF) 16%, transparent);
   --ux-accent-ink: #0B0C12;
   --ux-mint: #7EE8C0;
   --ux-warn: #FFB26B;
   --ux-danger: #FF7D8C;
-  --ux-glass: rgba(19, 20, 28, 0.76);
+  --ux-glass: var(--surface-secondary-bg, rgba(19, 20, 28, 0.76));
   --ux-glass-line: rgba(255, 255, 255, 0.18);
   --ux-shadow: rgba(0, 0, 0, 0.45);
   --ux-shadow-strong: rgba(0, 0, 0, 0.72);
-  --ux-grad: linear-gradient(120deg, #B7A4FF, #7DB4FF 55%, #A5F2D3);
+  --ux-grad: linear-gradient(120deg, var(--color-primary, #B7A4FF), #7DB4FF 55%, #A5F2D3);
 }
 
 .u270-stage,
@@ -106,86 +110,14 @@ const U270_STYLES = `
   }
 }
 
-.u270-app {
-  right: -12px;
-  top: 52%;
-  width: 168px;
-  border-radius: 15px;
-  background: var(--ux-surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 0 0 1px var(--ux-line), 0 22px 44px -20px var(--ux-shadow-strong);
-  padding: 10px 11px;
-  font-size: 10.5px;
-}
-
-.u270-app b {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--ux-ink);
-}
-
-.u270-tk {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-  padding: 5px 7px;
-  border-radius: 8px;
-  background: var(--ux-surface-2);
-  font-weight: 700;
-  font-size: 10px;
-  color: var(--ux-ink-2);
-  cursor: pointer;
-  user-select: none;
-  transition: background 0.2s ease, transform 0.15s ease;
-}
-
-.u270-tk:hover {
-  transform: translateX(2px);
-}
-
-.u270-tk i {
-  width: 11px;
-  height: 11px;
-  flex-shrink: 0;
-  border-radius: 3.5px;
-  box-shadow: inset 0 0 0 1.5px var(--ux-ink-3);
-  display: inline-block;
-  position: relative;
-}
-
-.u270-tk.is-ok i {
-  background: var(--ux-accent);
-  box-shadow: none;
-}
-
-.u270-tk.is-ok i::after {
-  content: '';
-  position: absolute;
-  left: 3.5px;
-  top: 1.5px;
-  width: 3.5px;
-  height: 6px;
-  border: solid #fff;
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
-}
-
-.u270-tk.is-ok span {
-  text-decoration: line-through;
-  color: var(--ux-ink-3);
-}
 
 .u270-card {
   border-radius: 14px;
   background: var(--ux-surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 0 0 1px var(--ux-line), 0 16px 30px -16px var(--ux-shadow-strong);
+  backdrop-filter: blur(var(--circle-floating-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--circle-floating-blur, 14px));
+  box-shadow: var(--circle-floating-shadow, 0 0 0 1px var(--ux-line), 0 16px 30px -16px var(--ux-shadow-strong));
+  border: 1px solid var(--ux-line);
   padding: 8px 11px;
   font-size: 10.5px;
   font-weight: 700;
@@ -208,10 +140,10 @@ const U270_STYLES = `
   width: 22px;
   height: 22px;
   border-radius: 7px;
-  background: #10B981;
+  background: var(--circle-kpi-badge-bg, #10B981);
   display: grid;
   place-items: center;
-  color: #fff;
+  color: var(--circle-kpi-badge-text, #fff);
   font-style: normal;
   font-size: 11px;
   font-weight: 900;
@@ -266,14 +198,11 @@ const U270_STYLES = `
 
 .u270-rt em {
   font-style: normal;
-  color: #F59E0B;
+  color: var(--circle-star-color, #F59E0B);
   letter-spacing: 1px;
 }
 
 @media (max-width: 639px) {
-  .u270-app {
-    display: none;
-  }
   .u270-card {
     padding: 6px 8px;
     font-size: 9.5px;
@@ -314,6 +243,9 @@ export const HomeCursorParallaxFloatingHero: React.FC<HomeCursorParallaxFloating
   isDark = false,
   children,
 }) => {
+  const { cardStyle } = useTheme();
+  const resolvedTheme = resolveTheme(cardStyle);
+  const { circleStage } = resolvedTheme.componentPresets;
   const rootRef = useRef<HTMLDivElement | null>(null);
   const amtRef = useRef<HTMLElement | null>(null);
   const layerRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -324,11 +256,6 @@ export const HomeCursorParallaxFloatingHero: React.FC<HomeCursorParallaxFloating
     : ['98.5% CSAT', '99.2% SLA', '-35% AHT', '500+ Nhân sự'];
 
   const [metricIndex, setMetricIndex] = useState(0);
-  const [checkedTasks, setCheckedTasks] = useState<boolean[]>([true, false, false]);
-
-  const tasks = isEn
-    ? ['Omnichannel Setup', 'AI & CRM Workflow', 'QA & SLA Audit']
-    : ['Chuẩn hóa Đa kênh', 'Tích hợp CRM & AI', 'Đào tạo & QA SLA'];
 
   const setLayerRef = useCallback((idx: number) => (el: HTMLDivElement | null) => {
     layerRefs.current[idx] = el;
@@ -398,70 +325,46 @@ export const HomeCursorParallaxFloatingHero: React.FC<HomeCursorParallaxFloating
     return () => window.clearInterval(timer);
   }, [metricsList.length]);
 
-  const toggleTask = (idx: number, e: React.MouseEvent | React.KeyboardEvent) => {
-    e.stopPropagation();
-    setCheckedTasks((prev) => prev.map((v, i) => (i === idx ? !v : v)));
-  };
 
   return (
     <div
       ref={rootRef}
       id="home-u270-parallax-stage"
       data-theme={isDark ? 'dark' : 'light'}
+      data-circle-theme={resolvedTheme.id}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       className="ux u270-stage relative flex items-center justify-center w-full h-full bg-transparent border-0 shadow-none"
-      style={{
-        background: 'transparent',
-        backgroundColor: 'transparent',
-        backgroundImage: 'none',
-        border: 'none',
-        outline: 'none',
-        boxShadow: 'none',
-        backdropFilter: 'none',
-        WebkitBackdropFilter: 'none',
-      }}
+      style={
+        {
+          '--ux-surface': circleStage.floatingCardBg,
+          '--ux-surface-2': circleStage.floatingCardBgSubtle,
+          '--ux-line': circleStage.floatingCardBorder,
+          '--ux-ink': circleStage.floatingCardText,
+          '--ux-ink-2': circleStage.floatingCardTextSubtle,
+          '--ux-ink-3': circleStage.floatingCardTextMuted,
+          '--ux-accent': circleStage.checklistCheckBg,
+          '--circle-floating-blur': circleStage.floatingCardBlur,
+          '--circle-floating-shadow': circleStage.floatingCardShadow,
+          '--circle-check-bg': circleStage.checklistCheckBg,
+          '--circle-kpi-badge-bg': circleStage.kpiBadgeBg,
+          '--circle-kpi-badge-text': circleStage.kpiBadgeText,
+          '--circle-star-color': circleStage.starColor,
+          background: 'transparent',
+          backgroundColor: 'transparent',
+          backgroundImage: 'none',
+          border: 'none',
+          outline: 'none',
+          boxShadow: 'none',
+          backdropFilter: 'none',
+          WebkitBackdropFilter: 'none',
+        } as React.CSSProperties
+      }
     >
       <style>{U270_STYLES}</style>
 
       {/* Center Circular Video Frame & Orbit Lines passed as children */}
       {children}
-
-      {/* Layer 1: Mini CX Task Checklist Card (.u270-app) */}
-      <div
-        ref={setLayerRef(0)}
-        className="u270-l u270-app"
-        data-z="0.65"
-        style={{ ['--t' as string]: '5s' }}
-      >
-        <div>
-          <b>
-            <span>{isEn ? 'CX Focus' : 'Trọng tâm CX'}</span>
-            <span style={{ fontSize: '9px', color: 'var(--ux-accent)', fontWeight: 800 }}>
-              24/7
-            </span>
-          </b>
-          {tasks.map((taskLabel, idx) => (
-            <div
-              key={taskLabel}
-              role="checkbox"
-              aria-checked={checkedTasks[idx]}
-              tabIndex={0}
-              onClick={(e) => toggleTask(idx, e)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  toggleTask(idx, e);
-                }
-              }}
-              className={`u270-tk ${checkedTasks[idx] ? 'is-ok' : ''}`}
-            >
-              <i aria-hidden="true" />
-              <span>{taskLabel}</span>
-            </div>
-          ))}
-        </div>
-      </div>
 
       {/* Layer 2: Live KPI / SLA Alert (.u270-pay) */}
       <div
@@ -498,7 +401,7 @@ export const HomeCursorParallaxFloatingHero: React.FC<HomeCursorParallaxFloating
             <path
               d="M1 26 L14 20 L26 23 L39 13 L52 16 L66 7 L81 3"
               fill="none"
-              stroke="#6366F1"
+              stroke={circleStage.sparklineStroke}
               strokeWidth="2.2"
               strokeLinecap="round"
               strokeLinejoin="round"

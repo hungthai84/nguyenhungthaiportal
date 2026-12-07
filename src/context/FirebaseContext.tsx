@@ -12,7 +12,6 @@ import {
   User,
   onAuthStateChanged,
   signInWithPopup,
-  signInAnonymously,
   signOut,
 } from 'firebase/auth';
 import {
@@ -36,12 +35,18 @@ import {
   db,
   googleProvider,
   handleFirestoreError,
+  isSafeWallpaperValue,
   sanitizeFirestoreId,
   sanitizeInquiryTags,
 } from '@/firebase';
 import { useTheme } from '@/hooks/useTheme';
 import { useLanguage, LanguagePreference } from '@/context/LanguageContext';
-import { VALID_CARD_STYLES, normalizeCardStyle } from '@/config/ui/cardStyles';
+import {
+  VALID_CARD_STYLES,
+  DELETED_THEME_MIGRATION_MAP,
+  isActiveCardStyle,
+  normalizeCardStyle,
+} from '@/config/ui/cardStyles';
 import { WallpaperPreset, WallpaperType, WALLPAPER_PRESETS_LIST, parseCssStringToStyle } from '@/data/wallpapers';
 
 export type InquiryTopic = 'recruitment' | 'cx_advisory' | 'project_collab' | 'other';
@@ -98,16 +103,6 @@ function isTimestampLike(value: unknown): boolean {
   return (
     value instanceof Timestamp ||
     (Boolean(value) && typeof (value as { toMillis?: unknown }).toMillis === 'function')
-  );
-}
-
-function isPermissionDeniedError(error: unknown): boolean {
-  if (!error || typeof error !== 'object') return false;
-  const code = (error as { code?: unknown }).code;
-  const message = (error as { message?: unknown }).message;
-  return (
-    code === 'permission-denied' ||
-    (typeof message === 'string' && message.toLowerCase().includes('missing or insufficient permissions'))
   );
 }
 
@@ -281,7 +276,10 @@ export const FirebaseProvider: React.FC<{ children: ReactNode }> = ({ children }
           const data = snap.data() as Record<string, unknown>;
           isHydratingFromCloudRef.current = true;
           try {
-            if (typeof data.cardStyle === 'string' && VALID_CARD_STYLES.includes(data.cardStyle as any)) {
+            if (
+              typeof data.cardStyle === 'string' &&
+              (isActiveCardStyle(data.cardStyle) || data.cardStyle in DELETED_THEME_MIGRATION_MAP)
+            ) {
               const normalized = normalizeCardStyle(data.cardStyle);
               if (normalized !== latestUiRef.current.cardStyle) {
                 setCardStyle(normalized);
@@ -307,10 +305,8 @@ export const FirebaseProvider: React.FC<{ children: ReactNode }> = ({ children }
 
           if (user.emailVerified) {
             if (!isValidExistingUserDoc(data, user.uid)) {
-              // Migrate legacy/incomplete user preference document cleanly
-              await deleteDoc(userRef);
-              if (cancelled) return;
-              await createFreshUserDoc(safeName, safePhoto, safeWpId);
+              // Migrate legacy/incomplete user preference document cleanly without deleting parent Master Gate
+              await setDoc(userRef, buildFreshDocPayload(safeName, safePhoto, safeWpId));
             } else if (data.displayName !== safeName || data.photoUrl !== safePhoto) {
               await updateDoc(userRef, {
                 displayName: safeName,
@@ -385,15 +381,16 @@ export const FirebaseProvider: React.FC<{ children: ReactNode }> = ({ children }
           .map((docSnap) => {
             const d = docSnap.data();
             const wpType = (d.wallpaperType || 'image') as WallpaperType;
-            const wpVal = typeof d.value === 'string' ? d.value : '';
+            const rawVal = typeof d.value === 'string' ? d.value : '';
+            const wpVal = isSafeWallpaperValue(wpType, rawVal) ? rawVal.trim() : '';
             const previewStyle: React.CSSProperties =
-              wpType === 'image'
+              wpType === 'image' && wpVal
                 ? {
                     backgroundImage: `url('${wpVal}')`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                   }
-                : wpType === 'css' || wpType === 'gradient'
+                : (wpType === 'css' || wpType === 'gradient') && wpVal
                   ? parseCssStringToStyle(wpVal)
                   : {};
             return {
@@ -401,12 +398,13 @@ export const FirebaseProvider: React.FC<{ children: ReactNode }> = ({ children }
               name: typeof d.name === 'string' ? d.name : 'Custom Wallpaper',
               type: wpType,
               value: wpVal,
-              bg: wpType === 'image' ? `url('${wpVal}') center/cover no-repeat` : wpVal,
+              bg: wpType === 'image' && wpVal ? `url('${wpVal}') center/cover no-repeat` : wpVal,
               previewStyle,
               isCustom: true,
               createdAt: timestampToMs(d.createdAt),
             };
           })
+          .filter((item) => Boolean(item.value))
           .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         setCloudWallpapers(list);
       },
@@ -467,13 +465,8 @@ export const FirebaseProvider: React.FC<{ children: ReactNode }> = ({ children }
         return null;
       }
       if (error?.code === 'auth/unauthorized-domain') {
-        console.warn('Firebase Auth: Unauthorized domain for Google sign-in. Falling back to anonymous auth.');
-        try {
-          const anonResult = await signInAnonymously(auth);
-          return anonResult.user;
-        } catch (anonErr) {
-          console.error('Anonymous auth fallback failed:', anonErr);
-        }
+        console.warn('Firebase Auth: Domain hiện tại chưa được cấp phép trong Authorized domains trên Firebase Console.');
+        return null;
       }
       throw error;
     } finally {
@@ -487,7 +480,7 @@ export const FirebaseProvider: React.FC<{ children: ReactNode }> = ({ children }
 
   const saveCloudWallpaper = useCallback(
     async (wp: WallpaperPreset): Promise<void> => {
-      if (!auth.currentUser) return;
+      if (!auth.currentUser || !auth.currentUser.emailVerified) return;
       const uid = auth.currentUser.uid;
       const wpId = sanitizeFirestoreId(wp.id, 'custom-wp');
       const path = `users/${uid}/wallpapers/${wpId}`;
@@ -495,7 +488,10 @@ export const FirebaseProvider: React.FC<{ children: ReactNode }> = ({ children }
         ? wp.type
         : 'image';
       const safeName = clampString(wp.name, BLUEPRINT_LIMITS.WALLPAPER_NAME_MAX, 'Custom Wallpaper');
-      const safeValue = clampString(wp.value || wp.bg, BLUEPRINT_LIMITS.WALLPAPER_VALUE_MAX, 'none');
+      const safeValue = clampString(wp.value || wp.bg, BLUEPRINT_LIMITS.WALLPAPER_VALUE_MAX, '');
+      if (!isSafeWallpaperValue(allowedType, safeValue)) {
+        return;
+      }
 
       try {
         const wpRef = doc(db, 'users', uid, 'wallpapers', wpId);
@@ -525,7 +521,7 @@ export const FirebaseProvider: React.FC<{ children: ReactNode }> = ({ children }
   );
 
   const deleteCloudWallpaper = useCallback(async (wallpaperId: string): Promise<void> => {
-    if (!auth.currentUser) return;
+    if (!auth.currentUser || !auth.currentUser.emailVerified) return;
     const uid = auth.currentUser.uid;
     const wpId = sanitizeFirestoreId(wallpaperId, 'custom-wp');
     const path = `users/${uid}/wallpapers/${wpId}`;
@@ -537,8 +533,8 @@ export const FirebaseProvider: React.FC<{ children: ReactNode }> = ({ children }
   }, []);
 
   const submitInquiry = useCallback(async (input: SubmitInquiryInput): Promise<string> => {
-    if (!auth.currentUser) {
-      throw new Error('Authentication required to submit an inquiry.');
+    if (!auth.currentUser || !auth.currentUser.emailVerified) {
+      throw new Error('Verified Google authentication is required to submit an inquiry.');
     }
     const uid = auth.currentUser.uid;
     const inquiryId = sanitizeFirestoreId(`inq-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, 'inq');
@@ -575,7 +571,7 @@ export const FirebaseProvider: React.FC<{ children: ReactNode }> = ({ children }
 
   const updateInquiryContent = useCallback(
     async (inquiryId: string, patch: SubmitInquiryInput): Promise<void> => {
-      if (!auth.currentUser) return;
+      if (!auth.currentUser || !auth.currentUser.emailVerified) return;
       const safeId = sanitizeFirestoreId(inquiryId, 'inq');
       const path = `inquiries/${safeId}`;
       const allowedTopic: InquiryTopic = ['recruitment', 'cx_advisory', 'project_collab', 'other'].includes(patch.topic)
@@ -606,7 +602,7 @@ export const FirebaseProvider: React.FC<{ children: ReactNode }> = ({ children }
   );
 
   const archiveInquiry = useCallback(async (inquiryId: string): Promise<void> => {
-    if (!auth.currentUser) return;
+    if (!auth.currentUser || !auth.currentUser.emailVerified) return;
     const safeId = sanitizeFirestoreId(inquiryId, 'inq');
     const path = `inquiries/${safeId}`;
     try {
@@ -620,7 +616,7 @@ export const FirebaseProvider: React.FC<{ children: ReactNode }> = ({ children }
   }, []);
 
   const deleteInquiry = useCallback(async (inquiryId: string): Promise<void> => {
-    if (!auth.currentUser) return;
+    if (!auth.currentUser || !auth.currentUser.emailVerified) return;
     const safeId = sanitizeFirestoreId(inquiryId, 'inq');
     const path = `inquiries/${safeId}`;
     try {

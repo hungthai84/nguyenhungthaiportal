@@ -1,20 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-
-const ANIMATED_SCENE_WALLPAPER_IDS = new Set<string>([
-  'css-prism-wave-flow',
-  'css-sky-rising-bubbles',
-  'css-cosmic-bokeh-beams',
-  'css-interactive-liquid-blobs',
-  'css-mountain-cloud-layers',
-  'css-pastel-hsl-particles',
-  'css-teal-violet-aurora',
-  'css-cyan-xo-motion',
-  'css-confetti-floating-balls',
-]);
-
-export function isAnimatedSceneWallpaper(id?: string | null): boolean {
-  return Boolean(id && ANIMATED_SCENE_WALLPAPER_IDS.has(id));
-}
+export { isAnimatedSceneWallpaper } from './animatedSceneUtils';
 
 export interface AnimatedSceneWallpaperProps {
   id: string;
@@ -144,10 +129,34 @@ const CyanXoScene: React.FC<{ compact?: boolean }> = ({ compact }) => {
       drawFrame(false);
     } else {
       const tick = () => {
+        animId = 0;
+        if (document.hidden) return;
         drawFrame(true);
         animId = window.requestAnimationFrame(tick);
       };
-      animId = window.requestAnimationFrame(tick);
+      const startLoop = () => {
+        if (!animId && !document.hidden) {
+          animId = window.requestAnimationFrame(tick);
+        }
+      };
+      const onVisibility = () => {
+        if (document.hidden) {
+          if (animId) {
+            window.cancelAnimationFrame(animId);
+            animId = 0;
+          }
+        } else {
+          startLoop();
+        }
+      };
+      document.addEventListener('visibilitychange', onVisibility);
+      startLoop();
+
+      return () => {
+        document.removeEventListener('visibilitychange', onVisibility);
+        if (animId) window.cancelAnimationFrame(animId);
+        ro?.disconnect();
+      };
     }
 
     return () => {
@@ -222,24 +231,57 @@ const LiquidBlobsScene: React.FC<{ isDark?: boolean; compact?: boolean }> = ({
     let tgY = 0;
     let rafId = 0;
 
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     const move = () => {
-      curX += (tgX - curX) / 20;
-      curY += (tgY - curY) / 20;
+      rafId = 0;
+      if (document.hidden) return;
+      const dx = tgX - curX;
+      const dy = tgY - curY;
+      if (Math.abs(dx) < 0.25 && Math.abs(dy) < 0.25) {
+        curX = tgX;
+        curY = tgY;
+        el.style.transform = `translate3d(${Math.round(curX)}px, ${Math.round(curY)}px, 0)`;
+        return;
+      }
+      curX += dx / 20;
+      curY += dy / 20;
       el.style.transform = `translate3d(${Math.round(curX)}px, ${Math.round(curY)}px, 0)`;
       rafId = window.requestAnimationFrame(move);
+    };
+
+    const startLoop = () => {
+      if (!rafId && !document.hidden) {
+        rafId = window.requestAnimationFrame(move);
+      }
     };
 
     const onPointerMove = (e: PointerEvent) => {
       tgX = e.clientX;
       tgY = e.clientY;
+      startLoop();
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
     };
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
-    rafId = window.requestAnimationFrame(move);
+    document.addEventListener('visibilitychange', onVisibility);
 
     return () => {
       window.removeEventListener('pointermove', onPointerMove);
-      if (rafId) window.cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', onVisibility);
+      stopLoop();
     };
   }, [compact]);
 

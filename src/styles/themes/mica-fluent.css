@@ -20,7 +20,7 @@
   border: 1px solid rgba(255, 255, 255, 0.35);
 
   /* Bo góc */
-  border-radius: 1.5rem;
+  border-radius: var(--radius-card, 14px);
 
   /* Bóng đổ Frosted Card */
   box-shadow: 0px 4px 7px 2px rgba(0, 0, 0, 0.09);
@@ -176,50 +176,50 @@ html[data-theme="mica-fluent"] {
   --glass-saturate: 118%;
   --card-border-width: 1px;
 
-  --shadow-card: 0px 4px 7px 2px rgba(0, 0, 0, 0.09);
-  --shadow-card-hover: 0px 8px 18px 2px rgba(82, 116, 255, 0.16);
-  --shadow-subcard: 0px 4px 7px 2px rgba(0, 0, 0, 0.09);
-  --shadow-subcard-hover: 0px 8px 16px 2px rgba(175, 100, 232, 0.16);
-  --shadow-nav-pill: 0px 4px 7px 2px rgba(0, 0, 0, 0.09);
-  --shadow-button: 0px 6px 16px -2px rgba(234, 26, 127, 0.34);
-  --shadow-popup: 0px 8px 22px 2px rgba(0, 0, 0, 0.14);
+  --shadow-card: 0 10px 26px -6px rgba(15, 23, 42, 0.12), 0 3px 10px -2px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.76);
+  --shadow-card-hover: 0 16px 34px -8px rgba(82, 116, 255, 0.20), 0 6px 14px -4px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  --shadow-subcard: 0 6px 16px -4px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.84);
+  --shadow-subcard-hover: 0 10px 22px -4px rgba(175, 100, 232, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --shadow-nav-pill: 0 4px 12px -2px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  --shadow-button: 0 8px 20px -4px rgba(234, 26, 127, 0.34);
+  --shadow-popup: 0 18px 40px -8px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.86);
 
-  /* Surface Layer Tokens */
-  --surface-primary-bg: rgba(255, 255, 255, 0.30);
-  --surface-primary-border: rgba(255, 255, 255, 0.38);
-  --surface-primary-shadow: 0px 4px 7px 2px rgba(0, 0, 0, 0.09);
-  --surface-header-shadow: 0px 4px 7px 2px rgba(0, 0, 0, 0.09);
-  --surface-footer-shadow: 0px 4px 7px 2px rgba(0, 0, 0, 0.09);
-  --shadow-header: 0px 4px 7px 2px rgba(0, 0, 0, 0.09);
-  --shadow-main-card: 0px 4px 7px 2px rgba(0, 0, 0, 0.09);
-  --shadow-footer: 0px 4px 7px 2px rgba(0, 0, 0, 0.09);
-  --surface-primary-blur: 20px;
-  --surface-primary-saturate: 118%;
+  /* 3-Tier Layered Frosted Mica Tokens (L1 Shell -> L2 Card -> L3 Subcard) */
+  --surface-primary-bg: rgba(255, 255, 255, 0.34);
+  --surface-primary-border: rgba(255, 255, 255, 0.52);
+  --surface-primary-shadow: var(--shadow-card);
+  --surface-header-shadow: var(--shadow-card);
+  --surface-footer-shadow: var(--shadow-card);
+  --shadow-header: var(--shadow-card);
+  --shadow-main-card: var(--shadow-card);
+  --shadow-footer: var(--shadow-card);
+  --surface-primary-blur: 24px;
+  --surface-primary-saturate: 150%;
 
-  --surface-secondary-bg: rgba(255, 255, 255, 0.30);
-  --surface-secondary-border: rgba(255, 255, 255, 0.38);
-  --surface-secondary-shadow: 0px 4px 7px 2px rgba(0, 0, 0, 0.09);
-  --surface-secondary-blur: 20px;
-  --surface-secondary-saturate: 118%;
+  --surface-secondary-bg: rgba(255, 255, 255, 0.48);
+  --surface-secondary-border: rgba(255, 255, 255, 0.58);
+  --surface-secondary-shadow: var(--shadow-card);
+  --surface-secondary-blur: 18px;
+  --surface-secondary-saturate: 145%;
 
-  --surface-tertiary-bg: rgba(255, 255, 255, 0.30);
-  --surface-tertiary-border: rgba(255, 255, 255, 0.40);
-  --surface-tertiary-shadow: 0px 4px 7px 2px rgba(0, 0, 0, 0.09);
-  --surface-tertiary-blur: 20px;
-  --surface-tertiary-saturate: 118%;
+  --surface-tertiary-bg: rgba(255, 255, 255, 0.64);
+  --surface-tertiary-border: rgba(255, 255, 255, 0.68);
+  --surface-tertiary-shadow: var(--shadow-subcard);
+  --surface-tertiary-blur: 14px;
+  --surface-tertiary-saturate: 135%;
 
-  --surface-nested-bg: rgba(255, 255, 255, 0.34);
-  --surface-nested-border: rgba(255, 255, 255, 0.44);
-  --surface-nested-shadow: 0px 4px 7px 2px rgba(0, 0, 0, 0.09);
-  --surface-nested-blur: 20px;
-  --surface-nested-saturate: 118%;
+  --surface-nested-bg: rgba(255, 255, 255, 0.72);
+  --surface-nested-border: rgba(255, 255, 255, 0.76);
+  --surface-nested-shadow: var(--shadow-subcard);
+  --surface-nested-blur: 12px;
+  --surface-nested-saturate: 130%;
 
-  --surface-interactive-bg: rgba(255, 255, 255, 0.38);
-  --surface-interactive-hover: rgba(255, 255, 255, 0.56);
+  --surface-interactive-bg: rgba(255, 255, 255, 0.54);
+  --surface-interactive-hover: rgba(255, 255, 255, 0.74);
   --surface-interactive-active: #EA1A7F;
-  --surface-interactive-border: rgba(255, 255, 255, 0.48);
-  --surface-interactive-shadow: 0px 4px 7px 2px rgba(0, 0, 0, 0.09);
-  --surface-interactive-blur: 20px;
+  --surface-interactive-border: rgba(255, 255, 255, 0.62);
+  --surface-interactive-shadow: var(--shadow-nav-pill);
+  --surface-interactive-blur: 16px;
 
   --radius-main: 14px;
   --radius-primary-surface: var(--radius-main, 14px);
@@ -250,7 +250,7 @@ html[data-theme="mica-fluent"] {
 }
 
 /* ------------------------------------------------------------------------- */
-/* 1. SHELL, HEADER, FOOTER & LEVEL 1 SURFACES (FROSTED MICA EFFECT)         */
+/* 1. LAYER 1: SHELL, HEADER, FOOTER & MAIN CARDS (34% FROSTED / BLUR 24px)  */
 /* ------------------------------------------------------------------------- */
 html[data-card-style="mica-fluent"] :is(
   #app-header,
@@ -268,27 +268,25 @@ html[data-card-style="mica-fluent"] :is(
   #about-intro-grid-2,
   #contact-main-card,
   [id^="letter-card-"],
-  [id^="horoscope-card-"],
-  #horoscope-page-container [data-section-card="true"],
-  #horoscope-page-container .bento-card,
-  #horoscope-page-container .glass-card,
-  #horoscope-page-container .sub-card,
-  #horoscope-page-container [data-subcard="true"]
+  #horoscope-card-1,
+  #horoscope-cards-track > .page-main-card,
+  #horoscope-cards-track > [data-main-card="true"]
 ) {
-  background: var(--surface-primary-bg, rgba(255, 255, 255, 0.30)) !important;
-  background-color: var(--surface-primary-bg, rgba(255, 255, 255, 0.30)) !important;
-  border: 0.555px solid rgba(255, 255, 255, 0.45) !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
-  backdrop-filter: blur(20px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+  background: var(--surface-primary-bg, rgba(255, 255, 255, 0.34)) !important;
+  background-color: var(--surface-primary-bg, rgba(255, 255, 255, 0.34)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  box-shadow: 0 10px 26px -6px rgba(15, 23, 42, 0.12), 0 3px 10px -2px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.74) !important;
+  backdrop-filter: blur(24px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
   color: #1c0708 !important;
 }
 
 /* ------------------------------------------------------------------------- */
-/* 2. FROSTED MICA CONTENT CARDS (rgba(255,255,255,0.30) + blur(20px))       */
+/* 2. LAYER 2: CONTENT & BENTO CARDS (48% FROSTED / BLUR 18px)               */
 /* ------------------------------------------------------------------------- */
 html[data-card-style="mica-fluent"] :is(
   [data-section-card="true"],
+  [data-element-type="card"],
   .bento-card,
   .glass-card,
   .project-card,
@@ -298,14 +296,19 @@ html[data-card-style="mica-fluent"] :is(
   .exp-bento-surface-card,
   .project-detail-section-card,
   .domain-card,
-  .service-card
-):not(.page-main-card):not([data-main-card="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#weather-card):not(#weather-widget-card):not(.weather-card):not(#app-header):not(#app-footer):not(#card-main-letter-content):not([id^="horoscope-card-"]) {
-  background: rgba(255, 255, 255, 0.30) !important;
-  background-color: rgba(255, 255, 255, 0.30) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
-  box-shadow: 0px 4px 7px 2px rgba(0, 0, 0, 0.09) !important;
+  .service-card,
+  .swot-quadrant-card,
+  #home-stats-card,
+  #home-intro-card,
+  #home-capabilities-card,
+  #home-achievements-card
+):not(.page-main-card):not([data-main-card="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#weather-card):not(#weather-widget-card):not(.weather-card):not(#app-header):not(#app-footer):not(#card-main-letter-content):not(#horoscope-card-1):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check) {
+  background: var(--surface-secondary-bg, rgba(255, 255, 255, 0.48)) !important;
+  background-color: var(--surface-secondary-bg, rgba(255, 255, 255, 0.48)) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.58) !important;
+  box-shadow: var(--shadow-card) !important;
   color: #1c0708 !important;
   transition:
     transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -317,6 +320,7 @@ html[data-card-style="mica-fluent"] :is(
 @media (hover: hover) and (pointer: fine) {
   html[data-card-style="mica-fluent"] :is(
     [data-section-card="true"],
+    [data-element-type="card"],
     .bento-card,
     .glass-card,
     .project-card,
@@ -326,21 +330,25 @@ html[data-card-style="mica-fluent"] :is(
     .exp-bento-surface-card,
     .project-detail-section-card,
     .domain-card,
-    .service-card
-  ):not(.page-main-card):not([data-main-card="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#weather-card):not(#weather-widget-card):not(.weather-card):not(#app-header):not(#app-footer):not(#card-main-letter-content):not([id^="horoscope-card-"]):hover {
-    background: rgba(255, 255, 255, 0.38) !important;
-    backdrop-filter: blur(22px) !important;
-    -webkit-backdrop-filter: blur(22px) !important;
-    border-color: rgba(255, 255, 255, 0.48) !important;
-    box-shadow: 0px 8px 16px 2px rgba(0, 0, 0, 0.14) !important;
+    .service-card,
+    .swot-quadrant-card
+  ):not(.page-main-card):not([data-main-card="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#weather-card):not(#weather-widget-card):not(.weather-card):not(#app-header):not(#app-footer):not(#card-main-letter-content):not(#horoscope-card-1):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):hover {
+    background: rgba(255, 255, 255, 0.60) !important;
+    backdrop-filter: blur(22px) saturate(155%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
+    border-color: rgba(255, 255, 255, 0.76) !important;
+    box-shadow: var(--shadow-card-hover) !important;
   }
 }
 
-/* Subcards & Expanded Frosted Panels */
+/* ------------------------------------------------------------------------- */
+/* 3. LAYER 3: SUBCARDS & NESTED FROSTED PANELS (64% FROSTED / BLUR 14px)    */
+/* ------------------------------------------------------------------------- */
 html[data-card-style="mica-fluent"] :is(
   [data-subcard="true"],
   .sub-card,
   .nested-card,
+  .skill-swot-subcard,
   .exp-bento-item-card,
   .exp-detail-subcard,
   .education-subcard,
@@ -348,15 +356,14 @@ html[data-card-style="mica-fluent"] :is(
   .project-detail-subcard,
   .pillar-gradient-card,
   .experience-milestone-card,
-  #experience-job-detail-card,
-  .swot-quadrant-card
+  #experience-job-detail-card
 ) {
-  background: rgba(255, 255, 255, 0.30) !important;
-  background-color: rgba(255, 255, 255, 0.30) !important;
-  border: 1px solid rgba(255, 255, 255, 0.38) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-  box-shadow: 0px 4px 7px 2px rgba(0, 0, 0, 0.09) !important;
+  background: var(--surface-tertiary-bg, rgba(255, 255, 255, 0.64)) !important;
+  background-color: var(--surface-tertiary-bg, rgba(255, 255, 255, 0.64)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.68) !important;
+  backdrop-filter: blur(14px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
+  box-shadow: var(--shadow-subcard) !important;
   color: #1c0708 !important;
 }
 
@@ -373,12 +380,12 @@ html[data-card-style="mica-fluent"] :is(
   #pdf-hero-banner,
   [id$="-hero-banner"]
 ) {
-  background: rgba(255, 255, 255, 0.30) !important;
-  background-color: rgba(255, 255, 255, 0.30) !important;
-  border: 1px solid rgba(255, 255, 255, 0.38) !important;
-  box-shadow: 0px 4px 7px 2px rgba(0, 0, 0, 0.09) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
+  background: rgba(255, 255, 255, 0.36) !important;
+  background-color: rgba(255, 255, 255, 0.36) !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  box-shadow: var(--shadow-card) !important;
+  backdrop-filter: blur(20px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
   color: #1c0708 !important;
 }
 
@@ -421,35 +428,40 @@ html[data-card-style="mica-fluent"] :is(.project-card-tag, .education-skill-chip
   color: #1c0708 !important;
 }
 
-/* Layered 10-Color Subtle Frosted Spectrum Accents on Cards */
-html[data-card-style="mica-fluent"] :is(#services-cards-grid, #systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 1):not([data-system-bento-studio="true"]) {
+/* Layered 10-Color Subtle Frosted Spectrum Accents on Non-Service Grid Cards */
+html[data-card-style="mica-fluent"] #services-cards-grid > .service-card-grid-slot,
+html[data-card-style="mica-fluent"] #services-cards-grid > [data-service-slot] {
+  border: none !important;
+  border-top: none !important;
+}
+html[data-card-style="mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 1):not([data-system-bento-studio="true"]) {
   border-top: 2px solid color-mix(in srgb, #C65927 65%, rgba(255, 255, 255, 0.5)) !important;
 }
-html[data-card-style="mica-fluent"] :is(#services-cards-grid, #systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 2):not([data-system-bento-studio="true"]) {
+html[data-card-style="mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 2):not([data-system-bento-studio="true"]) {
   border-top: 2px solid color-mix(in srgb, #FF7C17 68%, rgba(255, 255, 255, 0.5)) !important;
 }
-html[data-card-style="mica-fluent"] :is(#services-cards-grid, #systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 3):not([data-system-bento-studio="true"]) {
+html[data-card-style="mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 3):not([data-system-bento-studio="true"]) {
   border-top: 2px solid color-mix(in srgb, #FEC603 72%, rgba(255, 255, 255, 0.5)) !important;
 }
-html[data-card-style="mica-fluent"] :is(#services-cards-grid, #systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 4):not([data-system-bento-studio="true"]) {
+html[data-card-style="mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 4):not([data-system-bento-studio="true"]) {
   border-top: 2px solid color-mix(in srgb, #A8F387 72%, rgba(255, 255, 255, 0.5)) !important;
 }
-html[data-card-style="mica-fluent"] :is(#services-cards-grid, #systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 5):not([data-system-bento-studio="true"]) {
+html[data-card-style="mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 5):not([data-system-bento-studio="true"]) {
   border-top: 2px solid color-mix(in srgb, #3ABA8F 70%, rgba(255, 255, 255, 0.5)) !important;
 }
-html[data-card-style="mica-fluent"] :is(#services-cards-grid, #systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 6):not([data-system-bento-studio="true"]) {
+html[data-card-style="mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 6):not([data-system-bento-studio="true"]) {
   border-top: 2px solid color-mix(in srgb, #16D6FA 72%, rgba(255, 255, 255, 0.5)) !important;
 }
-html[data-card-style="mica-fluent"] :is(#services-cards-grid, #systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 7):not([data-system-bento-studio="true"]) {
+html[data-card-style="mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 7):not([data-system-bento-studio="true"]) {
   border-top: 2px solid color-mix(in srgb, #5274FF 70%, rgba(255, 255, 255, 0.5)) !important;
 }
-html[data-card-style="mica-fluent"] :is(#services-cards-grid, #systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 8):not([data-system-bento-studio="true"]) {
+html[data-card-style="mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 8):not([data-system-bento-studio="true"]) {
   border-top: 2px solid color-mix(in srgb, #AF64E8 70%, rgba(255, 255, 255, 0.5)) !important;
 }
-html[data-card-style="mica-fluent"] :is(#services-cards-grid, #systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 9):not([data-system-bento-studio="true"]) {
+html[data-card-style="mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 9):not([data-system-bento-studio="true"]) {
   border-top: 2px solid color-mix(in srgb, #EA1A7F 70%, rgba(255, 255, 255, 0.5)) !important;
 }
-html[data-card-style="mica-fluent"] :is(#services-cards-grid, #systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 10):not([data-system-bento-studio="true"]) {
+html[data-card-style="mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 10):not([data-system-bento-studio="true"]) {
   border-top: 2px solid color-mix(in srgb, #D62424 70%, rgba(255, 255, 255, 0.5)) !important;
 }
 

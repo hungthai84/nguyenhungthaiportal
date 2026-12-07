@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
 import { SoundEngine } from '@/components/ui/SoundEngine';
-import { CardStyleConfig, CardStyleMode } from '@/config/ui/theme.types';
+import { CardStyleConfig, CardStyleMode, ThemeVisualMeta } from '@/config/ui/theme.types';
+export type { ThemeVisualMeta };
 import {
   DEFAULT_CORNER_RADIUS,
   FLAT_COLOR_SYSTEM_PALETTE,
@@ -11,35 +12,11 @@ import {
   MIN_CORNER_RADIUS,
   THEME_CARD_SPECS,
   THEME_DEFAULT_WALLPAPER_ID,
-  THEME_DEFAULT_GLASS_SETTINGS,
   ThemeBackgroundSpec,
 } from '@/config/ui/themeDefaults';
+import { resolveThemePreview } from '@/config/ui/themePreview';
 import { WALLPAPER_PRESETS_LIST, getWallpaperThumbnailUrl } from '@/data/wallpapers';
 import { useTheme } from '@/hooks/useTheme';
-
-export interface ThemeVisualMeta {
-  radius: string;
-  activeRingColor: string;
-  activeBorderClass: string;
-  idleBorderClass: string;
-  activeBadgeClass: string;
-  iconColor: string;
-  titleTextClass: string;
-  bodyTextClass: string;
-  accentTextClass: string;
-  previewBorderClass: string;
-  dividerClass: string;
-  ctaIdleClass: string;
-  ctaActiveClass: string;
-  toggleTrackDarkClass: string;
-  toggleTrackLightClass: string;
-  toggleThumbDarkClass: string;
-  toggleThumbLightClass: string;
-  outlineStyle?: (isActive: boolean) => React.CSSProperties;
-  demoVideoUrl: string;
-  gradientBars: Array<{ label: string; width: string; gradient: string; glow?: string }>;
-  primaryPalette: Array<{ name: string; hex: string }>;
-}
 
 export interface ThemePresetCardProps {
   preset: CardStyleConfig;
@@ -63,7 +40,6 @@ export interface ThemePresetCardProps {
   onSelectTheme: (mode: CardStyleMode, label: string) => void;
   onToggleVideo: (id: CardStyleMode) => void;
   onVideoError: (id: CardStyleMode) => void;
-  onOpenStudio?: (mode: CardStyleMode) => void;
   isExpanded?: boolean;
   onToggleExpand?: (mode: CardStyleMode) => void;
 }
@@ -90,7 +66,6 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
     onSelectTheme,
     onToggleVideo,
     onVideoError,
-    onOpenStudio,
     isExpanded,
     onToggleExpand,
   }) => {
@@ -148,116 +123,16 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
     const defaultWallpaperLabel =
       defaultWallpaper?.name || bgSpec?.label || (isEn ? 'Theme Default' : 'Mặc định theo giao diện');
 
-    const safeSampleStyle: React.CSSProperties = (() => {
-      if (preset.id === 'liquid-glass') {
-        return {
-          ...sampleProps,
-          background:
-            'linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(248, 246, 247, 0.78) 52%, rgba(241, 231, 229, 0.72) 100%)',
-        };
-      }
-      if (preset.id === 'dark-liquid-glass') {
-        return {
-          ...sampleProps,
-          background:
-            'linear-gradient(145deg, rgba(26, 38, 62, 0.88) 0%, rgba(23, 31, 51, 0.90) 55%, rgba(16, 26, 43, 0.94) 100%)',
-        };
-      }
-      if (preset.id === 'mica-fluent') {
-        return {
-          ...sampleProps,
-          background: 'rgba(255, 255, 255, 0.30)',
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
-          border: '1px solid rgba(255, 255, 255, 0.35)',
-          boxShadow: '0px 4px 7px 2px rgba(0, 0, 0, 0.09)',
-          color: '#1C0708',
-        };
-      }
-      if (preset.id === 'iridescent-liquid-glass') {
-        return {
-          ...sampleProps,
-          background:
-            'linear-gradient(145deg, rgba(255, 255, 255, 0.90) 0%, rgba(236, 254, 255, 0.84) 45%, rgba(245, 243, 255, 0.86) 76%, rgba(255, 247, 237, 0.88) 100%)',
-          backdropFilter: 'blur(24px) saturate(190%)',
-          WebkitBackdropFilter: 'blur(24px) saturate(190%)',
-          border: '1.5px solid rgba(6, 182, 212, 0.42)',
-          boxShadow:
-            '0 14px 32px -10px rgba(6, 182, 212, 0.28), inset 0 1.5px 0 rgba(255, 255, 255, 0.95)',
-          color: '#0F172A',
-        };
-      }
-      if (preset.id === 'dark-iridescent-liquid-glass') {
-        return {
-          ...sampleProps,
-          background:
-            'linear-gradient(145deg, rgba(15, 23, 42, 0.90) 0%, rgba(17, 24, 52, 0.88) 52%, rgba(24, 18, 46, 0.92) 100%)',
-          backdropFilter: 'blur(24px) saturate(190%)',
-          WebkitBackdropFilter: 'blur(24px) saturate(190%)',
-          border: '1.5px solid rgba(34, 211, 238, 0.45)',
-          boxShadow:
-            '0 16px 34px -10px rgba(34, 211, 238, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.24)',
-          color: '#F8FAFC',
-        };
-      }
-      return sampleProps;
-    })();
-
-    const isMatteNeu =
-      preset.id === 'frost-ice-neu' ||
-      preset.id === 'neumorphism-soft-ui' ||
-      preset.id === 'dark-neumorphism-soft-ui';
-
-    const safeMiniWrapStyle: React.CSSProperties | undefined = (() => {
-      if (!preset.miniPreviewWrapStyle) return undefined;
-      if (preset.id === 'liquid-glass') {
-        return {
-          ...preset.miniPreviewWrapStyle,
-          background:
-            'linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(245, 221, 224, 0.28) 50%, rgba(169, 230, 231, 0.24) 100%)',
-          border: 'none',
-        };
-      }
-      if (preset.id === 'dark-liquid-glass') {
-        return {
-          ...preset.miniPreviewWrapStyle,
-          background:
-            'linear-gradient(145deg, rgba(23, 31, 51, 0.86) 0%, rgba(16, 26, 43, 0.90) 100%)',
-          border: 'none',
-        };
-      }
-      if (isMatteNeu) {
-        return {
-          ...preset.miniPreviewWrapStyle,
-          border: 'none',
-          backdropFilter: 'none',
-          WebkitBackdropFilter: 'none',
-        };
-      }
-      if (preset.id === 'iridescent-liquid-glass') {
-        return {
-          ...preset.miniPreviewWrapStyle,
-          background:
-            'linear-gradient(135deg, rgba(255,255,255,0.82) 0%, rgba(103,232,249,0.28) 46%, rgba(251,146,60,0.26) 100%)',
-          border: '1px solid rgba(255,255,255,0.85)',
-          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9)',
-        };
-      }
-      if (preset.id === 'dark-iridescent-liquid-glass') {
-        return {
-          ...preset.miniPreviewWrapStyle,
-          background:
-            'linear-gradient(135deg, rgba(15,23,42,0.78) 0%, rgba(34,211,238,0.22) 52%, rgba(251,146,60,0.22) 100%)',
-          border: '1px solid rgba(103,232,249,0.42)',
-        };
-      }
-      return { ...preset.miniPreviewWrapStyle, border: 'none' };
-    })();
+    const resolvedPreview = resolveThemePreview(preset, sampleProps);
+    const safeSampleStyle = resolvedPreview.sampleStyle;
+    const isMatteNeu = resolvedPreview.isMatteNeu;
+    const safeMiniWrapStyle = resolvedPreview.miniWrapStyle;
+    const isFlatStudioPalette = resolvedPreview.paletteKind === 'flat-studio';
 
     const faceStyle: React.CSSProperties = {
       ...safeSampleStyle,
-      borderRadius: 'var(--radius-card, 18px)',
-      padding: '15px',
+      borderRadius: 'var(--card-radius, var(--radius-card, 14px))',
+      padding: 'var(--card-padding, 16px)',
       cursor: 'pointer',
       ...(meta.outlineStyle ? meta.outlineStyle(isActive) : {}),
       ...(isActive
@@ -288,6 +163,11 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
       <article
         data-theme-preset-id={preset.id}
         data-card-shape="horizontal-rect"
+        data-card-level="2"
+        data-card-type="interactive"
+        data-card-surface="glass"
+        data-card-elevation="elevated"
+        data-card-interaction="clickable"
         data-flipped={isFlipped ? 'true' : 'false'}
         data-expanded={isCardExpanded ? 'true' : 'false'}
         onDoubleClick={(e) => {
@@ -398,9 +278,39 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                     }}
                   >
                     <div className="flex items-center gap-2">
-                      <WebIcon name={groupIcon} className="w-4 h-4" style={{ color: meta.iconColor }} />
-                      <span className="typo-subtitle font-bold" style={{ color: meta.iconColor }}>
+                      <WebIcon name={groupIcon} className="w-4 h-4" style={{ color: resolvedPreview.colorPalette.brand.primary }} />
+                      <span className="typo-subtitle font-bold" style={{ color: resolvedPreview.colorPalette.text.textHeading }}>
                         {displayPresetName}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span
+                        className="px-2 py-0.5 rounded-full typo-badge font-bold"
+                        style={{
+                          background: resolvedPreview.colorPalette.interactive.tabActive,
+                          color: resolvedPreview.colorPalette.brand.primaryContrast,
+                        }}
+                      >
+                        {isEn ? 'Active Tab' : 'Tab đang chọn'}
+                      </span>
+                      <span
+                        className="px-2 py-0.5 rounded-full typo-badge font-bold shadow-2xs"
+                        style={{
+                          background: resolvedPreview.colorPalette.interactive.buttonPrimary,
+                          color: resolvedPreview.colorPalette.brand.primaryContrast,
+                        }}
+                      >
+                        {isEn ? 'Primary CTA' : 'Nút chính'}
+                      </span>
+                      <span
+                        className="px-2 py-0.5 rounded-full typo-badge font-semibold border"
+                        style={{
+                          background: resolvedPreview.colorPalette.interactive.buttonSecondary,
+                          borderColor: resolvedPreview.colorPalette.border.border,
+                          color: resolvedPreview.colorPalette.text.textPrimary,
+                        }}
+                      >
+                        {isEn ? 'Secondary' : 'Nút phụ'}
                       </span>
                     </div>
                     <div className="flex flex-col gap-1.5">
@@ -413,15 +323,37 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                         </div>
                       ))}
                     </div>
-                    <div className="flex items-center justify-between text-[11px] opacity-80 pt-1 border-t border-black/10 dark:border-white/10 font-mono">
+                    <div className="flex items-center justify-between typo-caption opacity-80 pt-1 border-t border-black/10 dark:border-white/10 font-mono">
                       <span>Blur: {currentGlass.blurIntensity}px</span>
                       <span>Opacity: {Math.round(currentGlass.cardOpacity)}%</span>
                       <span>Radius: {themeCornerRadius}px</span>
                     </div>
                   </div>
 
+                  {/* 5 Color Identity Swatches Row */}
+                  <div
+                    data-theme-color-identity={preset.id}
+                    className="grid grid-cols-5 gap-1.5 pt-1 typo-micro"
+                  >
+                    {resolvedPreview.swatches.map((sw) => (
+                      <div
+                        key={`${preset.id}-identity-${sw.key}`}
+                        title={`${isEn ? sw.labelEn : sw.labelVi}: ${sw.color}`}
+                        className="flex flex-col items-center gap-1 p-1.5 rounded-lg bg-black/10 dark:bg-white/5 min-w-0"
+                      >
+                        <span
+                          className="w-5 h-5 rounded-full border border-white/40 shadow-2xs shrink-0"
+                          style={{ background: sw.color }}
+                        />
+                        <span className="truncate w-full text-center font-semibold opacity-85">
+                          {isEn ? sw.labelEn.split(' ')[0] : sw.labelVi.replace('Màu ', '')}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
                   {/* 4 Theme Specs Summary */}
-                  <div className="grid grid-cols-2 gap-2 pt-2 text-[11px]">
+                  <div className="grid grid-cols-2 gap-2 pt-1 typo-caption">
                     <div className="flex items-center gap-2 p-2 rounded-lg bg-black/10 dark:bg-white/5">
                       <div className="w-10 h-6 rounded overflow-hidden shrink-0">
                         {defaultWallpaperThumbUrl && (
@@ -558,17 +490,17 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                   </div>
                 </div>
 
-                {/* 3. Bo cong 4 góc riêng cho giao diện này (Theme Corner Radius) */}
+                {/* 3. Bo cong góc riêng cho giao diện này (Theme Corner Radius) */}
                 <div className={`p-3 rounded-[var(--radius-subcard,12px)] flex flex-col gap-2 ${specBoxClass}`}>
                   <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
                       <span className={`typo-caption font-bold block ${meta.titleTextClass}`}>
-                        {isEn ? 'Theme Corner Radius (4 Corners)' : 'Bo cong 4 góc riêng'}
+                        {isEn ? 'Theme Corner Radius' : 'Bo cong góc riêng giao diện'}
                       </span>
-                      <span className={`text-[11px] opacity-75 block truncate ${meta.bodyTextClass}`}>
+                      <span className={`typo-caption opacity-75 block ${meta.bodyTextClass}`}>
                         {isEn
-                          ? 'Applies to Card, Sub-card, Image, Video & Banner for this theme'
-                          : 'Áp dụng cho Card, Sub card, Ảnh, Video & Banner của giao diện này'}
+                          ? 'Cards & Media use 4 corners · Header locks bottom 2 corners · Footer locks top 2 corners'
+                          : 'Card/Ảnh bo 4 góc · Header khóa chỉ bo dưới trái & dưới phải · Footer khóa chỉ bo trên trái & trên phải'}
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -599,7 +531,7 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className={`text-[11px] font-mono opacity-70 shrink-0 ${meta.bodyTextClass}`}>
+                    <span className={`typo-caption font-mono opacity-70 shrink-0 ${meta.bodyTextClass}`}>
                       {MIN_CORNER_RADIUS}px
                     </span>
                     <input
@@ -616,7 +548,7 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                       }
                       className="w-full h-1.5 rounded-full bg-slate-300 dark:bg-slate-700 accent-primary-500 cursor-pointer"
                     />
-                    <span className={`text-[11px] font-mono opacity-70 shrink-0 ${meta.bodyTextClass}`}>
+                    <span className={`typo-caption font-mono opacity-70 shrink-0 ${meta.bodyTextClass}`}>
                       {MAX_CORNER_RADIUS}px
                     </span>
                   </div>
@@ -666,7 +598,7 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                     >
                       {isEn ? 'Default' : 'Mặc định'}
                     </button>
-                    {preset.id === 'color-flat-soft-ui'
+                    {isFlatStudioPalette
                       ? FLAT_COLOR_SYSTEM_PALETTE.filter((c) => c.group !== 'surface').map((c) => (
                           <button
                             key={c.id}
@@ -716,7 +648,7 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                       />
                     </label>
                   </div>
-                  {preset.id === 'color-flat-soft-ui' && (
+                  {isFlatStudioPalette && (
                     <div className="mt-1.5 pt-2 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                       {FLAT_COLOR_SYSTEM_PALETTE.map((token) => (
                         <button
@@ -738,7 +670,7 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                             className="w-3 h-3 rounded-sm shrink-0 border border-white/30"
                             style={{ backgroundColor: token.hex }}
                           />
-                          <span className="min-w-0 flex-1 truncate text-[10px] leading-tight text-[#F4F7FB]">
+                          <span className="min-w-0 flex-1 truncate typo-label leading-tight text-[#F4F7FB]">
                             <span className="font-semibold block truncate">{token.label}</span>
                             <span className="font-mono opacity-75">{token.hex}</span>
                           </span>
@@ -827,7 +759,7 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                     style={{ color: meta.iconColor }}
                   />
                   <h4
-                    className="font-play text-[15px] sm:text-[16px] font-bold leading-snug min-w-0 flex-1 line-clamp-2 card-title-synced m-0"
+                    className="font-play typo-h3 font-bold leading-snug min-w-0 flex-1 line-clamp-2 card-title-synced m-0"
                     data-card-title="true"
                     style={{ color: meta.iconColor }}
                     title={displayPresetName}
@@ -882,7 +814,7 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
               <div className="theme-card-middle flex-1 min-w-0 w-full">
                 {/* CENTER LEFT: Mô tả nội dung dạng body-text + nhóm màu đặc trưng */}
                 <div className="flex flex-col justify-center gap-2 min-w-0">
-                  <p className={`theme-desc-text m-0 font-normal text-[13px] leading-[1.52] line-clamp-4 break-words ${meta.bodyTextClass}`}>
+                  <p className={`theme-desc-text m-0 font-normal typo-body-sm line-clamp-4 break-words ${meta.bodyTextClass}`}>
                     {displayDesc}
                   </p>
                   <div className="flex items-center flex-wrap gap-1.5 min-w-0">
@@ -931,9 +863,11 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                   style={{
                     borderRadius: 'var(--radius-subcard, 14px)',
                     backgroundImage: bgSpec?.imagePath
-                      ? `url('${bgSpec.imagePath}'), ${bgSpec.fallbackGradient}`
-                      : bgSpec?.fallbackGradient,
-                    backgroundColor: isMatteNeu ? (preset.isDark ? '#1A2433' : '#E0E8F2') : undefined,
+                      ? `url('${bgSpec.imagePath}'), ${bgSpec.fallbackGradient || resolvedPreview.colorPalette.background.pageBgGradient}`
+                      : bgSpec?.fallbackGradient || resolvedPreview.colorPalette.background.pageBgGradient,
+                    backgroundColor: isMatteNeu
+                      ? (preset.isDark ? '#1A2433' : '#E0E8F2')
+                      : resolvedPreview.colorPalette.background.pageBg,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                   }}
@@ -987,16 +921,27 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span
-                          style={preset.miniTabStyle}
-                          className={`px-1.5 py-0.5 text-[10px] font-bold flex-1 truncate rounded-full text-center ${
+                          style={
+                            preset.miniTabStyle || {
+                              background: resolvedPreview.colorPalette.interactive.tabActive,
+                              color: resolvedPreview.colorPalette.brand.primaryContrast,
+                              borderColor: resolvedPreview.colorPalette.border.borderFocus,
+                            }
+                          }
+                          className={`px-1.5 py-0.5 typo-micro font-bold flex-1 truncate rounded-full text-center ${
                             isMatteNeu ? 'border-0' : 'border'
                           }`}
                         >
                           {isEn ? 'Tab' : 'Thẻ'}
                         </span>
                         <span
-                          style={preset.miniBtnStyle}
-                          className="px-1.5 py-0.5 text-[10px] font-bold rounded-full shadow-2xs shrink-0 whitespace-nowrap"
+                          style={
+                            preset.miniBtnStyle || {
+                              background: resolvedPreview.colorPalette.interactive.buttonPrimary,
+                              color: resolvedPreview.colorPalette.brand.primaryContrast,
+                            }
+                          }
+                          className="px-1.5 py-0.5 typo-micro font-bold rounded-full shadow-2xs shrink-0 whitespace-nowrap"
                         >
                           CTA
                         </span>
@@ -1030,7 +975,7 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                       </div>
 
                       <div className="flex items-center justify-between gap-1">
-                        <span className={`text-[10px] font-semibold truncate opacity-85 ${meta.titleTextClass}`}>
+                        <span className={`typo-micro font-semibold truncate opacity-85 ${meta.titleTextClass}`}>
                           {isEn ? 'Preview' : 'Mẫu thẻ'}
                         </span>
                         <WebIcon
@@ -1058,7 +1003,7 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                       e.stopPropagation();
                       onSelectTheme(preset.id, displayPresetName);
                     }}
-                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-full typo-badge font-semibold cursor-pointer transition-all shrink-0 whitespace-nowrap text-[11px] ${
+                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-full typo-badge font-semibold cursor-pointer transition-all shrink-0 whitespace-nowrap ${
                       isActive ? meta.ctaActiveClass : meta.ctaIdleClass
                     }`}
                   >
@@ -1075,32 +1020,13 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                   </button>
 
                   {themeSpec && (
-                    <span className={`typo-badge font-semibold truncate hidden xl:inline text-[10px] ${meta.accentTextClass}`}>
+                    <span className={`typo-badge font-semibold truncate hidden xl:inline ${meta.accentTextClass}`}>
                       {isEn ? themeSpec.cardEffectKindEn : themeSpec.cardEffectKindVi}
                     </span>
                   )}
                 </div>
 
                 <div className="flex items-center gap-1 shrink-0">
-                  {onOpenStudio && (
-                    <button
-                      type="button"
-                      tabIndex={isFlipped ? -1 : 0}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onOpenStudio(preset.id);
-                      }}
-                      onDoubleClick={(e) => e.stopPropagation()}
-                      className={`inline-flex items-center gap-1 px-2 py-1 rounded-full typo-badge font-bold cursor-pointer transition-all shrink-0 whitespace-nowrap text-[11px] ${
-                        isMatteNeu ? 'border-0' : 'border'
-                      } ${meta.ctaIdleClass}`}
-                      aria-label={isEn ? 'Preview & Customize studio' : 'Xem trước & Tùy chỉnh giao diện'}
-                    >
-                      <WebIcon name="sliders" className="w-3 h-3 shrink-0" />
-                      <span>{isEn ? 'Studio' : 'Tùy chỉnh'}</span>
-                    </button>
-                  )}
-
                   <button
                     type="button"
                     tabIndex={isFlipped ? -1 : 0}
@@ -1110,7 +1036,7 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                       handleToggleExpand();
                     }}
                     onDoubleClick={(e) => e.stopPropagation()}
-                    className={`theme-edit-expand-btn inline-flex items-center gap-1 px-2 py-1 rounded-full typo-badge font-bold cursor-pointer transition-all shrink-0 whitespace-nowrap text-[11px] ${
+                    className={`theme-edit-expand-btn inline-flex items-center gap-1 px-2 py-1 rounded-full typo-badge font-bold cursor-pointer transition-all shrink-0 whitespace-nowrap ${
                       isCardExpanded
                         ? 'bg-primary-500 text-white shadow-md'
                         : isMatteNeu ? 'border-0' : 'border'
@@ -1129,7 +1055,7 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                       setIsFlipped(true);
                     }}
                     onDoubleClick={(e) => e.stopPropagation()}
-                    className={`theme-flip-btn inline-flex items-center gap-1 px-2 py-1 rounded-full typo-badge font-semibold cursor-pointer transition-all shrink-0 whitespace-nowrap text-[11px] ${
+                    className={`theme-flip-btn inline-flex items-center gap-1 px-2 py-1 rounded-full typo-badge font-semibold cursor-pointer transition-all shrink-0 whitespace-nowrap ${
                       isMatteNeu ? 'border-0' : 'border'
                     } ${meta.ctaIdleClass}`}
                     aria-label={isEn ? 'Flip card to view 4 theme specs' : 'Lật thẻ xem 4 thông số giao diện'}

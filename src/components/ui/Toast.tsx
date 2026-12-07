@@ -1,5 +1,3 @@
-import React from 'react';
-
 export function useToast() {
   const showToast = (msg: string) => {
     if (typeof window !== 'undefined') {

@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { WebIcon } from '@/components/ui/WebIcon';
 import {
   MEMORIES_DATA,
@@ -98,6 +97,11 @@ const ParallaxMemoryCard: React.FC<ParallaxMemoryCardProps> = React.memo(
         id={`memory-card-${item.id}`}
         data-element-name={`Thẻ kỷ niệm Pinterest: ${item.titleVi}`}
         data-media-card="image"
+        data-card-level="2"
+        data-card-type="media"
+        data-card-surface="glass"
+        data-card-elevation="elevated"
+        data-card-interaction="clickable"
         role="button"
         tabIndex={0}
         onMouseEnter={handleMouseEnter}
@@ -141,7 +145,7 @@ const ParallaxMemoryCard: React.FC<ParallaxMemoryCardProps> = React.memo(
 
         {/* Huy hiệu năm cố định nhẹ nhàng góc trên bên phải */}
         <div className="absolute top-2.5 right-2.5 z-20 pointer-events-none">
-          <span className="px-2 py-0.5 rounded-full text-[10.5px] font-mono font-bold bg-black/60 text-amber-300 backdrop-blur-md border border-white/20 shadow-xs">
+          <span className="px-2 py-0.5 rounded-full typo-badge font-mono font-bold bg-black/60 text-amber-300 backdrop-blur-md border border-white/20 shadow-xs">
             {item.year}
           </span>
         </div>
@@ -152,21 +156,21 @@ const ParallaxMemoryCard: React.FC<ParallaxMemoryCardProps> = React.memo(
           className="memory-parallax-meta absolute inset-x-0 bottom-0 z-20 p-3 pt-8 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/45 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 pointer-events-none text-left"
         >
           <div className="flex items-center gap-1.5 mb-1">
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-white/20 text-white backdrop-blur-md border border-white/25">
+            <span className="px-2 py-0.5 rounded-full typo-badge font-mono font-semibold bg-white/20 text-white backdrop-blur-md border border-white/25">
               {item.tagVi}
             </span>
             {item.locationVi && (
-              <span className="text-[11px] text-white/80 font-play truncate">
+              <span className="typo-caption text-white/80 font-play truncate">
                 · {item.locationVi}
               </span>
             )}
           </div>
 
-          <h3 className="typo-h4 text-[13.5px] font-play font-bold text-white leading-snug line-clamp-2 drop-shadow-sm m-0">
+          <h3 className="typo-h4 font-play font-bold text-white leading-snug line-clamp-2 drop-shadow-sm m-0">
             {formatCardTitle(item.titleVi)}
           </h3>
 
-          <div className="flex items-center gap-1 mt-1 text-[11px] text-emerald-300 font-medium">
+          <div className="flex items-center gap-1 mt-1 typo-caption text-emerald-300 font-medium">
             <WebIcon name="maximize-2" className="w-3 h-3 shrink-0" />
             <span>Bấm xem chi tiết</span>
           </div>
@@ -335,7 +339,13 @@ export const MemoriesView: React.FC<MemoriesViewProps> = ({ currentTheme = 'liqu
           ref={mainCardScrollRef}
           id="memories-main-card"
           data-main-card="true"
+          data-shell-surface="main"
           data-floating-surface="main"
+          data-card-level="1"
+          data-card-type="hero"
+          data-card-surface="glass"
+          data-card-elevation="floating"
+          data-card-interaction="static"
           data-element-name="Thẻ chính Trang Kỷ Niệm"
           data-element-type="card"
           data-element-page="memories"
@@ -350,6 +360,11 @@ export const MemoriesView: React.FC<MemoriesViewProps> = ({ currentTheme = 'liqu
             data-element-page="memories"
             data-element-parent="memories-main-card"
             data-section-card="true"
+            data-card-level="2"
+            data-card-type="hero"
+            data-card-surface="glass"
+            data-card-elevation="elevated"
+            data-card-interaction="static"
             data-has-compact-menu="true"
             className="banner-card hero-banner group w-full max-w-full min-h-[156px] h-auto lg:h-[200px] lg:min-h-[200px] lg:max-h-[200px] mx-auto rounded-[var(--radius-banner,14px)] overflow-visible relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 p-[15px] z-30 transition-all duration-300 box-border"
             style={{

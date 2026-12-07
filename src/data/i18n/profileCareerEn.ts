@@ -119,7 +119,6 @@ export const PROFILE_CAREER_EN: Record<string, string> = {
   'thực chiến. Với tôi, Chăm Sóc Khách Hàng không chỉ là phục vụ, mà là sự đồng hành. Mỗi cuộc trò chuyện, mỗi khoảnh khắc, dù là nhỏ nhất, đều là một cơ hội quý giá để lắng nghe, để thấu hiểu, và để tạo ra những trải nghiệm vượt trên cả sự mong đợi.':
     'of hands-on leadership. To me, Customer Service is true partnership—every interaction is a meaningful opportunity to listen, understand, and exceed expectations.',
   '3 Trụ cột vận hành': '3 Operational Pillars',
-  'Trụ cột vận hành': 'Operational Pillars',
   'Hiệu quả vận hành': 'Operational Efficiency',
   'Tối ưu & Kết quả': 'Optimization & Results',
   'Chuẩn hóa SLAs, tối ưu hiệu suất quy trình và tạo kết quả đo lường rõ ràng.': 'Standardize SLAs, optimize workflow throughput, and deliver measurable outcomes.',
@@ -195,7 +194,6 @@ export const PROFILE_CAREER_EN: Record<string, string> = {
   'Giá trị lâu dài.': 'Long-term value.',
 
   // EducationView & education.ts
-  'Tất cả': 'All',
   'Tất cả hình thức': 'All Formats',
   'Đào tạo nội bộ': 'Corporate Training',
   'Đào tạo bên ngoài': 'External Training',
@@ -312,9 +310,6 @@ export const PROFILE_CAREER_EN: Record<string, string> = {
     'Enterprise infrastructure administration program for Microsoft Windows Server.',
 
   // Services / Domains View & domains.ts
-  'Lĩnh Vực & Dịch Vụ Chuyên Sâu': 'Domains & Specialized Services',
-  'Hệ sinh thái giải pháp quản trị vận hành và trải nghiệm khách hàng đa ngành': 'Cross-industry CX & operational management solutions',
-  'Kiến tạo trải nghiệm dịch vụ xuất sắc bằng sự tận tâm và công nghệ': 'Crafting service excellence with dedication and technology',
   'Tất cả (6)': 'All (6)',
   'Tất cả dịch vụ (6)': 'All Domains (6)',
   '6.1 · Dịch vụ viễn thông': '6.1 · Mobile Telecom',

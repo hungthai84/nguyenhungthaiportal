@@ -10,6 +10,7 @@ import {
   ACTIVE_WALLPAPER_STORAGE_KEY,
   parseCssStringToStyle,
   isCodePenWallpaper,
+  isVisibleInWallpaperGallery,
 } from '@/data/wallpapers';
 import {
   saveCustomWallpaperToDB,
@@ -153,12 +154,18 @@ export const WallpaperView: React.FC<WallpaperViewProps> = ({
       if (wp && wp.id && !isCodePenWallpaper(wp) && !map.has(wp.id)) map.set(wp.id, wp);
     });
     WALLPAPER_PRESETS_LIST.forEach((wp) => {
-      if (wp && wp.id && !isCodePenWallpaper(wp) && !map.has(wp.id)) {
+      if (
+        wp &&
+        wp.id &&
+        !isCodePenWallpaper(wp) &&
+        isVisibleInWallpaperGallery(wp, activeWallpaper?.id) &&
+        !map.has(wp.id)
+      ) {
         map.set(wp.id, wp);
       }
     });
     return Array.from(map.values());
-  }, [cloudWallpapers, customWallpapers]);
+  }, [cloudWallpapers, customWallpapers, activeWallpaper?.id]);
 
   const userUploadedIds = useMemo(() => {
     const ids = new Set<string>();
@@ -536,7 +543,13 @@ export const WallpaperView: React.FC<WallpaperViewProps> = ({
         <div
           id="wallpaper-main-card"
           data-main-card="true"
+          data-shell-surface="main"
           data-floating-surface="main"
+          data-card-level="1"
+          data-card-type="hero"
+          data-card-surface="glass"
+          data-card-elevation="floating"
+          data-card-interaction="static"
           data-element-name="Thẻ chính Trang Hình Nền"
           data-element-type="card"
           data-element-page="wallpaper"
@@ -551,6 +564,11 @@ export const WallpaperView: React.FC<WallpaperViewProps> = ({
         data-element-page="wallpaper"
         data-element-parent="wallpaper-main-card"
         data-section-card="true"
+        data-card-level="2"
+        data-card-type="hero"
+        data-card-surface="glass"
+        data-card-elevation="elevated"
+        data-card-interaction="static"
         data-has-compact-menu="true"
         className="banner-card hero-banner group w-full max-w-full min-h-[156px] h-auto lg:h-[200px] lg:min-h-[200px] lg:max-h-[200px] mx-auto rounded-[var(--radius-banner,14px)] overflow-visible relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 p-[15px] z-30 transition-all duration-300"
         style={{ padding: '15px', width: '100%', maxWidth: '100%', borderRadius: 'var(--radius-banner, 14px)' }}
@@ -746,7 +764,7 @@ export const WallpaperView: React.FC<WallpaperViewProps> = ({
                       : 'Bộ lọc hình nền'
                     : `${isEn ? 'Filter' : 'Lọc'}: ${activeFilterCategory.label}`}
                 </span>
-                <span className="tabular-nums text-[11px] font-mono opacity-80">
+                <span className="tabular-nums typo-badge font-mono opacity-80">
                   ({activeFilterCategory.count})
                 </span>
                 <WebIcon

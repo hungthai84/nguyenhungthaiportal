@@ -5,8 +5,6 @@ import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { createAnimatedIcon } from '@/components/ui/MotionIcons';
 import { OrigamiUnfoldStage } from './experience/OrigamiUnfoldStage';
 import { ExperienceSliderView } from './experience/ExperienceSliderView';
-import { ExperienceSpatialRoomView } from './experience/ExperienceSpatialRoomView';
-import { ExperienceBentoStudioCard } from './experience/ExperienceBentoStudioCard';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
 import { COMPANY_LOGOS } from '@/utils/companyBrandAssets';
 import {
@@ -14,45 +12,17 @@ import {
   getCardSettleTransition,
   getExpandDetailRevealTransition,
 } from '@/components/ui/ExpandCardMotion';
-import {
-  type OrigamiFoldPhase,
-  ORIGAMI_TIMINGS,
-  contentRevealVariants,
-} from './experience/origamiMotion';
+import { type OrigamiFoldPhase } from './experience/origamiMotion';
 
-const Calendar = createAnimatedIcon('calendar');
-const Building2 = createAnimatedIcon('building-2');
 const Briefcase = createAnimatedIcon('briefcase');
-const Users = createAnimatedIcon('users');
-const ChevronLeft = createAnimatedIcon('chevron-left');
-const ChevronRight = createAnimatedIcon('chevron-right');
 const Layers = createAnimatedIcon('layers');
-const Trophy = createAnimatedIcon('trophy');
-const ShoppingBag = createAnimatedIcon('shopping-bag');
-const Wallet = createAnimatedIcon('wallet');
-const Monitor = createAnimatedIcon('monitor');
-const Cpu = createAnimatedIcon('cpu');
-const BookOpen = createAnimatedIcon('book-open');
-const Sparkles = createAnimatedIcon('sparkles');
-const Network = createAnimatedIcon('network');
-const Headphones = createAnimatedIcon('headphones');
-const Gauge = createAnimatedIcon('gauge');
 const ShieldCheck = createAnimatedIcon('shield-check');
-const Flame = createAnimatedIcon('flame');
-const Lock = createAnimatedIcon('lock');
-const ListChecks = createAnimatedIcon('list-checks');
-const FolderKanban = createAnimatedIcon('folder-kanban');
 const Camera = createAnimatedIcon('camera');
 const ZoomIn = createAnimatedIcon('zoom-in');
-const ArrowLeft = createAnimatedIcon('arrow-left');
 const MapPin = createAnimatedIcon('map-pin');
-const PhoneCall = createAnimatedIcon('phone-call');
-const Tv = createAnimatedIcon('tv');
 const ArrowUpRight = createAnimatedIcon('arrow-up-right');
 const TrendingUp = createAnimatedIcon('trending-up');
 const CheckCircle2 = createAnimatedIcon('check-circle');
-const ArrowLeftRight = createAnimatedIcon('arrow-left-right');
-const ChevronDown = createAnimatedIcon('chevron-down');
 const ChevronUp = createAnimatedIcon('chevron-up');
 const X = createAnimatedIcon('x');
 const Award = createAnimatedIcon('award');
@@ -60,156 +30,18 @@ const Clock = createAnimatedIcon('clock');
 const Compass = createAnimatedIcon('compass');
 const Folder = createAnimatedIcon('folder');
 const Shield = createAnimatedIcon('shield');
-const Target = createAnimatedIcon('target');
-const Zap = createAnimatedIcon('zap');
-const BarChart3 = createAnimatedIcon('bar-chart-3');
 import { EXPERIENCE_MILESTONES } from '@/data/experience';
 import { PROJECTS_DATA } from '@/data/projects';
-import { DOMAINS_DATA } from '@/data/services';
 import { useToast } from '@/components/ui/Toast';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { cn } from '@/lib/utils';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { useTheme } from '@/hooks/useTheme';
-import { saveMutedPref } from '@/utils/audioPreference';
+import { resolveTheme } from '@/config/ui/themeResolver';
 import { DualLayerVideoPlayer } from '@/components/ui/DualLayerVideoPlayer';
 
-interface MilestoneLogoItem {
-  src: string;
-  fallback: string;
-  alt: string;
-}
-
-const CircularLogo: React.FC<{
-  logo: MilestoneLogoItem;
-  isStacked: boolean;
-  index: number;
-  total: number;
-  onOpenDetail: () => void;
-  companyName: string;
-}> = ({ logo, isStacked, index, total, onOpenDetail, companyName }) => {
-  const [imgSrc, setImgSrc] = useState(logo.src);
-  const [hasFailedAll, setHasFailedAll] = useState(false);
-
-  const sizeClass =
-    total >= 4
-      ? 'w-[60px] h-[60px] sm:w-[68px] sm:h-[68px]'
-      : total > 1
-        ? 'w-[76px] h-[76px] sm:w-[80px] sm:h-[80px]'
-        : 'w-[92px] h-[92px]';
-
-  const initials = logo.alt.replace(/^Logo\s+/i, '').trim().slice(0, 4) || 'Logo';
-
-  return (
-    <button
-      type="button"
-      onClick={(e) => {
-        e.stopPropagation();
-        SoundEngine.playTap();
-        onOpenDetail();
-      }}
-      style={{
-        marginLeft: isStacked && index > 0 ? (total >= 4 ? '-16px' : '-18px') : '0px',
-        zIndex: total - index,
-        border: 'none',
-        boxShadow: 'var(--shadow-subcard, 0 6px 14px -4px rgba(15, 23, 42, 0.22))',
-      }}
-      title={`${logo.alt} — Nhấn vào logo để xem chi tiết công việc tại ${companyName}`}
-      aria-label={`Xem chi tiết công việc tại ${companyName} (${logo.alt})`}
-      className={cn(
-        sizeClass,
-        'company-logo-surface relative aspect-square rounded-full p-0 border-0 ring-0 outline-none flex items-center justify-center overflow-hidden shrink-0 transition-transform duration-300 hover:scale-105 hover:z-30 cursor-pointer focus-visible:outline-none'
-      )}
-    >
-      {!hasFailedAll ? (
-        <BlurUpImage
-          src={imgSrc}
-          fallbackSrc={logo.fallback}
-          variant="contain"
-          onError={() => {
-            if (imgSrc !== logo.fallback) {
-              setImgSrc(logo.fallback);
-            } else {
-              setHasFailedAll(true);
-            }
-          }}
-          alt={logo.alt}
-          className="w-full h-full object-cover rounded-full pointer-events-none select-none"
-        />
-      ) : (
-        <span className="typo-badge font-bold text-[var(--text-primary)]">{initials}</span>
-      )}
-    </button>
-  );
-};
-
-const STORY_NARRATIONS: Record<
-  string,
-  {
-    title: string;
-    stage: string;
-    summary: string;
-    voiceScript: string;
-    highlightKpis: string[];
-  }
-> = {
-  '2002': {
-    title: 'MobiFone',
-    stage: 'Cấp bậc 1 · Nhân viên CSKH (Viễn thông di động)',
-    summary: 'Khởi đầu nhân viên tổng đài, rèn chuẩn quy trình viễn thông, xử lý sự cố và tư duy lấy khách hàng làm trung tâm.',
-    voiceScript: 'Năm 2003, khởi đầu Nhân viên CSKH tại MobiFone, rèn chuẩn quy trình phục vụ ngành viễn thông.',
-    highlightKpis: ['Nhân viên CSKH', 'Quy trình chuẩn', '12 Nhân sự'],
-  },
-  '2007': {
-    title: 'Viễn Liên V247',
-    stage: 'Cấp bậc 2 · Giám sát CSKH (Viễn thông quốc tế)',
-    summary: 'Phát triển từ Nhân viên lên Giám sát ca 24/7: quản lý đội ngũ, đào tạo nghiệp vụ và xây dựng chỉ số QA/SLA >98%.',
-    voiceScript: 'Năm 2007, thăng tiến Giám sát CSKH tại Viễn Liên V247, quản lý ca trực quốc tế 24/7 và đào tạo QA.',
-    highlightKpis: ['Giám sát CSKH', 'SLA 98.6%', 'Đào tạo & QA'],
-  },
-  '2011': {
-    title: 'LBC - HTVC',
-    stage: 'Cấp bậc 3 · Trưởng phòng quy mô nhỏ (Truyền hình Cáp & ISP)',
-    summary: 'Lần đầu làm Trưởng phòng CSKH quy mô nhỏ: chuẩn hóa quy trình SOP, lập KPI, đào tạo đội ngũ và điều hành đa đơn vị.',
-    voiceScript: 'Năm 2011, đảm nhiệm Trưởng phòng CSKH quy mô nhỏ tại LBC HTVC, chuẩn hóa quy trình và hệ thống KPI.',
-    highlightKpis: ['Trưởng phòng (Nhỏ)', 'Chuẩn hóa SOP', '12 Nhân sự'],
-  },
-  '2013': {
-    title: 'VED (Garena / Shopee / AirPay / Gcafe)',
-    stage: 'Cấp bậc 4 · Trưởng phòng quản lý cấp cao (129–130 NS · Đa lĩnh vực)',
-    summary: 'Quản lý cấp cao 129 NS đa ngành Game (LMHT, Liên Quân), TMĐT Shopee, Ví AirPay & Gcafe: xây dựng hệ thống CRM, quy trình & đào tạo.',
-    voiceScript: 'Năm 2013, Trưởng phòng quản lý cấp cao 129 nhân sự tại Garena, đồng hành Shopee, AirPay, Gcafe.',
-    highlightKpis: ['Quản lý cấp cao', '129 Nhân sự', 'Đa lĩnh vực số'],
-  },
-  '2016': {
-    title: 'Prudential Việt Nam',
-    stage: 'Đa lĩnh vực · Trưởng phòng Call Center (Bảo hiểm nhân thọ)',
-    summary: 'Quản trị trải nghiệm & chất lượng ngành Bảo hiểm: chuẩn hóa quy trình thẩm định/BCP, đào tạo đồng cảm và giữ vững niềm tin.',
-    voiceScript: 'Năm 2016, Trưởng phòng Call Center Prudential, chuẩn hóa quy trình tin cậy và trải nghiệm bảo hiểm.',
-    highlightKpis: ['Ngành Bảo hiểm', 'QA/QC 96%', 'Quy trình BCP'],
-  },
-  '2018': {
-    title: 'Ví MoMo',
-    stage: 'Quản lý cấp cao · Trưởng phòng CSKH FinTech (60+ NS & BPO)',
-    summary: 'Dẫn dắt khối CSKH Tài chính số quy mô lớn: quản lý nội bộ + BPO, xây dựng hệ thống CRM thời gian thực và tối ưu quy trình số.',
-    voiceScript: 'Năm 2018, Trưởng phòng CSKH cấp cao Ví MoMo, xây dựng CRM thời gian thực phục vụ chục triệu ví.',
-    highlightKpis: ['Quản lý cấp cao', '60+ NS & BPO', 'CRM Realtime'],
-  },
-  '2023': {
-    title: 'Finviet (Ví ECO)',
-    stage: 'Hoàn thiện Hệ thống · Trưởng phòng CSKH (Ví điện tử & Bán lẻ B2B)',
-    summary: 'Hoàn thiện mô hình CSKH hiện đại ngành Tài chính – B2B: kết hợp Quản lý, Quy trình, Đào tạo và Hệ thống (Omnichannel, BI, AI Bot).',
-    voiceScript: 'Năm 2023, Trưởng phòng CSKH Finviet Ví ECO, hoàn thiện hệ thống dịch vụ kết hợp quy trình và AI Bot.',
-    highlightKpis: ['Ví ECO · B2B', 'AI Bot 24/7', '4 Trụ cột kỹ năng'],
-  },
-  '2026': {
-    title: 'Chiến Lược CX 2026+',
-    stage: 'Tầm nhìn · Trưởng phòng / Giám đốc Trải nghiệm Khách hàng',
-    summary: 'Hội tụ >22 năm đa ngành: Quản lý cấp cao (100–150+ NS), Xây dựng hệ thống AI CRM, Chuẩn hóa quy trình COPC & Đào tạo kế thừa.',
-    voiceScript: 'Năm 2026 trở đi, định hướng Giám đốc Trải nghiệm Khách hàng với hệ thống AI CRM và văn hóa phụng sự.',
-    highlightKpis: ['CX Director', 'AI & CRM Hệ thống', '100–150+ NS'],
-  },
-};
+const EXPERIENCE_MAIN_CARD_BG_VIDEO_URL =
+  'https://cdn.scena.ai/project/10223/a1534390c938a8803877e3c24ccef91f4995f09d6a1dcd305e7273eb406b6499.mp4';
 
 interface MilestoneCustomContent {
   bannerTitle: string;
@@ -353,7 +185,7 @@ export interface ExperienceViewProps {
   onOpenProjectFromJob?: (projectId?: string) => void;
 }
 
-export const ExperienceView: React.FC<ExperienceViewProps> = ({ 
+export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({ 
   currentTheme = 'liquid-glass',
   onShowNotification,
   onNavigateTab,
@@ -365,10 +197,11 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
 }) => {
   const { showToast } = useToast();
   const { isDark: themeIsDark, cardStyle } = useTheme();
+  const resolvedExpTheme = resolveTheme(cardStyle);
   const isDark = themeIsDark;
-  const isBrownLeather = cardStyle === 'cowhide-leather';
+  const isBrownLeather = resolvedExpTheme.familyId === 'cowhide-leather' && resolvedExpTheme.isDark;
   const isDarkLeather = false;
-  const isWalnutWood = cardStyle === 'walnut-wood';
+  const isWalnutWood = resolvedExpTheme.familyId === 'walnut-wood' && resolvedExpTheme.isDark;
   const isLeather = isBrownLeather || isDarkLeather;
   const isDarkSurface = isDark && !isLeather && !isWalnutWood;
   const isDarkCardText = isDarkSurface || isLeather || isWalnutWood;
@@ -407,7 +240,6 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
   const milestoneRefs = useRef<Record<string, HTMLElement | null>>({});
   const [morphRect, setMorphRect] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
   const [animPhase, setAnimPhase] = useState<'idle' | 'entering' | 'open' | 'closing'>('idle');
-  const [originMilestoneKey, setOriginMilestoneKey] = useState<string | null>(null);
   const [isBoardDimmed, setIsBoardDimmed] = useState<boolean>(false);
 
   const computeTargetBounds = useCallback(() => {
@@ -428,24 +260,15 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
   const [selectedFoldIdx, setSelectedFoldIdx] = useState<number | null>(null);
   const [mobileSlideIdx, setMobileSlideIdx] = useState<number>(0);
   const [origamiTargetIdx, setOrigamiTargetIdx] = useState<number>(0);
-  const [isClosingDetailContent, setIsClosingDetailContent] = useState<boolean>(false);
   const [isMobileFoldView, setIsMobileFoldView] = useState<boolean>(false);
-  const [isDragging, setIsDragging] = useState<boolean>(false);
-  const [experienceViewMode, setExperienceViewMode] = useState<'spatial' | 'origami' | 'slider'>('spatial');
 
   const isFoldLocked = foldPhase === 'unfolding' || foldPhase === 'folding';
-  const unfoldingFoldIdx = foldPhase === 'unfolding' ? origamiTargetIdx : null;
 
   const boardRef = useRef<HTMLElement | null>(null);
   const detailCardRef = experienceMainCardRef;
-  const dragStartXRef = useRef<number | null>(null);
-  const dragStartYRef = useRef<number | null>(null);
-  const didDragRef = useRef<boolean>(false);
-  const lastWheelTimeRef = useRef<number>(0);
   const unfoldTimerRef = useRef<number | null>(null);
   const foldExitTimerRef = useRef<number | null>(null);
   const foldBackTimerRef = useRef<number | null>(null);
-  const singleClickTimerRef = useRef<number | null>(null);
 
   const clearOrigamiTimers = () => {
     if (unfoldTimerRef.current !== null) {
@@ -460,10 +283,6 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
       window.clearTimeout(foldBackTimerRef.current);
       foldBackTimerRef.current = null;
     }
-    if (singleClickTimerRef.current !== null) {
-      window.clearTimeout(singleClickTimerRef.current);
-      singleClickTimerRef.current = null;
-    }
   };
 
   useEffect(() => {
@@ -476,11 +295,9 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
   useEffect(() => {
     if (showJobCard && foldPhase !== 'expanded' && foldPhase !== 'folding') {
       setFoldPhase('expanded');
-      setIsClosingDetailContent(false);
     } else if (!showJobCard && foldPhase === 'expanded') {
       setFoldPhase('folded');
       setSelectedFoldIdx(null);
-      setIsClosingDetailContent(false);
     }
   }, [showJobCard, foldPhase]);
 
@@ -491,17 +308,12 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
 
   const handleCloseJobCard = () => {
     if (animPhase === 'closing' || !showJobCard) return;
-    if (singleClickTimerRef.current !== null) {
-      window.clearTimeout(singleClickTimerRef.current);
-      singleClickTimerRef.current = null;
-    }
 
     SoundEngine.playTap();
     clearOrigamiTimers();
     const reduced = isReducedMotionActive();
 
     setIsBoardDimmed(false);
-    setIsClosingDetailContent(false);
     setFoldPhase('folded');
     setSelectedFoldIdx(null);
 
@@ -509,7 +321,6 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
       setShowJobCard(false);
       setAnimPhase('idle');
       setMorphRect(null);
-      setOriginMilestoneKey(null);
       return;
     }
 
@@ -541,12 +352,9 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
 
   const activeMilestone = EXPERIENCE_MILESTONES[activeKey] || EXPERIENCE_MILESTONES['2013'];
 
-  const [failedPhotoSrcs, setFailedPhotoSrcs] = useState<Record<string, boolean>>({});
-  const [failedBannerKeys, setFailedBannerKeys] = useState<Record<string, boolean>>({});
   const [bannerImgError, setBannerImgError] = useState<boolean>(false);
 
   useEffect(() => {
-    setFailedPhotoSrcs({});
     setBannerImgError(false);
     setTaskFilterQuery('');
     if (showJobCard && detailCardRef.current) {
@@ -568,8 +376,6 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
     setMobileSlideIdx(resolvedIdx);
     setOrigamiTargetIdx(resolvedIdx);
     setActiveKey(key);
-    setIsClosingDetailContent(false);
-    setOriginMilestoneKey(key);
 
     const hostEl = experienceMainCardRef.current;
     const originEl =
@@ -604,50 +410,6 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
     setFoldPhase('expanded');
     setShowJobCard(true);
     showToast(`Chi tiết công tác: ${EXPERIENCE_MILESTONES[key]?.company || key}`);
-  };
-
-  const handleDesktopFoldClick = (itemKey: string, idx: number) => {
-    if (didDragRef.current || isFoldLocked) return;
-
-    // If clicking a folded milestone: immediately open partially (State 1 -> State 2)
-    if (selectedFoldIdx !== idx || foldPhase !== 'partial') {
-      if (singleClickTimerRef.current !== null) {
-        window.clearTimeout(singleClickTimerRef.current);
-        singleClickTimerRef.current = null;
-      }
-      SoundEngine.playTap();
-      setSelectedFoldIdx(idx);
-      setMobileSlideIdx(idx);
-      setActiveKey(itemKey);
-      setFoldPhase('partial');
-      return;
-    }
-
-    // Already in partial unfold: debounce single click so Double Click unfolds fully without folding back first
-    if (singleClickTimerRef.current !== null) {
-      window.clearTimeout(singleClickTimerRef.current);
-      singleClickTimerRef.current = null;
-      SoundEngine.playTap();
-      handleOpenJobCard(itemKey, idx);
-      return;
-    }
-
-    singleClickTimerRef.current = window.setTimeout(() => {
-      singleClickTimerRef.current = null;
-      SoundEngine.playTap();
-      setSelectedFoldIdx(null);
-      setFoldPhase('folded');
-    }, ORIGAMI_TIMINGS.doubleClickWindowMs);
-  };
-
-  const handleDesktopFoldDoubleClick = (itemKey: string, idx: number) => {
-    if (didDragRef.current || isFoldLocked) return;
-    if (singleClickTimerRef.current !== null) {
-      window.clearTimeout(singleClickTimerRef.current);
-      singleClickTimerRef.current = null;
-    }
-    SoundEngine.playTap();
-    handleOpenJobCard(itemKey, idx);
   };
 
   // Giữ nguyên 100% dữ liệu 8 cột mốc từ website, áp dụng hệ màu & bố cục từ mẫu đính kèm
@@ -939,7 +701,6 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
   }, [showJobCard, isMobileFoldView, roadmapCards.length]);
 
   const maxFoldIdx = roadmapCards.length - 1;
-  const activeFoldIdx = selectedFoldIdx;
   const currentNavIdx = selectedFoldIdx !== null ? selectedFoldIdx : mobileSlideIdx;
 
   const selectPartialMilestone = (nextIdx: number) => {
@@ -950,83 +711,6 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
     setFoldPhase('partial');
     const card = roadmapCards[clamped];
     if (card) setActiveKey(card.key);
-  };
-
-  const handlePrev = () => {
-    if (isFoldLocked) return;
-    SoundEngine.playTap();
-    if (selectedFoldIdx === null && !isMobileFoldView) {
-      selectPartialMilestone(Math.max(0, mobileSlideIdx));
-      return;
-    }
-    selectPartialMilestone(Math.max(0, currentNavIdx - 1));
-  };
-
-  const handleNext = () => {
-    if (isFoldLocked) return;
-    SoundEngine.playTap();
-    if (selectedFoldIdx === null && !isMobileFoldView) {
-      selectPartialMilestone(Math.min(maxFoldIdx, mobileSlideIdx));
-      return;
-    }
-    selectPartialMilestone(Math.min(maxFoldIdx, currentNavIdx + 1));
-  };
-
-  const handleWheelScroll = (e: React.WheelEvent<HTMLElement>) => {
-    if (isFoldLocked) return;
-    const isVerticalWheel = Math.abs(e.deltaY) >= Math.abs(e.deltaX);
-    if (isVerticalWheel && e.target instanceof Element) {
-      const scrollArea = e.target.closest('.exp-milestone-scroll') as HTMLElement | null;
-      if (scrollArea && scrollArea.scrollHeight > scrollArea.clientHeight + 2) {
-        const canScrollDown =
-          e.deltaY > 0 && scrollArea.scrollTop + scrollArea.clientHeight < scrollArea.scrollHeight - 2;
-        const canScrollUp = e.deltaY < 0 && scrollArea.scrollTop > 2;
-        if (canScrollDown || canScrollUp) {
-          return;
-        }
-      }
-    }
-
-    const dominantDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (Math.abs(dominantDelta) < 12) return;
-
-    const now = Date.now();
-    if (now - lastWheelTimeRef.current < 260) return;
-    lastWheelTimeRef.current = now;
-
-    if (dominantDelta > 0) {
-      selectPartialMilestone(Math.min(maxFoldIdx, currentNavIdx + 1));
-    } else {
-      selectPartialMilestone(Math.max(0, currentNavIdx - 1));
-    }
-  };
-
-  const handlePointerDown = (clientX: number, clientY: number, target: EventTarget | null) => {
-    didDragRef.current = false;
-    if (isFoldLocked) return;
-    if ((target as HTMLElement | null)?.closest('button')) return;
-    dragStartXRef.current = clientX;
-    dragStartYRef.current = clientY;
-    setIsDragging(true);
-  };
-
-  const handlePointerUp = (clientX: number, clientY: number) => {
-    if (dragStartXRef.current === null) return;
-    const diffX = dragStartXRef.current - clientX;
-    const diffY = dragStartYRef.current !== null ? dragStartYRef.current - clientY : 0;
-    if (Math.abs(diffX) > 10 || Math.abs(diffY) > 10) {
-      didDragRef.current = true;
-    }
-    if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY) && !isFoldLocked) {
-      if (diffX > 0) {
-        selectPartialMilestone(Math.min(maxFoldIdx, currentNavIdx + 1));
-      } else {
-        selectPartialMilestone(Math.max(0, currentNavIdx - 1));
-      }
-    }
-    dragStartXRef.current = null;
-    dragStartYRef.current = null;
-    setIsDragging(false);
   };
 
   useEffect(() => {
@@ -1045,443 +729,47 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [showJobCard, isFoldLocked, currentNavIdx, maxFoldIdx]);
 
-  const normalizedActiveKey = activeKey.startsWith('2013') || activeKey === '2014-airpay' ? '2013' : activeKey;
-
-  const isCompanyLogoAsset = (url?: string, milestoneLogo?: string) => {
-    if (!url) return false;
-    if (milestoneLogo && url === milestoneLogo) return true;
-    return /logo_|_logo|\/logo\//i.test(url);
-  };
-
-  const getMilestonePhotosList = (milestone?: (typeof EXPERIENCE_MILESTONES)[string]) => {
-    if (!milestone) return [];
-    const basePhotos = (milestone.photos || []).filter(
-      (p) => !isCompanyLogoAsset(p.src, milestone.logo)
-    );
-    const safeMemoryImg =
-      milestone.memoryImg && !isCompanyLogoAsset(milestone.memoryImg, milestone.logo)
-        ? milestone.memoryImg
-        : '';
-    const primaryMemoryPhoto = safeMemoryImg
-      ? [
-          {
-            src: safeMemoryImg,
-            title: milestone.company,
-            desc: `${milestone.roleTitle} (${milestone.period})`,
-          },
-        ]
-      : [];
-    return [...primaryMemoryPhoto, ...basePhotos.filter((p) => p.src !== safeMemoryImg)];
-  };
-
-  const getMilestoneProductsWithServices = (
+  const getMilestoneDerivedServices = (
     milestone: (typeof EXPERIENCE_MILESTONES)[string],
     matchedRoadmapCard?: (typeof roadmapCards)[number]
   ) => {
-    const rawProductsList =
+    const rawProductNames =
       milestone.products && milestone.products.length > 0
-        ? milestone.products.map((p) => ({
-            name: p.alt.replace(/^Logo\s+/i, '').trim() || milestone.company,
-            src: p.src,
-          }))
+        ? milestone.products.map((p) => p.alt.replace(/^Logo\s+/i, '').trim() || milestone.company)
         : matchedRoadmapCard?.products && matchedRoadmapCard.products.length > 0
-          ? matchedRoadmapCard.products.map((p) => ({
-              name: p.name,
-              src: p.logo,
-            }))
-          : [
-              {
-                name: milestone.company,
-                src: milestone.logo,
-              },
-            ];
+          ? matchedRoadmapCard.products.map((p) => p.name)
+          : [milestone.company];
 
-    const resolveServicesForLogo = (productName: string, logoUrl: string): string[] => {
-      const matched: string[] = [];
-      const addService = (title: string) => {
-        if (title && !matched.includes(title)) matched.push(title);
-      };
-
-      const normSrc = logoUrl.toLowerCase();
-      const normMilestoneLogo = (milestone.logo || '').toLowerCase();
-      const normName = productName.toLowerCase();
-
-      DOMAINS_DATA.forEach((domain) => {
-        const hasUrlMatch = (domain.companyLogos || []).some((cl) => {
-          const clLogo = (cl.logo || '').toLowerCase();
-          const clFallback = (cl.fallbackLogo || '').toLowerCase();
-          return (
-            (clLogo &&
-              (clLogo === normSrc ||
-                (rawProductsList.length === 1 && clLogo === normMilestoneLogo))) ||
-            (clFallback && clFallback === normSrc)
-          );
-        });
-        if (hasUrlMatch) {
-          addService(domain.title);
-        }
-      });
-
-      if (matched.length === 0) {
-        const combined = `${normName} ${normSrc}`;
-        if (
-          combined.includes('mobifone') ||
-          combined.includes('v247') ||
-          combined.includes('htvc') ||
-          combined.includes('lbc')
-        ) {
-          addService('Dịch vụ Viễn thông');
-        }
-        if (combined.includes('garena') || combined.includes('ved') || combined.includes('gcafe')) {
-          addService('Thể thao Điện tử');
-        }
-        if (combined.includes('shopeepay') || combined.includes('airpay') || combined.includes('momo')) {
-          addService('Thanh toán Ví Điện tử');
-        } else if (combined.includes('shopee')) {
-          addService('Thương mại Điện tử');
-        }
-        if (combined.includes('prudential')) {
-          addService('Tài chính & Bảo hiểm');
-        }
-        if (combined.includes('finviet')) {
-          addService('Thanh toán Ví Điện tử');
-          addService('Thương mại Điện tử');
-          addService('Tài chính & Bảo hiểm');
-        }
-        if (combined.includes('power') || combined.includes('powerservice')) {
-          addService('Xây dựng Hệ thống');
-        }
+    const derived = new Set<string>();
+    rawProductNames.forEach((name) => {
+      const combined = `${name} ${milestone.tag || ''}`.toLowerCase();
+      if (combined.includes('mobifone') || combined.includes('v247') || combined.includes('htvc') || combined.includes('lbc')) {
+        derived.add('Dịch vụ Viễn thông');
       }
-
-      if (normName.includes('shopeepay') || normName.includes('airpay') || normSrc.includes('shopeepay')) {
-        matched.sort((a, b) => (a === 'Thanh toán Ví Điện tử' ? -1 : b === 'Thanh toán Ví Điện tử' ? 1 : 0));
-      } else if (normName.includes('finviet') || normSrc.includes('finviet')) {
-        const priority = ['Thanh toán Ví Điện tử', 'Thương mại Điện tử', 'Tài chính & Bảo hiểm'];
-        matched.sort((a, b) => priority.indexOf(a) - priority.indexOf(b));
+      if (combined.includes('garena') || combined.includes('ved') || combined.includes('gcafe')) {
+        derived.add('Thể thao Điện tử');
       }
-
-      if (matched.length === 0 && milestone.tag) {
-        addService(milestone.tag);
+      if (combined.includes('shopeepay') || combined.includes('airpay') || combined.includes('momo')) {
+        derived.add('Thanh toán Ví Điện tử');
+      } else if (combined.includes('shopee')) {
+        derived.add('Thương mại Điện tử');
       }
-      return matched;
-    };
-
-    const productsWithServices = rawProductsList.map((prod) => ({
-      ...prod,
-      services: resolveServicesForLogo(prod.name, prod.src),
-    }));
-
-    const derivedServicesList = Array.from(
-      new Set(productsWithServices.flatMap((prod) => prod.services))
-    );
-
-    return { productsWithServices, derivedServicesList };
-  };
-
-  const renderMilestoneColumnFrames = ({
-    item,
-    idx,
-    milestoneData,
-    resolvedAccent,
-    primaryTextColor,
-    secondaryTextColor,
-    isMobileMode = false,
-  }: {
-    item: (typeof roadmapCards)[number];
-    idx: number;
-    milestoneData?: (typeof EXPERIENCE_MILESTONES)[string];
-    resolvedAccent: string;
-    primaryTextColor: string;
-    secondaryTextColor: string;
-    isMobileMode?: boolean;
-  }) => {
-    const photosList = getMilestonePhotosList(milestoneData);
-    const { derivedServicesList } = milestoneData
-      ? getMilestoneProductsWithServices(milestoneData, item)
-      : { derivedServicesList: [] as string[] };
-    const servicesText =
-      derivedServicesList.length > 0
-        ? derivedServicesList.join(' · ')
-        : milestoneData?.tag || item.productSummary;
-
-    const frameCardStyle: React.CSSProperties = isWalnutWood
-      ? {
-          background: 'rgba(34, 20, 12, 0.88)',
-          borderColor: 'rgba(245, 196, 120, 0.26)',
-        }
-      : isDarkLeather
-        ? {
-            background: 'rgba(28, 22, 19, 0.90)',
-            borderColor: 'rgba(245, 222, 179, 0.28)',
-          }
-        : isBrownLeather
-        ? {
-            background: 'rgba(82, 46, 16, 0.72)',
-            borderColor: 'rgba(245, 222, 179, 0.30)',
-          }
-        : {
-            background: 'var(--bg-subcard, var(--surface-tertiary-bg, rgba(255, 255, 255, 0.72)))',
-            borderColor: 'var(--border-subcard, var(--border-color, rgba(148, 163, 184, 0.25)))',
-          };
-
-    const hasBannerFailed = Boolean(failedBannerKeys[item.key]);
-
-    return (
-      <div
-        data-no-wheel-horizontal="true"
-        style={{ padding: '15px' }}
-        className={cn(
-          'exp-milestone-scroll flex-1 min-h-0 flex flex-col justify-start gap-2 overflow-y-auto overscroll-y-contain touch-pan-y glass-scrollbar p-[15px]'
-        )}
-      >
-        <div className="flex flex-col gap-2 min-w-0">
-          {/* 1. KHUNG BANNER (Tăng gấp đôi chiều cao) */}
-          <div
-            style={{
-              borderColor: frameCardStyle.borderColor,
-              background: item.blockGradient,
-            }}
-            className="exp-bento-item-card relative w-full h-[140px] sm:h-[164px] shrink-0 rounded-[var(--radius-subcard,14px)] overflow-hidden border shadow-xs"
-          >
-            {!hasBannerFailed && milestoneData?.bannerUrl ? (
-              <BlurUpImage
-                src={milestoneData.bannerUrl}
-                alt={`Banner ${item.shortName}`}
-                variant="cover"
-                onError={() => setFailedBannerKeys((prev) => ({ ...prev, [item.key]: true }))}
-                className="w-full h-full object-cover object-center block select-none pointer-events-none"
-              />
-            ) : (
-              <div
-                style={{ background: item.blockGradient }}
-                className="w-full h-full flex items-center justify-center text-white font-bold typo-h4 px-3 text-center"
-              >
-                {item.shortName}
-              </div>
-            )}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent pointer-events-none"
-            />
-          </div>
-
-          {/* 2. KHUNG TÊN CÔNG TY (Bên trái: Logo & Tên công ty tăng gấp đôi | Bên phải: Năm & Dịch vụ) */}
-          <div
-            style={frameCardStyle}
-            className="exp-bento-item-card w-full shrink-0 rounded-[var(--radius-subcard,14px)] border px-3 py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 min-w-0"
-          >
-            {/* Bên trái: Logo và tên công ty (tăng gấp đôi kích thước) */}
-            <div className="flex items-center gap-3 min-w-0 flex-1">
-              <div className="flex flex-row items-center justify-start shrink-0">
-                {item.logos.map((logo, logoIdx) => (
-                  <CircularLogo
-                    key={logoIdx}
-                    logo={logo}
-                    isStacked={item.logos.length > 1}
-                    index={logoIdx}
-                    total={item.logos.length}
-                    companyName={item.shortName}
-                    onOpenDetail={() => handleOpenJobCard(item.key, idx)}
-                  />
-                ))}
-              </div>
-              <h3
-                style={{
-                  color: primaryTextColor,
-                  fontSize: 'calc(var(--fs-body-sm, 13.5px) * 2)',
-                  lineHeight: 1.18,
-                }}
-                data-subcard-title="true"
-                className="subcard-title-synced font-bold break-words flex flex-col justify-center min-w-0 flex-1 select-none m-0"
-              >
-                <span className="leading-tight flex items-center gap-1.5 min-w-0">
-                  <Building2 className="w-7 h-7 shrink-0 opacity-80" />
-                  <span className="truncate">{item.companyLine1}</span>
-                </span>
-                {item.companyLine2 && <span className="block leading-tight truncate">{item.companyLine2}</span>}
-              </h3>
-            </div>
-
-            {/* Bên phải: Năm và dịch vụ */}
-            <div className="flex flex-col items-start sm:items-end justify-center text-left sm:text-right shrink-0 sm:max-w-[46%] min-w-0 gap-0.5">
-              <span
-                style={{ color: resolvedAccent }}
-                className="inline-flex items-center gap-1 typo-caption font-bold tabular-nums leading-tight"
-              >
-                <Calendar className="w-3 h-3 shrink-0" strokeWidth={2.5} />
-                <span>
-                  {item.yearBadge}
-                  {milestoneData?.tenure ? ` · ${milestoneData.tenure}` : ''}
-                </span>
-              </span>
-              <span
-                style={{ color: secondaryTextColor }}
-                className="typo-badge font-semibold leading-tight break-words line-clamp-1"
-                title={servicesText}
-              >
-                {servicesText}
-              </span>
-            </div>
-          </div>
-
-          {/* 3. KHUNG THÔNG TIN (Thời gian, Vị trí, Quản lý) */}
-          <div
-            style={frameCardStyle}
-            className="exp-bento-item-card w-full shrink-0 rounded-[var(--radius-subcard,14px)] border px-2.5 py-1.5 flex flex-col gap-1 typo-caption font-normal min-w-0"
-          >
-            {milestoneData && (
-              <div className="flex items-start gap-1.5 leading-[1.3] min-w-0">
-                <span
-                  style={{ color: resolvedAccent }}
-                  className="font-bold shrink-0 inline-flex items-center gap-1"
-                >
-                  <Calendar className="w-3 h-3 shrink-0" strokeWidth={2.5} />
-                  <span>Thời gian:</span>
-                </span>
-                <span style={{ color: primaryTextColor }} className="font-medium break-words min-w-0">
-                  {milestoneData.cardYearLabel} ({milestoneData.tenure})
-                </span>
-              </div>
-            )}
-
-            <div className="flex items-start gap-1.5 leading-[1.3] min-w-0">
-              <span
-                style={{ color: resolvedAccent }}
-                className="font-bold shrink-0 inline-flex items-center gap-1"
-              >
-                <Briefcase className="w-3 h-3 shrink-0" strokeWidth={2.5} />
-                <span>Vị trí:</span>
-              </span>
-              <span style={{ color: primaryTextColor }} className="font-medium break-words min-w-0">
-                {item.roleSummary}
-              </span>
-            </div>
-
-            <div className="flex items-start gap-1.5 leading-[1.3] min-w-0">
-              <span
-                style={{ color: resolvedAccent }}
-                className="font-bold shrink-0 inline-flex items-center gap-1"
-              >
-                <Users className="w-3 h-3 shrink-0" strokeWidth={2.5} />
-                <span>Quản lý:</span>
-              </span>
-              <span style={{ color: primaryTextColor }} className="font-medium break-words min-w-0">
-                {item.headcountLabel}
-              </span>
-            </div>
-          </div>
-
-          {/* 4. KHUNG MÔ TẢ */}
-          <div
-            style={frameCardStyle}
-            className="exp-bento-item-card w-full shrink-0 rounded-[var(--radius-subcard,14px)] border px-2.5 py-1.5 flex flex-col gap-0.5 min-w-0"
-          >
-            <div className="flex items-center gap-1.5">
-              <BookOpen className="w-3 h-3 shrink-0" style={{ color: resolvedAccent }} />
-              <span style={{ color: resolvedAccent }} className="typo-caption font-bold">
-                Mô tả
-              </span>
-            </div>
-            <p
-              style={{ color: primaryTextColor }}
-              title={item.description}
-              className="typo-caption font-normal leading-[1.36] break-words line-clamp-3 m-0"
-            >
-              {item.description}
-            </p>
-          </div>
-
-          {/* 5. KHUNG HÌNH ẢNH KỶ NIỆM */}
-          <div
-            style={frameCardStyle}
-            className="exp-bento-item-card w-full shrink-0 rounded-[var(--radius-subcard,14px)] border px-2.5 py-1.5 flex flex-col gap-1.5 min-w-0"
-          >
-            <div className="flex items-center justify-between gap-2 min-w-0">
-              <div className="flex items-center gap-1.5 min-w-0">
-                <Camera className="w-3 h-3 shrink-0" style={{ color: resolvedAccent }} />
-                <span style={{ color: resolvedAccent }} className="typo-caption font-bold truncate">
-                  Hình ảnh kỷ niệm
-                </span>
-              </div>
-              {photosList.length > 0 && (
-                <span
-                  style={{ color: secondaryTextColor }}
-                  className="typo-badge font-semibold tabular-nums shrink-0"
-                >
-                  {photosList.length} ảnh
-                </span>
-              )}
-            </div>
-
-            {photosList.length > 0 ? (
-              <div
-                className={cn(
-                  'grid gap-1.5',
-                  photosList.length === 1
-                    ? 'grid-cols-1'
-                    : photosList.length === 2
-                      ? 'grid-cols-2'
-                      : 'grid-cols-3'
-                )}
-              >
-                {photosList.slice(0, 3).map((photo, pIdx) => {
-                  const hasImgFailed = Boolean(failedPhotoSrcs[photo.src]);
-                  return (
-                    <button
-                      key={`${item.key}-col-photo-${pIdx}`}
-                      type="button"
-                      data-media-card="image"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        SoundEngine.playTap();
-                        setActiveKey(item.key);
-                        setCarouselSlideIdx(pIdx);
-                        setIsPhotoLightboxOpen(true);
-                      }}
-                      aria-label={`Phóng to hình kỷ niệm ${pIdx + 1}: ${photo.title || item.shortName}`}
-                      className={cn(
-                        'exp-bento-rect-btn group/photo relative w-full overflow-hidden rounded-[8px] border p-0 text-left cursor-pointer transition-transform duration-200 hover:scale-[1.02]',
-                        isMobileMode ? 'h-[68px]' : 'h-[54px] sm:h-[60px]'
-                      )}
-                      style={{ borderColor: frameCardStyle.borderColor }}
-                    >
-                      {!hasImgFailed ? (
-                        <BlurUpImage
-                          src={photo.src}
-                          alt={photo.title || item.shortName}
-                          variant="cover"
-                          onError={() =>
-                            setFailedPhotoSrcs((prev) => ({ ...prev, [photo.src]: true }))
-                          }
-                          className="w-full h-full object-cover block"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center gap-0.5 p-1 bg-slate-200/50 dark:bg-slate-800/70">
-                          <Camera className="w-3.5 h-3.5" style={{ color: resolvedAccent }} />
-                          <span
-                            style={{ color: secondaryTextColor }}
-                            className="typo-badge truncate max-w-full"
-                          >
-                            {photo.title || item.shortName}
-                          </span>
-                        </div>
-                      )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover/photo:opacity-100 transition-opacity flex items-end justify-end p-1">
-                        <ZoomIn className="w-3 h-3 text-white shrink-0" />
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            ) : (
-              <p style={{ color: secondaryTextColor }} className="typo-caption m-0">
-                Chưa có hình ảnh kỷ niệm cho cột mốc này.
-              </p>
-            )}
-          </div>
-        </div>
-      </div>
-    );
+      if (combined.includes('prudential')) {
+        derived.add('Tài chính & Bảo hiểm');
+      }
+      if (combined.includes('finviet')) {
+        derived.add('Thanh toán Ví Điện tử');
+        derived.add('Thương mại Điện tử');
+        derived.add('Tài chính & Bảo hiểm');
+      }
+      if (combined.includes('power') || combined.includes('powerservice')) {
+        derived.add('Xây dựng Hệ thống');
+      }
+    });
+    if (derived.size === 0 && milestone.tag) {
+      derived.add(milestone.tag);
+    }
+    return Array.from(derived);
   };
 
   return (
@@ -1506,7 +794,13 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
           ref={experienceMainCardRef}
           id="experience-main-card"
           data-main-card="true"
+          data-shell-surface="main"
           data-floating-surface="main"
+          data-card-level="1"
+          data-card-type="hero"
+          data-card-surface="glass"
+          data-card-elevation="floating"
+          data-card-interaction="static"
           data-detail-open={showJobCard ? 'true' : 'false'}
           data-element-name="Thẻ chính Trang Hành trình sự nghiệp"
           data-element-type="card"
@@ -1522,6 +816,31 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
             gap: showJobCard ? '15px' : '0px',
           }}
         >
+      {/* VIDEO NỀN THẺ CHÍNH TRANG KINH NGHIỆM */}
+      <div
+        id="experience-main-card-bg-video-layer"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit]"
+      >
+        <video
+          src={EXPERIENCE_MAIN_CARD_BG_VIDEO_URL}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          controls={false}
+          disablePictureInPicture
+          controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+          onLoadedMetadata={(e) => {
+            if (e.currentTarget.paused) {
+              e.currentTarget.play().catch(() => {});
+            }
+          }}
+          className="w-full h-full object-cover select-none pointer-events-none"
+        />
+      </div>
+
       {/* 3D ORIGAMI MULTI-PANEL STAGE (UNFOLDING / FOLDING BACK SEQUENCE) */}
       {(foldPhase === 'unfolding' || (foldPhase === 'folding' && !showJobCard)) && (() => {
         const stageCard = roadmapCards[origamiTargetIdx] || roadmapCards[0];
@@ -1573,8 +892,8 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
           }
           transition={getCardSettleTransition(isReducedMotionActive())}
         >
-          {experienceViewMode === 'spatial' ? (
-            <ExperienceSpatialRoomView
+          <div className="relative w-full h-full">
+            <ExperienceSliderView
               roadmapCards={roadmapCards.map((card) => {
                 const milestone = EXPERIENCE_MILESTONES[card.key];
                 return {
@@ -1593,45 +912,8 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
               isWalnutWood={isWalnutWood}
               isDarkLeather={isDarkLeather}
               isBrownLeather={isBrownLeather}
-              onSwitchToSlider={() => setExperienceViewMode('slider')}
             />
-          ) : (
-            <div className="relative w-full h-full">
-              <button
-                type="button"
-                onClick={() => setExperienceViewMode('spatial')}
-                className="absolute top-3 left-3 z-40 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shadow-md transition-all cursor-pointer"
-                style={{
-                  background: isDarkSurface ? 'rgba(15, 23, 42, 0.82)' : 'rgba(255, 255, 255, 0.92)',
-                  color: isDarkSurface ? '#f8fafc' : '#0f172a',
-                  border: isDarkSurface ? '1px solid rgba(255,255,255,0.18)' : '1px solid rgba(15,23,42,0.12)',
-                  backdropFilter: 'blur(10px)',
-                }}
-              >
-                <span>Không gian 360°</span>
-              </button>
-              <ExperienceSliderView
-                roadmapCards={roadmapCards.map((card) => {
-                  const milestone = EXPERIENCE_MILESTONES[card.key];
-                  return {
-                    ...card,
-                    period: milestone?.period,
-                    tenure: milestone?.tenure,
-                    roleTitle: milestone?.roleTitle || card.roleSummary,
-                    bannerUrl: milestone?.bannerUrl || card.logo,
-                  };
-                })}
-                activeKey={activeKey}
-                onSelectMilestone={(key, idx) => {
-                  handleOpenJobCard(key, idx);
-                }}
-                isDarkSurface={isDarkSurface}
-                isWalnutWood={isWalnutWood}
-                isDarkLeather={isDarkLeather}
-                isBrownLeather={isBrownLeather}
-              />
-            </div>
-          )}
+          </div>
         </motion.div>
       </div>
 
@@ -1642,7 +924,6 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
         onExitComplete={() => {
           setAnimPhase('idle');
           setMorphRect(null);
-          setOriginMilestoneKey(null);
         }}
       >
       {showJobCard && (() => {
@@ -1666,9 +947,29 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
             ? '2013'
             : activeKey;
         const customContent = MILESTONE_CUSTOM_CONTENT[contentKey] || MILESTONE_CUSTOM_CONTENT['2013'];
-        const narrationInfo = STORY_NARRATIONS[normalizedActiveKey];
 
-        const photosList = getMilestonePhotosList(activeMilestone);
+        const isCompanyLogoAsset = (url?: string, milestoneLogo?: string) => {
+          if (!url) return false;
+          if (milestoneLogo && url === milestoneLogo) return true;
+          return /logo_|_logo|\/logo\//i.test(url);
+        };
+        const basePhotos = (activeMilestone.photos || []).filter(
+          (p) => !isCompanyLogoAsset(p.src, activeMilestone.logo)
+        );
+        const safeMemoryImg =
+          activeMilestone.memoryImg && !isCompanyLogoAsset(activeMilestone.memoryImg, activeMilestone.logo)
+            ? activeMilestone.memoryImg
+            : '';
+        const primaryMemoryPhoto = safeMemoryImg
+          ? [
+              {
+                src: safeMemoryImg,
+                title: activeMilestone.company,
+                desc: `${activeMilestone.roleTitle} (${activeMilestone.period})`,
+              },
+            ]
+          : [];
+        const photosList = [...primaryMemoryPhoto, ...basePhotos.filter((p) => p.src !== safeMemoryImg)];
 
         // Danh sách Công việc lấy trực tiếp từ activeMilestone.tasks
         const tasksList =
@@ -1733,10 +1034,6 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
         // Danh sách Kết quả đạt được lấy trực tiếp từ activeMilestone.kpis
         const kpisList = Array.isArray(activeMilestone.kpis) ? activeMilestone.kpis : [];
 
-        const narrativeTitle = narrationInfo?.title
-          ? `Năm ${activeMilestone.year} – ${narrationInfo.title}`
-          : `Năm ${activeMilestone.year} – ${activeMilestone.company}`;
-
         const introBlocks: Array<{ title: string; desc: string }> =
           Array.isArray(activeMilestone.intro) && activeMilestone.intro.length > 0
             ? activeMilestone.intro.map((item: { title: string; desc: string }) => ({
@@ -1764,200 +1061,16 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
         const currentRoadmapCard = roadmapCards.find(
           (c) => c.key === activeMilestone.key || c.key === activeKey
         );
-        const { derivedServicesList } = getMilestoneProductsWithServices(
+        const derivedServicesList = getMilestoneDerivedServices(
           activeMilestone,
           currentRoadmapCard
         );
-
-        // Helpers ánh xạ màu & icon cho từng chip Dịch vụ hoạt động (tương thích Sáng / Tối)
-        const getIndustryChipVisual = (label: string, idx: number) => {
-          const lower = label.toLowerCase();
-          if (lower.includes('thể thao điện tử') || lower.includes('esport') || lower.includes('game')) {
-            return {
-              Icon: Trophy,
-              chipClass: isDarkCardText
-                ? 'bg-red-500/20 border-red-400/35 text-red-100 hover:bg-red-500/30'
-                : 'bg-red-50 border-red-200/90 text-red-800 hover:bg-red-100/80',
-              iconClass: isDarkCardText ? 'text-red-300' : 'text-red-600',
-            };
-          }
-          if (lower.includes('thương mại điện tử') || lower.includes('e-commerce') || lower.includes('tmđt') || lower.includes('bán lẻ')) {
-            return {
-              Icon: ShoppingBag,
-              chipClass: isDarkCardText
-                ? 'bg-orange-500/20 border-orange-400/35 text-orange-100 hover:bg-orange-500/30'
-                : 'bg-orange-50 border-orange-200/90 text-orange-800 hover:bg-orange-100/80',
-              iconClass: isDarkCardText ? 'text-orange-300' : 'text-orange-600',
-            };
-          }
-          if (lower.includes('bảo hiểm')) {
-            return {
-              Icon: ShieldCheck,
-              chipClass: isDarkCardText
-                ? 'bg-rose-500/20 border-rose-400/35 text-rose-100 hover:bg-rose-500/30'
-                : 'bg-rose-50 border-rose-200/90 text-rose-800 hover:bg-rose-100/80',
-              iconClass: isDarkCardText ? 'text-rose-300' : 'text-rose-600',
-            };
-          }
-          if (lower.includes('thanh toán') || lower.includes('ví') || lower.includes('fintech') || lower.includes('tài chính')) {
-            return {
-              Icon: Wallet,
-              chipClass: isDarkCardText
-                ? 'bg-sky-500/20 border-sky-400/35 text-sky-100 hover:bg-sky-500/30'
-                : 'bg-sky-50 border-sky-200/90 text-sky-800 hover:bg-sky-100/80',
-              iconClass: isDarkCardText ? 'text-sky-300' : 'text-sky-600',
-            };
-          }
-          if (lower.includes('truyền hình') || lower.includes('truyền thông')) {
-            return {
-              Icon: Tv,
-              chipClass: isDarkCardText
-                ? 'bg-teal-500/20 border-teal-400/35 text-teal-100 hover:bg-teal-500/30'
-                : 'bg-teal-50 border-teal-200/90 text-teal-800 hover:bg-teal-100/80',
-              iconClass: isDarkCardText ? 'text-teal-300' : 'text-teal-600',
-            };
-          }
-          if (lower.includes('viễn thông') || lower.includes('call center') || lower.includes('contact center')) {
-            return {
-              Icon: PhoneCall,
-              chipClass: isDarkCardText
-                ? 'bg-indigo-500/20 border-indigo-400/35 text-indigo-100 hover:bg-indigo-500/30'
-                : 'bg-indigo-50 border-indigo-200/90 text-indigo-800 hover:bg-indigo-100/80',
-              iconClass: isDarkCardText ? 'text-indigo-300' : 'text-indigo-600',
-            };
-          }
-          if (lower.includes('xây dựng hệ thống') || lower.includes('hệ thống')) {
-            return {
-              Icon: Layers,
-              chipClass: isDarkCardText
-                ? 'bg-emerald-500/20 border-emerald-400/35 text-emerald-100 hover:bg-emerald-500/30'
-                : 'bg-emerald-50 border-emerald-200/90 text-emerald-800 hover:bg-emerald-100/80',
-              iconClass: isDarkCardText ? 'text-emerald-300' : 'text-emerald-600',
-            };
-          }
-          const fallbackPalettes = isDarkCardText
-            ? [
-                { Icon: Monitor, chipClass: 'bg-emerald-500/20 border-emerald-400/35 text-emerald-100 hover:bg-emerald-500/30', iconClass: 'text-emerald-300' },
-                { Icon: Layers, chipClass: 'bg-violet-500/20 border-violet-400/35 text-violet-100 hover:bg-violet-500/30', iconClass: 'text-violet-300' },
-                { Icon: Cpu, chipClass: 'bg-amber-500/20 border-amber-400/35 text-amber-100 hover:bg-amber-500/30', iconClass: 'text-amber-300' },
-              ]
-            : [
-                { Icon: Monitor, chipClass: 'bg-emerald-50 border-emerald-200/90 text-emerald-800 hover:bg-emerald-100/80', iconClass: 'text-emerald-600' },
-                { Icon: Layers, chipClass: 'bg-violet-50 border-violet-200/90 text-violet-800 hover:bg-violet-100/80', iconClass: 'text-violet-600' },
-                { Icon: Cpu, chipClass: 'bg-amber-50 border-amber-200/90 text-amber-800 hover:bg-amber-100/80', iconClass: 'text-amber-600' },
-              ];
-          return fallbackPalettes[idx % fallbackPalettes.length];
-        };
-
-        // Bảng màu riêng biệt cho từng sub-card trong Danh sách công việc
-        const taskCardPalettes = [
-          {
-            tone: 'blue',
-            light: 'bg-gradient-to-r from-blue-50/95 to-sky-50/75 border-blue-200/85 hover:border-blue-400',
-            dark: 'bg-gradient-to-r from-blue-950/55 to-sky-950/35 border-blue-500/30 hover:border-blue-400/60',
-            badge: 'bg-blue-600 text-white',
-          },
-          {
-            tone: 'emerald',
-            light: 'bg-gradient-to-r from-emerald-50/95 to-teal-50/75 border-emerald-200/85 hover:border-emerald-400',
-            dark: 'bg-gradient-to-r from-emerald-950/55 to-teal-950/35 border-emerald-500/30 hover:border-emerald-400/60',
-            badge: 'bg-emerald-600 text-white',
-          },
-          {
-            tone: 'amber',
-            light: 'bg-gradient-to-r from-orange-50/95 to-amber-50/75 border-orange-200/85 hover:border-orange-400',
-            dark: 'bg-gradient-to-r from-orange-950/55 to-amber-950/35 border-orange-500/30 hover:border-orange-400/60',
-            badge: 'bg-orange-500 text-white',
-          },
-          {
-            tone: 'purple',
-            light: 'bg-gradient-to-r from-purple-50/95 to-violet-50/75 border-purple-200/85 hover:border-purple-400',
-            dark: 'bg-gradient-to-r from-purple-950/55 to-violet-950/35 border-purple-500/30 hover:border-purple-400/60',
-            badge: 'bg-purple-600 text-white',
-          },
-          {
-            tone: 'pink',
-            light: 'bg-gradient-to-r from-rose-50/95 to-pink-50/75 border-rose-200/85 hover:border-rose-400',
-            dark: 'bg-gradient-to-r from-rose-950/55 to-pink-950/35 border-rose-500/30 hover:border-rose-400/60',
-            badge: 'bg-rose-600 text-white',
-          },
-          {
-            tone: 'cyan',
-            light: 'bg-gradient-to-r from-cyan-50/95 to-indigo-50/75 border-cyan-200/85 hover:border-cyan-400',
-            dark: 'bg-gradient-to-r from-cyan-950/55 to-indigo-950/35 border-cyan-500/30 hover:border-cyan-400/60',
-            badge: 'bg-cyan-600 text-white',
-          },
-          {
-            tone: 'amber',
-            light: 'bg-gradient-to-r from-amber-50/95 to-yellow-50/75 border-amber-200/85 hover:border-amber-400',
-            dark: 'bg-gradient-to-r from-amber-950/55 to-yellow-950/35 border-amber-500/30 hover:border-amber-400/60',
-            badge: 'bg-amber-600 text-white',
-          },
-          {
-            tone: 'indigo',
-            light: 'bg-gradient-to-r from-indigo-50/95 to-fuchsia-50/75 border-indigo-200/85 hover:border-indigo-400',
-            dark: 'bg-gradient-to-r from-indigo-950/55 to-fuchsia-950/35 border-indigo-500/30 hover:border-indigo-400/60',
-            badge: 'bg-indigo-600 text-white',
-          },
-        ];
-
-        // Palette 3 cột Giới thiệu hành trình
-        const introColumnStyles = [
-          {
-            tone: 'amber',
-            Icon: Sparkles,
-            titleColor: isDarkCardText ? 'text-orange-300' : 'text-orange-600',
-            iconColor: isDarkCardText ? 'text-orange-300' : 'text-orange-600',
-            lightBg: 'bg-gradient-to-br from-amber-50/92 to-orange-50/75 border-amber-200/80',
-            darkBg: 'bg-gradient-to-br from-amber-950/50 to-orange-950/35 border-amber-500/30',
-          },
-          {
-            tone: 'sky',
-            Icon: Network,
-            titleColor: isDarkCardText ? 'text-sky-300' : 'text-blue-600',
-            iconColor: isDarkCardText ? 'text-sky-300' : 'text-blue-600',
-            lightBg: 'bg-gradient-to-br from-sky-50/92 to-blue-50/75 border-sky-200/80',
-            darkBg: 'bg-gradient-to-br from-sky-950/50 to-blue-950/35 border-sky-500/30',
-          },
-          {
-            tone: 'emerald',
-            Icon: Headphones,
-            titleColor: isDarkCardText ? 'text-emerald-300' : 'text-emerald-600',
-            iconColor: isDarkCardText ? 'text-emerald-300' : 'text-emerald-600',
-            lightBg: 'bg-gradient-to-br from-emerald-50/92 to-teal-50/75 border-emerald-200/80',
-            darkBg: 'bg-gradient-to-br from-emerald-950/50 to-teal-950/35 border-emerald-500/30',
-          },
-        ];
-
-        // Palette 6 màu cho các dự án trọng điểm
-        const projectCardPalettes = [
-          'text-sky-300 border-sky-500/30 hover:bg-white/10',
-          'text-emerald-300 border-emerald-500/30 hover:bg-white/10',
-          'text-purple-300 border-purple-500/30 hover:bg-white/10',
-          'text-amber-300 border-amber-500/30 hover:bg-white/10',
-          'text-pink-300 border-pink-500/30 hover:bg-white/10',
-          'text-cyan-300 border-cyan-500/30 hover:bg-white/10',
-        ];
 
         const introPillarColors = [
           'text-amber-300',
           'text-cyan-300',
           'text-rose-300',
           'text-emerald-300',
-        ];
-
-        const kpiValueColors = [
-          'text-emerald-300',
-          'text-cyan-300',
-          'text-amber-300',
-          'text-purple-300',
-        ];
-
-        const kpiBarGradients = [
-          'from-emerald-600 to-emerald-300',
-          'from-cyan-600 to-sky-300',
-          'from-amber-600 to-yellow-300',
-          'from-purple-600 to-pink-400',
         ];
 
         const matchedRoadmapCard = roadmapCards.find((r) => r.key === activeKey);
@@ -1970,10 +1083,6 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                 alt: activeMilestone.company,
               },
             ];
-        const shortTagLabel =
-          matchedRoadmapCard?.shortName ||
-          activeMilestone.subCompanies ||
-          activeMilestone.tag;
         const companyFullName = `${activeMilestone.company}${
           activeMilestone.subCompanies ? ` ${activeMilestone.subCompanies}` : ''
         }`;
@@ -1994,15 +1103,6 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
             window.dispatchEvent(new CustomEvent('app:set-slide', { detail: { tabIndex: 7, slide: 0 } }));
           }
         };
-
-        void taskCardPalettes;
-        void introColumnStyles;
-        void projectCardPalettes;
-        void kpiBarGradients;
-        void ExperienceBentoStudioCard;
-        void Target;
-        void Zap;
-        void BarChart3;
 
         // Hệ sinh thái thương hiệu kết hợp từ dữ liệu sản phẩm/thương hiệu của cột mốc
         const brandEcosystemList: string[] = (() => {
@@ -2225,14 +1325,14 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                       }
                     }}
                     alt={heroDisplayLogo.alt || `Logo ${companyFullName}`}
-                    className="w-14 h-14 rounded-2xl object-contain bg-white p-1.5 shadow-lg border border-white/20 shrink-0"
+                    className="w-14 h-14 rounded-2xl object-contain bg-transparent p-0 border-0 ring-0 shadow-none shrink-0"
                   />
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <span className="exp-badge-rose text-[11px] font-bold uppercase tracking-wider text-rose-200 bg-rose-500/20 border border-rose-400/30 px-2.5 py-0.5 rounded-full">
+                      <span className="exp-badge-rose typo-badge font-bold uppercase tracking-wider text-rose-200 bg-rose-500/20 border border-rose-400/30 px-2.5 py-0.5 rounded-full">
                         {activeMilestone.period} ({activeMilestone.tenure.toLowerCase()}) • {shortBrandBadge}
                       </span>
-                      <span className="exp-badge-amber text-[11px] font-bold text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2.5 py-0.5 rounded-full">
+                      <span className="exp-badge-amber typo-badge font-bold text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2.5 py-0.5 rounded-full">
                         {activeMilestone.roleTitle} ({activeMilestone.tenure.toLowerCase()})
                       </span>
                     </div>
@@ -2253,35 +1353,36 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                 </div>
               </div>
 
-              {/* BENTO RESPONSIVE GRID 3 CARD VIEW CHO CHI TIẾT CÔNG VIỆC BUNG RỘNG */}
+              {/* MASONRY / WATERFALL RESPONSIVE LAYOUT CHO CHI TIẾT CÔNG VIỆC BUNG RỘNG */}
               <div
                 id="experience-bento-3col-grid"
-                className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch"
+                data-layout="masonry"
+                className="experience-masonry-grid masonry-waterfall-grid relative z-10 columns-1 md:columns-2 xl:columns-3 gap-4"
               >
                 <div
                   id="experience-general-info-card"
-                  className="exp-section-card exp-section-card--rose md:col-span-2 lg:col-span-3 bg-gradient-to-br from-rose-900/50 via-red-950/50 to-slate-900/70 border border-rose-500/25 rounded-2xl p-4 flex flex-col justify-between space-y-3.5"
+                  className="masonry-card-item exp-section-card exp-section-card--rose mb-4 bg-gradient-to-br from-rose-900/50 via-red-950/50 to-slate-900/70 border border-rose-500/25 rounded-2xl p-4 space-y-3.5"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <div className="flex items-center gap-2">
                         <Briefcase className="w-4 h-4 text-amber-300 shrink-0" />
                         <span className="text-xs font-bold uppercase tracking-wider text-rose-200">
                           1. Thông tin doanh nghiệp
                         </span>
                       </div>
-                      <span className="exp-badge-tenure text-[11px] font-bold bg-white/15 px-2.5 py-0.5 rounded-full text-amber-200">
+                      <span className="exp-badge-tenure typo-badge font-bold bg-white/15 px-2.5 py-0.5 rounded-full text-amber-200">
                         {activeMilestone.tenure.toLowerCase()} • {activeMilestone.headcount} nhân sự
                       </span>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                       <div
                         id="experience-company-services"
                         className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5"
                       >
                         <Layers className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
                         <div className="min-w-0">
-                          <span className="text-rose-200/80 block text-[11px]">
+                          <span className="text-rose-200/80 block typo-label">
                             Lĩnh vực
                           </span>
                           <span className="font-bold text-white break-words">
@@ -2292,7 +1393,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                       <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5">
                         <MapPin className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
                         <div className="min-w-0">
-                          <span className="text-rose-200/80 block text-[11px]">
+                          <span className="text-rose-200/80 block typo-label">
                             Địa điểm
                           </span>
                           <span className="font-bold text-white break-words">
@@ -2303,7 +1404,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                       <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5">
                         <Clock className="w-4 h-4 text-sky-300 shrink-0 mt-0.5" />
                         <div className="min-w-0">
-                          <span className="text-rose-200/80 block text-[11px]">
+                          <span className="text-rose-200/80 block typo-label">
                             Thời gian
                           </span>
                           <span className="font-bold text-white break-words">
@@ -2314,7 +1415,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                       <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5">
                         <Award className="w-4 h-4 text-yellow-300 shrink-0 mt-0.5" />
                         <div className="min-w-0">
-                          <span className="text-rose-200/80 block text-[11px]">
+                          <span className="text-rose-200/80 block typo-label">
                             Chức danh
                           </span>
                           <span className="font-bold text-amber-300 break-words">
@@ -2326,14 +1427,14 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                   </div>
                   <div className="pt-2.5 border-t border-white/10">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-rose-200/90 block">
+                      <span className="typo-overline font-bold uppercase tracking-wider text-rose-200/90 block">
                         Hệ sinh thái thương hiệu
                       </span>
                       {derivedServicesList.length > 0 && (
                         <button
                           type="button"
                           onClick={navigateToServices}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 hover:underline cursor-pointer"
+                          className="inline-flex items-center gap-1 typo-caption font-bold text-amber-300 hover:underline cursor-pointer"
                           title="Xem chi tiết Lĩnh vực & Dịch vụ"
                         >
                           <span>{derivedServicesList.length} dịch vụ</span>
@@ -2357,7 +1458,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
 
                 <div
                   id="experience-banner-card"
-                  className="exp-section-card exp-section-card--purple bg-gradient-to-br from-purple-950/60 via-indigo-950/60 to-slate-900/70 border border-purple-500/25 rounded-2xl p-4 flex flex-col justify-between space-y-3.5"
+                  className="masonry-card-item exp-section-card exp-section-card--purple mb-4 bg-gradient-to-br from-purple-950/60 via-indigo-950/60 to-slate-900/70 border border-purple-500/25 rounded-2xl p-4 space-y-3.5"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-2.5">
@@ -2367,12 +1468,12 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                       </span>
                     </div>
                     {(activeMilestone.highlightText || activeMilestone.cardDescription) && (
-                      <p className="exp-inner-tile text-sm text-purple-100/95 leading-relaxed mb-3.5 bg-black/35 border border-white/10 rounded-xl p-3.5">
+                      <p className="exp-inner-tile text-sm text-purple-100/95 leading-relaxed mb-3 bg-black/35 border border-white/10 rounded-xl p-3.5">
                         {activeMilestone.highlightText || activeMilestone.cardDescription}
                       </p>
                     )}
                     {introBlocks.length > 0 && (
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div className="grid grid-cols-1 gap-2.5">
                         {introBlocks.map((item, idx) => (
                           <div
                             key={idx}
@@ -2399,10 +1500,10 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                     className="exp-quote-box bg-gradient-to-r from-amber-500/15 via-rose-500/15 to-purple-500/15 border border-amber-400/30 rounded-xl p-3.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                      <span className="typo-overline font-bold uppercase tracking-wider text-amber-300">
                         Trích dẫn cam kết
                       </span>
-                      <span className="text-[11px] text-gray-300">
+                      <span className="typo-caption text-gray-300">
                         {companyFullName} • {activeMilestone.roleTitle} · {activeMilestone.period}
                       </span>
                     </div>
@@ -2414,7 +1515,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
 
                 <div
                   id="experience-info-card"
-                  className="exp-section-card exp-section-card--media bg-gradient-to-br from-rose-950/65 via-slate-900/80 to-indigo-950/75 border border-rose-400/30 rounded-2xl p-4 flex flex-col justify-between overflow-hidden min-h-[300px]"
+                  className="masonry-card-item exp-section-card exp-section-card--media mb-4 bg-gradient-to-br from-rose-950/65 via-slate-900/80 to-indigo-950/75 border border-rose-400/30 rounded-2xl p-4 overflow-hidden"
                 >
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <div className="flex items-center gap-2 min-w-0">
@@ -2423,7 +1524,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                         Hình ảnh vận hành {contentKey === '2013' ? 'eSport & CSKH' : '& CSKH'}
                       </span>
                     </div>
-                    <span className="exp-badge-rose text-[11px] font-bold bg-rose-500/20 border border-rose-400/35 text-rose-200 px-2.5 py-0.5 rounded-full shrink-0">
+                    <span className="exp-badge-rose typo-badge font-bold bg-rose-500/20 border border-rose-400/35 text-rose-200 px-2.5 py-0.5 rounded-full shrink-0">
                       {operationBadgeLabel}
                     </span>
                   </div>
@@ -2437,7 +1538,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                       }
                     }}
                     className={cn(
-                      'relative flex-1 min-h-[210px] rounded-xl overflow-hidden border border-white/15 bg-black/40 shadow-lg',
+                      'relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-white/15 bg-black/40 shadow-lg',
                       photosList.length > 0 && 'cursor-pointer group'
                     )}
                   >
@@ -2465,7 +1566,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                     <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-xs font-bold text-white drop-shadow pointer-events-none">
                       <span className="truncate">{operationCaptionText}</span>
                       {photosList.length > 0 && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/60 border border-white/20 text-[10px] text-amber-200 shrink-0">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/60 border border-white/20 typo-badge text-amber-200 shrink-0">
                           <ZoomIn className="w-3 h-3" />
                           <span>{photosList.length} ảnh</span>
                         </span>
@@ -2476,7 +1577,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
 
                 <div
                   id="experience-responsibility-card"
-                  className="exp-section-card exp-section-card--dark bg-black/35 border border-white/15 rounded-2xl p-4 flex flex-col justify-between space-y-3"
+                  className="masonry-card-item exp-section-card exp-section-card--dark mb-4 bg-black/35 border border-white/15 rounded-2xl p-4 space-y-3"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -2486,7 +1587,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                           4. Danh sách công việc
                         </span>
                       </div>
-                      <span className="exp-badge-amber text-[11px] font-bold bg-amber-500/20 border border-amber-400/35 text-amber-200 px-2.5 py-0.5 rounded-full">
+                      <span className="exp-badge-amber typo-badge font-bold bg-amber-500/20 border border-amber-400/35 text-amber-200 px-2.5 py-0.5 rounded-full">
                         {tasksList.length} Hạng mục
                       </span>
                     </div>
@@ -2515,7 +1616,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
 
                 <div
                   id="experience-achievement-card"
-                  className="exp-section-card exp-section-card--dark bg-black/35 border border-white/15 rounded-2xl p-4 flex flex-col justify-between space-y-3"
+                  className="masonry-card-item exp-section-card exp-section-card--dark mb-4 bg-black/35 border border-white/15 rounded-2xl p-4 space-y-3"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
@@ -2528,7 +1629,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                       <button
                         type="button"
                         onClick={() => navigateToProjects()}
-                        className="exp-btn-cyan inline-flex items-center gap-1 text-[11px] font-bold bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/35 text-cyan-200 px-2.5 py-1 rounded-full cursor-pointer"
+                        className="exp-btn-cyan inline-flex items-center gap-1 typo-badge font-bold bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/35 text-cyan-200 px-2.5 py-1 rounded-full cursor-pointer"
                       >
                         <span>Tất cả dự án</span>
                         <ArrowUpRight className="w-3 h-3" />
@@ -2537,7 +1638,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                     <div className="overflow-x-auto">
                       <table className="w-full text-left border-collapse text-xs">
                         <thead>
-                          <tr className="border-b border-white/15 text-gray-400 text-[11px] uppercase">
+                          <tr className="border-b border-white/15 text-gray-400 typo-overline uppercase">
                             <th className="py-2 pr-2 font-bold">Mã</th>
                             <th className="py-2 px-2 font-bold">Tên dự án</th>
                             <th className="py-2 pl-2 text-right font-bold">Thao tác</th>
@@ -2556,7 +1657,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => navigateToProjects(proj.projectId)}
-                                  className="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-300 hover:text-cyan-200 cursor-pointer"
+                                  className="inline-flex items-center gap-1 typo-caption font-bold text-cyan-300 hover:text-cyan-200 cursor-pointer"
                                 >
                                   <span>Mở link</span>
                                   <ArrowUpRight className="w-3 h-3" />
@@ -2573,9 +1674,9 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                 {kpisList.length > 0 && (
                   <div
                     id="experience-results-card"
-                    className="exp-section-card exp-section-card--kpi bg-gradient-to-r from-indigo-950/75 via-purple-950/75 to-rose-950/75 border border-white/15 rounded-2xl p-4 flex flex-col justify-between space-y-4"
+                    className="masonry-card-item exp-section-card exp-section-card--kpi mb-4 bg-gradient-to-r from-indigo-950/75 via-purple-950/75 to-rose-950/75 border border-white/15 rounded-2xl p-4 space-y-3.5"
                   >
-                    <div className="space-y-4">
+                    <div className="space-y-3.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <TrendingUp className="w-4 h-4 text-emerald-300 shrink-0" />
@@ -2583,18 +1684,14 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                             6. Kết quả đạt được
                           </span>
                         </div>
-                        <span className="exp-badge-emerald text-[11px] font-bold bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 px-2.5 py-0.5 rounded-full">
-                          {kpisList.length} Chỉ số • Biểu đồ tăng trưởng KPI
+                        <span className="exp-badge-emerald typo-badge font-bold bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 px-2.5 py-0.5 rounded-full">
+                          {kpisList.length} Chỉ số • KPI
                         </span>
                       </div>
                       <div
                         className={cn(
                           'grid gap-2.5',
-                          kpisList.length >= 4
-                            ? 'grid-cols-2 sm:grid-cols-4'
-                            : kpisList.length === 3
-                              ? 'grid-cols-1 sm:grid-cols-3'
-                              : 'grid-cols-2'
+                          kpisList.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
                         )}
                       >
                         {kpisList.map((kpi, kIdx) => {
@@ -2609,13 +1706,13 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                                 <div className={cn('text-xl sm:text-2xl font-bold', styleMeta.valueClass)}>
                                   {cleanValue}
                                 </div>
-                                <div className="text-[11px] font-bold text-white mt-1 leading-snug">
+                                <div className="typo-caption font-bold text-white mt-1 leading-snug">
                                   {kpi.label}
                                 </div>
                               </div>
                               <span
                                 className={cn(
-                                  'exp-kpi-subbadge inline-block self-start mt-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full',
+                                  'exp-kpi-subbadge inline-block self-start mt-1.5 typo-badge font-bold px-2 py-0.5 rounded-full',
                                   styleMeta.badgeClass
                                 )}
                               >
@@ -2631,10 +1728,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
 
                 <div
                   id="experience-commitments-card"
-                  className={cn(
-                    'exp-section-card exp-section-card--emerald bg-gradient-to-br from-emerald-950/65 via-teal-950/60 to-slate-900/70 border border-emerald-500/30 rounded-2xl p-4 flex flex-col justify-between space-y-3',
-                    kpisList.length > 0 ? '' : 'md:col-span-2'
-                  )}
+                  className="masonry-card-item exp-section-card exp-section-card--emerald mb-4 bg-gradient-to-br from-emerald-950/65 via-teal-950/60 to-slate-900/70 border border-emerald-500/30 rounded-2xl p-4 space-y-3"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
@@ -2644,7 +1738,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
                           3. Cam kết chất lượng
                         </span>
                       </div>
-                      <span className="exp-badge-emerald text-[11px] font-bold bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 px-2.5 py-0.5 rounded-full">
+                      <span className="exp-badge-emerald typo-badge font-bold bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 px-2.5 py-0.5 rounded-full">
                         {commitmentsList.length} Tiêu chuẩn
                       </span>
                     </div>
@@ -2810,4 +1904,4 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({
       })()}
     </div>
   );
-};
+});

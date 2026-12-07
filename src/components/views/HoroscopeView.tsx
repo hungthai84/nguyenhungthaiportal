@@ -5,44 +5,27 @@ import { createAnimatedIcon } from '@/components/ui/MotionIcons';
 import { WebIcon } from '@/components/ui/WebIcon';
 
 const Sparkles = createAnimatedIcon('sparkles');
-const Search = createAnimatedIcon('search');
-const Check = createAnimatedIcon('check');
-const CheckCircle2 = createAnimatedIcon('check-circle');
 import {
-  Sun,
-  Moon,
   Award,
   Compass,
   Shield,
-  Users,
   Heart,
   Zap,
-  Layers,
-  Clock,
-  Calendar,
-  Briefcase,
-  DollarSign,
-  Globe,
-  Cpu,
   BarChart2,
-  Feather,
   Copy,
   Star,
-  Target,
-  CheckCircle,
-  AlertTriangle,
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { useLanguage } from '@/context/LanguageContext';
-import { ZODIAC_SIGNS, ZODIAC_ORDER, getCanChiInfo } from '@/data/horoscope';
 import { evaluateOverallLayoutTypography } from '@/config/typographyScale';
 import { VideoBanner } from '@/components/common/VideoBanner';
 import { getDefaultBannerVideoConfig } from '@/data/driveBannerDefaults';
 import TuViBookCard from '@/components/views/horoscope/TuViBookCard';
 import { CompactBannerMenu } from '@/components/ui/CompactBannerMenu';
+import { BentoCard } from '@/components/ui/BentoCard';
 
 const HOROSCOPE_CARD_GAP_PX = 10;
 
@@ -65,16 +48,13 @@ interface HoroscopeBentoCardProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 /**
- * Component thẻ HoroscopeBentoCard (chuẩn Bento Studio):
- * - Hiệu ứng Spotlight bám theo tọa độ con trỏ chuột (--mx, --my)
- * - Hiệu ứng nghiêng 3D (Spotlight 3D), Nổi Khối & Đổ Bóng, Viền Neon, Tối Giản
- * - Hiệu ứng gợn sóng (Ripple) khi nhấn chuột
- * - Hiệu ứng xuất hiện mượt khi vào khung nhìn (IntersectionObserver)
- * - Vi tương tác biểu tượng Lucide khi rê chuột
- * - Đã loại bỏ hoàn toàn hiệu ứng gương lóe sáng (glass sweep)
+ * Component thẻ HoroscopeBentoCard (ủy quyền hoàn toàn cho Single Card Engine: BentoCard):
+ * - Kế thừa chuẩn Global Card System (data-card-level, data-card-type, data-card-surface, data-card-elevation)
+ * - Bảo toàn đầy đủ 4 chế độ FX riêng của trang Tử Vi (spotlight-3d, float-shadow, neon, minimal)
+ * - Loại bỏ hoàn toàn engine trùng lặp IntersectionObserver / mousemove / ripple
  */
 const HoroscopeBentoCard: React.FC<HoroscopeBentoCardProps> = ({
-  as: Tag = 'article',
+  as = 'article',
   className = '',
   fxMode,
   cardRef,
@@ -84,135 +64,34 @@ const HoroscopeBentoCard: React.FC<HoroscopeBentoCardProps> = ({
   style,
   children,
   ...rest
-}) => {
-  const localRef = useRef<HTMLElement | null>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  const setRefs = useCallback(
-    (node: HTMLElement | null) => {
-      localRef.current = node;
-      if (typeof cardRef === 'function') {
-        cardRef(node);
-      } else if (cardRef && 'current' in cardRef) {
-        (cardRef as React.MutableRefObject<HTMLElement | null>).current = node;
-      }
-    },
-    [cardRef]
-  );
-
-  useEffect(() => {
-    const el = localRef.current;
-    if (!el) return;
-
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      setIsVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.05, rootMargin: '0px 0px -10px 0px' }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if ((fxMode !== 'spotlight-3d' || disableTilt) && localRef.current) {
-      localRef.current.style.setProperty('--rx', '0deg');
-      localRef.current.style.setProperty('--ry', '0deg');
-    }
-  }, [fxMode, disableTilt]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const card = localRef.current;
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    card.style.setProperty('--mx', `${x}px`);
-    card.style.setProperty('--my', `${y}px`);
-
-    if (disableTilt) return;
-
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (fxMode === 'spotlight-3d' && !prefersReducedMotion && rect.width > 0 && rect.height > 0) {
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const rotateX = (((y - centerY) / centerY) * -4.2).toFixed(2);
-      const rotateY = (((x - centerX) / centerX) * 4.2).toFixed(2);
-      card.style.setProperty('--rx', `${rotateX}deg`);
-      card.style.setProperty('--ry', `${rotateY}deg`);
-    }
-  };
-
-  const handleMouseLeave = () => {
-    const card = localRef.current;
-    if (!card) return;
-    card.style.setProperty('--rx', '0deg');
-    card.style.setProperty('--ry', '0deg');
-  };
-
-  const handleMouseDown = (e: React.MouseEvent<HTMLElement>) => {
-    const target = e.target as HTMLElement;
-    if (target.closest('input, textarea, select, button')) return;
-    const card = localRef.current;
-    if (!card) return;
-
-    const rect = card.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height) * 1.35;
-    const ripple = document.createElement('span');
-    ripple.className = 'horoscope-card-ripple';
-    ripple.style.width = `${size}px`;
-    ripple.style.height = `${size}px`;
-    ripple.style.left = `${e.clientX - rect.left}px`;
-    ripple.style.top = `${e.clientY - rect.top}px`;
-
-    card.appendChild(ripple);
-    window.setTimeout(() => ripple.remove(), 680);
-  };
-
-  const ElementTag = Tag as React.ElementType;
-
-  return (
-    <ElementTag
-      ref={setRefs}
-      onClick={onClick}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      onMouseDown={handleMouseDown}
-      data-horoscope-bento="true"
-      data-multicolor-bento="true"
-      data-dark-text={isDarkText ? 'true' : 'false'}
-      style={style}
-      className={cn(
-        'horoscope-bento-studio-card bento-studio-border card-reveal',
-        isVisible && 'is-visible',
-        isDarkText ? 'text-gray-950' : 'text-white',
-        className
-      )}
-      {...rest}
-    >
-      {children}
-    </ElementTag>
-  );
-};
+}) => (
+  <BentoCard
+    as={as}
+    variant="info"
+    level={2}
+    cardType="information"
+    surface="gradient"
+    elevation="elevated"
+    fxMode={fxMode}
+    cardRef={cardRef}
+    disableTilt={disableTilt}
+    enableTilt={fxMode === 'spotlight-3d' && !disableTilt}
+    isDarkText={isDarkText}
+    hasRipple
+    onClick={onClick}
+    data-horoscope-bento="true"
+    data-multicolor-bento="true"
+    style={style}
+    className={cn(
+      'horoscope-bento-studio-card bento-studio-border',
+      isDarkText ? 'text-gray-950' : 'text-white',
+      className
+    )}
+    {...rest}
+  >
+    {children}
+  </BentoCard>
+);
 
 // Tự động quyết định Responsive Bento Card hay Responsive Grid Card theo số lượng & tính đối xứng của sub-card
 const resolveAdaptiveCardLayout = (
@@ -230,291 +109,8 @@ export interface HoroscopeViewProps {
 }
 
 export const HOROSCOPE_SLIDES = [
-  { idx: 0, label: '1. Hồ sơ & 6. Luận giải', shortLabel: 'Hồ sơ & Luận giải', rawTitle: 'Hồ sơ bản mệnh & Luận giải lá số' },
-  { idx: 1, label: '2. Phong cách quản trị', shortLabel: 'Phong cách quản trị', rawTitle: 'Phong cách quản trị' },
-  { idx: 2, label: '3. Chân dung công việc', shortLabel: 'Chân dung công việc', rawTitle: 'Chân dung công việc · 6 Cung cốt lõi' },
-  { idx: 3, label: '6 Trụ cột Triết lý lãnh đạo', shortLabel: '6 Trụ cột Triết lý', rawTitle: '6 Trụ Cột Triết Lý Lãnh Đạo & Hành Động' },
-  { idx: 4, label: '4. Kỹ năng ngũ hành', shortLabel: 'Kỹ năng ngũ hành', rawTitle: 'Kỹ năng ngũ hành' },
-  { idx: 5, label: '5. Kiểm tra tương hợp', shortLabel: 'Kiểm tra tương hợp', rawTitle: 'Kiểm tra tương hợp' },
-];
-
-export interface CompassLuckyDirection {
-  direction: string;
-  degree: number;
-  starName: string;
-  element: string;
-  elementBadge: string;
-  meaning: string;
-  accent: string;
-  badgeBg: string;
-}
-
-export const COMPASS_LUCKY_DIRECTIONS: CompassLuckyDirection[] = [
-  {
-    direction: 'Tây Bắc',
-    degree: 315,
-    starName: 'Sinh Khí',
-    element: 'Kim',
-    elementBadge: 'Đại Cát',
-    meaning: 'Tài lộc hanh thông · Sự nghiệp thăng hoa · Vạn sự như ý',
-    accent: 'text-amber-600 dark:text-amber-400',
-    badgeBg: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
-  },
-  {
-    direction: 'Tây Nam',
-    degree: 225,
-    starName: 'Thiên Y',
-    element: 'Thổ',
-    elementBadge: 'Thượng Cát',
-    meaning: 'Quý nhân phù trợ · Sức khỏe khang an · Tâm trí an định',
-    accent: 'text-emerald-600 dark:text-emerald-400',
-    badgeBg: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
-  },
-  {
-    direction: 'Đông Bắc',
-    degree: 45,
-    starName: 'Diên Niên',
-    element: 'Thổ',
-    elementBadge: 'Thượng Cát',
-    meaning: 'Hòa khí sinh tài · Đội ngũ gắn kết · Quan hệ bền chặt',
-    accent: 'text-cyan-600 dark:text-cyan-400',
-    badgeBg: 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/30',
-  },
-  {
-    direction: 'Tây',
-    degree: 270,
-    starName: 'Phục Vị',
-    element: 'Kim',
-    elementBadge: 'Trung Cát',
-    meaning: 'Củng cố nội lực · Bản lĩnh kiên định · Vững vàng trước biến cố',
-    accent: 'text-purple-600 dark:text-purple-400',
-    badgeBg: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30',
-  },
-];
-
-const WORK_PERSONALITY_TRAITS = [
-  {
-    id: 'strategic',
-    title: 'Tư Duy Chiến Lược & Viễn Kiến',
-    subtitle: 'Nhóm Tam Hợp Thân - Tý - Thìn',
-    tag: 'Tầm Nhìn Dài Hạn',
-    description:
-      'Sở hữu khả năng nhìn xa trông rộng, luôn đặt mục tiêu sự nghiệp và thành tựu hệ thống lên hàng đầu. Trong công việc không thích làm theo lối mòn mà luôn tìm cách tái cấu trúc, tối ưu hóa quy trình để tạo ra giá trị bền vững.',
-    highlights: ['Hoạch Định Lộ Trình 3-5 Năm', 'Tư Duy Hệ Thống Sắc Bén', 'Quyết Đoán Ở Thời Điểm Then Chốt'],
-  },
-  {
-    id: 'depth',
-    title: 'Nội Lực Sâu Sắc & Kín Kẽ',
-    subtitle: 'Vàng Trong Đáy Biển',
-    tag: 'Điềm Tĩnh & Bản Lĩnh',
-    description:
-      'Mang bản chất của kim loại quý ẩn sâu dưới lòng đại dương: không phô trương ồn ào nhưng nội lực cực kỳ thâm hậu. Càng trong môi trường áp lực cao hoặc khủng hoảng, sự điềm tĩnh và khả năng phân tích càng phát huy tối đa.',
-    highlights: ['Chịu Áp Lực Cực Tốt', 'Giữ Bí Mật & Chữ Tín Cao', 'Không Bị Dao Động Bởi Đám Đông'],
-  },
-  {
-    id: 'execution',
-    title: 'Kỷ Luật Thép & Chuẩn Mực Cao',
-    subtitle: 'Kim Tứ Cục',
-    tag: 'Chính Xác & Minh Bạch',
-    description:
-      'Đề cao tính nguyên tắc, rõ ràng trong phân quyền và minh bạch trong đánh giá hiệu suất (KPI/OKR). Làm việc có đầu có đuôi, yêu cầu chất lượng đầu ra đạt độ tinh xảo cao nhất.',
-    highlights: ['Quản Trị Bằng Dữ Liệu & Quy Chuẩn', 'Trách Nhiệm Đến Cùng', 'Tối Ưu Nguồn Lực Tinh Gọn'],
-  },
-  {
-    id: 'diplomacy',
-    title: 'Đắc Nhân Tâm & Thu Phục Hiền Tài',
-    subtitle: 'Thiên Can Giáp Mộc • Thủy Hỏa Ký Tế',
-    tag: 'Lãnh Đạo Truyền Cảm Hứng',
-    description:
-      'Biết cách lắng nghe, thấu hiểu tâm lý cộng sự và đối tác. Thay vì áp đặt quyền lực cứng nhắc, thường dùng lý lẽ thuyết phục và tạo không gian để nhân sự chủ động phát huy sở trường.',
-    highlights: ['Giao Tiếp Khéo Léo, Sắc Sảo', 'Xây Dựng Đội Ngũ Trung Thành', 'Kết Nối Đối Tác Chiến Lược'],
-  },
-];
-
-const SIX_CORE_PALACES = [
-  {
-    id: 'menh',
-    name: 'Cung Mệnh (Tý)',
-    tag: 'Bản Mệnh Chi Lực',
-    description:
-      'Chủ về trí tuệ mưu lược, tư duy nhạy bén và tính cách điềm tĩnh, trọng chữ Tín. Khí chất điềm đạm, có tài quy tụ lòng người và năng lực điều hành tổng thể.',
-    stars: ['Hải Trung Kim', 'Thiên Phủ', 'Hóa Khoa'],
-    bullets: ['Tư duy chiến lược dài hạn', 'Chính trực & trọng danh dự', 'Điềm đạm trước áp lực lớn'],
-  },
-  {
-    id: 'quan',
-    name: 'Cung Quan Lộc (Thìn)',
-    tag: 'Sự Nghiệp Vận Hành',
-    description:
-      'Sự nghiệp gắn liền với quản trị hệ thống, dịch vụ quy mô lớn, công nghệ và chuyển đổi số. Càng dấn thân phụng sự khách hàng càng tỏa sáng rực rỡ.',
-    stars: ['Thái Âm', 'Văn Xương', 'Thiên Khôi'],
-    bullets: ['Vận hành Contact Center 150+', 'Kiến trúc CRM & AI Bot', '22 năm cống hiến thực chiến'],
-  },
-  {
-    id: 'tai',
-    name: 'Cung Tài Bạch (Thân)',
-    tag: 'Tài Lộc Thực Chiến',
-    description:
-      'Tài lộc cộng chắc từ năng lực điều hành thực chiến và tối ưu hóa chi phí vận hành (Cost-to-Serve), tạo ra giá trị thặng dư bền vững cho tổ chức.',
-    stars: ['Thiên Đồng', 'Lộc Tồn', 'Hóa Lộc'],
-    bullets: ['Tối ưu chi phí vận hành', 'Quản trị ngân sách minh bạch', 'Đầu tư giá trị bền vững'],
-  },
-  {
-    id: 'thien_di',
-    name: 'Cung Thiên Di (Ngọ)',
-    tag: 'Ngoại Giao & Mở Rộng',
-    description:
-      'Ra ngoài có nhiều quý nhân tương trợ, thích ứng nhanh với môi trường đa văn hóa, tập đoàn đa quốc gia và các thị trường công nghệ chuyển biến liên tục.',
-    stars: ['Thất Sát', 'Thiên Mã', 'Quý Nhân'],
-    bullets: ['Hòa nhập tập đoàn lớn', 'Kết nối đối tác chiến lược', 'Linh hoạt ứng biến thời cuộc'],
-  },
-  {
-    id: 'no_boc',
-    name: 'Cung Nô Bộc (Tỵ)',
-    tag: 'Đội Ngũ Nhân Sự',
-    description:
-      'Đội ngũ cấp dưới đoàn kết, tôn trọng kỷ luật và luôn được truyền cảm hứng qua phong cách lãnh đạo thấu cảm (Empathetic Leadership).',
-    stars: ['Tả Phù', 'Hữu Bật', 'Thiên Đức'],
-    bullets: ['Lãnh đạo truyền cảm hứng', 'Đào tạo đội ngũ kế thừa', 'Giữ chân nhân tài (Low Churn)'],
-  },
-  {
-    id: 'phuc_duc',
-    name: 'Cung Phúc Đức (Dần)',
-    tag: 'Phúc Khí & Đạo Tâm',
-    description:
-      'Gốc rễ phúc đức vững bền, tâm niệm luôn đặt đạo đức nghề nghiệp và lòng nhân ái lên hàng đầu. Biến nguy thành an qua mọi giai đoạn thử thách.',
-    stars: ['Thiên Phúc', 'Thiên Quan', 'Long Trì'],
-    bullets: ['Tâm sáng – Vận thông', 'Bình diện trước biến động', 'Lan tỏa năng lượng tích cực'],
-  },
-];
-
-const FIVE_ELEMENTS_GOVERNANCE = [
-  {
-    hanzi: '金',
-    watermarkIcon: 'shield-check',
-    palaceBadge: 'Cung Quan Lộc',
-    title: 'Kim • Quy Trình & Chuẩn Hóa',
-    desc: 'Thiết lập khung chuẩn mực vận hành, đảm bảo kỷ luật và kiểm soát chất lượng bằng dữ liệu.',
-    boxLabel: 'Trọng tâm quản trị:',
-    boxContent: 'SOP, KPI, SLA, Quality Assurance & Tuân Thủ',
-    footer: 'Phong Cách: Kỷ Luật & Chính Trực',
-    bentoStyle: {
-      // Mẫu Thẻ 14 / Thẻ 59: Sky-Blue-Slate
-      gradientCss: 'linear-gradient(135deg, #0284c7 0%, #1e40af 52%, #0f172a 100%)',
-      accentText: '#7dd3fc',
-      badgeBg: 'rgba(255, 255, 255, 0.15)',
-      badgeText: '#e0f2fe',
-      focusBoxBg: 'rgba(0, 0, 0, 0.28)',
-      focusBoxBorder: 'rgba(125, 211, 252, 0.25)',
-      bottomBar: 'linear-gradient(90deg, #38bdf8 0%, #3b82f6 50%, #6366f1 100%)',
-      watermarkColor: '#7dd3fc',
-    },
-  },
-  {
-    hanzi: '水',
-    watermarkIcon: 'cpu',
-    palaceBadge: 'Cung Thiên Di',
-    title: 'Thủy • Công Nghệ & Tự Động',
-    desc: 'Tận dụng CRM, AI và Omnichannel để tối ưu hóa quy trình, loại bỏ điểm nghẽn và nâng cao năng suất.',
-    boxLabel: 'Trọng tâm quản trị:',
-    boxContent: 'CRM, AI Gen, Omnichannel, Data Analytics',
-    footer: 'Phong Cách: Nhạy Bén Số & Tinh Gọn',
-    bentoStyle: {
-      // Mẫu Thẻ 34 / Thẻ 71: Teal-Cyan-Blue
-      gradientCss: 'linear-gradient(135deg, #0d9488 0%, #155e75 52%, #172554 100%)',
-      accentText: '#67e8f9',
-      badgeBg: 'rgba(255, 255, 255, 0.15)',
-      badgeText: '#cffafe',
-      focusBoxBg: 'rgba(0, 0, 0, 0.28)',
-      focusBoxBorder: 'rgba(103, 232, 249, 0.25)',
-      bottomBar: 'linear-gradient(90deg, #2dd4bf 0%, #06b6d4 50%, #10b981 100%)',
-      watermarkColor: '#67e8f9',
-    },
-  },
-  {
-    hanzi: '木',
-    watermarkIcon: 'users',
-    palaceBadge: 'Cung Nô Bộc',
-    title: 'Mộc • Con Người & Phát Triển',
-    desc: 'Lãnh đạo bằng sự thấu cảm, huấn luyện đội ngũ kế thừa và xây dựng văn hóa gắn kết bền chặt.',
-    boxLabel: 'Trọng tâm quản trị:',
-    boxContent: 'Training, Coaching 1-on-1, Talent Succession',
-    footer: 'Phong Cách: Thấu Cảm & Phát Triển',
-    bentoStyle: {
-      // Mẫu Thẻ 63 / Thẻ 57: Lime-Emerald-Teal
-      gradientCss: 'linear-gradient(135deg, #059669 0%, #047857 52%, #052e16 100%)',
-      accentText: '#a7f3d0',
-      badgeBg: 'rgba(255, 255, 255, 0.15)',
-      badgeText: '#d1fae5',
-      focusBoxBg: 'rgba(0, 0, 0, 0.28)',
-      focusBoxBorder: 'rgba(110, 231, 183, 0.25)',
-      bottomBar: 'linear-gradient(90deg, #34d399 0%, #a3e635 50%, #fbbf24 100%)',
-      watermarkColor: '#6ee7b7',
-    },
-  },
-  {
-    hanzi: '火',
-    watermarkIcon: 'heart',
-    palaceBadge: 'Cung Mệnh',
-    title: 'Hỏa • Trải Nghiệm Khách Hàng',
-    desc: 'Lấy khách hàng làm trọng tâm, phản hồi nhanh chóng và chuyển hóa khiếu nại thành cơ hội gắn kết.',
-    boxLabel: 'Trọng tâm quản trị:',
-    boxContent: 'CSAT, NPS, FCR, Customer Journey Mapping',
-    footer: 'Phong Cách: Quyết Đoán & Tận Tâm',
-    bentoStyle: {
-      // Mẫu Thẻ 32 / Thẻ 45: Rose-Orange-Red
-      gradientCss: 'linear-gradient(135deg, #e11d48 0%, #c2410c 55%, #450a0a 100%)',
-      accentText: '#fda4af',
-      badgeBg: 'rgba(0, 0, 0, 0.28)',
-      badgeText: '#fecdd3',
-      focusBoxBg: 'rgba(0, 0, 0, 0.28)',
-      focusBoxBorder: 'rgba(253, 164, 175, 0.25)',
-      bottomBar: 'linear-gradient(90deg, #fb7185 0%, #f97316 50%, #ef4444 100%)',
-      watermarkColor: '#fda4af',
-    },
-  },
-  {
-    hanzi: '土',
-    watermarkIcon: 'layers',
-    palaceBadge: 'Tài Bạch • Phúc Đức',
-    title: 'Thổ • Tài Chính & Nền Tảng',
-    desc: 'Tối ưu chi phí phục vụ (Cost-to-Serve), quản trị rủi ro và giữ vững tính liên tục của hệ thống.',
-    boxLabel: 'Trọng tâm quản trị:',
-    boxContent: 'Cost-to-Serve, BCP, Security & Risk Management',
-    footer: 'Phong Cách: Điềm Tĩnh & Bền Vững',
-    bentoStyle: {
-      // Mẫu Thẻ 60 / Thẻ 65: Amber-Orange-Stone
-      gradientCss: 'linear-gradient(135deg, #b45309 0%, #9a3412 52%, #1c1917 100%)',
-      accentText: '#fde047',
-      badgeBg: 'rgba(0, 0, 0, 0.28)',
-      badgeText: '#fef08a',
-      focusBoxBg: 'rgba(0, 0, 0, 0.28)',
-      focusBoxBorder: 'rgba(253, 224, 71, 0.25)',
-      bottomBar: 'linear-gradient(90deg, #f59e0b 0%, #f97316 50%, #eab308 100%)',
-      watermarkColor: '#fde047',
-    },
-  },
-  {
-    hanzi: '合',
-    watermarkIcon: 'network',
-    palaceBadge: 'Ngũ Hành Toàn Diện',
-    title: 'Mô Hình Điều Hành Tích Hợp',
-    desc: 'Quy trình (Kim) tạo chuẩn mực · Công nghệ (Thủy) tạo hiệu suất · Con người (Mộc) tạo nội lực · Trải nghiệm (Hỏa) tạo giá trị · Nền tảng (Thổ) tạo sự trường tồn.',
-    boxLabel: 'Triết lý cốt lõi:',
-    boxContent: 'Thuận Tự Nhiên Để Quản Trị Bền Vững & Chuẩn Hóa Xuất Sắc',
-    footer: 'Đồng Bộ 5 Trụ Cột Vận Hành',
-    bentoStyle: {
-      // Mẫu Thẻ 81 / Thẻ 1: Purple-Fuchsia-Indigo
-      gradientCss: 'linear-gradient(135deg, #7e22ce 0%, #86198f 52%, #1e1b4b 100%)',
-      accentText: '#fde047',
-      badgeBg: 'rgba(255, 255, 255, 0.15)',
-      badgeText: '#f5d0fe',
-      focusBoxBg: 'rgba(0, 0, 0, 0.28)',
-      focusBoxBorder: 'rgba(240, 171, 252, 0.28)',
-      bottomBar: 'linear-gradient(90deg, #38bdf8 0%, #c084fc 50%, #f472b6 100%)',
-      watermarkColor: '#e879f9',
-    },
-  },
+  { idx: 0, label: '1. Sách tử vi & Luận giải', shortLabel: 'Sách tử vi', rawTitle: 'Sách tử vi trong công việc & Hồ sơ bản mệnh' },
+  { idx: 1, label: '6 Trụ cột Triết lý lãnh đạo', shortLabel: '6 Trụ cột Triết lý', rawTitle: '6 Trụ Cột Triết Lý Lãnh Đạo & Hành Động' },
 ];
 
 const ACTION_PHILOSOPHY_CARDS = [
@@ -550,22 +146,7 @@ const ACTION_PHILOSOPHY_CARDS = [
   },
 ];
 
-const ZODIAC_SAMPLE_YEAR_BY_KEY: Record<string, number> = {
-  rat: 1984,
-  ox: 1985,
-  tiger: 1986,
-  rabbit: 1987,
-  dragon: 1988,
-  snake: 1989,
-  horse: 1990,
-  goat: 1991,
-  monkey: 1992,
-  rooster: 1993,
-  dog: 1994,
-  pig: 1995,
-};
-
-export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
+export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
   const { showToast } = useToast();
   const { language, t } = useLanguage();
   const shouldReduceMotion = useReducedMotion();
@@ -776,52 +357,6 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
   const [closeBookSignal, setCloseBookSignal] = useState<number>(0);
   const isTuViExpanded = isTuViBookOpen || isTuViMp3Playing;
 
-  const row1HorizontalRef = useRef<HTMLDivElement>(null);
-  const card6Ref = useRef<HTMLElement>(null);
-  const profileCardRef = useRef<HTMLElement>(null);
-  const [combinedExpandedHeight, setCombinedExpandedHeight] = useState<number>(0);
-
-  useEffect(() => {
-    if (isTuViExpanded) return;
-    const measureRow1 = () => {
-      const c6 = card6Ref.current;
-      const prof = profileCardRef.current;
-      if (!prof) return;
-      const profRect = prof.getBoundingClientRect();
-      if (profRect.height <= 0) return;
-
-      const exactProfH = Math.round(profRect.height);
-
-      if (!c6) return;
-      const c6Rect = c6.getBoundingClientRect();
-      const isSideBySide = Math.abs(c6Rect.top - profRect.top) < 16;
-      const nextH = isSideBySide
-        ? exactProfH
-        : Math.round(exactProfH * 2 + 15);
-      setCombinedExpandedHeight((prev) => (Math.abs(prev - nextH) > 2 ? nextH : prev));
-    };
-
-    measureRow1();
-    const rafId = window.requestAnimationFrame(measureRow1);
-    let ro: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(measureRow1);
-      if (profileCardRef.current) ro.observe(profileCardRef.current);
-      if (row1HorizontalRef.current) ro.observe(row1HorizontalRef.current);
-    }
-    window.addEventListener('resize', measureRow1, { passive: true });
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      ro?.disconnect();
-      window.removeEventListener('resize', measureRow1);
-    };
-  }, [isTuViExpanded]);
-
-  // State for Card 5: Kiểm Tra Công Việc (12 Con Giáp Lookup)
-  const [selectedZodiacKey, setSelectedZodiacKey] = useState<string>('monkey');
-  const [searchYearInput, setSearchYearInput] = useState<string>('1992');
-  const [activeLookupYear, setActiveLookupYear] = useState<number>(1992);
-
   useEffect(() => {
     if (activeCardIndex !== 0 && isTuViExpanded) {
       setIsTuViBookOpen(false);
@@ -899,40 +434,6 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isFilterDropdownOpen, handlePrevHoroscopeCard, handleNextHoroscopeCard]);
-
-  const handleYearSearch = () => {
-    const val = searchYearInput.trim();
-    if (!val) return;
-    SoundEngine.playTap();
-    const yearNum = parseInt(val, 10);
-    if (!isNaN(yearNum) && yearNum >= 1900 && yearNum <= 2100) {
-      const info = getCanChiInfo(yearNum);
-      setActiveLookupYear(yearNum);
-      setSelectedZodiacKey(info.sign.key);
-      showToast(`Đã đối chiếu năm ${yearNum} (${info.canChi} · Tuổi ${info.sign.name})`);
-    } else {
-      showToast('Vui lòng nhập năm sinh hợp lệ (VD: 1992)');
-    }
-  };
-
-  const handleSelectZodiac = (zodiacKey: string) => {
-    SoundEngine.playTap();
-    const sampleYear = ZODIAC_SAMPLE_YEAR_BY_KEY[zodiacKey] || 1992;
-    setSelectedZodiacKey(zodiacKey);
-    setActiveLookupYear(sampleYear);
-    setSearchYearInput(String(sampleYear));
-  };
-
-  const currentCanChiResult = useMemo(() => {
-    const derived = getCanChiInfo(activeLookupYear);
-    const selectedSign = ZODIAC_SIGNS.find((s) => s.key === selectedZodiacKey) || derived.sign;
-    const expectedKey = ZODIAC_ORDER[((activeLookupYear - 4) % 12 + 12) % 12];
-    if (expectedKey === selectedSign.key) {
-      return derived;
-    }
-    const fallbackYear = ZODIAC_SAMPLE_YEAR_BY_KEY[selectedSign.key] || 1992;
-    return getCanChiInfo(fallbackYear);
-  }, [activeLookupYear, selectedZodiacKey]);
 
   // =========================================================================
   // HERO BANNER TRANG TỬ VI
@@ -1209,163 +710,7 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
     </>
   );
 
-  // =========================================================================
-  // CARD 1: 1. HỒ SƠ NGUYỄN HÙNG THÁI (ÁP DỤNG MẪU THẺ 12, THẺ 19, THẺ 58, THẺ 23/45, THẺ 16/57)
-  // =========================================================================
-  const renderCard1HoSoTuViContent = () => (
-    <>
-      <div className="w-full flex items-center justify-between gap-2 pb-2.5 border-b border-white/15 min-w-0 shrink-0">
-        <div className="subcard-header-sync flex items-center gap-2 min-w-0 text-purple-300">
-          <Users className="lucide shrink-0 w-4 h-4 text-purple-300" />
-          <h4
-            className="card-title subcard-title-synced typo-h4 font-play font-bold text-white tracking-tight min-w-0 truncate m-0"
-            data-subcard-title="true"
-          >
-            Hồ sơ Nguyễn Hùng Thái
-          </h4>
-        </div>
-      </div>
-
-      {/* Lưới 4 sub-card thông tin bản mệnh chuẩn màu sắc & bố cục Bento Studio */}
-      <div
-        id="horoscope-profile-subgrid"
-        data-card-layout={resolveAdaptiveCardLayout(4, false)}
-        data-subcard-count={4}
-        className="grid grid-cols-1 grid-rows-4 items-stretch gap-[10px] p-0 w-full flex-1 h-full min-h-0 min-w-0 bg-transparent border-0 shadow-none outline-none box-border"
-      >
-        {/* Tile 1: Ngày sinh dương lịch -> Mẫu Thẻ 19 (Thời Tiết / Dương Lịch Studio) & Thẻ 1 (Purple-Indigo) */}
-        <HoroscopeBentoCard
-          as="div"
-          fxMode={currentFx.id}
-          onClick={() => copySnippet('22/06/1984 (17:00 • Giáp Tý • Canh Ngọ • Quý Dậu)')}
-          style={{
-            background: 'linear-gradient(135deg, #7c3aed 0%, #6d28d9 48%, #312e81 100%)',
-            padding: '12px',
-          }}
-          className="w-full h-full min-h-0 min-w-0 flex flex-col justify-between gap-1 cursor-pointer"
-        >
-          <div className="absolute -right-6 -top-6 w-24 h-24 bg-yellow-300/25 rounded-full blur-2xl pointer-events-none" />
-          <div className="relative z-10 flex items-center justify-between gap-1">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <Sun className="lucide shrink-0 w-4 h-4 text-yellow-300" />
-              <h5 className="text-xs font-bold uppercase tracking-wider text-purple-100 truncate m-0">
-                Ngày sinh dương lịch
-              </h5>
-            </div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 text-yellow-200 border border-white/15 shrink-0">
-              Dương
-            </span>
-          </div>
-          <div className="relative z-10 min-w-0 flex flex-col gap-0.5">
-            <div className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-tight">
-              22/06/1984
-            </div>
-            <div className="text-[11px] text-purple-200 leading-snug truncate">
-              (17:00 • Giáp Tý • Canh Ngọ • Quý Dậu)
-            </div>
-          </div>
-        </HoroscopeBentoCard>
-
-        {/* Tile 2: Ngày sinh âm lịch -> Mẫu Thẻ 58 (Lịch Âm & Ngày Hoàng Đạo: Red-800 via Rose-900 to Amber-950) */}
-        <HoroscopeBentoCard
-          as="div"
-          fxMode={currentFx.id}
-          onClick={() => copySnippet('24/05/1984 (Năm Giáp Tý 1984)')}
-          style={{
-            background: 'linear-gradient(135deg, #991b1b 0%, #881337 52%, #451a03 100%)',
-            padding: '12px',
-          }}
-          className="w-full h-full min-h-0 min-w-0 flex flex-col justify-between gap-1 cursor-pointer"
-        >
-          <div className="relative z-10 flex items-center justify-between gap-1">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <Moon className="lucide shrink-0 w-4 h-4 text-amber-300" />
-              <h5 className="text-xs font-bold uppercase tracking-wider text-amber-300 truncate m-0">
-                Ngày sinh âm lịch
-              </h5>
-            </div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/25 shrink-0">
-              Âm
-            </span>
-          </div>
-          <div className="relative z-10 min-w-0 flex flex-col gap-0.5">
-            <div className="text-xl sm:text-2xl font-bold text-amber-300 tracking-tight leading-tight">
-              24/05/1984
-            </div>
-            <div className="text-[11px] text-rose-200 leading-snug truncate">
-              (Năm Giáp Tý 1984)
-            </div>
-          </div>
-        </HoroscopeBentoCard>
-
-        {/* Tile 3: Giờ sinh can chi -> Mẫu Thẻ 45 / Thẻ 23 (Amber-500 via Orange-600 to Red-800) */}
-        <HoroscopeBentoCard
-          as="div"
-          fxMode={currentFx.id}
-          onClick={() => copySnippet('Giờ Quý Dậu (17h - 19h) • Thiên Can: Quý, Địa Chi: Dậu')}
-          style={{
-            background: 'linear-gradient(135deg, #d97706 0%, #ea580c 48%, #991b1b 100%)',
-            padding: '12px',
-          }}
-          className="w-full h-full min-h-0 min-w-0 flex flex-col justify-between gap-1 cursor-pointer"
-        >
-          <div className="relative z-10 flex items-center justify-between gap-1">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <Clock className="lucide shrink-0 w-4 h-4 text-amber-200" />
-              <h5 className="text-xs font-bold uppercase tracking-wider text-amber-100 truncate m-0">
-                Giờ sinh can chi
-              </h5>
-            </div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/30 text-amber-200 border border-white/15 shrink-0">
-              Hoàng Đạo
-            </span>
-          </div>
-          <div className="relative z-10 min-w-0 flex flex-col gap-0.5">
-            <div className="text-base sm:text-lg font-bold text-white tracking-tight leading-tight truncate">
-              Giờ Quý Dậu (17h - 19h)
-            </div>
-            <div className="text-[11px] text-orange-100 leading-snug truncate">
-              (Thiên Can: Quý, Địa Chi: Dậu)
-            </div>
-          </div>
-        </HoroscopeBentoCard>
-
-        {/* Tile 4: Năm sinh nạp âm -> Mẫu Thẻ 16 / Thẻ 57 (Emerald-700 via Teal-800 to Green-950) */}
-        <HoroscopeBentoCard
-          as="div"
-          fxMode={currentFx.id}
-          onClick={() => copySnippet('Hải Trung Kim (Vàng Ròng Đáy Biển Sâu)')}
-          style={{
-            background: 'linear-gradient(135deg, #047857 0%, #115e59 52%, #052e16 100%)',
-            padding: '12px',
-          }}
-          className="w-full h-full min-h-0 min-w-0 flex flex-col justify-between gap-1 cursor-pointer"
-        >
-          <div className="relative z-10 flex items-center justify-between gap-1">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <Shield className="lucide shrink-0 w-4 h-4 text-emerald-300" />
-              <h5 className="text-xs font-bold uppercase tracking-wider text-emerald-200 truncate m-0">
-                Năm sinh nạp âm
-              </h5>
-            </div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30 shrink-0">
-              Mệnh Kim
-            </span>
-          </div>
-          <div className="relative z-10 min-w-0 flex flex-col gap-0.5">
-            <div className="text-lg sm:text-xl font-bold text-emerald-200 tracking-tight leading-tight">
-              Hải Trung Kim
-            </div>
-            <div className="text-[11px] text-emerald-100/85 leading-snug truncate">
-              (Vàng Ròng Đáy Biển Sâu)
-            </div>
-          </div>
-        </HoroscopeBentoCard>
-      </div>
-    </>
-  );
-
-  // Quick Header Action helper for Horoscope Cards 2..6 to jump back to Card 1 or step Prev/Next between cards
+  // Quick Header Action helper to jump back to Sách tử vi or step Prev/Next between cards
   const renderCardHeaderQuickNav = (slideNumber: number) => {
     const currentIdx = slideNumber - 1;
     return (
@@ -1377,9 +722,9 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
             scrollToHoroscopeCard(0, true, -1);
           }}
           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full typo-badge font-semibold border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-heading)] transition-colors cursor-pointer"
-          title="Quay lại 1. Hồ sơ & Luận giải"
+          title="Quay lại 1. Sách tử vi & Luận giải"
         >
-          <span>← 1. Hồ sơ</span>
+          <span>← 1. Sách tử vi</span>
         </button>
         <div className="inline-flex items-center gap-1">
           <button
@@ -1417,372 +762,10 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
   };
 
   // =========================================================================
-  // CARD 2: 2. PHONG CÁCH QUẢN TRỊ (ÁP DỤNG MẪU THẺ 1, THẺ 14, THẺ 25, THẺ 6)
-  // =========================================================================
-  const renderCard2PhongCachQuanTri = () => {
-    const isActive = activeCardIndex === 1;
-    const traitTemplates = [
-      {
-        // Mẫu Thẻ 1 (Purple-600 via Purple-700 to Indigo-900)
-        bg: 'linear-gradient(135deg, #9333ea 0%, #7e22ce 48%, #312e81 100%)',
-        orbClass: 'bg-white/10 -right-12 -top-12 w-48 h-48',
-        icon: <Compass className="lucide shrink-0 w-5 h-5 text-purple-200" />,
-        titleClass: 'text-white',
-        descClass: 'text-purple-100/95',
-        subBadgeClass: 'bg-white/15 text-purple-100 border-white/20',
-        tagBadgeClass: 'bg-purple-950/60 text-amber-300 border-purple-400/35',
-        chipClass: 'bg-purple-950/55 hover:bg-purple-900/75 text-white border border-purple-400/30',
-        checkColor: 'text-amber-300',
-      },
-      {
-        // Mẫu Thẻ 14 (Cyan-600 to Blue-900)
-        bg: 'linear-gradient(135deg, #0891b2 0%, #1d4ed8 52%, #1e3a8a 100%)',
-        orbClass: 'bg-cyan-300/15 -right-10 -bottom-10 w-44 h-44',
-        icon: <Shield className="lucide shrink-0 w-5 h-5 text-cyan-200" />,
-        titleClass: 'text-white',
-        descClass: 'text-cyan-100/95',
-        subBadgeClass: 'bg-white/15 text-cyan-100 border-white/20',
-        tagBadgeClass: 'bg-black/30 text-cyan-200 border-cyan-400/30',
-        chipClass: 'bg-white/15 hover:bg-white/25 text-white border border-white/15',
-        checkColor: 'text-cyan-200',
-      },
-      {
-        // Mẫu Thẻ 25 / Thẻ 16 (Slate-800 via Teal-900 to Emerald-950)
-        bg: 'linear-gradient(135deg, #065f46 0%, #134e4a 50%, #0f172a 100%)',
-        orbClass: 'bg-emerald-400/15 -right-10 -top-10 w-44 h-44',
-        icon: <Target className="lucide shrink-0 w-5 h-5 text-emerald-300" />,
-        titleClass: 'text-white',
-        descClass: 'text-emerald-100/90',
-        subBadgeClass: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/30',
-        tagBadgeClass: 'bg-black/30 text-emerald-300 border-emerald-500/30',
-        chipClass: 'bg-black/30 hover:bg-black/45 text-emerald-100 border border-emerald-400/25',
-        checkColor: 'text-emerald-400',
-      },
-      {
-        // Mẫu Thẻ 6 (Pink-600 to Purple-800 với chữ Gradient vàng-hồng)
-        bg: 'linear-gradient(135deg, #db2777 0%, #9d174d 48%, #581c87 100%)',
-        orbClass: 'bg-yellow-300/25 -top-8 -right-8 w-40 h-40',
-        icon: <Users className="lucide shrink-0 w-5 h-5 text-yellow-300" />,
-        titleClass: 'gradient-text bg-gradient-to-r from-yellow-200 via-yellow-300 to-pink-200',
-        descClass: 'text-pink-100/95',
-        subBadgeClass: 'bg-white/15 text-pink-100 border-white/20',
-        tagBadgeClass: 'bg-black/30 text-yellow-200 border-yellow-300/30',
-        chipClass: 'bg-black/25 hover:bg-black/40 text-yellow-100 border border-yellow-300/25',
-        checkColor: 'text-yellow-300',
-      },
-    ];
-
-    return (
-      <section
-        id="horoscope-card-2"
-        data-element-name="Card tử vi 2"
-        data-element-type="card"
-        data-main-card="true"
-        data-active-slide={isActive ? 'true' : 'false'}
-        data-floating-surface="main"
-        data-element-page="horoscope"
-        data-element-parent="horoscope-cards-track"
-        onClickCapture={(e) => {
-          if (!isActive) {
-            e.preventDefault();
-            e.stopPropagation();
-            SoundEngine.playTap();
-            scrollToHoroscopeCard(1, true);
-          }
-        }}
-        style={horoscopeMainCardStyle}
-        className={cn(
-          'page-main-card floating-glass-surface floating-surface--main relative z-10 shrink-0 flex flex-col justify-start p-[15px] gap-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] overflow-y-auto overflow-x-hidden no-scrollbar font-play text-left select-none box-border transition-opacity duration-200',
-          isActive ? 'opacity-100' : 'cursor-pointer opacity-45 hover:opacity-80'
-        )}
-      >
-        <div className="w-full flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subcard)] shrink-0 min-w-0 max-w-full">
-          <div className="card-header-sync inline-flex items-center gap-2 text-blue-600 dark:text-cyan-400 min-w-0 flex-1">
-            <WebIcon
-              name="compass"
-              size={16}
-              className="w-[16px] h-[16px] shrink-0 card-title-icon text-blue-600 dark:text-cyan-400"
-              style={{ width: '16px', height: '16px' }}
-            />
-            <h3
-              className="card-title card-title-synced typo-h3 tracking-tight font-play text-blue-600 dark:text-cyan-400 truncate m-0"
-              data-card-title="true"
-            >
-              2. Phong Cách Quản Trị
-            </h3>
-          </div>
-          {renderCardHeaderQuickNav(2)}
-        </div>
-
-        <div
-          id="horoscope-card-2-grid"
-          data-element-name="Lưới nội dung Tử vi main card 2"
-          data-element-parent="horoscope-card-2"
-          data-card-layout={resolveAdaptiveCardLayout(WORK_PERSONALITY_TRAITS.length, false)}
-          data-subcard-count={WORK_PERSONALITY_TRAITS.length}
-          className="w-full max-w-full min-w-0 flex-1 min-h-0 h-full grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-2 gap-[15px] p-0 items-stretch bg-transparent border-0 shadow-none outline-none box-border"
-        >
-          {WORK_PERSONALITY_TRAITS.map((trait, index) => {
-            const tpl = traitTemplates[index % traitTemplates.length];
-            return (
-              <HoroscopeBentoCard
-                key={trait.id}
-                fxMode={currentFx.id}
-                onClick={() => showToast(`${trait.title} • ${trait.subtitle}`)}
-                style={{
-                  background: tpl.bg,
-                  padding: '16px',
-                }}
-                className="flex flex-col justify-between gap-3 w-full h-full min-h-0 min-w-0 text-left cursor-pointer"
-              >
-                <div className={cn('absolute rounded-full blur-3xl pointer-events-none', tpl.orbClass)} />
-
-                <div className="relative z-10 w-full flex flex-col gap-2.5 min-w-0">
-                  <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <span className={cn('text-[11px] font-bold px-2.5 py-0.5 rounded-full border', tpl.subBadgeClass)}>
-                      {trait.subtitle}
-                    </span>
-                    <span className={cn('text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border', tpl.tagBadgeClass)}>
-                      {trait.tag}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2.5 pb-2 border-b border-white/15 min-w-0">
-                    {tpl.icon}
-                    <h4
-                      className={cn(
-                        'text-lg sm:text-xl font-bold font-play tracking-tight break-words leading-snug m-0',
-                        tpl.titleClass
-                      )}
-                      data-subcard-title="true"
-                    >
-                      {trait.title}
-                    </h4>
-                  </div>
-
-                  <p className={cn('text-xs sm:text-sm leading-relaxed text-left break-words m-0', tpl.descClass)}>
-                    {trait.description}
-                  </p>
-                </div>
-
-                <div className="relative z-10 pt-2.5 border-t border-white/15 flex flex-wrap gap-1.5">
-                  {trait.highlights.map((h, hIdx) => (
-                    <span
-                      key={hIdx}
-                      className={cn(
-                        'px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1.5 transition-colors',
-                        tpl.chipClass
-                      )}
-                    >
-                      <CheckCircle className={cn('w-3.5 h-3.5 shrink-0', tpl.checkColor)} />
-                      <span>{h}</span>
-                    </span>
-                  ))}
-                </div>
-              </HoroscopeBentoCard>
-            );
-          })}
-        </div>
-      </section>
-    );
-  };
-
-  // =========================================================================
-  // CARD 3: 3. CHÂN DUNG CÔNG VIỆC · 6 CUNG CỐT LÕI (ÁP DỤNG MẪU THẺ 8, 3, 29, 14, 26, 10)
-  // =========================================================================
-  const renderCard3ChanDungVaTrietLy = () => {
-    const isActive = activeCardIndex === 2;
-    const palaceTemplates = [
-      {
-        // Mẫu Thẻ 8 (Thành Tựu: Blue-600 via Blue-700 to Indigo-900 + Gradient Title)
-        bg: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 50%, #312e81 100%)',
-        icon: <Award className="lucide shrink-0 w-5 h-5 text-yellow-300" />,
-        titleClass: 'gradient-text bg-gradient-to-r from-yellow-200 via-yellow-300 to-pink-200',
-        tagClass: 'bg-white/15 text-yellow-200 border-white/20',
-        descClass: 'text-blue-100/95',
-        starPrimaryClass: 'bg-yellow-400/25 text-yellow-200 border-yellow-300/40',
-        starSecondaryClass: 'bg-white/15 text-white border-white/15',
-        bulletIconColor: 'text-yellow-300',
-      },
-      {
-        // Mẫu Thẻ 3 (Quy Trình AI: Emerald-600 to Teal-900)
-        bg: 'linear-gradient(135deg, #059669 0%, #0f766e 52%, #134e4a 100%)',
-        icon: <Briefcase className="lucide shrink-0 w-5 h-5 text-emerald-200" />,
-        titleClass: 'text-white',
-        tagClass: 'bg-black/35 text-emerald-300 border-emerald-400/30',
-        descClass: 'text-emerald-100/95',
-        starPrimaryClass: 'bg-emerald-400/25 text-emerald-200 border-emerald-300/40',
-        starSecondaryClass: 'bg-black/25 text-emerald-100 border-white/15',
-        bulletIconColor: 'text-emerald-300',
-      },
-      {
-        // Mẫu Thẻ 29 / Thẻ 60 (Studio Platinum / Amber-700 via Orange-800 to Stone-900)
-        bg: 'linear-gradient(135deg, #b45309 0%, #9a3412 52%, #1c1917 100%)',
-        icon: <DollarSign className="lucide shrink-0 w-5 h-5 text-amber-300" />,
-        titleClass: 'text-amber-200',
-        tagClass: 'bg-black/35 text-amber-300 border-amber-400/30',
-        descClass: 'text-amber-100/90',
-        starPrimaryClass: 'bg-amber-400/25 text-amber-200 border-amber-300/40',
-        starSecondaryClass: 'bg-black/25 text-amber-100 border-white/15',
-        bulletIconColor: 'text-amber-300',
-      },
-      {
-        // Mẫu Thẻ 14 / Thẻ 40 (Mạng Lưới Edge: Sky-600 via Blue-700 to Indigo-900)
-        bg: 'linear-gradient(135deg, #0284c7 0%, #1d4ed8 52%, #1e1b4b 100%)',
-        icon: <Globe className="lucide shrink-0 w-5 h-5 text-cyan-200" />,
-        titleClass: 'text-white',
-        tagClass: 'bg-white/15 text-sky-200 border-white/20',
-        descClass: 'text-sky-100/95',
-        starPrimaryClass: 'bg-cyan-400/25 text-cyan-200 border-cyan-300/40',
-        starSecondaryClass: 'bg-white/15 text-white border-white/15',
-        bulletIconColor: 'text-cyan-300',
-      },
-      {
-        // Mẫu Thẻ 26 (Kho Mẫu Prompt: Violet-600 to Fuchsia-800)
-        bg: 'linear-gradient(135deg, #7c3aed 0%, #6b21a8 52%, #701a75 100%)',
-        icon: <Users className="lucide shrink-0 w-5 h-5 text-violet-200" />,
-        titleClass: 'text-white',
-        tagClass: 'bg-white/15 text-fuchsia-200 border-white/20',
-        descClass: 'text-violet-100/95',
-        starPrimaryClass: 'bg-fuchsia-400/25 text-fuchsia-200 border-fuchsia-300/40',
-        starSecondaryClass: 'bg-white/15 text-white border-white/15',
-        bulletIconColor: 'text-fuchsia-300',
-      },
-      {
-        // Mẫu Thẻ 10 / Thẻ 80 (Rose-600 via Pink-700 to Purple-900)
-        bg: 'linear-gradient(135deg, #e11d48 0%, #be185d 52%, #4c1d95 100%)',
-        icon: <Heart className="lucide shrink-0 w-5 h-5 text-rose-200" />,
-        titleClass: 'text-white',
-        tagClass: 'bg-white/15 text-rose-200 border-white/20',
-        descClass: 'text-rose-100/95',
-        starPrimaryClass: 'bg-amber-400/25 text-amber-200 border-amber-300/40',
-        starSecondaryClass: 'bg-black/25 text-rose-100 border-white/15',
-        bulletIconColor: 'text-rose-300',
-      },
-    ];
-
-    return (
-      <section
-        id="horoscope-card-3"
-        data-element-name="Card tử vi 3"
-        data-element-type="card"
-        data-main-card="true"
-        data-active-slide={isActive ? 'true' : 'false'}
-        data-floating-surface="main"
-        data-element-page="horoscope"
-        data-element-parent="horoscope-cards-track"
-        onClickCapture={(e) => {
-          if (!isActive) {
-            e.preventDefault();
-            e.stopPropagation();
-            SoundEngine.playTap();
-            scrollToHoroscopeCard(2, true);
-          }
-        }}
-        style={horoscopeMainCardStyle}
-        className={cn(
-          'page-main-card floating-glass-surface floating-surface--main relative z-10 shrink-0 flex flex-col justify-start p-[15px] gap-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] overflow-y-auto overflow-x-hidden no-scrollbar font-play text-left select-none box-border transition-opacity duration-200',
-          isActive ? 'opacity-100' : 'cursor-pointer opacity-45 hover:opacity-80'
-        )}
-      >
-        <div className="w-full flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subcard)] shrink-0 min-w-0 max-w-full">
-          <div className="card-header-sync inline-flex items-center gap-2 text-emerald-600 dark:text-emerald-400 min-w-0 flex-1">
-            <WebIcon
-              name="award"
-              size={16}
-              className="w-[16px] h-[16px] shrink-0 card-title-icon text-emerald-600 dark:text-emerald-400"
-              style={{ width: '16px', height: '16px' }}
-            />
-            <h3
-              className="card-title card-title-synced typo-h3 tracking-tight font-play text-emerald-600 dark:text-emerald-400 truncate m-0 min-w-0"
-              data-card-title="true"
-            >
-              3. Chân Dung Công Việc · 6 Cung Cốt Lõi
-            </h3>
-          </div>
-          {renderCardHeaderQuickNav(3)}
-        </div>
-
-        <div
-          id="horoscope-card-3-grid"
-          data-element-name="Lưới nội dung Tử vi main card 3"
-          data-element-parent="horoscope-card-3"
-          data-card-layout="responsive-grid"
-          data-subcard-count={SIX_CORE_PALACES.length}
-          className="w-full max-w-full min-w-0 flex-1 min-h-0 h-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2 gap-[15px] p-0 items-stretch bg-transparent border-0 shadow-none outline-none box-border"
-        >
-          {SIX_CORE_PALACES.map((palace, index) => {
-            const tpl = palaceTemplates[index % palaceTemplates.length];
-            return (
-              <HoroscopeBentoCard
-                key={palace.id}
-                fxMode={currentFx.id}
-                onClick={() => showToast(`${palace.name} • ${palace.tag}`)}
-                style={{
-                  background: tpl.bg,
-                  padding: '15px',
-                }}
-                className="flex flex-col justify-between gap-2.5 w-full h-full min-h-0 min-w-0 text-left cursor-pointer"
-              >
-                <div className="relative z-10 w-full flex flex-col gap-2 min-w-0">
-                  <div className="w-full flex items-center justify-between gap-2 pb-2 border-b border-white/15 min-w-0">
-                    <div className="flex items-center gap-2 min-w-0">
-                      {tpl.icon}
-                      <h4
-                        className={cn(
-                          'text-base sm:text-lg font-bold font-play tracking-tight truncate m-0',
-                          tpl.titleClass
-                        )}
-                        data-subcard-title="true"
-                      >
-                        {palace.name}
-                      </h4>
-                    </div>
-                    <span className={cn('text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0', tpl.tagClass)}>
-                      {palace.tag}
-                    </span>
-                  </div>
-
-                  <p className={cn('text-xs leading-relaxed text-left break-words m-0', tpl.descClass)}>
-                    {palace.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 pt-0.5">
-                    {palace.stars.map((star, sIdx) => (
-                      <span
-                        key={sIdx}
-                        className={cn(
-                          'px-2 py-0.5 rounded-md text-[11px] font-bold border',
-                          sIdx === 0 ? tpl.starPrimaryClass : tpl.starSecondaryClass
-                        )}
-                      >
-                        ★ {star}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="relative z-10 space-y-1.5 pt-2 border-t border-white/15">
-                  {palace.bullets.map((b, bIdx) => (
-                    <div key={bIdx} className="flex items-center gap-2 bg-black/20 px-2.5 py-1.5 rounded-lg text-xs font-bold text-white">
-                      <CheckCircle className={cn('w-3.5 h-3.5 shrink-0', tpl.bulletIconColor)} />
-                      <span className="truncate leading-snug">{b}</span>
-                    </div>
-                  ))}
-                </div>
-              </HoroscopeBentoCard>
-            );
-          })}
-        </div>
-      </section>
-    );
-  };
-
-  // =========================================================================
-  // MAIN CARD 4: 6 TRỤ CỘT TRIẾT LÝ LÃNH ĐẠO & HÀNH ĐỘNG (ÁP DỤNG MẪU THẺ 19, 9/73, 10, 16, 5, 22 + THẺ 51)
+  // MAIN CARD 2: 6 TRỤ CỘT TRIẾT LÝ LÃNH ĐẠO & HÀNH ĐỘNG
   // =========================================================================
   const renderCardPillarsTrietLy = () => {
-    const isActive = activeCardIndex === 3;
+    const isActive = activeCardIndex === 1;
     const pillarTemplates = [
       {
         // 01: Mẫu Thẻ 19 (Sky-500 via Blue-600 to Indigo-800)
@@ -1852,8 +835,14 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
         data-element-name="Card chính 6 Trụ Cột Triết Lý Lãnh Đạo & Hành Động"
         data-element-type="card"
         data-main-card="true"
+        data-card-level="1"
+        data-card-type="hero"
+        data-card-surface="glass"
+        data-card-elevation="floating"
+        data-card-interaction="static"
         data-active-slide={isActive ? 'true' : 'false'}
         data-floating-surface="main"
+        data-shell-surface="main"
         data-element-page="horoscope"
         data-element-parent="horoscope-cards-track"
         onClickCapture={(e) => {
@@ -1861,7 +850,7 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
             e.preventDefault();
             e.stopPropagation();
             SoundEngine.playTap();
-            scrollToHoroscopeCard(3, true);
+            scrollToHoroscopeCard(1, true);
           }
         }}
         style={horoscopeMainCardStyle}
@@ -1885,7 +874,7 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
               6 Trụ Cột Triết Lý Lãnh Đạo &amp; Hành Động
             </h3>
           </div>
-          {renderCardHeaderQuickNav(4)}
+          {renderCardHeaderQuickNav(2)}
         </div>
 
         <div
@@ -1954,7 +943,7 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
 
                 <div
                   className={cn(
-                    'relative z-10 pt-2.5 border-t flex items-center justify-between text-[11px] font-bold uppercase tracking-wider',
+                    'relative z-10 pt-2.5 border-t flex items-center justify-between typo-overline font-bold uppercase tracking-wider',
                     tpl.isDarkText ? 'border-gray-950/15 text-gray-950' : 'border-white/15 text-white/80'
                   )}
                 >
@@ -1986,14 +975,14 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
         >
           <div className="absolute -right-10 -bottom-10 w-44 h-44 bg-amber-400/15 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 flex items-start sm:items-center gap-3 min-w-0 flex-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2.5 py-1 rounded-full shrink-0">
+            <span className="typo-badge font-bold uppercase tracking-wider text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2.5 py-1 rounded-full shrink-0">
               Triết Lý Lãnh Đạo
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-xs sm:text-sm font-play font-bold italic text-white leading-snug m-0">
                 “Lãnh đạo bền vững không đến từ uy quyền áp đặt, mà từ tầm nhìn sáng rõ, dữ liệu minh bạch, trái tim thấu cảm và kỷ luật hành động nhất quán mỗi ngày.”
               </p>
-              <span className="text-[11px] font-bold text-amber-300 mt-0.5 block">
+              <span className="typo-caption font-bold text-amber-300 mt-0.5 block">
                 — Triết lý lãnh đạo · Nguyễn Hùng Thái
               </span>
             </div>
@@ -2016,448 +1005,7 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
   };
 
   // =========================================================================
-  // CARD 5: 4. KỸ NĂNG NGŨ HÀNH (ÁP DỤNG MẪU THẺ 14, 34, 63, 32, 60, 81 + THẺ 53)
-  // =========================================================================
-  const renderCard4KyNangNguHanh = () => {
-    const isActive = activeCardIndex === 4;
-    const elementLucideIcons = [
-      <Shield key="kim" className="lucide shrink-0 w-4 h-4" />,
-      <Cpu key="thuy" className="lucide shrink-0 w-4 h-4" />,
-      <Users key="moc" className="lucide shrink-0 w-4 h-4" />,
-      <Heart key="hoa" className="lucide shrink-0 w-4 h-4" />,
-      <Layers key="tho" className="lucide shrink-0 w-4 h-4" />,
-      <Compass key="hop" className="lucide shrink-0 w-4 h-4" />,
-    ];
-
-    return (
-      <section
-        id="horoscope-card-4"
-        data-element-name="Card tử vi 4"
-        data-element-type="card"
-        data-main-card="true"
-        data-active-slide={isActive ? 'true' : 'false'}
-        data-floating-surface="main"
-        data-element-page="horoscope"
-        data-element-parent="horoscope-cards-track"
-        onClickCapture={(e) => {
-          if (!isActive) {
-            e.preventDefault();
-            e.stopPropagation();
-            SoundEngine.playTap();
-            scrollToHoroscopeCard(4, true);
-          }
-        }}
-        style={horoscopeMainCardStyle}
-        className={cn(
-          'page-main-card floating-glass-surface floating-surface--main relative z-10 shrink-0 flex flex-col justify-start p-[15px] gap-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] overflow-y-auto overflow-x-hidden no-scrollbar font-play text-left select-none box-border transition-opacity duration-200',
-          isActive ? 'opacity-100' : 'cursor-pointer opacity-45 hover:opacity-80'
-        )}
-      >
-        <div className="w-full flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subcard)] shrink-0 min-w-0 max-w-full">
-          <div className="card-header-sync inline-flex items-center gap-2 text-cyan-600 dark:text-cyan-400 min-w-0 flex-1">
-            <WebIcon
-              name="layers"
-              size={16}
-              className="w-[16px] h-[16px] shrink-0 card-title-icon text-cyan-600 dark:text-cyan-400"
-              style={{ width: '16px', height: '16px' }}
-            />
-            <h3
-              className="card-title card-title-synced typo-h3 tracking-tight font-play text-cyan-600 dark:text-cyan-400 truncate m-0"
-              data-card-title="true"
-            >
-              4. Kỹ Năng Ngũ Hành
-            </h3>
-          </div>
-          {renderCardHeaderQuickNav(5)}
-        </div>
-
-        <div
-          id="horoscope-card-4-grid"
-          data-element-name="Lưới nội dung Tử vi main card 5"
-          data-element-parent="horoscope-card-4"
-          data-card-layout={resolveAdaptiveCardLayout(FIVE_ELEMENTS_GOVERNANCE.length, false)}
-          data-subcard-count={FIVE_ELEMENTS_GOVERNANCE.length}
-          className="five-elements-grid w-full max-w-full min-w-0 flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2 gap-3 p-0 items-stretch bg-transparent border-0 shadow-none outline-none box-border"
-        >
-          {FIVE_ELEMENTS_GOVERNANCE.map((item, idx) => {
-            const bs = item.bentoStyle;
-            return (
-              <HoroscopeBentoCard
-                key={idx}
-                fxMode={currentFx.id}
-                onClick={() => showToast(`${item.title} (${item.palaceBadge})`)}
-                style={{
-                  background: bs.gradientCss,
-                  padding: '14px',
-                }}
-                className="ngu-hanh-element-card flex flex-col justify-between gap-2 relative overflow-hidden w-full h-full min-h-0 min-w-0 text-left cursor-pointer"
-              >
-                {/* Chữ Hán chìm góc dưới phải */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none select-none absolute -bottom-2 right-2 z-0 flex items-center justify-center opacity-15"
-                  style={{ color: bs.watermarkColor }}
-                >
-                  <span className="text-[48px] font-bold leading-none font-serif">
-                    {item.hanzi}
-                  </span>
-                </div>
-
-                {/* Đầu thẻ & mô tả chính */}
-                <div className="relative z-10 w-full flex flex-col gap-1.5 min-w-0">
-                  <div className="pb-1.5 border-b border-white/15 flex items-center justify-between gap-2 min-w-0">
-                    <div
-                      className="flex items-center gap-1.5 min-w-0 flex-1"
-                      style={{ color: bs.accentText }}
-                    >
-                      {elementLucideIcons[idx % elementLucideIcons.length]}
-                      <h4
-                        className="text-sm sm:text-base tracking-tight font-play font-bold truncate leading-snug m-0"
-                        style={{ color: bs.accentText }}
-                        data-subcard-title="true"
-                        title={item.title}
-                      >
-                        {item.title}
-                      </h4>
-                    </div>
-                    <span
-                      className="text-[10px] px-2 py-0.5 rounded-full border border-white/15 shrink-0 font-bold whitespace-nowrap"
-                      style={{
-                        background: bs.badgeBg,
-                        color: bs.badgeText,
-                      }}
-                    >
-                      {item.palaceBadge}
-                    </span>
-                  </div>
-                  <p className="text-xs text-white/90 leading-snug text-left break-words m-0">
-                    {item.desc}
-                  </p>
-                </div>
-
-                {/* Khối trọng tâm & chân thẻ */}
-                <div className="relative z-10 w-full flex flex-col gap-1.5 mt-auto min-w-0">
-                  <div
-                    style={{
-                      background: bs.focusBoxBg,
-                      borderColor: bs.focusBoxBorder,
-                    }}
-                    className="rounded-xl p-2.5 space-y-0.5 border"
-                  >
-                    <div
-                      className="text-[11px] font-play font-bold leading-tight"
-                      style={{ color: bs.accentText }}
-                    >
-                      {item.boxLabel}
-                    </div>
-                    <div className="text-xs font-bold text-white leading-snug">
-                      {item.boxContent}
-                    </div>
-                  </div>
-
-                  <div className="space-y-1 pt-1.5 border-t border-white/15">
-                    <div className="text-[11px] font-bold text-white/80 truncate">
-                      {item.footer}
-                    </div>
-                    <div
-                      className="h-1.5 w-full rounded-full"
-                      style={{ background: bs.bottomBar }}
-                    />
-                  </div>
-                </div>
-              </HoroscopeBentoCard>
-            );
-          })}
-        </div>
-
-        {/* Câu nói hay bên dưới 4. Kỹ Năng Ngũ Hành -> Mẫu Thẻ 53 (Góc Suy Ngẫm: Cyan-800 to Slate-900) */}
-        <HoroscopeBentoCard
-          as="div"
-          id="horoscope-card-4-quote"
-          fxMode={currentFx.id}
-          disableTilt
-          style={{
-            background: 'linear-gradient(135deg, #155e75 0%, #0f172a 100%)',
-            padding: '12px 16px',
-          }}
-          className="shrink-0 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 box-border"
-        >
-          <div className="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
-            <Feather className="lucide w-5 h-5 text-cyan-300 shrink-0" />
-            <div className="min-w-0 flex-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-              <p className="text-xs sm:text-sm font-play font-bold italic text-white leading-snug m-0">
-                “Kim giữ chuẩn mực, Thủy khai hiệu suất, Mộc nuôi nội lực, Hỏa thắp trải nghiệm, Thổ dựng nền sâu — khi ngũ hành tương sinh, tổ chức tự khắc vận hành bền vững.”
-              </p>
-              <span className="text-xs font-bold text-cyan-300 shrink-0 whitespace-nowrap">
-                — Ngũ Hành Quản Trị · Hải Trung Kim 1984
-              </span>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() =>
-              copySnippet(
-                '“Kim giữ chuẩn mực, Thủy khai hiệu suất, Mộc nuôi nội lực, Hỏa thắp trải nghiệm, Thổ dựng nền sâu — khi ngũ hành tương sinh, tổ chức tự khắc vận hành bền vững.” — Ngũ Hành Quản Trị · Hải Trung Kim 1984'
-              )
-            }
-            className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-cyan-200 transition-colors cursor-pointer shrink-0 self-end sm:self-center"
-            title="Sao chép câu nói"
-          >
-            <Copy className="w-3.5 h-3.5" />
-          </button>
-        </HoroscopeBentoCard>
-      </section>
-    );
-  };
-
-  // =========================================================================
-  // CARD 6: 5. KIỂM TRA TƯƠNG HỢP CÔNG VIỆC (ÁP DỤNG MẪU THẺ 2/73 + THẺ 75/80)
-  // =========================================================================
-  const renderCard5KiemTraCongViec = () => {
-    const isActive = activeCardIndex === 5;
-    const signInfo = currentCanChiResult.sign;
-    const toneBadgeClass =
-      signInfo.tone === 'positive'
-        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
-        : signInfo.tone === 'caution'
-          ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
-          : 'bg-sky-500/20 text-sky-300 border-sky-400/40';
-
-    return (
-      <section
-        id="horoscope-card-5"
-        data-element-name="Card tử vi 5"
-        data-element-type="card"
-        data-main-card="true"
-        data-active-slide={isActive ? 'true' : 'false'}
-        data-floating-surface="main"
-        data-element-page="horoscope"
-        data-element-parent="horoscope-cards-track"
-        onClickCapture={(e) => {
-          if (!isActive) {
-            e.preventDefault();
-            e.stopPropagation();
-            SoundEngine.playTap();
-            scrollToHoroscopeCard(5, true);
-          }
-        }}
-        style={horoscopeMainCardStyle}
-        className={cn(
-          'page-main-card floating-glass-surface floating-surface--main relative z-10 shrink-0 flex flex-col justify-start p-[15px] gap-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] overflow-y-auto overflow-x-hidden no-scrollbar font-play text-left select-none box-border transition-opacity duration-200',
-          isActive ? 'opacity-100' : 'cursor-pointer opacity-45 hover:opacity-80'
-        )}
-      >
-        <div className="w-full flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subcard)] shrink-0">
-          <div className="card-header-sync inline-flex items-center gap-2 text-purple-600 dark:text-purple-400 min-w-0">
-            <WebIcon
-              name="handshake"
-              size={16}
-              className="w-[16px] h-[16px] shrink-0 card-title-icon text-purple-600 dark:text-purple-400"
-              style={{ width: '16px', height: '16px' }}
-            />
-            <h3
-              className="card-title card-title-synced typo-h3 tracking-tight font-play text-purple-600 dark:text-purple-400 truncate m-0"
-              data-card-title="true"
-            >
-              5. Kiểm Tra Tương Hợp Công Việc
-            </h3>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0 max-w-full min-w-0">
-            {renderCardHeaderQuickNav(6)}
-          </div>
-        </div>
-
-        <div
-          id="horoscope-card-5-grid"
-          data-element-name="Lưới nội dung Tử vi main card 6"
-          data-element-parent="horoscope-card-5"
-          data-card-layout={resolveAdaptiveCardLayout(2, false)}
-          data-subcard-count={2}
-          className="w-full max-w-full min-w-0 flex-1 min-h-0 h-full grid grid-cols-1 md:grid-cols-2 md:grid-rows-1 items-stretch content-stretch gap-[15px] p-0 bg-transparent border-0 shadow-none outline-none box-border"
-        >
-          {/* TRA CỨU 12 CON GIÁP - CỘT TRÁI (Mẫu Thẻ 2 / Thẻ 73: Slate-900 via Gray-800 to Indigo-950) */}
-          <HoroscopeBentoCard
-            fxMode={currentFx.id}
-            disableTilt
-            style={{
-              background: 'linear-gradient(135deg, #0f172a 0%, #1f2937 50%, #1e1b4b 100%)',
-              padding: '16px',
-            }}
-            className="h-full min-h-0 flex flex-col justify-between gap-4 min-w-0 overflow-y-auto overflow-x-hidden no-scrollbar text-left"
-          >
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 min-w-0 pb-2.5 border-b border-white/15">
-                <Calendar className="lucide w-5 h-5 text-purple-400 shrink-0" />
-                <h4
-                  className="text-lg sm:text-xl font-play font-bold text-white tracking-tight break-words leading-snug m-0"
-                  data-subcard-title="true"
-                >
-                  Tra Cứu Tuổi Làm Việc Chung
-                </h4>
-              </div>
-
-              {/* Input Tra Cứu chuẩn Bento Studio Thẻ 18 / Thẻ 81 */}
-              <div className="relative flex items-center gap-2 pt-1">
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  value={searchYearInput}
-                  onChange={(e) => setSearchYearInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') handleYearSearch();
-                  }}
-                  placeholder="Nhập năm sinh (VD: 1992)"
-                  className="flex-1 bg-black/35 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white placeholder-gray-400 focus:outline-none focus:border-purple-400"
-                />
-                <button
-                  id="horoscope-lookup-search-btn"
-                  type="button"
-                  onClick={handleYearSearch}
-                  className="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-md"
-                >
-                  <Search className="w-3.5 h-3.5" />
-                  <span>Tra Cứu</span>
-                </button>
-              </div>
-
-              <div className="space-y-2 pt-1">
-                <div className="text-xs font-play font-bold text-gray-300">
-                  Hoặc chọn nhanh 12 Con Giáp:
-                </div>
-                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
-                  {ZODIAC_SIGNS.map((z) => {
-                    const isSel = signInfo.key === z.key;
-                    return (
-                      <button
-                        key={z.key}
-                        type="button"
-                        aria-pressed={isSel}
-                        onClick={() => handleSelectZodiac(z.key)}
-                        className={cn(
-                          'p-2.5 rounded-xl border flex flex-col items-center justify-center gap-1 transition-all duration-200 cursor-pointer group',
-                          isSel
-                            ? 'bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 text-gray-950 border-amber-300 shadow-lg scale-[1.04]'
-                            : 'bg-gray-700/50 hover:bg-purple-600/30 hover:border-purple-400/50 border-white/10 text-white'
-                        )}
-                      >
-                        <span className="text-xl leading-none group-hover:scale-110 transition-transform">
-                          {z.icon}
-                        </span>
-                        <span className="text-xs font-bold">{z.name}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-2.5 border-t border-white/10 text-xs text-gray-300 text-center">
-              Nhập năm sinh bất kỳ hoặc chọn 1 trong 12 con giáp để đối chiếu Can Chi, Ngũ Hành và mức độ hòa hợp công việc với Giáp Tý 1984.
-            </div>
-          </HoroscopeBentoCard>
-
-          {/* CỘT PHẢI: KẾT QUẢ ĐỐI CHIẾU (Mẫu Thẻ 75 / Thẻ 80: Violet-900 via Indigo-950 to Slate-900) */}
-          <HoroscopeBentoCard
-            id="horoscope-match-result-card"
-            data-element-name="Thẻ Kết Quả Đối Chiếu Với Giáp Tý 1984"
-            fxMode={currentFx.id}
-            disableTilt
-            style={{
-              background: 'linear-gradient(135deg, #4c1d95 0%, #1e1b4b 52%, #0f172a 100%)',
-              padding: '16px',
-            }}
-            className="h-full min-h-0 flex flex-col justify-between gap-3 min-w-0 overflow-y-auto overflow-x-hidden no-scrollbar text-left"
-          >
-            <div className="flex-1 min-h-0 flex flex-col justify-between gap-3">
-              <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/15">
-                <div className="flex items-center gap-2 min-w-0">
-                  <Award className="lucide w-5 h-5 text-amber-300 shrink-0" />
-                  <h4
-                    className="text-lg sm:text-xl font-play font-bold tracking-tight text-white break-words leading-snug m-0"
-                    data-subcard-title="true"
-                  >
-                    Kết Quả Đối Chiếu Với Giáp Tý 1984
-                  </h4>
-                </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    copySnippet(
-                      `Tuổi ${signInfo.name} (${activeLookupYear} • ${currentCanChiResult.canChi} • Mệnh ${currentCanChiResult.element}): ${signInfo.detail}`
-                    )
-                  }
-                  className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-purple-200 cursor-pointer shrink-0"
-                  title="Sao chép kết quả đối chiếu"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                </button>
-              </div>
-
-              {/* Thông tin Con Giáp Được Chọn */}
-              <div className="flex flex-col gap-2">
-                <h5 className="text-base sm:text-lg font-play font-bold text-amber-300 break-words leading-snug m-0">
-                  Tuổi {signInfo.name} ({activeLookupYear} • {currentCanChiResult.canChi} • Mệnh {currentCanChiResult.element})
-                </h5>
-                <div className="flex flex-wrap gap-1.5">
-                  <span className={cn('px-2.5 py-0.5 rounded-full text-xs font-bold border', toneBadgeClass)}>
-                    {signInfo.type}
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-200 border border-purple-400/35">
-                    {currentCanChiResult.elementRelation}
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-400/35">
-                    Vai trò: {signInfo.role}
-                  </span>
-                </div>
-              </div>
-
-              <p className="text-xs sm:text-sm text-purple-100/95 leading-relaxed text-left break-words m-0">
-                {signInfo.detail}
-              </p>
-
-              {/* Grid 2 Khối: Điểm mạnh & Điểm nghẽn */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 items-stretch gap-3">
-                <div className="bg-emerald-500/15 border border-emerald-400/35 rounded-xl p-3 space-y-1">
-                  <h5 className="text-xs font-play font-bold text-emerald-300 flex items-center gap-1.5 m-0">
-                    <CheckCircle className="w-3.5 h-3.5 shrink-0" />
-                    <span>Điểm mạnh kết hợp</span>
-                  </h5>
-                  <p className="text-xs text-white/90 leading-relaxed m-0">
-                    {signInfo.strength}
-                  </p>
-                </div>
-
-                <div className="bg-amber-500/15 border border-amber-400/35 rounded-xl p-3 space-y-1">
-                  <h5 className="text-xs font-play font-bold text-amber-300 flex items-center gap-1.5 m-0">
-                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                    <span>Điểm nghẽn chú ý</span>
-                  </h5>
-                  <p className="text-xs text-white/90 leading-relaxed m-0">
-                    {signInfo.caution}
-                  </p>
-                </div>
-              </div>
-
-              {/* Gợi ý điều phối */}
-              <div className="bg-black/30 border border-purple-400/30 rounded-xl p-3 space-y-1">
-                <h5 className="text-xs font-play font-bold text-purple-300 flex items-center gap-1.5 m-0">
-                  <Compass className="w-3.5 h-3.5 shrink-0" />
-                  <span>Gợi ý điều phối</span>
-                </h5>
-                <p className="text-xs text-white/90 leading-relaxed m-0">
-                  {signInfo.advice}
-                </p>
-              </div>
-            </div>
-          </HoroscopeBentoCard>
-        </div>
-      </section>
-    );
-  };
-
-  // =========================================================================
-  // CARD 1: 1. HỒ SƠ NGUYỄN HÙNG THÁI + BANNER + 6. LUẬN GIẢI LÁ SỐ TỬ VI
+  // CARD 1: BANNER + SÁCH TỬ VI TRONG CÔNG VIỆC (FULL DƯỚI BANNER)
   // =========================================================================
   const renderCard1HoSoVaLuanGiaiMainCard = () => {
     const isActive = activeCardIndex === 0;
@@ -2468,8 +1016,14 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
         data-element-name="Thẻ main chính tử vi 1"
         data-element-type="card"
         data-main-card="true"
+        data-card-level="1"
+        data-card-type="hero"
+        data-card-surface="glass"
+        data-card-elevation="floating"
+        data-card-interaction="static"
         data-active-slide={isActive ? 'true' : 'false'}
         data-floating-surface="main"
+        data-shell-surface="main"
         data-element-page="horoscope"
         data-element-parent="horoscope-cards-track"
         onClickCapture={(e) => {
@@ -2482,25 +1036,22 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
         }}
         style={horoscopeMainCardStyle}
         className={cn(
-          'page-main-card floating-glass-surface floating-surface--main relative z-10 shrink-0 flex flex-col justify-start p-[15px] gap-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] overflow-y-auto overflow-x-hidden no-scrollbar font-play text-left select-none box-border transition-opacity duration-200',
+          'page-main-card floating-glass-surface floating-surface--main relative z-10 shrink-0 flex flex-col justify-start p-[15px] gap-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] overflow-hidden no-scrollbar font-play text-left select-none box-border transition-opacity duration-200',
           isActive ? 'opacity-100' : 'cursor-pointer opacity-45 hover:opacity-80'
         )}
       >
         {renderHeroBanner()}
 
-        {/* BỐ CỤC 70% CARD TỬ VI 6 & 30% HỒ SƠ NGUYỄN HÙNG THÁI (CHIỀU CAO FULL) */}
+        {/* SÁCH TỬ VI NẰM GỌN TRONG KHÔNG GIAN THẺ CHÍNH Ở MỌI KÍCH THƯỚC */}
         <div
-          ref={row1HorizontalRef}
           id="horoscope-row-1-horizontal"
-          data-card-layout={resolveAdaptiveCardLayout(isTuViExpanded ? 1 : 2, true)}
-          data-subcard-count={isTuViExpanded ? 1 : 2}
+          data-card-layout="bento"
+          data-subcard-count={1}
           data-book-expanded={isTuViExpanded ? 'true' : 'false'}
-          className="relative z-10 w-full max-w-full min-w-0 flex-1 min-h-0 grid grid-cols-1 md:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] md:grid-rows-[minmax(0,1fr)] gap-[15px] p-0 items-stretch bg-transparent box-border"
-          style={{ gap: '15px', rowGap: '15px', columnGap: '15px', padding: '0px', background: 'transparent', width: '100%', height: '100%', flex: '1 1 0%' }}
+          className="relative z-10 w-full max-w-full min-w-0 flex-1 min-h-0 h-full grid grid-cols-1 grid-rows-[minmax(0,1fr)] gap-[15px] p-0 items-stretch bg-transparent box-border overflow-hidden"
+          style={{ gap: '15px', padding: '0px', background: 'transparent', width: '100%', height: '100%', minHeight: 0, maxHeight: '100%', flex: '1 1 0%' }}
         >
-          {/* Vị trí 1: Thẻ 6. Luận giải lá số tử vi (70% chiều ngang, full chiều cao, padding 5px) */}
           <HoroscopeBentoCard
-            cardRef={card6Ref}
             id="horoscope-card-6"
             data-element-name="Card tử vi 6"
             data-element-type="card"
@@ -2515,49 +1066,13 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
               padding: '5px',
               gap: '0px',
               height: '100%',
-              minHeight: '100%',
-              ...(isTuViExpanded
-                ? {
-                    minHeight: `${Math.max(combinedExpandedHeight, 540)}px`,
-                  }
-                : {}),
+              minHeight: 0,
+              maxHeight: '100%',
             }}
-            className={cn(
-              'w-full h-full min-h-0 min-w-0 flex flex-col justify-between gap-0 p-[5px] overflow-hidden box-border text-left',
-              isTuViExpanded ? 'h-full col-span-full' : ''
-            )}
+            className="w-full h-full min-h-0 max-h-full min-w-0 col-span-full flex flex-col justify-between gap-0 p-[5px] overflow-hidden box-border text-left"
           >
             {renderCard6LuanGiaiContent()}
           </HoroscopeBentoCard>
-
-          {/* Vị trí 2: Thẻ Hồ sơ Nguyễn Hùng Thái (30% chiều ngang, Mẫu Thẻ 12: Slate-800 to Slate-900) */}
-          {!isTuViExpanded && (
-            <HoroscopeBentoCard
-              cardRef={profileCardRef}
-              id="horoscope-card-profile"
-              data-element-name="Thẻ Hồ sơ Nguyễn Hùng Thái"
-              data-element-type="card"
-              data-section-card="true"
-              data-element-page="horoscope"
-              data-element-parent="horoscope-card-1"
-              fxMode={currentFx.id}
-              disableTilt
-              style={{
-                background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)',
-                padding: '15px',
-                height: '100%',
-                minHeight: '100%',
-                containerType: 'inline-size',
-                containerName: 'horoscope-profile-card',
-              }}
-              className="w-full h-full min-h-0 min-w-0 flex flex-col justify-between gap-[12px] p-[15px] overflow-hidden box-border text-left relative"
-            >
-              <div className="absolute -right-12 -top-12 w-48 h-48 bg-purple-500/20 rounded-full blur-3xl pointer-events-none" />
-              <div className="relative z-10 w-full h-full min-h-0 flex flex-col justify-between gap-[12px]">
-                {renderCard1HoSoTuViContent()}
-              </div>
-            </HoroscopeBentoCard>
-          )}
         </div>
       </section>
     );
@@ -2712,28 +1227,6 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
           transform: scale(1.14) rotate(-5deg);
         }
 
-        /* Hiệu ứng gợn sóng (Ripple) khi nhấn vào thẻ */
-        .horoscope-card-ripple {
-          position: absolute;
-          border-radius: 9999px;
-          pointer-events: none;
-          z-index: 25;
-          background: radial-gradient(circle, rgba(255, 255, 255, 0.34) 0%, rgba(168, 85, 247, 0.16) 55%, transparent 75%);
-          transform: translate(-50%, -50%) scale(0);
-          animation: horoscopeCardRippleAnim 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        @keyframes horoscopeCardRippleAnim {
-          0% {
-            transform: translate(-50%, -50%) scale(0);
-            opacity: 0.9;
-          }
-          100% {
-            transform: translate(-50%, -50%) scale(1);
-            opacity: 0;
-          }
-        }
-
         .bento-studio-border {
           border: 1px solid rgba(255, 255, 255, 0.12) !important;
         }
@@ -2809,11 +1302,7 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
           className="page-cards-track flex flex-row flex-nowrap items-stretch gap-[10px] h-full box-border"
         >
           {renderCard1HoSoVaLuanGiaiMainCard()}
-          {renderCard2PhongCachQuanTri()}
-          {renderCard3ChanDungVaTrietLy()}
           {renderCardPillarsTrietLy()}
-          {renderCard4KyNangNguHanh()}
-          {renderCard5KiemTraCongViec()}
         </div>
       </div>
 
@@ -2852,4 +1341,4 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
       )}
     </div>
   );
-};
+});

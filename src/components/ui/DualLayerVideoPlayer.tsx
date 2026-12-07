@@ -5,6 +5,8 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { useToast } from '@/components/ui/Toast';
 import { useLanguage } from '@/context/LanguageContext';
+import { useTheme } from '@/hooks/useTheme';
+import { resolveTheme } from '@/config/ui/themeResolver';
 import { cn } from '@/lib/utils';
 
 interface MagSpring1D {
@@ -75,6 +77,9 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
 }) => {
   const { showToast } = useToast();
   const { language } = useLanguage();
+  const { cardStyle } = useTheme();
+  const resolvedTheme = resolveTheme(cardStyle);
+  const { circleStage } = resolvedTheme.componentPresets;
   const isEn = language === 'en';
   const video1Ref = useRef<HTMLVideoElement | null>(null);
   const video2Ref = useRef<HTMLVideoElement | null>(null);
@@ -341,7 +346,15 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
       }
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      const v1 = video1Ref.current;
+      const v2 = video2Ref.current;
+      try {
+        if (v1 && !v1.paused) v1.pause();
+        if (v2 && !v2.paused) v2.pause();
+      } catch {}
+    };
   }, [autoPlayVideo1, tryStartVideo1, tryStartVideo2]);
 
   const handleVideo1Error = useCallback(() => {
@@ -459,7 +472,14 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
 
   // DesignBookmark Magnetic Button physics for Home Play Button (#home-hero-video-play-btn)
   useEffect(() => {
-    if (!isHomeCircle) return;
+    if (!isHomeCircle || typeof window === 'undefined') return;
+    const prefersReducedMotion =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const isCoarsePointer = window.matchMedia
+      ? !window.matchMedia('(pointer: fine)').matches
+      : false;
+    if (prefersReducedMotion || isCoarsePointer) return;
+
     const field = rootRef.current;
     const mag = magBtnRef.current;
     const lbl = magLblRef.current;
@@ -483,12 +503,34 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
     let isPressed = false;
     let rafId: number | null = null;
     let lastNow = performance.now();
+    let cx = mag.offsetLeft + mag.offsetWidth / 2;
+    let cy = mag.offsetTop + mag.offsetHeight / 2;
+
+    const updateRestingCenter = () => {
+      cx = mag.offsetLeft + mag.offsetWidth / 2;
+      cy = mag.offsetTop + mag.offsetHeight / 2;
+    };
+
+    const scheduleLoop = () => {
+      if (rafId !== null) return;
+      if (document.hidden || !isInViewportRef.current) return;
+      lastNow = performance.now();
+      rafId = requestAnimationFrame(loop);
+    };
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
 
     const onPointerMove = (e: PointerEvent) => {
       const r = field.getBoundingClientRect();
       px = e.clientX - r.left;
       py = e.clientY - r.top;
       last = clock;
+      scheduleLoop();
     };
     const onPointerLeave = () => {
       px = null;
@@ -497,31 +539,56 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
     const onPointerDown = () => {
       isPressed = true;
       sc.t = 0.94;
+      scheduleLoop();
     };
     const onPointerUp = () => {
       isPressed = false;
       sc.t = 1;
       sc.v = 3;
+      scheduleLoop();
     };
+    const onVisibility = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        scheduleLoop();
+      }
+    };
+
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateRestingCenter) : null;
+    ro?.observe(field);
+    ro?.observe(mag);
+
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              const visible = entries.some((entry) => entry.isIntersecting);
+              if (visible) {
+                scheduleLoop();
+              } else {
+                stopLoop();
+              }
+            },
+            { threshold: 0.01 }
+          )
+        : null;
+    io?.observe(field);
 
     field.addEventListener('pointermove', onPointerMove, { passive: true });
     field.addEventListener('pointerleave', onPointerLeave, { passive: true });
     mag.addEventListener('pointerdown', onPointerDown, { passive: true });
     mag.addEventListener('pointerup', onPointerUp, { passive: true });
     mag.addEventListener('pointercancel', onPointerUp, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
 
     const loop = (now: number) => {
-      if (!isInViewportRef.current) {
-        lastNow = now;
-        rafId = requestAnimationFrame(loop);
+      rafId = null;
+      if (document.hidden || !isInViewportRef.current) {
         return;
       }
       const dt = Math.min((now - lastNow) / 1000, 1 / 30);
       lastNow = now;
-
-      // Resting center of #home-hero-video-play-btn relative to field
-      const cx = mag.offsetLeft + mag.offsetWidth / 2;
-      const cy = mag.offsetTop + mag.offsetHeight / 2;
 
       const sub = 4;
       const subDt = dt / sub;
@@ -579,14 +646,17 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
       rafId = requestAnimationFrame(loop);
     };
 
-    rafId = requestAnimationFrame(loop);
+    scheduleLoop();
     return () => {
-      if (rafId !== null) cancelAnimationFrame(rafId);
+      stopLoop();
+      ro?.disconnect();
+      io?.disconnect();
       field.removeEventListener('pointermove', onPointerMove);
       field.removeEventListener('pointerleave', onPointerLeave);
       mag.removeEventListener('pointerdown', onPointerDown);
       mag.removeEventListener('pointerup', onPointerUp);
       mag.removeEventListener('pointercancel', onPointerUp);
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [isHomeCircle]);
 
@@ -803,109 +873,107 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
         )}
       </div>
 
-      {/* Bottom Rim Video Play ("Nghe giới thiệu" capsule formatted to active theme + DesignBookmark Magnetic Button) & Sound Toggle */}
+      {/* Bottom Rim Circular Video Play ("Nghe giới thiệu" circular button formatted to active theme + DesignBookmark Magnetic Button) */}
       {capsuleVariant === 'home' ? (
         <>
-          <div
-            ref={magBtnRef as unknown as React.RefObject<HTMLDivElement>}
+          {isPlayingIntro && (
+            <button
+              id="home-hero-video-mute-btn"
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleVideoMute();
+              }}
+              style={{
+                borderRadius: '50%',
+                background: circleStage.videoCapsuleBg,
+                color: circleStage.videoCapsuleText,
+                border: circleStage.videoCapsuleBorder,
+                boxShadow: circleStage.videoCapsuleShadow,
+              }}
+              className={cn(
+                'video-play-btn__sound absolute z-30 bottom-[3%] right-[68px] sm:bottom-[4%] sm:right-[78px] w-9 h-9 sm:w-10 sm:h-10 aspect-square p-0 !rounded-full rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 pointer-events-auto select-none',
+                isAudioOn ? 'text-current' : 'is-muted text-current opacity-90'
+              )}
+              title={isAudioOn ? (isEn ? 'Mute video' : 'Tắt âm thanh video') : (isEn ? 'Unmute video' : 'Bật âm thanh video')}
+              aria-label={isAudioOn ? (isEn ? 'Mute video' : 'Tắt âm thanh video') : (isEn ? 'Unmute video' : 'Bật âm thanh video')}
+              aria-pressed={isAudioOn}
+            >
+              {isAudioOn ? (
+                <WebIcon name="volume-2" className="w-4 h-4 text-current shrink-0" />
+              ) : (
+                <WebIcon name="volume-x" className="w-4 h-4 text-current shrink-0" />
+              )}
+            </button>
+          )}
+
+          <button
+            ref={magBtnRef}
             id="home-hero-video-play-btn"
-            role="group"
-            aria-label={isEn ? 'Intro video & audio controls' : 'Điều khiển âm thanh & nghe giới thiệu'}
+            type="button"
             onPointerEnter={warmUpVideo2}
             onFocus={warmUpVideo2}
-            style={{ borderRadius: '999px' }}
+            onClick={(e) => {
+              e.stopPropagation();
+              if (isPlayingIntro) {
+                handleCancelIntro();
+              } else {
+                handlePlayIntro();
+              }
+            }}
+            title={
+              isPlayingIntro
+                ? isEn
+                  ? 'Stop Intro'
+                  : 'Dừng giới thiệu'
+                : isEn
+                  ? 'Listen Intro'
+                  : 'Nghe giới thiệu'
+            }
+            aria-label={
+              isPlayingIntro
+                ? isEn
+                  ? 'Stop Intro'
+                  : 'Dừng giới thiệu'
+                : isEn
+                  ? 'Listen Intro'
+                  : 'Nghe giới thiệu'
+            }
+            aria-pressed={isPlayingIntro}
+            style={{
+              borderRadius: '50%',
+              background: circleStage.videoCapsuleBg,
+              color: circleStage.videoCapsuleText,
+              border: circleStage.videoCapsuleBorder,
+              boxShadow: circleStage.videoCapsuleShadow,
+            }}
             className={cn(
-              'video-play-btn video-play-btn--home db-magnetic-play-btn bottom-[3%] right-[1%] sm:bottom-[4%] sm:right-[2%]',
+              'video-play-btn video-play-btn--home db-magnetic-play-btn bottom-[3%] right-[2%] sm:bottom-[4%] sm:right-[3%]',
               isPlayingIntro ? 'is-playing' : '',
-              'absolute z-30 min-h-[40px] sm:min-h-[46px] pl-1.5 pr-3.5 sm:pl-2 sm:pr-4.5 py-1.5 sm:py-2 !rounded-[999px] rounded-[999px] inline-flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap font-play font-bold typo-button tracking-wide pointer-events-auto select-none'
+              'absolute z-30 w-[52px] h-[52px] sm:w-[58px] sm:h-[58px] aspect-square p-0 !rounded-full rounded-full inline-flex items-center justify-center font-play font-bold pointer-events-auto select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400'
             )}
           >
             <span
               ref={magLblRef}
-              className="db-mag-lbl inline-flex items-center justify-center gap-1.5 sm:gap-2 will-change-transform whitespace-nowrap"
+              className="db-mag-lbl inline-flex items-center justify-center will-change-transform"
             >
-              {/* Nút Âm thanh gộp chung bên trái trong cùng viên thuốc Nghe giới thiệu */}
-              <button
-                id="home-hero-video-mute-btn"
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  toggleVideoMute();
-                }}
-                style={{ borderRadius: '9999px' }}
-                className={cn(
-                  'video-play-btn__sound w-7 h-7 sm:w-8 sm:h-8 aspect-square p-0 !rounded-full rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0 border border-current/20 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400',
-                  isAudioOn ? 'text-current bg-white/15' : 'is-muted text-current bg-black/15 opacity-85'
-                )}
-                title={isAudioOn ? (isEn ? 'Mute video' : 'Tắt âm thanh video') : (isEn ? 'Unmute video' : 'Bật âm thanh video')}
-                aria-label={isAudioOn ? (isEn ? 'Mute video' : 'Tắt âm thanh video') : (isEn ? 'Unmute video' : 'Bật âm thanh video')}
-                aria-pressed={isAudioOn}
-              >
-                {isAudioOn ? (
-                  <WebIcon name="volume-2" className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-current shrink-0" />
-                ) : (
-                  <WebIcon name="volume-x" className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-current shrink-0" />
-                )}
-              </button>
-
-              <span aria-hidden="true" className="w-[1px] h-4 sm:h-4.5 bg-current/25 shrink-0" />
-
-              {/* Nút Phát / Dừng giới thiệu */}
-              <button
-                id="home-hero-video-intro-action-btn"
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (isPlayingIntro) {
-                    handleCancelIntro();
-                  } else {
-                    handlePlayIntro();
-                  }
-                }}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-transparent border-0 p-0 text-current cursor-pointer focus-visible:outline-none"
-                title={
-                  isPlayingIntro
-                    ? isEn
-                      ? 'Click to stop intro video'
-                      : 'Bấm để dừng video giới thiệu'
-                    : isEn
-                      ? 'Click to listen to intro'
-                      : 'Bấm để nghe giới thiệu'
-                }
-                aria-label={
-                  isPlayingIntro
-                    ? isEn
-                      ? 'Stop Intro'
-                      : 'Dừng giới thiệu'
-                    : isEn
-                      ? 'Listen Intro'
-                      : 'Nghe giới thiệu'
-                }
-                aria-pressed={isPlayingIntro}
-              >
-                {isPlayingIntro ? (
-                  <WebIcon name="cancel" className="w-4 h-4 sm:w-[18px] sm:h-[18px] stroke-[2.6] text-current shrink-0" />
-                ) : (
-                  <WebIcon name="play" className="w-4 h-4 sm:w-[18px] sm:h-[18px] fill-current text-current translate-x-[0.5px] shrink-0" />
-                )}
-                <span className="typo-button font-play font-bold text-current whitespace-nowrap leading-none">
-                  {isPlayingIntro
-                    ? isEn
-                      ? 'Stop Intro'
-                      : 'Dừng giới thiệu'
-                    : isEn
-                      ? 'Listen Intro'
-                      : 'Nghe giới thiệu'}
-                </span>
-              </button>
+              {isPlayingIntro ? (
+                <WebIcon name="cancel" className="w-5 h-5 sm:w-[22px] sm:h-[22px] stroke-[2.6] text-current shrink-0" />
+              ) : (
+                <WebIcon name="play" className="w-5 h-5 sm:w-[22px] sm:h-[22px] fill-current text-current translate-x-[1.5px] shrink-0" />
+              )}
             </span>
-          </div>
+          </button>
 
           {/* DesignBookmark Magnetic Button ghost cursor dot when idle */}
           <span
             ref={magCurRef}
             aria-hidden="true"
-            className="db-mag-cur absolute left-0 top-0 z-30 w-3 h-3 -ml-1.5 -mt-1.5 rounded-full bg-sky-300/90 shadow-[0_0_10px_rgba(56,189,248,0.85)] opacity-0 pointer-events-none will-change-[transform,opacity]"
+            style={{
+              backgroundColor: circleStage.magneticCursorColor,
+              boxShadow: circleStage.magneticCursorGlow,
+            }}
+            className="db-mag-cur absolute left-0 top-0 z-30 w-3 h-3 -ml-1.5 -mt-1.5 rounded-full opacity-0 pointer-events-none will-change-[transform,opacity]"
           />
         </>
       ) : (

@@ -58,7 +58,7 @@
   outline-offset: 2px !important;
 }
 
-/* Pointer-Reactive Surface Reveal Layer (contained within button radius) */
+/* Đã tắt hiệu ứng lóe sáng khi rê chuột trên nút */
 :where(
   button,
   a[role="button"],
@@ -71,31 +71,10 @@
   .sys-bento-action-btn,
   [data-element-type="button"]
 ):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([disabled])::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  z-index: 0;
-  transition: opacity var(--motion-normal, 220ms) ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  :where(
-    button,
-    a[role="button"],
-    .nav-pill,
-    .banner-control-pill,
-    .theme-capsule-btn,
-    .radial-contact-pill,
-    .education-skill-chip,
-    .edu-bento-action-btn,
-    .sys-bento-action-btn,
-    [data-element-type="button"]
-  ):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([disabled]):hover::before {
-    opacity: 1;
-  }
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 /* Click Pulse Animation Layer for Theme-Specific Tap Shockwaves */
@@ -144,53 +123,14 @@
   .education-skill-chip,
   .radial-contact-pill
 ):not([disabled])::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  z-index: 1;
-  transform: translate3d(-115%, 0, 0) skewX(-18deg);
-  transition:
-    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 220ms ease;
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  html:is(
-    [data-card-style="liquid-glass"],
-    [data-card-style="dark-liquid-glass"],
-    [data-card-style="iridescent-liquid-glass"],
-    [data-card-style="dark-iridescent-liquid-glass"],
-    [data-card-style="glassmorphism"],
-    [data-card-style="light-glassmorphism"],
-    [data-card-style="deep-ocean"],
-    [data-card-style="light-deep-ocean"],
-    [data-card-style="cowhide-leather"],
-    [data-card-style="dark-cowhide-leather"],
-    [data-card-style="light-cowhide-leather"],
-    [data-card-style="walnut-wood"],
-    [data-card-style="light-walnut-wood"],
-    [data-card-style="flat-soft-ui"],
-    [data-card-style="dark-flat-soft-ui"],
-    [data-card-style="color-flat-soft-ui"],
-    [data-card-style="mica-fluent"],
-    [data-card-style="dark-mica-fluent"]
-  ) :where(
-    .banner-control-pill,
-    .edu-bento-action-btn,
-    .sys-bento-action-btn,
-    .education-skill-chip,
-    .radial-contact-pill
-  ):not([disabled]):hover::after {
-    opacity: 1;
-    transform: translate3d(120%, 0, 0) skewX(-18deg);
-  }
-}
-
-/* 1C. FROST ICE NEUMORPHISM & NEUMORPHISM SOFT UI (Pure Matte, Zero Gloss, Dual Soft Shadows) */
-html:is([data-card-style="frost-ice-neu"], [data-card-style="neumorphism-soft-ui"], [data-card-style="dark-neumorphism-soft-ui"]) :where(
+/* 1C. NEUMORPHISM SOFT UI (Pure Matte, Zero Gloss, Dual Soft Shadows) */
+html:is([data-card-style="neumorphism-soft-ui"], [data-card-style="dark-neumorphism-soft-ui"]) :where(
   button,
   a[role="button"],
   .nav-pill,
@@ -202,7 +142,7 @@ html:is([data-card-style="frost-ice-neu"], [data-card-style="neumorphism-soft-ui
   .sys-bento-action-btn,
   [data-element-type="button"]
 ):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([disabled])::before,
-html:is([data-card-style="frost-ice-neu"], [data-card-style="neumorphism-soft-ui"], [data-card-style="dark-neumorphism-soft-ui"]) :where(
+html:is([data-card-style="neumorphism-soft-ui"], [data-card-style="dark-neumorphism-soft-ui"]) :where(
   button.nav-pill,
   .banner-control-pill,
   .edu-bento-action-btn,
@@ -214,7 +154,7 @@ html:is([data-card-style="frost-ice-neu"], [data-card-style="neumorphism-soft-ui
   content: none !important;
 }
 
-html:is([data-card-style="frost-ice-neu"], [data-card-style="neumorphism-soft-ui"], [data-card-style="dark-neumorphism-soft-ui"]) :where(
+html:is([data-card-style="neumorphism-soft-ui"], [data-card-style="dark-neumorphism-soft-ui"]) :where(
   button,
   a[role="button"],
   [role="tab"],
@@ -236,7 +176,7 @@ html:is([data-card-style="frost-ice-neu"], [data-card-style="neumorphism-soft-ui
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html:is([data-card-style="frost-ice-neu"], [data-card-style="neumorphism-soft-ui"]) :where(
+  html:is([data-card-style="neumorphism-soft-ui"]) :where(
     button,
     a[role="button"],
     [role="tab"],
@@ -283,7 +223,7 @@ html:is([data-card-style="frost-ice-neu"], [data-card-style="neumorphism-soft-ui
   }
 }
 
-html:is([data-card-style="frost-ice-neu"], [data-card-style="neumorphism-soft-ui"]) :where(
+html:is([data-card-style="neumorphism-soft-ui"]) :where(
   button,
   a[role="button"],
   [role="tab"],
@@ -334,7 +274,7 @@ html[data-card-style="dark-neumorphism-soft-ui"] :where(
 /* ------------------------------------------------------------------------- */
 /* 2. LIQUID GLASS (Sáng) & DARK LIQUID GLASS (Tối) — Optical Specular Sheen */
 /* ------------------------------------------------------------------------- */
-html:is([data-card-style="liquid-glass"], [data-card-style="light-glassmorphism"], [data-card-style="iridescent-liquid-glass"]) :where(
+html[data-card-style="liquid-glass"] :where(
   button,
   a[role="button"],
   .nav-pill,
@@ -355,7 +295,7 @@ html:is([data-card-style="liquid-glass"], [data-card-style="light-glassmorphism"
   );
 }
 
-html:is([data-card-style="dark-liquid-glass"], [data-card-style="dark-iridescent-liquid-glass"]) :where(
+html[data-card-style="dark-liquid-glass"] :where(
   button,
   a[role="button"],
   .nav-pill,
@@ -375,7 +315,7 @@ html:is([data-card-style="dark-liquid-glass"], [data-card-style="dark-iridescent
   );
 }
 
-html:is([data-card-style="liquid-glass"], [data-card-style="dark-liquid-glass"], [data-card-style="glassmorphism"], [data-card-style="light-glassmorphism"], [data-card-style="iridescent-liquid-glass"], [data-card-style="dark-iridescent-liquid-glass"]) :where(
+html:is([data-card-style="liquid-glass"], [data-card-style="dark-liquid-glass"]) :where(
   button.nav-pill,
   .banner-control-pill,
   .edu-bento-action-btn,
@@ -392,7 +332,7 @@ html:is([data-card-style="liquid-glass"], [data-card-style="dark-liquid-glass"],
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html:is([data-card-style="liquid-glass"], [data-card-style="light-glassmorphism"], [data-card-style="iridescent-liquid-glass"]) :where(
+  html[data-card-style="liquid-glass"] :where(
     button,
     a[role="button"],
     .nav-pill,
@@ -412,7 +352,7 @@ html:is([data-card-style="liquid-glass"], [data-card-style="dark-liquid-glass"],
       inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
   }
 
-  html:is([data-card-style="dark-liquid-glass"], [data-card-style="dark-iridescent-liquid-glass"]) :where(
+  html[data-card-style="dark-liquid-glass"] :where(
     button,
     a[role="button"],
     .nav-pill,
@@ -497,65 +437,6 @@ html:is([data-card-style="cowhide-leather"], [data-card-style="light-cowhide-lea
 }
 
 
-
-/* 4A-2. DARK COWHIDE LEATHER (Da Bò Tối Màu) — Warm Saddle Stitch & Amber Press */
-html[data-card-style="dark-cowhide-leather"] :where(
-  button,
-  a[role="button"],
-  .nav-pill,
-  .banner-control-pill,
-  .theme-capsule-btn,
-  .radial-contact-pill,
-  .education-skill-chip,
-  .edu-bento-action-btn,
-  .sys-bento-action-btn,
-  [data-element-type="button"]
-):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([disabled])::before {
-  background: radial-gradient(
-    90px circle at var(--btn-mx, 50%) var(--btn-my, 50%),
-    rgba(245, 222, 179, 0.24) 0%,
-    rgba(229, 184, 126, 0.12) 50%,
-    transparent 80%
-  );
-}
-
-html[data-card-style="dark-cowhide-leather"] :where(
-  button.nav-pill,
-  .banner-control-pill,
-  .edu-bento-action-btn,
-  .sys-bento-action-btn,
-  .education-skill-chip,
-  .radial-contact-pill
-)::after {
-  background: linear-gradient(
-    110deg,
-    transparent 25%,
-    rgba(245, 222, 179, 0.24) 50%,
-    transparent 75%
-  );
-}
-
-@media (hover: hover) and (pointer: fine) {
-  html[data-card-style="dark-cowhide-leather"] :where(
-    button,
-    a[role="button"],
-    .nav-pill,
-    .banner-control-pill,
-    .theme-capsule-btn,
-    .radial-contact-pill,
-    .education-skill-chip,
-    .edu-bento-action-btn,
-    .sys-bento-action-btn,
-    [data-element-type="button"]
-  ):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([disabled]):hover {
-    transform: translate3d(0, -1px, 0) !important;
-    border-color: rgba(245, 222, 179, 0.72) !important;
-    box-shadow:
-      0 8px 18px rgba(10, 6, 4, 0.64),
-      0 0 0 1px rgba(229, 184, 126, 0.28),
-      inset 0 1px 0 rgba(245, 222, 179, 0.24) !important;
-  }
-}
 
 /* 4B. WALNUT WOOD GRAIN (Vân Gỗ Óc Chó Sáng & Tối) — Honey Brass Inlay & Warm Timber Press */
 html:is([data-card-style="walnut-wood"], [data-card-style="light-walnut-wood"]) :where(
@@ -1033,11 +914,11 @@ html:root body :is(#projects-grid, #projects-page-container) :is(.project-card, 
   }
 }
 
-/* 3. SERVICE CARDS: CHIỀU CAO ĐỒNG ĐỀU THEO HÀNG, KHÔNG BỊ CO 34PX */
+/* 3. SERVICE CARDS: CHIỀU CAO TỰ ĐỘNG VỪA KHÍT NỘI DUNG BÊN TRONG */
 html:root body :is(#services-page-container, #services-cards-wrapper) :is(.service-card, .domain-card) {
-  height: 100% !important;
-  min-height: fit-content !important;
-  align-self: stretch !important;
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: start !important;
 }
 
 /* ========================================================================= */
@@ -1086,12 +967,15 @@ html:root[data-theme] body #el-p0-div-98 {
 /* ========================================================================= */
 /* 6. HIỆU ỨNG NÚT HEADER & FOOTER ÁP DỤNG ĐỒNG NHẤT CHO TẤT CẢ GIAO DIỆN    */
 /* - Mặc định: Nền nút theo giao diện; nền hình tròn icon & tiêu đề cùng màu */
-/* - Rê chuột & Chọn trang: Nền nút lấy màu hình tròn icon; hình tròn icon   */
-/*   & tiêu đề chuyển sang màu nền giao diện (--color-bg)                    */
+/* - Rê chuột & Chọn trang: Nền nút ánh sắc nhẹ theo màu icon; tiêu đề cùng  */
+/*   màu với icon (--nav-pill-accent) ở tất cả giao diện                    */
 /* ========================================================================= */
-html:root body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule),
-html:root[data-card-style] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule),
-html:root[data-theme] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule) {
+html:root body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule),
+html:root[data-card-style] body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule),
+html:root[data-theme] body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule),
+html:root body .radial-contact-pill,
+html:root[data-card-style] body .radial-contact-pill,
+html:root[data-theme] body .radial-contact-pill {
   transition:
     background var(--motion-normal, 220ms) cubic-bezier(0.22, 1, 0.36, 1),
     background-color var(--motion-normal, 220ms) cubic-bezier(0.22, 1, 0.36, 1),
@@ -1101,98 +985,110 @@ html:root[data-theme] body :is(#app-header, #app-footer, #mobile-nav-menu-popup)
 }
 
 /* A. TRẠNG THÁI MẶC ĐỊNH: Hình tròn chứa icon & tiêu đề có cùng màu accent */
-html:root body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-badge,
-html:root[data-card-style] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-badge,
-html:root[data-theme] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-badge {
+html:root:not([data-card-style="neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]):not([data-theme="dark-neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not(:focus-visible):not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-badge,
+html:root[data-card-style]:not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not(:focus-visible):not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-badge,
+html:root[data-theme]:not([data-theme="neumorphism-soft-ui"]):not([data-theme="dark-neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not(:focus-visible):not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-badge,
+html:root:not([data-card-style="neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]):not([data-theme="dark-neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui-dark"]) body .radial-contact-pill:not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-badge {
   background: var(--nav-pill-accent, var(--color-primary, #4F46E5)) !important;
   background-color: var(--nav-pill-accent, var(--color-primary, #4F46E5)) !important;
   background-image: none !important;
   border-color: transparent !important;
 }
 
-html:root body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg),
-html:root[data-card-style] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg),
-html:root[data-theme] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
+html:root:not([data-card-style="neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]):not([data-theme="dark-neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not(:focus-visible):not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg),
+html:root[data-card-style]:not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not(:focus-visible):not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg),
+html:root[data-theme]:not([data-theme="neumorphism-soft-ui"]):not([data-theme="dark-neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not(:focus-visible):not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg),
+html:root:not([data-card-style="neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]):not([data-theme="dark-neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui-dark"]) body .radial-contact-pill:not(:hover):not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
   color: var(--color-bg, #FFFFFF) !important;
   stroke: var(--color-bg, #FFFFFF) !important;
 }
 
-html:root body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-title,
-html:root[data-card-style] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-title,
-html:root[data-theme] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-title {
+html:root body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not(:focus-visible):not([aria-current="page"]):not([data-active="true"]) .nav-pill-title,
+html:root[data-card-style] body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not(:focus-visible):not([aria-current="page"]):not([data-active="true"]) .nav-pill-title,
+html:root[data-theme] body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not(:focus-visible):not([aria-current="page"]):not([data-active="true"]) .nav-pill-title,
+html:root body .radial-contact-pill:not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-title,
+html:root[data-card-style] body .radial-contact-pill:not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-title {
   color: var(--nav-pill-accent, var(--color-primary, #4F46E5)) !important;
   -webkit-text-fill-color: var(--nav-pill-accent, var(--color-primary, #4F46E5)) !important;
   text-shadow: none !important;
 }
 
-html:root body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-divider,
-html:root[data-card-style] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-divider,
-html:root[data-theme] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-divider {
+html:root body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not(:focus-visible):not([aria-current="page"]):not([data-active="true"]) .nav-pill-divider,
+html:root[data-card-style] body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not(:focus-visible):not([aria-current="page"]):not([data-active="true"]) .nav-pill-divider,
+html:root[data-theme] body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):not(:hover):not(:focus-visible):not([aria-current="page"]):not([data-active="true"]) .nav-pill-divider,
+html:root body .radial-contact-pill:not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-divider {
   background: color-mix(in srgb, var(--nav-pill-accent, var(--color-primary, #4F46E5)) 36%, transparent) !important;
 }
 
-/* B. TRẠNG THÁI RÊ CHUỘT & CHỌN TRANG: Kết hợp màu nền accent + nền giao diện đang chọn */
-html:root body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]),
-html:root[data-card-style] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]),
-html:root.dark[data-card-style] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]),
-html:root[data-theme] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) {
+/* B. TRẠNG THÁI RÊ CHUỘT & CHỌN TRANG: Nền nhấn dịu theo giao diện, màu chữ tiêu đề = màu icon (--nav-pill-accent) */
+html:root:not([data-card-style="neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]):not([data-theme="dark-neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]),
+html:root[data-card-style]:not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]),
+html:root.dark[data-card-style]:not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]),
+html:root[data-theme]:not([data-theme="neumorphism-soft-ui"]):not([data-theme="dark-neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]),
+html:root:not([data-card-style="neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]):not([data-theme="dark-neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui-dark"]) body :is(.radial-contact-pill:is(:hover, [aria-current="page"], [data-active="true"]), .radial-contact-pill-wrapper a:focus-visible .radial-contact-pill, .radial-contact-pill-wrapper button:focus-visible .radial-contact-pill) {
   background:
     linear-gradient(
       135deg,
-      color-mix(in srgb, var(--nav-pill-accent, var(--color-primary, #4F46E5)) 44%, transparent) 0%,
-      color-mix(in srgb, var(--nav-pill-accent, var(--color-primary, #4F46E5)) 26%, transparent) 100%
+      color-mix(in srgb, var(--nav-pill-accent, var(--color-primary, #4F46E5)) 18%, transparent) 0%,
+      color-mix(in srgb, var(--nav-pill-accent, var(--color-primary, #4F46E5)) 9%, transparent) 100%
     ),
     var(--surface-interactive-bg, var(--bg-nav-pill, var(--pill-bg, var(--bg-card, #FFFFFF)))) !important;
   border-color: color-mix(
     in srgb,
-    var(--nav-pill-accent, var(--color-primary, #4F46E5)) 68%,
+    var(--nav-pill-accent, var(--color-primary, #4F46E5)) 72%,
     var(--surface-interactive-border, var(--border-nav-arrow, var(--border-color, transparent)))
   ) !important;
   backdrop-filter: blur(var(--surface-interactive-blur, var(--blur-nav-pill, 16px))) saturate(var(--glass-saturate, 150%)) !important;
   -webkit-backdrop-filter: blur(var(--surface-interactive-blur, var(--blur-nav-pill, 16px))) saturate(var(--glass-saturate, 150%)) !important;
   outline: var(--outline-nav-pill, none) !important;
   outline-offset: var(--outline-offset-nav-pill, -3px) !important;
-  color: color-mix(in srgb, var(--nav-pill-accent, var(--color-primary, #4F46E5)) 38%, var(--text-primary, #1E293B)) !important;
+  color: var(--nav-pill-accent, var(--color-primary, #4F46E5)) !important;
   opacity: 1 !important;
 }
 
-html:root body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) .nav-pill-icon-badge,
-html:root[data-card-style] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) .nav-pill-icon-badge,
-html:root.dark[data-card-style] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) .nav-pill-icon-badge,
-html:root[data-theme] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) .nav-pill-icon-badge {
+html:root:not([data-card-style="neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]):not([data-theme="dark-neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]) .nav-pill-icon-badge,
+html:root[data-card-style]:not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]) .nav-pill-icon-badge,
+html:root.dark[data-card-style]:not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]) .nav-pill-icon-badge,
+html:root[data-theme]:not([data-theme="neumorphism-soft-ui"]):not([data-theme="dark-neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]) .nav-pill-icon-badge,
+html:root:not([data-card-style="neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]):not([data-theme="dark-neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui-dark"]) body :is(.radial-contact-pill:is(:hover, [aria-current="page"], [data-active="true"]), .radial-contact-pill-wrapper a:focus-visible .radial-contact-pill, .radial-contact-pill-wrapper button:focus-visible .radial-contact-pill) .nav-pill-icon-badge {
   background: var(--nav-pill-accent, var(--color-primary, #4F46E5)) !important;
   background-color: var(--nav-pill-accent, var(--color-primary, #4F46E5)) !important;
   background-image: none !important;
   border-color: color-mix(in srgb, var(--color-bg, #FFFFFF) 70%, transparent) !important;
 }
 
-html:root body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg),
-html:root[data-card-style] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg),
-html:root.dark[data-card-style] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg),
-html:root[data-theme] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
+html:root:not([data-card-style="neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]):not([data-theme="dark-neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg),
+html:root[data-card-style]:not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg),
+html:root.dark[data-card-style]:not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg),
+html:root[data-theme]:not([data-theme="neumorphism-soft-ui"]):not([data-theme="dark-neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui-dark"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg),
+html:root:not([data-card-style="neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="neumorphism-soft-ui-dark"]):not([data-theme="dark-neumorphism-soft-ui"]):not([data-theme="neumorphism-soft-ui-dark"]) body :is(.radial-contact-pill:is(:hover, [aria-current="page"], [data-active="true"]), .radial-contact-pill-wrapper a:focus-visible .radial-contact-pill, .radial-contact-pill-wrapper button:focus-visible .radial-contact-pill) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
   color: var(--color-bg, #FFFFFF) !important;
   stroke: var(--color-bg, #FFFFFF) !important;
 }
 
-html:root:is([data-card-style="light-deep-ocean"], [data-theme="light-deep-ocean"]) body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
+html:root:is([data-card-style="light-deep-ocean"], [data-theme="light-deep-ocean"]) body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg),
+html:root:is([data-card-style="light-deep-ocean"], [data-theme="light-deep-ocean"]) body .radial-contact-pill :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
   color: #FFFFFF !important;
   stroke: #FFFFFF !important;
 }
 
-html:root body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) .nav-pill-title,
-html:root[data-card-style] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) .nav-pill-title,
-html:root.dark[data-card-style] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) .nav-pill-title,
-html:root[data-theme] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) .nav-pill-title {
-  color: color-mix(in srgb, var(--nav-pill-accent, var(--color-primary, #4F46E5)) 38%, var(--text-primary, #1E293B)) !important;
-  -webkit-text-fill-color: color-mix(in srgb, var(--nav-pill-accent, var(--color-primary, #4F46E5)) 38%, var(--text-primary, #1E293B)) !important;
+html:root body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]) .nav-pill-title,
+html:root[data-card-style] body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]) .nav-pill-title,
+html:root.dark[data-card-style] body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]) .nav-pill-title,
+html:root[data-theme] body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]) .nav-pill-title,
+html:root body :is(.radial-contact-pill:is(:hover, [aria-current="page"], [data-active="true"]), .radial-contact-pill-wrapper a:focus-visible .radial-contact-pill, .radial-contact-pill-wrapper button:focus-visible .radial-contact-pill) .nav-pill-title,
+html:root[data-card-style] body :is(.radial-contact-pill:is(:hover, [aria-current="page"], [data-active="true"]), .radial-contact-pill-wrapper a:focus-visible .radial-contact-pill, .radial-contact-pill-wrapper button:focus-visible .radial-contact-pill) .nav-pill-title {
+  color: var(--nav-pill-accent, var(--color-primary, #4F46E5)) !important;
+  -webkit-text-fill-color: var(--nav-pill-accent, var(--color-primary, #4F46E5)) !important;
   text-shadow: none !important;
 }
 
-html:root body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) .nav-pill-divider,
-html:root[data-card-style] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) .nav-pill-divider,
-html:root.dark[data-card-style] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) .nav-pill-divider,
-html:root[data-theme] body :is(#app-header, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, [aria-current="page"], [data-active="true"]) .nav-pill-divider {
-  background: color-mix(in srgb, var(--nav-pill-accent, var(--color-primary, #4F46E5)) 60%, var(--text-primary, transparent) 22%) !important;
+html:root body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]) .nav-pill-divider,
+html:root[data-card-style] body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]) .nav-pill-divider,
+html:root.dark[data-card-style] body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]) .nav-pill-divider,
+html:root[data-theme] body :is(#app-header, #app-header-container, #app-footer, #mobile-nav-menu-popup) button.nav-pill:not(#footer-nav-capsule):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"]) .nav-pill-divider,
+html:root body :is(.radial-contact-pill:is(:hover, [aria-current="page"], [data-active="true"]), .radial-contact-pill-wrapper a:focus-visible .radial-contact-pill, .radial-contact-pill-wrapper button:focus-visible .radial-contact-pill) .nav-pill-divider {
+  background: color-mix(in srgb, var(--nav-pill-accent, var(--color-primary, #4F46E5)) 62%, transparent) !important;
 }
 
 /* ========================================================================= */
@@ -1200,11 +1096,13 @@ html:root[data-theme] body :is(#app-header, #app-footer, #mobile-nav-menu-popup)
 /*    NÚT CHUYỂN TRANG Ở FOOTER ÁP DỤNG CHUẨN NEUMORPHISM SÁNG / TỐI         */
 /* ========================================================================= */
 
-/* A. NEUMORPHISM SÁNG (neumorphism-soft-ui & frost-ice-neu) */
-html:root:is([data-card-style="neumorphism-soft-ui"], [data-card-style="frost-ice-neu"], [data-theme="neumorphism-soft-ui"], [data-theme="frost-ice-neu"]) body :is(
+/* A. NEUMORPHISM SÁNG (neumorphism-soft-ui) */
+html:root:is([data-card-style="neumorphism-soft-ui"], [data-theme="neumorphism-soft-ui"]) body :is(
   #app-header button.nav-pill,
-  #app-header #header-pin-bars-btn,
+  #app-header-container #header-pin-bars-btn,
   #app-header #mobile-menu-trigger-btn,
+  #mobile-nav-menu-popup button.nav-pill,
+  .radial-contact-pill,
   #app-footer button.nav-pill,
   #app-footer #footer-lang-btn,
   #app-footer #footer-appearance-btn,
@@ -1224,11 +1122,14 @@ html:root:is([data-card-style="neumorphism-soft-ui"], [data-card-style="frost-ic
   box-shadow:
     -4px -4px 9px var(--neu-shadow-light, rgba(255, 255, 255, 0.85)),
     4px 4px 9px var(--neu-shadow-dark, rgba(163, 177, 198, 0.6)) !important;
-  color: var(--nav-pill-accent, #1e293b) !important;
+  color: var(--nav-pill-accent, #4f46e5) !important;
 }
 
-html:root:is([data-card-style="neumorphism-soft-ui"], [data-card-style="frost-ice-neu"], [data-theme="neumorphism-soft-ui"], [data-theme="frost-ice-neu"]) body :is(
+html:root:is([data-card-style="neumorphism-soft-ui"], [data-theme="neumorphism-soft-ui"]) body :is(
   #app-header button.nav-pill,
+  #app-header-container #header-pin-bars-btn,
+  #mobile-nav-menu-popup button.nav-pill,
+  .radial-contact-pill,
   #app-footer button.nav-pill:not(#footer-nav-capsule)
 ) .nav-pill-icon-badge {
   background: var(--neu-base, #e0e5ec) !important;
@@ -1240,8 +1141,11 @@ html:root:is([data-card-style="neumorphism-soft-ui"], [data-card-style="frost-ic
     inset 3px 3px 6px var(--neu-shadow-dark, rgba(163, 177, 198, 0.6)) !important;
 }
 
-html:root:is([data-card-style="neumorphism-soft-ui"], [data-card-style="frost-ice-neu"], [data-theme="neumorphism-soft-ui"], [data-theme="frost-ice-neu"]) body :is(
+html:root:is([data-card-style="neumorphism-soft-ui"], [data-theme="neumorphism-soft-ui"]) body :is(
   #app-header button.nav-pill,
+  #app-header-container #header-pin-bars-btn,
+  #mobile-nav-menu-popup button.nav-pill,
+  .radial-contact-pill,
   #app-footer button.nav-pill:not(#footer-nav-capsule)
 ) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg, .nav-pill-title) {
   color: var(--nav-pill-accent, #4f46e5) !important;
@@ -1249,14 +1153,16 @@ html:root:is([data-card-style="neumorphism-soft-ui"], [data-card-style="frost-ic
   -webkit-text-fill-color: var(--nav-pill-accent, #4f46e5) !important;
 }
 
-html:root:is([data-card-style="neumorphism-soft-ui"], [data-card-style="frost-ice-neu"], [data-theme="neumorphism-soft-ui"], [data-theme="frost-ice-neu"]) body :is(
+html:root:is([data-card-style="neumorphism-soft-ui"], [data-theme="neumorphism-soft-ui"]) body :is(
   #app-header button.nav-pill,
-  #app-header #header-pin-bars-btn,
+  #app-header-container #header-pin-bars-btn,
   #app-header #mobile-menu-trigger-btn,
+  #mobile-nav-menu-popup button.nav-pill,
+  .radial-contact-pill,
   #app-footer button.nav-pill:not(#footer-nav-capsule),
   #app-footer #footer-prev-btn,
   #app-footer #footer-next-btn
-):is(:hover, [aria-current="page"], [data-active="true"], [aria-pressed="true"], :active) {
+):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"], [aria-pressed="true"], :active) {
   background: var(--neu-base, #e0e5ec) !important;
   background-color: var(--neu-base, #e0e5ec) !important;
   background-image: none !important;
@@ -1264,20 +1170,21 @@ html:root:is([data-card-style="neumorphism-soft-ui"], [data-card-style="frost-ic
   box-shadow:
     inset -4px -4px 8px var(--neu-shadow-light, rgba(255, 255, 255, 0.85)),
     inset 4px 4px 8px var(--neu-shadow-dark, rgba(163, 177, 198, 0.6)) !important;
+  color: var(--nav-pill-accent, #4f46e5) !important;
 }
 
-/* B. NEUMORPHISM TỐI (dark-neumorphism-beyond, dark-neumorphism-soft-ui, neumorphism-soft-ui-dark) */
+/* B. NEUMORPHISM TỐI (dark-neumorphism-soft-ui, neumorphism-soft-ui-dark) */
 html:root:is(
-  [data-card-style="dark-neumorphism-beyond"],
   [data-card-style="dark-neumorphism-soft-ui"],
   [data-card-style="neumorphism-soft-ui-dark"],
-  [data-theme="dark-neumorphism-beyond"],
   [data-theme="dark-neumorphism-soft-ui"],
   [data-theme="neumorphism-soft-ui-dark"]
 ) body :is(
   #app-header button.nav-pill,
-  #app-header #header-pin-bars-btn,
+  #app-header-container #header-pin-bars-btn,
   #app-header #mobile-menu-trigger-btn,
+  #mobile-nav-menu-popup button.nav-pill,
+  .radial-contact-pill,
   #app-footer button.nav-pill,
   #app-footer #footer-lang-btn,
   #app-footer #footer-appearance-btn,
@@ -1297,18 +1204,19 @@ html:root:is(
   box-shadow:
     -4px -4px 8px rgba(55, 66, 85, 0.55),
     4px 4px 8px rgba(10, 14, 22, 0.72) !important;
-  color: var(--nav-pill-accent, #E6ECF5) !important;
+  color: var(--nav-pill-accent, #7185FF) !important;
 }
 
 html:root:is(
-  [data-card-style="dark-neumorphism-beyond"],
   [data-card-style="dark-neumorphism-soft-ui"],
   [data-card-style="neumorphism-soft-ui-dark"],
-  [data-theme="dark-neumorphism-beyond"],
   [data-theme="dark-neumorphism-soft-ui"],
   [data-theme="neumorphism-soft-ui-dark"]
 ) body :is(
   #app-header button.nav-pill,
+  #app-header-container #header-pin-bars-btn,
+  #mobile-nav-menu-popup button.nav-pill,
+  .radial-contact-pill,
   #app-footer button.nav-pill:not(#footer-nav-capsule)
 ) .nav-pill-icon-badge {
   background: var(--neu-dark-bg, #202633) !important;
@@ -1321,14 +1229,15 @@ html:root:is(
 }
 
 html:root:is(
-  [data-card-style="dark-neumorphism-beyond"],
   [data-card-style="dark-neumorphism-soft-ui"],
   [data-card-style="neumorphism-soft-ui-dark"],
-  [data-theme="dark-neumorphism-beyond"],
   [data-theme="dark-neumorphism-soft-ui"],
   [data-theme="neumorphism-soft-ui-dark"]
 ) body :is(
   #app-header button.nav-pill,
+  #app-header-container #header-pin-bars-btn,
+  #mobile-nav-menu-popup button.nav-pill,
+  .radial-contact-pill,
   #app-footer button.nav-pill:not(#footer-nav-capsule)
 ) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg, .nav-pill-title) {
   color: var(--nav-pill-accent, #7185FF) !important;
@@ -1337,20 +1246,20 @@ html:root:is(
 }
 
 html:root:is(
-  [data-card-style="dark-neumorphism-beyond"],
   [data-card-style="dark-neumorphism-soft-ui"],
   [data-card-style="neumorphism-soft-ui-dark"],
-  [data-theme="dark-neumorphism-beyond"],
   [data-theme="dark-neumorphism-soft-ui"],
   [data-theme="neumorphism-soft-ui-dark"]
 ) body :is(
   #app-header button.nav-pill,
-  #app-header #header-pin-bars-btn,
+  #app-header-container #header-pin-bars-btn,
   #app-header #mobile-menu-trigger-btn,
+  #mobile-nav-menu-popup button.nav-pill,
+  .radial-contact-pill,
   #app-footer button.nav-pill:not(#footer-nav-capsule),
   #app-footer #footer-prev-btn,
   #app-footer #footer-next-btn
-):is(:hover, [aria-current="page"], [data-active="true"], [aria-pressed="true"], :active) {
+):is(:hover, :focus-visible, [aria-current="page"], [data-active="true"], [aria-pressed="true"], :active) {
   background: var(--neu-dark-bg, #202633) !important;
   background-color: var(--neu-dark-bg, #202633) !important;
   background-image: none !important;
@@ -1358,4 +1267,5 @@ html:root:is(
   box-shadow:
     inset -4px -4px 8px rgba(55, 66, 85, 0.45),
     inset 4px 4px 8px rgba(10, 14, 22, 0.72) !important;
+  color: var(--nav-pill-accent, #7185FF) !important;
 }

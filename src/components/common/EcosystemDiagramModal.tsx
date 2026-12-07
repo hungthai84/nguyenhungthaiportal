@@ -11,7 +11,6 @@ const Activity = createAnimatedIcon('activity');
 const RotateCcw = createAnimatedIcon('rotate-ccw');
 const Table = createAnimatedIcon('table');
 const LayoutGrid = createAnimatedIcon('grid');
-const Users = createAnimatedIcon('users');
 const UserCheck = createAnimatedIcon('user-check');
 const Headset = createAnimatedIcon('headphones');
 const Award = createAnimatedIcon('award');
@@ -27,7 +26,6 @@ const Gauge = createAnimatedIcon('gauge');
 const Lock = createAnimatedIcon('lock');
 const ExternalLink = createAnimatedIcon('external-link');
 const LineChart = createAnimatedIcon('line-chart');
-const Cpu = createAnimatedIcon('cpu');
 const Boxes = createAnimatedIcon('boxes');
 const UserCog = createAnimatedIcon('user-cog');
 const GitBranch = createAnimatedIcon('git-branch');
@@ -1022,27 +1020,6 @@ export const EcosystemDiagramModal: React.FC<EcosystemDiagramModalProps> = ({
     return style;
   };
 
-  const activeFilterCount =
-    (!showHubLines ? 1 : 0) +
-    (!showInterSystemLines ? 1 : 0) +
-    (activeLineGroup !== 'all' ? 1 : 0) +
-    (activeFilter !== 'all' ? 1 : 0);
-
-  const groupLabels: Record<string, string> = {
-    all: 'Tất cả Lines',
-    sdp_hub: 'Chỉ Trục SDP Hub',
-    crm_retail: 'Nhóm Bán Hàng & KH',
-    enterprise: 'Nhóm Quản Trị',
-    ai_bi: 'Nhóm AI & Báo Cáo'
-  };
-  const catLabels: Record<string, string> = {
-    all: '12 Phân hệ',
-    core_crm: 'KH & Bán Hàng',
-    enterprise: 'Quản Trị',
-    intelligence: 'AI & Đào Tạo'
-  };
-  const filterSummaryText = `${groupLabels[activeLineGroup] || ''} • ${catLabels[activeFilter] || ''}`;
-
   const resetAllFilters = () => {
     setShowHubLines(true);
     setShowInterSystemLines(true);
@@ -1247,8 +1224,8 @@ export const EcosystemDiagramModal: React.FC<EcosystemDiagramModalProps> = ({
 
 
             /* Dark Cowhide Leather inside Ecosystem Diagram Modal */
-            html:is([data-card-style="cowhide-leather"], [data-card-style="dark-cowhide-leather"]) #ecosystem-diagram-modal .glass-flat,
-            html:is([data-card-style="cowhide-leather"], [data-card-style="dark-cowhide-leather"]) #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {
+            html:is([data-card-style="cowhide-leather"]) #ecosystem-diagram-modal .glass-flat,
+            html:is([data-card-style="cowhide-leather"]) #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {
               background: var(--surface-secondary-bg, linear-gradient(145deg, rgba(122, 74, 32, 0.94) 0%, rgba(82, 46, 16, 0.97) 100%)) !important;
               border: 1.5px solid var(--surface-secondary-border, #522E10) !important;
               outline: 1px dashed rgba(245, 222, 179, 0.45);
@@ -1256,10 +1233,10 @@ export const EcosystemDiagramModal: React.FC<EcosystemDiagramModalProps> = ({
               box-shadow: var(--elevation-primary-surface, 0 10px 24px rgba(0, 0, 0, 0.45)) !important;
               color: #FFF8EE !important;
             }
-            html:is([data-card-style="cowhide-leather"], [data-card-style="dark-cowhide-leather"]) #ecosystem-diagram-modal :is(.glass-flat, .theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-slate-700, .text-slate-600) {
+            html:is([data-card-style="cowhide-leather"]) #ecosystem-diagram-modal :is(.glass-flat, .theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-slate-700, .text-slate-600) {
               color: #FFF8EE !important;
             }
-            html:is([data-card-style="cowhide-leather"], [data-card-style="dark-cowhide-leather"]) #ecosystem-diagram-modal :is(.bg-white, .bg-white\\/90, .bg-white\\/85, .bg-white\\/80, .bg-slate-50, .bg-slate-100) {
+            html:is([data-card-style="cowhide-leather"]) #ecosystem-diagram-modal :is(.bg-white, .bg-white\\/90, .bg-white\\/85, .bg-white\\/80, .bg-slate-50, .bg-slate-100) {
               background-color: var(--surface-tertiary-bg, rgba(61, 33, 11, 0.85)) !important;
               border-color: rgba(245, 222, 179, 0.35) !important;
               color: #FDE68A !important;
@@ -1284,78 +1261,26 @@ export const EcosystemDiagramModal: React.FC<EcosystemDiagramModalProps> = ({
               color: #F5C478 !important;
             }
 
-            /* Dark Glass, Iridescent Dark, Deep Ocean & Dark Flat/Neu/Mica Themes inside Ecosystem Diagram Modal */
-            html:is(
-              [data-card-style="dark-liquid-glass"],
-              [data-card-style="dark-iridescent-liquid-glass"],
-              [data-card-style="deep-ocean"],
-              [data-card-style="dark-neumorphism-beyond"],
-              [data-card-style="dark-neumorphism-soft-ui"],
-              [data-card-style="dark-mica-fluent"],
-              [data-card-style="dark-flat-soft-ui"]
-            ) #ecosystem-diagram-modal .glass-flat,
-            html:is(
-              [data-card-style="dark-liquid-glass"],
-              [data-card-style="dark-iridescent-liquid-glass"],
-              [data-card-style="deep-ocean"],
-              [data-card-style="dark-neumorphism-beyond"],
-              [data-card-style="dark-neumorphism-soft-ui"],
-              [data-card-style="dark-mica-fluent"],
-              [data-card-style="dark-flat-soft-ui"]
-            ) #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {
+            /* Dark Themes (all current & future dark themes except bespoke leather/wood overrides above) */
+            html:is(.dark, [data-theme-appearance="dark"], [data-theme-mode="dark"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #ecosystem-diagram-modal .glass-flat,
+            html:is(.dark, [data-theme-appearance="dark"], [data-theme-mode="dark"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {
               background: var(--surface-secondary-bg, var(--bg-card)) !important;
-              border: 1px solid var(--surface-secondary-border, var(--border-card)) !important;
-              box-shadow: var(--shadow-card) !important;
+              border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card)) !important;
+              box-shadow: var(--surface-secondary-shadow, var(--shadow-card)) !important;
               color: var(--text-primary) !important;
             }
-            html:is(
-              [data-card-style="dark-liquid-glass"],
-              [data-card-style="dark-iridescent-liquid-glass"],
-              [data-card-style="deep-ocean"],
-              [data-card-style="dark-neumorphism-beyond"],
-              [data-card-style="dark-neumorphism-soft-ui"],
-              [data-card-style="dark-mica-fluent"],
-              [data-card-style="dark-flat-soft-ui"]
-            ) #ecosystem-diagram-modal :is(.glass-flat, .theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-slate-700, .text-slate-600) {
+            html:is(.dark, [data-theme-appearance="dark"], [data-theme-mode="dark"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #ecosystem-diagram-modal :is(.glass-flat, .theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-slate-700, .text-slate-600) {
               color: var(--text-primary) !important;
             }
-            html:is(
-              [data-card-style="dark-liquid-glass"],
-              [data-card-style="dark-iridescent-liquid-glass"],
-              [data-card-style="deep-ocean"],
-              [data-card-style="dark-neumorphism-beyond"],
-              [data-card-style="dark-neumorphism-soft-ui"],
-              [data-card-style="dark-mica-fluent"],
-              [data-card-style="dark-flat-soft-ui"]
-            ) #ecosystem-diagram-modal :is(.bg-white, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-slate-50, .bg-slate-100) {
+            html:is(.dark, [data-theme-appearance="dark"], [data-theme-mode="dark"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #ecosystem-diagram-modal :is(.bg-white, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-slate-50, .bg-slate-100) {
               background-color: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
               border-color: var(--surface-tertiary-border, var(--border-subcard)) !important;
               color: var(--text-primary) !important;
             }
 
-            /* Light Material & Glass Themes */
-            html:is(
-              [data-card-style="frost-ice-neu"],
-              [data-card-style="neumorphism-soft-ui"],
-              [data-card-style="mica-fluent"],
-              [data-card-style="light-glassmorphism"],
-              [data-card-style="light-cowhide-leather"],
-              [data-card-style="light-walnut-wood"],
-              [data-card-style="light-deep-ocean"],
-              [data-card-style="iridescent-liquid-glass"],
-              [data-card-style="neumorphism-beyond"]
-            ) #ecosystem-diagram-modal .glass-flat,
-            html:is(
-              [data-card-style="frost-ice-neu"],
-              [data-card-style="neumorphism-soft-ui"],
-              [data-card-style="mica-fluent"],
-              [data-card-style="light-glassmorphism"],
-              [data-card-style="light-cowhide-leather"],
-              [data-card-style="light-walnut-wood"],
-              [data-card-style="light-deep-ocean"],
-              [data-card-style="iridescent-liquid-glass"],
-              [data-card-style="neumorphism-beyond"]
-            ) #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {
+            /* Light Material & Glass Themes (all current & future light themes except liquid-glass default glass-flat) */
+            html:is([data-theme-appearance="light"], [data-theme-mode="light"]):not([data-card-style="liquid-glass"]):not([data-card-style="flat-soft-ui"]) #ecosystem-diagram-modal .glass-flat,
+            html:is([data-theme-appearance="light"], [data-theme-mode="light"]):not([data-card-style="liquid-glass"]):not([data-card-style="flat-soft-ui"]) #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {
               background: var(--surface-secondary-bg, var(--bg-card)) !important;
               border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card)) !important;
               box-shadow: var(--surface-secondary-shadow, var(--shadow-card)) !important;

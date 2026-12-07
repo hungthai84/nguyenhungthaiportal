@@ -1,24 +1,28 @@
 'use client';
 
-import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useRef, useCallback, Suspense } from 'react';
 import { DualLayerVideoPlayer } from '@/components/ui/DualLayerVideoPlayer';
-import { motion, AnimatePresence, LayoutGroup } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { createAnimatedIcon } from '@/components/ui/MotionIcons';
 import { WebIcon } from '@/components/ui/WebIcon';
 
-const Minimize2 = createAnimatedIcon('minimize-2');
 const ExternalLink = createAnimatedIcon('external-link');
 const Database = createAnimatedIcon('database');
 const Network = createAnimatedIcon('network');
 const Table = createAnimatedIcon('table');
 const LayoutGrid = createAnimatedIcon('grid');
 import { SYSTEMS_DATA } from '@/data/systems';
-import { SystemData, SiteTheme } from '@/types';
+import { SiteTheme } from '@/types';
 import { useToast } from '@/components/ui/Toast';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { cn } from '@/lib/utils';
-import { EcosystemDiagramModal } from '@/components/common/EcosystemDiagramModal';
+const EcosystemDiagramModal = React.lazy(() =>
+  import('@/components/common/EcosystemDiagramModal').then((m) => ({
+    default: m.EcosystemDiagramModal,
+  }))
+);
 import { useTheme } from '@/hooks/useTheme';
+import { resolveTheme } from '@/config/ui/themeResolver';
 import { stopActiveSpeech } from '@/utils/speechVoice';
 import { useLanguage } from '@/context/LanguageContext';
 import { VideoBanner } from '@/components/common/VideoBanner';
@@ -38,22 +42,7 @@ const SYSTEM_FLOATING_IDLE_VIDEO_URL =
 const SYSTEM_FLOATING_INTRO_VIDEO_URL =
   'https://cdn.scena.ai/project/8606/ac120a105730c378447fd67f5e8b6aeb9557b5e4e8854ac2e21148d5316f780b.mp4';
 
-const REFERENCE_GRID_ORDER = [
-  'csc',
-  'sdp',
-  'okr',
-  'bpm',
-  'ai',
-  'hrm',
-  'crm',
-  'clp',
-  'pos',
-  'erp',
-  'lms',
-  'bi',
-];
-
-export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
+export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentTheme }) => {
   const { showToast } = useToast();
   const { language } = useLanguage();
   const isEn = language === 'en';
@@ -61,11 +50,12 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
 
   const isDark = themeIsDark;
   const isLight = !isDark;
+  const resolvedSystemsTheme = resolveTheme(cardStyle);
+  const isDarkWalnut =
+    resolvedSystemsTheme.familyId === 'walnut-wood' && resolvedSystemsTheme.isDark;
   const isLeatherTheme =
-    cardStyle === 'cowhide-leather' ||
-    cardStyle === 'light-cowhide-leather' ||
-    cardStyle === 'walnut-wood' ||
-    cardStyle === 'light-walnut-wood';
+    resolvedSystemsTheme.familyId === 'cowhide-leather' ||
+    resolvedSystemsTheme.familyId === 'walnut-wood';
 
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -75,23 +65,12 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
   const systemsBannerVideo = getDefaultBannerVideoConfig('systems');
   const filterDropdownRef = useRef<HTMLDivElement>(null);
 
-  // Unified In-Grid 6-Card Bento Expansion
-  const [expandedBentoId, setExpandedBentoId] = useState<string | null>(null);
-  const [baseCardHeight, setBaseCardHeight] = useState<number>(172);
-  const [gridCols, setGridCols] = useState<1 | 2 | 4>(() => {
-    if (typeof window === 'undefined') return 4;
-    if (window.innerWidth >= 1024) return 4;
-    if (window.innerWidth >= 640) return 2;
-    return 1;
-  });
-
   // Floating Intro Video Circle
   const introStageVideoRef = useRef<HTMLVideoElement>(null);
   const [isCircleVideoPlaying, setIsCircleVideoPlaying] = useState<boolean>(false);
   const [isIntroStageMuted, setIsIntroStageMuted] = useState<boolean>(false);
-  const [nineCardBoxSize, setNineCardBoxSize] = useState<{ width: number; height: number } | null>(null);
 
-  // Refs for layout measurement
+  // Refs for layout
   const systemsMainRef = useRef<HTMLDivElement | null>(null);
   const cardsWrapperRef = useRef<HTMLDivElement | null>(null);
   const cardsGridRef = useRef<HTMLDivElement | null>(null);
@@ -163,20 +142,9 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
     return list;
   }, [activeCategory, searchQuery]);
 
-  const orderedAllSystems = useMemo(() => {
-    const copy = [...SYSTEMS_DATA];
-    copy.sort((a, b) => {
-      const idxA = REFERENCE_GRID_ORDER.indexOf(a.id);
-      const idxB = REFERENCE_GRID_ORDER.indexOf(b.id);
-      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-      return 0;
-    });
-    return copy;
-  }, []);
-
   const getAccentColor = useCallback(
     (id: string) => {
-      if (cardStyle === 'walnut-wood') {
+      if (isDarkWalnut) {
         return '#F5C478';
       }
       if (isLeatherTheme) {
@@ -185,93 +153,17 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
       const meta = SYSTEM_DESIGN_MAP[id] || SYSTEM_DESIGN_MAP.sdp;
       return isLight ? meta.lightAccent : meta.darkAccent;
     },
-    [isLeatherTheme, cardStyle, isLight]
+    [isLeatherTheme, isDarkWalnut, isLight]
   );
 
-  // Measure single collapsed card height & responsive column count to size expanded card = 6 cards combined
-  useEffect(() => {
-    const updateGridGeometry = () => {
-      const w = typeof window !== 'undefined' ? window.innerWidth : 1280;
-      const nextCols: 1 | 2 | 4 = w >= 1024 ? 4 : w >= 640 ? 2 : 1;
-      setGridCols(nextCols);
-
-      const collapsedSample = Object.entries(cardRefs.current).find(
-        ([id, el]) => el && id !== expandedBentoId
-      )?.[1];
-      if (collapsedSample) {
-        const rect = collapsedSample.getBoundingClientRect();
-        if (rect.height >= 140) {
-          setBaseCardHeight(Math.round(rect.height));
-        }
-      }
-    };
-
-    updateGridGeometry();
-    window.addEventListener('resize', updateGridGeometry, { passive: true });
-    let ro: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined' && cardsGridRef.current) {
-      ro = new ResizeObserver(updateGridGeometry);
-      ro.observe(cardsGridRef.current);
-    }
-    return () => {
-      window.removeEventListener('resize', updateGridGeometry);
-      if (ro) ro.disconnect();
-    };
-  }, [filteredSystems.length, viewMode, expandedBentoId]);
-
-  const expandedSixCardHeight = useMemo(() => {
-    const h = Math.max(156, baseCardHeight);
-    if (gridCols === 4) {
-      // Desktop: 4 cols x 2 rows
-      return h * 2 + 16;
-    }
-    if (gridCols === 2) {
-      // Tablet: 2 cols x 3 rows = 6 system cards combined
-      return h * 3 + 32;
-    }
-    return undefined;
-  }, [baseCardHeight, gridCols]);
-
   const selectAndScrollSystem = useCallback((id: string) => {
-    SoundEngine.playTechChimeExpand();
+    SoundEngine.playTap();
     setIsCircleVideoPlaying(false);
     setViewMode('grid');
-    setExpandedBentoId(id);
     window.setTimeout(() => {
       const targetEl = cardRefs.current[id];
       targetEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }, 80);
-  }, []);
-
-  // Floating intro circle video helpers
-  const measureNineCardsBox = useCallback((): { width: number; height: number } | null => {
-    const gridEl = cardsGridRef.current || cardsWrapperRef.current;
-    if (!gridEl) return null;
-    const gridRect = gridEl.getBoundingClientRect();
-    if (gridRect.width <= 0) return null;
-
-    const firstCardKey = Object.keys(cardRefs.current).find((k) => cardRefs.current[k]);
-    const firstCardEl = firstCardKey ? cardRefs.current[firstCardKey] : null;
-    const cardRect = firstCardEl?.getBoundingClientRect();
-
-    const cols =
-      gridRect.width >= 960 ? 4 : gridRect.width >= 600 ? 2 : 1;
-    const targetCols = Math.min(4, cols);
-    const targetRows = Math.ceil(9 / targetCols);
-
-    const singleCardW =
-      cardRect && cardRect.width > 0
-        ? cardRect.width
-        : (gridRect.width - Math.max(0, cols - 1) * 15) / cols;
-    const singleCardH = cardRect && cardRect.height > 0 ? cardRect.height : 196;
-
-    const rawW = targetCols * singleCardW + Math.max(0, targetCols - 1) * 15;
-    const rawH = targetRows * singleCardH + Math.max(0, targetRows - 1) * 15;
-
-    return {
-      width: Math.min(Math.round(gridRect.width), Math.max(300, Math.round(rawW))),
-      height: Math.max(260, Math.round(rawH)),
-    };
   }, []);
 
   useEffect(() => {
@@ -313,13 +205,10 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
-    setExpandedBentoId(null);
-    const measured = measureNineCardsBox();
-    if (measured) setNineCardBoxSize(measured);
     setViewMode('grid');
     setIsCircleVideoPlaying(true);
     showToast(isEn ? 'Playing systems intro video' : 'Đang phát video giới thiệu 12 hệ thống 🔊');
-  }, [isCircleVideoPlaying, handleCloseIntroVideo, measureNineCardsBox, isEn, showToast]);
+  }, [isCircleVideoPlaying, handleCloseIntroVideo, isEn, showToast]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -333,14 +222,6 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [isFilterDropdownOpen]);
 
-  const handleToggleBentoCard = useCallback((id: string) => {
-    setExpandedBentoId((prev) => (prev === id ? null : id));
-  }, []);
-
-  const handleCollapseBentoCard = useCallback(() => {
-    setExpandedBentoId(null);
-  }, []);
-
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
@@ -348,8 +229,6 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
         setIsFilterDropdownOpen(false);
       } else if (isEcosystemDiagramOpen) {
         setIsEcosystemDiagramOpen(false);
-      } else if (expandedBentoId) {
-        setExpandedBentoId(null);
       } else if (isCircleVideoPlaying) {
         handleCloseIntroVideo();
       }
@@ -359,7 +238,6 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
   }, [
     isFilterDropdownOpen,
     isEcosystemDiagramOpen,
-    expandedBentoId,
     isCircleVideoPlaying,
     handleCloseIntroVideo,
   ]);
@@ -395,27 +273,6 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
         !isDark && "systems-bento-light-mode"
       )}
     >
-      <style>{`
-        html #systems-page-container.systems-bento-light-mode .sys-bento-studio-card,
-        html #systems-page-container.systems-bento-light-mode .system-card {
-          background: rgba(255, 255, 255, 0.88) !important;
-          color: #172554 !important;
-          border: 1px solid rgba(255, 255, 255, 0.95) !important;
-          backdrop-filter: blur(16px) saturate(140%) !important;
-          box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
-        }
-
-        html #systems-page-container.systems-bento-light-mode .sys-bento-studio-card h3,
-        html #systems-page-container.systems-bento-light-mode .sys-bento-studio-card h3 span,
-        html #systems-page-container.systems-bento-light-mode .sys-bento-studio-card .sys-desc-copy,
-        html #systems-page-container.systems-bento-light-mode .sys-bento-studio-card .sys-fullname-copy {
-          color: #172554 !important;
-        }
-
-        html #systems-page-container.systems-bento-light-mode .sys-bento-studio-card .sys-bottom-meta {
-          border-top-color: rgba(15, 23, 42, 0.1) !important;
-        }
-      `}</style>
       <div
         id="systems-cards-track"
         data-element-name="Track căn giữa Hệ Thống"
@@ -428,7 +285,13 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
           id="systems-main-card"
           ref={systemsMainRef}
           data-main-card="true"
+          data-shell-surface="main"
           data-floating-surface="main"
+          data-card-level="1"
+          data-card-type="hero"
+          data-card-surface="glass"
+          data-card-elevation="floating"
+          data-card-interaction="static"
           data-detail-open={isCircleVideoPlaying ? 'true' : 'false'}
           data-detail-overlay="false"
           data-element-name="Thẻ chính Trang Hệ Thống Vận Hành"
@@ -446,7 +309,7 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
             id="systems-main-scroll-viewport"
             className="main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col items-center justify-start gap-[15px] overflow-y-auto overflow-x-hidden no-scrollbar box-border"
           >
-          {/* 1. HERO BANNER ĐẦU TRANG HỆ THỐNG */}
+          {/* 1. HERO BANNER ĐẦU TRANG HỆ THỐNG — ẨN KHI PHÁT VIDEO */}
           {!isCircleVideoPlaying && (
           <motion.section
             id="systems-hero-banner"
@@ -454,17 +317,20 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
             data-element-type="banner-card"
             data-element-page="systems"
             data-section-card="true"
+            data-card-level="2"
+            data-card-type="hero"
+            data-card-surface="glass"
+            data-card-elevation="elevated"
+            data-card-interaction="static"
             data-has-compact-menu="true"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="banner-card hero-banner group w-full max-w-full min-h-[156px] h-auto lg:h-[200px] lg:min-h-[200px] lg:max-h-[200px] mx-0 rounded-[var(--radius-banner,14px)] overflow-visible relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 p-[15px] z-30 transition-all duration-300 box-border"
+            className="banner-card hero-banner group w-full max-w-full min-h-[156px] h-auto xl:h-[200px] xl:min-h-[200px] xl:max-h-[200px] mx-0 rounded-[var(--radius-banner,14px)] overflow-visible relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 p-[15px] z-40 transition-all duration-300 box-border"
             style={{
-              padding: '15px',
               width: '100%',
               maxWidth: '100%',
               boxSizing: 'border-box',
-              borderRadius: 'var(--radius-banner, 14px)',
             }}
           >
             <div
@@ -484,7 +350,7 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
                 className="card-header-sync flex items-center gap-2 min-w-0"
                 style={{ color: 'var(--text-link, var(--color-primary))' }}
               >
-                <WebIcon name="cpu" className="w-[22px] h-[22px] shrink-0" />
+                <WebIcon name="cpu" className="banner-header-icon w-[22px] h-[22px] shrink-0" />
                 <h1
                   className="typo-h3 card-title-synced font-play not-italic tracking-tight truncate"
                   data-card-title="true"
@@ -527,7 +393,6 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
                           value={searchQuery}
                           onChange={(e) => {
                             setSearchQuery(e.target.value);
-                            if (expandedBentoId) setExpandedBentoId(null);
                           }}
                           placeholder={isEn ? 'Search systems...' : 'Tìm hệ thống...'}
                           className="banner-search-input h-9 w-full pl-8 pr-7 py-0 rounded-full typo-input font-play focus:outline-none"
@@ -575,7 +440,6 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
                           type="button"
                           onClick={() => {
                             SoundEngine.playTap();
-                            setExpandedBentoId(null);
                             setIsCircleVideoPlaying(false);
                             setViewMode('matrix');
                             closeMenu();
@@ -610,7 +474,6 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
                             onClick={() => {
                               SoundEngine.playTap();
                               setActiveCategory(seg.id);
-                              setExpandedBentoId(null);
                               setIsCircleVideoPlaying(false);
                               closeMenu();
                             }}
@@ -659,20 +522,6 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
                               : 'Video giới thiệu'}
                         </span>
                       </button>
-
-                      {expandedBentoId && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setExpandedBentoId(null);
-                            closeMenu();
-                          }}
-                          className="banner-control-pill h-9 w-full inline-flex items-center justify-center gap-1.5 px-3 rounded-full typo-button font-play cursor-pointer"
-                        >
-                          <Minimize2 className="w-3.5 h-3.5 shrink-0" />
-                          <span>{isEn ? 'Back to 12 Systems' : 'Thu gọn 12 thẻ'}</span>
-                        </button>
-                      )}
                     </div>
                   </>
                 )}
@@ -736,105 +585,88 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
                               role="option"
                               aria-selected={isActive}
                               data-selected={isActive ? 'true' : undefined}
-                              onClick={() => {
-                                SoundEngine.playTap();
-                                setActiveCategory(seg.id);
-                                setExpandedBentoId(null);
-                                setIsCircleVideoPlaying(false);
-                                setIsFilterDropdownOpen(false);
-                              }}
-                              className={cn(
-                                'theme-dropdown-option w-full flex items-center justify-between px-3 py-2 rounded-[14px] typo-nav font-play transition-all cursor-pointer text-left',
-                                isActive ? 'shadow-xs font-bold' : ''
-                              )}
-                            >
-                              <span>{seg.label}</span>
-                              {isActive && <SpringTick active={isActive} />}
-                            </button>
-                          );
-                        })}
-                      </SpringDropdownMenu>
-                    )}
-                  </AnimatePresence>
-                </div>
+                                onClick={() => {
+                                  SoundEngine.playTap();
+                                  setActiveCategory(seg.id);
+                                  setIsCircleVideoPlaying(false);
+                                  setIsFilterDropdownOpen(false);
+                                }}
+                                className={cn(
+                                  'theme-dropdown-option w-full flex items-center justify-between px-3 py-2 rounded-[14px] typo-nav font-play transition-all cursor-pointer text-left',
+                                  isActive ? 'shadow-xs font-bold' : ''
+                                )}
+                              >
+                                <span>{seg.label}</span>
+                                {isActive && <SpringTick active={isActive} />}
+                              </button>
+                            );
+                          })}
+                        </SpringDropdownMenu>
+                      )}
+                    </AnimatePresence>
+                  </div>
 
-                {/* Sơ đồ hệ thống */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    SoundEngine.playTechChimeExpand();
-                    setIsEcosystemDiagramOpen(true);
-                  }}
-                  className="banner-primary-cta h-9 inline-flex items-center gap-1.5 px-3.5 py-0 rounded-full transition-all cursor-pointer typo-button font-play"
-                  title={isEn ? 'System Architecture Diagram' : 'Mở Sơ đồ liên kết hệ thống'}
-                >
-                  <WebIcon name="git-merge" className="w-3.5 h-3.5 text-current shrink-0" />
-                  <span>{isEn ? 'Architecture' : 'Sơ đồ hệ thống'}</span>
-                </button>
-
-                {/* Chuyển chế độ Lưới / Bảng ma trận */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    SoundEngine.playTap();
-                    setExpandedBentoId(null);
-                    setIsCircleVideoPlaying(false);
-                    setViewMode((prev) => (prev === 'grid' ? 'matrix' : 'grid'));
-                  }}
-                  className="banner-control-pill h-9 inline-flex items-center gap-1.5 px-3 py-0 rounded-full transition-colors cursor-pointer typo-button font-play"
-                  title={
-                    viewMode === 'grid'
-                      ? isEn
-                        ? 'Switch to Matrix Table'
-                        : 'Xem bảng ma trận kỹ thuật 12 hệ thống'
-                      : isEn
-                        ? 'Switch to Card Grid'
-                        : 'Quay về lưới 12 thẻ hệ thống'
-                  }
-                >
-                  {viewMode === 'grid' ? (
-                    <>
-                      <Table className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
-                      <span className="hidden sm:inline">{isEn ? 'Matrix' : 'Ma trận'}</span>
-                    </>
-                  ) : (
-                    <>
-                      <LayoutGrid className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
-                      <span className="hidden sm:inline">{isEn ? 'Grid' : 'Dạng lưới'}</span>
-                    </>
-                  )}
-                </button>
-
-                {expandedBentoId && (
+                  {/* Sơ đồ hệ thống */}
                   <button
                     type="button"
                     onClick={() => {
-                      SoundEngine.playTechChimeCollapse?.();
-                      setExpandedBentoId(null);
+                      SoundEngine.playTechChimeExpand();
+                      setIsEcosystemDiagramOpen(true);
                     }}
-                    className="banner-control-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full typo-button font-play cursor-pointer transition"
+                    className="banner-primary-cta h-9 inline-flex items-center gap-1.5 px-3.5 py-0 rounded-full transition-all cursor-pointer typo-button font-play"
+                    title={isEn ? 'System Architecture Diagram' : 'Mở Sơ đồ liên kết hệ thống'}
                   >
-                    <Minimize2 className="w-3.5 h-3.5" />
-                    <span>{isEn ? 'Collapse Card' : 'Thu gọn thẻ'}</span>
+                    <WebIcon name="git-merge" className="w-3.5 h-3.5 text-current shrink-0" />
+                    <span>{isEn ? 'Architecture' : 'Sơ đồ hệ thống'}</span>
                   </button>
-                )}
-              </div>
 
-              {/* Tìm kiếm + Badge số lượng + Video tròn giới thiệu */}
-              <div className="flex items-center gap-2 ml-auto shrink-0 max-w-full">
-                <div className="relative w-32 sm:w-44 md:w-48">
-                  <WebIcon
-                    name="search"
-                    className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                  />
-                  <input
-                    id="systems-search-input"
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => {
-                      setSearchQuery(e.target.value);
-                      if (expandedBentoId) setExpandedBentoId(null);
+                  {/* Chuyển chế độ Lưới / Bảng ma trận */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      SoundEngine.playTap();
+                      setIsCircleVideoPlaying(false);
+                      setViewMode((prev) => (prev === 'grid' ? 'matrix' : 'grid'));
                     }}
+                    className="banner-control-pill h-9 inline-flex items-center gap-1.5 px-3 py-0 rounded-full transition-colors cursor-pointer typo-button font-play"
+                    title={
+                      viewMode === 'grid'
+                        ? isEn
+                          ? 'Switch to Matrix Table'
+                          : 'Xem bảng ma trận kỹ thuật 12 hệ thống'
+                        : isEn
+                          ? 'Switch to Card Grid'
+                          : 'Quay về lưới 12 thẻ hệ thống'
+                    }
+                  >
+                    {viewMode === 'grid' ? (
+                      <>
+                        <Table className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
+                        <span className="hidden sm:inline">{isEn ? 'Matrix' : 'Ma trận'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <LayoutGrid className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
+                        <span className="hidden sm:inline">{isEn ? 'Grid' : 'Dạng lưới'}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* Tìm kiếm + Badge số lượng + Video tròn giới thiệu */}
+                <div className="flex items-center gap-2 ml-auto shrink-0 max-w-full">
+                  <div className="relative w-32 sm:w-44 md:w-48">
+                    <WebIcon
+                      name="search"
+                      className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                    />
+                    <input
+                      id="systems-search-input"
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => {
+                        setSearchQuery(e.target.value);
+                      }}
                     placeholder={isEn ? 'Search systems...' : 'Tìm hệ thống...'}
                     aria-label={isEn ? 'Search systems' : 'Tìm kiếm hệ thống'}
                     className="banner-search-input h-9 w-full pl-8 pr-7 py-0 rounded-full typo-body font-normal font-play focus:outline-none"
@@ -1162,61 +994,50 @@ export const SystemsView: React.FC<SystemsViewProps> = ({ currentTheme }) => {
               </table>
             </div>
           ) : (
-            /* LƯỚI BENTO STUDIO 12 THẺ HỆ THỐNG (TÍCH HỢP CHI TIẾT VÀO THẺ + BUNG RỘNG BẰNG 6 THẺ CỘNG LẠI) */
-            <LayoutGroup id="systems-bento-layout-group">
+            /* LƯỚI BENTO STUDIO 12 THẺ HỆ THỐNG */
+            <div
+              id="systems-cards-wrapper"
+              ref={cardsWrapperRef}
+              className="relative w-full flex flex-col"
+            >
               <div
-                id="systems-cards-wrapper"
-                ref={cardsWrapperRef}
-                className="relative w-full flex flex-col"
+                id="systems-cards-grid"
+                ref={cardsGridRef}
+                data-system-bento-grid="true"
+                data-card-layout="equal-grid"
+                data-card-shape="horizontal-rect"
+                className="unified-cards-grid systems-cards-grid systems-responsive-grid sys-bento-studio-grid card-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 grid-flow-dense items-stretch w-full min-w-0"
               >
-                <div
-                  id="systems-cards-grid"
-                  ref={cardsGridRef}
-                  data-system-bento-grid="true"
-                  data-card-layout="responsive-grid"
-                  data-card-shape="horizontal-rect"
-                  style={
-                    gridCols >= 2 && baseCardHeight > 0
-                      ? { gridAutoRows: `${baseCardHeight}px` }
-                      : undefined
-                  }
-                  className="unified-cards-grid systems-cards-grid systems-responsive-grid sys-bento-studio-grid card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 grid-flow-dense items-stretch w-full min-w-0"
-                >
-                  {filteredSystems.map((item) => (
-                    <SystemBentoCard
-                      key={item.id}
-                      sys={item}
-                      allSystems={orderedAllSystems}
-                      isEn={isEn}
-                      isExpanded={expandedBentoId === item.id}
-                      hasAnyExpanded={Boolean(expandedBentoId)}
-                      expandedSixCardHeight={expandedSixCardHeight}
-                      onToggleExpand={handleToggleBentoCard}
-                      onCollapse={handleCollapseBentoCard}
-                      onSelectSystem={selectAndScrollSystem}
-                      onOpenDiagram={() => setIsEcosystemDiagramOpen(true)}
-                      showToast={showToast}
-                      cardRef={(el) => {
-                        cardRefs.current[item.id] = el;
-                      }}
-                    />
-                  ))}
-                </div>
+                {filteredSystems.map((item) => (
+                  <SystemBentoCard
+                    key={item.id}
+                    sys={item}
+                    isEn={isEn}
+                    showToast={showToast}
+                    cardRef={(el) => {
+                      cardRefs.current[item.id] = el;
+                    }}
+                  />
+                ))}
               </div>
-            </LayoutGroup>
+            </div>
           )}
           </div>
         </div>
       </div>
 
       {/* SƠ ĐỒ LIÊN KẾT HỆ THỐNG MODAL */}
-      <EcosystemDiagramModal
-        isOpen={isEcosystemDiagramOpen}
-        onClose={() => setIsEcosystemDiagramOpen(false)}
-        onShowNotification={showToast}
-      />
+      {isEcosystemDiagramOpen && (
+        <Suspense fallback={null}>
+          <EcosystemDiagramModal
+            isOpen={isEcosystemDiagramOpen}
+            onClose={() => setIsEcosystemDiagramOpen(false)}
+            onShowNotification={showToast}
+          />
+        </Suspense>
+      )}
     </div>
   );
-};
+});
 
 export default SystemsView;

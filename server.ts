@@ -1,7 +1,6 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import express from 'express';
-import dns from 'node:dns/promises';
-import net from 'node:net';
+import fs from 'node:fs';
 import path from 'node:path';
 import { Readable } from 'node:stream';
 import type { ReadableStream as NodeReadableStream } from 'node:stream/web';
@@ -12,12 +11,41 @@ import {
   buildTriNhanSystemPrompt,
   findVerifiedFallbackAnswer,
 } from './src/data/triNhanKnowledgeBase.ts';
+import crypto from 'node:crypto';
+import {
+  SECURITY_LIMITS,
+  ConcurrencyGate,
+  assertSafePublicHttpsUrl,
+  createCorsMiddleware,
+  createDailyAiQuotaMiddleware,
+  createMemoryRateLimitStore,
+  createRateLimiter,
+  isAllowedDriveVideoHost,
+  isAllowedExtractedStreamHost,
+  isAllowedGooglePhotosPageHost,
+  isAllowedRequestOrigin,
+  parseAiDailyQuotaLimit,
+  parseAllowedOrigins,
+  parseTrustProxySetting,
+  sanitizeChatHistory,
+  validateBatchTextsInput,
+  withTimeout,
+} from './src/server/security.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// Load .env.local first (matching Vite & README), then fallback to .env
+const envLocalPath = path.resolve(process.cwd(), '.env.local');
+if (fs.existsSync(envLocalPath)) {
+  dotenv.config({ path: envLocalPath });
+}
+dotenv.config();
+
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
+
+const geminiGate = new ConcurrencyGate(SECURITY_LIMITS.GEMINI_MAX_CONCURRENT);
 
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -191,61 +219,6 @@ function setWebpInCache(key: string, buffer: Buffer, contentType: string): void 
   webpCacheTotalBytes += buffer.byteLength;
 }
 
-function isPrivateOrReservedIp(ip: string): boolean {
-  const normalized = ip.replace(/^::ffff:/i, '');
-  const version = net.isIP(normalized);
-  if (version === 4) {
-    const parts = normalized.split('.').map(Number);
-    if (parts.length !== 4 || parts.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) {
-      return true;
-    }
-    const [a, b] = parts;
-    if (a === 0 || a === 10 || a === 127) return true;
-    if (a === 169 && b === 254) return true;
-    if (a === 172 && b >= 16 && b <= 31) return true;
-    if (a === 192 && b === 168) return true;
-    if (a === 100 && b >= 64 && b <= 127) return true;
-    if (a >= 224) return true;
-    return false;
-  }
-  if (version === 6) {
-    const lower = normalized.toLowerCase();
-    if (lower === '::' || lower === '::1') return true;
-    if (lower.startsWith('fe80:') || lower.startsWith('fc') || lower.startsWith('fd') || lower.startsWith('ff')) {
-      return true;
-    }
-    return false;
-  }
-  return true;
-}
-
-async function assertSafePublicHttpsUrl(rawUrl: string): Promise<URL> {
-  const parsed = new URL(rawUrl);
-  if (parsed.protocol !== 'https:' || parsed.username || parsed.password) {
-    throw new Error('Chỉ hỗ trợ URL HTTPS công khai hợp lệ.');
-  }
-  const hostname = parsed.hostname.toLowerCase();
-  if (
-    !hostname ||
-    hostname === 'localhost' ||
-    hostname.endsWith('.local') ||
-    hostname.endsWith('.internal') ||
-    hostname.endsWith('.localhost')
-  ) {
-    throw new Error('Không cho phép truy cập máy chủ nội bộ.');
-  }
-  if (net.isIP(hostname)) {
-    if (isPrivateOrReservedIp(hostname)) {
-      throw new Error('Không cho phép địa chỉ IP nội bộ.');
-    }
-    return parsed;
-  }
-  const records = await dns.lookup(hostname, { all: true });
-  if (!records.length || records.some((r) => isPrivateOrReservedIp(r.address))) {
-    throw new Error('Tên miền trỏ đến địa chỉ mạng không hợp lệ.');
-  }
-  return parsed;
-}
 
 async function fetchPublicImageWithSafeRedirects(initialUrl: string, signal: AbortSignal): Promise<Response> {
   let currentUrl = initialUrl;
@@ -299,9 +272,158 @@ async function readResponseBufferWithLimit(res: Response, maxBytes: number): Pro
   return Buffer.concat(chunks.map((c) => Buffer.from(c)));
 }
 
+async function fetchWithSafeValidatedRedirects(
+  initialUrl: string,
+  options: {
+    method?: 'GET' | 'HEAD';
+    headers?: Record<string, string>;
+    signal: AbortSignal;
+    validateHost?: (hostname: string) => boolean;
+    maxHops?: number;
+  }
+): Promise<{ response: Response; finalUrl: string }> {
+  let currentUrl = initialUrl;
+  const maxHops = options.maxHops ?? 4;
+  for (let hop = 0; hop <= maxHops; hop++) {
+    const safeUrl = await assertSafePublicHttpsUrl(currentUrl);
+    if (options.validateHost && !options.validateHost(safeUrl.hostname)) {
+      throw new Error('Máy chủ đích không nằm trong danh sách cho phép.');
+    }
+    const upstreamRes = await fetch(safeUrl.toString(), {
+      method: options.method ?? 'GET',
+      redirect: 'manual',
+      signal: options.signal,
+      headers: options.headers,
+    });
+    if (upstreamRes.status >= 300 && upstreamRes.status < 400) {
+      const location = upstreamRes.headers.get('location');
+      if (!location) {
+        throw new Error('Upstream redirect missing location');
+      }
+      currentUrl = new URL(location, safeUrl).toString();
+      continue;
+    }
+    return { response: upstreamRes, finalUrl: safeUrl.toString() };
+  }
+  throw new Error('Too many redirects');
+}
+
+const { origins: ALLOWED_ORIGINS, invalid: INVALID_ALLOWED_ORIGINS } = parseAllowedOrigins(
+  process.env.ALLOWED_ORIGINS
+);
+if (INVALID_ALLOWED_ORIGINS.length > 0) {
+  console.warn(
+    `[Security Config] Bỏ qua ALLOWED_ORIGINS không hợp lệ: ${INVALID_ALLOWED_ORIGINS.join(', ')}`
+  );
+}
+
+const TRUST_PROXY_CONFIG = parseTrustProxySetting(process.env.TRUST_PROXY);
+if (!TRUST_PROXY_CONFIG.valid && TRUST_PROXY_CONFIG.reason) {
+  console.warn(`[Security Config] ${TRUST_PROXY_CONFIG.reason} Đã tự động đặt TRUST_PROXY=false.`);
+}
+if (isProduction && TRUST_PROXY_CONFIG.value === true) {
+  console.warn(
+    '[Security Config] TRUST_PROXY=true không được khuyến nghị trên Production; hãy dùng số cấp proxy (ví dụ 1) hoặc danh sách IP/CIDR đáng tin cậy.'
+  );
+}
+
+const AI_DAILY_QUOTA_CONFIG = parseAiDailyQuotaLimit(
+  process.env.AI_DAILY_QUOTA_PER_IP,
+  SECURITY_LIMITS.AI_DAILY_QUOTA_DEFAULT
+);
+if (!AI_DAILY_QUOTA_CONFIG.valid && AI_DAILY_QUOTA_CONFIG.reason) {
+  console.warn(`[Security Config] ${AI_DAILY_QUOTA_CONFIG.reason}`);
+}
+
+const DRIVE_VIDEO_MAX_REDIRECTS = 4;
+const PHOTOS_HTML_MAX_BYTES = 2 * 1024 * 1024;
+
+function isValidOptionalBearerToken(req: express.Request): boolean {
+  const configuredToken = (process.env.API_ACCESS_TOKEN || '').trim();
+  if (!configuredToken) {
+    return true;
+  }
+  const authHeader = req.headers.authorization;
+  if (typeof authHeader !== 'string' || !authHeader.startsWith('Bearer ')) {
+    return false;
+  }
+  const presented = authHeader.slice(7).trim();
+  if (!presented) {
+    return false;
+  }
+  const expectedDigest = crypto.createHash('sha256').update(configuredToken).digest();
+  const actualDigest = crypto.createHash('sha256').update(presented).digest();
+  return crypto.timingSafeEqual(expectedDigest, actualDigest);
+}
+
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: '2mb' }));
+  app.disable('x-powered-by');
+  app.set('trust proxy', TRUST_PROXY_CONFIG.value);
+  app.use(express.json({ limit: '256kb' }));
+
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-site');
+    next();
+  });
+
+  app.use(
+    '/api',
+    createCorsMiddleware({
+      allowedOrigins: ALLOWED_ORIGINS,
+      trustProxy: TRUST_PROXY_CONFIG.isTrusted,
+      isProduction,
+    })
+  );
+
+  const requireAllowedOrigin: express.RequestHandler = (req, res, next) => {
+    if (
+      !isAllowedRequestOrigin(req, ALLOWED_ORIGINS, isProduction, {
+        trustProxy: TRUST_PROXY_CONFIG.isTrusted,
+      })
+    ) {
+      res.status(403).json({ error: 'Origin không được phép truy cập API.' });
+      return;
+    }
+    if (!isValidOptionalBearerToken(req)) {
+      res.status(401).json({ error: 'Yêu cầu xác thực Bearer token hợp lệ để truy cập API AI.' });
+      return;
+    }
+    next();
+  };
+
+  app.get('/api/health', (_req, res) => {
+    res.json({
+      ok: true,
+      status: 'healthy',
+      env: isProduction ? 'production' : 'development',
+      geminiConfigured: Boolean(getGeminiClient()),
+      timestamp: new Date().toISOString(),
+    });
+  });
+
+  const mediaRateLimit = createRateLimiter({
+    bucket: 'media',
+    windowMs: SECURITY_LIMITS.MEDIA_RATE_WINDOW_MS,
+    maxRequests: SECURITY_LIMITS.MEDIA_RATE_MAX_REQUESTS,
+  });
+
+  const aiRateLimit = createRateLimiter({
+    bucket: 'ai',
+    windowMs: SECURITY_LIMITS.AI_RATE_WINDOW_MS,
+    maxRequests: SECURITY_LIMITS.AI_RATE_MAX_REQUESTS,
+  });
+
+  const aiDailyQuotaStore = createMemoryRateLimitStore();
+  const aiDailyQuota = createDailyAiQuotaMiddleware({
+    bucket: 'ai-daily',
+    maxDailyRequests: AI_DAILY_QUOTA_CONFIG.limit,
+    store: aiDailyQuotaStore,
+  });
+
+  app.use('/api/media', mediaRateLimit);
 
   // Auto-compress and convert external image URLs to WebP with in-memory LRU cache
   app.get('/api/media/webp', async (req, res) => {
@@ -352,8 +474,8 @@ async function startServer() {
       const sourceBuffer = await readResponseBufferWithLimit(upstreamRes, WEBP_MAX_UPSTREAM_BYTES);
       clearTimeout(timeoutId);
 
-      // Giữ nguyên GIF (tránh mất animation) và SVG
-      if (contentType === 'image/gif' || contentType === 'image/svg+xml') {
+      // Giữ nguyên GIF (tránh mất animation); chuyển đổi SVG qua sharp để chặn XSS nhúng trong SVG
+      if (contentType === 'image/gif') {
         setWebpInCache(cacheKey, sourceBuffer, contentType);
         res.setHeader('Content-Type', contentType);
         res.setHeader('Cache-Control', 'public, max-age=86400');
@@ -409,11 +531,12 @@ async function startServer() {
         upstreamHeaders.Range = req.headers.range;
       }
 
-      const upstreamRes = await fetch(upstreamUrl, {
+      const { response: upstreamRes } = await fetchWithSafeValidatedRedirects(upstreamUrl, {
         method: req.method === 'HEAD' ? 'HEAD' : 'GET',
         headers: upstreamHeaders,
-        redirect: 'follow',
         signal: controller.signal,
+        validateHost: isAllowedDriveVideoHost,
+        maxHops: DRIVE_VIDEO_MAX_REDIRECTS,
       });
 
       if (!upstreamRes.ok && upstreamRes.status !== 206) {
@@ -476,12 +599,7 @@ async function startServer() {
       return;
     }
 
-    const isAllowedHost =
-      parsed.protocol === 'https:' &&
-      (parsed.hostname === 'photos.app.goo.gl' ||
-        parsed.hostname === 'photos.google.com' ||
-        parsed.hostname.endsWith('.googleusercontent.com'));
-    if (!isAllowedHost) {
+    if (!isAllowedGooglePhotosPageHost(parsed.hostname)) {
       res.status(403).json({
         error: 'Chỉ hỗ trợ liên kết chia sẻ công khai từ Google Photos.',
       });
@@ -489,36 +607,50 @@ async function startServer() {
     }
 
     const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), SECURITY_LIMITS.PHOTOS_TIMEOUT_MS);
     res.on('close', () => {
+      clearTimeout(timeoutId);
       if (!res.writableEnded) controller.abort();
     });
 
     try {
-      const pageRes = await fetch(parsed.toString(), {
+      const { response: pageRes, finalUrl } = await fetchWithSafeValidatedRedirects(parsed.toString(), {
         headers: {
           'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
         },
-        redirect: 'follow',
         signal: controller.signal,
+        validateHost: (host) =>
+          isAllowedGooglePhotosPageHost(host) || host.toLowerCase() === 'accounts.google.com',
+        maxHops: 5,
       });
 
-      if (pageRes.url.includes('accounts.google.com')) {
+      if (finalUrl.includes('accounts.google.com') || pageRes.url.includes('accounts.google.com')) {
+        clearTimeout(timeoutId);
         res.status(403).json({ error: 'Liên kết Google Photos yêu cầu đăng nhập.' });
         return;
       }
 
-      const html = await pageRes.text();
+      const htmlBuffer = await readResponseBufferWithLimit(pageRes, PHOTOS_HTML_MAX_BYTES);
+      const html = htmlBuffer.toString('utf8');
       const videoMatch =
         html.match(/https:\/\/video-downloads\.googleusercontent\.com\/[^"'\s\\<>]+/i) ||
         html.match(/https:\/\/lh3\.googleusercontent\.com\/[^"'\s\\<>]+=m(?:37|22|18)\b/i) ||
         html.match(/https:\/\/[^"'\s\\<>]+\.googlevideo\.com\/[^"'\s\\<>]+/i);
 
       if (!videoMatch?.[0]) {
+        clearTimeout(timeoutId);
         res.status(404).json({ error: 'Không tìm thấy luồng MP4 công khai trong liên kết Google Photos này.' });
         return;
       }
 
       const streamUrl = videoMatch[0].replace(/\\u003d/g, '=').replace(/\\u0026/g, '&');
+      const streamParsed = await assertSafePublicHttpsUrl(streamUrl);
+      if (!isAllowedExtractedStreamHost(streamParsed.hostname)) {
+        clearTimeout(timeoutId);
+        res.status(403).json({ error: 'URL luồng video không thuộc tên miền phát hợp lệ.' });
+        return;
+      }
+
       const upstreamHeaders: Record<string, string> = {
         'User-Agent': 'Mozilla/5.0 (compatible; PortfolioVideoStream/1.0)',
       };
@@ -526,12 +658,14 @@ async function startServer() {
         upstreamHeaders.Range = req.headers.range;
       }
 
-      const upstreamRes = await fetch(streamUrl, {
+      const { response: upstreamRes } = await fetchWithSafeValidatedRedirects(streamParsed.toString(), {
         method: req.method === 'HEAD' ? 'HEAD' : 'GET',
         headers: upstreamHeaders,
-        redirect: 'follow',
         signal: controller.signal,
+        validateHost: isAllowedExtractedStreamHost,
+        maxHops: 4,
       });
+      clearTimeout(timeoutId);
 
       if (!upstreamRes.ok && upstreamRes.status !== 206) {
         res.status(upstreamRes.status).end();
@@ -560,6 +694,7 @@ async function startServer() {
       });
       nodeStream.pipe(res);
     } catch (err: unknown) {
+      clearTimeout(timeoutId);
       if ((err as { name?: string })?.name === 'AbortError') return;
       if (!res.headersSent) {
         res.status(502).json({ error: 'Không thể tải video từ Google Photos lúc này.' });
@@ -570,15 +705,23 @@ async function startServer() {
   });
 
   // Gemini TTS endpoint using male Puck voice (Southern Vietnamese & English)
-  app.post('/api/tts', async (req, res) => {
+  app.post('/api/tts', requireAllowedOrigin, aiRateLimit, aiDailyQuota, async (req, res) => {
     try {
-      const text = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
+      const rawText = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
       const lang = req.body?.lang === 'en' ? 'en' : 'vi';
 
-      if (!text) {
+      if (!rawText) {
         res.status(400).json({ error: 'Thiếu nội dung văn bản cần đọc.', fallback: true });
         return;
       }
+      if (rawText.length > SECURITY_LIMITS.TTS_MAX_TEXT_CHARS) {
+        res.status(400).json({
+          error: `Nội dung đọc tối đa ${SECURITY_LIMITS.TTS_MAX_TEXT_CHARS} ký tự.`,
+          fallback: true,
+        });
+        return;
+      }
+      const text = rawText;
 
       const ai = getGeminiClient();
       if (!ai) {
@@ -604,30 +747,47 @@ async function startServer() {
           ? 'Bright, cheerful, natural 10-year-old boy voice with clear, friendly youthful articulation.'
           : 'Bright, cheerful, natural 10-year-old Vietnamese boy voice (trẻ em nam 10 tuổi), authentic Southern Vietnamese (Miền Nam Việt Nam, Sài Gòn) accent, clear articulation, warm and lively youthful tone.';
 
-      const response = await ai.models.generateContent({
-        model: TTS_MODEL,
-        contents: [
-          {
-            role: 'user',
-            parts: [
+      if (!geminiGate.tryAcquire()) {
+        res.json({
+          fallback: true,
+          error: 'Hệ thống AI đang bận, đang dùng giọng đọc trình duyệt dự phòng.',
+        });
+        return;
+      }
+
+      let response;
+      try {
+        response = await withTimeout(
+          ai.models.generateContent({
+            model: TTS_MODEL,
+            contents: [
               {
-                text,
-                speechMetadata: {
-                  style: speechStyle,
-                },
+                role: 'user',
+                parts: [
+                  {
+                    text,
+                    speechMetadata: {
+                      style: speechStyle,
+                    },
+                  },
+                ],
               },
             ],
-          },
-        ],
-        config: {
-          responseModalities: ['AUDIO'],
-          speechConfig: {
-            voiceConfig: {
-              prebuiltVoiceConfig: { voiceName: 'Puck' },
+            config: {
+              responseModalities: ['AUDIO'],
+              speechConfig: {
+                voiceConfig: {
+                  prebuiltVoiceConfig: { voiceName: 'Puck' },
+                },
+              },
             },
-          },
-        },
-      });
+          }),
+          SECURITY_LIMITS.GEMINI_TIMEOUT_MS,
+          'Gemini TTS'
+        );
+      } finally {
+        geminiGate.release();
+      }
 
       const part = response.candidates?.[0]?.content?.parts?.[0];
       const base64Audio = part?.inlineData?.data;
@@ -657,20 +817,30 @@ async function startServer() {
         });
         return;
       }
-      console.warn('[TTS Fallback]', message);
-      res.json({ error: message, fallback: true });
+      console.warn('[TTS Fallback]', message.slice(0, 200));
+      res.json({
+        error: 'Không thể tạo giọng đọc AI lúc này, đang dùng giọng đọc trình duyệt dự phòng.',
+        fallback: true,
+      });
     }
   });
 
   // Bilingual translation helper grounded strictly on existing Vietnamese CV data
-  app.post('/api/assistant/translate', async (req, res) => {
-    const text = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
+  app.post('/api/assistant/translate', requireAllowedOrigin, aiRateLimit, aiDailyQuota, async (req, res) => {
+    const rawText = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
     const targetLang: 'vi' | 'en' = req.body?.targetLang === 'en' ? 'en' : 'vi';
 
-    if (!text) {
+    if (!rawText) {
       res.status(400).json({ error: 'Missing text' });
       return;
     }
+    if (rawText.length > SECURITY_LIMITS.TRANSLATE_MAX_TEXT_CHARS) {
+      res.status(400).json({
+        error: `Text exceeds maximum ${SECURITY_LIMITS.TRANSLATE_MAX_TEXT_CHARS} characters.`,
+      });
+      return;
+    }
+    const text = rawText;
 
     const cached = getCachedTranslation(targetLang, text);
     if (cached) {
@@ -700,33 +870,46 @@ async function startServer() {
         ? 'Translate the provided Vietnamese customer experience portfolio Q&A content accurately into clear, natural, professional English. Preserve every fact, number, company name, year, metric, and person name (Nguyễn Hùng Thái, Trí Nhân) without adding or altering any information. Return only the translated text.'
         : 'Dịch chính xác nội dung sang tiếng Việt tự nhiên, giữ nguyên 100% số liệu, tên riêng và thông tin gốc. Chỉ trả về văn bản đã dịch.';
 
-    let lastQuotaRetrySec = 0;
-    for (const model of availableModels) {
-      try {
-        const response = await ai.models.generateContent({
-          model,
-          contents: text,
-          config: {
-            systemInstruction: instruction,
-          },
-        });
+    if (!geminiGate.tryAcquire()) {
+      res.json({ translatedText: text, fallback: true });
+      return;
+    }
 
-        const translatedText = response.text?.trim() || text;
-        if (translatedText !== text) {
-          setCachedTranslation(targetLang, text, translatedText);
+    let lastQuotaRetrySec = 0;
+    try {
+      for (const model of availableModels) {
+        try {
+          const response = await withTimeout(
+            ai.models.generateContent({
+              model,
+              contents: text,
+              config: {
+                systemInstruction: instruction,
+              },
+            }),
+            SECURITY_LIMITS.GEMINI_TIMEOUT_MS,
+            'Gemini Translate'
+          );
+
+          const translatedText = response.text?.trim() || text;
+          if (translatedText !== text) {
+            setCachedTranslation(targetLang, text, translatedText);
+          }
+          res.json({ translatedText, model });
+          return;
+        } catch (err) {
+          const { isQuota, cooldownMs, message } = parseQuotaError(err);
+          if (isQuota) {
+            markModelQuotaCooldown(model, cooldownMs, message);
+            lastQuotaRetrySec = Math.ceil(cooldownMs / 1000);
+            continue;
+          }
+          console.warn('[Assistant Translate Fallback]', message);
+          break;
         }
-        res.json({ translatedText, model });
-        return;
-      } catch (err) {
-        const { isQuota, cooldownMs, message } = parseQuotaError(err);
-        if (isQuota) {
-          markModelQuotaCooldown(model, cooldownMs, message);
-          lastQuotaRetrySec = Math.ceil(cooldownMs / 1000);
-          continue;
-        }
-        console.warn('[Assistant Translate Fallback]', message);
-        break;
       }
+    } finally {
+      geminiGate.release();
     }
 
     res.json({
@@ -738,11 +921,13 @@ async function startServer() {
   });
 
   // Batch translation endpoint for instant whole-website switching (VI <-> EN)
-  app.post('/api/translate-batch', async (req, res) => {
-    const rawTexts: unknown[] = Array.isArray(req.body?.texts) ? req.body.texts : [];
-    const texts = rawTexts
-      .filter((item): item is string => typeof item === 'string' && item.trim().length > 0)
-      .slice(0, 45);
+  app.post('/api/translate-batch', requireAllowedOrigin, aiRateLimit, aiDailyQuota, async (req, res) => {
+    const validatedBatch = validateBatchTextsInput(req.body?.texts);
+    if (!validatedBatch.ok) {
+      res.status(400).json({ error: validatedBatch.error });
+      return;
+    }
+    const texts = validatedBatch.texts;
     const targetLang: 'vi' | 'en' = req.body?.targetLang === 'en' ? 'en' : 'vi';
 
     if (texts.length === 0) {
@@ -793,53 +978,69 @@ async function startServer() {
         ? 'You are translating an executive Customer Experience (CX) & Digital Transformation Portfolio website from Vietnamese to natural, concise, executive English. Input is a JSON array of strings. Return a JSON array of strings of the EXACT same length and order. CRITICAL RULES: Keep proper names unchanged (Nguyễn Hùng Thái, Trí Nhân, MobiFone, Shopee, Garena, Prudential Vietnam, MoMo, ShopeePay, Finviet, Power Service, etc.), preserve all numbers, years, percentages, currency, project codes (1.1, 8.1, Q01), and industry acronyms (CX, CSKH -> Customer Service/CS, SLA, KPI, OKR, CRM, SOP, RPA, BPO, BI, COPC, TQA, VoC, CJM, AI). Match concise button/label lengths cleanly. Return ONLY valid JSON array of strings.'
         : 'Dịch mảng JSON chuỗi đầu vào sang tiếng Việt tự nhiên, giữ nguyên số lượng phần tử, thứ tự, tên riêng và số liệu. Chỉ trả về mảng JSON các chuỗi.';
 
+    if (!geminiGate.tryAcquire()) {
+      res.json({
+        translations: texts.map((item) => getCachedTranslation(targetLang, item) || item),
+        fallback: true,
+      });
+      return;
+    }
+
     let lastQuotaRetrySec = 0;
 
-    for (const model of availableModels) {
-      try {
-        const response = await ai.models.generateContent({
-          model,
-          contents: JSON.stringify(uncachedUnique),
-          config: {
-            systemInstruction: instruction,
-            responseMimeType: 'application/json',
-          },
-        });
-
-        const rawOutput = response.text?.trim() || '';
-        let parsed: unknown = null;
+    try {
+      for (const model of availableModels) {
         try {
-          parsed = JSON.parse(rawOutput);
-        } catch {
-          const match = rawOutput.match(/\[[\s\S]*\]/);
-          if (match) {
-            parsed = JSON.parse(match[0]);
-          }
-        }
+          const response = await withTimeout(
+            ai.models.generateContent({
+              model,
+              contents: JSON.stringify(uncachedUnique),
+              config: {
+                systemInstruction: instruction,
+                responseMimeType: 'application/json',
+              },
+            }),
+            SECURITY_LIMITS.GEMINI_TIMEOUT_MS,
+            'Gemini Translate Batch'
+          );
 
-        if (Array.isArray(parsed) && parsed.length === uncachedUnique.length) {
-          uncachedUnique.forEach((src, idx) => {
-            const val = parsed[idx];
-            if (typeof val === 'string' && val.trim().length > 0) {
-              setCachedTranslation(targetLang, src, val.trim());
+          const rawOutput = response.text?.trim() || '';
+          let parsed: unknown = null;
+          try {
+            parsed = JSON.parse(rawOutput);
+          } catch {
+            const match = rawOutput.match(/\[[\s\S]*\]/);
+            if (match) {
+              parsed = JSON.parse(match[0]);
             }
-          });
-          res.json({
-            translations: texts.map((item) => getCachedTranslation(targetLang, item) || item),
-            model,
-          });
-          return;
+          }
+
+          if (Array.isArray(parsed) && parsed.length === uncachedUnique.length) {
+            uncachedUnique.forEach((src, idx) => {
+              const val = parsed[idx];
+              if (typeof val === 'string' && val.trim().length > 0) {
+                setCachedTranslation(targetLang, src, val.trim());
+              }
+            });
+            res.json({
+              translations: texts.map((item) => getCachedTranslation(targetLang, item) || item),
+              model,
+            });
+            return;
+          }
+        } catch (err) {
+          const { isQuota, cooldownMs, message } = parseQuotaError(err);
+          if (isQuota) {
+            markModelQuotaCooldown(model, cooldownMs, message);
+            lastQuotaRetrySec = Math.ceil(cooldownMs / 1000);
+            continue;
+          }
+          console.warn('[Translate Batch Fallback]', message);
+          break;
         }
-      } catch (err) {
-        const { isQuota, cooldownMs, message } = parseQuotaError(err);
-        if (isQuota) {
-          markModelQuotaCooldown(model, cooldownMs, message);
-          lastQuotaRetrySec = Math.ceil(cooldownMs / 1000);
-          continue;
-        }
-        console.warn('[Translate Batch Fallback]', message);
-        break;
       }
+    } finally {
+      geminiGate.release();
     }
 
     res.json({
@@ -851,17 +1052,17 @@ async function startServer() {
   });
 
   // Tri Nhan AI Assistant Chat endpoint (multi-turn Gemini grounded on Mr. Nguyen Hung Thai's portfolio & 47 Q&A)
-  app.post('/api/assistant/chat', async (req, res) => {
+  app.post('/api/assistant/chat', requireAllowedOrigin, aiRateLimit, aiDailyQuota, async (req, res) => {
     const rawMessage = typeof req.body?.message === 'string' ? req.body.message.trim() : '';
     const language: 'vi' | 'en' = req.body?.language === 'en' ? 'en' : 'vi';
-    const rawHistory = Array.isArray(req.body?.history) ? req.body.history : [];
+    const rawHistory = req.body?.history;
 
     if (!rawMessage) {
       res.status(400).json({ error: 'Vui lòng nhập nội dung câu hỏi.' });
       return;
     }
 
-    const message = rawMessage.slice(0, 2000);
+    const message = rawMessage.slice(0, SECURITY_LIMITS.CHAT_MAX_MESSAGE_CHARS);
     const localFallback = findVerifiedFallbackAnswer(message, language);
 
     const ai = getGeminiClient();
@@ -888,66 +1089,60 @@ async function startServer() {
       return;
     }
 
-    // Build clean multi-turn contents ensuring first role is always 'user' and roles alternate cleanly
-    const normalizedHistory: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [];
-    for (const item of rawHistory.slice(-10)) {
-      if (!item || typeof item.text !== 'string') continue;
-      const text = item.text.trim();
-      if (!text) continue;
-      const role: 'user' | 'model' = item.sender === 'user' ? 'user' : 'model';
-      if (normalizedHistory.length === 0 && role === 'model') {
-        continue;
-      }
-      const prev = normalizedHistory[normalizedHistory.length - 1];
-      if (prev && prev.role === role) {
-        prev.parts[0].text = `${prev.parts[0].text}\n\n${text}`;
-      } else {
-        normalizedHistory.push({ role, parts: [{ text }] });
-      }
-    }
-
-    // Append current user turn
-    const lastTurn = normalizedHistory[normalizedHistory.length - 1];
-    if (lastTurn && lastTurn.role === 'user') {
-      lastTurn.parts[0].text = message;
-    } else {
-      normalizedHistory.push({ role: 'user', parts: [{ text: message }] });
-    }
-
+    const normalizedHistory = sanitizeChatHistory(rawHistory, message);
     const systemInstruction = buildTriNhanSystemPrompt(language);
+
+    if (!geminiGate.tryAcquire()) {
+      res.json({
+        reply: localFallback.reply,
+        matchedTitle: localFallback.matchedTitle,
+        source: 'fallback',
+        fallback: true,
+      });
+      return;
+    }
+
     let lastQuotaRetrySec = 0;
 
-    for (const model of availableModels) {
-      try {
-        const response = await ai.models.generateContent({
-          model,
-          contents: normalizedHistory,
-          config: {
-            systemInstruction,
-          },
-        });
+    try {
+      for (const model of availableModels) {
+        try {
+          const response = await withTimeout(
+            ai.models.generateContent({
+              model,
+              contents: normalizedHistory,
+              config: {
+                systemInstruction,
+              },
+            }),
+            SECURITY_LIMITS.GEMINI_TIMEOUT_MS,
+            'Gemini Chat'
+          );
 
-        const reply = response.text?.trim();
-        if (reply) {
-          res.json({
-            reply,
-            matchedTitle: localFallback.matchedTitle,
-            source: 'gemini',
-            model,
-            fallback: false,
-          });
-          return;
+          const reply = response.text?.trim();
+          if (reply) {
+            res.json({
+              reply,
+              matchedTitle: localFallback.matchedTitle,
+              source: 'gemini',
+              model,
+              fallback: false,
+            });
+            return;
+          }
+        } catch (err) {
+          const { isQuota, cooldownMs, message: errMsg } = parseQuotaError(err);
+          if (isQuota) {
+            markModelQuotaCooldown(model, cooldownMs, errMsg);
+            lastQuotaRetrySec = Math.ceil(cooldownMs / 1000);
+            continue;
+          }
+          console.warn('[Assistant Chat Fallback]', errMsg);
+          break;
         }
-      } catch (err) {
-        const { isQuota, cooldownMs, message: errMsg } = parseQuotaError(err);
-        if (isQuota) {
-          markModelQuotaCooldown(model, cooldownMs, errMsg);
-          lastQuotaRetrySec = Math.ceil(cooldownMs / 1000);
-          continue;
-        }
-        console.warn('[Assistant Chat Fallback]', errMsg);
-        break;
       }
+    } finally {
+      geminiGate.release();
     }
 
     res.json({
@@ -958,6 +1153,10 @@ async function startServer() {
       quotaExhausted: lastQuotaRetrySec > 0,
       retryAfterSec: lastQuotaRetrySec || getRemainingCooldownSec(ASSISTANT_CHAT_MODELS),
     });
+  });
+
+  app.use('/api/*', (_req, res) => {
+    res.status(404).json({ error: 'API endpoint not found.' });
   });
 
   if (!isProduction) {

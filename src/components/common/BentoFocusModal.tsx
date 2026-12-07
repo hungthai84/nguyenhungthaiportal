@@ -6,7 +6,7 @@ interface BentoFocusModalProps {
   onClose: () => void;
 }
 
-export const BentoFocusModal: React.FC<BentoFocusModalProps> = ({
+export const BentoFocusModal: React.FC<BentoFocusModalProps> = React.memo(({
   cardKey,
   onClose,
 }) => {
@@ -111,4 +111,4 @@ export const BentoFocusModal: React.FC<BentoFocusModalProps> = ({
       </div>
     </div>
   );
-};
+});

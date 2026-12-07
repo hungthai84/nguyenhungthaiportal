@@ -9,7 +9,7 @@ import { DomainData } from '@/types';
 import { ServiceAssignmentsMap } from '@/context/BannerVideoContext';
 import { ServiceDomainKey } from '@/utils/bannerVideoMatcher';
 import { getExpandDetailRevealTransition } from '@/components/ui/ExpandCardMotion';
-import { U420CardHoverIcon, U420_STYLES, type U420Variant } from '@/components/ui/U420CardHoverIcon';
+import { U420CardHoverIcon, U420_STYLES } from '@/components/ui/U420CardHoverIcon';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
 
 const Activity = createAnimatedIcon('activity');
@@ -440,7 +440,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
       <style>{`
         html #services-page-container #services-expanded-card .bento-container {
           display: grid !important;
-          grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+          grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
           grid-auto-flow: dense !important;
           gap: 15px !important;
           width: 100% !important;
@@ -741,25 +741,10 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             border-color 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
         }
 
-        html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          border-radius: inherit;
-          pointer-events: none;
-          z-index: 5;
-          opacity: 0;
-          transition: opacity 0.28s ease;
-          background: radial-gradient(
-            380px circle at var(--mx, 50%) var(--my, 50%),
-            rgba(99, 102, 241, 0.1),
-            rgba(255, 255, 255, 0.28) 42%,
-            transparent 72%
-          ) !important;
-        }
-
+        html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item::before,
         html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item::after {
           display: none !important;
+          opacity: 0 !important;
         }
 
         @media (hover: hover) and (pointer: fine) {
@@ -775,17 +760,8 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-8px) scale(1.015) !important;
           }
 
-          html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="spotlight-3d"]:hover::before,
-          html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="neon"]:hover::before {
-            opacity: 1 !important;
-          }
-
           html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="float-shadow"]:hover {
             transform: translateY(-8px) scale(1.012) !important;
-          }
-
-          html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="float-shadow"]:hover::before {
-            opacity: 0.72 !important;
           }
 
           html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item[data-fx-mode="neon"]:hover {
@@ -815,11 +791,11 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           z-index: 15;
         }
 
-        /* Tablet Responsiveness (769px - 1080px): 2-column Bento */
-        @media (max-width: 1080px) {
+        /* Tablet Responsiveness (769px - 1099px): 2-column dense asymmetric Bento */
+        @media (max-width: 1099px) {
           html #services-page-container #services-expanded-card .bento-container {
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            gap: 16px !important;
+            gap: 15px !important;
           }
         }
 
@@ -913,9 +889,10 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             ? getExpandDetailRevealTransition(true, isClosing)
             : { duration: 0.48, delay: 0.2, ease: smoothEase }
         }
+        data-layout="bento-grid"
         className="bento-container service-bento-grid w-full min-w-0"
       >
-        {/* BENTO ITEM 1 (Cols 1-2, Row 1): Tổng Quan Lĩnh Vực — col-span-2 */}
+        {/* BENTO ITEM 1 (Cols 1-2, Row 1): Tổng Quan Lĩnh Vực — 2x1 nổi bật */}
         <ExpandedBentoTile
           tileId="hero"
           fxMode="spotlight-3d"
@@ -926,7 +903,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           <div className="absolute -right-14 -top-14 w-56 h-56 rounded-full bg-white/10 blur-3xl pointer-events-none" />
           <div className="absolute -left-16 -bottom-16 w-48 h-48 rounded-full bg-indigo-400/20 blur-3xl pointer-events-none" />
 
-          <div className="bento-hero-layout relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 min-w-0 max-[1080px]:pr-12">
+          <div className="bento-hero-layout relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 min-w-0 max-[1099px]:pr-12">
             <div className="flex-1 min-w-0 flex flex-col gap-2.5 w-full">
               <div className="flex items-start sm:items-center gap-3 min-w-0">
                 <span
@@ -948,7 +925,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                     <span className="break-words text-purple-100/95 service-light-ink">{fullTitle}</span>
                   </div>
                   <h2
-                    className="bento-unified-title font-play text-[16px] font-bold tracking-tight leading-snug text-white m-0 mt-1 [text-wrap:balance] break-words"
+                    className="bento-unified-title font-play typo-h3 font-bold tracking-tight leading-snug text-white m-0 mt-1 [text-wrap:balance] break-words"
                     title={fullTitle}
                   >
                     {formattedTitle}
@@ -957,7 +934,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                 <U420CardHoverIcon variant="c1" />
               </div>
               {summaryText && (
-                <p className="text-sm sm:text-[15px] text-purple-100/90 service-light-muted leading-relaxed m-0 max-w-2xl">
+                <p className="typo-body text-purple-100/90 service-light-muted leading-relaxed m-0 max-w-2xl">
                   {summaryText}
                 </p>
               )}
@@ -1000,7 +977,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <Building2 className="w-5 h-5 shrink-0 text-purple-400 service-light-purple" />
-                <h3 className="bento-unified-title font-play text-[16px] font-bold text-white tracking-tight m-0 truncate">
+                <h3 className="bento-unified-title font-play typo-h4 font-bold text-white tracking-tight m-0 truncate">
                   {isEn ? 'Enterprise Partners' : 'Doanh nghiệp tiêu biểu'}
                 </h3>
               </div>
@@ -1024,7 +1001,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
               const content = (
                 <>
                   <div
-                    className="company-logo-surface w-8 h-8 aspect-square rounded-full overflow-hidden shrink-0 flex items-center justify-center shadow-sm"
+                    className="company-logo-surface w-8 h-8 aspect-square rounded-full overflow-hidden shrink-0 flex items-center justify-center border-0 ring-0 shadow-none bg-transparent"
                   >
                     <BlurUpImage
                       src={partner.logo}
@@ -1076,25 +1053,25 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           </span>
         </ExpandedBentoTile>
 
-        {/* BENTO ITEM 3 (Col 1, Row 2): Năng lực & Phạm vi — 1x1 */}
+        {/* BENTO ITEM 3 (Col 4, Rows 1-2): Năng lực & Phạm vi — 1x2 thẻ dọc nổi bật */}
         <ExpandedBentoTile
           tileId="capability"
           fxMode="spotlight-3d"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #0891b2 0%, #1d4ed8 52%, #312e81 100%)"
-          className="justify-start gap-3.5 bg-gradient-to-br from-cyan-600 via-blue-700 to-indigo-900"
+          className="row-span-2 justify-start gap-3.5 bg-gradient-to-br from-cyan-600 via-blue-700 to-indigo-900"
         >
           <div className="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none" />
 
-          <div className="relative z-10 flex items-center gap-2.5 min-[1081px]:pr-11">
+          <div className="relative z-10 flex items-center gap-2.5 min-[1100px]:pr-11">
             <Compass className="w-5 h-5 shrink-0 text-cyan-200 service-light-cyan" />
-            <h3 className="bento-unified-title font-play text-[16px] font-bold text-white tracking-tight m-0 truncate">
+            <h3 className="bento-unified-title font-play typo-h4 font-bold text-white tracking-tight m-0 truncate">
               {isEn ? 'Capability & Scope' : 'Năng lực & Phạm vi'}
             </h3>
           </div>
 
           {expandedDomain.operationalCapability && (
-            <p className="relative z-10 text-xs sm:text-[13px] text-cyan-50/90 service-light-muted leading-relaxed m-0">
+            <p className="relative z-10 typo-body-sm text-cyan-50/90 service-light-muted leading-relaxed m-0">
               {expandedDomain.operationalCapability}
             </p>
           )}
@@ -1107,7 +1084,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                   data-bento-styled="true"
                   className="service-bento-subtile px-3.5 py-2.5 rounded-2xl bg-black/25 border border-white/15 hover:border-white/30 transition-colors"
                 >
-                  <div className="font-play text-[13px] font-bold text-cyan-200 service-light-cyan leading-snug">
+                  <div className="font-play typo-body-sm font-bold text-cyan-200 service-light-cyan leading-snug">
                     {item.label}
                   </div>
                   <div className="text-xs text-white/90 service-light-muted leading-relaxed mt-0.5">
@@ -1119,20 +1096,20 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           )}
         </ExpandedBentoTile>
 
-        {/* BENTO ITEM 4 (Col 2, Row 2): Kết quả đạt được & Chỉ số KPI — 1x1 */}
+        {/* BENTO ITEM 4 (Cols 1-2, Row 2): Kết quả đạt được & Chỉ số KPI — 2x1 nổi bật */}
         <ExpandedBentoTile
           tileId="kpis"
           fxMode="neon"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #be123c 0%, #9d174d 50%, #3b0764 100%)"
-          className="justify-between gap-3.5 bg-gradient-to-br from-rose-700 via-pink-800 to-purple-950"
+          className="col-span-2 justify-between gap-3.5 bg-gradient-to-br from-rose-700 via-pink-800 to-purple-950"
         >
           <div className="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-amber-300/20 blur-3xl pointer-events-none" />
 
           <div className="relative z-10 flex items-center justify-between gap-2 min-w-0">
             <div className="flex items-center gap-2 min-w-0">
               <Zap className="w-5 h-5 shrink-0 text-amber-300 service-light-rose" />
-              <h3 className="bento-unified-title gradient-text bg-gradient-to-r from-yellow-200 via-yellow-300 to-pink-200 font-play text-[16px] font-bold tracking-tight m-0 truncate">
+              <h3 className="bento-unified-title gradient-text bg-gradient-to-r from-yellow-200 via-yellow-300 to-pink-200 font-play typo-h4 font-bold tracking-tight m-0 truncate">
                 {isEn ? 'Key Results' : 'Kết quả đạt được'}
               </h3>
             </div>
@@ -1189,7 +1166,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           <div className="relative z-10 flex flex-col gap-3">
             <div className="flex items-center gap-2 min-w-0">
               <Briefcase className="w-5 h-5 shrink-0 text-purple-400 service-light-purple" />
-              <h3 className="bento-unified-title font-play text-[16px] font-bold text-white tracking-tight m-0 truncate">
+              <h3 className="bento-unified-title font-play typo-h4 font-bold text-white tracking-tight m-0 truncate">
                 {isEn ? 'Experience & Roles' : 'Kinh nghiệm & Vai trò'}
               </h3>
             </div>
@@ -1201,7 +1178,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                     <div
                       key={partner.name || pIdx}
                       title={partner.name}
-                      className="company-logo-surface w-9 h-9 aspect-square rounded-full overflow-hidden flex items-center justify-center shadow-md"
+                      className="company-logo-surface w-9 h-9 aspect-square rounded-full overflow-hidden flex items-center justify-center border-0 ring-0 shadow-none bg-transparent"
                     >
                       <BlurUpImage
                         src={partner.logo}
@@ -1225,7 +1202,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             )}
 
             {(expandedDomain.experienceAndScale || expandedDomain.desc) && (
-              <p className="text-xs sm:text-[13px] text-slate-300 service-light-muted leading-relaxed m-0">
+              <p className="typo-body-sm text-slate-300 service-light-muted leading-relaxed m-0">
                 {expandedDomain.experienceAndScale || expandedDomain.desc}
               </p>
             )}
@@ -1260,7 +1237,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             <div className="flex items-center justify-between gap-2 min-w-0">
               <div className="flex items-center gap-2 min-w-0">
                 <BookOpen className="w-5 h-5 shrink-0 text-violet-200 service-light-purple" />
-                <h3 className="bento-unified-title font-play text-[16px] font-bold text-white tracking-tight m-0 truncate">
+                <h3 className="bento-unified-title font-play typo-h4 font-bold text-white tracking-tight m-0 truncate">
                   {isEn ? 'Standardized Tools' : 'Công cụ chuẩn hóa'}
                 </h3>
               </div>
@@ -1306,7 +1283,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
 
           <div className="relative z-10 flex items-center gap-2.5">
             <Activity className="w-5 h-5 shrink-0 text-blue-400 service-light-blue" />
-            <h3 className="bento-unified-title font-play text-[16px] font-bold text-white tracking-tight m-0 truncate">
+            <h3 className="bento-unified-title font-play typo-h4 font-bold text-white tracking-tight m-0 truncate">
               {isEn ? 'Operational Focus' : 'Trọng tâm vận hành'}
             </h3>
           </div>
@@ -1327,7 +1304,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs sm:text-[13px] text-slate-200 service-light-ink leading-relaxed m-0 font-medium">
+                    <p className="typo-body-sm text-slate-200 service-light-ink leading-relaxed m-0 font-medium">
                       {challenge}
                     </p>
                   </div>
@@ -1337,20 +1314,20 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           </ol>
         </ExpandedBentoTile>
 
-        {/* BENTO ITEM 8 (Col 3, Row 3): Giải pháp công nghệ — 1x1 */}
+        {/* BENTO ITEM 8 (Cols 3-4, Row 3): Giải pháp công nghệ — 2x1 nổi bật */}
         <ExpandedBentoTile
           tileId="tech"
           fxMode="spotlight-3d"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #1e293b 0%, #1f2937 52%, #022c22 100%)"
-          className="justify-between gap-3.5 bg-gradient-to-br from-slate-800 via-gray-800 to-emerald-950"
+          className="col-span-2 justify-between gap-3.5 bg-gradient-to-br from-slate-800 via-gray-800 to-emerald-950"
         >
           <div className="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none" />
 
           <div className="relative z-10 flex items-center justify-between gap-2 min-w-0">
             <div className="flex items-center gap-2 min-w-0">
               <Award className="w-5 h-5 shrink-0 text-emerald-400 service-light-emerald" />
-              <h3 className="bento-unified-title font-play text-[16px] font-bold text-white tracking-tight m-0 truncate">
+              <h3 className="bento-unified-title font-play typo-h4 font-bold text-white tracking-tight m-0 truncate">
                 {isEn ? 'Tech Solutions' : 'Giải pháp công nghệ'}
               </h3>
             </div>
@@ -1371,7 +1348,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                     isOddLast ? 'sm:col-span-2' : ''
                   }`}
                 >
-                  <span className="font-play text-[14px] font-bold text-white service-light-ink leading-snug flex items-center gap-2">
+                  <span className="font-play typo-body-sm font-bold text-white service-light-ink leading-snug flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 shrink-0 text-emerald-400 service-light-emerald" />
                     <span>{sol.name}</span>
                   </span>

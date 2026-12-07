@@ -104,7 +104,6 @@ const ShelfBookItem: React.FC<BookItemProps> = ({
         >
           <div className={`edu-art-pattern ${pattern}`} aria-hidden="true" />
           <div className="edu-book-paper-grain" aria-hidden="true" />
-          <div className="edu-book-light" aria-hidden="true" />
 
           <div className="relative z-10 flex flex-col items-center gap-1.5 w-full">
             <span
@@ -155,7 +154,6 @@ const ShelfBookItem: React.FC<BookItemProps> = ({
             <div className={`edu-art-pattern ${pattern}`} aria-hidden="true" />
             <div className="edu-book-spine-crease" aria-hidden="true" />
             <div className="edu-book-paper-grain" aria-hidden="true" />
-            <div className="edu-book-light" aria-hidden="true" />
 
             {/* Top Kicker Row */}
             <div className="relative z-10 flex items-center justify-between gap-1.5 w-full">
@@ -209,7 +207,6 @@ const ShelfBookItem: React.FC<BookItemProps> = ({
           <div className={`edu-art-pattern ${pattern}`} aria-hidden="true" />
           <div className="edu-book-spine-crease" aria-hidden="true" />
           <div className="edu-book-paper-grain" aria-hidden="true" />
-          <div className="edu-book-light" aria-hidden="true" />
 
           <div className="relative z-10 w-full flex flex-col">
             <div
@@ -262,7 +259,6 @@ const ShelfBookItem: React.FC<BookItemProps> = ({
           <div className={`edu-art-pattern ${pattern}`} aria-hidden="true" />
           <div className="edu-book-spine-crease" aria-hidden="true" />
           <div className="edu-book-paper-grain" aria-hidden="true" />
-          <div className="edu-book-light" aria-hidden="true" />
 
           {/* Geometric Bauhaus Header */}
           <div className="relative z-10 w-full flex items-center justify-between gap-1">
@@ -329,7 +325,6 @@ const ShelfBookItem: React.FC<BookItemProps> = ({
         <div className={`edu-art-pattern ${pattern}`} aria-hidden="true" />
         <div className="edu-book-spine-crease" aria-hidden="true" />
         <div className="edu-book-paper-grain" aria-hidden="true" />
-        <div className="edu-book-light" aria-hidden="true" />
 
         <div className="relative z-10 w-full flex items-center justify-center pb-1.5 border-b border-white/22">
           <span

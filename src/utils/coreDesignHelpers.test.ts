@@ -13,14 +13,24 @@ import {
   resolveViewportTier,
   resolveTokenSizeForWidth,
 } from '../config/typographyScale.ts';
+import {
+  ALL_THEME_STYLE_MODES,
+  LOCKED_SHELL_CORNER_POLICY,
+  THEME_LOCKED_SHELL_CORNERS,
+  getLockedShellCornerRadiusCss,
+  getThemeLockedShellCornerPolicy,
+} from '../config/ui/shellCornerPolicy.ts';
 
-test('All 13 company brand IDs generate valid non-empty SVG data URI logos', () => {
+test('All 13 company brand IDs resolve non-empty WebP URLs and generate valid SVG fallback URIs', () => {
   const brandIds = Object.keys(COMPANY_BRAND_SPECS) as CompanyBrandId[];
   assert.equal(brandIds.length, 13);
 
   for (const id of brandIds) {
-    const uri = COMPANY_LOGOS[id];
-    assert.ok(uri.startsWith('data:image/svg+xml;charset=utf-8,'), `${id} should be SVG data URI`);
+    const logoUrl = COMPANY_LOGOS[id];
+    assert.ok(logoUrl.startsWith('https://'), `${id} should be valid HTTPS image URL`);
+
+    const uri = buildCompanyLogoSvgDataUri(COMPANY_BRAND_SPECS[id]);
+    assert.ok(uri.startsWith('data:image/svg+xml;charset=utf-8,'), `${id} fallback should be SVG data URI`);
     const decoded = decodeURIComponent(uri.replace('data:image/svg+xml;charset=utf-8,', ''));
     assert.ok(decoded.includes('<svg'), `${id} SVG must start cleanly`);
     assert.ok(decoded.includes('</svg>'), `${id} SVG must close cleanly`);
@@ -43,7 +53,7 @@ test('matchCompanyBrandId maps Vietnamese & English brand hints accurately witho
   assert.equal(matchCompanyBrandId('Finviet ECO'), 'finviet');
   assert.equal(matchCompanyBrandId('Power Service'), 'powerservice');
   assert.equal(resolveCompanyLogo('Unknown Brand'), COMPANY_LOGOS.powerservice);
-  assert.ok(buildCompanyLogoSvgDataUri(COMPANY_BRAND_SPECS.momo).includes('Momo'.toLowerCase()));
+  assert.ok(buildCompanyLogoSvgDataUri(COMPANY_BRAND_SPECS.momo).toLowerCase().includes('momo'));
 });
 
 test('Typography fluid scale preserves strict hierarchy (Display > H1 > H2 > H3 > H4 > Body > Caption)', () => {
@@ -72,4 +82,33 @@ test('Viewport tier & token size resolution handle mobile, tablet, and desktop c
   assert.equal(resolveTokenSizeForWidth(TYPOGRAPHY_SCALE.h1, 390), '22px');
   assert.equal(resolveTokenSizeForWidth(TYPOGRAPHY_SCALE.h1, 900), '26px');
   assert.equal(resolveTokenSizeForWidth(TYPOGRAPHY_SCALE.h1, 1440), '30px');
+});
+
+test('Locked shell corner policy hard-locks Header bottom-only & Footer top-only across all themes', () => {
+  assert.equal(ALL_THEME_STYLE_MODES.length, 30);
+  for (const mode of ALL_THEME_STYLE_MODES) {
+    const policy = getThemeLockedShellCornerPolicy(mode);
+    assert.equal(THEME_LOCKED_SHELL_CORNERS[mode], LOCKED_SHELL_CORNER_POLICY);
+    assert.equal(policy.header.topLeft, '0px');
+    assert.equal(policy.header.topRight, '0px');
+    assert.equal(policy.header.bottomLeft, 'theme-custom');
+    assert.equal(policy.header.bottomRight, 'theme-custom');
+    assert.equal(policy.footer.topLeft, 'theme-custom');
+    assert.equal(policy.footer.topRight, 'theme-custom');
+    assert.equal(policy.footer.bottomLeft, '0px');
+    assert.equal(policy.footer.bottomRight, '0px');
+  }
+  for (const radius of ['0px', '8px', '14px', '24px', '28px']) {
+    const res = getLockedShellCornerRadiusCss(radius);
+    assert.equal(res.headerTopLeft, '0px');
+    assert.equal(res.headerTopRight, '0px');
+    assert.equal(res.headerBottomLeft, radius);
+    assert.equal(res.headerBottomRight, radius);
+    assert.equal(res.headerRadius, `0px 0px ${radius} ${radius}`);
+    assert.equal(res.footerTopLeft, radius);
+    assert.equal(res.footerTopRight, radius);
+    assert.equal(res.footerBottomLeft, '0px');
+    assert.equal(res.footerBottomRight, '0px');
+    assert.equal(res.footerRadius, `${radius} ${radius} 0px 0px`);
+  }
 });

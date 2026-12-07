@@ -1,0 +1,293 @@
+/* ========================================================================= */
+/* THEME FAMILY: KIM LOẠI PHAY XƯỚC — BRUSHED METAL                          */
+/* Presets: brushed-metal-light & brushed-metal-dark                         */
+/* Surface Kind: crafted (Anisotropic CNC Brushed Alloy, blur: 0px)          */
+/* ========================================================================= */
+
+html[data-card-style="brushed-metal-light"],
+html[data-theme="brushed-metal-light"],
+.card-brushed-metal-light {
+  color-scheme: light;
+
+  /* 1. Color Tokens (Platinum, Brushed Silver, Titanium, Champagne Silver, Cool Graphite) */
+  --color-bg: #ECEFF3;
+  --color-bg-soft: #E1E6EE;
+  --color-primary: #3B526B;
+  --color-primary-rgb: 59, 82, 107;
+  --color-secondary: #5C6B7D;
+  --color-accent: #B89E78;
+  --color-focus-ring: #3B526B;
+
+  --text-primary: #161D26;
+  --text-heading: #0F151C;
+  --text-secondary: #495462;
+  --text-muted: #6C7887;
+  --text-link: #3B526B;
+
+  /* 2. Material Tokens (Platinum & Brushed Silver Alloy) */
+  --material-base: #F5F7FA;
+  --material-highlight: rgba(255, 255, 255, 0.96);
+  --material-shadow: rgba(15, 23, 42, 0.16);
+  --material-texture:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.24) 0px,
+      rgba(255, 255, 255, 0.24) 1px,
+      rgba(92, 107, 125, 0.05) 1px,
+      rgba(92, 107, 125, 0.05) 3px
+    ),
+    linear-gradient(135deg, #F5F7FA 0%, #ECEFF3 48%, #E4E9F0 100%);
+  --material-texture-opacity: 1;
+  --material-reflection: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(92, 107, 125, 0.26);
+  --material-border: #C3CCD7;
+  --material-sheen: linear-gradient(110deg, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 80%);
+
+  /* 3. Surface Tokens */
+  --surface-primary-bg: var(--material-texture);
+  --surface-primary-border: #C3CCD7;
+  --surface-primary-shadow:
+    0 18px 36px -10px rgba(15, 23, 42, 0.16),
+    0 4px 12px -2px rgba(15, 23, 42, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(92, 107, 125, 0.28);
+  --surface-primary-shadow-hover:
+    0 22px 42px -10px rgba(15, 23, 42, 0.20),
+    0 6px 16px -2px rgba(59, 82, 107, 0.12),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(92, 107, 125, 0.34);
+
+  --surface-secondary-bg:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.20) 0px,
+      rgba(255, 255, 255, 0.20) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(135deg, #F8FAFC 0%, #ECEFF3 52%, #F3F6FA 100%);
+  --surface-secondary-border: #C3CCD7;
+  --surface-secondary-shadow:
+    0 12px 24px -8px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(92, 107, 125, 0.22);
+
+  --surface-tertiary-bg: linear-gradient(135deg, #E8EDF3 0%, #DEE4ED 100%);
+  --surface-tertiary-border: #CBD3DE;
+  --surface-tertiary-shadow:
+    0 6px 14px -4px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  --surface-nested-bg: #E1E6EE;
+  --surface-interactive-bg: #F8FAFC;
+  --surface-interactive-hover: #E1E6EE;
+
+  /* 4. Component Tokens */
+  --bg-main: #F5F7FA;
+  --bg-header: var(--material-texture);
+  --bg-footer: var(--material-texture);
+  --bg-card: var(--surface-secondary-bg);
+  --bg-card-hover: linear-gradient(135deg, #FFFFFF 0%, #E6ECF4 100%);
+  --bg-subcard: #E6EBF1;
+  --bg-input: #F8FAFC;
+  --bg-popup: #F5F7FA;
+  --bg-modal: #F5F7FA;
+  --bg-button-primary: linear-gradient(135deg, #3B526B 0%, #5C6B7D 100%);
+  --text-button-primary: #FFFFFF;
+
+  --border-color: #C3CCD7;
+  --border-card: #C3CCD7;
+  --border-subcard: #CFD7E2;
+  --border-input: #B6C0CE;
+  --border-popup: #C3CCD7;
+
+  --app-bg-base: #ECEFF3;
+  --app-bg-gradient:
+    radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.78) 0%, transparent 50%),
+    radial-gradient(circle at 82% 82%, rgba(59, 82, 107, 0.14) 0%, transparent 54%),
+    linear-gradient(135deg, #ECEFF3 0%, #E1E6EE 50%, #D5DCE6 100%);
+
+  /* 5. Shell Parity Tokens (Header === Main Card === Footer) */
+  --shell-surface-bg: var(--surface-primary-bg);
+  --shell-surface-border: var(--surface-primary-border);
+  --shell-surface-border-width: 1px;
+  --shell-surface-shadow: var(--surface-primary-shadow);
+  --shell-surface-shadow-hover: var(--surface-primary-shadow-hover);
+  --shell-surface-radius: var(--radius-primary-surface, 14px);
+  --shell-surface-transition: var(--surface-primary-transition);
+
+  --shadow-header: var(--shell-surface-shadow);
+  --shadow-main-card: var(--shell-surface-shadow);
+  --shadow-footer: var(--shell-surface-shadow);
+  --shadow-card: var(--surface-secondary-shadow);
+  --shadow-subcard: var(--surface-tertiary-shadow);
+
+  --bg-blur: 0px;
+  --glass-blur: 0px;
+  --surface-primary-blur: 0px;
+  --surface-secondary-blur: 0px;
+  --surface-tertiary-blur: 0px;
+}
+
+html[data-card-style="brushed-metal-dark"],
+html[data-theme="brushed-metal-dark"],
+.card-brushed-metal-dark {
+  color-scheme: dark;
+
+  /* 1. Color Tokens (Gunmetal, Dark Titanium, Black Chrome, Deep Graphite, Metallic Silver Accent) */
+  --color-bg: #12151A;
+  --color-bg-soft: #171B22;
+  --color-primary: #93B4D8;
+  --color-primary-rgb: 147, 180, 216;
+  --color-secondary: #6884A3;
+  --color-accent: #C5CED9;
+  --color-focus-ring: #93B4D8;
+
+  --text-primary: #E6EBF2;
+  --text-heading: #F5F7FA;
+  --text-secondary: #B4BECB;
+  --text-muted: #828E9E;
+  --text-link: #93B4D8;
+
+  /* 2. Material Tokens (Gunmetal & Black Chrome Brushed Alloy) */
+  --material-base: #1C2129;
+  --material-highlight: rgba(255, 255, 255, 0.18);
+  --material-shadow: rgba(2, 6, 14, 0.78);
+  --material-texture:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      rgba(0, 0, 0, 0.06) 1px,
+      rgba(0, 0, 0, 0.06) 3px
+    ),
+    linear-gradient(135deg, #272E3A 0%, #1C2129 50%, #14181F 100%);
+  --material-texture-opacity: 1;
+  --material-reflection: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+  --material-border: rgba(197, 206, 217, 0.28);
+  --material-sheen: linear-gradient(110deg, rgba(255, 255, 255, 0) 20%, rgba(197, 206, 217, 0.16) 50%, rgba(255, 255, 255, 0) 80%);
+
+  /* 3. Surface Tokens */
+  --surface-primary-bg: var(--material-texture);
+  --surface-primary-border: rgba(197, 206, 217, 0.28);
+  --surface-primary-shadow:
+    0 20px 42px -10px rgba(2, 6, 14, 0.80),
+    0 6px 16px -4px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.68);
+  --surface-primary-shadow-hover:
+    0 24px 48px -10px rgba(2, 6, 14, 0.86),
+    0 8px 20px -4px rgba(147, 180, 216, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.72);
+
+  --surface-secondary-bg:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(135deg, #2A313D 0%, #1F242D 54%, #171B22 100%);
+  --surface-secondary-border: rgba(197, 206, 217, 0.25);
+  --surface-secondary-shadow:
+    0 14px 28px -8px rgba(2, 6, 14, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+
+  --surface-tertiary-bg: linear-gradient(135deg, #232933 0%, #191D25 100%);
+  --surface-tertiary-border: rgba(197, 206, 217, 0.20);
+  --surface-tertiary-shadow:
+    0 8px 18px -6px rgba(2, 6, 14, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+
+  --surface-nested-bg: #161A21;
+  --surface-interactive-bg: #272E3A;
+  --surface-interactive-hover: #2F3846;
+
+  /* 4. Component Tokens */
+  --bg-main: #1C2129;
+  --bg-header: var(--material-texture);
+  --bg-footer: var(--material-texture);
+  --bg-card: var(--surface-secondary-bg);
+  --bg-card-hover: linear-gradient(135deg, #2F3847 0%, #232933 100%);
+  --bg-subcard: #232933;
+  --bg-input: #161A21;
+  --bg-popup: #212730;
+  --bg-modal: #1C2129;
+  --bg-button-primary: linear-gradient(135deg, #93B4D8 0%, #6884A3 100%);
+  --text-button-primary: #0E1116;
+
+  --border-color: rgba(197, 206, 217, 0.28);
+  --border-card: rgba(197, 206, 217, 0.28);
+  --border-subcard: rgba(197, 206, 217, 0.20);
+  --border-input: rgba(197, 206, 217, 0.30);
+  --border-popup: rgba(197, 206, 217, 0.34);
+
+  --app-bg-base: #12151A;
+  --app-bg-gradient:
+    radial-gradient(circle at 20% 18%, rgba(147, 180, 216, 0.16) 0%, transparent 52%),
+    radial-gradient(circle at 80% 82%, rgba(104, 132, 163, 0.14) 0%, transparent 54%),
+    linear-gradient(135deg, #12151A 0%, #181C23 52%, #0D1014 100%);
+
+  /* 5. Shell Parity Tokens (Header === Main Card === Footer) */
+  --shell-surface-bg: var(--surface-primary-bg);
+  --shell-surface-border: var(--surface-primary-border);
+  --shell-surface-border-width: 1px;
+  --shell-surface-shadow: var(--surface-primary-shadow);
+  --shell-surface-shadow-hover: var(--surface-primary-shadow-hover);
+  --shell-surface-radius: var(--radius-primary-surface, 14px);
+  --shell-surface-transition: var(--surface-primary-transition);
+
+  --shadow-header: var(--shell-surface-shadow);
+  --shadow-main-card: var(--shell-surface-shadow);
+  --shadow-footer: var(--shell-surface-shadow);
+  --shadow-card: var(--surface-secondary-shadow);
+  --shadow-subcard: var(--surface-tertiary-shadow);
+
+  --bg-blur: 0px;
+  --glass-blur: 0px;
+  --surface-primary-blur: 0px;
+  --surface-secondary-blur: 0px;
+  --surface-tertiary-blur: 0px;
+}
+
+/* Enforce Brushed Metal Surface Geometry (Zero Glass Blur) */
+html[data-card-style="brushed-metal-light"],
+html[data-card-style="brushed-metal-dark"] {
+  & :is(
+    #app-header,
+    #app-footer,
+    [data-shell-surface="header"],
+    [data-shell-surface="main"]:not(#pdf-page-container),
+    [data-shell-surface="footer"],
+    .page-main-card:not(#pdf-page-container),
+    [data-main-card="true"]:not(#pdf-page-container)
+  ) {
+    background: var(--shell-surface-bg) !important;
+    border: 1px solid var(--shell-surface-border) !important;
+    box-shadow: var(--shell-surface-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  & :is(
+    [data-section-card="true"],
+    .bento-card:not(.page-main-card):not([data-main-card="true"]),
+    .glass-card:not(.page-main-card):not([data-main-card="true"])
+  ) {
+    background: var(--surface-secondary-bg) !important;
+    border: 1px solid var(--surface-secondary-border) !important;
+    box-shadow: var(--surface-secondary-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  & :is([data-subcard="true"], .exp-detail-subcard) {
+    background: var(--surface-tertiary-bg) !important;
+    border: 1px solid var(--surface-tertiary-border) !important;
+    box-shadow: var(--surface-tertiary-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

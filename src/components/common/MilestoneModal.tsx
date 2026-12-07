@@ -10,7 +10,7 @@ interface MilestoneModalProps {
   onClose: () => void;
 }
 
-export const MilestoneModal: React.FC<MilestoneModalProps> = ({
+export const MilestoneModal: React.FC<MilestoneModalProps> = React.memo(({
   item,
   onClose,
 }) => {
@@ -110,4 +110,4 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
       </div>
     </div>
   );
-};
+});

@@ -1,0 +1,165 @@
+import {
+  ACTIVE_THEME_MODES,
+  DELETED_THEME_MIGRATION_MAP,
+} from './themeMigration.ts';
+import { resolveCounterpart, resolveTheme } from './themeResolver.ts';
+import {
+  ACTIVE_WALLPAPER_STORAGE_KEY_REF,
+  DEFAULT_UI_SEED_KEY,
+  THEME_STORAGE_KEY,
+} from './themePersistence.ts';
+import {
+  ADAPTIVE_ACCENT_STORAGE_KEY,
+  CARD_STYLE_STORAGE_KEY,
+  COLOR_SCHEME_MODE_STORAGE_KEY,
+  DEFAULT_CARD_STYLE,
+  DEFAULT_CORNER_RADIUS,
+  MAX_CORNER_RADIUS,
+  MIN_CORNER_RADIUS,
+  THEME_CORNER_RADIUS_STORAGE_KEY,
+  WALLPAPER_MANUAL_STORAGE_KEY,
+  WALLPAPER_OVERLAY_STORAGE_KEY,
+} from './themeTokens.ts';
+
+/**
+ * Historical short/localized alias fallbacks preserved for zero-FOUC first-paint boot.
+ * Authoritative mappings from DELETED_THEME_MIGRATION_MAP always take precedence.
+ */
+const HISTORICAL_BOOT_ALIASES: Record<string, string> = {
+  'soft-indigo': 'flat-soft-ui',
+  'dark-soft-indigo': 'dark-liquid-glass',
+  'guong-da-sac': 'liquid-glass',
+  'guong-da-sac-sang': 'liquid-glass',
+  'guong-don-sac': 'liquid-glass',
+  'guong-da-sac-toi': 'dark-liquid-glass',
+  'iceblueneu': 'liquid-glass',
+  'darkiceblueneu': 'dark-liquid-glass',
+  'da-thuoc': 'cowhide-leather',
+  'da-ca-sau-trang': 'liquid-glass',
+  'da-den': 'dark-liquid-glass',
+  'da-bo': 'cowhide-leather',
+  'noi-khoi-kinh-mo': 'flat-soft-ui',
+  'flat-soft': 'flat-soft-ui',
+  'dark-flat-soft': 'dark-flat-soft-ui',
+  'dark-luxury': 'dark-liquid-glass',
+  'minimalism': 'flat-soft-ui',
+  'bento-multicolor': 'color-flat-soft-ui',
+};
+
+export interface ThemeBootPayload {
+  defaultTheme: string;
+  seedKey: string;
+  storageKeys: {
+    themeStorage: string;
+    style: string;
+    scheme: string;
+    wallpaper: string;
+    wallpaperManual: string;
+    overlay: string;
+    adaptive: string;
+    themeCornerRadius: string;
+  };
+  validStyles: string[];
+  aliasMap: Record<string, string>;
+  darkThemes: string[];
+  colorThemes: string[];
+  flatThemes: string[];
+  toDarkMap: Record<string, string>;
+  toLightMap: Record<string, string>;
+  effectMap: Record<string, string>;
+  surfaceKindMap: Record<string, string>;
+  defaultRadius: number;
+  minRadius: number;
+  maxRadius: number;
+}
+
+export function buildThemeBootPayload(): ThemeBootPayload {
+  const validStyles = [...ACTIVE_THEME_MODES];
+  const aliasMap: Record<string, string> = {
+    ...HISTORICAL_BOOT_ALIASES,
+    ...DELETED_THEME_MIGRATION_MAP,
+  };
+
+  const darkThemes: string[] = [];
+  const colorThemes: string[] = [];
+  const flatThemes: string[] = [];
+  const toDarkMap: Record<string, string> = {};
+  const toLightMap: Record<string, string> = {};
+  const effectMap: Record<string, string> = {};
+  const surfaceKindMap: Record<string, string> = {};
+
+  for (const id of validStyles) {
+    const resolved = resolveTheme(id);
+
+    if (resolved.isDark) {
+      darkThemes.push(id);
+    }
+    if (resolved.mechanism === 'color') {
+      colorThemes.push(id);
+    }
+    if (resolved.surfaceDepth === 'flat') {
+      flatThemes.push(id);
+    }
+
+    const darkCounterpart = resolveCounterpart(id, true);
+    const lightCounterpart = resolveCounterpart(id, false);
+    if (darkCounterpart && darkCounterpart !== id) {
+      toDarkMap[id] = darkCounterpart;
+    }
+    if (lightCounterpart && lightCounterpart !== id) {
+      toLightMap[id] = lightCounterpart;
+    }
+
+    effectMap[id] = resolved.effectId;
+    surfaceKindMap[id] = resolved.effect.surfaceKind;
+  }
+
+  return {
+    defaultTheme: DEFAULT_CARD_STYLE,
+    seedKey: DEFAULT_UI_SEED_KEY,
+    storageKeys: {
+      themeStorage: THEME_STORAGE_KEY,
+      style: CARD_STYLE_STORAGE_KEY,
+      scheme: COLOR_SCHEME_MODE_STORAGE_KEY,
+      wallpaper: ACTIVE_WALLPAPER_STORAGE_KEY_REF,
+      wallpaperManual: WALLPAPER_MANUAL_STORAGE_KEY,
+      overlay: WALLPAPER_OVERLAY_STORAGE_KEY,
+      adaptive: ADAPTIVE_ACCENT_STORAGE_KEY,
+      themeCornerRadius: THEME_CORNER_RADIUS_STORAGE_KEY,
+    },
+    validStyles,
+    aliasMap,
+    darkThemes,
+    colorThemes,
+    flatThemes,
+    toDarkMap,
+    toLightMap,
+    effectMap,
+    surfaceKindMap,
+    defaultRadius: DEFAULT_CORNER_RADIUS,
+    minRadius: MIN_CORNER_RADIUS,
+    maxRadius: MAX_CORNER_RADIUS,
+  };
+}
+
+export function buildThemeBootInlineScript(): string {
+  const payload = buildThemeBootPayload();
+  // Escape closing script tags safely in serialized JSON
+  const serialized = JSON.stringify(payload).replace(/<\/script/gi, '<\\/script');
+
+  return `(function(){try{var CFG=${serialized};var DEFAULT_THEME=CFG.defaultTheme;var K=CFG.storageKeys;var SEED_KEY=CFG.seedKey;if(localStorage.getItem(SEED_KEY)!=='1'){localStorage.setItem(SEED_KEY,'1');}var v3=null;try{var rawV3=localStorage.getItem(K.themeStorage);if(rawV3){var parsedV3=JSON.parse(rawV3);if(parsedV3&&typeof parsedV3==='object'){v3=parsedV3;}}}catch(e0){}var rawScheme=(v3&&typeof v3.colorSchemeMode==='string')?v3.colorSchemeMode:localStorage.getItem(K.scheme);var schemeMode=(rawScheme==='light'||rawScheme==='dark'||rawScheme==='system')?rawScheme:null;var rawStyle=(v3&&typeof v3.activeThemeId==='string')?v3.activeThemeId:(localStorage.getItem(K.style)||localStorage.getItem('hungthai_card_style'));if(!schemeMode){schemeMode=rawStyle?null:'system';}var prefersDark=Boolean(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var trimmed=rawStyle?String(rawStyle).trim():'';var lower=trimmed.toLowerCase();var cardStyle=trimmed;if(CFG.validStyles.indexOf(cardStyle)===-1){if(CFG.aliasMap[trimmed]){cardStyle=CFG.aliasMap[trimmed];}else if(CFG.validStyles.indexOf(lower)!==-1){cardStyle=lower;}else if(CFG.aliasMap[lower]){cardStyle=CFG.aliasMap[lower];}else if(lower.slice(-5)==='-dark'){var stripped=lower.slice(0,-5);if(CFG.validStyles.indexOf(stripped)!==-1){cardStyle=stripped;}else if(CFG.aliasMap[stripped]){cardStyle=CFG.aliasMap[stripped];}}}if(!cardStyle||CFG.validStyles.indexOf(cardStyle)===-1){cardStyle=DEFAULT_THEME;}if(schemeMode==='system'){cardStyle=prefersDark?(CFG.toDarkMap[cardStyle]||(CFG.darkThemes.indexOf(cardStyle)!==-1?cardStyle:'dark-liquid-glass')):(CFG.toLightMap[cardStyle]||(CFG.darkThemes.indexOf(cardStyle)===-1?cardStyle:DEFAULT_THEME));}else if(!schemeMode){schemeMode=CFG.darkThemes.indexOf(cardStyle)!==-1?'dark':'light';}var root=document.documentElement;var mechanism=CFG.colorThemes.indexOf(cardStyle)!==-1?'color':CFG.darkThemes.indexOf(cardStyle)!==-1?'dark':'light';root.setAttribute('data-theme-id',cardStyle);root.setAttribute('data-theme-appearance',mechanism);root.setAttribute('data-card-style',cardStyle);root.setAttribute('data-color-scheme-mode',schemeMode);root.setAttribute('data-theme-mechanism',mechanism);if(CFG.effectMap[cardStyle]){root.setAttribute('data-theme-effect',CFG.effectMap[cardStyle]);}if(CFG.surfaceKindMap[cardStyle]){root.setAttribute('data-surface-kind',CFG.surfaceKindMap[cardStyle]);}if(rawStyle&&rawStyle!==cardStyle&&schemeMode!=='system'){localStorage.setItem(K.style,cardStyle);}var isDarkInit=CFG.darkThemes.indexOf(cardStyle)!==-1;root.style.colorScheme=isDarkInit?'dark':'light';if(isDarkInit){root.classList.add('dark');root.setAttribute('data-theme',cardStyle);root.setAttribute('data-theme-mode','dark');}else{root.classList.remove('dark');root.setAttribute('data-theme',cardStyle);root.setAttribute('data-theme-mode','light');}var resolvedSurface=CFG.flatThemes.indexOf(cardStyle)!==-1?'flat':'depth';root.setAttribute('data-surface-depth',resolvedSurface);root.removeAttribute('data-layer-depth');var customRadius=CFG.defaultRadius;try{var v3Radius=v3&&v3.customizations&&v3.customizations[cardStyle]&&v3.customizations[cardStyle].cornerRadius;if(v3Radius!==undefined&&v3Radius!==null){var numV3Radius=Number(v3Radius);if(isFinite(numV3Radius)){customRadius=Math.min(CFG.maxRadius,Math.max(CFG.minRadius,Math.round(numV3Radius)));}}else{var rawRadiusMap=localStorage.getItem(K.themeCornerRadius);if(rawRadiusMap){var parsedRadiusMap=JSON.parse(rawRadiusMap);if(parsedRadiusMap&&typeof parsedRadiusMap==='object'&&parsedRadiusMap[cardStyle]!==undefined&&parsedRadiusMap[cardStyle]!==null){var numRadius=Number(parsedRadiusMap[cardStyle]);if(isFinite(numRadius)){customRadius=Math.min(CFG.maxRadius,Math.max(CFG.minRadius,Math.round(numRadius)));}}}}}catch(e2){}var radiusPx=customRadius+'px';var headerShape='0px 0px '+radiusPx+' '+radiusPx;var footerShape=radiusPx+' '+radiusPx+' 0px 0px';root.setAttribute('data-shell-corners-locked','true');root.style.setProperty('--radius-global',radiusPx,'important');root.style.setProperty('--radius-main',radiusPx,'important');root.style.setProperty('--radius-card',radiusPx,'important');root.style.setProperty('--radius-subcard',radiusPx,'important');root.style.setProperty('--radius-primary-surface',radiusPx,'important');root.style.setProperty('--surface-radius-main',radiusPx,'important');root.style.setProperty('--surface-radius-header',radiusPx,'important');root.style.setProperty('--radius-header',radiusPx,'important');root.style.setProperty('--radius-header-shape',headerShape,'important');root.style.setProperty('--radius-header-tl','0px','important');root.style.setProperty('--radius-header-tr','0px','important');root.style.setProperty('--radius-header-bl',radiusPx,'important');root.style.setProperty('--radius-header-br',radiusPx,'important');root.style.setProperty('--surface-radius-footer',radiusPx,'important');root.style.setProperty('--radius-footer',radiusPx,'important');root.style.setProperty('--radius-footer-shape',footerShape,'important');root.style.setProperty('--radius-footer-tl',radiusPx,'important');root.style.setProperty('--radius-footer-tr',radiusPx,'important');root.style.setProperty('--radius-footer-bl','0px','important');root.style.setProperty('--radius-footer-br','0px','important');root.style.setProperty('--wallpaper-bg-blur','0px');root.style.setProperty('--wallpaper-bg-dim','0');root.style.setProperty('--wallpaper-bg-scale','1');var fontScale=1;try{var rawFs=localStorage.getItem('hungthai_font_scale_v1');if(rawFs){var parsedFs=parseFloat(rawFs);if(isFinite(parsedFs)&&parsedFs>0){var ratio=parsedFs>10?parsedFs/100:parsedFs;fontScale=Math.round(Math.min(1.15,Math.max(0.9,ratio))*100)/100;}}}catch(e3){}root.style.setProperty('--font-scale',String(fontScale));if(fontScale!==1){root.setAttribute('data-font-scale',String(Math.round(fontScale*100)));}else{root.removeAttribute('data-font-scale');}root.style.zoom='';}catch(e){}})();`;
+}
+
+export const THEME_BOOT_SCRIPT_MARKER = '<!-- __THEME_BOOT_SCRIPT__ -->';
+
+export function injectThemeBootScriptIntoHtml(html: string): string {
+  const scriptTag = `<script id="theme-boot-sync">${buildThemeBootInlineScript()}</script>`;
+  if (html.includes(THEME_BOOT_SCRIPT_MARKER)) {
+    return html.replace(THEME_BOOT_SCRIPT_MARKER, scriptTag);
+  }
+  const existingPattern = /<script\s+id="theme-boot-sync"[^>]*>[\s\S]*?<\/script>/i;
+  if (existingPattern.test(html)) {
+    return html.replace(existingPattern, scriptTag);
+  }
+  return html.replace('</head>', `    ${scriptTag}\n  </head>`);
+}

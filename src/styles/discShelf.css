@@ -815,25 +815,10 @@ html[data-card-style] #education-disc-bookshelf-view .edu-shelf-cover-media[data
 }
 
 .disc-glint {
-  content: "";
-  position: absolute;
-  inset: -30% -60%;
-  z-index: 5;
-  pointer-events: none;
-  background: linear-gradient(
-    105deg,
-    transparent 40%,
-    rgba(255, 255, 255, 0.22) 45%,
-    rgba(255, 255, 255, 0.8) 50%,
-    rgba(255, 255, 255, 0.22) 55%,
-    transparent 60%
-  );
-  mix-blend-mode: screen;
-  translate: -70% 0;
-}
-@keyframes discGlint {
-  0%, 48% { translate: -70% 0; }
-  80%, 100% { translate: 70% 0; }
+  display: none !important;
+  opacity: 0 !important;
+  animation: none !important;
+  pointer-events: none !important;
 }
 
 /* ========================================================================= */
@@ -1060,11 +1045,9 @@ html[data-card-style="walnut-wood"] .edu-shelf-board-count {
   border-color: rgba(245, 196, 120, 0.36);
 }
 
-/* Cowhide Leather & Dark Leather Overrides */
+/* Cowhide Leather Overrides */
 html[data-card-style="cowhide-leather"] section#el-p3-section-1 > .edu-wood-tier-header > .edu-shelf-board.edu-shelf-board--wood,
-html[data-card-style="cowhide-leather"] section#el-p3-section-2 > .edu-wood-tier-header > .edu-shelf-board.edu-shelf-board--chalkboard,
-html[data-card-style="dark-cowhide-leather"] section#el-p3-section-1 > .edu-wood-tier-header > .edu-shelf-board.edu-shelf-board--wood,
-html[data-card-style="dark-cowhide-leather"] section#el-p3-section-2 > .edu-wood-tier-header > .edu-shelf-board.edu-shelf-board--chalkboard {
+html[data-card-style="cowhide-leather"] section#el-p3-section-2 > .edu-wood-tier-header > .edu-shelf-board.edu-shelf-board--chalkboard {
   background: var(--surface-secondary-bg, linear-gradient(160deg, #4b2d1b 0%, #372013 100%));
   border: 1px solid rgba(229, 184, 126, 0.42);
   outline: 1px dashed var(--leather-stitch, rgba(245, 222, 179, 0.45));
@@ -1074,28 +1057,14 @@ html[data-card-style="dark-cowhide-leather"] section#el-p3-section-2 > .edu-wood
   -webkit-backdrop-filter: none;
 }
 
-html[data-card-style="cowhide-leather"] .edu-shelf-board-title,
-html[data-card-style="dark-cowhide-leather"] .edu-shelf-board-title {
+html[data-card-style="cowhide-leather"] .edu-shelf-board-title {
   color: #fff8ee;
 }
 
-html[data-card-style="cowhide-leather"] .edu-shelf-board-count,
-html[data-card-style="dark-cowhide-leather"] .edu-shelf-board-count {
+html[data-card-style="cowhide-leather"] .edu-shelf-board-count {
   background: rgba(229, 184, 126, 0.16);
   color: #fde68a;
   border-color: rgba(229, 184, 126, 0.36);
-}
-
-/* Frost Ice Neu & Neumorphism Overrides */
-html[data-card-style="frost-ice-neu"] section#el-p3-section-1 > .edu-wood-tier-header > .edu-shelf-board.edu-shelf-board--wood,
-html[data-card-style="frost-ice-neu"] section#el-p3-section-2 > .edu-wood-tier-header > .edu-shelf-board.edu-shelf-board--chalkboard,
-html[data-card-style="neumorphism-beyond"] section#el-p3-section-1 > .edu-wood-tier-header > .edu-shelf-board.edu-shelf-board--wood,
-html[data-card-style="neumorphism-beyond"] section#el-p3-section-2 > .edu-wood-tier-header > .edu-shelf-board.edu-shelf-board--chalkboard,
-html[data-card-style="dark-neumorphism-beyond"] section#el-p3-section-1 > .edu-wood-tier-header > .edu-shelf-board.edu-shelf-board--wood,
-html[data-card-style="dark-neumorphism-beyond"] section#el-p3-section-2 > .edu-wood-tier-header > .edu-shelf-board.edu-shelf-board--chalkboard {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow: var(--shadow-subcard, var(--neu-shadow-raised));
 }
 
 /* Tier Nav Arrows */
@@ -1290,16 +1259,14 @@ html.dark .edu-book-shelf-year,
 }
 
 html[data-card-style="walnut-wood"] .edu-book-shelf-year,
-html[data-card-style="cowhide-leather"] .edu-book-shelf-year,
-html[data-card-style="dark-cowhide-leather"] .edu-book-shelf-year {
+html[data-card-style="cowhide-leather"] .edu-book-shelf-year {
   color: #fef3dc;
   background: rgba(42, 20, 7, 0.78);
   border-color: rgba(255, 224, 178, 0.32);
 }
 
 html[data-card-style="walnut-wood"] .edu-book-shelf-year-icon,
-html[data-card-style="cowhide-leather"] .edu-book-shelf-year-icon,
-html[data-card-style="dark-cowhide-leather"] .edu-book-shelf-year-icon {
+html[data-card-style="cowhide-leather"] .edu-book-shelf-year-icon {
   color: #fcd34d;
 }
 
@@ -1434,30 +1401,13 @@ html[data-card-style="dark-cowhide-leather"] .edu-book-shelf-year-icon {
   background-size: 4px 4px;
 }
 
-/* Cover Specular Sheen */
-.edu-book-light {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  background: linear-gradient(
-    122deg,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(255, 255, 255, 0.04) 38%,
-    transparent 56%,
-    rgba(0, 0, 0, 0.18) 100%
-  );
-  transition: opacity 0.28s ease;
-}
-
+/* Cover Specular Sheen disabled */
+.edu-book-light,
 .edu-book-slot:hover .edu-book-light {
-  background: linear-gradient(
-    115deg,
-    rgba(255, 255, 255, 0.34) 0%,
-    rgba(255, 255, 255, 0.08) 44%,
-    transparent 62%,
-    rgba(0, 0, 0, 0.14) 100%
-  );
+  display: none !important;
+  opacity: 0 !important;
+  background: none !important;
+  pointer-events: none !important;
 }
 
 /* ========================================================================= */
@@ -2353,45 +2303,16 @@ html.dark #education-disc-bookshelf-view[data-glass-shelf="true"] .edu-wood-plan
   pointer-events: none;
 }
 
-/* Stage 4: 250ms Front cover lighting sheen completion */
-.edu-presented-book-lighting {
-  position: absolute;
-  inset: 0;
-  border-radius: 6px 14px 14px 6px !important;
-  pointer-events: none;
-  z-index: 25;
-  overflow: hidden;
-  opacity: 0;
-  background: radial-gradient(
-    ellipse at 32% 20%,
-    rgba(255, 255, 255, 0.24) 0%,
-    rgba(255, 255, 255, 0.06) 44%,
-    transparent 74%
-  );
-  transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.edu-presented-book-lighting::after {
-  content: "";
-  position: absolute;
-  inset: -20% -60%;
-  background: linear-gradient(
-    108deg,
-    transparent 35%,
-    rgba(255, 255, 255, 0.32) 49%,
-    rgba(255, 255, 255, 0.08) 54%,
-    transparent 65%
-  );
-  transform: translate3d(-45%, 0, 0);
-  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.edu-presented-book-3d[data-lit="true"] .edu-presented-book-lighting {
-  opacity: 1;
-}
-
+/* Stage 4: Front cover lighting sheen disabled */
+.edu-presented-book-lighting,
+.edu-presented-book-lighting::after,
+.edu-presented-book-3d[data-lit="true"] .edu-presented-book-lighting,
 .edu-presented-book-3d[data-lit="true"] .edu-presented-book-lighting::after {
-  transform: translate3d(55%, 0, 0);
+  display: none !important;
+  opacity: 0 !important;
+  background: none !important;
+  transition: none !important;
+  pointer-events: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

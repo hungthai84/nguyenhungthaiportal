@@ -329,7 +329,13 @@ export const EducationView: React.FC<EducationViewProps> = ({ currentTheme }) =>
       <div
         id="education-main-card"
         data-main-card="true"
+        data-shell-surface="main"
         data-floating-surface="main"
+        data-card-level="1"
+        data-card-type="hero"
+        data-card-surface="glass"
+        data-card-elevation="floating"
+        data-card-interaction="static"
         data-detail-open={selectedCourse ? 'true' : 'false'}
         data-bookshelf-mode={isBookshelfMode ? 'true' : 'false'}
         data-element-name="Card học vấn"

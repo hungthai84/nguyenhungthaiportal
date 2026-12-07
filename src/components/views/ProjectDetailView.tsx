@@ -86,19 +86,13 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
       const effectiveStyle = cardStyleAttr || themeAttr;
       const isDarkThemeAttr =
         effectiveStyle === 'dark-liquid-glass' ||
-        effectiveStyle === 'dark-iridescent-liquid-glass' ||
         effectiveStyle === 'cowhide-leather' ||
-        effectiveStyle === 'dark-cowhide-leather' ||
         effectiveStyle === 'walnut-wood' ||
         effectiveStyle === 'deep-ocean' ||
-        effectiveStyle === 'dark-neumorphism-beyond' ||
-        effectiveStyle === 'dark-frost-ice-neu' ||
         effectiveStyle === 'dark-flat-soft-ui' ||
+        effectiveStyle === 'color-flat-soft-ui' ||
         effectiveStyle === 'dark-mica-fluent' ||
-        effectiveStyle === 'dark-neumorphism-soft-ui' ||
-        effectiveStyle === 'dark-luxury' ||
-        effectiveStyle === 'dark-neon-glass' ||
-        effectiveStyle === 'neumorphism-soft-ui-dark';
+        effectiveStyle === 'dark-neumorphism-soft-ui';
       if (typeof isLight === 'boolean') {
         setIsLightMode(isLight && !isDarkClass && !isDarkThemeAttr);
       } else {
@@ -289,6 +283,10 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             <section
               id="sec-mindmap"
               data-section-card="true"
+              data-card-level="2"
+              data-card-type="information"
+              data-card-surface="glass"
+              data-card-elevation="elevated"
               data-card-index="0"
               style={{ ...sectionCardStyle, top: '0px', zIndex: 10 }}
               className="project-detail-section-card u223-c relative overflow-hidden w-full p-[15px] rounded-[14px] flex flex-col gap-[15px] shrink-0"
@@ -686,6 +684,10 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             <section
               id="sec-overview"
               data-section-card="true"
+              data-card-level="2"
+              data-card-type="information"
+              data-card-surface="glass"
+              data-card-elevation="elevated"
               data-card-index="1"
               style={{ ...sectionCardStyle, top: '0px', zIndex: 11 }}
               className="project-detail-section-card u223-c relative overflow-hidden w-full p-[15px] rounded-[14px] flex flex-col gap-[15px] shrink-0"
@@ -924,6 +926,10 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             <section
               id="sec-context"
               data-section-card="true"
+              data-card-level="2"
+              data-card-type="information"
+              data-card-surface="glass"
+              data-card-elevation="elevated"
               data-card-index="2"
               style={{ ...sectionCardStyle, top: '0px', zIndex: 12 }}
               className="project-detail-section-card u223-c relative overflow-hidden w-full p-[15px] rounded-[14px] flex flex-col gap-[15px] shrink-0"
@@ -1025,6 +1031,10 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             <section
               id="sec-objectives"
               data-section-card="true"
+              data-card-level="2"
+              data-card-type="information"
+              data-card-surface="glass"
+              data-card-elevation="elevated"
               data-card-index="3"
               style={{ ...sectionCardStyle, top: '0px', zIndex: 13 }}
               className="project-detail-section-card u223-c relative overflow-hidden w-full p-[15px] rounded-[14px] flex flex-col gap-[15px] shrink-0"
@@ -1138,6 +1148,10 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             <section
               id="sec-scope"
               data-section-card="true"
+              data-card-level="2"
+              data-card-type="information"
+              data-card-surface="glass"
+              data-card-elevation="elevated"
               data-card-index="4"
               style={{ ...sectionCardStyle, top: '0px', zIndex: 14 }}
               className="project-detail-section-card u223-c relative overflow-hidden w-full p-[15px] rounded-[14px] flex flex-col gap-[15px] shrink-0"
@@ -1264,6 +1278,10 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             <section
               id="sec-methodology"
               data-section-card="true"
+              data-card-level="2"
+              data-card-type="information"
+              data-card-surface="glass"
+              data-card-elevation="elevated"
               data-card-index="5"
               style={{ ...sectionCardStyle, top: '0px', zIndex: 15 }}
               className="project-detail-section-card u223-c relative overflow-hidden w-full p-[15px] rounded-[14px] flex flex-col gap-[15px] shrink-0"
@@ -1389,6 +1407,10 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             <section
               id="sec-metrics"
               data-section-card="true"
+              data-card-level="2"
+              data-card-type="information"
+              data-card-surface="glass"
+              data-card-elevation="elevated"
               data-card-index="6"
               style={{ ...sectionCardStyle, top: '0px', zIndex: 16 }}
               className="project-detail-section-card u223-c relative overflow-hidden w-full p-[15px] rounded-[14px] flex flex-col gap-[15px] shrink-0"
@@ -1535,6 +1557,10 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             <section
               id="sec-roles"
               data-section-card="true"
+              data-card-level="2"
+              data-card-type="information"
+              data-card-surface="glass"
+              data-card-elevation="elevated"
               data-card-index="7"
               style={{ ...sectionCardStyle, top: '0px', zIndex: 17 }}
               className="project-detail-section-card u223-c relative overflow-hidden w-full p-[15px] rounded-[14px] flex flex-col gap-[15px] shrink-0"
@@ -1656,6 +1682,10 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
               id="sec-outcomes"
               data-legacy-id="projects-results-card"
               data-section-card="true"
+              data-card-level="2"
+              data-card-type="information"
+              data-card-surface="glass"
+              data-card-elevation="elevated"
               data-card-index="8"
               style={{ ...sectionCardStyle, top: '0px', zIndex: 18 }}
               className="project-detail-section-card u223-c relative overflow-hidden w-full p-[15px] rounded-[14px] flex flex-col gap-[15px] shrink-0"
@@ -1785,6 +1815,10 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             <section
               id="sec-philosophy"
               data-section-card="true"
+              data-card-level="2"
+              data-card-type="information"
+              data-card-surface="glass"
+              data-card-elevation="elevated"
               data-card-index="9"
               style={{ ...sectionCardStyle, top: '0px', zIndex: 19 }}
               className="project-detail-section-card u223-c relative overflow-hidden w-full p-[15px] rounded-[14px] flex flex-col gap-[15px] shrink-0"
@@ -1922,6 +1956,10 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
           data-element-name="Banner dọc Mục lục dự án"
           data-element-type="banner-card"
           data-section-card="true"
+              data-card-level="2"
+              data-card-type="information"
+              data-card-surface="glass"
+              data-card-elevation="elevated"
           data-theme-synced="true"
           className="order-2 banner-card bento-card glass-card shrink-0 h-full min-h-0 max-h-full self-stretch flex flex-col pointer-events-auto rounded-[var(--radius-card,var(--radius-global,14px))] p-[15px] gap-2.5 overflow-hidden relative group"
         >

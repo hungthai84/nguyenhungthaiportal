@@ -1,5 +1,3 @@
-import { DRIVE_ABOUT_VIDEOS, DRIVE_BANNER_VIDEOS } from '@/config/driveMediaLinks';
-
 export interface ProfileStatItem {
   id: string;
   iconName: string;
@@ -34,11 +32,6 @@ export interface DemographicItem {
     valueColor: string;
     arrowColor: string;
   };
-}
-
-export interface PersonalInfoItem {
-  id: string;
-  [key: string]: any;
 }
 
 export interface MapLocation {
@@ -271,82 +264,6 @@ export const PERSONAL_DEMOGRAPHICS: DemographicItem[] = [
       valueColor: 'text-slate-900 dark:text-white',
       arrowColor: 'text-sky-600',
     },
-  },
-];
-
-export interface EcosystemBannerItem {
-  id: string;
-  title: string;
-  pageIndex: number;
-  videoSrc: string;
-  badge: string;
-  desc: string;
-  color: string;
-}
-
-export const ECOSYSTEM_BANNERS: EcosystemBannerItem[] = [
-  {
-    id: 'about',
-    title: 'Giới Thiệu',
-    pageIndex: 2,
-    videoSrc: DRIVE_ABOUT_VIDEOS.intro,
-    badge: 'Chân Dung & Sứ Mệnh',
-    desc: '22+ Năm thực chiến quản trị trải nghiệm khách hàng.',
-    color: '#3b82f6',
-  },
-  {
-    id: 'education',
-    title: 'Học Vấn',
-    pageIndex: 5,
-    videoSrc: DRIVE_BANNER_VIDEOS.education,
-    badge: '14 Bằng Cấp & Chứng Chỉ',
-    desc: 'Cử nhân CNTT & Quản trị Kinh doanh, COPC, ITIL.',
-    color: '#06b6d4',
-  },
-  {
-    id: 'experience',
-    title: 'Kinh Nghiệm',
-    pageIndex: 7,
-    videoSrc: DRIVE_BANNER_VIDEOS.experience,
-    badge: '2003 - 2026+ C-Level',
-    desc: 'Hành trình dẫn dắt mạng lưới Call Center & Omni-channel.',
-    color: '#8b5cf6',
-  },
-  {
-    id: 'projects',
-    title: 'Dự Án',
-    pageIndex: 6,
-    videoSrc: DRIVE_BANNER_VIDEOS.services,
-    badge: 'Kho 21 Dự Án Trọng Điểm',
-    desc: 'Thiết kế SOP, tái cấu trúc tổ chức và tự động hóa AI.',
-    color: '#10b981',
-  },
-  {
-    id: 'systems',
-    title: 'Hệ Thống',
-    pageIndex: 7,
-    videoSrc: DRIVE_BANNER_VIDEOS.systems,
-    badge: 'Cổng Bento 12 Hệ Thống',
-    desc: 'SDP, ERP, CRM, HRM, OKR, BPM trên powerservice.one.',
-    color: '#f59e0b',
-  },
-  {
-    id: 'horoscope',
-    title: 'Tử Vi',
-    pageIndex: 11,
-    videoSrc: DRIVE_BANNER_VIDEOS.horoscope,
-    badge: 'Bát Trạch Quản Trị',
-    desc: 'Ứng dụng thuật số và phong thủy điều hành nhân sự.',
-    color: '#ec4899',
-  },
-  {
-    id: 'contact',
-    title: 'Liên Hệ',
-    pageIndex: 13,
-    videoSrc: DRIVE_BANNER_VIDEOS.contact,
-    badge: 'Kết Nối Trực Tiếp',
-    desc: 'Hotline, Zalo, Email và đặt lịch phỏng vấn C-Level.',
-    color: '#ef4444',
   },
 ];
 

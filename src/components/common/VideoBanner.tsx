@@ -64,8 +64,8 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
     const supportsIO = typeof IntersectionObserver !== 'undefined';
     const containerRef = useRef<HTMLDivElement | null>(null);
     const videoElRef = useRef<HTMLVideoElement | null>(null);
-    const isInViewportRef = useRef<boolean>(!supportsIO);
-    const [shouldLoad, setShouldLoad] = useState<boolean>(!supportsIO);
+    const isInViewportRef = useRef<boolean>(!supportsIO || isDirectUrl);
+    const [shouldLoad, setShouldLoad] = useState<boolean>(!supportsIO || isDirectUrl);
     const [stage, setStage] = useState<BannerStreamStage>('proxy');
     const [isReady, setIsReady] = useState<boolean>(false);
 
@@ -126,8 +126,8 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
     useEffect(() => {
       setStage('proxy');
       setIsReady(false);
-      setShouldLoad(isInViewportRef.current);
-    }, [videoId]);
+      setShouldLoad(isDirectUrl || isInViewportRef.current);
+    }, [videoId, isDirectUrl]);
 
     // Lazy load khi banner sắp xuất hiện trong viewport + tạm dừng khi cuộn ra ngoài
     useEffect(() => {
@@ -161,26 +161,45 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
       return () => observer.disconnect();
     }, [autoplay, lazyRootMargin, stage, tryAutoPlay]);
 
-    // Resume playback if tab returns to foreground or after first user gesture (for strict mobile browsers)
+    // Pause when tab hides, resume playback if tab returns to foreground or after first user gesture
     useEffect(() => {
       if (!shouldLoad || !autoplay || stage === 'iframe') return;
 
-      const resumeIfPaused = () => {
-        if (typeof document !== 'undefined' && document.hidden) return;
+      const handleVisibilityOrResume = () => {
+        const video = videoElRef.current;
+        if (typeof document !== 'undefined' && document.hidden) {
+          if (video && !video.paused) {
+            video.pause();
+          }
+          return;
+        }
         if (!isInViewportRef.current) return;
-        tryAutoPlay(videoElRef.current);
+        tryAutoPlay(video);
       };
 
-      document.addEventListener('visibilitychange', resumeIfPaused);
-      window.addEventListener('pointerdown', resumeIfPaused, { passive: true, once: true });
-      window.addEventListener('touchstart', resumeIfPaused, { passive: true, once: true });
+      document.addEventListener('visibilitychange', handleVisibilityOrResume);
+      window.addEventListener('pointerdown', handleVisibilityOrResume, { passive: true, once: true });
+      window.addEventListener('touchstart', handleVisibilityOrResume, { passive: true, once: true });
 
       return () => {
-        document.removeEventListener('visibilitychange', resumeIfPaused);
-        window.removeEventListener('pointerdown', resumeIfPaused);
-        window.removeEventListener('touchstart', resumeIfPaused);
+        document.removeEventListener('visibilitychange', handleVisibilityOrResume);
+        window.removeEventListener('pointerdown', handleVisibilityOrResume);
+        window.removeEventListener('touchstart', handleVisibilityOrResume);
       };
     }, [autoplay, shouldLoad, stage, tryAutoPlay, videoId]);
+
+    useEffect(() => {
+      return () => {
+        const video = videoElRef.current;
+        if (video) {
+          try {
+            if (!video.paused) video.pause();
+            video.removeAttribute('src');
+            video.load();
+          } catch {}
+        }
+      };
+    }, []);
 
     const activeVideoSrc = isDirectUrl
       ? videoId
@@ -209,8 +228,9 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
         data-video-muted={muted ? 'true' : 'false'}
         style={{
           aspectRatio: aspectRatio || undefined,
-          background: 'var(--bg-subcard, transparent)',
-          containerType: 'size',
+          background: 'transparent',
+          width: '100%',
+          height: '100%',
         }}
         className={cn(
           'video-banner',
@@ -227,7 +247,7 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
             loop={loop}
             muted={muted}
             playsInline
-            preload="metadata"
+            preload={isDirectUrl ? 'auto' : 'metadata'}
             controls={false}
             disablePictureInPicture
             controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
@@ -249,14 +269,12 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
               enforceVideoAttributes(e.currentTarget);
             }}
             onEnded={(e) => {
-              if (!loop || !isInViewportRef.current) return;
               const v = e.currentTarget;
               enforceVideoAttributes(v);
               v.currentTime = 0;
               v.play().catch(() => {});
             }}
             onPause={(e) => {
-              if (!autoplay || !loop || !isInViewportRef.current) return;
               if (typeof document !== 'undefined' && document.hidden) return;
               const v = e.currentTarget;
               enforceVideoAttributes(v);

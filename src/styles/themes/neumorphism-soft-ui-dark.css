@@ -8,7 +8,7 @@
 .card-dark-neumorphism-soft-ui {
   background: #202633 !important;
   border: none !important;
-  border-radius: 22px !important;
+  border-radius: var(--radius-card, 14px) !important;
   box-shadow: -6px -6px 12px rgba(55, 66, 85, 0.55), 6px 6px 12px rgba(10, 14, 22, 0.70) !important;
   color: #E6ECF5 !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease !important;
@@ -19,11 +19,9 @@
   box-shadow: -7px -7px 14px rgba(55, 66, 85, 0.65), 7px 7px 14px rgba(10, 14, 22, 0.80) !important;
 }
 
-:root,
-html[data-card-style="dark-neumorphism-beyond"],
+html[data-theme-id="dark-neumorphism-soft-ui"],
 html[data-card-style="dark-neumorphism-soft-ui"],
 html[data-card-style="neumorphism-soft-ui-dark"],
-[data-theme="dark-neumorphism-beyond"],
 [data-theme="dark-neumorphism-soft-ui"],
 [data-theme="neumorphism-soft-ui-dark"] {
   --neu-dark-bg: #202633;
@@ -50,7 +48,7 @@ html[data-card-style="neumorphism-soft-ui-dark"],
   --neu-dark-inset-shallow: inset -3px -3px 6px rgba(55, 66, 85, 0.35), inset 3px 3px 6px rgba(10, 14, 22, 0.55);
 }
 
-html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) {
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) {
   color-scheme: dark;
 
   --bg-blur: 0px !important;
@@ -141,13 +139,13 @@ html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neum
 }
 
 /* Base Body Background */
-html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) body {
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) body {
   background-color: #202633 !important;
   color: #E6ECF5 !important;
 }
 
 /* Level 1: Main Card & Shell Chrome */
-html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
   #app-header,
   #app-footer,
   .page-main-card,
@@ -162,6 +160,8 @@ html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neum
   #services-main-card,
   #projects-main-card,
   #interview-main-card,
+  #memories-main-card,
+  #ai-assistant-main-card,
   #contact-main-card,
   #systems-main-card
 ) {
@@ -174,7 +174,7 @@ html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neum
 }
 
 /* Level 2: Section Cards, Banner Cards, Bento Tiles */
-html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
   .banner-card,
   .hero-banner,
   [data-section-card="true"],
@@ -193,7 +193,7 @@ html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neum
 }
 
 /* Level 3: Subcards & Minor Badges */
-html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
   .subcard,
   [data-subcard="true"],
   .service-bento-subtile,
@@ -205,7 +205,7 @@ html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neum
 }
 
 /* Level 4: Inset Elements (Inputs, Search, Progress Tracks, Depressed Areas) */
-html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
   input[type="text"],
   input[type="search"],
   input[type="email"],
@@ -223,7 +223,7 @@ html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neum
   color: #E6ECF5 !important;
 }
 
-html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
   input:focus,
   textarea:focus,
   select:focus
@@ -233,7 +233,7 @@ html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neum
 }
 
 /* Buttons: Soft Raised with Inset Active */
-html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
   button.nav-pill,
   button.nav-arrow-btn,
   button.banner-control-pill,
@@ -248,7 +248,7 @@ html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neum
   transition: transform 0.15s ease, box-shadow 0.15s ease !important;
 }
 
-html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
   button.nav-pill,
   button.nav-arrow-btn,
   button.banner-control-pill,
@@ -260,7 +260,7 @@ html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neum
   box-shadow: -6px -6px 12px rgba(55, 66, 85, 0.65), 6px 6px 12px rgba(10, 14, 22, 0.8) !important;
 }
 
-html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
   button.nav-pill,
   button.nav-arrow-btn,
   button.banner-control-pill,
@@ -268,20 +268,20 @@ html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neum
   .action-btn,
   .btn-raised
 ):active,
-html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) [aria-selected="true"] {
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) [aria-selected="true"] {
   transform: translateY(0);
   box-shadow: inset -3px -3px 6px rgba(55, 66, 85, 0.4), inset 3px 3px 6px rgba(10, 14, 22, 0.65) !important;
 }
 
 /* Tabs: Soft Inset when Active */
-html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) [role="tab"][aria-selected="true"] {
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) [role="tab"][aria-selected="true"] {
   background: #202633 !important;
   box-shadow: inset -3px -3px 6px rgba(55, 66, 85, 0.45), inset 3px 3px 6px rgba(10, 14, 22, 0.7) !important;
   color: #7185FF !important;
   border: none !important;
 }
 
-html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) [role="tab"][aria-selected="false"] {
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) [role="tab"][aria-selected="false"] {
   background: #202633 !important;
   box-shadow: -3px -3px 6px rgba(55, 66, 85, 0.45), 3px 3px 6px rgba(10, 14, 22, 0.6) !important;
   color: #A5B2C6 !important;
@@ -289,13 +289,13 @@ html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neum
 }
 
 /* Progress Fill */
-html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) .progress-fill,
-html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) [role="progressbar"] > div {
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) .progress-fill,
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) [role="progressbar"] > div {
   background: linear-gradient(90deg, #7185FF, #36D4D7) !important;
 }
 
 /* Modals & Popups */
-html:is([data-card-style="dark-neumorphism-beyond"], [data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
   .theme-modal,
   .dialog-content,
   .popup-card,

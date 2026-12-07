@@ -1,12 +1,11 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { SoundEngine } from '@/components/ui/SoundEngine';
-import { ABOUT_PROFILE_STATS, PERSONAL_DEMOGRAPHICS, SERVICE_PHILOSOPHY_VALUES } from '@/data/aboutData';
+import { PERSONAL_DEMOGRAPHICS } from '@/data/aboutData';
 import { EDUCATION_COURSES } from '@/data/education';
-import { DOMAINS_DATA, DOMAINS_INTRO, SERVICES_DATA, SERVICES_INTRO } from '@/data/services';
+import { DOMAINS_DATA } from '@/data/services';
 import { EXPERIENCE_MILESTONES } from '@/data/experience';
 import { cn } from '@/lib/utils';
 import { 
@@ -56,27 +55,10 @@ function getDemoIconName(iconName: string): string {
   return norm;
 }
 
-function getPhilosophyMeta(id: string): { icon: string; title: string; color: string } {
-  if (id === 'efficiency') return { icon: 'chart', title: '01. Hiệu quả', color: '#2563eb' };
-  if (id === 'humanity') return { icon: 'heart', title: '02. Nhân văn', color: '#e11d48' };
-  return { icon: 'leaf', title: '03. Bền vững', color: '#059669' };
-}
-
 export interface PdfViewProps {
   onShowNotification?: (msg: string) => void;
   onNavigateTab?: (tabIndex: number) => void;
 }
-
-const PARTNER_BRANDS = [
-  { id: 'mobifone', company: 'MobiFone', logo: 'https://i.postimg.cc/J0f8691x/Mobifone.webp' },
-  { id: 'v247', company: 'Viễn Liên V247', logo: 'https://i.postimg.cc/zvsNt9J6/V247.webp' },
-  { id: 'lbc', company: 'LBC – HTVC', logo: 'https://i.postimg.cc/hvknyHSr/LBC.webp' },
-  { id: 'ved', company: 'VED (Garena / Shopee)', logo: 'https://i.postimg.cc/cCpW9Vsz/VED.webp' },
-  { id: 'prudential', company: 'Prudential Việt Nam', logo: 'https://i.postimg.cc/D09hjt2Y/Prudential.webp' },
-  { id: 'momo', company: 'Ví MoMo', logo: 'https://i.postimg.cc/90628vWg/Momo.webp' },
-  { id: 'finviet', company: 'Finviet (Ví ECO)', logo: 'https://i.postimg.cc/3N47ZKHb/Finviet.webp' },
-  { id: 'powerservice', company: 'Power Service', logo: 'https://i.postimg.cc/0jTvWL8Z/Power-Service.webp' },
-];
 
 const DISTINCT_COURSE_PALETTE = [
   '#10B981', '#0EA5E9', '#8B5CF6', '#F59E0B', '#EC4899', '#06B6D4',
@@ -237,6 +219,11 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
       id="pdf-page-container"
       data-main-card="true"
       data-floating-surface="main"
+      data-card-level="1"
+      data-card-type="hero"
+      data-card-surface="glass"
+      data-card-elevation="floating"
+      data-card-interaction="static"
       data-element-name="Trang Website CV Portfolio Landing Page"
       data-element-type="container"
       data-element-page="pdf"
@@ -320,6 +307,53 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
             -webkit-backdrop-filter: none !important;
             box-shadow: none !important;
           }
+
+          /* Print Typography Hierarchy (A4-locked, insulated from mobile viewport scale) */
+          #pdf-page-container {
+            font-family: var(--font-primary, 'Play', sans-serif) !important;
+            font-size: 10pt !important;
+            line-height: 1.5 !important;
+          }
+          #pdf-page-container h1,
+          #pdf-page-container .typo-h1 {
+            font-size: 20pt !important;
+            line-height: 1.2 !important;
+          }
+          #pdf-page-container h2,
+          #pdf-page-container .typo-h2 {
+            font-size: 14pt !important;
+            line-height: 1.25 !important;
+          }
+          #pdf-page-container h3,
+          #pdf-page-container .typo-h3 {
+            font-size: 11.5pt !important;
+            line-height: 1.3 !important;
+          }
+          #pdf-page-container h4,
+          #pdf-page-container h5,
+          #pdf-page-container .typo-h4,
+          #pdf-page-container .typo-h5 {
+            font-size: 10.5pt !important;
+            line-height: 1.32 !important;
+          }
+          #pdf-page-container .typo-body,
+          #pdf-page-container .typo-body-sm,
+          #pdf-page-container p,
+          #pdf-page-container li {
+            font-size: 10pt !important;
+            line-height: 1.5 !important;
+          }
+          #pdf-page-container .typo-caption,
+          #pdf-page-container .typo-label,
+          #pdf-page-container .typo-badge {
+            font-size: 9pt !important;
+            line-height: 1.38 !important;
+          }
+          #pdf-page-container .typo-kpi {
+            font-size: 18pt !important;
+            line-height: 1.15 !important;
+            font-variant-numeric: tabular-nums !important;
+          }
         }
 
         .shimmer-title {
@@ -334,6 +368,10 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
         data-element-name="Banner card PDF"
         data-element-type="banner-card"
         data-section-card="true"
+          data-card-level="2"
+          data-card-type="information"
+          data-card-surface="glass"
+          data-card-elevation="elevated"
         data-has-compact-menu="true"
         className="pdf-toolbar banner-card hero-banner group no-print w-full max-w-[1250px] mx-auto mb-4 p-[15px] sm:p-5 rounded-[14px] relative overflow-hidden border text-[var(--text-primary)] flex flex-col gap-3 shrink-0 z-30 transition-all duration-300 shadow-xl"
       >
@@ -344,10 +382,10 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
           <div className="card-header-sync flex items-center gap-2.5 min-w-0 text-blue-600 dark:text-sky-400">
             <WebIcon name="file-text" className="w-[22px] h-[22px] shrink-0" />
             <div className="flex flex-col min-w-0">
-              <h1 className="typo-h3 card-title-synced font-bold font-play leading-tight text-blue-600 dark:text-sky-400 truncate m-0" data-card-title="true">
+              <h2 className="typo-banner-title font-bold font-play leading-tight text-blue-600 dark:text-sky-400 truncate m-0">
                 Hồ sơ năng lực
-              </h1>
-              <span className="text-[11px] font-medium text-[var(--text-muted)] truncate">
+              </h2>
+              <span className="typo-caption font-medium text-[var(--text-muted)] truncate">
                 Tài liệu CV Portfolio chuẩn in ấn A4
               </span>
             </div>
@@ -432,6 +470,10 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
       <section id="cv-section-01-home" className="w-full flex flex-col break-inside-avoid">
         <div
           data-section-card="true"
+          data-card-level="2"
+          data-card-type="information"
+          data-card-surface="glass"
+          data-card-elevation="elevated"
           className="bento-card glass-card flex flex-col gap-5 p-5 rounded-[14px] print-card-bg"
         >
           <div className="flex items-center justify-between border-b border-[var(--border-subcard)] pb-3 break-after-avoid gap-2">
@@ -542,6 +584,10 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
       <section id="cv-section-02-letter" className="w-full flex flex-col">
         <div
           data-section-card="true"
+          data-card-level="2"
+          data-card-type="information"
+          data-card-surface="glass"
+          data-card-elevation="elevated"
           className="bento-card glass-card p-5 rounded-[14px] flex flex-col gap-4 print-card-bg min-w-0"
         >
           <div className="flex items-center justify-between border-b border-[var(--border-subcard)] pb-3 break-after-avoid gap-2">
@@ -686,6 +732,10 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
       <section id="cv-section-03-about" className="w-full flex flex-col break-inside-avoid">
         <div
           data-section-card="true"
+          data-card-level="2"
+          data-card-type="information"
+          data-card-surface="glass"
+          data-card-elevation="elevated"
           className="bento-card glass-card p-5 rounded-[14px] flex flex-col gap-4 print-card-bg min-w-0"
         >
           <div className="flex items-center justify-between border-b border-[var(--border-subcard)] pb-3 break-after-avoid gap-2">
@@ -753,6 +803,10 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
       <section id="cv-section-04-education" className="w-full flex flex-col break-inside-avoid">
         <div
           data-section-card="true"
+          data-card-level="2"
+          data-card-type="information"
+          data-card-surface="glass"
+          data-card-elevation="elevated"
           className="bento-card glass-card p-5 rounded-[14px] flex flex-col gap-4 print-card-bg min-w-0"
         >
           <div className="flex items-center justify-between border-b border-[var(--border-subcard)] pb-3 break-after-avoid gap-2">
@@ -825,6 +879,10 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
       <section id="cv-section-05-services" className="w-full flex flex-col break-inside-avoid">
         <div
           data-section-card="true"
+          data-card-level="2"
+          data-card-type="information"
+          data-card-surface="glass"
+          data-card-elevation="elevated"
           className="bento-card glass-card p-5 rounded-[14px] flex flex-col gap-4 print-card-bg min-w-0"
         >
           <div className="flex items-center justify-between border-b border-[var(--border-subcard)] pb-3 break-after-avoid gap-2">
@@ -914,6 +972,10 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
       <section id="cv-section-06-experience" className="w-full flex flex-col break-inside-avoid">
         <div
           data-section-card="true"
+          data-card-level="2"
+          data-card-type="information"
+          data-card-surface="glass"
+          data-card-elevation="elevated"
           className="bento-card glass-card p-5 rounded-[14px] flex flex-col gap-4 print-card-bg min-w-0"
         >
           <div className="flex items-center justify-between border-b border-[var(--border-subcard)] pb-3 break-after-avoid gap-2">
@@ -1058,6 +1120,10 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
       <section id="cv-section-07-skills" className="w-full flex flex-col break-inside-avoid">
         <div
           data-section-card="true"
+          data-card-level="2"
+          data-card-type="information"
+          data-card-surface="glass"
+          data-card-elevation="elevated"
           className="bento-card glass-card p-5 rounded-[14px] flex flex-col gap-4 print-card-bg min-w-0"
         >
           <div className="flex items-center justify-between border-b border-[var(--border-subcard)] pb-3 break-after-avoid gap-2">
@@ -1181,6 +1247,10 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
       <section id="cv-section-08-projects" className="w-full min-w-0 flex flex-col">
         <div
           data-section-card="true"
+          data-card-level="2"
+          data-card-type="information"
+          data-card-surface="glass"
+          data-card-elevation="elevated"
           className="bento-card glass-card p-5 rounded-[14px] flex flex-col gap-4 print-card-bg min-w-0"
         >
           <div className="flex items-center justify-between border-b border-[var(--border-subcard)] pb-3 break-after-avoid gap-2">
@@ -1247,6 +1317,10 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
       <section id="cv-section-09-systems" className="w-full min-w-0 flex flex-col">
         <div
           data-section-card="true"
+          data-card-level="2"
+          data-card-type="information"
+          data-card-surface="glass"
+          data-card-elevation="elevated"
           className="bento-card glass-card p-5 rounded-[14px] flex flex-col gap-4 print-card-bg min-w-0"
         >
           <div className="flex items-center justify-between border-b border-[var(--border-subcard)] pb-3 break-after-avoid gap-2">

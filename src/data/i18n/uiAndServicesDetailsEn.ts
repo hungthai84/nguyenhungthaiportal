@@ -368,10 +368,8 @@ export const UI_AND_SERVICES_DETAILS_EN: Record<string, string> = {
   // LetterView.tsx
   'Finviet (Ví ECO)': 'Finviet (ECO Wallet)',
   'Sẵn sàng thử thách mới': 'Ready for New Challenges',
-  'Thông Điệp Hợp Tác': 'Partnership Message',
   'Sự Nghiệp 2002 - 2011': 'Career 2002 - 2011',
   'Sự Nghiệp 2013 - 2023': 'Career 2013 - 2023',
-  'Triết Lý Quản Trị': 'Leadership Philosophy',
   '🤝 Lời Mở Đầu': '🤝 Opening Greeting',
   'Kính Chào Quý Đối Tác': 'Dear Valued Partners',
   'Gửi lời chào trân trọng và lời chúc hợp tác thịnh vượng đến Quý Doanh nghiệp.':

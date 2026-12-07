@@ -1,478 +1,66 @@
 import { AUDIO_PREF_EVENT, getSavedMutedPref } from '@/utils/audioPreference';
+import { resolveTheme } from '@/config/ui/themeResolver';
+import type { ThemeAcousticPreset } from '@/config/ui/themeEffects';
 
-export type SoundThemeProfile = 'soft-glass' | 'crystal' | 'liquid' | 'digital' | 'futuristic' | 'minimal';
-export type StudioSoundEvent =
-  | 'buttonClick'
-  | 'buttonHover'
-  | 'toggleOn'
-  | 'toggleOff'
-  | 'tabChange'
-  | 'cardSelect'
-  | 'popupOpen'
-  | 'popupClose'
-  | 'notification'
-  | 'success'
-  | 'error';
-
-export interface SoundEngineSettings {
-  enabled: boolean;
-  volume: number; // 0..100
-  theme: SoundThemeProfile;
-  hoverSound: boolean;
-  clickSound: boolean;
-  notificationSound: boolean;
-  events: Record<StudioSoundEvent, boolean>;
-}
-
-interface ThemeAcousticProfile {
-  oscType: OscillatorType;
-  pitchScale: number;
-  tapStartFreq: number;
-  tapEndFreq: number;
-  tapDur: number;
-  popStartFreq: number;
-  popEndFreq: number;
-  chimeNotes: [number, number, number];
-  flipNotes: [number, number];
-}
-
-const THEME_ACOUSTIC_PROFILES: Record<string, ThemeAcousticProfile> = {
-  'liquid-glass': {
-    oscType: 'sine',
-    pitchScale: 1.0,
-    tapStartFreq: 920,
-    tapEndFreq: 560,
-    tapDur: 0.045,
-    popStartFreq: 640,
-    popEndFreq: 1280,
-    chimeNotes: [1240, 1620, 2040],
-    flipNotes: [540, 810],
-  },
-  'dark-liquid-glass': {
-    oscType: 'sine',
-    pitchScale: 0.88,
-    tapStartFreq: 780,
-    tapEndFreq: 460,
-    tapDur: 0.05,
-    popStartFreq: 520,
-    popEndFreq: 1040,
-    chimeNotes: [1040, 1380, 1760],
-    flipNotes: [460, 690],
-  },
-  'cowhide-leather': {
-    oscType: 'triangle',
-    pitchScale: 0.72,
-    tapStartFreq: 420,
-    tapEndFreq: 210,
-    tapDur: 0.055,
-    popStartFreq: 340,
-    popEndFreq: 620,
-    chimeNotes: [520, 680, 860],
-    flipNotes: [330, 495],
-  },
-  'walnut-wood': {
-    oscType: 'triangle',
-    pitchScale: 0.68,
-    tapStartFreq: 380,
-    tapEndFreq: 185,
-    tapDur: 0.052,
-    popStartFreq: 310,
-    popEndFreq: 560,
-    chimeNotes: [480, 640, 820],
-    flipNotes: [310, 465],
-  },
-  'deep-ocean': {
-    oscType: 'sine',
-    pitchScale: 0.82,
-    tapStartFreq: 560,
-    tapEndFreq: 860,
-    tapDur: 0.06,
-    popStartFreq: 480,
-    popEndFreq: 980,
-    chimeNotes: [880, 1180, 1520],
-    flipNotes: [420, 660],
-  },
-  'neumorphism-beyond': {
-    oscType: 'sine',
-    pitchScale: 0.94,
-    tapStartFreq: 680,
-    tapEndFreq: 440,
-    tapDur: 0.042,
-    popStartFreq: 540,
-    popEndFreq: 960,
-    chimeNotes: [980, 1280, 1620],
-    flipNotes: [480, 720],
-  },
-  'dark-neumorphism-beyond': {
-    oscType: 'sine',
-    pitchScale: 0.84,
-    tapStartFreq: 590,
-    tapEndFreq: 380,
-    tapDur: 0.046,
-    popStartFreq: 460,
-    popEndFreq: 840,
-    chimeNotes: [840, 1120, 1440],
-    flipNotes: [420, 630],
-  },
-  'frost-ice-neu': {
-    oscType: 'triangle',
-    pitchScale: 1.18,
-    tapStartFreq: 1120,
-    tapEndFreq: 740,
-    tapDur: 0.04,
-    popStartFreq: 780,
-    popEndFreq: 1520,
-    chimeNotes: [1480, 1920, 2420],
-    flipNotes: [640, 960],
-  },
-  'flat-soft-ui': {
-    oscType: 'sine',
-    pitchScale: 0.96,
-    tapStartFreq: 740,
-    tapEndFreq: 510,
-    tapDur: 0.036,
-    popStartFreq: 580,
-    popEndFreq: 1020,
-    chimeNotes: [1060, 1340, 1680],
-    flipNotes: [500, 740],
-  },
-  'dark-flat-soft-ui': {
-    oscType: 'sine',
-    pitchScale: 0.86,
-    tapStartFreq: 640,
-    tapEndFreq: 430,
-    tapDur: 0.038,
-    popStartFreq: 490,
-    popEndFreq: 880,
-    chimeNotes: [920, 1180, 1480],
-    flipNotes: [440, 650],
-  },
-  'color-flat-soft-ui': {
-    oscType: 'sine',
-    pitchScale: 1.0,
-    tapStartFreq: 760,
-    tapEndFreq: 520,
-    tapDur: 0.036,
-    popStartFreq: 560,
-    popEndFreq: 1060,
-    chimeNotes: [1040, 1360, 1720],
-    flipNotes: [510, 760],
-  },
-  'glassmorphism': {
-    oscType: 'sine',
-    pitchScale: 1.12,
-    tapStartFreq: 960,
-    tapEndFreq: 640,
-    tapDur: 0.042,
-    popStartFreq: 680,
-    popEndFreq: 1320,
-    chimeNotes: [1240, 1620, 2080],
-    flipNotes: [580, 880],
-  },
-  'light-glassmorphism': {
-    oscType: 'sine',
-    pitchScale: 1.18,
-    tapStartFreq: 1020,
-    tapEndFreq: 680,
-    tapDur: 0.04,
-    popStartFreq: 720,
-    popEndFreq: 1380,
-    chimeNotes: [1300, 1700, 2160],
-    flipNotes: [600, 910],
-  },
-  'light-cowhide-leather': {
-    oscType: 'triangle',
-    pitchScale: 0.84,
-    tapStartFreq: 480,
-    tapEndFreq: 260,
-    tapDur: 0.048,
-    popStartFreq: 380,
-    popEndFreq: 700,
-    chimeNotes: [620, 810, 1020],
-    flipNotes: [360, 540],
-  },
-  'light-walnut-wood': {
-    oscType: 'triangle',
-    pitchScale: 0.80,
-    tapStartFreq: 440,
-    tapEndFreq: 230,
-    tapDur: 0.046,
-    popStartFreq: 350,
-    popEndFreq: 640,
-    chimeNotes: [580, 760, 960],
-    flipNotes: [340, 510],
-  },
-  'light-deep-ocean': {
-    oscType: 'sine',
-    pitchScale: 1.06,
-    tapStartFreq: 680,
-    tapEndFreq: 980,
-    tapDur: 0.052,
-    popStartFreq: 560,
-    popEndFreq: 1120,
-    chimeNotes: [1040, 1360, 1740],
-    flipNotes: [500, 760],
-  },
-  'dark-neumorphism-soft-ui': {
-    oscType: 'sine',
-    pitchScale: 0.84,
-    tapStartFreq: 590,
-    tapEndFreq: 380,
-    tapDur: 0.046,
-    popStartFreq: 460,
-    popEndFreq: 840,
-    chimeNotes: [840, 1120, 1440],
-    flipNotes: [420, 630],
-  },
-  'mica-fluent': {
-    oscType: 'triangle',
-    pitchScale: 1.04,
-    tapStartFreq: 860,
-    tapEndFreq: 540,
-    tapDur: 0.044,
-    popStartFreq: 620,
-    popEndFreq: 1180,
-    chimeNotes: [1160, 1520, 1940],
-    flipNotes: [520, 790],
-  },
-  'dark-mica-fluent': {
-    oscType: 'triangle',
-    pitchScale: 0.90,
-    tapStartFreq: 740,
-    tapEndFreq: 460,
-    tapDur: 0.046,
-    popStartFreq: 520,
-    popEndFreq: 980,
-    chimeNotes: [980, 1280, 1640],
-    flipNotes: [460, 690],
-  },
-  'iridescent-liquid-glass': {
-    oscType: 'sine',
-    pitchScale: 1.22,
-    tapStartFreq: 1080,
-    tapEndFreq: 680,
-    tapDur: 0.048,
-    popStartFreq: 760,
-    popEndFreq: 1540,
-    chimeNotes: [1420, 1880, 2360],
-    flipNotes: [620, 940],
-  },
-  'dark-iridescent-liquid-glass': {
-    oscType: 'sine',
-    pitchScale: 1.08,
-    tapStartFreq: 940,
-    tapEndFreq: 580,
-    tapDur: 0.05,
-    popStartFreq: 660,
-    popEndFreq: 1340,
-    chimeNotes: [1260, 1660, 2120],
-    flipNotes: [550, 840],
-  },
-};
+type ThemeAcousticProfile = ThemeAcousticPreset;
 
 class SoundEngineClass {
   private ctx: AudioContext | null = null;
   private noiseBuffer: AudioBuffer | null = null;
   private lastTapTime: number = 0;
-  private lastHoverTime: number = 0;
   private lastFlipTime: number = 0;
   private lastBookSoundTime: number = 0;
-  private studioOverrideActive: boolean = false;
   private activeThemeMode: string = 'liquid-glass';
+  private activeAcousticProfile: ThemeAcousticProfile = resolveTheme('liquid-glass').acousticPreset;
   private globalMuted: boolean = getSavedMutedPref(false);
-  private settings: SoundEngineSettings = {
-    enabled: true,
-    volume: 55,
-    theme: 'soft-glass',
-    hoverSound: false,
-    clickSound: true,
-    notificationSound: true,
-    events: {
-      buttonClick: true,
-      buttonHover: false,
-      toggleOn: true,
-      toggleOff: true,
-      tabChange: true,
-      cardSelect: true,
-      popupOpen: true,
-      popupClose: true,
-      notification: true,
-      success: true,
-      error: true,
-    },
-  };
 
   constructor() {
     if (typeof window !== 'undefined') {
       window.addEventListener(AUDIO_PREF_EVENT, (evt: Event) => {
         const detail = (evt as CustomEvent<{ muted?: boolean }>).detail;
-        this.globalMuted =
+        const nextMuted =
           typeof detail?.muted === 'boolean' ? detail.muted : getSavedMutedPref(false);
+        this.setGlobalMuted(nextMuted);
+      });
+    }
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && this.ctx && this.ctx.state === 'running') {
+          this.ctx.suspend().catch(() => {});
+        }
       });
     }
   }
 
   setGlobalMuted(muted: boolean) {
     this.globalMuted = Boolean(muted);
+    if (this.globalMuted && this.ctx && this.ctx.state === 'running') {
+      this.ctx.suspend().catch(() => {});
+    }
   }
 
-  private canPlaySound(forcePreview = false): boolean {
-    if (forcePreview) return true;
-    if (this.globalMuted) return false;
-    if (this.studioOverrideActive && !this.settings.enabled) return false;
-    return true;
+  private canPlaySound(): boolean {
+    if (typeof document !== 'undefined' && document.hidden) return false;
+    return !this.globalMuted;
   }
 
   setThemeSoundMode(mode: string) {
-    if (mode && THEME_ACOUSTIC_PROFILES[mode]) {
-      this.activeThemeMode = mode;
-    } else {
-      this.activeThemeMode = 'liquid-glass';
-    }
+    const resolved = resolveTheme(mode);
+    this.activeThemeMode = resolved.id;
+    this.activeAcousticProfile = resolved.acousticPreset;
   }
 
   private getActiveAcousticProfile(): ThemeAcousticProfile {
-    return THEME_ACOUSTIC_PROFILES[this.activeThemeMode] || THEME_ACOUSTIC_PROFILES['liquid-glass'];
-  }
-
-  configureStudioSound(settings: SoundEngineSettings | null) {
-    if (!settings) {
-      this.studioOverrideActive = false;
-      return;
-    }
-    this.studioOverrideActive = true;
-    this.settings = {
-      ...settings,
-      events: { ...settings.events },
-    };
+    return this.activeAcousticProfile || resolveTheme(this.activeThemeMode).acousticPreset;
   }
 
   private getVolumeGain(base: number): number {
-    if (this.globalMuted) return 0;
-    if (!this.studioOverrideActive) return base;
-    if (!this.settings.enabled) return 0;
-    return base * Math.max(0, Math.min(1, this.settings.volume / 100)) * 1.4;
-  }
-
-  private getThemeOscType(): OscillatorType {
-    if (!this.studioOverrideActive) {
-      return this.getActiveAcousticProfile().oscType;
-    }
-    switch (this.settings.theme) {
-      case 'crystal':
-        return 'triangle';
-      case 'digital':
-        return 'square';
-      case 'futuristic':
-        return 'sawtooth';
-      case 'liquid':
-      case 'minimal':
-      case 'soft-glass':
-      default:
-        return 'sine';
-    }
-  }
-
-  playEvent(event: StudioSoundEvent, forcePreview = false) {
-    try {
-      if (!this.canPlaySound(forcePreview)) return;
-      if (!forcePreview && this.studioOverrideActive) {
-        if (!this.settings.events[event]) return;
-        if (event === 'buttonHover' && !this.settings.hoverSound) return;
-        if ((event === 'buttonClick' || event === 'cardSelect') && !this.settings.clickSound) return;
-        if ((event === 'notification' || event === 'success' || event === 'error') && !this.settings.notificationSound) return;
-      }
-
-      const now = Date.now();
-      if (event === 'buttonHover') {
-        if (now - this.lastHoverTime < 140) return;
-        this.lastHoverTime = now;
-      }
-
-      const ctx = this.getContext();
-      if (!ctx) return;
-
-      const volScale = forcePreview
-        ? Math.max(0.15, Math.min(1, this.settings.volume / 100))
-        : this.studioOverrideActive
-          ? Math.max(0, Math.min(1, this.settings.volume / 100))
-          : 0.5;
-      if (volScale <= 0) return;
-
-      const profile = this.getActiveAcousticProfile();
-      const type = this.getThemeOscType();
-      const studioShift =
-        this.settings.theme === 'crystal'
-          ? 1.28
-          : this.settings.theme === 'futuristic'
-            ? 1.12
-            : this.settings.theme === 'liquid'
-              ? 0.88
-              : this.settings.theme === 'minimal'
-                ? 0.78
-                : 1;
-      const pitchShift = this.studioOverrideActive ? studioShift : profile.pitchScale;
-
-      const t = ctx.currentTime;
-      const playTone = (startFreq: number, endFreq: number, dur: number, offset = 0, peak = 0.09) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(startFreq * pitchShift, t + offset);
-        osc.frequency.exponentialRampToValueAtTime(Math.max(60, endFreq * pitchShift), t + offset + dur);
-        gain.gain.setValueAtTime(0.001, t + offset);
-        gain.gain.linearRampToValueAtTime(peak * volScale, t + offset + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + offset + dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(t + offset);
-        osc.stop(t + offset + dur + 0.01);
-      };
-
-      switch (event) {
-        case 'buttonClick':
-          playTone(760, 480, 0.06, 0, 0.11);
-          break;
-        case 'buttonHover':
-          playTone(980, 1120, 0.035, 0, 0.045);
-          break;
-        case 'toggleOn':
-          playTone(540, 880, 0.08, 0, 0.1);
-          break;
-        case 'toggleOff':
-          playTone(780, 440, 0.08, 0, 0.09);
-          break;
-        case 'tabChange':
-          playTone(620, 790, 0.07, 0, 0.085);
-          break;
-        case 'cardSelect':
-          playTone(680, 960, 0.09, 0, 0.095);
-          break;
-        case 'popupOpen':
-          playTone(480, 760, 0.09, 0, 0.085);
-          playTone(760, 1080, 0.12, 0.045, 0.075);
-          break;
-        case 'popupClose':
-          playTone(840, 520, 0.09, 0, 0.085);
-          break;
-        case 'notification':
-          playTone(880, 1180, 0.11, 0, 0.09);
-          playTone(1180, 1480, 0.14, 0.07, 0.07);
-          break;
-        case 'success':
-          playTone(587, 784, 0.09, 0, 0.09);
-          playTone(784, 1175, 0.16, 0.07, 0.095);
-          break;
-        case 'error':
-          playTone(340, 220, 0.11, 0, 0.11);
-          playTone(260, 175, 0.14, 0.09, 0.1);
-          break;
-      }
-    } catch {}
+    if (!this.canPlaySound()) return 0;
+    return base;
   }
 
   private getContext(): AudioContext | null {
-    if (typeof window === 'undefined') return null;
+    if (typeof window === 'undefined' || !this.canPlaySound()) return null;
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
       if (AudioCtx) {
@@ -540,11 +128,7 @@ class SoundEngineClass {
 
   playTap() {
     try {
-      if (!this.canPlaySound(false)) return;
-      if (this.studioOverrideActive) {
-        this.playEvent('buttonClick');
-        return;
-      }
+      if (!this.canPlaySound()) return;
       const now = Date.now();
       if (now - this.lastTapTime < 45) return;
       this.lastTapTime = now;
@@ -570,7 +154,7 @@ class SoundEngineClass {
    */
   playClick() {
     try {
-      if (!this.canPlaySound(false)) return;
+      if (!this.canPlaySound()) return;
       const now = Date.now();
       if (now - this.lastTapTime < 35) return;
       this.lastTapTime = now;
@@ -599,7 +183,7 @@ class SoundEngineClass {
    */
   playSelect() {
     try {
-      if (!this.canPlaySound(false)) return;
+      if (!this.canPlaySound()) return;
       const ctx = this.getContext();
       if (!ctx) return;
       const t = ctx.currentTime;
@@ -625,11 +209,7 @@ class SoundEngineClass {
 
   playGlassChime() {
     try {
-      if (!this.canPlaySound(false)) return;
-      if (this.studioOverrideActive) {
-        this.playEvent('cardSelect');
-        return;
-      }
+      if (!this.canPlaySound()) return;
       const ctx = this.getContext();
       if (!ctx) return;
       const profile = this.getActiveAcousticProfile();
@@ -650,11 +230,7 @@ class SoundEngineClass {
 
   playPageFlip() {
     try {
-      if (!this.canPlaySound(false)) return;
-      if (this.studioOverrideActive) {
-        this.playEvent('tabChange');
-        return;
-      }
+      if (!this.canPlaySound()) return;
       const now = Date.now();
       if (now - this.lastFlipTime < 80) return;
       this.lastFlipTime = now;
@@ -683,7 +259,7 @@ class SoundEngineClass {
    */
   playBookOpen() {
     try {
-      if (!this.canPlaySound(false)) return;
+      if (!this.canPlaySound()) return;
       const now = Date.now();
       if (now - this.lastBookSoundTime < 90) return;
       this.lastBookSoundTime = now;
@@ -748,7 +324,7 @@ class SoundEngineClass {
    */
   playBookPageTurn(dir: 1 | -1 = 1) {
     try {
-      if (!this.canPlaySound(false)) return;
+      if (!this.canPlaySound()) return;
       const now = Date.now();
       if (now - this.lastBookSoundTime < 75) return;
       this.lastBookSoundTime = now;
@@ -822,7 +398,7 @@ class SoundEngineClass {
    */
   playBookClose() {
     try {
-      if (!this.canPlaySound(false)) return;
+      if (!this.canPlaySound()) return;
       const now = Date.now();
       if (now - this.lastBookSoundTime < 75) return;
       this.lastBookSoundTime = now;
@@ -867,7 +443,7 @@ class SoundEngineClass {
    */
   playBookPullOut() {
     try {
-      if (!this.canPlaySound(false)) return;
+      if (!this.canPlaySound()) return;
       const now = Date.now();
       if (now - this.lastBookSoundTime < 85) return;
       this.lastBookSoundTime = now;
@@ -875,10 +451,7 @@ class SoundEngineClass {
       const ctx = this.getContext();
       if (!ctx) return;
 
-      const volScale = this.studioOverrideActive
-        ? Math.max(0.2, Math.min(1.4, (this.settings.volume / 100) * 1.4))
-        : 1;
-      if (volScale <= 0) return;
+      const volScale = 1;
 
       const t = ctx.currentTime;
       const noiseBuf = this.getNoiseBuffer(ctx);
@@ -942,7 +515,7 @@ class SoundEngineClass {
    */
   playBookReturnThud() {
     try {
-      if (!this.canPlaySound(false)) return;
+      if (!this.canPlaySound()) return;
       const now = Date.now();
       if (now - this.lastBookSoundTime < 85) return;
       this.lastBookSoundTime = now;
@@ -950,10 +523,7 @@ class SoundEngineClass {
       const ctx = this.getContext();
       if (!ctx) return;
 
-      const volScale = this.studioOverrideActive
-        ? Math.max(0.2, Math.min(1.4, (this.settings.volume / 100) * 1.4))
-        : 1;
-      if (volScale <= 0) return;
+      const volScale = 1;
 
       const t = ctx.currentTime;
       const noiseBuf = this.getNoiseBuffer(ctx);
@@ -1018,7 +588,7 @@ class SoundEngineClass {
 
   playPageSpecificSound(pageId: number) {
     try {
-      if (!this.canPlaySound(false)) return;
+      if (!this.canPlaySound()) return;
       const vol = this.getVolumeGain(0.08);
       if (vol <= 0) return;
       const now = Date.now();

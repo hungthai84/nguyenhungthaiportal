@@ -39,11 +39,13 @@ const U084_SCOPED_CSS = `
 }
 
 html.dark .u084-host,
+html[data-theme-appearance="dark"] .u084-host,
+html[data-theme-mode="dark"] .u084-host,
 :root[data-theme="dark"] .u084-host {
-  --ux-page: #07080D;
+  --ux-page: var(--app-bg-base, #07080D);
   --ux-surface: var(--surface-secondary-bg, #13141C);
-  --ux-surface-2: #1A1B25;
-  --ux-surface-3: #252632;
+  --ux-surface-2: var(--surface-tertiary-bg, #1A1B25);
+  --ux-surface-3: rgba(255, 255, 255, 0.12);
   --ux-ink: var(--text-primary, #F4F0E8);
   --ux-ink-2: var(--text-secondary, rgba(244, 240, 232, .68));
   --ux-ink-3: var(--text-muted, rgba(244, 240, 232, .48));
@@ -51,7 +53,7 @@ html.dark .u084-host,
   --ux-line-2: rgba(255, 255, 255, .18);
   --ux-accent: var(--color-primary, #B7A4FF);
   --ux-accent-2: #7DB4FF;
-  --ux-accent-soft: rgba(183, 164, 255, .15);
+  --ux-accent-soft: color-mix(in srgb, var(--color-primary, #B7A4FF) 16%, transparent);
   --ux-accent-ink: #0B0C12;
   --ux-mint: #7EE8C0;
   --ux-warn: #FFB26B;

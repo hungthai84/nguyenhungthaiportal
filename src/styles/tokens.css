@@ -4,9 +4,15 @@
   /* ========================================================================= */
 
   /* ========================================================================= */
-  /* GLOBAL TYPOGRAPHY SYSTEM – ONE SOURCE OF TRUTH (PLAY FONT)                */
+  /* GLOBAL TYPOGRAPHY SYSTEM – ONE SOURCE OF TRUTH (PLAY + DANCING SCRIPT)    */
+  /* Option A: Deterministic Responsive Breakpoint Typography                  */
+  /*   Mobile  : < 768px  (default :root)                                      */
+  /*   Tablet  : 768px – 1199px (@media (min-width: 768px))                    */
+  /*   Desktop : >= 1200px (@media (min-width: 1200px))                        */
+  /* Controlled user scale multiplier: --font-scale (0.90 .. 1.15, default 1)  */
   /* ========================================================================= */
-  --font-primary: 'Play', sans-serif;
+  color-scheme: light dark;
+  --font-primary: 'Play', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-family-primary: var(--font-primary);
   --font-family-heading: var(--font-primary);
   --font-family-body: var(--font-primary);
@@ -17,33 +23,41 @@
   --layout-typo-factor: 1;
   --layout-col-factor: 1;
 
-  /* Default Standard Typography Scale (Fluid Clamp Responsive System) */
-  --fs-display: clamp(26px, 2.8vw, 36px);
-  --fs-h1: clamp(22px, 2.2vw, 30px);
-  --fs-h2: clamp(19px, 1.8vw, 24px);
-  --fs-h3: clamp(17px, 1.45vw, 20px);
-  --fs-h4: clamp(15.5px, 1.25vw, 17.5px);
-  --fs-h5: clamp(15px, 1.15vw, 16px);
+  /* Mobile (<768px) Baseline Typography Tokens */
+  --fs-display: calc(26px * var(--font-scale, 1));
+  --fs-h1: calc(22px * var(--font-scale, 1));
+  --fs-h2: calc(19px * var(--font-scale, 1));
+  --fs-h3: calc(17px * var(--font-scale, 1));
+  --fs-h4: calc(16px * var(--font-scale, 1));
+  --fs-h5: calc(15px * var(--font-scale, 1));
+  --fs-banner-title: calc(17px * var(--font-scale, 1));
 
-  --fs-body-lg: clamp(15.5px, 1.25vw, 17.5px);
-  --fs-body: clamp(14.5px, 1.1vw, 15.5px);
-  --fs-body-sm: clamp(13.5px, 1vw, 14px);
+  --fs-body-lg: calc(15.5px * var(--font-scale, 1));
+  --fs-body: calc(15px * var(--font-scale, 1));
+  --fs-body-sm: calc(13.5px * var(--font-scale, 1));
 
-  --fs-caption: clamp(12px, 0.9vw, 12.5px);
-  --fs-label: clamp(11.5px, 0.85vw, 12px);
-  --fs-badge: clamp(11.5px, 0.85vw, 12px);
-  --fs-overline: clamp(11.5px, 0.85vw, 12px);
-  --fs-button: clamp(13.5px, 0.98vw, 14px);
-  --fs-nav: clamp(13.5px, 1vw, 14.5px);
-  --fs-tab: clamp(13.5px, 0.98vw, 14px);
-  --fs-input: 16px;
-  --fs-kpi: clamp(22px, 2.2vw, 30px);
-  --fs-quote: clamp(17px, 1.5vw, 20px);
-  --fs-popup-title: clamp(17px, 1.5vw, 20px);
+  --fs-caption: calc(12px * var(--font-scale, 1));
+  --fs-label: calc(12px * var(--font-scale, 1));
+  --fs-badge: calc(12px * var(--font-scale, 1));
+  --fs-overline: calc(12px * var(--font-scale, 1));
+  --fs-button: calc(14px * var(--font-scale, 1));
+  --fs-nav: calc(13.5px * var(--font-scale, 1));
+  --fs-tab: calc(13.5px * var(--font-scale, 1));
+  --fs-input: max(16px, calc(16px * var(--font-scale, 1)));
+  --fs-kpi: calc(22px * var(--font-scale, 1));
+  --fs-quote: calc(17px * var(--font-scale, 1));
+  --fs-popup-title: calc(17px * var(--font-scale, 1));
+  --fs-micro: calc(9.5px * var(--font-scale, 1));
 
-  /* Responsive Shell Spacing & Bar Height */
+  /* Responsive Shell Spacing, Unified Floating Alignment & Bar Height */
   --shell-px: clamp(10px, 3vw, 45px);
-  --shell-bar-h: clamp(68px, 9dvh, 84px);
+  --shell-bar-h: clamp(60px, 7.5dvh, 72px);
+  --unified-shell-mobile-gutter: 12px;
+  --unified-shell-max-w: var(--main-card-target-w, 1200px);
+  --unified-shell-w: min(calc(100vw - 24px), var(--unified-shell-max-w, 1200px));
+  --unified-shell-gap: var(--card-gap, 14px);
+  --unified-shell-inner-px: var(--shell-px, clamp(10px, 3vw, 45px));
+  --mobile-floating-nav-clearance: 88px;
 
   /* Cấu hình hình nền mặc định: 0% mờ (opacity 100%), độ rõ nét 0px blur */
   --wallpaper-bg-blur: 0px;
@@ -56,6 +70,7 @@
   --font-h3: var(--fs-h3);
   --font-h4: var(--fs-h4);
   --font-h5: var(--fs-h5);
+  --font-banner-title: var(--fs-banner-title);
   --font-body-large: var(--fs-body-lg);
   --font-body: var(--fs-body);
   --font-body-small: var(--fs-body-sm);
@@ -63,9 +78,9 @@
   --font-overline: var(--fs-overline);
 
   /* Better-Typography: Unitless Line Heights, Letter Spacing & Reading Measures */
-  --lh-heading: 1.24;
+  --lh-heading: 1.26;
   --lh-body: 1.6;
-  --lh-body-lg: 1.62;
+  --lh-body-lg: 1.6;
   --lh-body-sm: 1.55;
   --lh-compact: 1.38;
   --lh-display: 1.16;
@@ -75,11 +90,12 @@
   --lh-h3: 1.3;
   --lh-h4: 1.32;
   --lh-h5: 1.35;
+  --lh-banner-title: 1.28;
   --line-height-heading: var(--lh-heading);
   --line-height-body: var(--lh-body);
   --lh-card-title: var(--lh-h3);
   --lh-secondary: var(--lh-body);
-  --lh-caption: 1.4;
+  --lh-caption: 1.42;
   --lh-label: var(--lh-compact);
   --lh-badge: var(--lh-compact);
   --lh-overline: 1.35;
@@ -87,7 +103,9 @@
   --lh-nav: 1.35;
   --lh-tab: 1.35;
   --lh-input: 1.45;
+  --lh-quote: 1.35;
   --lh-popup-title: 1.28;
+  --lh-micro: 1.25;
   --lh-tight: 1.22;
 
   --ls-display: -0.025em;
@@ -96,21 +114,25 @@
   --ls-h3: -0.01em;
   --ls-h4: -0.005em;
   --ls-h5: -0.005em;
+  --ls-banner-title: -0.01em;
   --ls-body: 0.005em;
   --ls-caption: 0.01em;
   --ls-label: 0.025em;
   --ls-overline: 0.03em;
   --ls-kpi: -0.02em;
   --ls-popup-title: -0.015em;
+  --ls-micro: 0.02em;
 
   --ch-measure: 68ch;
   --ch-measure-compact: 52ch;
   --ch-measure-wide: 75ch;
 
+  /* Play ships strictly 400 (Regular) & 700 (Bold); Dancing Script ships 500/600/700 */
   --fw-regular: 400;
-  --fw-medium: 500;
-  --fw-semibold: 600;
+  --fw-medium: 400;
+  --fw-semibold: 700;
   --fw-bold: 700;
+  --fw-quote: 600;
 
   /* Legacy font-size aliases bridged cleanly onto --fs-* */
   --text-micro: var(--fs-label);
@@ -138,38 +160,48 @@
   --space-8: 32px;
   --space-10: 40px;
 
-  /* Layer Card UI Border Radius Tokens – Global Bento Design System (15px Card / 11px Sub-card) */
-  --card-radius: 15px;
+  /* Global Card Design System Tokens — Single Source of Truth */
+  /* Radii: Main 14px | Section 14px | Subcard 11px | Mini 9px */
+  --card-radius: 14px;
   --subcard-radius: 11px;
-  --radius-main: 15px;
-  --radius-card: 15px;
+  --mini-card-radius: 9px;
+  --radius-main: 14px;
+  --radius-card: 14px;
   --radius-subcard: 11px;
-  --radius-media: 15px;
-  --radius-video: 15px;
-  --radius-image: 15px;
+  --radius-mini-card: 9px;
+  --radius-media: 14px;
+  --radius-video: 14px;
+  --radius-image: 14px;
   --radius-button: 999px;
   --radius-input: 12px;
-  --radius-modal: 15px;
-  --radius-popup: 15px;
-  --radius-widget: 15px;
-  --radius-banner: 15px;
-  --radius-primary-surface: var(--radius-main, 15px);
+  --radius-modal: 14px;
+  --radius-popup: 14px;
+  --radius-widget: 14px;
+  --radius-banner: 14px;
+  --radius-primary-surface: var(--radius-main, 14px);
   --radius-header: var(--radius-primary-surface);
   --radius-footer: var(--radius-primary-surface);
+  --shell-edge-radius: var(--radius-primary-surface);
 
-  /* Component Dimensions & Unified Layer Card Padding Tokens (16px Card / 12px Subcard / 14px Gap) */
-  --main-card-padding: 16px;
-  --space-main-padding: 16px;
-  --space-card-padding: 16px;
+  /* Responsive Card Padding (Mobile <768px: 12px | Tablet 768-1199px: 14px | Desktop >=1200px: 16px) */
+  /* Subcard: 12px | Mini: 10px | Card Gap: 14px | Subcard Gap: 10px | Heading Gap: 8px | Border: 1px */
+  --main-card-padding: 12px;
+  --space-main-padding: 12px;
+  --space-card-padding: 12px;
   --space-card-gap: 14px;
   --space-subcard-padding: 12px;
-  --space-subcard-gap: 12px;
-  --card-padding: 16px;
+  --space-subcard-gap: 10px;
+  --card-padding: 12px;
   --subcard-padding: 12px;
+  --mini-card-padding: 10px;
   --card-gap: 14px;
+  --subcard-gap: 10px;
   --card-content-gap: 14px;
   --card-heading-gap: 8px;
   --card-border-width: 1px;
+  --card-transition-duration: 260ms;
+  --card-transition-fast: 180ms;
+  --card-transition-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* 10 Bento Accent Tokens */
   --bento-cyan: #06B6D4;
@@ -183,10 +215,10 @@
   --bento-amber: #F59E0B;
   --bento-teal: #14B8A6;
 
-  /* Unified Responsive Card Grid Tokens (Desktop >=1200px: 4 cols | Laptop/Tablet 601-1199px: 2 cols | Mobile <=600px: 1 col | Gap: 15px) */
-  --grid-cards-columns: 4;
-  --grid-cards-gap: 15px;
-  --grid-cards-padding: var(--space-card-padding, 16px);
+  /* Unified Responsive Card Grid Tokens (Desktop >=1200px: 3 cols default | Tablet 768-1199px: 2 cols | Mobile <768px: 1 col | Gap: 14px) */
+  --grid-cards-columns: 3;
+  --grid-cards-gap: var(--card-gap, 14px);
+  --grid-cards-padding: var(--card-padding, 16px);
   --grid-cards-auto-rows: 1fr;
   --grid-services-row-min: 220px;
 
@@ -441,6 +473,72 @@
   --theme-header-background: var(--bg-header);
   --theme-footer-background: var(--bg-footer);
   --theme-main-background: var(--surface-primary-bg);
+
+  /* Standardized 48 Dynamic Website & Theme Palette Color Tokens */
+  /* 1. Website Colors */
+  --theme-page-bg: var(--color-bg);
+  --theme-page-bg-secondary: var(--color-bg-soft);
+  --theme-page-bg-gradient: var(--app-bg-gradient);
+  --theme-page-overlay: var(--theme-bg-overlay, rgba(255, 255, 255, 0.12));
+  --theme-ambient-color: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  --theme-wallpaper-overlay: var(--theme-bg-overlay, rgba(255, 255, 255, 0.14));
+
+  /* 2. Brand Colors */
+  --theme-primary: var(--color-primary);
+  --theme-primary-hover: var(--color-primary-hover);
+  --theme-primary-active: var(--color-primary-active);
+  --theme-primary-soft: var(--color-primary-soft);
+  --theme-primary-contrast: var(--text-on-primary, #FFFFFF);
+
+  --theme-secondary: var(--color-secondary);
+  --theme-secondary-hover: var(--color-secondary-hover);
+  --theme-secondary-soft: var(--color-secondary-soft);
+  --theme-secondary-contrast: var(--text-on-secondary, #FFFFFF);
+
+  --theme-accent: var(--color-accent);
+  --theme-accent-hover: var(--color-accent-hover);
+  --theme-accent-soft: var(--color-accent-soft);
+  --theme-accent-contrast: #FFFFFF;
+
+  /* 3. Surface Colors */
+  --theme-surface: var(--surface-primary-bg, var(--bg-main));
+  --theme-surface-secondary: var(--surface-secondary-bg, var(--bg-card));
+  --theme-surface-tertiary: var(--surface-tertiary-bg, var(--bg-subcard));
+  --theme-surface-elevated: var(--bg-popup, var(--bg-card-elevated));
+  --theme-surface-nested: var(--bg-subcard);
+  --theme-surface-interactive: var(--bg-card-hover);
+
+  /* 4. Typography Colors */
+  --theme-text-primary: var(--text-primary);
+  --theme-text-heading: var(--text-heading, var(--text-primary));
+  --theme-text-secondary: var(--text-secondary);
+  --theme-text-muted: var(--text-muted);
+  --theme-text-inverse: var(--text-inverse, #FFFFFF);
+  --theme-text-link: var(--text-link, var(--color-primary));
+
+  /* 5. Border Colors */
+  --theme-border: var(--surface-primary-border, var(--border-color));
+  --theme-border-subtle: var(--surface-tertiary-border, var(--border-subtle));
+  --theme-border-strong: var(--border-strong);
+  --theme-border-focus: var(--color-focus-ring);
+  --theme-divider: var(--border-divider);
+
+  /* 6. Interactive Colors */
+  --theme-button-primary: var(--bg-button-primary, var(--color-primary));
+  --theme-button-primary-hover: var(--bg-button-primary-hover, var(--color-primary-hover));
+  --theme-button-secondary: var(--bg-button-secondary);
+  --theme-tab-active: var(--color-primary);
+  --theme-tab-hover: var(--color-primary-soft);
+  --theme-link: var(--text-link, var(--color-primary));
+  --theme-selection: color-mix(in srgb, var(--color-primary) 24%, transparent);
+  --theme-focus-ring: var(--color-focus-ring);
+
+  /* 7. Status Colors */
+  --theme-success: var(--color-success, #16A34A);
+  --theme-warning: var(--color-warning, #D97706);
+  --theme-danger: var(--color-danger, #DC2626);
+  --theme-info: var(--color-info, #0284C7);
+
   --card-surface-primary: var(--bg-card);
   --card-surface-secondary: var(--bg-subcard);
   --card-surface-accent: var(--color-surface-indigo);
@@ -546,15 +644,15 @@
   --main-card-target-h: 100%;
   --container-max-w: 1200px;
   --layout-max-width: 1200px;
-  --shell-container-w: min(calc(100% - clamp(16px, 3vw, 32px)), 1200px);
+  --shell-container-w: min(calc(100% - 24px), 1200px);
   --shell-section-gap: 0px;
-  --shell-header-height: 85px;
-  --shell-footer-height: 85px;
+  --shell-header-height: 72px;
+  --shell-footer-height: 72px;
   --about-peek-reserve: 112px;
-  --main-cards-gap: 10px;
-  --main-card-w: min(calc(100vw - 32px), 1200px);
+  --main-cards-gap: var(--card-gap, 14px);
+  --main-card-w: min(calc(100vw - 24px), 1200px);
   --main-card-h: min(var(--main-card-target-h, 100%), 100%);
-  --shared-frame-w: min(calc(100vw - 32px), 1200px);
+  --shared-frame-w: min(calc(100vw - 24px), 1200px);
 
   /* Services Card Liquid Color Reveal & Expanded Card Semantic Tokens (Auto-derived from Active Theme) */
   --service-hover-surface: radial-gradient(
@@ -581,6 +679,82 @@
     var(--shadow-card-hover, 0 28px 60px -14px rgba(15, 23, 42, 0.28)),
     0 0 0 1px color-mix(in srgb, var(--color-primary, #6D28D9) 18%, transparent),
     inset 0 1px 0 var(--glass-highlight, rgba(255, 255, 255, 0.6));
+}
+
+/* ========================================================================= */
+/* RESPONSIVE TYPOGRAPHY TIER 2: TABLET (768px – 1199px)                     */
+/* ========================================================================= */
+@media (min-width: 768px) {
+  :root {
+    --fs-display: calc(31px * var(--font-scale, 1));
+    --fs-h1: calc(26px * var(--font-scale, 1));
+    --fs-h2: calc(21px * var(--font-scale, 1));
+    --fs-h3: calc(18.5px * var(--font-scale, 1));
+    --fs-h4: calc(17px * var(--font-scale, 1));
+    --fs-h5: calc(15.5px * var(--font-scale, 1));
+    --fs-banner-title: calc(18.5px * var(--font-scale, 1));
+
+    --fs-body-lg: calc(16.5px * var(--font-scale, 1));
+    --fs-body: calc(15px * var(--font-scale, 1));
+    --fs-body-sm: calc(14px * var(--font-scale, 1));
+
+    --fs-caption: calc(12px * var(--font-scale, 1));
+    --fs-label: calc(12px * var(--font-scale, 1));
+    --fs-badge: calc(12px * var(--font-scale, 1));
+    --fs-overline: calc(12px * var(--font-scale, 1));
+    --fs-button: calc(14px * var(--font-scale, 1));
+    --fs-nav: calc(14px * var(--font-scale, 1));
+    --fs-tab: calc(14px * var(--font-scale, 1));
+    --fs-input: max(16px, calc(16px * var(--font-scale, 1)));
+    --fs-kpi: calc(26px * var(--font-scale, 1));
+    --fs-quote: calc(18.5px * var(--font-scale, 1));
+    --fs-popup-title: calc(18.5px * var(--font-scale, 1));
+    --fs-micro: calc(10px * var(--font-scale, 1));
+
+    /* Responsive Card Padding — Tablet (768px – 1199px): 14px */
+    --main-card-padding: 14px;
+    --space-main-padding: 14px;
+    --space-card-padding: 14px;
+    --card-padding: 14px;
+  }
+}
+
+/* ========================================================================= */
+/* RESPONSIVE TYPOGRAPHY TIER 3: DESKTOP (>= 1200px)                         */
+/* ========================================================================= */
+@media (min-width: 1200px) {
+  :root {
+    --fs-display: calc(36px * var(--font-scale, 1));
+    --fs-h1: calc(30px * var(--font-scale, 1));
+    --fs-h2: calc(24px * var(--font-scale, 1));
+    --fs-h3: calc(20px * var(--font-scale, 1));
+    --fs-h4: calc(18px * var(--font-scale, 1));
+    --fs-h5: calc(16px * var(--font-scale, 1));
+    --fs-banner-title: calc(20px * var(--font-scale, 1));
+
+    --fs-body-lg: calc(17.5px * var(--font-scale, 1));
+    --fs-body: calc(15.5px * var(--font-scale, 1));
+    --fs-body-sm: calc(14px * var(--font-scale, 1));
+
+    --fs-caption: calc(12.5px * var(--font-scale, 1));
+    --fs-label: calc(12px * var(--font-scale, 1));
+    --fs-badge: calc(12px * var(--font-scale, 1));
+    --fs-overline: calc(12px * var(--font-scale, 1));
+    --fs-button: calc(14px * var(--font-scale, 1));
+    --fs-nav: calc(14.5px * var(--font-scale, 1));
+    --fs-tab: calc(14px * var(--font-scale, 1));
+    --fs-input: max(16px, calc(16px * var(--font-scale, 1)));
+    --fs-kpi: calc(30px * var(--font-scale, 1));
+    --fs-quote: calc(20px * var(--font-scale, 1));
+    --fs-popup-title: calc(20px * var(--font-scale, 1));
+    --fs-micro: calc(10.5px * var(--font-scale, 1));
+
+    /* Responsive Card Padding — Desktop (>= 1200px): 16px */
+    --main-card-padding: 16px;
+    --space-main-padding: 16px;
+    --space-card-padding: 16px;
+    --card-padding: 16px;
+  }
 }
 
 @media (min-width: 1600px) {
@@ -771,10 +945,66 @@
   --neu-raised-shadow: -6px -6px 12px rgba(255, 255, 255, 0.86), 6px 6px 12px rgba(163, 179, 199, 0.56);
   --neu-raised-hover-shadow: -7px -7px 14px rgba(255, 255, 255, 0.92), 7px 7px 14px rgba(163, 179, 199, 0.64);
   --neu-inset-shadow: inset 4px 4px 9px rgba(163, 179, 199, 0.56), inset -4px -4px 9px rgba(255, 255, 255, 0.86);
+
+  /* Canonical Tier-2 Semantic Token Aliases (One Token System) */
+  --surface-primary: var(--surface-primary-bg);
+  --surface-secondary: var(--surface-secondary-bg);
+  --surface-tertiary: var(--surface-tertiary-bg);
+  --surface-interactive: var(--surface-interactive-bg);
+  --text-inverse: var(--color-text-inverse, #ffffff);
+  --border-primary: var(--surface-primary-border);
+  --border-secondary: var(--surface-secondary-border);
+  --focus-ring: var(--color-focus-ring);
+
+  /* Canonical Tier-3 Component Token Aliases */
+  --surface-header: var(--surface-header-bg);
+  --surface-footer: var(--surface-footer-bg);
+  --surface-main-card: var(--surface-primary-bg);
+  --surface-content-card: var(--surface-secondary-bg);
+  --surface-subcard: var(--surface-tertiary-bg);
+  --radius-main-card: var(--radius-main, var(--radius-global, 14px));
+  --radius-content-card: var(--radius-card, var(--radius-global, 14px));
+  --border-card: var(--surface-secondary-border);
+  --border-popup: var(--surface-primary-border);
+
+  /* Standardized Material Tokens (Section IV.2.3) */
+  --material-base: var(--surface-primary-bg);
+  --material-highlight: rgba(255, 255, 255, 0.88);
+  --material-shadow: var(--surface-primary-shadow);
+  --material-texture: none;
+  --material-texture-opacity: 0;
+  --material-reflection: var(--glass-inner-highlight);
+  --material-border: var(--surface-primary-border);
+  --material-sheen: var(--glass-reflection-primary);
+
+  /* Standardized Shell & Unified Surface Material Tokens (Header === Mobile Nav === Main Card === Footer) */
+  --shell-surface-bg: var(--surface-primary-bg);
+  --shell-surface-border: var(--surface-primary-border);
+  --shell-surface-border-width: var(--card-border-width, 1px);
+  --shell-surface-shadow: var(--surface-primary-shadow, var(--elevation-primary-surface));
+  --shell-surface-shadow-hover: var(--surface-primary-shadow-hover, var(--elevation-primary-surface-hover));
+  --shell-surface-radius: var(--radius-primary-surface, var(--radius-main, 14px));
+  --shell-surface-transition: var(--surface-primary-transition);
+
+  --unified-surface-bg: var(--shell-surface-bg);
+  --unified-surface-blur: var(--surface-primary-blur, var(--glass-main-blur, 20px));
+  --unified-surface-saturate: var(--surface-primary-saturate, var(--glass-main-saturate, 140%));
+  --unified-surface-backdrop: var(--lg-clear-backdrop, blur(var(--unified-surface-blur)) saturate(var(--unified-surface-saturate)));
+  --unified-surface-border: var(--shell-surface-border);
+  --unified-surface-border-width: var(--shell-surface-border-width);
+  --unified-surface-shadow: var(--shell-surface-shadow);
+  --unified-surface-hover-shadow: var(--shell-surface-shadow-hover);
+  --unified-surface-radius: var(--shell-surface-radius);
+  --unified-surface-transition: var(--shell-surface-transition);
+
+  --shadow-header: var(--unified-surface-shadow);
+  --shadow-footer: var(--unified-surface-shadow);
+  --shadow-main-card: var(--unified-surface-shadow);
+  --shadow-content-card: var(--surface-secondary-shadow);
 }
 
 /* Dark Mode Overrides (Soft Liquid Glass 3D Custom Dark Palette) */
-html.dark, [data-theme="dark"], [data-theme="dark-liquid-glass"], [data-theme="cowhide-leather"], [data-theme="dark-cowhide-leather"], html[data-card-style="dark-cowhide-leather"], [data-theme="walnut-wood"], html[data-card-style="walnut-wood"], [data-theme="deep-ocean"], html[data-card-style="deep-ocean"], [data-theme="dark-flat-soft-ui"], html[data-card-style="dark-flat-soft-ui"] {
+html.dark, html[data-theme-appearance="dark"], html[data-theme-mode="dark"], [data-theme="dark"], [data-theme="dark-liquid-glass"], [data-theme="cowhide-leather"], html[data-card-style="cowhide-leather"], [data-theme="walnut-wood"], html[data-card-style="walnut-wood"], [data-theme="deep-ocean"], html[data-card-style="deep-ocean"], [data-theme="dark-neumorphism-soft-ui"], html[data-card-style="dark-neumorphism-soft-ui"], [data-theme="dark-flat-soft-ui"], html[data-card-style="dark-flat-soft-ui"], [data-theme="dark-mica-fluent"], html[data-card-style="dark-mica-fluent"], [data-theme="porcelain-ceramic-dark"], html[data-card-style="porcelain-ceramic-dark"], [data-theme="brushed-metal-dark"], html[data-card-style="brushed-metal-dark"], [data-theme="velvet-fabric-dark"], html[data-card-style="velvet-fabric-dark"], [data-theme="marble-stone-dark"], html[data-card-style="marble-stone-dark"] {
   --color-bg: #101A2B;
   --color-bg-soft: #171F33;
   --color-bg-blue: #202A40;
@@ -1418,55 +1648,6 @@ html[data-card-style="cowhide-leather"] {
   --pill-counter-color: #FFFFFF;
 }
 
-/* 5B. DARK COWHIDE LEATHER (DA BÒ TỐI MÀU — CHARCOAL & CREAM STITCHING) */
-html[data-card-style="dark-cowhide-leather"] {
-  --color-primary: #E5B87E;
-  --color-secondary: #F5DEB3;
-  --color-accent: #C88A4B;
-  --color-focus-ring: #F5DEB3;
-  --color-bg: #140F0D;
-  --color-surface: #2B221E;
-  --color-surface-elevated: #3A2E28;
-  --color-heading: #FFF8EE;
-  --color-text: #FFF8EE;
-  --color-text-secondary: #E9DFD3;
-  --text-primary: #FFF8EE;
-  --text-secondary: #E9DFD3;
-  --text-muted: #CBBBA8;
-  --text-link: #F5DEB3;
-  --bg-card: #2B221E;
-  --bg-subcard: #1C1613;
-  --border-card: #3E3028;
-  --border-subcard: rgba(245, 222, 179, 0.28);
-  --nav-pill-accent: #E5B87E;
-  --pill-bg: linear-gradient(145deg, #3A2E28 0%, #241C18 52%, #2B221E 100%);
-  --pill-bg-hover: linear-gradient(145deg, #4A3B33 0%, #2E241F 52%, #3A2E28 100%);
-  --pill-border: #3E3028;
-  --pill-border-hover: rgba(245, 222, 179, 0.65);
-  --pill-text: #FFF8EE;
-  --pill-title-color: #F5DEB3;
-  --pill-shadow: 0 6px 14px rgba(10, 6, 4, 0.54), inset 0 1px 2px rgba(245, 222, 179, 0.14), inset 0 -2px 4px rgba(10, 6, 4, 0.60);
-  --pill-shadow-hover: 0 8px 18px rgba(10, 6, 4, 0.66), inset 0 1px 2px rgba(245, 222, 179, 0.22);
-  --pill-blur: 0px;
-  --pill-divider: rgba(245, 222, 179, 0.36);
-  --pill-badge-bg: #E5B87E;
-  --pill-badge-border: rgba(245, 222, 179, 0.68);
-  --pill-badge-icon: #140F0D;
-  --pill-badge-shadow: 0 2px 6px rgba(10, 6, 4, 0.42);
-  --pill-active-bg: linear-gradient(145deg, #5A4234 0%, #3A2E28 52%, #47372F 100%);
-  --pill-active-border: #F5DEB3;
-  --pill-active-text: #FFF8EE;
-  --pill-active-shadow: 0 10px 24px -4px rgba(10, 6, 4, 0.68), 0 0 16px rgba(229, 184, 126, 0.18), inset 0 1px 2px rgba(245, 222, 179, 0.28);
-  --pill-active-divider: rgba(245, 222, 179, 0.56);
-  --pill-active-badge-bg: linear-gradient(145deg, #3A2E28 0%, #1C1613 100%);
-  --pill-active-badge-icon: #F5DEB3;
-  --pill-arrow-bg: #1C1613;
-  --pill-arrow-hover: #3A2E28;
-  --pill-arrow-border: rgba(245, 222, 179, 0.45);
-  --pill-arrow-text: #F5DEB3;
-  --pill-counter-color: #F5DEB3;
-}
-
 /* 6. WALNUT WOOD GRAIN (VÂN GỖ ÓC CHÓ CAO CẤP) */
 html[data-card-style="walnut-wood"] {
   --color-primary: #F5C478;
@@ -1563,55 +1744,6 @@ html[data-card-style="deep-ocean"] {
   --pill-arrow-border: rgba(56, 189, 248, 0.42);
   --pill-arrow-text: #38BDF8;
   --pill-counter-color: #38BDF8;
-}
-
-/* 11. FROST ICE NEUMORPHISM (BĂNG TUYẾT NỔI KHỐI SÁNG · MATTE SOFT UI) */
-html[data-card-style="frost-ice-neu"] {
-  --color-primary: #5B57E8;
-  --color-secondary: #4B46D6;
-  --color-accent: #5B57E8;
-  --color-focus-ring: #5B57E8;
-  --color-bg: #E0E8F2;
-  --color-surface: #E0E8F2;
-  --color-surface-elevated: #E0E8F2;
-  --color-heading: #18273B;
-  --color-text: #22344A;
-  --color-text-secondary: #475B73;
-  --text-primary: #18273B;
-  --text-secondary: #22344A;
-  --text-muted: #536882;
-  --text-link: #4B46D6;
-  --bg-card: #E0E8F2;
-  --bg-subcard: #E0E8F2;
-  --border-card: transparent;
-  --border-subcard: transparent;
-  --nav-pill-accent: #5B57E8;
-  --pill-bg: #E0E8F2;
-  --pill-bg-hover: #E0E8F2;
-  --pill-border: transparent;
-  --pill-border-hover: transparent;
-  --pill-text: #22344A;
-  --pill-title-color: var(--nav-pill-accent, #5B57E8);
-  --pill-shadow: -5px -5px 10px rgba(255, 255, 255, 0.86), 5px 5px 10px rgba(163, 179, 199, 0.56);
-  --pill-shadow-hover: -6px -6px 13px rgba(255, 255, 255, 0.92), 6px 6px 13px rgba(163, 179, 199, 0.64);
-  --pill-blur: 0px;
-  --pill-divider: rgba(71, 91, 115, 0.24);
-  --pill-badge-bg: var(--nav-pill-accent, #5B57E8);
-  --pill-badge-border: transparent;
-  --pill-badge-icon: #FFFFFF;
-  --pill-badge-shadow: -3px -3px 6px rgba(255, 255, 255, 0.86), 3px 3px 6px rgba(163, 179, 199, 0.54);
-  --pill-active-bg: #5B57E8;
-  --pill-active-border: transparent;
-  --pill-active-text: #FFFFFF;
-  --pill-active-shadow: -4px -4px 10px rgba(255, 255, 255, 0.78), 5px 5px 12px rgba(91, 87, 232, 0.34);
-  --pill-active-divider: rgba(255, 255, 255, 0.56);
-  --pill-active-badge-bg: #FFFFFF;
-  --pill-active-badge-icon: #5B57E8;
-  --pill-arrow-bg: #E0E8F2;
-  --pill-arrow-hover: #E0E8F2;
-  --pill-arrow-border: transparent;
-  --pill-arrow-text: #4B46D6;
-  --pill-counter-color: #4B46D6;
 }
 
 /* 13. FLAT SOFT UI (SÁNG · MATTE PORCELAIN + INDIGO & TEAL) */
@@ -1764,131 +1896,6 @@ html[data-card-style="mica-fluent"],
   --pill-counter-color: #1C0708;
 }
 
-/* ========================================================================= */
-/* 11. IRIDESCENT LIQUID GLASS — LIGHT & DARK (KÍNH LỎNG ÁNH XÀ CỪ ĐA SẮC)   */
-/* ========================================================================= */
-html[data-card-style="iridescent-liquid-glass"],
-html[data-theme="iridescent-liquid-glass"] {
-  --app-bg-base: #F6F8FC;
-  --color-primary: #06B6D4;
-  --color-primary-hover: #0891B2;
-  --color-primary-active: #0E7490;
-  --color-secondary: #FB923C;
-  --color-accent: #8B5CF6;
-  --color-focus-ring: #06B6D4;
-  --color-bg: #F6F8FC;
-  --color-surface: rgba(255, 255, 255, 0.78);
-  --color-surface-elevated: rgba(255, 255, 255, 0.88);
-  --color-heading: #0F172A;
-  --color-text: #0F172A;
-  --color-text-secondary: #475569;
-  --text-primary: #0F172A;
-  --text-heading: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
-  --text-link: #0284C7;
-  --bg-main: rgba(255, 255, 255, 0.72);
-  --bg-header: rgba(255, 255, 255, 0.78);
-  --bg-footer: rgba(255, 255, 255, 0.78);
-  --bg-card: rgba(255, 255, 255, 0.78);
-  --bg-card-hover: rgba(255, 255, 255, 0.90);
-  --bg-subcard: rgba(255, 255, 255, 0.66);
-  --bg-subcard-hover: rgba(255, 255, 255, 0.84);
-  --bg-button-primary: linear-gradient(135deg, #06B6D4 0%, #3B82F6 52%, #FB923C 100%);
-  --bg-button-secondary: rgba(255, 255, 255, 0.72);
-  --text-button-primary: #FFFFFF;
-  --border-card: rgba(255, 255, 255, 0.78);
-  --border-subcard: rgba(148, 163, 184, 0.24);
-  --nav-pill-accent: #06B6D4;
-  --pill-bg: rgba(255, 255, 255, 0.78);
-  --pill-bg-hover: rgba(255, 255, 255, 0.94);
-  --pill-border: rgba(6, 182, 212, 0.34);
-  --pill-border-hover: rgba(251, 146, 60, 0.56);
-  --pill-text: #0F172A;
-  --pill-title-color: #0F172A;
-  --pill-shadow: 0 10px 26px -8px rgba(6, 182, 212, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --pill-shadow-hover: 0 14px 32px -8px rgba(251, 146, 60, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --pill-blur: 22px;
-  --pill-divider: rgba(148, 163, 184, 0.24);
-  --pill-badge-bg: linear-gradient(135deg, #06B6D4 0%, #8B5CF6 55%, #FB923C 100%);
-  --pill-badge-border: rgba(255, 255, 255, 0.85);
-  --pill-badge-icon: #FFFFFF;
-  --pill-badge-shadow: 0 4px 14px rgba(6, 182, 212, 0.36);
-  --pill-active-bg: linear-gradient(135deg, #06B6D4 0%, #3B82F6 55%, #FB923C 100%);
-  --pill-active-border: rgba(255, 255, 255, 0.85);
-  --pill-active-text: #FFFFFF;
-  --pill-active-shadow: 0 10px 26px -4px rgba(6, 182, 212, 0.42);
-  --pill-active-divider: rgba(255, 255, 255, 0.45);
-  --pill-active-badge-bg: rgba(255, 255, 255, 0.94);
-  --pill-active-badge-icon: #0284C7;
-  --pill-arrow-bg: rgba(255, 255, 255, 0.82);
-  --pill-arrow-hover: rgba(255, 255, 255, 0.96);
-  --pill-arrow-border: rgba(6, 182, 212, 0.32);
-  --pill-arrow-text: #0284C7;
-  --pill-counter-color: #0284C7;
-}
-
-html[data-card-style="dark-iridescent-liquid-glass"],
-html[data-theme="dark-iridescent-liquid-glass"] {
-  --app-bg-base: #070B14;
-  --color-primary: #22D3EE;
-  --color-primary-hover: #67E8F9;
-  --color-primary-active: #06B6D4;
-  --color-secondary: #FB923C;
-  --color-accent: #C084FC;
-  --color-focus-ring: #22D3EE;
-  --color-bg: #070B14;
-  --color-surface: rgba(15, 23, 42, 0.68);
-  --color-surface-elevated: rgba(22, 33, 58, 0.78);
-  --color-heading: #F8FAFC;
-  --color-text: #F8FAFC;
-  --color-text-secondary: #CBD5E1;
-  --text-primary: #F8FAFC;
-  --text-heading: #FFFFFF;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
-  --text-link: #38BDF8;
-  --bg-main: rgba(10, 16, 30, 0.68);
-  --bg-header: rgba(15, 23, 42, 0.74);
-  --bg-footer: rgba(15, 23, 42, 0.74);
-  --bg-card: rgba(15, 23, 42, 0.66);
-  --bg-card-hover: rgba(23, 35, 62, 0.80);
-  --bg-subcard: rgba(20, 30, 54, 0.56);
-  --bg-subcard-hover: rgba(30, 44, 76, 0.72);
-  --bg-button-primary: linear-gradient(135deg, #22D3EE 0%, #6366F1 52%, #FB923C 100%);
-  --bg-button-secondary: rgba(30, 41, 59, 0.66);
-  --text-button-primary: #FFFFFF;
-  --border-card: rgba(255, 255, 255, 0.18);
-  --border-subcard: rgba(255, 255, 255, 0.14);
-  --nav-pill-accent: #22D3EE;
-  --pill-bg: rgba(15, 23, 42, 0.76);
-  --pill-bg-hover: rgba(30, 41, 59, 0.90);
-  --pill-border: rgba(34, 211, 238, 0.36);
-  --pill-border-hover: rgba(251, 146, 60, 0.56);
-  --pill-text: #F8FAFC;
-  --pill-title-color: #FFFFFF;
-  --pill-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  --pill-shadow-hover: 0 16px 34px -8px rgba(34, 211, 238, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  --pill-blur: 24px;
-  --pill-divider: rgba(255, 255, 255, 0.14);
-  --pill-badge-bg: linear-gradient(135deg, #22D3EE 0%, #8B5CF6 55%, #FB923C 100%);
-  --pill-badge-border: rgba(255, 255, 255, 0.35);
-  --pill-badge-icon: #FFFFFF;
-  --pill-badge-shadow: 0 4px 14px rgba(34, 211, 238, 0.42);
-  --pill-active-bg: linear-gradient(135deg, #06B6D4 0%, #6366F1 55%, #FB923C 100%);
-  --pill-active-border: rgba(103, 232, 249, 0.65);
-  --pill-active-text: #FFFFFF;
-  --pill-active-shadow: 0 12px 28px -4px rgba(34, 211, 238, 0.46);
-  --pill-active-divider: rgba(255, 255, 255, 0.32);
-  --pill-active-badge-bg: #22D3EE;
-  --pill-active-badge-icon: #070B14;
-  --pill-arrow-bg: rgba(15, 23, 42, 0.78);
-  --pill-arrow-hover: rgba(30, 41, 59, 0.92);
-  --pill-arrow-border: rgba(34, 211, 238, 0.34);
-  --pill-arrow-text: #67E8F9;
-  --pill-counter-color: #67E8F9;
-}
-
 @media (max-width: 1023px) {
   :root {
     --grid-cards-columns: 2;
@@ -1906,16 +1913,21 @@ html[data-theme="dark-iridescent-liquid-glass"] {
     --grid-cards-padding: var(--space-3, 12px);
     --grid-cards-auto-rows: auto;
     --grid-services-row-min: auto;
+    --main-card-w: calc(100vw - 24px);
+    --shared-frame-w: calc(100vw - 24px);
+    --unified-shell-w: calc(100vw - 24px);
   }
 }
 
 @media (max-width: 639px) {
   :root {
-    --main-card-w: calc(100vw - 16px);
-    --main-card-padding: 10px;
-    --space-main-padding: 10px;
-    --space-card-padding: 10px;
-    --space-card-gap: 10px;
+    --main-card-w: calc(100vw - 24px);
+    --shared-frame-w: calc(100vw - 24px);
+    --unified-shell-w: calc(100vw - 24px);
+    --main-card-padding: 12px;
+    --space-main-padding: 12px;
+    --space-card-padding: 12px;
+    --space-card-gap: 12px;
     --space-subcard-padding: 10px;
     --space-subcard-gap: 8px;
   }

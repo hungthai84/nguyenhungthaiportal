@@ -1,4 +1,4 @@
-import React, { Component, ErrorInfo, ReactNode } from 'react';
+import { Component, ErrorInfo, ReactNode } from 'react';
 import { WebIcon } from '@/components/ui/WebIcon';
 
 interface ErrorBoundaryProps {

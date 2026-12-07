@@ -205,19 +205,22 @@ html.dark[data-card-style="cowhide-leather"] {
   --ambient-main-glow: 0 0 68px -10px rgba(245, 158, 11, 0.22), 0 0 112px -18px rgba(180, 83, 9, 0.18);
   --ambient-edge-border: rgba(245, 222, 179, 0.36);
 
-  /* 4-Tier Surface Tokens (Warm Burnished Leather – Subtle Glassmorphism Level 01) */
-  --surface-primary-bg: linear-gradient(145deg, rgba(101, 58, 23, 0.62) 0%, rgba(56, 30, 10, 0.58) 55%, rgba(82, 46, 16, 0.62) 100%);
-  --surface-primary-border: rgba(255, 255, 255, 0.1);
-  --surface-primary-border-hover: rgba(245, 222, 179, 0.38);
-  --surface-primary-outline-hover: rgba(253, 230, 138, 0.78);
+  /* 4-Tier Surface Tokens (Authentic Full-Grain Handcrafted Cowhide Leather) */
+  --lg-clear-backdrop: none;
+  --surface-primary-bg:
+    radial-gradient(rgba(255, 224, 182, 0.045) 1px, transparent 1px),
+    linear-gradient(145deg, #7A4A20 0%, #522E10 52%, #653A17 100%);
+  --surface-primary-border: #3D210B;
+  --surface-primary-border-hover: rgba(245, 222, 179, 0.56);
+  --surface-primary-outline-hover: rgba(253, 230, 138, 0.82);
   --surface-primary-shadow: var(--elevation-primary-surface);
   --surface-primary-shadow-hover: var(--elevation-primary-surface-hover);
   --surface-header-shadow: var(--elevation-primary-surface);
   --surface-header-shadow-hover: var(--elevation-primary-surface-hover);
   --surface-footer-shadow: var(--elevation-primary-surface);
   --surface-footer-shadow-hover: var(--elevation-primary-surface-hover);
-  --surface-primary-blur: 12px;
-  --surface-primary-saturate: 118%;
+  --surface-primary-blur: 0px;
+  --surface-primary-saturate: 100%;
   --surface-secondary-bg: var(--bg-card);
   --surface-secondary-border: #522E10;
   --surface-secondary-shadow: var(--shadow-card);
@@ -227,7 +230,7 @@ html.dark[data-card-style="cowhide-leather"] {
   --surface-tertiary-shadow: var(--shadow-subcard);
   --surface-tertiary-blur: 0px;
   --surface-interactive-bg: var(--bg-nav-pill);
-  --surface-interactive-hover: rgba(122, 74, 32, 0.92);
+  --surface-interactive-hover: rgba(122, 74, 32, 0.96);
   --surface-interactive-active: linear-gradient(135deg, #B45309 0%, #78350F 55%, #92400E 100%);
   --surface-interactive-border: #522E10;
   --surface-interactive-shadow: var(--shadow-nav-pill);
@@ -257,7 +260,7 @@ html.dark[data-card-style="cowhide-leather"] {
   --accent-slate: #FFF8DC;
 }
 
-/* Header & Footer & Level-01 Main Card Full-Grain Stitched Leather Glassmorphism Chrome */
+/* Header & Footer & Level-01 Main Card: Authentic Full-Grain Hand-Stitched Cowhide Leather */
 html[data-card-style="cowhide-leather"] :is(
   #app-header,
   #app-footer,
@@ -293,13 +296,14 @@ html[data-card-style="cowhide-leather"] :is(
   [id^="letter-card-"]
 ) {
   background: var(--surface-primary-bg) !important;
-  border: 1px solid var(--surface-primary-border) !important;
+  background-size: 6px 6px, 100% 100% !important;
+  border: 2px solid #3D210B !important;
   color: #FFFFFF !important;
   box-shadow: var(--layer-l1-shadow, var(--elevation-primary-surface)) !important;
-  backdrop-filter: blur(var(--surface-primary-blur, 12px)) saturate(var(--surface-primary-saturate, 118%)) !important;
-  -webkit-backdrop-filter: blur(var(--surface-primary-blur, 12px)) saturate(var(--surface-primary-saturate, 118%)) !important;
-  outline: 1.5px dashed rgba(245, 222, 179, 0.50);
-  outline-offset: -6px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  outline: 1.5px dashed rgba(245, 222, 179, 0.56) !important;
+  outline-offset: -6px !important;
 }
 
 html[data-card-style="cowhide-leather"] :is(#footer-nav-capsule, #el-p0-div-16) {
@@ -1175,8 +1179,8 @@ html[data-card-style="cowhide-leather"] .hero-banner .project-detail-banner-medi
 html[data-card-style="cowhide-leather"] .banner-card .project-detail-banner-media img,
 html[data-card-style="cowhide-leather"] .banner-card .project-detail-banner-media video,
 html[data-card-style="cowhide-leather"] #project-detail-banner .project-detail-banner-media img,
-html[data-card-style="cowhide-leather"] #contact-hero-banner .project-detail-banner-media img,
-html[data-card-style="cowhide-leather"] #ai-assistant-hero-banner .project-detail-banner-media video,
+html[data-card-style="cowhide-leather"] #contact-hero-banner .project-detail-banner-media :is(img, video),
+html[data-card-style="cowhide-leather"] #ai-assistant-hero-banner .project-detail-banner-media :is(img, video),
 html[data-card-style="cowhide-leather"] #pdf-hero-banner .project-detail-banner-media img,
 html[data-card-style="cowhide-leather"] [id$="-hero-banner"] .project-detail-banner-media :is(img, video) {
   opacity: 1 !important;
@@ -1187,8 +1191,8 @@ html[data-card-style="cowhide-leather"] .hero-banner:hover .project-detail-banne
 html[data-card-style="cowhide-leather"] .banner-card:hover .project-detail-banner-media img,
 html[data-card-style="cowhide-leather"] .banner-card:hover .project-detail-banner-media video,
 html[data-card-style="cowhide-leather"] #project-detail-banner:hover .project-detail-banner-media img,
-html[data-card-style="cowhide-leather"] #contact-hero-banner:hover .project-detail-banner-media img,
-html[data-card-style="cowhide-leather"] #ai-assistant-hero-banner:hover .project-detail-banner-media video,
+html[data-card-style="cowhide-leather"] #contact-hero-banner:hover .project-detail-banner-media :is(img, video),
+html[data-card-style="cowhide-leather"] #ai-assistant-hero-banner:hover .project-detail-banner-media :is(img, video),
 html[data-card-style="cowhide-leather"] #pdf-hero-banner:hover .project-detail-banner-media img,
 html[data-card-style="cowhide-leather"] [id$="-hero-banner"]:hover .project-detail-banner-media :is(img, video) {
   opacity: 1 !important;
@@ -1344,7 +1348,7 @@ html[data-card-style="cowhide-leather"] #horoscope-filter-listbox button:hover {
 /* ========================================================================= */
 
 /* 1. TOÀN BỘ ICON (SVG, WEB-ICON, FA) TRÊN TOÀN BỘ WEBSITE — CHUYỂN ĐỒNG BỘ SANG ICON LINE (NÉT MẢNH SẮC NÉT) */
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
   svg:not(.no-theme-sync):not([data-preserve-color="true"]):not(.nav-pill-icon-badge svg):not(.recharts-surface):not([data-chart-svg="true"]),
   .web-icon:not(.nav-pill-icon-badge *),
   i[class*="fa-"]:not(.nav-pill-icon-badge *)
@@ -1358,7 +1362,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [da
 }
 
 /* Ép toàn bộ nét vector bên trong icon SVG hiển thị thuần dạng Line (không tô đặc fill) nhưng bảo toàn biểu đồ & góc SWOT */
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) svg:not(.no-theme-sync):not([data-preserve-color="true"]):not(.recharts-surface):not([data-chart-svg="true"]) :is(
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) svg:not(.no-theme-sync):not([data-preserve-color="true"]):not(.recharts-surface):not([data-chart-svg="true"]) :is(
   path,
   circle,
   rect,
@@ -1374,7 +1378,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [da
 }
 
 /* Biểu tượng trong nút chính / CTA / khi hover / active */
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
   .banner-primary-cta,
   .btn-primary,
   button[data-active="true"],
@@ -1389,7 +1393,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [da
 }
 
 /* 2. HUY HIỆU ICON VÀ LIÊN KẾT NHANH TRANG CHỦ (ORBIT BADGES & SOCIAL ICONS) */
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
   [id^="home-orbit-icon-"],
   [id^="home-social-"]
 ) {
@@ -1401,7 +1405,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [da
   color: #FDE68A !important;
 }
 
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
   [id^="home-orbit-icon-"],
   [id^="home-social-"]
 ) :is(svg, .web-icon, i) {
@@ -1410,7 +1414,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [da
 }
 
 /* 3. ĐỒNG BỘ MÀU CHỮ TIÊU ĐỀ & NỘI DUNG (THEME DA BÒ CỔ ĐIỂN) */
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
   h1, h2, h3,
   [data-card-title="true"],
   .card-title-synced,
@@ -1420,7 +1424,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [da
   color: #FDE68A !important;
 }
 
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
   h4, h5, h6,
   [data-subcard-title="true"],
   .subcard-title-synced,
@@ -1430,7 +1434,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [da
   color: #FDE68A !important;
 }
 
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
   p,
   .card-body-text,
   .typo-body,
@@ -1440,7 +1444,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [da
   color: #F4F4F5 !important;
 }
 
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
   .typo-caption,
   .text-muted,
   [class*="text-slate-"],
@@ -1451,7 +1455,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [da
 }
 
 /* 4. CHUYỂN TOÀN BỘ NHÃN / BADGE / TAG VỀ MÀU DA BÒ MỘC */
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
   .typo-badge,
   .typo-label,
   .project-detail-chip,
@@ -1472,7 +1476,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [da
 }
 
 /* 5. LOẠI BỎ TRIỆT ĐỂ CÁC LỚP TIỆN ÍCH ĐA SẮC (BLUE, GREEN, PURPLE, ROSE, ETC.) */
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
   [class*="text-blue-"],
   [class*="text-indigo-"],
   [class*="text-purple-"],
@@ -1490,7 +1494,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [da
   color: #FDE68A !important;
 }
 
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
   [class*="bg-blue-"],
   [class*="bg-indigo-"],
   [class*="bg-purple-"],
@@ -1511,7 +1515,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [da
   color: #FDE68A !important;
 }
 
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
   [class*="from-blue-"],
   [class*="from-indigo-"],
   [class*="from-purple-"],
@@ -1533,22 +1537,22 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [da
 }
 
 /* 6. ĐỒNG BỘ NÚT HEADER & FOOTER ĐẢM BẢO 100% TÔNG MÀU DA BÒ CỔ ĐIỂN */
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(#app-header, #app-footer) .nav-pill .nav-pill-title {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#app-header, #app-footer) .nav-pill .nav-pill-title {
   color: #FDE68A !important;
 }
 
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(#app-header, #app-footer) .nav-pill:is([aria-current="page"], [data-active="true"]) .nav-pill-title {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#app-header, #app-footer) .nav-pill:is([aria-current="page"], [data-active="true"]) .nav-pill-title {
   color: #FFFFFF !important;
 }
 
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(#app-header, #app-footer) .nav-pill:not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-badge {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#app-header, #app-footer) .nav-pill:not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-badge {
   background: #FDE68A !important;
   background-color: #FDE68A !important;
   border: 1px dashed rgba(82, 46, 16, 0.62) !important;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35) !important;
 }
 
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(#app-header, #app-footer) .nav-pill:not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#app-header, #app-footer) .nav-pill:not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
   color: #3A1F0A !important;
   stroke: #3A1F0A !important;
   fill: none !important;
@@ -1557,13 +1561,13 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [da
   stroke-linejoin: round !important;
 }
 
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(#app-header, #app-footer) .nav-pill:is([aria-current="page"], [data-active="true"]) .nav-pill-icon-badge {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#app-header, #app-footer) .nav-pill:is([aria-current="page"], [data-active="true"]) .nav-pill-icon-badge {
   background: linear-gradient(145deg, #7A4A20 0%, #4E2B10 100%) !important;
   border: 1px dashed rgba(253, 230, 138, 0.85) !important;
   box-shadow: inset 0 1.5px 2px rgba(255, 220, 180, 0.22), 0 2px 5px rgba(0, 0, 0, 0.4) !important;
 }
 
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(#app-header, #app-footer) .nav-pill:is([aria-current="page"], [data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#app-header, #app-footer) .nav-pill:is([aria-current="page"], [data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
   color: #FFFFFF !important;
   stroke: #FFFFFF !important;
   fill: none !important;
@@ -1572,36 +1576,36 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [da
   stroke-linejoin: round !important;
 }
 
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(#app-header, #app-footer) .nav-pill .nav-pill-divider {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#app-header, #app-footer) .nav-pill .nav-pill-divider {
   background-color: rgba(245, 222, 179, 0.45) !important;
 }
 
 /* 7. NÚT ĐIỀU HƯỚNG TRANG & NÚT TRANG CHỦ THEME DA BÒ CỔ ĐIỂN */
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(#footer-prev-btn, #footer-next-btn, #footer-page-counter, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn) {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#footer-prev-btn, #footer-next-btn, #footer-page-counter, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn) {
   background: #522E10 !important;
   border: 1px dashed rgba(245, 222, 179, 0.55) !important;
   color: #FDE68A !important;
 }
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) :is(#footer-prev-btn, #footer-next-btn, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn):hover {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#footer-prev-btn, #footer-next-btn, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn):hover {
   background: #7A4A20 !important;
   border-color: #FDE68A !important;
   color: #FFFFFF !important;
 }
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) #home-hero-cta-primary {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) #home-hero-cta-primary {
   background: linear-gradient(135deg, #A85A1E 0%, #6E3B10 100%) !important;
   border: 1px dashed #FDE68A !important;
   box-shadow: 0 8px 24px rgba(45, 20, 5, 0.45) !important;
   color: #FFFFFF !important;
 }
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) #home-hero-cta-primary svg {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) #home-hero-cta-primary svg {
   color: #FFFFFF !important;
 }
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) #home-hero-cta-secondary {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) #home-hero-cta-secondary {
   background: rgba(82, 46, 16, 0.85) !important;
   border: 1px dashed rgba(245, 222, 179, 0.6) !important;
   color: #FDE68A !important;
 }
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"], [data-card-style="dark-cowhide-leather"], [data-theme="dark-cowhide-leather"]) #home-hero-cta-secondary svg {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) #home-hero-cta-secondary svg {
   color: #FDE68A !important;
 }
 

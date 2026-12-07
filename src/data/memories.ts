@@ -415,6 +415,3 @@ export const MEMORIES_CATEGORIES = [
   { id: "projects", labelVi: "Dự án trọng điểm", icon: "folder" },
   { id: "milestones", labelVi: "Cột mốc sự kiện", icon: "calendar" },
 ];
-
-// Compatibility export
-export const MEMORIES_PHOTOS_LIST = MEMORIES_DATA;

@@ -40,19 +40,23 @@ export function handleFirestoreError(
   operationType: OperationType,
   path: string | null
 ): never {
+  const isProd = typeof import.meta !== 'undefined' && Boolean((import.meta as { env?: { PROD?: boolean } }).env?.PROD);
   const errInfo: FirestoreErrorInfo = {
     error: error instanceof Error ? error.message : String(error),
     authInfo: {
       userId: auth.currentUser?.uid,
-      email: auth.currentUser?.email,
+      email: isProd ? undefined : auth.currentUser?.email,
       emailVerified: auth.currentUser?.emailVerified,
       isAnonymous: auth.currentUser?.isAnonymous,
       tenantId: auth.currentUser?.tenantId,
-      providerInfo:
-        auth.currentUser?.providerData?.map((provider) => ({
-          providerId: provider.providerId,
-          email: provider.email,
-        })) || [],
+      providerInfo: isProd
+        ? auth.currentUser?.providerData?.map((provider) => ({
+            providerId: provider.providerId,
+          })) || []
+        : auth.currentUser?.providerData?.map((provider) => ({
+            providerId: provider.providerId,
+            email: provider.email,
+          })) || [],
     },
     operationType,
     path,
@@ -114,4 +118,27 @@ export function sanitizeInquiryTags(rawTags: string[]): string[] {
     .map((t) => clampString(t, BLUEPRINT_LIMITS.INQUIRY_TAG_LEN_MAX))
     .filter((t) => t.length > 0)
     .slice(0, BLUEPRINT_LIMITS.INQUIRY_TAGS_MAX);
+}
+
+const UNSAFE_WALLPAPER_RE = /(javascript:|vbscript:|data:text\/html|data:image\/svg\+xml|<script|expression\()/i;
+
+export function isSafeWallpaperValue(
+  wallpaperType: string,
+  value: string | null | undefined
+): boolean {
+  if (typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  if (trimmed.length < 1 || trimmed.length > BLUEPRINT_LIMITS.WALLPAPER_VALUE_MAX) return false;
+  if (UNSAFE_WALLPAPER_RE.test(trimmed)) return false;
+
+  if (wallpaperType === 'video') {
+    return /^https:\/\/[^\s'"<>]+$/i.test(trimmed);
+  }
+  if (wallpaperType === 'image') {
+    return (
+      /^https:\/\/[^\s'"<>]+$/i.test(trimmed) ||
+      /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)
+    );
+  }
+  return true;
 }

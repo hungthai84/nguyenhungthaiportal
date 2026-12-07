@@ -1,0 +1,285 @@
+/* ========================================================================= */
+/* THEME FAMILY: VẢI NHUNG HOÀNG GIA — VELVET FABRIC                         */
+/* Presets: velvet-fabric-light & velvet-fabric-dark                         */
+/* Surface Kind: crafted (Light-Absorbing Woven Velvet Nap, blur: 0px)       */
+/* ========================================================================= */
+
+html[data-card-style="velvet-fabric-light"],
+html[data-theme="velvet-fabric-light"],
+.card-velvet-fabric-light {
+  color-scheme: light;
+
+  /* 1. Color Tokens (Champagne Cream, Rose Beige, Dusty Pink, Soft Lavender, Warm Taupe) */
+  --color-bg: #F2E4DE;
+  --color-bg-soft: #EAD9D1;
+  --color-primary: #9E3B68;
+  --color-primary-rgb: 158, 59, 104;
+  --color-secondary: #7D5BA6;
+  --color-accent: #A67C62;
+  --color-focus-ring: #9E3B68;
+
+  --text-primary: #2E1D24;
+  --text-heading: #22131A;
+  --text-secondary: #5E4750;
+  --text-muted: #826973;
+  --text-link: #9E3B68;
+
+  /* 2. Material Tokens (Champagne Cream & Rose Beige Velvet) */
+  --material-base: #F9F2EE;
+  --material-highlight: rgba(255, 255, 255, 0.90);
+  --material-shadow: rgba(74, 25, 48, 0.14);
+  --material-texture:
+    radial-gradient(circle at 22% 16%, rgba(255, 255, 255, 0.88) 0%, transparent 54%),
+    radial-gradient(circle at 82% 84%, rgba(158, 59, 104, 0.07) 0%, transparent 58%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(158, 59, 104, 0.015) 0px,
+      rgba(158, 59, 104, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(145deg, #FCF8F5 0%, #F9F2EE 54%, #F2E4DE 100%);
+  --material-texture-opacity: 1;
+  --material-reflection: inset 0 2px 4px rgba(255, 255, 255, 0.92), inset 0 -2px 5px rgba(158, 59, 104, 0.09);
+  --material-border: #DEC8C0;
+  --material-sheen: radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.65) 0%, transparent 55%);
+
+  /* 3. Surface Tokens */
+  --surface-primary-bg: var(--material-texture);
+  --surface-primary-border: #DEC8C0;
+  --surface-primary-shadow:
+    0 18px 38px -12px rgba(74, 25, 48, 0.15),
+    0 6px 16px -4px rgba(158, 59, 104, 0.08),
+    inset 0 2px 4px rgba(255, 255, 255, 0.94),
+    inset 0 -2px 5px rgba(158, 59, 104, 0.08);
+  --surface-primary-shadow-hover:
+    0 22px 44px -12px rgba(74, 25, 48, 0.19),
+    0 8px 20px -4px rgba(158, 59, 104, 0.12),
+    inset 0 2px 4px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 5px rgba(166, 124, 98, 0.16);
+
+  --surface-secondary-bg:
+    radial-gradient(circle at 20% 14%, rgba(255, 255, 255, 0.86) 0%, transparent 52%),
+    linear-gradient(145deg, #FCF8F5 0%, #F9F2EE 56%, #F2E4DE 100%);
+  --surface-secondary-border: #DEC8C0;
+  --surface-secondary-shadow:
+    0 12px 26px -8px rgba(74, 25, 48, 0.11),
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.90),
+    inset 0 -1.5px 3px rgba(158, 59, 104, 0.06);
+
+  --surface-tertiary-bg: linear-gradient(145deg, #F5E8E2 0%, #EDE0DA 100%);
+  --surface-tertiary-border: #E5D2CB;
+  --surface-tertiary-shadow:
+    0 6px 14px -4px rgba(74, 25, 48, 0.07),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+
+  --surface-nested-bg: #EFE1DB;
+  --surface-interactive-bg: #FCF8F5;
+  --surface-interactive-hover: #F2E4DE;
+
+  /* 4. Component Tokens */
+  --bg-main: #F9F2EE;
+  --bg-header: var(--material-texture);
+  --bg-footer: var(--material-texture);
+  --bg-card: var(--surface-secondary-bg);
+  --bg-card-hover: linear-gradient(145deg, #FFFFFF 0%, #F4E6E0 100%);
+  --bg-subcard: #F3E6E0;
+  --bg-input: #FFFFFF;
+  --bg-popup: #F9F2EE;
+  --bg-modal: #F9F2EE;
+  --bg-button-primary: linear-gradient(135deg, #9E3B68 0%, #7D5BA6 100%);
+  --text-button-primary: #FFFFFF;
+
+  --border-color: #DEC8C0;
+  --border-card: #DEC8C0;
+  --border-subcard: #E5D2CB;
+  --border-input: #D5BDB5;
+  --border-popup: #DEC8C0;
+
+  --app-bg-base: #F2E4DE;
+  --app-bg-gradient:
+    radial-gradient(circle at 18% 18%, rgba(158, 59, 104, 0.12) 0%, transparent 52%),
+    radial-gradient(circle at 82% 80%, rgba(125, 91, 166, 0.14) 0%, transparent 54%),
+    linear-gradient(145deg, #F2E4DE 0%, #EAD9D1 52%, #E2CEC5 100%);
+
+  /* 5. Shell Parity Tokens (Header === Main Card === Footer) */
+  --shell-surface-bg: var(--surface-primary-bg);
+  --shell-surface-border: var(--surface-primary-border);
+  --shell-surface-border-width: 1px;
+  --shell-surface-shadow: var(--surface-primary-shadow);
+  --shell-surface-shadow-hover: var(--surface-primary-shadow-hover);
+  --shell-surface-radius: var(--radius-primary-surface, 14px);
+  --shell-surface-transition: var(--surface-primary-transition);
+
+  --shadow-header: var(--shell-surface-shadow);
+  --shadow-main-card: var(--shell-surface-shadow);
+  --shadow-footer: var(--shell-surface-shadow);
+  --shadow-card: var(--surface-secondary-shadow);
+  --shadow-subcard: var(--surface-tertiary-shadow);
+
+  --bg-blur: 0px;
+  --glass-blur: 0px;
+  --surface-primary-blur: 0px;
+  --surface-secondary-blur: 0px;
+  --surface-tertiary-blur: 0px;
+}
+
+html[data-card-style="velvet-fabric-dark"],
+html[data-theme="velvet-fabric-dark"],
+.card-velvet-fabric-dark {
+  color-scheme: dark;
+
+  /* 1. Color Tokens (Burgundy, Emerald, Midnight Blue, Royal Purple, Deep Plum) */
+  --color-bg: #160F19;
+  --color-bg-soft: #1B162A;
+  --color-primary: #E68AAE;
+  --color-primary-rgb: 230, 138, 174;
+  --color-secondary: #9D72E8;
+  --color-accent: #38B28B;
+  --color-focus-ring: #E68AAE;
+
+  --text-primary: #F5ECF0;
+  --text-heading: #FFF7FA;
+  --text-secondary: #D4C0CA;
+  --text-muted: #A68E9B;
+  --text-link: #E68AAE;
+
+  /* 2. Material Tokens (Burgundy & Deep Plum Velvet) */
+  --material-base: #241320;
+  --material-highlight: rgba(230, 138, 174, 0.18);
+  --material-shadow: rgba(8, 3, 11, 0.78);
+  --material-texture:
+    radial-gradient(circle at 22% 16%, rgba(230, 138, 174, 0.14) 0%, transparent 52%),
+    radial-gradient(circle at 82% 84%, rgba(56, 178, 139, 0.11) 0%, transparent 56%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(145deg, #2F192B 0%, #241320 54%, #1A0F18 100%);
+  --material-texture-opacity: 1;
+  --material-reflection: inset 0 1.5px 3px rgba(230, 138, 174, 0.16), inset 0 -2px 5px rgba(0, 0, 0, 0.65);
+  --material-border: rgba(230, 138, 174, 0.28);
+  --material-sheen: radial-gradient(circle at 24% 18%, rgba(230, 138, 174, 0.15) 0%, transparent 55%);
+
+  /* 3. Surface Tokens */
+  --surface-primary-bg: var(--material-texture);
+  --surface-primary-border: rgba(230, 138, 174, 0.28);
+  --surface-primary-shadow:
+    0 20px 42px -12px rgba(8, 3, 11, 0.80),
+    0 6px 18px -4px rgba(230, 138, 174, 0.08),
+    inset 0 1.5px 3px rgba(230, 138, 174, 0.16),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.68);
+  --surface-primary-shadow-hover:
+    0 24px 48px -12px rgba(8, 3, 11, 0.86),
+    0 8px 22px -4px rgba(230, 138, 174, 0.14),
+    inset 0 1.5px 3px rgba(230, 138, 174, 0.22),
+    inset 0 -2px 5px rgba(56, 178, 139, 0.20);
+
+  --surface-secondary-bg:
+    radial-gradient(circle at 20% 14%, rgba(230, 138, 174, 0.12) 0%, transparent 52%),
+    linear-gradient(145deg, #321A2E 0%, #261422 56%, #1C0F19 100%);
+  --surface-secondary-border: rgba(230, 138, 174, 0.25);
+  --surface-secondary-shadow:
+    0 14px 30px -8px rgba(8, 3, 11, 0.68),
+    inset 0 1px 2px rgba(230, 138, 174, 0.14),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.58);
+
+  --surface-tertiary-bg: linear-gradient(145deg, #2D1829 0%, #1F101C 100%);
+  --surface-tertiary-border: rgba(230, 138, 174, 0.20);
+  --surface-tertiary-shadow:
+    0 8px 18px -6px rgba(8, 3, 11, 0.54),
+    inset 0 1px 2px rgba(230, 138, 174, 0.10);
+
+  --surface-nested-bg: #1D101B;
+  --surface-interactive-bg: #321C30;
+  --surface-interactive-hover: #3B213A;
+
+  /* 4. Component Tokens */
+  --bg-main: #241320;
+  --bg-header: var(--material-texture);
+  --bg-footer: var(--material-texture);
+  --bg-card: var(--surface-secondary-bg);
+  --bg-card-hover: linear-gradient(145deg, #381F38 0%, #281524 100%);
+  --bg-subcard: #2D1829;
+  --bg-input: #1A0F18;
+  --bg-popup: #291625;
+  --bg-modal: #241320;
+  --bg-button-primary: linear-gradient(135deg, #E68AAE 0%, #9D72E8 100%);
+  --text-button-primary: #140A12;
+
+  --border-color: rgba(230, 138, 174, 0.28);
+  --border-card: rgba(230, 138, 174, 0.28);
+  --border-subcard: rgba(230, 138, 174, 0.20);
+  --border-input: rgba(230, 138, 174, 0.30);
+  --border-popup: rgba(230, 138, 174, 0.32);
+
+  --app-bg-base: #160F19;
+  --app-bg-gradient:
+    radial-gradient(circle at 18% 18%, rgba(230, 138, 174, 0.15) 0%, transparent 52%),
+    radial-gradient(circle at 82% 82%, rgba(56, 178, 139, 0.14) 0%, transparent 54%),
+    linear-gradient(145deg, #160F19 0%, #1B162A 52%, #110A14 100%);
+
+  /* 5. Shell Parity Tokens (Header === Main Card === Footer) */
+  --shell-surface-bg: var(--surface-primary-bg);
+  --shell-surface-border: var(--surface-primary-border);
+  --shell-surface-border-width: 1px;
+  --shell-surface-shadow: var(--surface-primary-shadow);
+  --shell-surface-shadow-hover: var(--surface-primary-shadow-hover);
+  --shell-surface-radius: var(--radius-primary-surface, 14px);
+  --shell-surface-transition: var(--surface-primary-transition);
+
+  --shadow-header: var(--shell-surface-shadow);
+  --shadow-main-card: var(--shell-surface-shadow);
+  --shadow-footer: var(--shell-surface-shadow);
+  --shadow-card: var(--surface-secondary-shadow);
+  --shadow-subcard: var(--surface-tertiary-shadow);
+
+  --bg-blur: 0px;
+  --glass-blur: 0px;
+  --surface-primary-blur: 0px;
+  --surface-secondary-blur: 0px;
+  --surface-tertiary-blur: 0px;
+}
+
+/* Enforce Velvet Fabric Surface Geometry (Zero Glass Blur) */
+html[data-card-style="velvet-fabric-light"],
+html[data-card-style="velvet-fabric-dark"] {
+  & :is(
+    #app-header,
+    #app-footer,
+    [data-shell-surface="header"],
+    [data-shell-surface="main"]:not(#pdf-page-container),
+    [data-shell-surface="footer"],
+    .page-main-card:not(#pdf-page-container),
+    [data-main-card="true"]:not(#pdf-page-container)
+  ) {
+    background: var(--shell-surface-bg) !important;
+    border: 1px solid var(--shell-surface-border) !important;
+    box-shadow: var(--shell-surface-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  & :is(
+    [data-section-card="true"],
+    .bento-card:not(.page-main-card):not([data-main-card="true"]),
+    .glass-card:not(.page-main-card):not([data-main-card="true"])
+  ) {
+    background: var(--surface-secondary-bg) !important;
+    border: 1px solid var(--surface-secondary-border) !important;
+    box-shadow: var(--surface-secondary-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  & :is([data-subcard="true"], .exp-detail-subcard) {
+    background: var(--surface-tertiary-bg) !important;
+    border: 1px solid var(--surface-tertiary-border) !important;
+    box-shadow: var(--surface-tertiary-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

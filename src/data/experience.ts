@@ -46,8 +46,6 @@ export interface ExperienceMilestone {
   highlightIconName?: string;
 }
 
-export type CareerMilestone = ExperienceMilestone;
-
 export const EXPERIENCE_MILESTONES: Record<string, ExperienceMilestone> = {
   "2002": {
     key: "2002",

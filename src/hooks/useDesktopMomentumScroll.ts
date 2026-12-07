@@ -23,11 +23,37 @@ const isDesktopMomentumEligible = (): boolean => {
   return true;
 };
 
+const NON_SCROLL_TAGS = new Set([
+  'SPAN',
+  'P',
+  'SVG',
+  'PATH',
+  'LINE',
+  'CIRCLE',
+  'RECT',
+  'POLYGON',
+  'IMG',
+  'A',
+  'STRONG',
+  'EM',
+  'B',
+  'I',
+  'SMALL',
+  'LABEL',
+  'H1',
+  'H2',
+  'H3',
+  'H4',
+  'H5',
+  'H6',
+]);
+
 const hasVerticalScrollableRange = (el: HTMLElement): boolean => {
+  if (NON_SCROLL_TAGS.has(el.tagName)) return false;
+  if (el.scrollHeight - el.clientHeight <= 4) return false;
   const style = window.getComputedStyle(el);
   const overflowY = style.overflowY;
-  if (overflowY !== 'auto' && overflowY !== 'scroll') return false;
-  return el.scrollHeight - el.clientHeight > 4;
+  return overflowY === 'auto' || overflowY === 'scroll';
 };
 
 const isExplicitlyIgnoredTarget = (target: HTMLElement | null): boolean => {
@@ -136,7 +162,7 @@ export function useDesktopMomentumScroll(): void {
 
       session.virtualTop = nextTop;
       el.scrollTop = nextTop;
-      session.lastAppliedTop = el.scrollTop;
+      session.lastAppliedTop = nextTop;
 
       // Exponential friction decay for buttery momentum glide
       session.velocity *= Math.exp(-FRICTION_RATE * (dt / 1000));
@@ -247,9 +273,16 @@ export function useDesktopMomentumScroll(): void {
       }
     };
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopSession();
+      }
+    };
+
     document.addEventListener('wheel', handleWheel, { passive: true });
     document.addEventListener('pointerdown', handleUserInterrupt, { passive: true });
     document.addEventListener('keydown', handleKeyDown, { passive: true });
+    document.addEventListener('visibilitychange', handleVisibilityChange);
     window.addEventListener('resize', handleResize, { passive: true });
 
     return () => {
@@ -257,6 +290,7 @@ export function useDesktopMomentumScroll(): void {
       document.removeEventListener('wheel', handleWheel);
       document.removeEventListener('pointerdown', handleUserInterrupt);
       document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('resize', handleResize);
     };
   }, []);

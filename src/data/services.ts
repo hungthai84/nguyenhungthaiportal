@@ -1,4 +1,4 @@
-import { DomainData, ServiceData } from '@/types';
+import { DomainData } from '@/types';
 import { COMPANY_LOGOS } from '@/utils/companyBrandAssets';
 
 export const SERVICES_INTRO = {

@@ -523,8 +523,6 @@ export const EducationBookCoverArt: React.FC<EducationBookCoverArtProps> = ({
       <div className={`edu-art-pattern ${pattern}`} aria-hidden="true" />
       {showSpine && <div className="edu-book-spine-crease" aria-hidden="true" />}
       <div className="edu-book-paper-grain" aria-hidden="true" />
-      <div className="edu-book-light" aria-hidden="true" />
-      {showGlint && <div className="disc-glint" />}
 
       {/* 1. MẪU BÌA VARIANT-EDITORIAL (Monograph thanh ngang & chữ biên tập) */}
       {template === 'variant-editorial' && (

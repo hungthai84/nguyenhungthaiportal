@@ -1,12 +1,15 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useId, useMemo } from 'react';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { WeatherPreset, SiteTheme } from '@/types';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { useToast } from '@/components/ui/Toast';
 import { Modal } from '@/components/ui/Modal';
 import { useLanguage, Language } from '@/context/LanguageContext';
+import { useTheme } from '@/hooks/useTheme';
+import { CardStyleMode } from '@/config/ui/theme.types';
+import { resolveTheme } from '@/config/ui/themeResolver';
 
 export interface WeatherWidgetProps {
   currentPreset?: WeatherPreset;
@@ -215,166 +218,232 @@ const formatLocalizedDateInfo = (date: Date, lang: Language = 'vi') => {
   };
 };
 
-// Render 3D Weather SVG Icon giống 100% hình mẫu đính kèm
-export const render3DWeatherIcon = (condition: string, sizeClass = 'w-14 h-14') => {
+export interface WeatherIconThemeMeta {
+  id: string;
+  sunCoreStops: [string, string, string, string];
+  sunCoronaStop: string;
+  sunStroke: string;
+  cloudWarmStops: [string, string, string];
+  cloudCoolStops: [string, string, string];
+  boltStops: [string, string, string];
+  boltStroke: string;
+  rainDrops: [string, string, string];
+  ambientGlow: string;
+  pedestalStyle: React.CSSProperties;
+  glyphShadow: string;
+}
+
+export const getWeatherIconThemeMeta = (
+  cardStyle: CardStyleMode | string = 'liquid-glass',
+  isDark = false
+): WeatherIconThemeMeta => {
+  const resolved = resolveTheme(cardStyle);
+  const resolvedDark = resolved.isDark || isDark;
+  const { weatherCard } = resolved.componentPresets;
+  const { iconPalette } = weatherCard;
+
+  return {
+    id: resolved.id,
+    sunCoreStops: iconPalette.sunCoreStops,
+    sunCoronaStop: iconPalette.sunCoronaStop,
+    sunStroke: iconPalette.sunStroke,
+    cloudWarmStops: iconPalette.cloudWarmStops,
+    cloudCoolStops: iconPalette.cloudCoolStops,
+    boltStops: iconPalette.boltStops,
+    boltStroke: iconPalette.boltStroke,
+    rainDrops: iconPalette.rainDrops,
+    ambientGlow:
+      iconPalette.ambientGlow ||
+      (resolvedDark ? 'rgba(56, 189, 248, 0.32)' : 'rgba(59, 130, 246, 0.22)'),
+    pedestalStyle: {
+      background: 'transparent',
+      border: 'none',
+      boxShadow: 'none',
+    },
+    glyphShadow: iconPalette.glyphShadow,
+  };
+};
+
+// Render 3D Weather SVG Icon đồng bộ chất liệu theo từng giao diện + chiều sâu nổi 3D
+export const render3DWeatherIcon = (
+  condition: string,
+  sizeClass = 'w-14 h-14',
+  themeMeta?: WeatherIconThemeMeta,
+  idPrefix = 'w3d'
+) => {
+  const palette = themeMeta || getWeatherIconThemeMeta('liquid-glass', false);
+  const safePrefix = idPrefix.replace(/[^a-zA-Z0-9_-]/g, '');
+
   switch (condition) {
     case 'Cloudy':
       return (
-        <svg viewBox="0 0 120 110" className={`${sizeClass} overflow-visible drop-shadow-[0_8px_14px_rgba(0,0,0,0.22)]`}>
+        <svg
+          viewBox="0 0 120 110"
+          style={{ filter: palette.glyphShadow }}
+          className={`${sizeClass} overflow-visible`}
+        >
           <defs>
-            <radialGradient id="w3d_sunCloudy" cx="35%" cy="35%" r="65%">
-              <stop offset="0%" stopColor="#FFF59D" />
-              <stop offset="55%" stopColor="#FFB300" />
-              <stop offset="100%" stopColor="#F57C00" />
+            <radialGradient id={`${safePrefix}_sunCloudy`} cx="35%" cy="32%" r="68%">
+              <stop offset="0%" stopColor={palette.sunCoreStops[0]} />
+              <stop offset="52%" stopColor={palette.sunCoreStops[1]} />
+              <stop offset="100%" stopColor={palette.sunCoreStops[2]} />
             </radialGradient>
-            <radialGradient id="w3d_cloudWarm1" cx="40%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="65%" stopColor="#FFF3E0" />
-              <stop offset="100%" stopColor="#FFCC80" />
+            <radialGradient id={`${safePrefix}_cloudWarm1`} cx="38%" cy="24%" r="72%">
+              <stop offset="0%" stopColor={palette.cloudWarmStops[0]} />
+              <stop offset="65%" stopColor={palette.cloudWarmStops[1]} />
+              <stop offset="100%" stopColor={palette.cloudWarmStops[2]} />
             </radialGradient>
-            <linearGradient id="w3d_cloudWhite1" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="70%" stopColor="#F8FAFC" />
-              <stop offset="100%" stopColor="#CBD5E1" />
+            <linearGradient id={`${safePrefix}_cloudWhite1`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={palette.cloudCoolStops[0]} />
+              <stop offset="68%" stopColor={palette.cloudCoolStops[1]} />
+              <stop offset="100%" stopColor={palette.cloudCoolStops[2]} />
             </linearGradient>
           </defs>
-          {/* Glow */}
-          <circle cx="44" cy="36" r="28" fill="#FBBF24" opacity="0.35" filter="blur(6px)" />
-          {/* Sun */}
-          <circle cx="44" cy="36" r="22" fill="url(#w3d_sunCloudy)" />
-          {/* Fluffy 3D Cloud */}
+          <circle cx="44" cy="36" r="28" fill={palette.sunCoronaStop} opacity="0.38" filter="blur(5px)" />
+          <circle cx="44" cy="36" r="22" fill={`url(#${safePrefix}_sunCloudy)`} stroke={palette.sunStroke} strokeWidth="1.2" />
+          <ellipse cx="38" cy="28" rx="8" ry="4.5" transform="rotate(-24 38 28)" fill="#FFFFFF" opacity="0.58" />
           <path
             d="M26 86 C12 86 6 73 12 60 C16 49 28 46 37 51 C44 37 64 34 76 45 C89 41 104 51 103 66 C103 78 93 86 80 86 Z"
-            fill="url(#w3d_cloudWarm1)"
+            fill={`url(#${safePrefix}_cloudWarm1)`}
           />
-          <circle cx="34" cy="64" r="19" fill="url(#w3d_cloudWarm1)" />
-          <circle cx="66" cy="59" r="23" fill="url(#w3d_cloudWhite1)" />
-          <rect x="20" y="64" width="72" height="22" rx="11" fill="url(#w3d_cloudWhite1)" opacity="0.88" />
+          <circle cx="34" cy="64" r="19" fill={`url(#${safePrefix}_cloudWarm1)`} />
+          <circle cx="66" cy="59" r="23" fill={`url(#${safePrefix}_cloudWhite1)`} />
+          <rect x="20" y="64" width="72" height="22" rx="11" fill={`url(#${safePrefix}_cloudWhite1)`} opacity="0.92" />
+          <path d="M46 47 C54 40 68 41 75 49" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity="0.72" />
         </svg>
       );
 
     case 'Thunder Storm':
       return (
-        <svg viewBox="0 0 120 120" className={`${sizeClass} overflow-visible drop-shadow-[0_8px_14px_rgba(0,0,0,0.25)]`}>
+        <svg
+          viewBox="0 0 120 120"
+          style={{ filter: palette.glyphShadow }}
+          className={`${sizeClass} overflow-visible`}
+        >
           <defs>
-            <radialGradient id="w3d_stormCloud" cx="45%" cy="28%" r="75%">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="60%" stopColor="#E2E8F0" />
-              <stop offset="100%" stopColor="#94A3B8" />
+            <radialGradient id={`${safePrefix}_stormCloud`} cx="42%" cy="24%" r="76%">
+              <stop offset="0%" stopColor={palette.cloudCoolStops[0]} />
+              <stop offset="60%" stopColor={palette.cloudCoolStops[1]} />
+              <stop offset="100%" stopColor={palette.cloudCoolStops[2]} />
             </radialGradient>
-            <linearGradient id="w3d_boltGold" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#FFEE58" />
-              <stop offset="50%" stopColor="#FFB300" />
-              <stop offset="100%" stopColor="#FB8C00" />
+            <linearGradient id={`${safePrefix}_boltGold`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={palette.boltStops[0]} />
+              <stop offset="50%" stopColor={palette.boltStops[1]} />
+              <stop offset="100%" stopColor={palette.boltStops[2]} />
             </linearGradient>
           </defs>
-          {/* Back cloud puff */}
-          <circle cx="48" cy="34" r="20" fill="url(#w3d_stormCloud)" />
-          <circle cx="72" cy="36" r="18" fill="url(#w3d_stormCloud)" />
-          {/* Main 3D Cloud */}
+          <circle cx="48" cy="34" r="20" fill={`url(#${safePrefix}_stormCloud)`} />
+          <circle cx="72" cy="36" r="18" fill={`url(#${safePrefix}_stormCloud)`} />
           <path
             d="M24 74 C10 74 6 60 14 49 C18 41 28 38 38 41 C45 27 67 26 77 39 C91 37 104 48 102 62 C100 71 91 74 80 74 Z"
-            fill="url(#w3d_stormCloud)"
+            fill={`url(#${safePrefix}_stormCloud)`}
           />
-          {/* Golden glow at cloud base */}
-          <ellipse cx="58" cy="74" rx="22" ry="6" fill="#FACC15" opacity="0.55" filter="blur(4px)" />
-          {/* 3D Lightning bolt */}
+          <path d="M43 36 C51 28 66 29 73 37" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity="0.65" />
+          <ellipse cx="58" cy="74" rx="22" ry="6" fill={palette.boltStops[1]} opacity="0.55" filter="blur(4px)" />
           <path
             d="M59 68 L44 90 H56 L50 112 L75 85 H62 L69 68 Z"
-            fill="url(#w3d_boltGold)"
-            stroke="#FFF59D"
-            strokeWidth="1.2"
+            fill={`url(#${safePrefix}_boltGold)`}
+            stroke={palette.boltStroke}
+            strokeWidth="1.4"
             strokeLinejoin="round"
           />
-          {/* Rain droplets */}
-          <circle cx="34" cy="88" r="2.6" fill="#60A5FA" />
-          <circle cx="40" cy="100" r="2.6" fill="#38BDF8" />
-          <circle cx="78" cy="86" r="2.6" fill="#60A5FA" />
-          <circle cx="72" cy="99" r="2.6" fill="#38BDF8" />
-          <circle cx="84" cy="96" r="2.4" fill="#93C5FD" />
+          <circle cx="34" cy="88" r="2.6" fill={palette.rainDrops[0]} />
+          <circle cx="40" cy="100" r="2.6" fill={palette.rainDrops[1]} />
+          <circle cx="78" cy="86" r="2.6" fill={palette.rainDrops[0]} />
+          <circle cx="72" cy="99" r="2.6" fill={palette.rainDrops[1]} />
+          <circle cx="84" cy="96" r="2.4" fill={palette.rainDrops[2]} />
         </svg>
       );
 
     case 'Overcast':
       return (
-        <svg viewBox="0 0 120 110" className={`${sizeClass} overflow-visible drop-shadow-[0_8px_16px_rgba(100,116,139,0.25)]`}>
+        <svg
+          viewBox="0 0 120 110"
+          style={{ filter: palette.glyphShadow }}
+          className={`${sizeClass} overflow-visible`}
+        >
           <defs>
-            <radialGradient id="w3d_overcastMain" cx="45%" cy="30%" r="72%">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="68%" stopColor="#F1F5F9" />
-              <stop offset="100%" stopColor="#CBD5E1" />
+            <radialGradient id={`${safePrefix}_overcastMain`} cx="42%" cy="26%" r="74%">
+              <stop offset="0%" stopColor={palette.cloudWarmStops[0]} />
+              <stop offset="68%" stopColor={palette.cloudWarmStops[1]} />
+              <stop offset="100%" stopColor={palette.cloudWarmStops[2]} />
             </radialGradient>
-            <radialGradient id="w3d_overcastSmall" cx="40%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="70%" stopColor="#E2E8F0" />
-              <stop offset="100%" stopColor="#CBD5E1" />
+            <radialGradient id={`${safePrefix}_overcastSmall`} cx="40%" cy="28%" r="72%">
+              <stop offset="0%" stopColor={palette.cloudCoolStops[0]} />
+              <stop offset="70%" stopColor={palette.cloudCoolStops[1]} />
+              <stop offset="100%" stopColor={palette.cloudCoolStops[2]} />
             </radialGradient>
           </defs>
-          {/* Large Cloud */}
-          <circle cx="52" cy="36" r="20" fill="url(#w3d_overcastMain)" />
+          <circle cx="52" cy="36" r="20" fill={`url(#${safePrefix}_overcastMain)`} />
           <path
             d="M26 82 C12 82 8 68 16 56 C22 46 36 44 45 48 C54 32 78 32 88 47 C102 47 110 60 106 72 C102 80 93 82 82 82 Z"
-            fill="url(#w3d_overcastMain)"
+            fill={`url(#${safePrefix}_overcastMain)`}
           />
-          {/* Front Small Cloud on Bottom Left */}
+          <path d="M49 41 C58 33 74 34 83 44" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity="0.72" />
           <path
             d="M16 92 C8 92 5 84 9 78 C12 72 20 71 25 74 C30 66 42 66 47 74 C54 74 58 81 55 87 C53 91 48 92 42 92 Z"
-            fill="url(#w3d_overcastSmall)"
+            fill={`url(#${safePrefix}_overcastSmall)`}
           />
         </svg>
       );
 
     case 'Sunny':
       return (
-        <svg viewBox="0 0 120 120" className={`${sizeClass} overflow-visible`}>
+        <svg
+          viewBox="0 0 120 120"
+          style={{ filter: palette.glyphShadow }}
+          className={`${sizeClass} overflow-visible`}
+        >
           <defs>
-            <radialGradient id="w3d_sunCore" cx="38%" cy="35%" r="65%">
-              <stop offset="0%" stopColor="#FFF59D" />
-              <stop offset="45%" stopColor="#FFCA28" />
-              <stop offset="85%" stopColor="#FB8C00" />
-              <stop offset="100%" stopColor="#EF6C00" />
+            <radialGradient id={`${safePrefix}_sunCore`} cx="35%" cy="32%" r="68%">
+              <stop offset="0%" stopColor={palette.sunCoreStops[0]} />
+              <stop offset="45%" stopColor={palette.sunCoreStops[1]} />
+              <stop offset="85%" stopColor={palette.sunCoreStops[2]} />
+              <stop offset="100%" stopColor={palette.sunCoreStops[3]} />
             </radialGradient>
-            <radialGradient id="w3d_sunCorona" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#FFB300" stopOpacity="0.85" />
-              <stop offset="65%" stopColor="#FB8C00" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#F97316" stopOpacity="0" />
+            <radialGradient id={`${safePrefix}_sunCorona`} cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor={palette.sunCoronaStop} stopOpacity="0.88" />
+              <stop offset="65%" stopColor={palette.sunCoreStops[2]} stopOpacity="0.38" />
+              <stop offset="100%" stopColor={palette.sunCoreStops[3]} stopOpacity="0" />
             </radialGradient>
           </defs>
-          {/* Outer corona glow */}
-          <circle cx="60" cy="60" r="52" fill="url(#w3d_sunCorona)" />
-          {/* 3D Sun sphere */}
+          <circle cx="60" cy="60" r="52" fill={`url(#${safePrefix}_sunCorona)`} />
           <circle
             cx="60"
             cy="60"
             r="36"
-            fill="url(#w3d_sunCore)"
-            stroke="#FFE082"
-            strokeWidth="2"
+            fill={`url(#${safePrefix}_sunCore)`}
+            stroke={palette.sunStroke}
+            strokeWidth="2.2"
           />
+          <ellipse cx="47" cy="44" rx="13" ry="7" transform="rotate(-28 47 44)" fill="#FFFFFF" opacity="0.56" />
         </svg>
       );
 
     case 'Heavy Rain':
       return (
-        <svg viewBox="0 0 120 125" className={`${sizeClass} overflow-visible drop-shadow-[0_8px_14px_rgba(15,23,42,0.3)]`}>
+        <svg
+          viewBox="0 0 120 125"
+          style={{ filter: palette.glyphShadow }}
+          className={`${sizeClass} overflow-visible`}
+        >
           <defs>
-            <radialGradient id="w3d_rainCloud" cx="45%" cy="30%" r="72%">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="60%" stopColor="#DBEAFE" />
-              <stop offset="100%" stopColor="#93C5FD" />
+            <radialGradient id={`${safePrefix}_rainCloud`} cx="42%" cy="26%" r="74%">
+              <stop offset="0%" stopColor={palette.cloudCoolStops[0]} />
+              <stop offset="60%" stopColor={palette.cloudCoolStops[1]} />
+              <stop offset="100%" stopColor={palette.cloudCoolStops[2]} />
             </radialGradient>
-            <linearGradient id="w3d_rainStreak" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#93C5FD" stopOpacity="0.3" />
-              <stop offset="60%" stopColor="#38BDF8" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#0284C7" stopOpacity="1" />
+            <linearGradient id={`${safePrefix}_rainStreak`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={palette.rainDrops[0]} stopOpacity="0.32" />
+              <stop offset="60%" stopColor={palette.rainDrops[1]} stopOpacity="0.92" />
+              <stop offset="100%" stopColor={palette.rainDrops[2]} stopOpacity="1" />
             </linearGradient>
           </defs>
-          {/* Cloud */}
           <path
             d="M24 72 C10 72 6 58 14 46 C20 36 33 34 42 38 C50 22 74 22 84 37 C98 37 108 49 104 62 C101 70 92 72 80 72 Z"
-            fill="url(#w3d_rainCloud)"
+            fill={`url(#${safePrefix}_rainCloud)`}
           />
-          {/* Vertical rain streaks */}
+          <path d="M44 35 C53 26 69 27 78 36" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity="0.72" />
           {[26, 36, 46, 56, 66, 76, 86].map((x, idx) => {
             const yEnd = idx % 2 === 0 ? 112 : 118;
             return (
@@ -384,11 +453,11 @@ export const render3DWeatherIcon = (condition: string, sizeClass = 'w-14 h-14') 
                   y1={75}
                   x2={x}
                   y2={yEnd}
-                  stroke="url(#w3d_rainStreak)"
+                  stroke={`url(#${safePrefix}_rainStreak)`}
                   strokeWidth="3.2"
                   strokeLinecap="round"
                 />
-                <circle cx={x} cy={yEnd} r="2.2" fill="#38BDF8" />
+                <circle cx={x} cy={yEnd} r="2.2" fill={palette.rainDrops[1]} />
               </g>
             );
           })}
@@ -398,18 +467,22 @@ export const render3DWeatherIcon = (condition: string, sizeClass = 'w-14 h-14') 
     case 'Lightning':
     default:
       return (
-        <svg viewBox="0 0 110 120" className={`${sizeClass} overflow-visible drop-shadow-[0_10px_18px_rgba(245,158,11,0.45)]`}>
+        <svg
+          viewBox="0 0 110 120"
+          style={{ filter: palette.glyphShadow }}
+          className={`${sizeClass} overflow-visible`}
+        >
           <defs>
-            <linearGradient id="w3d_pureBolt" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FFF59D" />
-              <stop offset="45%" stopColor="#FFCA28" />
-              <stop offset="100%" stopColor="#F57C00" />
+            <linearGradient id={`${safePrefix}_pureBolt`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor={palette.boltStops[0]} />
+              <stop offset="45%" stopColor={palette.boltStops[1]} />
+              <stop offset="100%" stopColor={palette.boltStops[2]} />
             </linearGradient>
           </defs>
           <path
             d="M66 6 L22 64 H50 L36 114 L88 52 H58 L66 6 Z"
-            fill="url(#w3d_pureBolt)"
-            stroke="#FFE082"
+            fill={`url(#${safePrefix}_pureBolt)`}
+            stroke={palette.boltStroke}
             strokeWidth="2.2"
             strokeLinejoin="round"
           />
@@ -443,11 +516,23 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
   currentPreset = DEFAULT_PRESET,
   onCycle,
   onShowNotification,
-  currentTheme: _currentTheme,
+  currentTheme,
 }) => {
   const { showToast } = useToast();
   const { language } = useLanguage();
+  const { cardStyle, isDark } = useTheme();
+  const iconUid = useId();
   const isEn = language === 'en';
+  const activeStyleId = cardStyle || currentTheme || 'liquid-glass';
+  const resolvedWeatherTheme = useMemo(
+    () => resolveTheme(activeStyleId),
+    [activeStyleId]
+  );
+  const weatherPresetCfg = resolvedWeatherTheme.componentPresets.weatherCard;
+  const iconThemeMeta = useMemo(
+    () => getWeatherIconThemeMeta(activeStyleId, isDark),
+    [activeStyleId, isDark]
+  );
   const [now, setNow] = useState<Date>(() => new Date());
   const [liveWeather, setLiveWeather] = useState<WeatherPreset | null>(null);
   const [isLoadingGeo, setIsLoadingGeo] = useState<boolean>(false);
@@ -624,8 +709,8 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
           <div className="relative z-20 flex flex-col items-start justify-center shrink-0">
             <span
               suppressHydrationWarning
-              style={{ color: 'var(--text-heading, var(--text-primary))' }}
-              className="text-[12.5px] sm:text-[19px] lg:text-[22px] font-mono font-bold leading-none tracking-tight tabular-nums"
+              style={{ color: weatherPresetCfg.timeColor }}
+              className="typo-h3 font-mono font-bold leading-none tracking-tight tabular-nums"
             >
               {dateInfo.timeStr}
             </span>
@@ -634,44 +719,55 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
           {/* VÁCH NGĂN 1 */}
           <div
             className="relative z-10 w-[1px] sm:w-[1.5px] h-5 sm:h-8 rounded-full shrink-0 opacity-70"
-            style={{ backgroundColor: 'var(--divider-nav-pill, var(--border-color))' }}
+            style={{ backgroundColor: weatherPresetCfg.dividerColor }}
             aria-hidden="true"
           />
 
-          {/* 2. Ở GIỮA: ICON THỜI TIẾT + NHIỆT ĐỘ + NÚT ĐỔI ĐỘ C/F + TRẠNG THÁI + KHU VỰC */}
-          <div className="relative z-20 flex items-center gap-1 sm:gap-2 lg:gap-2.5 shrink-0 min-w-0">
-            <div className="relative shrink-0 flex items-center justify-center">
-              {render3DWeatherIcon(cardCfg.condition, 'w-5 h-5 sm:w-8 sm:h-8 lg:w-9 lg:h-9')}
+          {/* 2. Ở GIỮA: ICON THỜI TIẾT NỔI 3D KHÔNG KHUNG TRÒN + NHIỆT ĐỘ + TRẠNG THÁI + KHU VỰC */}
+          <div className="relative z-20 flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0 min-w-0">
+            <div
+              className="weather-icon-3d-stage relative shrink-0 w-6 h-6 sm:w-8 sm:h-8 lg:w-9 lg:h-9 flex items-center justify-center"
+              data-weather-theme={activeStyleId}
+              style={{ '--weather-icon-glow': iconThemeMeta.ambientGlow } as React.CSSProperties}
+            >
+              <div className="weather-icon-3d-glyph relative flex items-center justify-center">
+                {render3DWeatherIcon(
+                  cardCfg.condition,
+                  'w-5 h-5 sm:w-7 sm:h-7 lg:w-8 lg:h-8',
+                  iconThemeMeta,
+                  `${iconUid}-footer`
+                )}
+              </div>
             </div>
             <div className="flex flex-col justify-center leading-tight text-left min-w-0">
               <div className="flex items-center gap-1 whitespace-nowrap">
                 <span
                   suppressHydrationWarning
-                  style={{ color: 'var(--text-primary)' }}
-                  className="text-[12.5px] sm:text-[15px] lg:text-[16px] font-bold leading-none tracking-tight font-play tabular-nums"
+                  style={{ color: weatherPresetCfg.tempColor }}
+                  className="typo-h5 font-bold leading-none tracking-tight font-play tabular-nums"
                 >
                   {displayTemp}°C
                 </span>
                 <span
                   suppressHydrationWarning
-                  style={{ color: 'var(--accent-sky, var(--text-link, var(--color-primary)))' }}
-                  className="hidden sm:inline text-[12px] lg:text-[13px] font-bold font-play leading-none whitespace-nowrap ml-0.5"
+                  style={{ color: weatherPresetCfg.conditionColor }}
+                  className="hidden sm:inline typo-caption font-bold font-play leading-none whitespace-nowrap ml-0.5"
                 >
                   {displayLabel}
                 </span>
               </div>
               <div
                 className="hidden sm:flex items-center gap-1 mt-0.5 min-w-0"
-                style={{ color: 'var(--text-secondary)' }}
+                style={{ color: weatherPresetCfg.locationTextColor }}
               >
                 <WebIcon
                   name="map-pin"
                   className="w-3.5 h-3.5 shrink-0"
-                  style={{ color: 'var(--text-link, var(--color-primary))' }}
+                  style={{ color: weatherPresetCfg.locationIconColor }}
                 />
                 <span
                   suppressHydrationWarning
-                  className="text-[11px] lg:text-[12px] font-medium font-play leading-none truncate max-w-[92px] sm:max-w-[110px] lg:max-w-[140px]"
+                  className="typo-label font-medium font-play leading-none truncate max-w-[92px] sm:max-w-[110px] lg:max-w-[140px]"
                 >
                   {displayLocation}
                 </span>
@@ -682,7 +778,7 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
           {/* VÁCH NGĂN 2 */}
           <div
             className="hidden sm:block relative z-10 w-[1.5px] h-8 rounded-full shrink-0 opacity-70"
-            style={{ backgroundColor: 'var(--divider-nav-pill, var(--border-color))' }}
+            style={{ backgroundColor: weatherPresetCfg.dividerColor }}
             aria-hidden="true"
           />
 
@@ -690,16 +786,16 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
           <div className="hidden sm:flex relative z-20 flex-col items-start justify-center gap-0.5 shrink-0 text-left leading-tight">
             <span
               suppressHydrationWarning
-              style={{ color: 'var(--text-primary)' }}
-              className="text-[13px] lg:text-[14px] font-bold font-play whitespace-nowrap leading-none tracking-tight"
+              style={{ color: weatherPresetCfg.datePrimaryColor }}
+              className="typo-body-sm font-bold font-play whitespace-nowrap leading-none tracking-tight"
             >
               <span className="md:inline xl:inline hidden sm:inline">{dateInfo.dayName}</span>
               <span className="inline sm:hidden">{dateInfo.shortDayName}</span>
             </span>
             <span
               suppressHydrationWarning
-              style={{ color: 'var(--text-secondary)' }}
-              className="text-[11.5px] lg:text-[12px] font-semibold whitespace-nowrap font-play leading-none tabular-nums"
+              style={{ color: weatherPresetCfg.dateSecondaryColor }}
+              className="typo-caption font-semibold whitespace-nowrap font-play leading-none tabular-nums"
             >
               <span className="xl:hidden">{dateInfo.compactDate}</span>
               <span className="hidden xl:inline">{dateInfo.fullMonthDate}</span>
@@ -821,7 +917,12 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
 
                     {cfg.iconPosition === 'left' && (
                       <div className="relative z-20 -ml-3 -mt-6 shrink-0">
-                        {render3DWeatherIcon(cfg.condition, 'w-28 h-28 sm:w-32 sm:h-32')}
+                        {render3DWeatherIcon(
+                          cfg.condition,
+                          'w-28 h-28 sm:w-32 sm:h-32',
+                          iconThemeMeta,
+                          `${iconUid}-modal-${cfg.condition}`
+                        )}
                       </div>
                     )}
 
@@ -845,7 +946,12 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
 
                     {cfg.iconPosition === 'right' && (
                       <div className="relative z-20 -mr-3 -mt-6 shrink-0">
-                        {render3DWeatherIcon(cfg.condition, 'w-28 h-28 sm:w-32 sm:h-32')}
+                        {render3DWeatherIcon(
+                          cfg.condition,
+                          'w-28 h-28 sm:w-32 sm:h-32',
+                          iconThemeMeta,
+                          `${iconUid}-modal-${cfg.condition}`
+                        )}
                       </div>
                     )}
                   </div>

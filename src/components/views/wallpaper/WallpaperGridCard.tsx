@@ -7,10 +7,8 @@ import {
 } from '@/data/wallpapers';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
-import {
-  AnimatedSceneWallpaper,
-  isAnimatedSceneWallpaper,
-} from '@/components/backgrounds/AnimatedSceneWallpaper';
+import { AnimatedSceneWallpaper } from '@/components/backgrounds/AnimatedSceneWallpaper';
+import { isAnimatedSceneWallpaper } from '@/components/backgrounds/animatedSceneUtils';
 
 const FALLBACK_GRADIENT =
   'linear-gradient(135deg, #0284c7 0%, #4f46e5 50%, #e11d48 100%)';
@@ -173,6 +171,11 @@ export const WallpaperGridCard: React.FC<WallpaperGridCardProps> = React.memo(
         title={isEn ? localizedName : wp.name}
         data-element-type="card"
         data-card-shape="horizontal-rect"
+        data-card-level="2"
+        data-card-type="media"
+        data-card-surface="glass"
+        data-card-elevation="elevated"
+        data-card-interaction="clickable"
         data-media-card={wp.type === 'video' ? 'video' : 'image'}
         style={{
           borderRadius: 'var(--radius-card, 14px)',

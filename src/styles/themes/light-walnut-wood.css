@@ -138,9 +138,11 @@ html[data-card-style="light-walnut-wood"],
   --border-muted: rgba(154, 85, 19, 0.24);
   --border-strong: rgba(154, 85, 19, 0.52);
 
-  --shadow-header: 0 10px 24px rgba(62, 34, 16, 0.10);
-  --shadow-main-card: 0 18px 36px rgba(62, 34, 16, 0.12);
-  --shadow-footer: 0 10px 24px rgba(62, 34, 16, 0.10);
+  --shell-surface-shadow: 0 18px 36px rgba(62, 34, 16, 0.12);
+  --shell-surface-shadow-hover: 0 22px 42px rgba(62, 34, 16, 0.16);
+  --shadow-header: var(--shell-surface-shadow);
+  --shadow-main-card: var(--shell-surface-shadow);
+  --shadow-footer: var(--shell-surface-shadow);
   --shadow-card: 0 14px 28px rgba(62, 34, 16, 0.10),
     inset 0 1px 0 rgba(255, 255, 255, 0.92),
     inset 0 -2px 5px rgba(154, 85, 19, 0.10);

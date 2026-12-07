@@ -212,7 +212,6 @@ export const EducationBookView: React.FC<EducationBookViewProps> = ({
   const bookPages = useMemo<React.ReactNode[]>(() => {
     const cleanTitle = formatCardTitle(course.title);
     const courseIconName = getCourseIcon ? getCourseIcon(course.title) : 'code';
-    const bookCoverTheme = getBookCoverTheme(course, courseColor);
 
     // ================= PAGE 0: BÌA TRƯỚC (2 THẺ KÍNH LỎNG GLOSSY TÁCH KHỐI + BANNER RIÊNG TỪNG SÁCH) =================
     const coverPage = (

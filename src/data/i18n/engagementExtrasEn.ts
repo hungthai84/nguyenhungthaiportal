@@ -139,12 +139,9 @@ export const ENGAGEMENT_EXTRAS_EN: Record<string, string> = {
   'Cấu hình giao diện – Theme Presets': 'Interface Settings – Theme Presets',
   '"Quản lý và chuyển đổi phong cách hiển thị toàn diện ♡"': '"Customize and switch display themes seamlessly ♡"',
   'Banner Giao Diện & Kiểu Thẻ': 'Interface & Card Style Banner',
-  'Đang sử dụng ✓': 'Active ✓',
   'Đang sử dụng': 'Active',
   'Chọn giao diện': 'Apply Theme',
   'Mẫu hiển thị': 'Preview Style',
-  'Tab Mẫu': 'Sample Tab',
-  'Nút Áp Dụng': 'Apply Button',
 
   // WallpaperView
   'Hình nền & Giao diện': 'Wallpapers & Visual Themes',

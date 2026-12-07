@@ -1,4 +1,4 @@
-import React, { Suspense, useState, useEffect, useCallback, useRef } from 'react';
+import React, { Suspense, useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { motion, MotionConfig, AnimatePresence } from 'motion/react';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
@@ -18,16 +18,11 @@ import {
   evaluateOverallLayoutTypography,
 } from './config/typographyScale';
 import { SoundEngine } from './components/ui/SoundEngine';
-import { isAnimatedSceneWallpaper } from './components/backgrounds/AnimatedSceneWallpaper';
+import { isAnimatedSceneWallpaper } from './components/backgrounds/animatedSceneUtils';
 
 const AnimatedSceneWallpaper = React.lazy(() =>
   import('./components/backgrounds/AnimatedSceneWallpaper').then((m) => ({
     default: m.AnimatedSceneWallpaper,
-  }))
-);
-const LiquidGlassCursor = React.lazy(() =>
-  import('./components/ui/LiquidGlassCursor').then((m) => ({
-    default: m.LiquidGlassCursor,
   }))
 );
 
@@ -93,6 +88,77 @@ const PdfView = React.lazy(() =>
   import('./components/views/PdfView').then((m) => ({ default: m.PdfView }))
 );
 
+// Thứ tự trang theo đúng Menu Icon trên Header (0..11 -> Tải PDF 16 -> Liên hệ 12)
+const MENU_ICON_ORDER = MENU_ICON_PAGE_ORDER;
+const PAGE_SLIDE_COUNTS: Record<number, number> = {
+  0: 1,
+  1: 1,
+  2: 1,
+  5: 1,
+  10: 2,
+};
+
+const WEBSITE_ROOT_STYLE: React.CSSProperties = {
+  padding: '0px',
+  gap: '0px',
+  width: '100%',
+  height: '100dvh',
+  minHeight: '100dvh',
+  maxHeight: '100dvh',
+  display: 'flex',
+  flexDirection: 'column',
+  overflow: 'hidden',
+  position: 'relative',
+  boxSizing: 'border-box',
+};
+
+const WALLPAPER_CONTENT_STYLE: React.CSSProperties = {
+  opacity: 1,
+  filter: 'none',
+  WebkitFilter: 'none',
+  backdropFilter: 'none',
+  transform: 'scale(1)',
+};
+
+const WALLPAPER_DIM_STYLE: React.CSSProperties = {
+  backgroundColor: 'transparent',
+  filter: 'none',
+  WebkitFilter: 'none',
+  backdropFilter: 'none',
+};
+
+const WALLPAPER_IMG_STYLE: React.CSSProperties = {
+  filter: 'none',
+  WebkitFilter: 'none',
+  backdropFilter: 'none',
+};
+
+const WALLPAPER_VIDEO_STYLE: React.CSSProperties = {
+  transform: 'translateZ(0)',
+  backfaceVisibility: 'hidden',
+};
+
+const EMPTY_STYLE: React.CSSProperties = {};
+
+const HEADER_PIN_BAR_STYLE: React.CSSProperties = {
+  background: 'linear-gradient(90deg, #F59E0B 0%, #EC4899 35%, #6366F1 70%, #06B6D4 100%)',
+  boxShadow: '0 0 8px rgba(236, 72, 153, 0.45)',
+};
+
+const FOOTER_PIN_BAR_STYLE: React.CSSProperties = {
+  background: 'linear-gradient(90deg, #06B6D4 0%, #6366F1 35%, #EC4899 70%, #F59E0B 100%)',
+  boxShadow: '0 0 8px rgba(99, 102, 241, 0.45)',
+};
+
+const MOTION_PAGE_INITIAL = { opacity: 0, scale: 0.97, y: 8 };
+const MOTION_PAGE_ANIMATE = { opacity: 1, scale: 1, y: 0 };
+const MOTION_PAGE_EXIT = { opacity: 0, scale: 0.97, y: -4 };
+const MOTION_PAGE_TRANSITION = {
+  opacity: { duration: 0.22, ease: [0.22, 1, 0.36, 1] as const },
+  scale: { duration: 0.22, ease: [0.22, 1, 0.36, 1] as const },
+  y: { duration: 0.22, ease: [0.22, 1, 0.36, 1] as const },
+};
+
 export default function App() {
   const [currentTabIndex, setCurrentTabIndex] = useState<number>(0);
 
@@ -107,16 +173,6 @@ export default function App() {
     nonce: number;
   } | null>(null);
 
-  // Thứ tự trang theo đúng Menu Icon trên Header (0..11 -> Tải PDF 16 -> Liên hệ 12)
-  const MENU_ICON_ORDER = MENU_ICON_PAGE_ORDER;
-  const PAGE_SLIDE_COUNTS: Record<number, number> = {
-    0: 1,
-    1: 1,
-    2: 1,
-    5: 1,
-    10: 6,
-  };
-
   const [pageSlides, setPageSlides] = useState<Record<number, number>>({
     0: 0,
     5: 0,
@@ -126,7 +182,11 @@ export default function App() {
     slide: number;
   } | null>(null);
 
-  const { isDark, cardStyle, activeWallpaper, setWallpaper, cornerRadius = 14 } = useTheme();
+  const { isDark, cardStyle, activeWallpaper, setWallpaper } = useTheme();
+  const currentTabIndexRef = useRef(currentTabIndex);
+  currentTabIndexRef.current = currentTabIndex;
+  const pageSlidesRef = useRef(pageSlides);
+  pageSlidesRef.current = pageSlides;
   const mainViewportRef = useRef<HTMLElement | null>(null);
   const [loadedWallpaperUrl, setLoadedWallpaperUrl] = useState<string>('');
   const wallpaperImgRef = useRef<HTMLImageElement | null>(null);
@@ -261,12 +321,19 @@ export default function App() {
 
   }, []);
 
+  const showNotification = useCallback((_msg: string) => {}, []);
+
   // Trạng thái Ghim / Tự động thu gọn thanh Header và Footer
   const [isBarsPinned, setIsBarsPinned] = useState<boolean>(false);
   const [isHeaderHovered, setIsHeaderHovered] = useState<boolean>(false);
   const [isFooterHovered, setIsFooterHovered] = useState<boolean>(false);
 
-  const handleTogglePinBars = () => {
+  const handleHeaderMouseEnter = useCallback(() => setIsHeaderHovered(true), []);
+  const handleHeaderMouseLeave = useCallback(() => setIsHeaderHovered(false), []);
+  const handleFooterMouseEnter = useCallback(() => setIsFooterHovered(true), []);
+  const handleFooterMouseLeave = useCallback(() => setIsFooterHovered(false), []);
+
+  const handleTogglePinBars = useCallback(() => {
     setIsBarsPinned((prev) => {
       const next = !prev;
       showNotification(
@@ -276,7 +343,7 @@ export default function App() {
       );
       return next;
     });
-  };
+  }, [showNotification]);
 
   // Âm thanh toàn cục khi click chuột và khi chọn phần tử tương tác
   useEffect(() => {
@@ -488,84 +555,79 @@ export default function App() {
     };
   }, [currentTabIndex]);
 
-  const showNotification = useCallback((_msg: string) => {}, []);
-
   // Điều hướng Tới trang / Qua trang theo đúng thứ tự trang trên Menu Icon (Header)
-  const navigatePage = useCallback(
-    (direction: number, preventLoop = false) => {
-      const currentPos = MENU_ICON_ORDER.indexOf(currentTabIndex);
-      const isInMenuOrder = currentPos !== -1;
+  const navigatePage = useCallback((direction: number, preventLoop = false) => {
+    const activeIdx = currentTabIndexRef.current;
+    const currentPos = MENU_ICON_ORDER.indexOf(activeIdx);
+    const isInMenuOrder = currentPos !== -1;
 
-      if (!isInMenuOrder) {
+    if (!isInMenuOrder) {
+      SoundEngine.playPageFlip();
+      const fallbackTab =
+        direction >= 0
+          ? MENU_ICON_ORDER[0]
+          : MENU_ICON_ORDER[MENU_ICON_ORDER.length - 1];
+      const fallbackSlides = PAGE_SLIDE_COUNTS[fallbackTab] || 1;
+      if (fallbackSlides > 1) {
+        setPendingSlideTarget({
+          tabIndex: fallbackTab,
+          slide: direction >= 0 ? 0 : fallbackSlides - 1,
+        });
+      }
+      setCurrentTabIndex(fallbackTab);
+      return;
+    }
+
+    const totalSlides = PAGE_SLIDE_COUNTS[activeIdx] || 1;
+    const currentSlide = pageSlidesRef.current[activeIdx] ?? 0;
+
+    if (direction > 0) {
+      if (totalSlides > 1 && currentSlide < totalSlides - 1) {
         SoundEngine.playPageFlip();
-        const fallbackTab =
-          direction >= 0
-            ? MENU_ICON_ORDER[0]
-            : MENU_ICON_ORDER[MENU_ICON_ORDER.length - 1];
-        const fallbackSlides = PAGE_SLIDE_COUNTS[fallbackTab] || 1;
-        if (fallbackSlides > 1) {
-          setPendingSlideTarget({
-            tabIndex: fallbackTab,
-            slide: direction >= 0 ? 0 : fallbackSlides - 1,
-          });
-        }
-        setCurrentTabIndex(fallbackTab);
+        const nextSlide = currentSlide + 1;
+        setPageSlides((prev) => ({ ...prev, [activeIdx]: nextSlide }));
+        window.dispatchEvent(
+          new CustomEvent('app:set-slide', {
+            detail: { tabIndex: activeIdx, slide: nextSlide },
+          })
+        );
         return;
       }
-
-      const activeIdx = currentTabIndex;
-      const totalSlides = PAGE_SLIDE_COUNTS[activeIdx] || 1;
-      const currentSlide = pageSlides[activeIdx] ?? 0;
-
-      if (direction > 0) {
-        if (totalSlides > 1 && currentSlide < totalSlides - 1) {
-          SoundEngine.playPageFlip();
-          const nextSlide = currentSlide + 1;
-          setPageSlides((prev) => ({ ...prev, [activeIdx]: nextSlide }));
-          window.dispatchEvent(
-            new CustomEvent('app:set-slide', {
-              detail: { tabIndex: activeIdx, slide: nextSlide },
-            })
-          );
-          return;
-        }
-        if (preventLoop && currentPos >= MENU_ICON_ORDER.length - 1) {
-          return;
-        }
-        SoundEngine.playPageFlip();
-        const nextPos = (currentPos + 1) % MENU_ICON_ORDER.length;
-        const nextTab = MENU_ICON_ORDER[nextPos];
-        if ((PAGE_SLIDE_COUNTS[nextTab] || 1) > 1) {
-          setPendingSlideTarget({ tabIndex: nextTab, slide: 0 });
-        }
-        setCurrentTabIndex(nextTab);
-      } else if (direction < 0) {
-        if (totalSlides > 1 && currentSlide > 0) {
-          SoundEngine.playPageFlip();
-          const prevSlide = currentSlide - 1;
-          setPageSlides((prev) => ({ ...prev, [activeIdx]: prevSlide }));
-          window.dispatchEvent(
-            new CustomEvent('app:set-slide', {
-              detail: { tabIndex: activeIdx, slide: prevSlide },
-            })
-          );
-          return;
-        }
-        if (preventLoop && currentPos <= 0) {
-          return;
-        }
-        SoundEngine.playPageFlip();
-        const prevPos = (currentPos - 1 + MENU_ICON_ORDER.length) % MENU_ICON_ORDER.length;
-        const prevTab = MENU_ICON_ORDER[prevPos];
-        const prevTotalSlides = PAGE_SLIDE_COUNTS[prevTab] || 1;
-        if (prevTotalSlides > 1) {
-          setPendingSlideTarget({ tabIndex: prevTab, slide: prevTotalSlides - 1 });
-        }
-        setCurrentTabIndex(prevTab);
+      if (preventLoop && currentPos >= MENU_ICON_ORDER.length - 1) {
+        return;
       }
-    },
-    [currentTabIndex, pageSlides, MENU_ICON_ORDER]
-  );
+      SoundEngine.playPageFlip();
+      const nextPos = (currentPos + 1) % MENU_ICON_ORDER.length;
+      const nextTab = MENU_ICON_ORDER[nextPos];
+      if ((PAGE_SLIDE_COUNTS[nextTab] || 1) > 1) {
+        setPendingSlideTarget({ tabIndex: nextTab, slide: 0 });
+      }
+      setCurrentTabIndex(nextTab);
+    } else if (direction < 0) {
+      if (totalSlides > 1 && currentSlide > 0) {
+        SoundEngine.playPageFlip();
+        const prevSlide = currentSlide - 1;
+        setPageSlides((prev) => ({ ...prev, [activeIdx]: prevSlide }));
+        window.dispatchEvent(
+          new CustomEvent('app:set-slide', {
+            detail: { tabIndex: activeIdx, slide: prevSlide },
+          })
+        );
+        return;
+      }
+      if (preventLoop && currentPos <= 0) {
+        return;
+      }
+      SoundEngine.playPageFlip();
+      const prevPos = (currentPos - 1 + MENU_ICON_ORDER.length) % MENU_ICON_ORDER.length;
+      const prevTab = MENU_ICON_ORDER[prevPos];
+      const prevTotalSlides = PAGE_SLIDE_COUNTS[prevTab] || 1;
+      if (prevTotalSlides > 1) {
+        setPendingSlideTarget({ tabIndex: prevTab, slide: prevTotalSlides - 1 });
+      }
+      setCurrentTabIndex(prevTab);
+    }
+  }, []);
 
   const activeTheme = cardStyle || (isDark ? 'dark-liquid-glass' : 'liquid-glass');
 
@@ -594,7 +656,29 @@ export default function App() {
     }
   }, []);
 
-  const renderActiveView = () => {
+  const handleNavigateContact = useCallback(() => handleSelectTabWithSound(12), [handleSelectTabWithSound]);
+  const handleMobileNavigatePage = useCallback((dir: number) => navigatePage(dir, true), [navigatePage]);
+  const handleOpenAiAssistant = useCallback(() => handleSelectTabWithSound(13), [handleSelectTabWithSound]);
+  const handleOpenWallpaper = useCallback(() => {
+    handleSelectTabWithSound(14);
+    showNotification('Mở trang Hình Nền & Giao diện (Lưu trữ lâu dài)');
+  }, [handleSelectTabWithSound, showNotification]);
+  const handleOpenMilestoneModal = useCallback((item: ExperienceMilestone) => setSelectedMilestone(item), []);
+  const handleOpenMapModal = useCallback((loc: MapLocation) => setMapLocation(loc), []);
+  const handleOpenBentoFocusModal = useCallback((key: string) => setBentoFocusKey(key), []);
+  const handleCloseMapModal = useCallback(() => setMapLocation(null), []);
+  const handleCloseBentoFocusModal = useCallback(() => setBentoFocusKey(null), []);
+  const handleCloseMilestoneModal = useCallback(() => setSelectedMilestone(null), []);
+  const handleCloseWallpaperView = useCallback(() => setCurrentTabIndex(0), []);
+  const handlePdfNavigateTab = useCallback((tab: number) => setCurrentTabIndex(tab), []);
+  const handleWallpaperImageLoad = useCallback(() => setLoadedWallpaperUrl(activeImageUrl), [activeImageUrl]);
+  const handleWallpaperImageError = useCallback(() => setLoadedWallpaperUrl(''), []);
+
+  const hasReturnProjectOrigin =
+    projectNavigationRequest?.returnTabIndex !== null &&
+    projectNavigationRequest?.returnTabIndex !== undefined;
+
+  const activeViewElement = useMemo(() => {
     switch (currentTabIndex) {
       case 0:
         return (
@@ -602,7 +686,7 @@ export default function App() {
             currentTheme={activeTheme}
             slideIndex={pageSlides[0] ?? 0}
             onShowNotification={showNotification}
-            onNavigateContact={() => handleSelectTabWithSound(12)}
+            onNavigateContact={handleNavigateContact}
             onNavigatePage={handleSelectTabWithSound}
           />
         );
@@ -611,7 +695,7 @@ export default function App() {
           <LetterView
             currentTheme={activeTheme}
             onShowNotification={showNotification}
-            onOpenMilestoneModal={(item) => setSelectedMilestone(item)}
+            onOpenMilestoneModal={handleOpenMilestoneModal}
           />
         );
       case 2:
@@ -619,8 +703,8 @@ export default function App() {
           <AboutView
             currentTheme={activeTheme}
             onShowNotification={showNotification}
-            onOpenMapModal={(loc) => setMapLocation(loc)}
-            onOpenBentoFocusModal={(key) => setBentoFocusKey(key)}
+            onOpenMapModal={handleOpenMapModal}
+            onOpenBentoFocusModal={handleOpenBentoFocusModal}
           />
         );
       case 3:
@@ -632,7 +716,7 @@ export default function App() {
           <ExperienceView
             currentTheme={activeTheme}
             onShowNotification={showNotification}
-            onNavigateTab={(tabIndex) => handleSelectTabWithSound(tabIndex)}
+            onNavigateTab={handleSelectTabWithSound}
             activeKey={experienceActiveKey}
             onActiveKeyChange={setExperienceActiveKey}
             showJobCard={experienceShowJobCard}
@@ -647,12 +731,7 @@ export default function App() {
           <ProjectsView
             currentTheme={activeTheme}
             requestedProject={projectNavigationRequest}
-            onReturnToOrigin={
-              projectNavigationRequest?.returnTabIndex !== null &&
-              projectNavigationRequest?.returnTabIndex !== undefined
-                ? handleReturnFromProjectDetail
-                : undefined
-            }
+            onReturnToOrigin={hasReturnProjectOrigin ? handleReturnFromProjectDetail : undefined}
           />
         );
       case 8:
@@ -689,25 +768,198 @@ export default function App() {
             activeWallpaper={activeWallpaper}
             onSelectWallpaper={setWallpaper}
             onShowNotification={showNotification}
-            onClose={() => setCurrentTabIndex(0)}
+            onClose={handleCloseWallpaperView}
           />
         );
       case 15:
         return <InterfaceView onShowNotification={showNotification} />;
       case 16:
-        return <PdfView onShowNotification={showNotification} onNavigateTab={(tab) => setCurrentTabIndex(tab)} />;
+        return <PdfView onShowNotification={showNotification} onNavigateTab={handlePdfNavigateTab} />;
       default:
         return (
           <HomeView
             currentTheme={activeTheme}
             slideIndex={pageSlides[0] ?? 0}
             onShowNotification={showNotification}
-            onNavigateContact={() => handleSelectTabWithSound(12)}
+            onNavigateContact={handleNavigateContact}
             onNavigatePage={handleSelectTabWithSound}
           />
         );
     }
-  };
+  }, [
+    currentTabIndex,
+    activeTheme,
+    pageSlides,
+    showNotification,
+    handleNavigateContact,
+    handleSelectTabWithSound,
+    handleOpenMilestoneModal,
+    handleOpenMapModal,
+    handleOpenBentoFocusModal,
+    experienceActiveKey,
+    experienceShowJobCard,
+    handleOpenProjectFromJob,
+    projectNavigationRequest,
+    hasReturnProjectOrigin,
+    handleReturnFromProjectDetail,
+    activeWallpaper,
+    setWallpaper,
+    handleCloseWallpaperView,
+    handlePdfNavigateTab,
+  ]);
+
+  const hasActiveWallpaper = useMemo(
+    () =>
+      !(
+        activeWallpaper?.id === 'none' ||
+        (!activeWallpaper?.value &&
+          !activeWallpaper?.bg &&
+          (!activeWallpaper?.previewStyle || Object.keys(activeWallpaper.previewStyle).length === 0))
+      ),
+    [activeWallpaper]
+  );
+
+  const wallpaperLayerStyle = useMemo<React.CSSProperties>(
+    () => ({
+      backgroundColor: 'var(--app-bg-base, var(--color-bg))',
+      backgroundImage: hasActiveWallpaper
+        ? 'none'
+        : 'var(--app-bg-gradient, var(--ambient-base-bg, var(--theme-bg-fallback, var(--bg-main))))',
+      filter: 'none',
+      WebkitFilter: 'none',
+      backdropFilter: 'none',
+    }),
+    [hasActiveWallpaper]
+  );
+
+  const wallpaperCssStyle = useMemo<React.CSSProperties>(
+    () =>
+      activeWallpaper?.previewStyle && Object.keys(activeWallpaper.previewStyle).length > 0
+        ? activeWallpaper.previewStyle
+        : parseCssStringToStyle(activeWallpaper?.value || activeWallpaper?.bg || ''),
+    [activeWallpaper]
+  );
+
+  const wallpaperImageContainerStyle = useMemo<React.CSSProperties>(
+    () => ({
+      background: activeWallpaper?.previewStyle?.background
+        ? String(activeWallpaper.previewStyle.background)
+        : 'transparent',
+    }),
+    [activeWallpaper]
+  );
+
+  const headerContainerStyle = useMemo<React.CSSProperties>(
+    () => ({
+      flex: '0 0 auto',
+      height: isBarsPinned ? '14px' : 'var(--shell-bar-h, clamp(68px, 9dvh, 84px))',
+      maxHeight: isBarsPinned ? '14px' : '88px',
+      minHeight: isBarsPinned ? '14px' : '68px',
+      padding: '0px',
+      boxSizing: 'border-box',
+      maxWidth: '100%',
+      width: '100%',
+      marginLeft: '0px',
+      marginRight: '0px',
+      marginTop: '0px',
+      marginBottom: '0px',
+      borderRadius: '0px',
+      transition:
+        'height 380ms cubic-bezier(0.22, 1, 0.36, 1), min-height 380ms cubic-bezier(0.22, 1, 0.36, 1), max-height 380ms cubic-bezier(0.22, 1, 0.36, 1)',
+    }),
+    [isBarsPinned]
+  );
+
+  const headerWrapperStyle = useMemo<React.CSSProperties>(
+    () => ({
+      width: '100%',
+      height: 'var(--shell-bar-h, clamp(68px, 9dvh, 84px))',
+      minHeight: '68px',
+      maxHeight: '88px',
+      display: 'flex',
+      alignItems: 'stretch',
+      justifyContent: 'center',
+      boxSizing: 'border-box',
+      position: isBarsPinned ? 'absolute' : 'relative',
+      top: 0,
+      left: 0,
+      right: 0,
+      transform:
+        isBarsPinned && !isHeaderHovered ? 'translateY(calc(-100% + 14px))' : 'translateY(0)',
+      opacity: 1,
+      pointerEvents: 'auto',
+      transition: 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+    }),
+    [isBarsPinned, isHeaderHovered]
+  );
+
+  const footerContainerStyle = useMemo<React.CSSProperties>(
+    () => ({
+      flex: '0 0 auto',
+      height: isBarsPinned ? '14px' : 'var(--shell-bar-h, clamp(68px, 9dvh, 84px))',
+      maxHeight: isBarsPinned ? '14px' : '88px',
+      minHeight: isBarsPinned ? '14px' : '68px',
+      padding: '0px',
+      boxSizing: 'border-box',
+      maxWidth: '100%',
+      width: '100%',
+      marginLeft: '0px',
+      marginRight: '0px',
+      marginTop: '0px',
+      marginBottom: '0px',
+      borderRadius: '0px',
+      transition:
+        'height 380ms cubic-bezier(0.22, 1, 0.36, 1), min-height 380ms cubic-bezier(0.22, 1, 0.36, 1), max-height 380ms cubic-bezier(0.22, 1, 0.36, 1)',
+    }),
+    [isBarsPinned]
+  );
+
+  const footerWrapperStyle = useMemo<React.CSSProperties>(
+    () => ({
+      width: '100%',
+      height: 'var(--shell-bar-h, clamp(68px, 9dvh, 84px))',
+      minHeight: '68px',
+      maxHeight: '88px',
+      display: 'flex',
+      alignItems: 'stretch',
+      justifyContent: 'center',
+      boxSizing: 'border-box',
+      position: isBarsPinned ? 'absolute' : 'relative',
+      bottom: 0,
+      left: 0,
+      right: 0,
+      transform:
+        isBarsPinned && !isFooterHovered ? 'translateY(calc(100% - 14px))' : 'translateY(0)',
+      opacity: 1,
+      pointerEvents: 'auto',
+      transition: 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+    }),
+    [isBarsPinned, isFooterHovered]
+  );
+
+  const isPdfView = currentTabIndex === 16;
+
+  const mainViewportStyle = useMemo<React.CSSProperties>(
+    () => ({
+      width: '100%',
+      maxWidth: '100%',
+      boxSizing: 'border-box',
+      flex: isPdfView ? '0 0 auto' : '1 1 0%',
+      height: 'auto',
+      minHeight: isPdfView ? 'calc(100dvh - 30px)' : '0px',
+      maxHeight: isPdfView ? 'none' : '100%',
+      minWidth: 0,
+      marginLeft: 'auto',
+      marginRight: 'auto',
+      marginTop: '0px',
+      marginBottom: '0px',
+      paddingTop: isPdfView ? '16px' : '10px',
+      paddingBottom: isPdfView ? '16px' : '10px',
+      paddingLeft: '0px',
+      paddingRight: '0px',
+    }),
+    [isPdfView]
+  );
 
   return (
     <MotionConfig reducedMotion="user">
@@ -717,30 +969,10 @@ export default function App() {
       data-element-name="Khung chứa toàn bộ trang web"
       data-element-type="container"
       data-element-page="global"
-      style={{
-        padding: '0px',
-        gap: '0px',
-        width: '100%',
-        height: '100dvh',
-        minHeight: '100dvh',
-        maxHeight: '100dvh',
-        display: 'flex',
-        flexDirection: 'column',
-        overflow: 'hidden',
-        position: 'relative',
-        boxSizing: 'border-box',
-      }}
+      style={WEBSITE_ROOT_STYLE}
       className="w-full h-[100dvh] overflow-hidden flex flex-col items-center m-0 p-0 select-text relative"
     >
       {/* GLOBAL UNIFIED AMBIENT GLASS BACKGROUND & WALLPAPER SYSTEM */}
-      {(() => {
-        const hasActiveWallpaper = !(
-          activeWallpaper?.id === 'none' ||
-          (!activeWallpaper?.value &&
-            !activeWallpaper?.bg &&
-            (!activeWallpaper?.previewStyle || Object.keys(activeWallpaper.previewStyle).length === 0))
-        );
-        return (
       <div
         id="global-wallpaper-layer"
         data-theme-card-style={cardStyle}
@@ -750,15 +982,7 @@ export default function App() {
         data-element-page="global"
         data-element-parent="website-root"
         className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
-        style={{
-          backgroundColor: 'var(--app-bg-base, var(--color-bg))',
-          backgroundImage: hasActiveWallpaper
-            ? 'none'
-            : 'var(--app-bg-gradient, var(--ambient-base-bg, var(--theme-bg-fallback, var(--bg-main))))',
-          filter: 'none',
-          WebkitFilter: 'none',
-          backdropFilter: 'none',
-        }}
+        style={wallpaperLayerStyle}
       >
         {/* Lớp 1 – Base Background: Chỉ hiển thị khi chưa đặt hình nền */}
         {!hasActiveWallpaper && <div aria-hidden="true" className="ambient-layer-base" />}
@@ -768,20 +992,14 @@ export default function App() {
           <div
             aria-hidden="true"
             className="absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-300"
-            style={{
-              opacity: 1,
-              filter: 'none',
-              WebkitFilter: 'none',
-              backdropFilter: 'none',
-              transform: 'scale(1)',
-            }}
+            style={WALLPAPER_CONTENT_STYLE}
           >
             {activeWallpaper.type === 'video' ? (
               (activeWallpaper.value || activeWallpaper.bg || '').includes('youtube.com') ||
               (activeWallpaper.value || activeWallpaper.bg || '').includes('youtu.be') ? (
                 <div
                   className="w-full h-full relative overflow-hidden flex items-center justify-center bg-cover bg-center"
-                  style={activeWallpaper.previewStyle || {}}
+                  style={activeWallpaper.previewStyle || EMPTY_STYLE}
                 >
                   <iframe
                     key={activeWallpaper.id + '-' + (activeWallpaper.value || activeWallpaper.bg)}
@@ -809,7 +1027,7 @@ export default function App() {
                     v.currentTime = 0;
                     v.play().catch(() => {});
                   }}
-                  style={{ transform: 'translateZ(0)', backfaceVisibility: 'hidden' }}
+                  style={WALLPAPER_VIDEO_STYLE}
                   className="w-full h-full min-w-full min-h-full object-cover banner-video-sharp"
                 />
               )
@@ -826,22 +1044,14 @@ export default function App() {
                 <div
                   key={activeWallpaper.id}
                   className="w-full h-full transition-all duration-500"
-                  style={
-                    activeWallpaper.previewStyle && Object.keys(activeWallpaper.previewStyle).length > 0
-                      ? activeWallpaper.previewStyle
-                      : parseCssStringToStyle(activeWallpaper.value || activeWallpaper.bg || '')
-                  }
+                  style={wallpaperCssStyle}
                 />
               )
             ) : (
               <div
                 key={activeWallpaper.id}
                 className="relative w-full h-full overflow-hidden transition-all duration-500"
-                style={{
-                  background: activeWallpaper.previewStyle?.background
-                    ? String(activeWallpaper.previewStyle.background)
-                    : 'transparent',
-                }}
+                style={wallpaperImageContainerStyle}
               >
                 {activeImageUrl && (
                   <img
@@ -851,16 +1061,21 @@ export default function App() {
                     alt=""
                     aria-hidden="true"
                     decoding="async"
-                    onLoad={() => setLoadedWallpaperUrl(activeImageUrl)}
-                    onError={() => setLoadedWallpaperUrl('')}
-                    style={{
-                      filter: 'none',
-                      WebkitFilter: 'none',
-                      backdropFilter: 'none',
-                    }}
+                    onLoad={handleWallpaperImageLoad}
+                    onError={handleWallpaperImageError}
+                    style={WALLPAPER_IMG_STYLE}
                     className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ${
                       loadedWallpaperUrl === activeImageUrl ? 'opacity-100' : 'opacity-0'
                     }`}
+                  />
+                )}
+                {activeWallpaper.id.startsWith('theme-bg-') && (
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 pointer-events-none transition-all duration-500"
+                    style={{
+                      background: 'var(--theme-bg-overlay, transparent)',
+                    }}
                   />
                 )}
               </div>
@@ -873,12 +1088,7 @@ export default function App() {
           id="global-wallpaper-dim-layer"
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundColor: 'transparent',
-            filter: 'none',
-            WebkitFilter: 'none',
-            backdropFilter: 'none',
-          }}
+          style={WALLPAPER_DIM_STYLE}
         />
 
         {/* Các lớp Ambient Glow / Abstract Wave / Depth / Transition chỉ dùng khi không đặt hình nền */}
@@ -903,8 +1113,6 @@ export default function App() {
           </>
         )}
       </div>
-        );
-      })()}
 
       {/* HEADER: Top Zone 9% chiều cao, nội dung bên trong căn giữa tối đa 1200px (Ẩn khi xem Trang Tải PDF) */}
       {currentTabIndex !== 16 && (
@@ -912,32 +1120,16 @@ export default function App() {
           id="app-header-container"
           data-pinned={isBarsPinned ? 'true' : 'false'}
           data-hovered={isHeaderHovered ? 'true' : 'false'}
-          onMouseEnter={() => setIsHeaderHovered(true)}
-          onMouseLeave={() => setIsHeaderHovered(false)}
-          style={{
-            flex: '0 0 auto',
-            height: isBarsPinned ? '14px' : 'var(--shell-bar-h, clamp(68px, 9dvh, 84px))',
-            maxHeight: isBarsPinned ? '14px' : '88px',
-            minHeight: isBarsPinned ? '14px' : '68px',
-            padding: '0px',
-            boxSizing: 'border-box',
-            maxWidth: '100%',
-            width: '100%',
-            marginLeft: '0px',
-            marginRight: '0px',
-            marginTop: '0px',
-            marginBottom: '0px',
-            borderRadius: '0px',
-            transition:
-              'height 380ms cubic-bezier(0.22, 1, 0.36, 1), min-height 380ms cubic-bezier(0.22, 1, 0.36, 1), max-height 380ms cubic-bezier(0.22, 1, 0.36, 1)',
-          }}
+          onMouseEnter={handleHeaderMouseEnter}
+          onMouseLeave={handleHeaderMouseLeave}
+          style={headerContainerStyle}
           className="w-full relative z-50 hidden md:flex items-stretch justify-center bg-transparent border-0 shadow-none overflow-visible"
         >
           {/* Dấu gạch màu ở chính giữa phần nhỏ của Header khi Header thụt lên phía trên */}
           {isBarsPinned && (
             <div
               id="header-pin-hover-handle"
-              onMouseEnter={() => setIsHeaderHovered(true)}
+              onMouseEnter={handleHeaderMouseEnter}
               title="Rê chuột để trượt thanh Header từ trên xuống"
               className={`absolute top-0 left-1/2 -translate-x-1/2 z-[130] h-[14px] px-6 flex items-center justify-center cursor-pointer transition-opacity duration-200 ${
                 isHeaderHovered ? 'opacity-0 pointer-events-none' : 'opacity-100'
@@ -945,11 +1137,7 @@ export default function App() {
             >
               <span
                 className="w-14 h-[4px] rounded-full block"
-                style={{
-                  background:
-                    'linear-gradient(90deg, #F59E0B 0%, #EC4899 35%, #6366F1 70%, #06B6D4 100%)',
-                  boxShadow: '0 0 8px rgba(236, 72, 153, 0.45)',
-                }}
+                style={HEADER_PIN_BAR_STYLE}
               />
             </div>
           )}
@@ -960,25 +1148,7 @@ export default function App() {
             data-element-type="container"
             data-element-page="global"
             data-element-parent="app-header-container"
-            style={{
-              width: '100%',
-              height: 'var(--shell-bar-h, clamp(68px, 9dvh, 84px))',
-              minHeight: '68px',
-              maxHeight: '88px',
-              display: 'flex',
-              alignItems: 'stretch',
-              justifyContent: 'center',
-              boxSizing: 'border-box',
-              position: isBarsPinned ? 'absolute' : 'relative',
-              top: 0,
-              left: 0,
-              right: 0,
-              transform:
-                isBarsPinned && !isHeaderHovered ? 'translateY(calc(-100% + 14px))' : 'translateY(0)',
-              opacity: 1,
-              pointerEvents: 'auto',
-              transition: 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
-            }}
+            style={headerWrapperStyle}
             className="w-full flex items-stretch justify-center bg-transparent border-0 shadow-none"
           >
             <Header
@@ -998,7 +1168,7 @@ export default function App() {
       <MobileTopBarAndFloatingNav
         currentTabIndex={currentTabIndex >= TABS_DATA.length ? 0 : currentTabIndex}
         onSelectPage={handleSelectTabWithSound}
-        onNavigatePage={(dir) => navigatePage(dir, true)}
+        onNavigatePage={handleMobileNavigatePage}
         onBackToTop={handleBackToTop}
         onShowNotification={showNotification}
         hasPrevPage={hasPrevPage}
@@ -1014,24 +1184,7 @@ export default function App() {
         data-element-type="container"
         data-element-page="global"
         data-element-parent="website-root"
-        style={{
-          width: '100%',
-          maxWidth: '100%',
-          boxSizing: 'border-box',
-          flex: currentTabIndex === 16 ? '0 0 auto' : '1 1 0%',
-          height: currentTabIndex === 16 ? 'auto' : 'auto',
-          minHeight: currentTabIndex === 16 ? 'calc(100dvh - 30px)' : '0px',
-          maxHeight: currentTabIndex === 16 ? 'none' : '100%',
-          minWidth: 0,
-          marginLeft: 'auto',
-          marginRight: 'auto',
-          marginTop: '0px',
-          marginBottom: '0px',
-          paddingTop: currentTabIndex === 16 ? '16px' : '10px',
-          paddingBottom: currentTabIndex === 16 ? '16px' : '10px',
-          paddingLeft: '0px',
-          paddingRight: '0px',
-        }}
+        style={mainViewportStyle}
         className={`w-full ${
           currentTabIndex === 16
             ? 'max-w-full overflow-visible py-4'
@@ -1043,18 +1196,14 @@ export default function App() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={`page-view-${currentTabIndex}`}
-            initial={{ opacity: 0, scale: 0.97, y: 8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: -4 }}
-            transition={{
-              opacity: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
-              scale: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
-              y: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
-            }}
+            initial={MOTION_PAGE_INITIAL}
+            animate={MOTION_PAGE_ANIMATE}
+            exit={MOTION_PAGE_EXIT}
+            transition={MOTION_PAGE_TRANSITION}
             className="tab-content-host w-full h-full flex flex-col items-center flex-1 min-h-0 overflow-visible"
           >
             <Suspense fallback={<GlobalLoadingOverlay />}>
-              {renderActiveView()}
+              {activeViewElement}
             </Suspense>
           </motion.div>
         </AnimatePresence>
@@ -1069,32 +1218,16 @@ export default function App() {
           data-element-page="p0"
           data-pinned={isBarsPinned ? 'true' : 'false'}
           data-hovered={isFooterHovered ? 'true' : 'false'}
-          onMouseEnter={() => setIsFooterHovered(true)}
-          onMouseLeave={() => setIsFooterHovered(false)}
-          style={{
-            flex: '0 0 auto',
-            height: isBarsPinned ? '14px' : 'var(--shell-bar-h, clamp(68px, 9dvh, 84px))',
-            maxHeight: isBarsPinned ? '14px' : '88px',
-            minHeight: isBarsPinned ? '14px' : '68px',
-            padding: '0px',
-            boxSizing: 'border-box',
-            maxWidth: '100%',
-            width: '100%',
-            marginLeft: '0px',
-            marginRight: '0px',
-            marginTop: '0px',
-            marginBottom: '0px',
-            borderRadius: '0px',
-            transition:
-              'height 380ms cubic-bezier(0.22, 1, 0.36, 1), min-height 380ms cubic-bezier(0.22, 1, 0.36, 1), max-height 380ms cubic-bezier(0.22, 1, 0.36, 1)',
-          }}
+          onMouseEnter={handleFooterMouseEnter}
+          onMouseLeave={handleFooterMouseLeave}
+          style={footerContainerStyle}
           className="w-full relative z-50 hidden md:flex items-stretch justify-center bg-transparent border-0 shadow-none overflow-visible"
         >
           {/* Dấu gạch màu ở chính giữa phần nhỏ của Footer khi Footer thụt xuống phía dưới */}
           {isBarsPinned && (
             <div
               id="footer-pin-hover-handle"
-              onMouseEnter={() => setIsFooterHovered(true)}
+              onMouseEnter={handleFooterMouseEnter}
               title="Rê chuột để trượt thanh Footer từ dưới lên"
               className={`absolute bottom-0 left-1/2 -translate-x-1/2 z-[130] h-[14px] px-6 flex items-center justify-center cursor-pointer transition-opacity duration-200 ${
                 isFooterHovered ? 'opacity-0 pointer-events-none' : 'opacity-100'
@@ -1102,11 +1235,7 @@ export default function App() {
             >
               <span
                 className="w-14 h-[4px] rounded-full block"
-                style={{
-                  background:
-                    'linear-gradient(90deg, #06B6D4 0%, #6366F1 35%, #EC4899 70%, #F59E0B 100%)',
-                  boxShadow: '0 0 8px rgba(99, 102, 241, 0.45)',
-                }}
+                style={FOOTER_PIN_BAR_STYLE}
               />
             </div>
           )}
@@ -1117,25 +1246,7 @@ export default function App() {
             data-element-type="container"
             data-element-page="global"
             data-element-parent="el-p0-div-98"
-            style={{
-              width: '100%',
-              height: 'var(--shell-bar-h, clamp(68px, 9dvh, 84px))',
-              minHeight: '68px',
-              maxHeight: '88px',
-              display: 'flex',
-              alignItems: 'stretch',
-              justifyContent: 'center',
-              boxSizing: 'border-box',
-              position: isBarsPinned ? 'absolute' : 'relative',
-              bottom: 0,
-              left: 0,
-              right: 0,
-              transform:
-                isBarsPinned && !isFooterHovered ? 'translateY(calc(100% - 14px))' : 'translateY(0)',
-              opacity: 1,
-              pointerEvents: 'auto',
-              transition: 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
-            }}
+            style={footerWrapperStyle}
             className="w-full flex items-stretch justify-center bg-transparent border-0 shadow-none"
           >
             <Footer
@@ -1143,11 +1254,8 @@ export default function App() {
               onNavigate={navigatePage}
               onSelectTab={handleSelectTabWithSound}
               onShowNotification={showNotification}
-              onOpenAiAssistant={() => handleSelectTabWithSound(13)}
-              onOpenWallpaper={() => {
-                handleSelectTabWithSound(14);
-                showNotification('Mở trang Hình Nền & Giao diện (Lưu trữ lâu dài)');
-              }}
+              onOpenAiAssistant={handleOpenAiAssistant}
+              onOpenWallpaper={handleOpenWallpaper}
             />
           </div>
         </div>
@@ -1156,16 +1264,15 @@ export default function App() {
       {/* MODALS & INSPECTOR */}
       <Suspense fallback={null}>
         {mapLocation && (
-          <MapModal location={mapLocation} onClose={() => setMapLocation(null)} />
+          <MapModal location={mapLocation} onClose={handleCloseMapModal} />
         )}
         {bentoFocusKey && (
-          <BentoFocusModal cardKey={bentoFocusKey} onClose={() => setBentoFocusKey(null)} />
+          <BentoFocusModal cardKey={bentoFocusKey} onClose={handleCloseBentoFocusModal} />
         )}
         {selectedMilestone && (
-          <MilestoneModal item={selectedMilestone} onClose={() => setSelectedMilestone(null)} />
+          <MilestoneModal item={selectedMilestone} onClose={handleCloseMilestoneModal} />
         )}
         <XRayInspector onShowNotification={showNotification} />
-        <LiquidGlassCursor />
       </Suspense>
     </div>
     </MotionConfig>

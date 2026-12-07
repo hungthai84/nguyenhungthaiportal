@@ -139,9 +139,11 @@ html[data-card-style="light-cowhide-leather"],
   --border-muted: rgba(139, 90, 43, 0.28);
   --border-strong: rgba(120, 53, 15, 0.56);
 
-  --shadow-header: 0 10px 24px rgba(92, 50, 16, 0.12);
-  --shadow-main-card: 0 18px 36px rgba(92, 50, 16, 0.14);
-  --shadow-footer: 0 10px 24px rgba(92, 50, 16, 0.12);
+  --shell-surface-shadow: 0 18px 36px rgba(92, 50, 16, 0.14);
+  --shell-surface-shadow-hover: 0 22px 42px rgba(92, 50, 16, 0.18);
+  --shadow-header: var(--shell-surface-shadow);
+  --shadow-main-card: var(--shell-surface-shadow);
+  --shadow-footer: var(--shell-surface-shadow);
   --shadow-card: 0 14px 28px rgba(92, 50, 16, 0.12),
     inset 0 2px 3px rgba(255, 255, 255, 0.85),
     inset 0 -2px 5px rgba(139, 90, 43, 0.14);
@@ -190,24 +192,56 @@ html[data-card-style="light-cowhide-leather"],
   --ambient-depth-vignette: linear-gradient(180deg, rgba(255, 251, 245, 0.08) 0%, rgba(214, 180, 138, 0.22) 100%);
   --app-bg-depth-veil: var(--ambient-depth-vignette);
 
-  --surface-primary-bg: linear-gradient(145deg, rgba(255, 251, 245, 0.88) 0%, rgba(245, 230, 207, 0.84) 100%);
+  --lg-clear-backdrop: none;
+  --surface-primary-bg:
+    radial-gradient(rgba(139, 90, 43, 0.04) 1px, transparent 1px),
+    linear-gradient(145deg, #FDF7EE 0%, #F5E6CF 54%, #EDD6B4 100%);
   --surface-primary-border: #B67D43;
+  --surface-primary-border-hover: #92400E;
+  --surface-primary-outline-hover: rgba(120, 53, 15, 0.62);
   --surface-primary-shadow: var(--shadow-main-card);
-  --surface-primary-blur: 10px;
-  --surface-primary-saturate: 112%;
+  --surface-primary-blur: 0px;
+  --surface-primary-saturate: 100%;
   --surface-secondary-bg: var(--bg-card);
   --surface-secondary-border: #B67D43;
   --surface-secondary-shadow: var(--shadow-card);
+  --surface-secondary-blur: 0px;
   --surface-tertiary-bg: var(--bg-subcard);
-  --surface-tertiary-border: #B67D43;
+  --surface-tertiary-border: #C6925C;
   --surface-tertiary-shadow: var(--shadow-subcard);
+  --surface-tertiary-blur: 0px;
   --surface-interactive-bg: var(--bg-nav-pill);
   --surface-interactive-hover: rgba(255, 251, 245, 0.98);
   --surface-interactive-active: linear-gradient(135deg, #B45309 0%, #78350F 100%);
   --surface-interactive-border: #B67D43;
   --surface-interactive-shadow: var(--shadow-nav-pill);
+  --surface-interactive-blur: 0px;
+  --border-image-card: #B67D43;
+  --shadow-image-card: var(--shadow-card);
+  --outline-image-card: 1.5px dashed rgba(120, 62, 18, 0.42);
+  --outline-offset-image-card: -6px;
+
+  /* Monochromatic Warm Chestnut & Bronze Accents (No Cold Rainbow Leaks) */
+  --accent-blue: #92400E;
+  --accent-sky: #92400E;
+  --accent-cyan: #9A3412;
+  --accent-teal: #78350F;
+  --accent-emerald: #78350F;
+  --accent-green: #78350F;
+  --accent-indigo: #78350F;
+  --accent-violet: #92400E;
+  --accent-purple: #78350F;
+  --accent-fuchsia: #9A3412;
+  --accent-pink: #9A3412;
+  --accent-rose: #9A3412;
+  --accent-red: #B45309;
+  --accent-amber: #B45309;
+  --accent-yellow: #B45309;
+  --accent-orange: #C2410C;
+  --accent-slate: #4A2B13;
 }
 
+/* Header, Footer & Level-01 Main Cards: Solid Sunlit Saddle Leather + Chestnut Stitching */
 html[data-card-style="light-cowhide-leather"] :is(
   #app-header,
   #app-footer,
@@ -231,6 +265,9 @@ html[data-card-style="light-cowhide-leather"] :is(
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
+  #horoscope-cards-track > .page-main-card,
+  #horoscope-cards-track > [data-main-card="true"],
+  #horoscope-cards-track > [id^="horoscope-card-"],
   #contact-main-card,
   #ai-assistant-main-card,
   #wallpaper-main-card,
@@ -238,33 +275,122 @@ html[data-card-style="light-cowhide-leather"] :is(
   #memories-main-card
 ):not(#pdf-page-container) {
   background: var(--surface-primary-bg) !important;
-  border: 1.5px solid #B67D43 !important;
+  background-size: 6px 6px, 100% 100% !important;
+  border: 2px solid #B67D43 !important;
   color: #2B1709 !important;
   box-shadow: var(--shadow-main-card) !important;
-  outline: 1.5px dashed rgba(120, 62, 18, 0.36);
-  outline-offset: -6px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  outline: 1.5px dashed rgba(120, 62, 18, 0.40) !important;
+  outline-offset: -6px !important;
 }
 
+/* Outer Page Container Frame: Transparent Canvas */
+html[data-card-style="light-cowhide-leather"] .main-card:not(.page-main-card):not([data-main-card="true"]):not(#pdf-page-container),
+html[data-card-style="light-cowhide-leather"] [id$="-page-container"]:not(#pdf-page-container),
+html[data-card-style="light-cowhide-leather"] [id$="-page-root"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  outline: none !important;
+}
+
+/* Footer Navigation Capsule */
+html[data-card-style="light-cowhide-leather"] :is(#footer-nav-capsule, #el-p0-div-16) {
+  background: linear-gradient(145deg, #FFFBF5 0%, #F3E2C7 100%) !important;
+  border: 2px solid #B67D43 !important;
+  color: #2B1709 !important;
+  box-shadow:
+    0 8px 18px rgba(92, 50, 16, 0.14),
+    inset 0 1px 2px rgba(255, 255, 255, 0.88) !important;
+  outline: 1px dashed rgba(120, 62, 18, 0.44) !important;
+  outline-offset: -4px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="light-cowhide-leather"] :is(#footer-prev-btn, #footer-next-btn, #footer-page-counter, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn) {
+  background: #F5E6CF !important;
+  border: 1px dashed rgba(120, 62, 18, 0.48) !important;
+  color: #78350F !important;
+}
+
+html[data-card-style="light-cowhide-leather"] :is(#footer-prev-btn, #footer-next-btn, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn):hover {
+  background: #EDD6B4 !important;
+  border-color: #92400E !important;
+  color: #2B1709 !important;
+}
+
+html[data-card-style="light-cowhide-leather"] #app-footer #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn) svg,
+html[data-card-style="light-cowhide-leather"] #app-footer #footer-nav-capsule #footer-page-icon,
+html[data-card-style="light-cowhide-leather"] #app-footer #footer-nav-capsule #footer-page-counter {
+  color: #78350F !important;
+  stroke: #78350F !important;
+}
+
+/* Section Cards & Content Bento Cards */
 html[data-card-style="light-cowhide-leather"] :is(
   [data-section-card="true"],
+  [data-element-type="card"],
+  [data-ui="card"],
   .bento-card,
   .glass-card,
   .service-card,
   .domain-card,
   .project-card,
+  .project-detail-section-card,
   .education-course-card,
   .exp-bento-surface-card,
-  .banner-card,
-  .hero-banner
-):not(.page-main-card):not([data-main-card="true"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(#pdf-page-container):not(#pdf-page-container *):not([data-bento-styled="true"]) {
+  .swot-quadrant-card,
+  #home-stats-card,
+  #home-intro-card,
+  #home-capabilities-card,
+  #home-achievements-card,
+  #horoscope-lookup-card,
+  #bento-letter-video
+):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(.page-main-card):not([data-main-card="true"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(#pdf-page-container):not(#pdf-page-container *):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check) {
   background: linear-gradient(145deg, #FDF7EE 0%, #F5E6CF 54%, #EDD6B4 100%) !important;
   border: 2px solid #B67D43 !important;
   box-shadow: var(--shadow-card) !important;
   color: #2B1709 !important;
-  outline: 1.5px dashed rgba(120, 62, 18, 0.34);
-  outline-offset: -6px;
+  outline: 1.5px dashed rgba(120, 62, 18, 0.36) !important;
+  outline-offset: -6px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
+/* Hero & Section Banners */
+html[data-card-style="light-cowhide-leather"] :is(
+  .hero-banner,
+  .banner-card,
+  [data-element-type="banner-card"],
+  #services-hero-banner,
+  #project-detail-banner,
+  #contact-hero-banner,
+  #ai-assistant-hero-banner,
+  #interview-questions-card,
+  #pdf-hero-banner,
+  [id$="-hero-banner"]
+) {
+  border: 2px solid #B67D43 !important;
+  box-shadow: var(--shadow-card) !important;
+  outline: 1.5px dashed rgba(120, 62, 18, 0.42) !important;
+  outline-offset: -6px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="light-cowhide-leather"] :is(.hero-banner, .banner-card, [id$="-hero-banner"]) .project-detail-banner-scrim {
+  background: linear-gradient(180deg, rgba(253, 247, 238, 0.54) 0%, rgba(245, 230, 207, 0.42) 100%) !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Subcards */
 html[data-card-style="light-cowhide-leather"] :is(
   [data-subcard="true"],
   .sub-card,
@@ -273,24 +399,39 @@ html[data-card-style="light-cowhide-leather"] :is(
   .exp-detail-subcard,
   .education-subcard,
   .project-detail-subcard,
+  .letter-subcard,
+  .letter-header-subcard,
+  .letter-footer-subcard,
   #experience-job-detail-card
 ):not(#pdf-page-container):not(#pdf-page-container *) {
   background: linear-gradient(145deg, #FFFBF5 0%, #F5E6CF 100%) !important;
   border: 1.5px solid #C6925C !important;
   box-shadow: var(--shadow-subcard) !important;
   color: #2B1709 !important;
-  outline: 1px dashed rgba(120, 62, 18, 0.28);
-  outline-offset: -4px;
+  outline: 1px dashed rgba(120, 62, 18, 0.30) !important;
+  outline-offset: -4px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-html[data-card-style="light-cowhide-leather"] :is(.hero-banner, .banner-card, [id$="-hero-banner"]) .project-detail-banner-scrim {
-  background: linear-gradient(180deg, rgba(253, 247, 238, 0.72) 0%, rgba(245, 230, 207, 0.56) 100%) !important;
-  opacity: 1 !important;
+/* Chips & Badges */
+html[data-card-style="light-cowhide-leather"] :is(
+  .project-detail-chip,
+  .education-skill-chip,
+  .project-card-tag,
+  .project-card-order-badge,
+  .banner-count-pill
+) {
+  background: #F5E6CF !important;
+  border: 1px dashed rgba(120, 62, 18, 0.44) !important;
+  color: #78350F !important;
 }
 
+/* Nav Pills & Controls */
 html[data-card-style="light-cowhide-leather"] :is(
   #app-header button.nav-pill,
   #app-footer button.nav-pill,
+  #header-btn-hungthai-avatar,
   button.nav-pill,
   #footer-lang-btn,
   #footer-appearance-btn,
@@ -298,25 +439,71 @@ html[data-card-style="light-cowhide-leather"] :is(
   #footer-ai-btn,
   #footer-theme-mode-btn,
   .radial-contact-pill,
-  .banner-control-pill
+  .banner-control-pill,
+  .theme-back-to-top-btn,
+  .project-card-btn-secondary
 ):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]) {
   background: linear-gradient(145deg, #FFFBF5 0%, #F3E2C7 100%) !important;
   border: 1.5px solid #B67D43 !important;
   color: #2B1709 !important;
   box-shadow: var(--shadow-nav-pill) !important;
+  outline: 1px dashed rgba(120, 62, 18, 0.36) !important;
+  outline-offset: -4px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 html[data-card-style="light-cowhide-leather"] :is(
   #app-header button.nav-pill,
   #app-footer button.nav-pill,
   button.nav-pill,
-  .radial-contact-pill
-):is([aria-current="page"], [data-active="true"]) {
-  background: var(--bg-button-primary) !important;
-  border-color: #78350F !important;
+  .radial-contact-pill,
+  .banner-primary-cta,
+  .project-card-btn-primary,
+  #home-hero-cta-primary
+):is([aria-current="page"], [data-active="true"], .banner-primary-cta, .project-card-btn-primary, #home-hero-cta-primary) {
+  background: linear-gradient(135deg, #B45309 0%, #78350F 100%) !important;
+  border: 1.5px solid #78350F !important;
   color: #FFFBF5 !important;
+  outline: 1px dashed rgba(255, 248, 220, 0.56) !important;
+  outline-offset: -4px !important;
 }
 
+html[data-card-style="light-cowhide-leather"] :is(#app-header, #app-footer) .nav-pill:not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-badge {
+  background: linear-gradient(145deg, #F5E6CF 0%, #E7CAA1 100%) !important;
+  border: 1px solid #B67D43 !important;
+}
+
+html[data-card-style="light-cowhide-leather"] :is(#app-header, #app-footer) .nav-pill:not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
+  color: #78350F !important;
+  stroke: #78350F !important;
+}
+
+html[data-card-style="light-cowhide-leather"] :is(#app-header, #app-footer) .nav-pill:is([aria-current="page"], [data-active="true"]) .nav-pill-icon-badge {
+  background: linear-gradient(145deg, #92400E 0%, #653A17 100%) !important;
+  border: 1px dashed rgba(253, 230, 138, 0.75) !important;
+}
+
+html[data-card-style="light-cowhide-leather"] :is(#app-header, #app-footer) .nav-pill:is([aria-current="page"], [data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
+  color: #FFFBF5 !important;
+  stroke: #FFFBF5 !important;
+}
+
+/* Inputs, Selects & Textareas */
+html[data-card-style="light-cowhide-leather"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-card-style="light-cowhide-leather"] textarea,
+html[data-card-style="light-cowhide-leather"] select {
+  background-color: rgba(255, 252, 247, 0.96) !important;
+  border-color: #B67D43 !important;
+  color: #2B1709 !important;
+}
+
+html[data-card-style="light-cowhide-leather"] input::placeholder,
+html[data-card-style="light-cowhide-leather"] textarea::placeholder {
+  color: #7C5836 !important;
+}
+
+/* Modals, Popups & Dropdowns */
 html[data-card-style="light-cowhide-leather"] :is(
   [role="dialog"],
   .theme-modal-card,
@@ -328,6 +515,36 @@ html[data-card-style="light-cowhide-leather"] :is(
 ) {
   background: linear-gradient(145deg, #FFFBF5 0%, #F5E6CF 100%) !important;
   border: 2px solid #B67D43 !important;
+  outline: 1px dashed rgba(120, 62, 18, 0.36) !important;
+  outline-offset: -5px !important;
   box-shadow: var(--shadow-popup) !important;
   color: #2B1709 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Warm Espresso Headings & Bronze Icons */
+html[data-card-style="light-cowhide-leather"] :is(
+  h1, h2, h3, h4, h5, h6,
+  .card-title-synced,
+  [data-card-title="true"],
+  [data-subcard-title="true"],
+  .subcard-title-synced,
+  .card-heading__title,
+  .card-title,
+  .subcard-title,
+  .service-title-text
+):not(.banner-primary-cta):not([aria-current="page"]) {
+  color: #2B1709 !important;
+  text-shadow: 0 1px 0 rgba(255, 251, 245, 0.72) !important;
+}
+
+html[data-card-style="light-cowhide-leather"] :is(
+  .card-header-sync svg,
+  .subcard-header-sync svg,
+  .service-card svg,
+  .swot-skill-icon svg
+) {
+  color: #92400E !important;
+  stroke: #92400E !important;
 }

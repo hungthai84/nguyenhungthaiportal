@@ -41,6 +41,11 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Prevent native CSS scroll-behavior: smooth from fighting JS rAF momentum steps */
+  html [data-momentum-active="true"] {
+    scroll-behavior: auto !important;
+  }
+
   /* Subtle cross-fade when switching between theme types */
   html[data-theme-transitioning="true"] body,
   html[data-theme-transitioning="true"] [data-main-card="true"],

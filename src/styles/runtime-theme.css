@@ -1,0 +1,195 @@
+/* ========================================================================= */
+/* RUNTIME TOKEN THEME LAYER — ZERO-CSS EXTENSIBILITY FOR REGISTERED THEMES  */
+/* Applies clean token-driven surfaces automatically when a theme registered */
+/* via registerThemeEntry(...) has hasDedicatedCss: false (no static CSS).   */
+/* Uses zero !important declarations by relying on CSS variables + specificity */
+/* ========================================================================= */
+
+@layer runtime-theme {
+  html[data-runtime-tokens="true"] body {
+    background-color: var(--color-bg);
+    color: var(--text-primary);
+  }
+
+  /* Level 1 Primary Shell & Header/Mobile Nav/Footer/Main Card Parity */
+  html[data-runtime-tokens="true"] :is(
+    .u420-unified-surface,
+    #app-header,
+    #app-footer,
+    #mobile-menu-trigger-btn,
+    #mobile-floating-page-nav > div,
+    [data-shell-surface="header"],
+    [data-shell-surface="main"],
+    [data-shell-surface="footer"],
+    .page-main-card,
+    [data-main-card="true"],
+    #home-main-card,
+    #about-intro-card-1,
+    #about-intro-card-2,
+    #contact-main-card,
+    #experience-main-card,
+    #letter-main-card
+  ):not(#pdf-page-container) {
+    background: var(--unified-surface-bg, var(--shell-surface-bg, var(--surface-primary-bg, var(--bg-main))));
+    border-color: var(--unified-surface-border, var(--shell-surface-border, var(--surface-primary-border, var(--border-color))));
+    border-radius: var(--unified-surface-radius, var(--shell-surface-radius, var(--radius-primary-surface, 14px)));
+    box-shadow: var(--unified-surface-shadow, var(--shell-surface-shadow, var(--surface-primary-shadow)));
+    transition: var(--unified-surface-transition, var(--shell-surface-transition));
+    color: var(--text-primary);
+  }
+
+  html[data-runtime-tokens="true"][data-surface-kind="glass"] :is(
+    .u420-unified-surface,
+    #app-header,
+    #app-footer,
+    #mobile-menu-trigger-btn,
+    #mobile-floating-page-nav > div,
+    [data-shell-surface="header"],
+    [data-shell-surface="main"],
+    [data-shell-surface="footer"]
+  ):not(#pdf-page-container) {
+    backdrop-filter: var(--unified-surface-backdrop, blur(var(--glass-blur, 18px)) saturate(145%));
+    -webkit-backdrop-filter: var(--unified-surface-backdrop, blur(var(--glass-blur, 18px)) saturate(145%));
+  }
+
+  /* Level 2 Section, Bento & Hero Cards */
+  html[data-runtime-tokens="true"] :is(
+    [data-section-card="true"],
+    .bento-card,
+    .glass-card,
+    .home-hero-card,
+    #home-intro-card,
+    #home-stats-card,
+    #home-capabilities-card,
+    #home-achievements-card
+  ):not(.page-main-card):not([data-main-card="true"]):not(#app-header):not(#app-footer) {
+    background: var(--surface-secondary-bg, var(--bg-card));
+    border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-color));
+    border-radius: var(--radius-card, 14px);
+    color: var(--text-primary);
+    box-shadow: var(--layer-l2-shadow, var(--card-shadow-elevated));
+  }
+
+  html[data-runtime-tokens="true"][data-surface-kind="glass"] :is(
+    [data-section-card="true"],
+    .bento-card,
+    .glass-card,
+    .home-hero-card,
+    #home-intro-card,
+    #home-stats-card,
+    #home-capabilities-card,
+    #home-achievements-card
+  ):not(.page-main-card):not([data-main-card="true"]):not(#app-header):not(#app-footer) {
+    backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+  }
+
+  html[data-runtime-tokens="true"][data-surface-kind="matte-neu"] :is(
+    .u420-unified-surface,
+    #app-header,
+    #app-footer,
+    #mobile-menu-trigger-btn,
+    #mobile-floating-page-nav > div,
+    [data-shell-surface="header"],
+    [data-shell-surface="main"],
+    [data-shell-surface="footer"],
+    [data-section-card="true"],
+    .bento-card,
+    .glass-card,
+    .home-hero-card,
+    .theme-modal-card,
+    .spring-dropdown-menu
+  ),
+  html[data-runtime-tokens="true"][data-surface-kind="crafted"] :is(
+    .u420-unified-surface,
+    #app-header,
+    #app-footer,
+    #mobile-menu-trigger-btn,
+    #mobile-floating-page-nav > div,
+    [data-shell-surface="header"],
+    [data-shell-surface="main"],
+    [data-shell-surface="footer"],
+    [data-section-card="true"],
+    .bento-card,
+    .glass-card,
+    .home-hero-card,
+    .theme-modal-card,
+    .spring-dropdown-menu
+  ),
+  html[data-runtime-tokens="true"][data-surface-kind="flat"] :is(
+    .u420-unified-surface,
+    #app-header,
+    #app-footer,
+    #mobile-menu-trigger-btn,
+    #mobile-floating-page-nav > div,
+    [data-shell-surface="header"],
+    [data-shell-surface="main"],
+    [data-shell-surface="footer"],
+    [data-section-card="true"],
+    .bento-card,
+    .glass-card,
+    .home-hero-card,
+    .theme-modal-card,
+    .spring-dropdown-menu
+  ) {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* Level 3 Nested Subcards, Inputs, Popups, Modals & Dropdowns */
+  html[data-runtime-tokens="true"] :is(
+    [data-subcard="true"],
+    .sub-card,
+    .nested-card
+  ) {
+    background: var(--surface-tertiary-bg, var(--bg-subcard));
+    border-color: var(--surface-tertiary-border, var(--border-subcard));
+    color: var(--text-primary);
+  }
+
+  html[data-runtime-tokens="true"] :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea
+  ) {
+    background: var(--bg-input, var(--surface-tertiary-bg));
+    border-color: var(--border-input, var(--surface-tertiary-border));
+    color: var(--text-primary);
+  }
+
+  html[data-runtime-tokens="true"] :is(
+    .theme-modal-card,
+    .spring-dropdown-menu,
+    [role="dialog"],
+    [role="listbox"]
+  ) {
+    background: var(--bg-popup, var(--surface-secondary-bg, var(--bg-card)));
+    border: var(--card-border-width, 1px) solid var(--border-popup, var(--surface-secondary-border, var(--border-color)));
+    color: var(--text-primary);
+    box-shadow: var(--layer-l2-shadow, var(--card-shadow-elevated));
+  }
+
+  html[data-runtime-tokens="true"] .theme-modal-header {
+    background: var(--bg-header, var(--surface-primary-bg));
+    border-color: var(--border-color);
+    color: var(--text-heading, var(--text-primary));
+  }
+
+  /* Typography, Links, Selection & Focus Rings */
+  html[data-runtime-tokens="true"] :is(h1, h2, h3, h4) {
+    color: var(--theme-text-heading, var(--text-heading, var(--text-primary)));
+  }
+
+  html[data-runtime-tokens="true"] a {
+    color: var(--theme-link, var(--text-link, var(--color-primary)));
+  }
+
+  html[data-runtime-tokens="true"] :is(button, a, input, select, textarea):focus-visible {
+    outline-color: var(--theme-focus-ring, var(--color-focus-ring, var(--color-primary)));
+  }
+
+  html ::selection {
+    background-color: var(--theme-selection, color-mix(in srgb, var(--color-primary) 24%, transparent));
+    color: var(--theme-text-heading, var(--text-primary));
+  }
+}

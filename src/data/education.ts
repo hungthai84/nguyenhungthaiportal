@@ -28,21 +28,6 @@ export interface CredentialVerification {
   twoWordTitle?: string;
 }
 
-export interface AcademicRadarAxis {
-  axis: string;
-  score: number;
-  fullMark: number;
-}
-
-export const ACADEMIC_COMPETENCY_RADAR: AcademicRadarAxis[] = [
-  { axis: 'CNTT & Phần mềm', score: 94, fullMark: 100 },
-  { axis: 'Quản trị Kinh doanh', score: 95, fullMark: 100 },
-  { axis: 'Vận hành Contact Center', score: 98, fullMark: 100 },
-  { axis: 'Quản lý Dự án (PMP)', score: 92, fullMark: 100 },
-  { axis: 'Quản trị Rủi ro', score: 90, fullMark: 100 },
-  { axis: 'AI & Tự động hóa CRM', score: 96, fullMark: 100 },
-];
-
 export const CREDENTIAL_VERIFICATION_MAP: Record<number, CredentialVerification> = {
   1: {
     credentialId: 'WEB-UIUX-2026-001',

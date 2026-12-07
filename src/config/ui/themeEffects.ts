@@ -1,0 +1,3184 @@
+import type {
+  ActiveThemeFamilyId,
+  CardEffectMode,
+  SurfaceDepthMode,
+  ThemeButtonsConfig,
+  ThemeCapabilities,
+  ThemeCircleStageConfig,
+  ThemeColorPalette,
+  ThemeColorPalettePatch,
+  ThemeComponentPresetsConfig,
+  ThemeEffectId,
+  ThemeMechanismMode,
+  ThemePaletteKind,
+  ThemeRuntimeTokens,
+  ThemeSurfaceKind,
+  ThemeWeatherCardConfig,
+  ThemeWeatherIconPalette,
+} from './theme.types.ts';
+
+export interface ThemeAcousticPreset {
+  oscType: 'sine' | 'triangle' | 'square' | 'sawtooth';
+  pitchScale: number;
+  tapStartFreq: number;
+  tapEndFreq: number;
+  tapDur: number;
+  popStartFreq: number;
+  popEndFreq: number;
+  chimeNotes: [number, number, number];
+  flipNotes: [number, number];
+}
+
+export interface ThemeFooterAccentSet {
+  langPillAccent: string;
+  appearancePillAccent: string;
+  wallpaperPillAccent: string;
+  aiPillAccent: string;
+  rightPillAccent: string;
+}
+
+export interface ThemeEffectDefinition {
+  id: ThemeEffectId;
+  surfaceKind: ThemeSurfaceKind;
+  nativeSurfaceDepth: SurfaceDepthMode;
+  defaultCardEffect: CardEffectMode;
+  isMatteNeu: boolean;
+  isBorderless: boolean;
+  paletteKind: ThemePaletteKind;
+  blurDefault: string;
+  saturateDefault: string;
+  capabilities: ThemeCapabilities;
+  acousticLight: ThemeAcousticPreset;
+  acousticDark: ThemeAcousticPreset;
+  footerAccents: {
+    light: ThemeFooterAccentSet;
+    dark: ThemeFooterAccentSet;
+  };
+}
+
+export const THEME_EFFECT_DEFINITIONS: Record<ThemeEffectId, ThemeEffectDefinition> = Object.freeze({
+  'liquid-glass': {
+    id: 'liquid-glass',
+    surfaceKind: 'glass',
+    nativeSurfaceDepth: 'depth',
+    defaultCardEffect: 'shine',
+    isMatteNeu: false,
+    isBorderless: false,
+    paletteKind: 'letter-14',
+    blurDefault: '18px',
+    saturateDefault: '165%',
+    capabilities: {
+      blur: true,
+      glass: true,
+      shadow: true,
+      glow: true,
+      texture: false,
+      animation: true,
+      customization: true,
+    },
+    acousticLight: {
+      oscType: 'sine',
+      pitchScale: 1.0,
+      tapStartFreq: 920,
+      tapEndFreq: 560,
+      tapDur: 0.045,
+      popStartFreq: 640,
+      popEndFreq: 1280,
+      chimeNotes: [1240, 1620, 2040],
+      flipNotes: [540, 810],
+    },
+    acousticDark: {
+      oscType: 'sine',
+      pitchScale: 0.88,
+      tapStartFreq: 780,
+      tapEndFreq: 460,
+      tapDur: 0.05,
+      popStartFreq: 520,
+      popEndFreq: 1040,
+      chimeNotes: [1040, 1380, 1760],
+      flipNotes: [460, 690],
+    },
+    footerAccents: {
+      light: {
+        langPillAccent: '#059669',
+        appearancePillAccent: '#7E22CE',
+        wallpaperPillAccent: '#DB2777',
+        aiPillAccent: '#0891B2',
+        rightPillAccent: 'var(--color-primary)',
+      },
+      dark: {
+        langPillAccent: '#34D399',
+        appearancePillAccent: '#C084FC',
+        wallpaperPillAccent: '#F472B6',
+        aiPillAccent: '#22D3EE',
+        rightPillAccent: 'var(--color-primary)',
+      },
+    },
+  },
+  'cowhide-leather': {
+    id: 'cowhide-leather',
+    surfaceKind: 'crafted',
+    nativeSurfaceDepth: 'depth',
+    defaultCardEffect: 'float',
+    isMatteNeu: false,
+    isBorderless: false,
+    paletteKind: 'letter-14',
+    blurDefault: '0px',
+    saturateDefault: '100%',
+    capabilities: {
+      blur: false,
+      glass: false,
+      shadow: true,
+      glow: false,
+      texture: true,
+      animation: true,
+      customization: true,
+    },
+    acousticLight: {
+      oscType: 'triangle',
+      pitchScale: 0.84,
+      tapStartFreq: 480,
+      tapEndFreq: 260,
+      tapDur: 0.048,
+      popStartFreq: 380,
+      popEndFreq: 700,
+      chimeNotes: [620, 810, 1020],
+      flipNotes: [360, 540],
+    },
+    acousticDark: {
+      oscType: 'triangle',
+      pitchScale: 0.72,
+      tapStartFreq: 420,
+      tapEndFreq: 210,
+      tapDur: 0.055,
+      popStartFreq: 340,
+      popEndFreq: 620,
+      chimeNotes: [520, 680, 860],
+      flipNotes: [330, 495],
+    },
+    footerAccents: {
+      light: {
+        langPillAccent: '#9A4B16',
+        appearancePillAccent: '#9A4B16',
+        wallpaperPillAccent: '#9A4B16',
+        aiPillAccent: '#9A4B16',
+        rightPillAccent: '#9A4B16',
+      },
+      dark: {
+        langPillAccent: '#E5B87E',
+        appearancePillAccent: '#E5B87E',
+        wallpaperPillAccent: '#E5B87E',
+        aiPillAccent: '#E5B87E',
+        rightPillAccent: '#E5B87E',
+      },
+    },
+  },
+  'walnut-wood': {
+    id: 'walnut-wood',
+    surfaceKind: 'crafted',
+    nativeSurfaceDepth: 'depth',
+    defaultCardEffect: 'float',
+    isMatteNeu: false,
+    isBorderless: false,
+    paletteKind: 'letter-14',
+    blurDefault: '0px',
+    saturateDefault: '100%',
+    capabilities: {
+      blur: false,
+      glass: false,
+      shadow: true,
+      glow: false,
+      texture: true,
+      animation: true,
+      customization: true,
+    },
+    acousticLight: {
+      oscType: 'triangle',
+      pitchScale: 0.8,
+      tapStartFreq: 440,
+      tapEndFreq: 230,
+      tapDur: 0.046,
+      popStartFreq: 350,
+      popEndFreq: 640,
+      chimeNotes: [580, 760, 960],
+      flipNotes: [340, 510],
+    },
+    acousticDark: {
+      oscType: 'triangle',
+      pitchScale: 0.68,
+      tapStartFreq: 380,
+      tapEndFreq: 185,
+      tapDur: 0.052,
+      popStartFreq: 310,
+      popEndFreq: 560,
+      chimeNotes: [480, 640, 820],
+      flipNotes: [310, 465],
+    },
+    footerAccents: {
+      light: {
+        langPillAccent: '#92400E',
+        appearancePillAccent: '#92400E',
+        wallpaperPillAccent: '#92400E',
+        aiPillAccent: '#92400E',
+        rightPillAccent: '#92400E',
+      },
+      dark: {
+        langPillAccent: '#F5C478',
+        appearancePillAccent: '#F5C478',
+        wallpaperPillAccent: '#F5C478',
+        aiPillAccent: '#F5C478',
+        rightPillAccent: '#F5C478',
+      },
+    },
+  },
+  'deep-ocean': {
+    id: 'deep-ocean',
+    surfaceKind: 'glass',
+    nativeSurfaceDepth: 'depth',
+    defaultCardEffect: 'glow',
+    isMatteNeu: false,
+    isBorderless: false,
+    paletteKind: 'letter-14',
+    blurDefault: '18px',
+    saturateDefault: '150%',
+    capabilities: {
+      blur: true,
+      glass: true,
+      shadow: true,
+      glow: true,
+      texture: false,
+      animation: true,
+      customization: true,
+    },
+    acousticLight: {
+      oscType: 'sine',
+      pitchScale: 1.06,
+      tapStartFreq: 680,
+      tapEndFreq: 980,
+      tapDur: 0.052,
+      popStartFreq: 560,
+      popEndFreq: 1120,
+      chimeNotes: [1040, 1360, 1740],
+      flipNotes: [500, 760],
+    },
+    acousticDark: {
+      oscType: 'sine',
+      pitchScale: 0.82,
+      tapStartFreq: 560,
+      tapEndFreq: 860,
+      tapDur: 0.06,
+      popStartFreq: 480,
+      popEndFreq: 980,
+      chimeNotes: [880, 1180, 1520],
+      flipNotes: [420, 660],
+    },
+    footerAccents: {
+      light: {
+        langPillAccent: '#1951FC',
+        appearancePillAccent: '#1951FC',
+        wallpaperPillAccent: '#1951FC',
+        aiPillAccent: '#1951FC',
+        rightPillAccent: '#1951FC',
+      },
+      dark: {
+        langPillAccent: '#38BDF8',
+        appearancePillAccent: '#38BDF8',
+        wallpaperPillAccent: '#38BDF8',
+        aiPillAccent: '#38BDF8',
+        rightPillAccent: '#38BDF8',
+      },
+    },
+  },
+  'neumorphism-soft-ui': {
+    id: 'neumorphism-soft-ui',
+    surfaceKind: 'matte-neu',
+    nativeSurfaceDepth: 'depth',
+    defaultCardEffect: 'float',
+    isMatteNeu: true,
+    isBorderless: true,
+    paletteKind: 'letter-14',
+    blurDefault: '0px',
+    saturateDefault: '100%',
+    capabilities: {
+      blur: false,
+      glass: false,
+      shadow: true,
+      glow: false,
+      texture: false,
+      animation: true,
+      customization: true,
+    },
+    acousticLight: {
+      oscType: 'sine',
+      pitchScale: 0.94,
+      tapStartFreq: 680,
+      tapEndFreq: 440,
+      tapDur: 0.042,
+      popStartFreq: 540,
+      popEndFreq: 960,
+      chimeNotes: [980, 1280, 1620],
+      flipNotes: [480, 720],
+    },
+    acousticDark: {
+      oscType: 'sine',
+      pitchScale: 0.84,
+      tapStartFreq: 590,
+      tapEndFreq: 380,
+      tapDur: 0.046,
+      popStartFreq: 460,
+      popEndFreq: 840,
+      chimeNotes: [840, 1120, 1440],
+      flipNotes: [420, 630],
+    },
+    footerAccents: {
+      light: {
+        langPillAccent: '#059669',
+        appearancePillAccent: '#4F46E5',
+        wallpaperPillAccent: '#E11D48',
+        aiPillAccent: '#0284C7',
+        rightPillAccent: 'var(--color-primary)',
+      },
+      dark: {
+        langPillAccent: '#34D399',
+        appearancePillAccent: '#818CF8',
+        wallpaperPillAccent: '#FB7185',
+        aiPillAccent: '#38BDF8',
+        rightPillAccent: 'var(--color-primary)',
+      },
+    },
+  },
+  'flat-soft-ui': {
+    id: 'flat-soft-ui',
+    surfaceKind: 'flat',
+    nativeSurfaceDepth: 'flat',
+    defaultCardEffect: 'static',
+    isMatteNeu: false,
+    isBorderless: false,
+    paletteKind: 'letter-14',
+    blurDefault: '0px',
+    saturateDefault: '100%',
+    capabilities: {
+      blur: false,
+      glass: false,
+      shadow: false,
+      glow: false,
+      texture: false,
+      animation: true,
+      customization: true,
+    },
+    acousticLight: {
+      oscType: 'sine',
+      pitchScale: 0.96,
+      tapStartFreq: 740,
+      tapEndFreq: 510,
+      tapDur: 0.036,
+      popStartFreq: 580,
+      popEndFreq: 1020,
+      chimeNotes: [1060, 1340, 1680],
+      flipNotes: [500, 740],
+    },
+    acousticDark: {
+      oscType: 'sine',
+      pitchScale: 0.86,
+      tapStartFreq: 640,
+      tapEndFreq: 430,
+      tapDur: 0.038,
+      popStartFreq: 490,
+      popEndFreq: 880,
+      chimeNotes: [920, 1180, 1480],
+      flipNotes: [440, 650],
+    },
+    footerAccents: {
+      light: {
+        langPillAccent: '#059669',
+        appearancePillAccent: '#7E22CE',
+        wallpaperPillAccent: '#DB2777',
+        aiPillAccent: '#0891B2',
+        rightPillAccent: 'var(--color-primary)',
+      },
+      dark: {
+        langPillAccent: '#34D399',
+        appearancePillAccent: '#C084FC',
+        wallpaperPillAccent: '#F472B6',
+        aiPillAccent: '#22D3EE',
+        rightPillAccent: 'var(--color-primary)',
+      },
+    },
+  },
+  'soft-elevated-ui': {
+    id: 'soft-elevated-ui',
+    surfaceKind: 'glass',
+    nativeSurfaceDepth: 'depth',
+    defaultCardEffect: 'float',
+    isMatteNeu: false,
+    isBorderless: false,
+    paletteKind: 'letter-14',
+    blurDefault: '18px',
+    saturateDefault: '160%',
+    capabilities: {
+      blur: true,
+      glass: true,
+      shadow: true,
+      glow: true,
+      texture: false,
+      animation: true,
+      customization: true,
+    },
+    acousticLight: {
+      oscType: 'sine',
+      pitchScale: 1.02,
+      tapStartFreq: 780,
+      tapEndFreq: 540,
+      tapDur: 0.036,
+      popStartFreq: 620,
+      popEndFreq: 1080,
+      chimeNotes: [1100, 1380, 1740],
+      flipNotes: [540, 780],
+    },
+    acousticDark: {
+      oscType: 'sine',
+      pitchScale: 0.9,
+      tapStartFreq: 670,
+      tapEndFreq: 450,
+      tapDur: 0.038,
+      popStartFreq: 520,
+      popEndFreq: 920,
+      chimeNotes: [960, 1220, 1520],
+      flipNotes: [460, 680],
+    },
+    footerAccents: {
+      light: {
+        langPillAccent: '#059669',
+        appearancePillAccent: '#7E22CE',
+        wallpaperPillAccent: '#DB2777',
+        aiPillAccent: '#0891B2',
+        rightPillAccent: 'var(--color-primary)',
+      },
+      dark: {
+        langPillAccent: '#34D399',
+        appearancePillAccent: '#C084FC',
+        wallpaperPillAccent: '#F472B6',
+        aiPillAccent: '#22D3EE',
+        rightPillAccent: 'var(--color-primary)',
+      },
+    },
+  },
+  'mica-fluent': {
+    id: 'mica-fluent',
+    surfaceKind: 'glass',
+    nativeSurfaceDepth: 'depth',
+    defaultCardEffect: 'tilt',
+    isMatteNeu: false,
+    isBorderless: false,
+    paletteKind: 'letter-14',
+    blurDefault: '20px',
+    saturateDefault: '145%',
+    capabilities: {
+      blur: true,
+      glass: true,
+      shadow: true,
+      glow: false,
+      texture: false,
+      animation: true,
+      customization: true,
+    },
+    acousticLight: {
+      oscType: 'triangle',
+      pitchScale: 1.04,
+      tapStartFreq: 860,
+      tapEndFreq: 540,
+      tapDur: 0.044,
+      popStartFreq: 620,
+      popEndFreq: 1180,
+      chimeNotes: [1160, 1520, 1940],
+      flipNotes: [520, 790],
+    },
+    acousticDark: {
+      oscType: 'triangle',
+      pitchScale: 0.9,
+      tapStartFreq: 740,
+      tapEndFreq: 460,
+      tapDur: 0.046,
+      popStartFreq: 520,
+      popEndFreq: 980,
+      chimeNotes: [980, 1280, 1640],
+      flipNotes: [460, 690],
+    },
+    footerAccents: {
+      light: {
+        langPillAccent: '#059669',
+        appearancePillAccent: '#7E22CE',
+        wallpaperPillAccent: '#DB2777',
+        aiPillAccent: '#0891B2',
+        rightPillAccent: '#DB2777',
+      },
+      dark: {
+        langPillAccent: '#34D399',
+        appearancePillAccent: '#C084FC',
+        wallpaperPillAccent: '#F472B6',
+        aiPillAccent: '#22D3EE',
+        rightPillAccent: '#F472B6',
+      },
+    },
+  },
+  'porcelain-ceramic': {
+    id: 'porcelain-ceramic',
+    surfaceKind: 'crafted',
+    nativeSurfaceDepth: 'depth',
+    defaultCardEffect: 'shine',
+    isMatteNeu: false,
+    isBorderless: false,
+    paletteKind: 'family-spectrum',
+    blurDefault: '0px',
+    saturateDefault: '100%',
+    capabilities: {
+      blur: false,
+      glass: false,
+      shadow: true,
+      glow: false,
+      texture: true,
+      animation: true,
+      customization: true,
+    },
+    acousticLight: {
+      oscType: 'sine',
+      pitchScale: 1.08,
+      tapStartFreq: 1120,
+      tapEndFreq: 760,
+      tapDur: 0.042,
+      popStartFreq: 740,
+      popEndFreq: 1420,
+      chimeNotes: [1380, 1760, 2180],
+      flipNotes: [620, 930],
+    },
+    acousticDark: {
+      oscType: 'sine',
+      pitchScale: 0.92,
+      tapStartFreq: 960,
+      tapEndFreq: 640,
+      tapDur: 0.046,
+      popStartFreq: 620,
+      popEndFreq: 1180,
+      chimeNotes: [1180, 1520, 1880],
+      flipNotes: [540, 810],
+    },
+    footerAccents: {
+      light: {
+        langPillAccent: '#2F6F62',
+        appearancePillAccent: '#1E5B4F',
+        wallpaperPillAccent: '#C9AD82',
+        aiPillAccent: '#2F6F62',
+        rightPillAccent: '#2F6F62',
+      },
+      dark: {
+        langPillAccent: '#52B79A',
+        appearancePillAccent: '#D4AF6A',
+        wallpaperPillAccent: '#2D8A70',
+        aiPillAccent: '#52B79A',
+        rightPillAccent: '#52B79A',
+      },
+    },
+  },
+  'brushed-metal': {
+    id: 'brushed-metal',
+    surfaceKind: 'crafted',
+    nativeSurfaceDepth: 'depth',
+    defaultCardEffect: 'shine',
+    isMatteNeu: false,
+    isBorderless: false,
+    paletteKind: 'family-spectrum',
+    blurDefault: '0px',
+    saturateDefault: '100%',
+    capabilities: {
+      blur: false,
+      glass: false,
+      shadow: true,
+      glow: false,
+      texture: true,
+      animation: true,
+      customization: true,
+    },
+    acousticLight: {
+      oscType: 'triangle',
+      pitchScale: 1.02,
+      tapStartFreq: 980,
+      tapEndFreq: 620,
+      tapDur: 0.038,
+      popStartFreq: 680,
+      popEndFreq: 1260,
+      chimeNotes: [1260, 1640, 2020],
+      flipNotes: [580, 870],
+    },
+    acousticDark: {
+      oscType: 'triangle',
+      pitchScale: 0.88,
+      tapStartFreq: 840,
+      tapEndFreq: 520,
+      tapDur: 0.042,
+      popStartFreq: 560,
+      popEndFreq: 1080,
+      chimeNotes: [1080, 1400, 1740],
+      flipNotes: [500, 750],
+    },
+    footerAccents: {
+      light: {
+        langPillAccent: '#3B526B',
+        appearancePillAccent: '#5C6B7D',
+        wallpaperPillAccent: '#B89E78',
+        aiPillAccent: '#3B526B',
+        rightPillAccent: '#3B526B',
+      },
+      dark: {
+        langPillAccent: '#93B4D8',
+        appearancePillAccent: '#C5CED9',
+        wallpaperPillAccent: '#6884A3',
+        aiPillAccent: '#93B4D8',
+        rightPillAccent: '#93B4D8',
+      },
+    },
+  },
+  'velvet-fabric': {
+    id: 'velvet-fabric',
+    surfaceKind: 'crafted',
+    nativeSurfaceDepth: 'depth',
+    defaultCardEffect: 'float',
+    isMatteNeu: false,
+    isBorderless: false,
+    paletteKind: 'family-spectrum',
+    blurDefault: '0px',
+    saturateDefault: '100%',
+    capabilities: {
+      blur: false,
+      glass: false,
+      shadow: true,
+      glow: false,
+      texture: true,
+      animation: true,
+      customization: true,
+    },
+    acousticLight: {
+      oscType: 'sine',
+      pitchScale: 0.86,
+      tapStartFreq: 520,
+      tapEndFreq: 310,
+      tapDur: 0.052,
+      popStartFreq: 420,
+      popEndFreq: 780,
+      chimeNotes: [720, 940, 1180],
+      flipNotes: [390, 585],
+    },
+    acousticDark: {
+      oscType: 'sine',
+      pitchScale: 0.74,
+      tapStartFreq: 440,
+      tapEndFreq: 250,
+      tapDur: 0.058,
+      popStartFreq: 360,
+      popEndFreq: 680,
+      chimeNotes: [620, 810, 1020],
+      flipNotes: [340, 510],
+    },
+    footerAccents: {
+      light: {
+        langPillAccent: '#9E3B68',
+        appearancePillAccent: '#7D5BA6',
+        wallpaperPillAccent: '#A67C62',
+        aiPillAccent: '#9E3B68',
+        rightPillAccent: '#9E3B68',
+      },
+      dark: {
+        langPillAccent: '#E68AAE',
+        appearancePillAccent: '#9D72E8',
+        wallpaperPillAccent: '#38B28B',
+        aiPillAccent: '#E68AAE',
+        rightPillAccent: '#E68AAE',
+      },
+    },
+  },
+  'marble-stone': {
+    id: 'marble-stone',
+    surfaceKind: 'crafted',
+    nativeSurfaceDepth: 'depth',
+    defaultCardEffect: 'float',
+    isMatteNeu: false,
+    isBorderless: false,
+    paletteKind: 'family-spectrum',
+    blurDefault: '0px',
+    saturateDefault: '100%',
+    capabilities: {
+      blur: false,
+      glass: false,
+      shadow: true,
+      glow: false,
+      texture: true,
+      animation: true,
+      customization: true,
+    },
+    acousticLight: {
+      oscType: 'triangle',
+      pitchScale: 0.96,
+      tapStartFreq: 760,
+      tapEndFreq: 480,
+      tapDur: 0.044,
+      popStartFreq: 560,
+      popEndFreq: 1020,
+      chimeNotes: [980, 1280, 1600],
+      flipNotes: [480, 720],
+    },
+    acousticDark: {
+      oscType: 'triangle',
+      pitchScale: 0.82,
+      tapStartFreq: 640,
+      tapEndFreq: 390,
+      tapDur: 0.048,
+      popStartFreq: 480,
+      popEndFreq: 880,
+      chimeNotes: [840, 1100, 1380],
+      flipNotes: [410, 615],
+    },
+    footerAccents: {
+      light: {
+        langPillAccent: '#9A6B2F',
+        appearancePillAccent: '#6E6A63',
+        wallpaperPillAccent: '#C5A880',
+        aiPillAccent: '#9A6B2F',
+        rightPillAccent: '#9A6B2F',
+      },
+      dark: {
+        langPillAccent: '#D6AE66',
+        appearancePillAccent: '#9EA8B6',
+        wallpaperPillAccent: '#F0C987',
+        aiPillAccent: '#D6AE66',
+        rightPillAccent: '#D6AE66',
+      },
+    },
+  },
+});
+
+export function getThemeEffectDefinition(effectId?: ThemeEffectId | ActiveThemeFamilyId): ThemeEffectDefinition {
+  if (effectId && effectId in THEME_EFFECT_DEFINITIONS) {
+    return THEME_EFFECT_DEFINITIONS[effectId as ThemeEffectId];
+  }
+  return THEME_EFFECT_DEFINITIONS['liquid-glass'];
+}
+
+export function getThemeAcousticPreset(
+  effectId: ThemeEffectId | ActiveThemeFamilyId | undefined,
+  isDark: boolean,
+  isColorVariant = false
+): ThemeAcousticPreset {
+  const def = getThemeEffectDefinition(effectId);
+  if (isColorVariant && def.id === 'flat-soft-ui') {
+    return {
+      oscType: 'sine',
+      pitchScale: 1.0,
+      tapStartFreq: 760,
+      tapEndFreq: 520,
+      tapDur: 0.036,
+      popStartFreq: 560,
+      popEndFreq: 1060,
+      chimeNotes: [1040, 1360, 1720],
+      flipNotes: [510, 760],
+    };
+  }
+  return isDark ? def.acousticDark : def.acousticLight;
+}
+
+export function getThemeFooterAccents(
+  effectOrFamilyId: ThemeEffectId | ActiveThemeFamilyId | undefined,
+  isDark: boolean,
+  paletteKind?: ThemePaletteKind
+): ThemeFooterAccentSet {
+  const def = getThemeEffectDefinition(effectOrFamilyId);
+  const scheme = isDark ? 'dark' : 'light';
+  const base = def.footerAccents[scheme];
+  if (
+    paletteKind === 'letter-14' &&
+    def.id !== 'cowhide-leather' &&
+    def.id !== 'walnut-wood' &&
+    def.id !== 'deep-ocean' &&
+    def.id !== 'porcelain-ceramic' &&
+    def.id !== 'brushed-metal' &&
+    def.id !== 'velvet-fabric' &&
+    def.id !== 'marble-stone'
+  ) {
+    return {
+      ...base,
+      langPillAccent: isDark ? '#34D399' : '#059669',
+      appearancePillAccent: isDark ? '#C084FC' : '#7E22CE',
+      wallpaperPillAccent: isDark ? '#F472B6' : '#DB2777',
+      aiPillAccent: isDark ? '#22D3EE' : '#0891B2',
+    };
+  }
+  return base;
+}
+
+export function buildBaselineRuntimeTokens(
+  effectId: ThemeEffectId,
+  isDark: boolean,
+  primaryHex: string,
+  surfaceHex: string
+): ThemeRuntimeTokens {
+  const def = getThemeEffectDefinition(effectId);
+  const isGlass = def.surfaceKind === 'glass';
+  const palette = buildThemeColorPalette(effectId, isDark, isDark ? 'dark' : 'light', {
+    primaryHex,
+    surfaceHex,
+  });
+  return {
+    appearance: isDark ? 'dark' : 'light',
+    colors: {
+      primary: palette.brand.primary,
+      accent: palette.brand.accent,
+      bg: palette.background.pageBg,
+      bgSoft: palette.background.pageBgSecondary,
+      surface: isGlass
+        ? isDark
+          ? 'rgba(20, 28, 46, 0.78)'
+          : 'rgba(255, 255, 255, 0.78)'
+        : palette.surface.surface,
+      surfaceHover: isGlass
+        ? isDark
+          ? 'rgba(28, 38, 62, 0.86)'
+          : 'rgba(255, 255, 255, 0.90)'
+        : palette.surface.surfaceElevated,
+      surfaceSubcard: isGlass
+        ? isDark
+          ? 'rgba(24, 34, 56, 0.72)'
+          : 'rgba(255, 255, 255, 0.72)'
+        : palette.surface.surfaceTertiary,
+      surfaceChrome: isGlass
+        ? isDark
+          ? 'rgba(16, 24, 42, 0.82)'
+          : 'rgba(255, 255, 255, 0.82)'
+        : palette.surface.surfaceSecondary,
+      heading: palette.text.textHeading,
+      text: palette.text.textPrimary,
+      textSecondary: palette.text.textSecondary,
+      textMuted: palette.text.textMuted,
+      border: palette.border.border,
+      borderSubcard: palette.border.borderSubtle,
+      focusRing: palette.interactive.focusRing,
+      buttonGradient: palette.interactive.buttonPrimary,
+      buttonText: palette.brand.primaryContrast,
+    },
+    material: {
+      effectId,
+      surfaceKind: def.surfaceKind,
+      blur: def.blurDefault,
+      saturate: def.saturateDefault,
+      cardShadow: isDark
+        ? '0 18px 40px -12px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18)'
+        : '0 16px 36px -10px rgba(15, 23, 42, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.88)',
+      subcardShadow: isDark
+        ? '0 8px 20px -6px rgba(2, 6, 23, 0.45)'
+        : '0 8px 20px -6px rgba(15, 23, 42, 0.08)',
+    },
+    shape: {
+      radiusDefault: 14,
+    },
+    motion: {
+      transitionDuration: '280ms',
+    },
+    typography: {
+      fontMain: 'Play',
+      fontQuote: 'Dancing Script',
+    },
+  };
+}
+
+function buildWeatherIconPaletteForEffect(
+  effectId: ThemeEffectId,
+  isDark: boolean,
+  mechanism: ThemeMechanismMode
+): ThemeWeatherIconPalette {
+  switch (effectId) {
+    case 'cowhide-leather':
+      return {
+        sunCoreStops: ['#FFFBEB', '#FCD34D', '#D97706', '#92400E'],
+        sunCoronaStop: isDark ? '#F59E0B' : '#D97706',
+        sunStroke: '#FDE68A',
+        cloudWarmStops: ['#FFFBF0', '#FDE68A', '#D9A05B'],
+        cloudCoolStops: ['#FFF8EC', '#F5DEB3', '#C69C6D'],
+        boltStops: ['#FEF3C7', '#F59E0B', '#B45309'],
+        boltStroke: '#FDE68A',
+        rainDrops: ['#FDE68A', '#F59E0B', '#D97706'],
+        ambientGlow: isDark ? 'rgba(229, 184, 126, 0.36)' : 'rgba(154, 75, 22, 0.24)',
+        pedestalBg: isDark
+          ? 'linear-gradient(145deg, rgba(139, 90, 43, 0.92) 0%, rgba(82, 46, 16, 0.96) 100%)'
+          : 'linear-gradient(145deg, rgba(255, 250, 240, 0.96) 0%, rgba(242, 226, 198, 0.94) 100%)',
+        pedestalBorder: isDark
+          ? '1.5px dashed rgba(245, 222, 179, 0.58)'
+          : '1.5px dashed rgba(154, 75, 22, 0.42)',
+        pedestalShadow: isDark
+          ? '0 8px 16px -4px rgba(15, 7, 2, 0.65), 0 3px 6px rgba(0,0,0,0.45), inset 0 1.5px 2px rgba(255, 248, 220, 0.38)'
+          : '0 7px 14px -4px rgba(120, 53, 15, 0.24), 0 2px 5px rgba(120, 53, 15, 0.14), inset 0 1.5px 2px rgba(255, 255, 255, 0.92)',
+        glyphShadow: 'drop-shadow(0 5px 8px rgba(61, 33, 11, 0.42))',
+      };
+
+    case 'walnut-wood':
+      return {
+        sunCoreStops: ['#FFFBEB', '#FDE68A', '#D97706', '#78350F'],
+        sunCoronaStop: '#F5C478',
+        sunStroke: '#F5C478',
+        cloudWarmStops: ['#FFFBF4', '#F5E9D6', '#D4A574'],
+        cloudCoolStops: ['#FFFBF4', '#EFE1CC', '#C19A6B'],
+        boltStops: ['#FEF9C3', '#F5C478', '#B45309'],
+        boltStroke: '#FDE68A',
+        rainDrops: ['#FDE68A', '#F5C478', '#B45309'],
+        ambientGlow: isDark ? 'rgba(245, 196, 120, 0.34)' : 'rgba(146, 64, 14, 0.22)',
+        pedestalBg: isDark
+          ? 'linear-gradient(145deg, #4E2F1B 0%, #24140B 100%)'
+          : 'linear-gradient(145deg, #FFFBF4 0%, #EADBC6 100%)',
+        pedestalBorder: isDark
+          ? '1.5px solid rgba(245, 196, 120, 0.55)'
+          : '1.5px solid rgba(146, 64, 14, 0.35)',
+        pedestalShadow: isDark
+          ? '0 8px 16px -4px rgba(0, 0, 0, 0.72), 0 3px 6px rgba(0,0,0,0.5), inset 0 1.5px 2px rgba(245, 196, 120, 0.35)'
+          : '0 7px 14px -4px rgba(120, 53, 15, 0.22), 0 2px 5px rgba(120, 53, 15, 0.12), inset 0 1.5px 2px rgba(255, 255, 255, 0.95)',
+        glyphShadow: 'drop-shadow(0 5px 8px rgba(27, 16, 9, 0.45))',
+      };
+
+    case 'deep-ocean':
+      return {
+        sunCoreStops: ['#ECFEFF', '#FDE047', '#06B6D4', '#0284C7'],
+        sunCoronaStop: '#38BDF8',
+        sunStroke: '#BAE6FD',
+        cloudWarmStops: ['#FFFFFF', '#E0F2FE', '#7DD3FC'],
+        cloudCoolStops: ['#F0F9FF', '#BAE6FD', '#38BDF8'],
+        boltStops: ['#E0F2FE', '#38BDF8', '#0284C7'],
+        boltStroke: '#BAE6FD',
+        rainDrops: ['#A5F3FC', '#38BDF8', '#0284C7'],
+        ambientGlow: isDark ? 'rgba(56, 189, 248, 0.42)' : 'rgba(25, 81, 252, 0.28)',
+        pedestalBg: isDark
+          ? 'linear-gradient(145deg, rgba(14, 42, 82, 0.92) 0%, rgba(7, 20, 48, 0.96) 100%)'
+          : 'linear-gradient(145deg, rgba(224, 242, 254, 0.96) 0%, rgba(186, 230, 253, 0.88) 100%)',
+        pedestalBorder: isDark
+          ? '1px solid rgba(56, 189, 248, 0.48)'
+          : '1px solid rgba(25, 81, 252, 0.34)',
+        pedestalShadow: isDark
+          ? '0 8px 18px -4px rgba(2, 132, 199, 0.45), 0 0 12px rgba(56, 189, 248, 0.22), inset 0 1.5px 2px rgba(186, 230, 253, 0.38)'
+          : '0 7px 14px -4px rgba(25, 81, 252, 0.24), 0 2px 6px rgba(14, 165, 233, 0.16), inset 0 1.5px 2px rgba(255, 255, 255, 0.95)',
+        glyphShadow: 'drop-shadow(0 5px 9px rgba(3, 105, 161, 0.4))',
+      };
+
+    case 'neumorphism-soft-ui':
+      return {
+        sunCoreStops: ['#FEF9C3', '#FACC15', '#F59E0B', '#EA580C'],
+        sunCoronaStop: isDark ? '#818CF8' : '#6366F1',
+        sunStroke: isDark ? '#C7D2FE' : '#FDE68A',
+        cloudWarmStops: isDark ? ['#F8FAFC', '#CBD5E1', '#94A3B8'] : ['#FFFFFF', '#E2E8F0', '#CBD5E1'],
+        cloudCoolStops: isDark ? ['#E2E8F0', '#94A3B8', '#64748B'] : ['#FFFFFF', '#DCE4F0', '#B6C4D8'],
+        boltStops: ['#FEF08A', '#F59E0B', '#D97706'],
+        boltStroke: '#FEF9C3',
+        rainDrops: ['#93C5FD', '#6366F1', '#4F46E5'],
+        ambientGlow: isDark ? 'rgba(129, 140, 248, 0.3)' : 'rgba(79, 70, 229, 0.22)',
+        pedestalBg: isDark ? '#202633' : '#E0E5EC',
+        pedestalBorder: 'none',
+        pedestalShadow: isDark
+          ? '-4px -4px 8px rgba(46, 55, 74, 0.72), 4px 4px 8px rgba(12, 15, 22, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.08)'
+          : '-4px -4px 8px rgba(255, 255, 255, 0.92), 4px 4px 8px rgba(163, 177, 198, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.65)',
+        glyphShadow: isDark
+          ? 'drop-shadow(0 4px 7px rgba(8, 11, 18, 0.68))'
+          : 'drop-shadow(0 4px 6px rgba(100, 116, 139, 0.36))',
+      };
+
+    case 'flat-soft-ui': {
+      const isColor = mechanism === 'color';
+      const dark = isDark || isColor;
+      return {
+        sunCoreStops: ['#FFF9C4', '#FDE047', '#F97316', '#EA580C'],
+        sunCoronaStop: isColor ? '#A855F7' : '#F59E0B',
+        sunStroke: isColor ? '#E9D5FF' : '#FDE047',
+        cloudWarmStops: ['#FFFFFF', '#F1F5F9', '#CBD5E1'],
+        cloudCoolStops: ['#F8FAFC', '#E2E8F0', '#94A3B8'],
+        boltStops: ['#FEF08A', '#FB923C', '#EC4899'],
+        boltStroke: '#FFFFFF',
+        rainDrops: isColor ? ['#38BDF8', '#8B5CF6', '#EC4899'] : ['#7DD3FC', '#38BDF8', '#0284C7'],
+        ambientGlow: isColor
+          ? 'rgba(139, 92, 246, 0.36)'
+          : dark
+            ? 'rgba(56, 189, 248, 0.28)'
+            : 'rgba(79, 70, 229, 0.2)',
+        pedestalBg: isColor
+          ? 'linear-gradient(135deg, rgba(109, 40, 217, 0.92) 0%, rgba(14, 165, 233, 0.88) 100%)'
+          : dark
+            ? 'linear-gradient(145deg, #2B3648 0%, #1E293B 100%)'
+            : 'linear-gradient(145deg, #FFFFFF 0%, #EEF2F7 100%)',
+        pedestalBorder: isColor
+          ? '1.5px solid rgba(255, 255, 255, 0.36)'
+          : dark
+            ? '1px solid rgba(148, 163, 184, 0.24)'
+            : '1px solid rgba(148, 163, 184, 0.3)',
+        pedestalShadow: isColor
+          ? '0 7px 14px -4px rgba(109, 40, 217, 0.45), 0 2px 5px rgba(14, 165, 233, 0.25), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.42)'
+          : dark
+            ? '0 6px 12px -3px rgba(2, 6, 23, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.14)'
+            : '0 6px 12px -3px rgba(15, 23, 42, 0.14), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95)',
+        glyphShadow: dark
+          ? 'drop-shadow(0 4px 7px rgba(2, 6, 23, 0.5))'
+          : 'drop-shadow(0 4px 6px rgba(15, 23, 42, 0.22))',
+      };
+    }
+
+    case 'soft-elevated-ui':
+      return {
+        sunCoreStops: ['#FFF9C4', '#FDE047', '#F97316', '#EA580C'],
+        sunCoronaStop: '#F59E0B',
+        sunStroke: '#FDE047',
+        cloudWarmStops: ['#FFFFFF', '#F1F5F9', '#CBD5E1'],
+        cloudCoolStops: ['#F8FAFC', '#E2E8F0', '#94A3B8'],
+        boltStops: ['#FEF08A', '#FB923C', '#EC4899'],
+        boltStroke: '#FFFFFF',
+        rainDrops: ['#7DD3FC', '#38BDF8', '#0284C7'],
+        ambientGlow: isDark ? 'rgba(99, 102, 241, 0.34)' : 'rgba(79, 70, 229, 0.24)',
+        pedestalBg: isDark
+          ? 'linear-gradient(145deg, rgba(30, 41, 59, 0.80) 0%, rgba(19, 27, 42, 0.72) 100%)'
+          : 'linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(241, 245, 249, 0.72) 100%)',
+        pedestalBorder: isDark
+          ? '1px solid rgba(148, 163, 184, 0.28)'
+          : '1px solid rgba(255, 255, 255, 0.88)',
+        pedestalShadow: isDark
+          ? '0 10px 24px -6px rgba(2, 6, 23, 0.62), inset 0 1.5px 0 rgba(255, 255, 255, 0.16)'
+          : '0 10px 24px -6px rgba(15, 23, 42, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.96)',
+        glyphShadow: isDark
+          ? 'drop-shadow(0 4px 8px rgba(2, 6, 23, 0.56))'
+          : 'drop-shadow(0 4px 7px rgba(15, 23, 42, 0.22))',
+      };
+
+    case 'mica-fluent':
+      return {
+        sunCoreStops: ['#FFF59D', '#FACC15', '#FB7185', '#DB2777'],
+        sunCoronaStop: isDark ? '#F472B6' : '#EC4899',
+        sunStroke: '#FBCFE8',
+        cloudWarmStops: ['#FFFFFF', '#FDF2F8', '#E2E8F0'],
+        cloudCoolStops: ['#F8FAFC', '#E0F2FE', '#CBD5E1'],
+        boltStops: ['#FEF08A', '#F472B6', '#DB2777'],
+        boltStroke: '#FCE7F3',
+        rainDrops: ['#93C5FD', '#38BDF8', '#EC4899'],
+        ambientGlow: isDark ? 'rgba(244, 114, 182, 0.34)' : 'rgba(219, 39, 119, 0.22)',
+        pedestalBg: isDark
+          ? 'linear-gradient(145deg, rgba(44, 52, 72, 0.88) 0%, rgba(26, 31, 46, 0.92) 100%)'
+          : 'linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 245, 249, 0.82) 100%)',
+        pedestalBorder: isDark
+          ? '1px solid rgba(255, 255, 255, 0.18)'
+          : '1px solid rgba(255, 255, 255, 0.85)',
+        pedestalShadow: isDark
+          ? '0 7px 15px -4px rgba(0, 0, 0, 0.52), 0 0 10px rgba(244, 114, 182, 0.18), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.22)'
+          : '0 7px 14px -4px rgba(15, 23, 42, 0.14), 0 0 8px rgba(219, 39, 119, 0.12), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95)',
+        glyphShadow: isDark
+          ? 'drop-shadow(0 5px 8px rgba(15, 23, 42, 0.5))'
+          : 'drop-shadow(0 4px 7px rgba(15, 23, 42, 0.22))',
+      };
+
+    case 'porcelain-ceramic':
+      return {
+        sunCoreStops: ['#FFFDF7', '#FDE68A', '#D4AF6A', '#2F6F62'],
+        sunCoronaStop: isDark ? '#52B79A' : '#2F6F62',
+        sunStroke: isDark ? '#D4AF6A' : '#FDE68A',
+        cloudWarmStops: isDark ? ['#ECF7F4', '#A7DBD0', '#52B79A'] : ['#FFFFFF', '#F3F8F6', '#B9D8CF'],
+        cloudCoolStops: isDark ? ['#DFF2ED', '#79C7B2', '#2D8A70'] : ['#FCFBF7', '#E2EFEA', '#8AB7AA'],
+        boltStops: ['#FEF9C3', '#D4AF6A', '#9A7432'],
+        boltStroke: '#FFFDF7',
+        rainDrops: isDark ? ['#86E3CE', '#52B79A', '#2D8A70'] : ['#52B79A', '#2F6F62', '#1E5B4F'],
+        ambientGlow: isDark ? 'rgba(82, 183, 154, 0.34)' : 'rgba(47, 111, 98, 0.22)',
+        pedestalBg: isDark
+          ? 'linear-gradient(145deg, #1E322F 0%, #142220 100%)'
+          : 'linear-gradient(145deg, #FFFFFF 0%, #F4EFE6 100%)',
+        pedestalBorder: isDark
+          ? '1px solid rgba(82, 183, 154, 0.42)'
+          : '1px solid rgba(47, 111, 98, 0.28)',
+        pedestalShadow: isDark
+          ? '0 8px 16px -4px rgba(5, 11, 10, 0.68), inset 0 1.5px 2px rgba(212, 175, 106, 0.28)'
+          : '0 7px 14px -4px rgba(47, 111, 98, 0.16), inset 0 1.5px 2px rgba(255, 255, 255, 0.96)',
+        glyphShadow: isDark
+          ? 'drop-shadow(0 5px 8px rgba(5, 11, 10, 0.56))'
+          : 'drop-shadow(0 4px 7px rgba(47, 111, 98, 0.24))',
+      };
+
+    case 'brushed-metal':
+      return {
+        sunCoreStops: ['#F8FAFC', '#FDE047', '#C8B89A', '#3B526B'],
+        sunCoronaStop: isDark ? '#93B4D8' : '#3B526B',
+        sunStroke: isDark ? '#C5CED9' : '#D5DEE8',
+        cloudWarmStops: isDark ? ['#F1F5F9', '#C5CED9', '#6884A3'] : ['#FFFFFF', '#ECEFF3', '#8B99A8'],
+        cloudCoolStops: isDark ? ['#E2E8F0', '#93B4D8', '#4E637A'] : ['#F5F7FA', '#D5DEE8', '#5C6B7D'],
+        boltStops: ['#FEF08A', '#C8B89A', '#3B526B'],
+        boltStroke: '#F8FAFC',
+        rainDrops: isDark ? ['#C5CED9', '#93B4D8', '#6884A3'] : ['#8B99A8', '#5C6B7D', '#3B526B'],
+        ambientGlow: isDark ? 'rgba(147, 180, 216, 0.36)' : 'rgba(59, 82, 107, 0.24)',
+        pedestalBg: isDark
+          ? 'linear-gradient(135deg, #28303C 0%, #1C2129 100%)'
+          : 'linear-gradient(135deg, #F5F7FA 0%, #DCE3EC 100%)',
+        pedestalBorder: isDark
+          ? '1px solid rgba(147, 180, 216, 0.38)'
+          : '1px solid rgba(92, 107, 125, 0.34)',
+        pedestalShadow: isDark
+          ? '0 8px 16px -4px rgba(9, 12, 16, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.22)'
+          : '0 7px 14px -4px rgba(30, 41, 59, 0.18), inset 0 1.5px 1px rgba(255, 255, 255, 0.95)',
+        glyphShadow: isDark
+          ? 'drop-shadow(0 5px 8px rgba(9, 12, 16, 0.6))'
+          : 'drop-shadow(0 4px 7px rgba(30, 41, 59, 0.26))',
+      };
+
+    case 'velvet-fabric':
+      return {
+        sunCoreStops: ['#FFFBEB', '#FDE68A', '#E68AAE', '#9E3B68'],
+        sunCoronaStop: isDark ? '#E68AAE' : '#9E3B68',
+        sunStroke: '#FDE68A',
+        cloudWarmStops: isDark ? ['#FDF2F6', '#E68AAE', '#9D72E8'] : ['#FFFFFF', '#F9F2EE', '#C78DA7'],
+        cloudCoolStops: isDark ? ['#FCE7F3', '#C4A1F5', '#38B28B'] : ['#FAF4F6', '#E8D5E8', '#7D5BA6'],
+        boltStops: ['#FEF3C7', '#E5B869', '#9E3B68'],
+        boltStroke: '#FFFBEB',
+        rainDrops: isDark ? ['#E68AAE', '#38B28B', '#9D72E8'] : ['#C46890', '#9E3B68', '#7D5BA6'],
+        ambientGlow: isDark ? 'rgba(230, 138, 174, 0.35)' : 'rgba(158, 59, 104, 0.24)',
+        pedestalBg: isDark
+          ? 'linear-gradient(145deg, #2D182A 0%, #1F111E 100%)'
+          : 'linear-gradient(145deg, #FFF9FB 0%, #F2E4DE 100%)',
+        pedestalBorder: isDark
+          ? '1px solid rgba(230, 138, 174, 0.42)'
+          : '1px solid rgba(158, 59, 104, 0.30)',
+        pedestalShadow: isDark
+          ? '0 8px 16px -4px rgba(12, 6, 15, 0.72), inset 0 1px 2px rgba(230, 138, 174, 0.25)'
+          : '0 7px 14px -4px rgba(158, 59, 104, 0.18), inset 0 1.5px 2px rgba(255, 255, 255, 0.94)',
+        glyphShadow: isDark
+          ? 'drop-shadow(0 5px 8px rgba(12, 6, 15, 0.58))'
+          : 'drop-shadow(0 4px 7px rgba(158, 59, 104, 0.25))',
+      };
+
+    case 'marble-stone':
+      return {
+        sunCoreStops: ['#FFFDF9', '#FDE68A', '#D6AE66', '#9A6B2F'],
+        sunCoronaStop: isDark ? '#D6AE66' : '#9A6B2F',
+        sunStroke: '#FDE68A',
+        cloudWarmStops: isDark ? ['#FAF9F6', '#E5D5B5', '#B6914E'] : ['#FFFFFF', '#F5EFE4', '#C5A880'],
+        cloudCoolStops: isDark ? ['#F3F4F6', '#C7CDD6', '#9EA8B6'] : ['#F8F6F2', '#E5E1D8', '#6E6A63'],
+        boltStops: ['#FEF9C3', '#D6AE66', '#9A6B2F'],
+        boltStroke: '#FFFDF9',
+        rainDrops: isDark ? ['#FDE68A', '#D6AE66', '#9EA8B6'] : ['#C5A880', '#9A6B2F', '#6E6A63'],
+        ambientGlow: isDark ? 'rgba(214, 174, 102, 0.36)' : 'rgba(154, 107, 47, 0.22)',
+        pedestalBg: isDark
+          ? 'linear-gradient(145deg, #282E38 0%, #1B1E24 100%)'
+          : 'linear-gradient(145deg, #FFFFFF 0%, #F1EDE4 100%)',
+        pedestalBorder: isDark
+          ? '1px solid rgba(214, 174, 102, 0.44)'
+          : '1px solid rgba(154, 107, 47, 0.32)',
+        pedestalShadow: isDark
+          ? '0 8px 16px -4px rgba(8, 10, 14, 0.72), inset 0 1px 2px rgba(214, 174, 102, 0.28)'
+          : '0 7px 14px -4px rgba(154, 107, 47, 0.16), inset 0 1.5px 2px rgba(255, 255, 255, 0.96)',
+        glyphShadow: isDark
+          ? 'drop-shadow(0 5px 8px rgba(8, 10, 14, 0.56))'
+          : 'drop-shadow(0 4px 7px rgba(154, 107, 47, 0.24))',
+      };
+
+    case 'liquid-glass':
+    default:
+      return {
+        sunCoreStops: ['#FFF59D', '#FFCA28', '#FB8C00', '#EF6C00'],
+        sunCoronaStop: isDark ? '#38BDF8' : '#FFB300',
+        sunStroke: '#FFE082',
+        cloudWarmStops: ['#FFFFFF', '#F0F9FF', '#BAE6FD'],
+        cloudCoolStops: ['#FFFFFF', '#F1F5F9', '#CBD5E1'],
+        boltStops: ['#FFEE58', '#FFB300', '#FB8C00'],
+        boltStroke: '#FFF59D',
+        rainDrops: ['#93C5FD', '#38BDF8', '#0284C7'],
+        ambientGlow: isDark ? 'rgba(56, 189, 248, 0.42)' : 'rgba(59, 130, 246, 0.28)',
+        pedestalBg: isDark
+          ? 'linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, rgba(56, 189, 248, 0.12) 55%, rgba(15, 23, 42, 0.46) 100%)'
+          : 'linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(224, 242, 254, 0.65) 60%, rgba(255, 255, 255, 0.78) 100%)',
+        pedestalBorder: isDark
+          ? '1px solid rgba(255, 255, 255, 0.34)'
+          : '1px solid rgba(255, 255, 255, 0.92)',
+        pedestalShadow: isDark
+          ? '0 8px 18px -4px rgba(2, 6, 23, 0.56), 0 0 12px rgba(56, 189, 248, 0.25), inset 0 2px 3px rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(15, 23, 42, 0.35)'
+          : '0 8px 16px -4px rgba(37, 99, 235, 0.2), 0 3px 6px rgba(15, 23, 42, 0.08), inset 0 2px 3px rgba(255, 255, 255, 0.98), inset 0 -2px 4px rgba(148, 163, 184, 0.25)',
+        glyphShadow: isDark
+          ? 'drop-shadow(0 5px 9px rgba(2, 6, 23, 0.55))'
+          : 'drop-shadow(0 5px 8px rgba(15, 23, 42, 0.24))',
+      };
+  }
+}
+
+/**
+ * Xây dựng bộ cấu hình chuẩn riêng biệt cho từng giao diện (23 themes / 11 families):
+ * 1. `buttons`: Nút CTA chính, nút phụ, nút viên thuốc (pill), nút tròn icon.
+ * 2. `weatherCard`: Thẻ thời tiết ở Footer (`#weather-widget-card`) & bảng màu 3D SVG Icon.
+ * 3. `circleStage`: Các đối tượng ở trang ngay vòng tròn (4 thẻ nổi Parallax, viên thuốc từ tính
+ *    "Nghe giới thiệu", huy hiệu tiêu đề, và 5 nút tròn liên kết nhanh).
+ */
+export function buildThemeComponentPresets(
+  effectId: ThemeEffectId,
+  isDark: boolean,
+  mechanism: ThemeMechanismMode,
+  tokens: ThemeRuntimeTokens
+): ThemeComponentPresetsConfig {
+  const def = getThemeEffectDefinition(effectId);
+  const isGlass = def.surfaceKind === 'glass';
+  const iconPalette = buildWeatherIconPaletteForEffect(effectId, isDark, mechanism);
+
+  // 1. Buttons Configuration per Theme Family & Mode
+  let buttons: ThemeButtonsConfig = {
+    primaryBg: tokens.colors.buttonGradient,
+    primaryText: tokens.colors.buttonText,
+    primaryBorder: tokens.colors.border,
+    primaryShadow: tokens.material.subcardShadow,
+    primaryHoverShadow: tokens.material.cardShadow,
+    secondaryBg: tokens.colors.surfaceSubcard,
+    secondaryText: tokens.colors.text,
+    secondaryBorder: tokens.colors.borderSubcard,
+    secondaryShadow: tokens.material.subcardShadow,
+    pillBg: tokens.colors.surfaceSubcard,
+    pillText: tokens.colors.text,
+    pillBorder: tokens.colors.borderSubcard,
+    pillShadow: tokens.material.subcardShadow,
+    iconBtnBg: tokens.colors.surfaceSubcard,
+    iconBtnText: tokens.colors.primary,
+    iconBtnBorder: tokens.colors.borderSubcard,
+    iconBtnShadow: tokens.material.subcardShadow,
+  };
+
+  // 2. Circle Stage Configuration per Theme Family & Mode
+  let socialIconVariants = {
+    emailBg: 'linear-gradient(135deg, #F43F5E 0%, #E11D48 100%)',
+    phoneBg: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+    linkedinBg: 'linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%)',
+    websiteBg: 'linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%)',
+    pdfBg: 'linear-gradient(135deg, #F59E0B 0%, #EA580C 100%)',
+    borderColor: isDark ? 'rgba(255, 255, 255, 0.28)' : 'rgba(255, 255, 255, 0.65)',
+    glowShadow: isDark ? '0 6px 16px rgba(2, 6, 23, 0.55)' : '0 6px 16px rgba(79, 70, 229, 0.24)',
+    iconColor: '#FFFFFF',
+  };
+
+  let sparklineStroke = tokens.colors.primary;
+  let starColor = '#F59E0B';
+  let kpiBadgeBg = '#10B981';
+  let kpiBadgeText = '#FFFFFF';
+  let magneticCursorColor = isDark ? 'rgba(56, 189, 248, 0.92)' : 'rgba(79, 70, 229, 0.88)';
+  let magneticCursorGlow = isDark
+    ? '0 0 10px rgba(56, 189, 248, 0.85)'
+    : '0 0 10px rgba(79, 70, 229, 0.75)';
+
+  switch (effectId) {
+    case 'cowhide-leather': {
+      const saddleBg = isDark
+        ? 'linear-gradient(135deg, #8B5A2B 0%, #522E10 100%)'
+        : 'linear-gradient(135deg, #B45309 0%, #7C2D12 100%)';
+      const saddleBorder = isDark ? 'rgba(245, 222, 179, 0.58)' : 'rgba(154, 75, 22, 0.48)';
+      const saddleShadow = isDark
+        ? '0 6px 16px rgba(0, 0, 0, 0.52), inset 0 1px 1px rgba(255, 248, 220, 0.28)'
+        : '0 6px 14px rgba(120, 53, 15, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.85)';
+      buttons = {
+        ...buttons,
+        primaryBg: saddleBg,
+        primaryText: '#FFF8DC',
+        primaryBorder: saddleBorder,
+        primaryShadow: saddleShadow,
+        secondaryBg: isDark ? 'rgba(61, 33, 11, 0.94)' : '#FDF8EE',
+        secondaryText: isDark ? '#FFF8DC' : '#5C3A1D',
+        secondaryBorder: saddleBorder,
+      };
+      socialIconVariants = {
+        emailBg: saddleBg,
+        phoneBg: saddleBg,
+        linkedinBg: saddleBg,
+        websiteBg: saddleBg,
+        pdfBg: saddleBg,
+        borderColor: saddleBorder,
+        glowShadow: saddleShadow,
+        iconColor: '#FFF8DC',
+      };
+      sparklineStroke = isDark ? '#F5DEB3' : '#B45309';
+      starColor = isDark ? '#FDE68A' : '#D97706';
+      kpiBadgeBg = isDark ? '#D97706' : '#B45309';
+      magneticCursorColor = isDark ? 'rgba(245, 222, 179, 0.92)' : 'rgba(180, 83, 9, 0.9)';
+      magneticCursorGlow = isDark
+        ? '0 0 10px rgba(245, 222, 179, 0.75)'
+        : '0 0 10px rgba(180, 83, 9, 0.65)';
+      break;
+    }
+
+    case 'walnut-wood': {
+      const woodBg = isDark
+        ? 'linear-gradient(135deg, #F5C478 0%, #D97706 100%)'
+        : 'linear-gradient(135deg, #9A5B25 0%, #6B3B16 100%)';
+      const woodIconBg = isDark
+        ? 'linear-gradient(135deg, #4E2F1B 0%, #24140B 100%)'
+        : 'linear-gradient(135deg, #9A5B25 0%, #6B3B16 100%)';
+      const woodBorder = isDark ? 'rgba(245, 196, 120, 0.55)' : 'rgba(154, 91, 37, 0.45)';
+      const woodShadow = isDark
+        ? '0 6px 16px rgba(10, 5, 2, 0.62), inset 0 1px 0 rgba(245, 196, 120, 0.32)'
+        : '0 6px 14px rgba(78, 47, 27, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.88)';
+      buttons = {
+        ...buttons,
+        primaryBg: woodBg,
+        primaryText: isDark ? '#1B1009' : '#FFFFFF',
+        primaryBorder: woodBorder,
+        primaryShadow: woodShadow,
+        secondaryBg: isDark ? '#2A190F' : '#FBF7F0',
+        secondaryText: isDark ? '#FFFBF4' : '#4E2F1B',
+        secondaryBorder: woodBorder,
+      };
+      socialIconVariants = {
+        emailBg: woodIconBg,
+        phoneBg: woodIconBg,
+        linkedinBg: woodIconBg,
+        websiteBg: woodIconBg,
+        pdfBg: woodIconBg,
+        borderColor: woodBorder,
+        glowShadow: woodShadow,
+        iconColor: isDark ? '#F5C478' : '#FFFBF4',
+      };
+      sparklineStroke = isDark ? '#F5C478' : '#9A5B25';
+      starColor = isDark ? '#F5C478' : '#D97706';
+      kpiBadgeBg = isDark ? '#D97706' : '#9A5B25';
+      magneticCursorColor = isDark ? 'rgba(245, 196, 120, 0.92)' : 'rgba(154, 91, 37, 0.9)';
+      magneticCursorGlow = isDark
+        ? '0 0 10px rgba(245, 196, 120, 0.78)'
+        : '0 0 10px rgba(154, 91, 37, 0.65)';
+      break;
+    }
+
+    case 'deep-ocean': {
+      const oceanBg = isDark
+        ? 'linear-gradient(135deg, #06B6D4 0%, #0284C7 100%)'
+        : 'linear-gradient(135deg, #1951FC 0%, #0284C7 100%)';
+      const oceanSocialBg = isDark
+        ? 'linear-gradient(145deg, rgba(14, 34, 68, 0.94) 0%, rgba(8, 20, 44, 0.98) 100%)'
+        : 'linear-gradient(135deg, #1951FC 0%, #0EA5E9 100%)';
+      const oceanBorder = isDark ? 'rgba(56, 189, 248, 0.48)' : 'rgba(25, 81, 252, 0.36)';
+      const oceanShadow = isDark
+        ? '0 6px 16px rgba(3, 9, 20, 0.62), 0 0 12px rgba(56, 189, 248, 0.22)'
+        : '0 6px 14px rgba(25, 81, 252, 0.24)';
+      buttons = {
+        ...buttons,
+        primaryBg: oceanBg,
+        primaryText: '#FFFFFF',
+        primaryBorder: oceanBorder,
+        primaryShadow: oceanShadow,
+        secondaryBg: isDark ? 'rgba(16, 28, 56, 0.88)' : 'rgba(240, 249, 255, 0.92)',
+        secondaryText: isDark ? '#E0F2FE' : '#0C4A6E',
+        secondaryBorder: oceanBorder,
+      };
+      socialIconVariants = {
+        emailBg: oceanSocialBg,
+        phoneBg: oceanSocialBg,
+        linkedinBg: oceanSocialBg,
+        websiteBg: oceanSocialBg,
+        pdfBg: oceanSocialBg,
+        borderColor: oceanBorder,
+        glowShadow: oceanShadow,
+        iconColor: '#FFFFFF',
+      };
+      sparklineStroke = isDark ? '#38BDF8' : '#1951FC';
+      starColor = '#38BDF8';
+      kpiBadgeBg = '#06B6D4';
+      break;
+    }
+
+    case 'neumorphism-soft-ui': {
+      const neuBg = isDark ? '#202633' : '#E0E5EC';
+      const neuShadow = isDark
+        ? '-4px -4px 8px rgba(55, 66, 85, 0.55), 4px 4px 8px rgba(10, 14, 22, 0.75)'
+        : '-4px -4px 9px rgba(255, 255, 255, 0.88), 4px 4px 9px rgba(163, 177, 198, 0.65)';
+      buttons = {
+        ...buttons,
+        primaryBg: isDark
+          ? 'linear-gradient(135deg, #6366F1 0%, #4F46E5 100%)'
+          : 'linear-gradient(135deg, #4F46E5 0%, #3B82F6 100%)',
+        primaryText: '#FFFFFF',
+        primaryBorder: 'transparent',
+        primaryShadow: neuShadow,
+        secondaryBg: neuBg,
+        secondaryText: isDark ? '#E6ECF5' : '#1E293B',
+        secondaryBorder: 'transparent',
+        secondaryShadow: neuShadow,
+        pillBg: neuBg,
+        pillBorder: 'transparent',
+        pillShadow: neuShadow,
+      };
+      sparklineStroke = isDark ? '#818CF8' : '#4F46E5';
+      break;
+    }
+
+    case 'porcelain-ceramic': {
+      const ceramicBg = isDark
+        ? 'linear-gradient(135deg, #52B79A 0%, #2D8A70 100%)'
+        : 'linear-gradient(135deg, #2F6F62 0%, #1E5B4F 100%)';
+      const ceramicBorder = isDark ? 'rgba(82, 183, 154, 0.44)' : 'rgba(47, 111, 98, 0.30)';
+      const ceramicShadow = isDark
+        ? '0 8px 18px rgba(5, 11, 10, 0.62), inset 0 1px 1px rgba(212, 175, 106, 0.25)'
+        : '0 8px 18px rgba(47, 111, 98, 0.18), inset 0 1.5px 1px rgba(255, 255, 255, 0.94)';
+      buttons = {
+        ...buttons,
+        primaryBg: ceramicBg,
+        primaryText: isDark ? '#0D1716' : '#FFFFFF',
+        primaryBorder: ceramicBorder,
+        primaryShadow: ceramicShadow,
+        secondaryBg: isDark ? '#182826' : '#FFFFFF',
+        secondaryText: isDark ? '#ECF5F2' : '#18322E',
+        secondaryBorder: ceramicBorder,
+      };
+      socialIconVariants = {
+        emailBg: isDark ? 'linear-gradient(135deg, #327B67 0%, #1D493D 100%)' : ceramicBg,
+        phoneBg: isDark ? 'linear-gradient(135deg, #2E6F65 0%, #1B433D 100%)' : ceramicBg,
+        linkedinBg: isDark ? 'linear-gradient(135deg, #398374 0%, #204A42 100%)' : ceramicBg,
+        websiteBg: isDark ? 'linear-gradient(135deg, #52B79A 0%, #2D8A70 100%)' : ceramicBg,
+        pdfBg: isDark ? 'linear-gradient(135deg, #D4AF6A 0%, #8A6B2F 100%)' : 'linear-gradient(135deg, #C9AD82 0%, #9A7848 100%)',
+        borderColor: ceramicBorder,
+        glowShadow: ceramicShadow,
+        iconColor: '#FFFFFF',
+      };
+      sparklineStroke = isDark ? '#52B79A' : '#2F6F62';
+      starColor = isDark ? '#D4AF6A' : '#C9AD82';
+      kpiBadgeBg = isDark ? '#2D8A70' : '#2F6F62';
+      magneticCursorColor = isDark ? 'rgba(82, 183, 154, 0.92)' : 'rgba(47, 111, 98, 0.88)';
+      magneticCursorGlow = isDark
+        ? '0 0 10px rgba(82, 183, 154, 0.8)'
+        : '0 0 10px rgba(47, 111, 98, 0.65)';
+      break;
+    }
+
+    case 'brushed-metal': {
+      const metalBg = isDark
+        ? 'linear-gradient(135deg, #93B4D8 0%, #6884A3 100%)'
+        : 'linear-gradient(135deg, #3B526B 0%, #2B3D52 100%)';
+      const metalBorder = isDark ? 'rgba(147, 180, 216, 0.42)' : 'rgba(92, 107, 125, 0.38)';
+      const metalShadow = isDark
+        ? '0 8px 18px rgba(9, 12, 16, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.25)'
+        : '0 8px 16px rgba(30, 41, 59, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.92)';
+      buttons = {
+        ...buttons,
+        primaryBg: metalBg,
+        primaryText: isDark ? '#11151B' : '#FFFFFF',
+        primaryBorder: metalBorder,
+        primaryShadow: metalShadow,
+        secondaryBg: isDark ? '#242B35' : '#F5F7FA',
+        secondaryText: isDark ? '#F1F5F9' : '#111827',
+        secondaryBorder: metalBorder,
+      };
+      const metalSocialBg = isDark
+        ? 'linear-gradient(135deg, #333E4D 0%, #1C2129 100%)'
+        : 'linear-gradient(135deg, #5C6B7D 0%, #3B526B 100%)';
+      socialIconVariants = {
+        emailBg: metalSocialBg,
+        phoneBg: metalSocialBg,
+        linkedinBg: metalBg,
+        websiteBg: metalSocialBg,
+        pdfBg: metalBg,
+        borderColor: metalBorder,
+        glowShadow: metalShadow,
+        iconColor: '#FFFFFF',
+      };
+      sparklineStroke = isDark ? '#93B4D8' : '#3B526B';
+      starColor = isDark ? '#C5CED9' : '#B89E78';
+      kpiBadgeBg = isDark ? '#6884A3' : '#3B526B';
+      magneticCursorColor = isDark ? 'rgba(147, 180, 216, 0.92)' : 'rgba(59, 82, 107, 0.88)';
+      magneticCursorGlow = isDark
+        ? '0 0 10px rgba(147, 180, 216, 0.78)'
+        : '0 0 10px rgba(59, 82, 107, 0.65)';
+      break;
+    }
+
+    case 'velvet-fabric': {
+      const velvetBg = isDark
+        ? 'linear-gradient(135deg, #E68AAE 0%, #9D72E8 100%)'
+        : 'linear-gradient(135deg, #9E3B68 0%, #7D5BA6 100%)';
+      const velvetBorder = isDark ? 'rgba(230, 138, 174, 0.45)' : 'rgba(158, 59, 104, 0.34)';
+      const velvetShadow = isDark
+        ? '0 8px 20px rgba(10, 5, 13, 0.68), inset 0 1px 1px rgba(230, 138, 174, 0.28)'
+        : '0 8px 18px rgba(158, 59, 104, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.92)';
+      buttons = {
+        ...buttons,
+        primaryBg: velvetBg,
+        primaryText: isDark ? '#160F19' : '#FFFFFF',
+        primaryBorder: velvetBorder,
+        primaryShadow: velvetShadow,
+        secondaryBg: isDark ? '#2A1628' : '#FDF8F5',
+        secondaryText: isDark ? '#FCEEF5' : '#2C1823',
+        secondaryBorder: velvetBorder,
+      };
+      const velvetSocialBg = isDark
+        ? 'linear-gradient(135deg, #4A2552 0%, #261421 100%)'
+        : velvetBg;
+      socialIconVariants = {
+        emailBg: velvetSocialBg,
+        phoneBg: velvetSocialBg,
+        linkedinBg: velvetSocialBg,
+        websiteBg: velvetSocialBg,
+        pdfBg: isDark
+          ? 'linear-gradient(135deg, #38B28B 0%, #1F7A5C 100%)'
+          : 'linear-gradient(135deg, #A67C62 0%, #7D5943 100%)',
+        borderColor: velvetBorder,
+        glowShadow: velvetShadow,
+        iconColor: '#FFFFFF',
+      };
+      sparklineStroke = isDark ? '#E68AAE' : '#9E3B68';
+      starColor = isDark ? '#38B28B' : '#A67C62';
+      kpiBadgeBg = isDark ? '#38B28B' : '#9E3B68';
+      magneticCursorColor = isDark ? 'rgba(230, 138, 174, 0.92)' : 'rgba(158, 59, 104, 0.88)';
+      magneticCursorGlow = isDark
+        ? '0 0 10px rgba(230, 138, 174, 0.78)'
+        : '0 0 10px rgba(158, 59, 104, 0.65)';
+      break;
+    }
+
+    case 'marble-stone': {
+      const marbleBg = isDark
+        ? 'linear-gradient(135deg, #D6AE66 0%, #9A6B2F 100%)'
+        : 'linear-gradient(135deg, #9A6B2F 0%, #78501F 100%)';
+      const marbleBorder = isDark ? 'rgba(214, 174, 102, 0.45)' : 'rgba(154, 107, 47, 0.34)';
+      const marbleShadow = isDark
+        ? '0 8px 18px rgba(8, 10, 14, 0.68), inset 0 1px 1px rgba(214, 174, 102, 0.28)'
+        : '0 8px 16px rgba(154, 107, 47, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.95)';
+      buttons = {
+        ...buttons,
+        primaryBg: marbleBg,
+        primaryText: isDark ? '#121418' : '#FFFFFF',
+        primaryBorder: marbleBorder,
+        primaryShadow: marbleShadow,
+        secondaryBg: isDark ? '#242932' : '#FFFFFF',
+        secondaryText: isDark ? '#F5F2EB' : '#2C251D',
+        secondaryBorder: marbleBorder,
+      };
+      const marbleSocialBg = isDark
+        ? 'linear-gradient(135deg, #323846 0%, #1B1E24 100%)'
+        : marbleBg;
+      socialIconVariants = {
+        emailBg: marbleSocialBg,
+        phoneBg: marbleSocialBg,
+        linkedinBg: marbleSocialBg,
+        websiteBg: marbleSocialBg,
+        pdfBg: marbleBg,
+        borderColor: marbleBorder,
+        glowShadow: marbleShadow,
+        iconColor: isDark ? '#F5DEB3' : '#FFFFFF',
+      };
+      sparklineStroke = isDark ? '#D6AE66' : '#9A6B2F';
+      starColor = isDark ? '#F0C987' : '#C5A880';
+      kpiBadgeBg = isDark ? '#B68D46' : '#9A6B2F';
+      magneticCursorColor = isDark ? 'rgba(214, 174, 102, 0.92)' : 'rgba(154, 107, 47, 0.88)';
+      magneticCursorGlow = isDark
+        ? '0 0 10px rgba(214, 174, 102, 0.78)'
+        : '0 0 10px rgba(154, 107, 47, 0.65)';
+      break;
+    }
+
+    default:
+      break;
+  }
+
+  const weatherCard: ThemeWeatherCardConfig = {
+    cardBg: tokens.colors.surfaceSubcard,
+    cardBorder: tokens.colors.borderSubcard,
+    cardShadow: tokens.material.subcardShadow,
+    cardHoverShadow: tokens.material.cardShadow,
+    dividerColor: tokens.colors.borderSubcard,
+    timeColor: tokens.colors.heading,
+    tempColor: tokens.colors.text,
+    conditionColor: tokens.colors.primary,
+    locationIconColor: tokens.colors.primary,
+    locationTextColor: tokens.colors.textSecondary,
+    datePrimaryColor: tokens.colors.text,
+    dateSecondaryColor: tokens.colors.textSecondary,
+    iconPalette,
+  };
+
+  const circleStage: ThemeCircleStageConfig = {
+    floatingCardBg: tokens.colors.surface,
+    floatingCardBgSubtle: tokens.colors.surfaceSubcard,
+    floatingCardBorder: tokens.colors.borderSubcard,
+    floatingCardShadow: tokens.material.subcardShadow,
+    floatingCardBlur: isGlass ? '14px' : '0px',
+    floatingCardText: tokens.colors.text,
+    floatingCardTextSubtle: tokens.colors.textSecondary,
+    floatingCardTextMuted: tokens.colors.textMuted,
+    circleRingBorder: tokens.colors.border,
+    circleRingShadow: tokens.material.cardShadow,
+    badgeBg: isGlass
+      ? isDark
+        ? 'rgba(255, 255, 255, 0.08)'
+        : 'rgba(255, 255, 255, 0.68)'
+      : tokens.colors.surfaceSubcard,
+    badgeBorder: isGlass
+      ? isDark
+        ? 'rgba(255, 255, 255, 0.18)'
+        : 'rgba(255, 255, 255, 0.85)'
+      : tokens.colors.borderSubcard,
+    badgeText: tokens.colors.primary,
+    checklistCheckBg: tokens.colors.primary,
+    checklistCheckText: '#FFFFFF',
+    kpiBadgeBg,
+    kpiBadgeText,
+    sparklineStroke,
+    starColor,
+    videoCapsuleBg: buttons.primaryBg,
+    videoCapsuleText: buttons.primaryText,
+    videoCapsuleBorder: buttons.primaryBorder,
+    videoCapsuleShadow: buttons.primaryShadow,
+    videoCapsuleSoundBg: isDark ? 'rgba(255, 255, 255, 0.16)' : 'rgba(0, 0, 0, 0.12)',
+    magneticCursorColor,
+    magneticCursorGlow,
+    socialIconVariants,
+  };
+
+  return {
+    buttons,
+    weatherCard,
+    circleStage,
+  };
+}
+
+export function mergeThemeComponentPresets(
+  base: ThemeComponentPresetsConfig,
+  patch?: Partial<ThemeComponentPresetsConfig>
+): ThemeComponentPresetsConfig {
+  if (!patch) return base;
+  return {
+    buttons: { ...base.buttons, ...(patch.buttons || {}) },
+    weatherCard: {
+      ...base.weatherCard,
+      ...(patch.weatherCard || {}),
+      iconPalette: {
+        ...base.weatherCard.iconPalette,
+        ...(patch.weatherCard?.iconPalette || {}),
+      },
+    },
+    circleStage: {
+      ...base.circleStage,
+      ...(patch.circleStage || {}),
+      socialIconVariants: {
+        ...base.circleStage.socialIconVariants,
+        ...(patch.circleStage?.socialIconVariants || {}),
+      },
+    },
+  };
+}
+
+export interface BuildThemeColorPaletteContext {
+  primaryHex?: string;
+  surfaceHex?: string;
+  fallbackGradient?: string;
+  overlayBg?: string;
+}
+
+/**
+ * Xây dựng hệ màu nhận diện riêng biệt (Theme Color Identity Palette) cho từng Theme Family & Mode.
+ * Bao gồm đầy đủ 7 nhóm Semantic Color Tokens:
+ * 1. Website Background (`background`)
+ * 2. Brand Colors (`brand`: primary, secondary, accent + hover/active/soft/contrast)
+ * 3. Surface Colors (`surface`: surface, secondary, tertiary, elevated, nested, interactive)
+ * 4. Typography Colors (`text`: primary, heading, secondary, muted, inverse, link)
+ * 5. Border Colors (`border`: border, subtle, strong, focus, divider)
+ * 6. Interactive Colors (`interactive`: buttonPrimary, buttonSecondary, tabActive, focusRing, ...)
+ * 7. Status Colors (`status`: success, warning, danger, info)
+ */
+export function buildThemeColorPalette(
+  effectId: ThemeEffectId,
+  isDark: boolean,
+  mechanism: ThemeMechanismMode,
+  ctx?: BuildThemeColorPaletteContext
+): ThemeColorPalette {
+  const status = isDark
+    ? {
+        success: '#34D399',
+        warning: '#FBBF24',
+        danger: '#F87171',
+        info: '#38BDF8',
+      }
+    : {
+        success: '#059669',
+        warning: '#D97706',
+        danger: '#DC2626',
+        info: '#0284C7',
+      };
+
+  switch (effectId) {
+    case 'porcelain-ceramic': {
+      // Porcelain Ceramic:
+      // Light: Warm Ivory, Porcelain White, Celadon Green, Jade, Soft Champagne
+      // Dark: Deep Jade, Midnight Teal, Black Porcelain, Dark Emerald, Muted Gold
+      if (!isDark) {
+        return {
+          background: {
+            pageBg: '#F6F2EA', // Warm Ivory
+            pageBgSecondary: '#EFEAE0',
+            pageBgGradient:
+              ctx?.fallbackGradient ||
+              'radial-gradient(circle at 16% 18%, rgba(47, 111, 98, 0.14) 0%, transparent 52%), radial-gradient(circle at 84% 80%, rgba(201, 173, 130, 0.16) 0%, transparent 54%), linear-gradient(145deg, #F6F2EA 0%, #EFEAE0 52%, #E8E1D3 100%)',
+            pageOverlay: ctx?.overlayBg || 'rgba(246, 242, 234, 0.06)',
+            ambientColor: 'rgba(47, 111, 98, 0.12)',
+            wallpaperOverlay: 'rgba(246, 242, 234, 0.08)',
+          },
+          brand: {
+            primary: '#2F6F62', // Celadon Green
+            primaryHover: '#24584E',
+            primaryActive: '#1B453D',
+            primarySoft: 'rgba(47, 111, 98, 0.12)',
+            primaryContrast: '#FFFFFF',
+            secondary: '#1E5B4F', // Jade
+            secondaryHover: '#17493F',
+            secondarySoft: 'rgba(30, 91, 79, 0.12)',
+            secondaryContrast: '#FFFFFF',
+            accent: '#C9AD82', // Soft Champagne
+            accentHover: '#B59668',
+            accentSoft: 'rgba(201, 173, 130, 0.18)',
+            accentContrast: '#1C2E2A',
+          },
+          surface: {
+            surface: '#FCFBF7', // Porcelain White
+            surfaceSecondary: '#F8F5EE',
+            surfaceTertiary: '#F2EDE2',
+            surfaceElevated: '#FFFFFF',
+            surfaceNested: '#EFE9DD',
+            surfaceInteractive: '#FFFFFF',
+          },
+          text: {
+            textPrimary: '#1C2E2A',
+            textHeading: '#12221E',
+            textSecondary: '#425853',
+            textMuted: '#687D78',
+            textInverse: '#FCFBF7',
+            textLink: '#2F6F62',
+          },
+          border: {
+            border: '#D8D2C5',
+            borderSubtle: '#E3DDD0',
+            borderStrong: '#B8B09F',
+            borderFocus: '#2F6F62',
+            divider: 'rgba(47, 111, 98, 0.14)',
+          },
+          interactive: {
+            buttonPrimary: 'linear-gradient(135deg, #2F6F62 0%, #1E5B4F 100%)',
+            buttonPrimaryHover: 'linear-gradient(135deg, #24584E 0%, #17493F 100%)',
+            buttonSecondary: '#F2EDE2',
+            tabActive: '#2F6F62',
+            tabHover: 'rgba(47, 111, 98, 0.10)',
+            link: '#2F6F62',
+            selection: 'rgba(47, 111, 98, 0.18)',
+            focusRing: '#2F6F62',
+          },
+          status,
+        };
+      }
+      return {
+        background: {
+          pageBg: '#0D1716', // Black Porcelain
+          pageBgSecondary: '#12201E',
+          pageBgGradient:
+            ctx?.fallbackGradient ||
+            'radial-gradient(circle at 18% 18%, rgba(82, 183, 154, 0.16) 0%, transparent 52%), radial-gradient(circle at 82% 82%, rgba(212, 175, 106, 0.12) 0%, transparent 54%), linear-gradient(145deg, #0D1716 0%, #142220 52%, #091110 100%)',
+          pageOverlay: ctx?.overlayBg || 'rgba(13, 23, 22, 0.14)',
+          ambientColor: 'rgba(82, 183, 154, 0.15)',
+          wallpaperOverlay: 'rgba(13, 23, 22, 0.24)',
+        },
+        brand: {
+          primary: '#52B79A', // Deep Jade
+          primaryHover: '#68C7AC',
+          primaryActive: '#3D9E82',
+          primarySoft: 'rgba(82, 183, 154, 0.16)',
+          primaryContrast: '#0D1716',
+          secondary: '#2D8A70', // Dark Emerald
+          secondaryHover: '#38A184',
+          secondarySoft: 'rgba(45, 138, 112, 0.20)',
+          secondaryContrast: '#F4FBF9',
+          accent: '#D4AF6A', // Muted Gold
+          accentHover: '#E0BF80',
+          accentSoft: 'rgba(212, 175, 106, 0.18)',
+          accentContrast: '#0D1716',
+        },
+        surface: {
+          surface: '#142220', // Midnight Teal
+          surfaceSecondary: '#182826',
+          surfaceTertiary: '#1C2E2B',
+          surfaceElevated: '#213633',
+          surfaceNested: '#111D1B',
+          surfaceInteractive: '#1E322F',
+        },
+        text: {
+          textPrimary: '#ECF5F2',
+          textHeading: '#F7FCFA',
+          textSecondary: '#B2C9C3',
+          textMuted: '#7E9992',
+          textInverse: '#0D1716',
+          textLink: '#52B79A',
+        },
+        border: {
+          border: 'rgba(82, 183, 154, 0.28)',
+          borderSubtle: 'rgba(82, 183, 154, 0.20)',
+          borderStrong: 'rgba(82, 183, 154, 0.44)',
+          borderFocus: '#52B79A',
+          divider: 'rgba(82, 183, 154, 0.18)',
+        },
+        interactive: {
+          buttonPrimary: 'linear-gradient(135deg, #52B79A 0%, #2D8A70 100%)',
+          buttonPrimaryHover: 'linear-gradient(135deg, #68C7AC 0%, #38A184 100%)',
+          buttonSecondary: '#1C2E2B',
+          tabActive: '#52B79A',
+          tabHover: 'rgba(82, 183, 154, 0.14)',
+          link: '#52B79A',
+          selection: 'rgba(82, 183, 154, 0.24)',
+          focusRing: '#52B79A',
+        },
+        status,
+      };
+    }
+
+    case 'brushed-metal': {
+      // Brushed Metal:
+      // Light: Platinum, Brushed Silver, Titanium, Champagne Silver, Cool Graphite
+      // Dark: Gunmetal, Dark Titanium, Black Chrome, Deep Graphite, Metallic Silver Accent
+      if (!isDark) {
+        return {
+          background: {
+            pageBg: '#ECEFF3', // Platinum
+            pageBgSecondary: '#E2E7EE',
+            pageBgGradient:
+              ctx?.fallbackGradient ||
+              'radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.78) 0%, transparent 50%), radial-gradient(circle at 82% 82%, rgba(59, 82, 107, 0.14) 0%, transparent 54%), linear-gradient(135deg, #ECEFF3 0%, #E2E7EE 50%, #D5DCE6 100%)',
+            pageOverlay: ctx?.overlayBg || 'rgba(236, 239, 243, 0.06)',
+            ambientColor: 'rgba(59, 82, 107, 0.12)',
+            wallpaperOverlay: 'rgba(236, 239, 243, 0.08)',
+          },
+          brand: {
+            primary: '#3B526B', // Titanium
+            primaryHover: '#2D4156',
+            primaryActive: '#213142',
+            primarySoft: 'rgba(59, 82, 107, 0.12)',
+            primaryContrast: '#FFFFFF',
+            secondary: '#5C6B7D', // Cool Graphite
+            secondaryHover: '#495666',
+            secondarySoft: 'rgba(92, 107, 125, 0.14)',
+            secondaryContrast: '#FFFFFF',
+            accent: '#B89E78', // Champagne Silver
+            accentHover: '#A38862',
+            accentSoft: 'rgba(184, 158, 120, 0.18)',
+            accentContrast: '#121820',
+          },
+          surface: {
+            surface: '#F5F7FA', // Brushed Silver
+            surfaceSecondary: '#EEF2F6',
+            surfaceTertiary: '#E4E9F0',
+            surfaceElevated: '#FFFFFF',
+            surfaceNested: '#DFE5EE',
+            surfaceInteractive: '#F8FAFC',
+          },
+          text: {
+            textPrimary: '#18202C',
+            textHeading: '#0F1620',
+            textSecondary: '#3E4C5E',
+            textMuted: '#637285',
+            textInverse: '#F5F7FA',
+            textLink: '#3B526B',
+          },
+          border: {
+            border: '#BFC8D4',
+            borderSubtle: '#CBD3DF',
+            borderStrong: '#9BA8B8',
+            borderFocus: '#3B526B',
+            divider: 'rgba(59, 82, 107, 0.16)',
+          },
+          interactive: {
+            buttonPrimary: 'linear-gradient(135deg, #3B526B 0%, #5C6B7D 100%)',
+            buttonPrimaryHover: 'linear-gradient(135deg, #2D4156 0%, #495666 100%)',
+            buttonSecondary: '#E4E9F0',
+            tabActive: '#3B526B',
+            tabHover: 'rgba(59, 82, 107, 0.10)',
+            link: '#3B526B',
+            selection: 'rgba(59, 82, 107, 0.18)',
+            focusRing: '#3B526B',
+          },
+          status,
+        };
+      }
+      return {
+        background: {
+          pageBg: '#12151A', // Black Chrome
+          pageBgSecondary: '#171B22',
+          pageBgGradient:
+            ctx?.fallbackGradient ||
+            'radial-gradient(circle at 20% 18%, rgba(147, 180, 216, 0.16) 0%, transparent 52%), radial-gradient(circle at 80% 82%, rgba(197, 206, 217, 0.12) 0%, transparent 54%), linear-gradient(135deg, #12151A 0%, #181D24 52%, #0D1014 100%)',
+          pageOverlay: ctx?.overlayBg || 'rgba(18, 21, 26, 0.14)',
+          ambientColor: 'rgba(147, 180, 216, 0.14)',
+          wallpaperOverlay: 'rgba(18, 21, 26, 0.24)',
+        },
+        brand: {
+          primary: '#93B4D8', // Metallic Silver Accent
+          primaryHover: '#A9C5E3',
+          primaryActive: '#789DC6',
+          primarySoft: 'rgba(147, 180, 216, 0.16)',
+          primaryContrast: '#12151A',
+          secondary: '#6884A3', // Dark Titanium
+          secondaryHover: '#7B97B6',
+          secondarySoft: 'rgba(104, 132, 163, 0.20)',
+          secondaryContrast: '#F8FAFC',
+          accent: '#C5CED9', // Deep Graphite Silver
+          accentHover: '#D6DEE7',
+          accentSoft: 'rgba(197, 206, 217, 0.18)',
+          accentContrast: '#12151A',
+        },
+        surface: {
+          surface: '#1C2129', // Gunmetal
+          surfaceSecondary: '#212731',
+          surfaceTertiary: '#252C37',
+          surfaceElevated: '#2B3340',
+          surfaceNested: '#161A21',
+          surfaceInteractive: '#28303C',
+        },
+        text: {
+          textPrimary: '#E8ECF2',
+          textHeading: '#F9FAFB',
+          textSecondary: '#C2CAD6',
+          textMuted: '#8E99A8',
+          textInverse: '#12151A',
+          textLink: '#93B4D8',
+        },
+        border: {
+          border: 'rgba(147, 180, 216, 0.28)',
+          borderSubtle: 'rgba(147, 180, 216, 0.20)',
+          borderStrong: 'rgba(147, 180, 216, 0.44)',
+          borderFocus: '#93B4D8',
+          divider: 'rgba(147, 180, 216, 0.18)',
+        },
+        interactive: {
+          buttonPrimary: 'linear-gradient(135deg, #93B4D8 0%, #6884A3 100%)',
+          buttonPrimaryHover: 'linear-gradient(135deg, #A9C5E3 0%, #7B97B6 100%)',
+          buttonSecondary: '#252C37',
+          tabActive: '#93B4D8',
+          tabHover: 'rgba(147, 180, 216, 0.14)',
+          link: '#93B4D8',
+          selection: 'rgba(147, 180, 216, 0.24)',
+          focusRing: '#93B4D8',
+        },
+        status,
+      };
+    }
+
+    case 'velvet-fabric': {
+      // Velvet Fabric:
+      // Light: Champagne Cream, Rose Beige, Dusty Pink, Soft Lavender, Warm Taupe
+      // Dark: Burgundy, Emerald, Midnight Blue, Royal Purple, Deep Plum
+      if (!isDark) {
+        return {
+          background: {
+            pageBg: '#F9F2EE', // Champagne Cream
+            pageBgSecondary: '#F2E4DE', // Rose Beige
+            pageBgGradient:
+              ctx?.fallbackGradient ||
+              'radial-gradient(circle at 18% 18%, rgba(158, 59, 104, 0.12) 0%, transparent 52%), radial-gradient(circle at 82% 80%, rgba(125, 91, 166, 0.12) 0%, transparent 54%), linear-gradient(145deg, #F9F2EE 0%, #F2E4DE 52%, #EAD8D1 100%)',
+            pageOverlay: ctx?.overlayBg || 'rgba(249, 242, 238, 0.06)',
+            ambientColor: 'rgba(158, 59, 104, 0.12)',
+            wallpaperOverlay: 'rgba(249, 242, 238, 0.08)',
+          },
+          brand: {
+            primary: '#9E3B68', // Dusty Pink (Rich Rose Velvet)
+            primaryHover: '#842E56',
+            primaryActive: '#6B2344',
+            primarySoft: 'rgba(158, 59, 104, 0.12)',
+            primaryContrast: '#FFFFFF',
+            secondary: '#7D5BA6', // Soft Lavender
+            secondaryHover: '#68498E',
+            secondarySoft: 'rgba(125, 91, 166, 0.14)',
+            secondaryContrast: '#FFFFFF',
+            accent: '#A67C62', // Warm Taupe
+            accentHover: '#8F6850',
+            accentSoft: 'rgba(166, 124, 98, 0.18)',
+            accentContrast: '#FFFFFF',
+          },
+          surface: {
+            surface: '#FCF7F4', // Champagne Cream Surface
+            surfaceSecondary: '#F7ECE7',
+            surfaceTertiary: '#F2E4DE', // Rose Beige
+            surfaceElevated: '#FFFFFF',
+            surfaceNested: '#EDE0DA',
+            surfaceInteractive: '#FFFDFB',
+          },
+          text: {
+            textPrimary: '#2F1D26',
+            textHeading: '#22121A',
+            textSecondary: '#5E4551',
+            textMuted: '#7E6270',
+            textInverse: '#FCF7F4',
+            textLink: '#9E3B68',
+          },
+          border: {
+            border: '#DEC9D1',
+            borderSubtle: '#E6D4DB',
+            borderStrong: '#C5A7B3',
+            borderFocus: '#9E3B68',
+            divider: 'rgba(158, 59, 104, 0.15)',
+          },
+          interactive: {
+            buttonPrimary: 'linear-gradient(135deg, #9E3B68 0%, #7D5BA6 100%)',
+            buttonPrimaryHover: 'linear-gradient(135deg, #842E56 0%, #68498E 100%)',
+            buttonSecondary: '#F2E4DE',
+            tabActive: '#9E3B68',
+            tabHover: 'rgba(158, 59, 104, 0.10)',
+            link: '#9E3B68',
+            selection: 'rgba(158, 59, 104, 0.18)',
+            focusRing: '#9E3B68',
+          },
+          status,
+        };
+      }
+      return {
+        background: {
+          pageBg: '#160F19', // Deep Plum
+          pageBgSecondary: '#1B162A', // Midnight Blue Plum
+          pageBgGradient:
+            ctx?.fallbackGradient ||
+            'radial-gradient(circle at 18% 18%, rgba(230, 138, 174, 0.15) 0%, transparent 52%), radial-gradient(circle at 82% 82%, rgba(56, 178, 139, 0.14) 0%, transparent 54%), linear-gradient(145deg, #160F19 0%, #1F1220 52%, #131122 100%)',
+          pageOverlay: ctx?.overlayBg || 'rgba(22, 15, 25, 0.14)',
+          ambientColor: 'rgba(230, 138, 174, 0.15)',
+          wallpaperOverlay: 'rgba(22, 15, 25, 0.24)',
+        },
+        brand: {
+          primary: '#E68AAE', // Velvet Burgundy Rose
+          primaryHover: '#F0A3C1',
+          primaryActive: '#D16E95',
+          primarySoft: 'rgba(230, 138, 174, 0.16)',
+          primaryContrast: '#160F19',
+          secondary: '#9D72E8', // Royal Purple
+          secondaryHover: '#B18CF0',
+          secondarySoft: 'rgba(157, 114, 232, 0.20)',
+          secondaryContrast: '#160F19',
+          accent: '#38B28B', // Emerald
+          accentHover: '#4CC79F',
+          accentSoft: 'rgba(56, 178, 139, 0.20)',
+          accentContrast: '#160F19',
+        },
+        surface: {
+          surface: '#241320', // Burgundy Velvet
+          surfaceSecondary: '#2A1726',
+          surfaceTertiary: '#311B2D',
+          surfaceElevated: '#3A2035',
+          surfaceNested: '#1B1019',
+          surfaceInteractive: '#341D30',
+        },
+        text: {
+          textPrimary: '#F6EEF2',
+          textHeading: '#FFF8FB',
+          textSecondary: '#D8C3CE',
+          textMuted: '#AC93A1',
+          textInverse: '#160F19',
+          textLink: '#E68AAE',
+        },
+        border: {
+          border: 'rgba(230, 138, 174, 0.26)',
+          borderSubtle: 'rgba(230, 138, 174, 0.20)',
+          borderStrong: 'rgba(230, 138, 174, 0.42)',
+          borderFocus: '#E68AAE',
+          divider: 'rgba(230, 138, 174, 0.18)',
+        },
+        interactive: {
+          buttonPrimary: 'linear-gradient(135deg, #E68AAE 0%, #9D72E8 100%)',
+          buttonPrimaryHover: 'linear-gradient(135deg, #F0A3C1 0%, #B18CF0 100%)',
+          buttonSecondary: '#311B2D',
+          tabActive: '#E68AAE',
+          tabHover: 'rgba(230, 138, 174, 0.14)',
+          link: '#E68AAE',
+          selection: 'rgba(230, 138, 174, 0.24)',
+          focusRing: '#E68AAE',
+        },
+        status,
+      };
+    }
+
+    case 'marble-stone': {
+      // Marble Stone:
+      // Light: Carrara White, Ivory Marble, Marble Gray, Calacatta Beige, Muted Gold
+      // Dark: Nero Marquina, Black Marble, Graphite, Deep Charcoal, Silver Vein
+      if (!isDark) {
+        return {
+          background: {
+            pageBg: '#F6F4EF', // Ivory Marble
+            pageBgSecondary: '#ECE8DF', // Calacatta Beige
+            pageBgGradient:
+              ctx?.fallbackGradient ||
+              'radial-gradient(circle at 18% 16%, rgba(197, 168, 128, 0.16) 0%, transparent 52%), radial-gradient(circle at 82% 82%, rgba(110, 106, 99, 0.12) 0%, transparent 54%), linear-gradient(145deg, #F6F4EF 0%, #ECE8DF 52%, #E2DDD2 100%)',
+            pageOverlay: ctx?.overlayBg || 'rgba(246, 244, 239, 0.06)',
+            ambientColor: 'rgba(154, 107, 47, 0.12)',
+            wallpaperOverlay: 'rgba(246, 244, 239, 0.08)',
+          },
+          brand: {
+            primary: '#9A6B2F', // Muted Gold
+            primaryHover: '#805723',
+            primaryActive: '#664419',
+            primarySoft: 'rgba(154, 107, 47, 0.12)',
+            primaryContrast: '#FFFFFF',
+            secondary: '#6E6A63', // Marble Gray
+            secondaryHover: '#58544E',
+            secondarySoft: 'rgba(110, 106, 99, 0.14)',
+            secondaryContrast: '#FFFFFF',
+            accent: '#C5A880', // Calacatta Beige Gold
+            accentHover: '#B09268',
+            accentSoft: 'rgba(197, 168, 128, 0.20)',
+            accentContrast: '#1F2328',
+          },
+          surface: {
+            surface: '#FAF9F6', // Carrara White
+            surfaceSecondary: '#F5F2EB',
+            surfaceTertiary: '#EFECE4',
+            surfaceElevated: '#FFFFFF',
+            surfaceNested: '#EAE6DC',
+            surfaceInteractive: '#FFFFFF',
+          },
+          text: {
+            textPrimary: '#1F2328',
+            textHeading: '#15181C',
+            textSecondary: '#4B525C',
+            textMuted: '#6E7580',
+            textInverse: '#FAF9F6',
+            textLink: '#9A6B2F',
+          },
+          border: {
+            border: '#DDD6CA',
+            borderSubtle: '#E5DFD4',
+            borderStrong: '#C2B8A6',
+            borderFocus: '#9A6B2F',
+            divider: 'rgba(154, 107, 47, 0.15)',
+          },
+          interactive: {
+            buttonPrimary: 'linear-gradient(135deg, #9A6B2F 0%, #C5A880 100%)',
+            buttonPrimaryHover: 'linear-gradient(135deg, #805723 0%, #B09268 100%)',
+            buttonSecondary: '#EFECE4',
+            tabActive: '#9A6B2F',
+            tabHover: 'rgba(154, 107, 47, 0.10)',
+            link: '#9A6B2F',
+            selection: 'rgba(154, 107, 47, 0.18)',
+            focusRing: '#9A6B2F',
+          },
+          status,
+        };
+      }
+      return {
+        background: {
+          pageBg: '#111317', // Nero Marquina
+          pageBgSecondary: '#171A20', // Deep Charcoal
+          pageBgGradient:
+            ctx?.fallbackGradient ||
+            'radial-gradient(circle at 18% 18%, rgba(214, 174, 102, 0.15) 0%, transparent 52%), radial-gradient(circle at 82% 82%, rgba(158, 168, 182, 0.12) 0%, transparent 54%), linear-gradient(145deg, #111317 0%, #171A20 52%, #0C0E12 100%)',
+          pageOverlay: ctx?.overlayBg || 'rgba(17, 19, 23, 0.14)',
+          ambientColor: 'rgba(214, 174, 102, 0.14)',
+          wallpaperOverlay: 'rgba(17, 19, 23, 0.24)',
+        },
+        brand: {
+          primary: '#D6AE66', // Imperial Muted Gold Vein
+          primaryHover: '#E3BF7D',
+          primaryActive: '#BE964E',
+          primarySoft: 'rgba(214, 174, 102, 0.16)',
+          primaryContrast: '#111317',
+          secondary: '#9EA8B6', // Silver Vein
+          secondaryHover: '#B3BCC8',
+          secondarySoft: 'rgba(158, 168, 182, 0.18)',
+          secondaryContrast: '#111317',
+          accent: '#F0C987', // Warm Quartz Gold
+          accentHover: '#F5D69E',
+          accentSoft: 'rgba(240, 201, 135, 0.20)',
+          accentContrast: '#111317',
+        },
+        surface: {
+          surface: '#1B1E24', // Black Marble
+          surfaceSecondary: '#20242C', // Graphite
+          surfaceTertiary: '#252A34',
+          surfaceElevated: '#2B313D',
+          surfaceNested: '#15181E',
+          surfaceInteractive: '#242932',
+        },
+        text: {
+          textPrimary: '#F3F4F6',
+          textHeading: '#FFFFFF',
+          textSecondary: '#C7CDD6',
+          textMuted: '#9AA3B0',
+          textInverse: '#111317',
+          textLink: '#D6AE66',
+        },
+        border: {
+          border: 'rgba(214, 174, 102, 0.28)',
+          borderSubtle: 'rgba(214, 174, 102, 0.20)',
+          borderStrong: 'rgba(214, 174, 102, 0.44)',
+          borderFocus: '#D6AE66',
+          divider: 'rgba(214, 174, 102, 0.18)',
+        },
+        interactive: {
+          buttonPrimary: 'linear-gradient(135deg, #D6AE66 0%, #F0C987 100%)',
+          buttonPrimaryHover: 'linear-gradient(135deg, #E3BF7D 0%, #F5D69E 100%)',
+          buttonSecondary: '#252A34',
+          tabActive: '#D6AE66',
+          tabHover: 'rgba(214, 174, 102, 0.14)',
+          link: '#D6AE66',
+          selection: 'rgba(214, 174, 102, 0.24)',
+          focusRing: '#D6AE66',
+        },
+        status,
+      };
+    }
+
+    case 'cowhide-leather': {
+      if (!isDark) {
+        return {
+          background: {
+            pageBg: '#F4E8D6',
+            pageBgSecondary: '#EAD9C0',
+            pageBgGradient:
+              ctx?.fallbackGradient ||
+              'radial-gradient(circle at 20% 20%, rgba(217, 119, 6, 0.14) 0%, transparent 55%), linear-gradient(145deg, #F5EBDC 0%, #EADBC5 50%, #DECAA9 100%)',
+            pageOverlay: ctx?.overlayBg || 'rgba(245, 235, 220, 0.08)',
+            ambientColor: 'rgba(154, 75, 22, 0.14)',
+            wallpaperOverlay: 'rgba(245, 235, 220, 0.10)',
+          },
+          brand: {
+            primary: '#9A4B16',
+            primaryHover: '#7C3A0F',
+            primaryActive: '#632D0A',
+            primarySoft: 'rgba(154, 75, 22, 0.14)',
+            primaryContrast: '#FFF8DC',
+            secondary: '#B45309',
+            secondaryHover: '#92400E',
+            secondarySoft: 'rgba(180, 83, 9, 0.14)',
+            secondaryContrast: '#FFF8DC',
+            accent: '#D97706',
+            accentHover: '#B45309',
+            accentSoft: 'rgba(217, 119, 6, 0.18)',
+            accentContrast: '#FFFFFF',
+          },
+          surface: {
+            surface: '#FBF5EA',
+            surfaceSecondary: '#F6EDE0',
+            surfaceTertiary: '#EFE2CE',
+            surfaceElevated: '#FFFDF8',
+            surfaceNested: '#EADBC5',
+            surfaceInteractive: '#FFF9F0',
+          },
+          text: {
+            textPrimary: '#2D1A0C',
+            textHeading: '#1F1107',
+            textSecondary: '#5C3A1D',
+            textMuted: '#7C5330',
+            textInverse: '#FFF8DC',
+            textLink: '#9A4B16',
+          },
+          border: {
+            border: 'rgba(154, 75, 22, 0.34)',
+            borderSubtle: 'rgba(154, 75, 22, 0.24)',
+            borderStrong: 'rgba(154, 75, 22, 0.50)',
+            borderFocus: '#9A4B16',
+            divider: 'rgba(154, 75, 22, 0.18)',
+          },
+          interactive: {
+            buttonPrimary: 'linear-gradient(135deg, #B45309 0%, #7C2D12 100%)',
+            buttonPrimaryHover: 'linear-gradient(135deg, #9A4B16 0%, #63220C 100%)',
+            buttonSecondary: '#EFE2CE',
+            tabActive: '#9A4B16',
+            tabHover: 'rgba(154, 75, 22, 0.12)',
+            link: '#9A4B16',
+            selection: 'rgba(154, 75, 22, 0.20)',
+            focusRing: '#9A4B16',
+          },
+          status,
+        };
+      }
+      return {
+        background: {
+          pageBg: '#1C110A',
+          pageBgSecondary: '#26170E',
+          pageBgGradient:
+            ctx?.fallbackGradient ||
+            'radial-gradient(circle at 20% 20%, rgba(229, 184, 126, 0.16) 0%, transparent 55%), linear-gradient(145deg, #24150B 0%, #1B0F07 52%, #130A05 100%)',
+          pageOverlay: ctx?.overlayBg || 'rgba(28, 17, 10, 0.18)',
+          ambientColor: 'rgba(229, 184, 126, 0.15)',
+          wallpaperOverlay: 'rgba(28, 17, 10, 0.25)',
+        },
+        brand: {
+          primary: '#E5B87E',
+          primaryHover: '#F0C996',
+          primaryActive: '#D19F61',
+          primarySoft: 'rgba(229, 184, 126, 0.16)',
+          primaryContrast: '#1C110A',
+          secondary: '#C68B59',
+          secondaryHover: '#D69E6E',
+          secondarySoft: 'rgba(198, 139, 89, 0.20)',
+          secondaryContrast: '#1C110A',
+          accent: '#F5DEB3',
+          accentHover: '#FFE9C2',
+          accentSoft: 'rgba(245, 222, 179, 0.18)',
+          accentContrast: '#1C110A',
+        },
+        surface: {
+          surface: '#2B1D16',
+          surfaceSecondary: '#33221A',
+          surfaceTertiary: '#3B271E',
+          surfaceElevated: '#452E23',
+          surfaceNested: '#221610',
+          surfaceInteractive: '#3D281E',
+        },
+        text: {
+          textPrimary: '#FDF5E6',
+          textHeading: '#FFF8DC',
+          textSecondary: '#E6D2B5',
+          textMuted: '#B89F80',
+          textInverse: '#1C110A',
+          textLink: '#E5B87E',
+        },
+        border: {
+          border: 'rgba(245, 222, 179, 0.36)',
+          borderSubtle: 'rgba(245, 222, 179, 0.24)',
+          borderStrong: 'rgba(245, 222, 179, 0.54)',
+          borderFocus: '#E5B87E',
+          divider: 'rgba(245, 222, 179, 0.20)',
+        },
+        interactive: {
+          buttonPrimary: 'linear-gradient(135deg, #8B5A2B 0%, #522E10 100%)',
+          buttonPrimaryHover: 'linear-gradient(135deg, #9E6834 0%, #633814 100%)',
+          buttonSecondary: '#3B271E',
+          tabActive: '#E5B87E',
+          tabHover: 'rgba(229, 184, 126, 0.14)',
+          link: '#E5B87E',
+          selection: 'rgba(229, 184, 126, 0.24)',
+          focusRing: '#E5B87E',
+        },
+        status,
+      };
+    }
+
+    case 'walnut-wood': {
+      if (!isDark) {
+        return {
+          background: {
+            pageBg: '#F3E8D8',
+            pageBgSecondary: '#E8D8C2',
+            pageBgGradient:
+              ctx?.fallbackGradient ||
+              'radial-gradient(circle at 20% 20%, rgba(146, 64, 14, 0.14) 0%, transparent 55%), linear-gradient(145deg, #F5ECDF 0%, #EADBC6 52%, #DFCCA8 100%)',
+            pageOverlay: ctx?.overlayBg || 'rgba(243, 232, 216, 0.08)',
+            ambientColor: 'rgba(146, 64, 14, 0.14)',
+            wallpaperOverlay: 'rgba(243, 232, 216, 0.10)',
+          },
+          brand: {
+            primary: '#92400E',
+            primaryHover: '#78350F',
+            primaryActive: '#5F290B',
+            primarySoft: 'rgba(146, 64, 14, 0.14)',
+            primaryContrast: '#FFFFFF',
+            secondary: '#B45309',
+            secondaryHover: '#92400E',
+            secondarySoft: 'rgba(180, 83, 9, 0.14)',
+            secondaryContrast: '#FFFFFF',
+            accent: '#D97706',
+            accentHover: '#B45309',
+            accentSoft: 'rgba(217, 119, 6, 0.18)',
+            accentContrast: '#FFFFFF',
+          },
+          surface: {
+            surface: '#FAF3E8',
+            surfaceSecondary: '#F4E9D8',
+            surfaceTertiary: '#ECDEC8',
+            surfaceElevated: '#FFFDF9',
+            surfaceNested: '#E5D4BA',
+            surfaceInteractive: '#FFF9F0',
+          },
+          text: {
+            textPrimary: '#2A180D',
+            textHeading: '#1C0F07',
+            textSecondary: '#57361E',
+            textMuted: '#785032',
+            textInverse: '#FFFBF4',
+            textLink: '#92400E',
+          },
+          border: {
+            border: 'rgba(146, 64, 14, 0.32)',
+            borderSubtle: 'rgba(146, 64, 14, 0.22)',
+            borderStrong: 'rgba(146, 64, 14, 0.48)',
+            borderFocus: '#92400E',
+            divider: 'rgba(146, 64, 14, 0.16)',
+          },
+          interactive: {
+            buttonPrimary: 'linear-gradient(135deg, #9A5B25 0%, #6B3B16 100%)',
+            buttonPrimaryHover: 'linear-gradient(135deg, #824B1D 0%, #572F10 100%)',
+            buttonSecondary: '#ECDEC8',
+            tabActive: '#92400E',
+            tabHover: 'rgba(146, 64, 14, 0.12)',
+            link: '#92400E',
+            selection: 'rgba(146, 64, 14, 0.20)',
+            focusRing: '#92400E',
+          },
+          status,
+        };
+      }
+      return {
+        background: {
+          pageBg: '#160D08',
+          pageBgSecondary: '#1F130B',
+          pageBgGradient:
+            ctx?.fallbackGradient ||
+            'radial-gradient(circle at 20% 20%, rgba(245, 196, 120, 0.15) 0%, transparent 55%), linear-gradient(145deg, #1E120A 0%, #150C07 52%, #0E0804 100%)',
+          pageOverlay: ctx?.overlayBg || 'rgba(22, 13, 8, 0.18)',
+          ambientColor: 'rgba(245, 196, 120, 0.15)',
+          wallpaperOverlay: 'rgba(22, 13, 8, 0.25)',
+        },
+        brand: {
+          primary: '#F5C478',
+          primaryHover: '#FAD293',
+          primaryActive: '#E0AE5E',
+          primarySoft: 'rgba(245, 196, 120, 0.16)',
+          primaryContrast: '#1B1009',
+          secondary: '#D97706',
+          secondaryHover: '#F59E0B',
+          secondarySoft: 'rgba(217, 119, 6, 0.20)',
+          secondaryContrast: '#1B1009',
+          accent: '#FDE68A',
+          accentHover: '#FEF08A',
+          accentSoft: 'rgba(253, 230, 138, 0.18)',
+          accentContrast: '#1B1009',
+        },
+        surface: {
+          surface: '#2A190F',
+          surfaceSecondary: '#331F13',
+          surfaceTertiary: '#3B2416',
+          surfaceElevated: '#462B1B',
+          surfaceNested: '#21130B',
+          surfaceInteractive: '#3E2618',
+        },
+        text: {
+          textPrimary: '#FDF6EC',
+          textHeading: '#FFFBF4',
+          textSecondary: '#E5D1B8',
+          textMuted: '#B59B7D',
+          textInverse: '#1B1009',
+          textLink: '#F5C478',
+        },
+        border: {
+          border: 'rgba(245, 196, 120, 0.34)',
+          borderSubtle: 'rgba(245, 196, 120, 0.22)',
+          borderStrong: 'rgba(245, 196, 120, 0.50)',
+          borderFocus: '#F5C478',
+          divider: 'rgba(245, 196, 120, 0.18)',
+        },
+        interactive: {
+          buttonPrimary: 'linear-gradient(135deg, #F5C478 0%, #D97706 100%)',
+          buttonPrimaryHover: 'linear-gradient(135deg, #FAD293 0%, #F59E0B 100%)',
+          buttonSecondary: '#3B2416',
+          tabActive: '#F5C478',
+          tabHover: 'rgba(245, 196, 120, 0.14)',
+          link: '#F5C478',
+          selection: 'rgba(245, 196, 120, 0.24)',
+          focusRing: '#F5C478',
+        },
+        status,
+      };
+    }
+
+    case 'deep-ocean': {
+      if (!isDark) {
+        return {
+          background: {
+            pageBg: '#CBE9FD',
+            pageBgSecondary: '#B3DDFC',
+            pageBgGradient:
+              ctx?.fallbackGradient ||
+              'radial-gradient(circle at 18% 20%, rgba(115, 191, 255, 0.45) 0%, transparent 55%), radial-gradient(circle at 82% 82%, rgba(55, 129, 252, 0.32) 0%, transparent 60%), linear-gradient(145deg, #CBE9FD 0%, #9BD2FE 52%, #73BFFF 100%)',
+            pageOverlay: ctx?.overlayBg || 'rgba(203, 233, 253, 0.10)',
+            ambientColor: 'rgba(25, 81, 252, 0.16)',
+            wallpaperOverlay: 'rgba(203, 233, 253, 0.12)',
+          },
+          brand: {
+            primary: '#1951FC',
+            primaryHover: '#123FD6',
+            primaryActive: '#0D31B0',
+            primarySoft: 'rgba(25, 81, 252, 0.14)',
+            primaryContrast: '#FFFFFF',
+            secondary: '#0284C7',
+            secondaryHover: '#0369A1',
+            secondarySoft: 'rgba(2, 132, 199, 0.14)',
+            secondaryContrast: '#FFFFFF',
+            accent: '#0891B2',
+            accentHover: '#0E7490',
+            accentSoft: 'rgba(8, 145, 178, 0.16)',
+            accentContrast: '#FFFFFF',
+          },
+          surface: {
+            surface: '#E0F2FE',
+            surfaceSecondary: 'rgba(224, 242, 254, 0.85)',
+            surfaceTertiary: 'rgba(240, 249, 255, 0.78)',
+            surfaceElevated: '#F0F9FF',
+            surfaceNested: 'rgba(186, 230, 253, 0.55)',
+            surfaceInteractive: 'rgba(255, 255, 255, 0.82)',
+          },
+          text: {
+            textPrimary: '#03195B',
+            textHeading: '#02103E',
+            textSecondary: '#1E4E79',
+            textMuted: '#3B6998',
+            textInverse: '#F0F9FF',
+            textLink: '#1951FC',
+          },
+          border: {
+            border: 'rgba(255, 255, 255, 0.72)',
+            borderSubtle: 'rgba(25, 81, 252, 0.20)',
+            borderStrong: 'rgba(25, 81, 252, 0.42)',
+            borderFocus: '#1951FC',
+            divider: 'rgba(25, 81, 252, 0.16)',
+          },
+          interactive: {
+            buttonPrimary: 'linear-gradient(135deg, #1951FC 0%, #0284C7 100%)',
+            buttonPrimaryHover: 'linear-gradient(135deg, #123FD6 0%, #0369A1 100%)',
+            buttonSecondary: 'rgba(240, 249, 255, 0.88)',
+            tabActive: '#1951FC',
+            tabHover: 'rgba(25, 81, 252, 0.12)',
+            link: '#1951FC',
+            selection: 'rgba(25, 81, 252, 0.20)',
+            focusRing: '#1951FC',
+          },
+          status,
+        };
+      }
+      return {
+        background: {
+          pageBg: '#050B14',
+          pageBgSecondary: '#0A1128',
+          pageBgGradient:
+            ctx?.fallbackGradient ||
+            'radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.18) 0%, transparent 55%), radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.14) 0%, transparent 60%), linear-gradient(145deg, #0A1128 0%, #050B14 50%, #030712 100%)',
+          pageOverlay: ctx?.overlayBg || 'rgba(5, 11, 20, 0.22)',
+          ambientColor: 'rgba(56, 189, 248, 0.18)',
+          wallpaperOverlay: 'rgba(5, 11, 20, 0.28)',
+        },
+        brand: {
+          primary: '#38BDF8',
+          primaryHover: '#7DD3FC',
+          primaryActive: '#0EA5E9',
+          primarySoft: 'rgba(56, 189, 248, 0.16)',
+          primaryContrast: '#030712',
+          secondary: '#06B6D4',
+          secondaryHover: '#22D3EE',
+          secondarySoft: 'rgba(6, 182, 212, 0.18)',
+          secondaryContrast: '#030712',
+          accent: '#0284C7',
+          accentHover: '#0EA5E9',
+          accentSoft: 'rgba(2, 132, 199, 0.22)',
+          accentContrast: '#FFFFFF',
+        },
+        surface: {
+          surface: '#0D1C38',
+          surfaceSecondary: 'rgba(13, 28, 56, 0.86)',
+          surfaceTertiary: 'rgba(16, 34, 68, 0.78)',
+          surfaceElevated: '#13284C',
+          surfaceNested: 'rgba(9, 20, 42, 0.85)',
+          surfaceInteractive: 'rgba(20, 40, 78, 0.85)',
+        },
+        text: {
+          textPrimary: '#E2E8F0',
+          textHeading: '#F0F9FF',
+          textSecondary: '#BAE6FD',
+          textMuted: '#7DD3FC',
+          textInverse: '#050B14',
+          textLink: '#38BDF8',
+        },
+        border: {
+          border: 'rgba(56, 189, 248, 0.34)',
+          borderSubtle: 'rgba(56, 189, 248, 0.22)',
+          borderStrong: 'rgba(56, 189, 248, 0.52)',
+          borderFocus: '#38BDF8',
+          divider: 'rgba(56, 189, 248, 0.20)',
+        },
+        interactive: {
+          buttonPrimary: 'linear-gradient(135deg, #06B6D4 0%, #0284C7 100%)',
+          buttonPrimaryHover: 'linear-gradient(135deg, #22D3EE 0%, #0EA5E9 100%)',
+          buttonSecondary: 'rgba(16, 28, 56, 0.88)',
+          tabActive: '#38BDF8',
+          tabHover: 'rgba(56, 189, 248, 0.16)',
+          link: '#38BDF8',
+          selection: 'rgba(56, 189, 248, 0.26)',
+          focusRing: '#38BDF8',
+        },
+        status,
+      };
+    }
+
+    case 'neumorphism-soft-ui': {
+      if (!isDark) {
+        return {
+          background: {
+            pageBg: '#E0E5EC',
+            pageBgSecondary: '#D6DCE5',
+            pageBgGradient: ctx?.fallbackGradient || '#E0E5EC',
+            pageOverlay: 'transparent',
+            ambientColor: 'rgba(79, 70, 229, 0.10)',
+            wallpaperOverlay: 'transparent',
+          },
+          brand: {
+            primary: '#4F46E5',
+            primaryHover: '#4338CA',
+            primaryActive: '#3730A3',
+            primarySoft: 'rgba(79, 70, 229, 0.12)',
+            primaryContrast: '#FFFFFF',
+            secondary: '#6366F1',
+            secondaryHover: '#4F46E5',
+            secondarySoft: 'rgba(99, 102, 241, 0.14)',
+            secondaryContrast: '#FFFFFF',
+            accent: '#0EA5E9',
+            accentHover: '#0284C7',
+            accentSoft: 'rgba(14, 165, 233, 0.14)',
+            accentContrast: '#FFFFFF',
+          },
+          surface: {
+            surface: '#E0E5EC',
+            surfaceSecondary: '#E0E5EC',
+            surfaceTertiary: '#E0E5EC',
+            surfaceElevated: '#E6EBF2',
+            surfaceNested: '#D9DFE8',
+            surfaceInteractive: '#E0E5EC',
+          },
+          text: {
+            textPrimary: '#1E293B',
+            textHeading: '#0F172A',
+            textSecondary: '#334155',
+            textMuted: '#64748B',
+            textInverse: '#FFFFFF',
+            textLink: '#4F46E5',
+          },
+          border: {
+            border: 'rgba(163, 177, 198, 0.35)',
+            borderSubtle: 'rgba(163, 177, 198, 0.22)',
+            borderStrong: 'rgba(163, 177, 198, 0.55)',
+            borderFocus: '#4F46E5',
+            divider: 'rgba(163, 177, 198, 0.28)',
+          },
+          interactive: {
+            buttonPrimary: 'linear-gradient(135deg, #4F46E5 0%, #3B82F6 100%)',
+            buttonPrimaryHover: 'linear-gradient(135deg, #4338CA 0%, #2563EB 100%)',
+            buttonSecondary: '#E0E5EC',
+            tabActive: '#4F46E5',
+            tabHover: 'rgba(79, 70, 229, 0.10)',
+            link: '#4F46E5',
+            selection: 'rgba(79, 70, 229, 0.18)',
+            focusRing: '#4F46E5',
+          },
+          status,
+        };
+      }
+      return {
+        background: {
+          pageBg: '#202633',
+          pageBgSecondary: '#1B202C',
+          pageBgGradient: ctx?.fallbackGradient || '#202633',
+          pageOverlay: 'transparent',
+          ambientColor: 'rgba(129, 140, 248, 0.12)',
+          wallpaperOverlay: 'transparent',
+        },
+        brand: {
+          primary: '#818CF8',
+          primaryHover: '#A5B4FC',
+          primaryActive: '#6366F1',
+          primarySoft: 'rgba(129, 140, 248, 0.16)',
+          primaryContrast: '#0F172A',
+          secondary: '#6366F1',
+          secondaryHover: '#818CF8',
+          secondarySoft: 'rgba(99, 102, 241, 0.18)',
+          secondaryContrast: '#FFFFFF',
+          accent: '#38BDF8',
+          accentHover: '#7DD3FC',
+          accentSoft: 'rgba(56, 189, 248, 0.16)',
+          accentContrast: '#0F172A',
+        },
+        surface: {
+          surface: '#202633',
+          surfaceSecondary: '#202633',
+          surfaceTertiary: '#202633',
+          surfaceElevated: '#252C3B',
+          surfaceNested: '#1B202B',
+          surfaceInteractive: '#202633',
+        },
+        text: {
+          textPrimary: '#E6ECF5',
+          textHeading: '#F8FAFC',
+          textSecondary: '#B8C4D6',
+          textMuted: '#8896AB',
+          textInverse: '#12161F',
+          textLink: '#818CF8',
+        },
+        border: {
+          border: 'rgba(55, 66, 85, 0.45)',
+          borderSubtle: 'rgba(55, 66, 85, 0.28)',
+          borderStrong: 'rgba(129, 140, 248, 0.45)',
+          borderFocus: '#818CF8',
+          divider: 'rgba(55, 66, 85, 0.35)',
+        },
+        interactive: {
+          buttonPrimary: 'linear-gradient(135deg, #6366F1 0%, #4F46E5 100%)',
+          buttonPrimaryHover: 'linear-gradient(135deg, #818CF8 0%, #6366F1 100%)',
+          buttonSecondary: '#202633',
+          tabActive: '#818CF8',
+          tabHover: 'rgba(129, 140, 248, 0.14)',
+          link: '#818CF8',
+          selection: 'rgba(129, 140, 248, 0.24)',
+          focusRing: '#818CF8',
+        },
+        status,
+      };
+    }
+
+    case 'flat-soft-ui':
+    case 'soft-elevated-ui': {
+      if (mechanism === 'color') {
+        return {
+          background: {
+            pageBg: '#1E1B4B',
+            pageBgSecondary: '#2E1065',
+            pageBgGradient:
+              ctx?.fallbackGradient ||
+              'linear-gradient(135deg, #1E1B4B 0%, #31104B 50%, #0F172A 100%)',
+            pageOverlay: ctx?.overlayBg || 'rgba(30, 27, 75, 0.12)',
+            ambientColor: 'rgba(139, 92, 246, 0.22)',
+            wallpaperOverlay: 'rgba(30, 27, 75, 0.18)',
+          },
+          brand: {
+            primary: '#A855F7',
+            primaryHover: '#C084FC',
+            primaryActive: '#9333EA',
+            primarySoft: 'rgba(168, 85, 247, 0.18)',
+            primaryContrast: '#FFFFFF',
+            secondary: '#EC4899',
+            secondaryHover: '#F472B6',
+            secondarySoft: 'rgba(236, 72, 153, 0.18)',
+            secondaryContrast: '#FFFFFF',
+            accent: '#38BDF8',
+            accentHover: '#7DD3FC',
+            accentSoft: 'rgba(56, 189, 248, 0.18)',
+            accentContrast: '#0F172A',
+          },
+          surface: {
+            surface: '#28245C',
+            surfaceSecondary: '#302B6A',
+            surfaceTertiary: '#383278',
+            surfaceElevated: '#413B87',
+            surfaceNested: '#211D4E',
+            surfaceInteractive: '#352F73',
+          },
+          text: {
+            textPrimary: '#F4F7FB',
+            textHeading: '#FFFFFF',
+            textSecondary: '#DDD6FE',
+            textMuted: '#A5B4FC',
+            textInverse: '#1E1B4B',
+            textLink: '#C084FC',
+          },
+          border: {
+            border: 'rgba(192, 132, 252, 0.32)',
+            borderSubtle: 'rgba(192, 132, 252, 0.20)',
+            borderStrong: 'rgba(192, 132, 252, 0.50)',
+            borderFocus: '#C084FC',
+            divider: 'rgba(192, 132, 252, 0.22)',
+          },
+          interactive: {
+            buttonPrimary: 'linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)',
+            buttonPrimaryHover: 'linear-gradient(135deg, #A855F7 0%, #F472B6 100%)',
+            buttonSecondary: '#383278',
+            tabActive: '#A855F7',
+            tabHover: 'rgba(168, 85, 247, 0.16)',
+            link: '#C084FC',
+            selection: 'rgba(168, 85, 247, 0.26)',
+            focusRing: '#C084FC',
+          },
+          status,
+        };
+      }
+      if (!isDark) {
+        return {
+          background: {
+            pageBg: '#F1F5F9',
+            pageBgSecondary: '#E2E8F0',
+            pageBgGradient:
+              ctx?.fallbackGradient ||
+              'linear-gradient(145deg, #F8FAFC 0%, #F1F5F9 52%, #E2E8F0 100%)',
+            pageOverlay: ctx?.overlayBg || 'transparent',
+            ambientColor: 'rgba(67, 56, 202, 0.08)',
+            wallpaperOverlay: 'transparent',
+          },
+          brand: {
+            primary: '#4338CA',
+            primaryHover: '#3730A3',
+            primaryActive: '#312E81',
+            primarySoft: 'rgba(67, 56, 202, 0.10)',
+            primaryContrast: '#FFFFFF',
+            secondary: '#0284C7',
+            secondaryHover: '#0369A1',
+            secondarySoft: 'rgba(2, 132, 199, 0.12)',
+            secondaryContrast: '#FFFFFF',
+            accent: '#059669',
+            accentHover: '#047857',
+            accentSoft: 'rgba(5, 150, 105, 0.12)',
+            accentContrast: '#FFFFFF',
+          },
+          surface: {
+            surface: '#FFFFFF',
+            surfaceSecondary: '#F8FAFC',
+            surfaceTertiary: '#F1F5F9',
+            surfaceElevated: '#FFFFFF',
+            surfaceNested: '#E2E8F0',
+            surfaceInteractive: '#F8FAFC',
+          },
+          text: {
+            textPrimary: '#1E293B',
+            textHeading: '#0F172A',
+            textSecondary: '#475569',
+            textMuted: '#64748B',
+            textInverse: '#FFFFFF',
+            textLink: '#4338CA',
+          },
+          border: {
+            border: '#CBD5E1',
+            borderSubtle: '#E2E8F0',
+            borderStrong: '#94A3B8',
+            borderFocus: '#4338CA',
+            divider: '#E2E8F0',
+          },
+          interactive: {
+            buttonPrimary: 'linear-gradient(135deg, #4338CA 0%, #2563EB 100%)',
+            buttonPrimaryHover: 'linear-gradient(135deg, #3730A3 0%, #1D4ED8 100%)',
+            buttonSecondary: '#F1F5F9',
+            tabActive: '#4338CA',
+            tabHover: 'rgba(67, 56, 202, 0.08)',
+            link: '#4338CA',
+            selection: 'rgba(67, 56, 202, 0.16)',
+            focusRing: '#4338CA',
+          },
+          status,
+        };
+      }
+      return {
+        background: {
+          pageBg: '#0F172A',
+          pageBgSecondary: '#1E293B',
+          pageBgGradient:
+            ctx?.fallbackGradient ||
+            'linear-gradient(145deg, #0F172A 0%, #1E293B 52%, #090E1A 100%)',
+          pageOverlay: ctx?.overlayBg || 'transparent',
+          ambientColor: 'rgba(56, 189, 248, 0.12)',
+          wallpaperOverlay: 'transparent',
+        },
+        brand: {
+          primary: '#38BDF8',
+          primaryHover: '#7DD3FC',
+          primaryActive: '#0EA5E9',
+          primarySoft: 'rgba(56, 189, 248, 0.14)',
+          primaryContrast: '#0F172A',
+          secondary: '#818CF8',
+          secondaryHover: '#A5B4FC',
+          secondarySoft: 'rgba(129, 140, 248, 0.16)',
+          secondaryContrast: '#0F172A',
+          accent: '#34D399',
+          accentHover: '#6EE7B7',
+          accentSoft: 'rgba(52, 211, 153, 0.16)',
+          accentContrast: '#0F172A',
+        },
+        surface: {
+          surface: '#1E293B',
+          surfaceSecondary: '#243044',
+          surfaceTertiary: '#2A374E',
+          surfaceElevated: '#334155',
+          surfaceNested: '#161F2E',
+          surfaceInteractive: '#293548',
+        },
+        text: {
+          textPrimary: '#F1F5F9',
+          textHeading: '#F8FAFC',
+          textSecondary: '#CBD5E1',
+          textMuted: '#94A3B8',
+          textInverse: '#0F172A',
+          textLink: '#38BDF8',
+        },
+        border: {
+          border: 'rgba(148, 163, 184, 0.24)',
+          borderSubtle: 'rgba(148, 163, 184, 0.16)',
+          borderStrong: 'rgba(148, 163, 184, 0.40)',
+          borderFocus: '#38BDF8',
+          divider: 'rgba(148, 163, 184, 0.18)',
+        },
+        interactive: {
+          buttonPrimary: 'linear-gradient(135deg, #38BDF8 0%, #818CF8 100%)',
+          buttonPrimaryHover: 'linear-gradient(135deg, #7DD3FC 0%, #A5B4FC 100%)',
+          buttonSecondary: '#2A374E',
+          tabActive: '#38BDF8',
+          tabHover: 'rgba(56, 189, 248, 0.14)',
+          link: '#38BDF8',
+          selection: 'rgba(56, 189, 248, 0.22)',
+          focusRing: '#38BDF8',
+        },
+        status,
+      };
+    }
+
+    case 'mica-fluent': {
+      if (!isDark) {
+        return {
+          background: {
+            pageBg: '#F4F1F8',
+            pageBgSecondary: '#EAE4F2',
+            pageBgGradient:
+              ctx?.fallbackGradient ||
+              'radial-gradient(circle at 15% 18%, rgba(219, 39, 119, 0.14) 0%, transparent 48%), radial-gradient(circle at 84% 80%, rgba(126, 34, 206, 0.12) 0%, transparent 52%), linear-gradient(145deg, #F8F5FA 0%, #EFEAF6 52%, #E5ECF6 100%)',
+            pageOverlay: ctx?.overlayBg || 'rgba(244, 241, 248, 0.08)',
+            ambientColor: 'rgba(219, 39, 119, 0.12)',
+            wallpaperOverlay: 'rgba(244, 241, 248, 0.10)',
+          },
+          brand: {
+            primary: '#DB2777',
+            primaryHover: '#BE185D',
+            primaryActive: '#9D174D',
+            primarySoft: 'rgba(219, 39, 119, 0.12)',
+            primaryContrast: '#FFFFFF',
+            secondary: '#7E22CE',
+            secondaryHover: '#6B21A8',
+            secondarySoft: 'rgba(126, 34, 206, 0.12)',
+            secondaryContrast: '#FFFFFF',
+            accent: '#0891B2',
+            accentHover: '#0E7490',
+            accentSoft: 'rgba(8, 145, 178, 0.14)',
+            accentContrast: '#FFFFFF',
+          },
+          surface: {
+            surface: 'rgba(255, 255, 255, 0.82)',
+            surfaceSecondary: 'rgba(250, 248, 253, 0.85)',
+            surfaceTertiary: 'rgba(243, 239, 249, 0.78)',
+            surfaceElevated: 'rgba(255, 255, 255, 0.92)',
+            surfaceNested: 'rgba(237, 232, 245, 0.72)',
+            surfaceInteractive: 'rgba(255, 255, 255, 0.88)',
+          },
+          text: {
+            textPrimary: '#1E162B',
+            textHeading: '#130D1C',
+            textSecondary: '#4A3E5D',
+            textMuted: '#6E6183',
+            textInverse: '#FFFFFF',
+            textLink: '#DB2777',
+          },
+          border: {
+            border: 'rgba(255, 255, 255, 0.78)',
+            borderSubtle: 'rgba(219, 39, 119, 0.18)',
+            borderStrong: 'rgba(219, 39, 119, 0.38)',
+            borderFocus: '#DB2777',
+            divider: 'rgba(126, 34, 206, 0.14)',
+          },
+          interactive: {
+            buttonPrimary: 'linear-gradient(135deg, #DB2777 0%, #7E22CE 100%)',
+            buttonPrimaryHover: 'linear-gradient(135deg, #BE185D 0%, #6B21A8 100%)',
+            buttonSecondary: 'rgba(243, 239, 249, 0.85)',
+            tabActive: '#DB2777',
+            tabHover: 'rgba(219, 39, 119, 0.10)',
+            link: '#DB2777',
+            selection: 'rgba(219, 39, 119, 0.18)',
+            focusRing: '#DB2777',
+          },
+          status,
+        };
+      }
+      return {
+        background: {
+          pageBg: '#090D1A',
+          pageBgSecondary: '#12162B',
+          pageBgGradient:
+            ctx?.fallbackGradient ||
+            'radial-gradient(circle at 12% 16%, rgba(244, 114, 182, 0.18) 0%, transparent 46%), radial-gradient(circle at 88% 24%, rgba(56, 189, 248, 0.18) 0%, transparent 48%), linear-gradient(145deg, #090D1A 0%, #12162B 48%, #10192D 100%)',
+          pageOverlay: ctx?.overlayBg || 'rgba(9, 13, 26, 0.22)',
+          ambientColor: 'rgba(244, 114, 182, 0.16)',
+          wallpaperOverlay: 'rgba(9, 13, 26, 0.28)',
+        },
+        brand: {
+          primary: '#F472B6',
+          primaryHover: '#F9A8D4',
+          primaryActive: '#EC4899',
+          primarySoft: 'rgba(244, 114, 182, 0.16)',
+          primaryContrast: '#090D1A',
+          secondary: '#C084FC',
+          secondaryHover: '#D8B4FE',
+          secondarySoft: 'rgba(192, 132, 252, 0.18)',
+          secondaryContrast: '#090D1A',
+          accent: '#38BDF8',
+          accentHover: '#7DD3FC',
+          accentSoft: 'rgba(56, 189, 248, 0.18)',
+          accentContrast: '#090D1A',
+        },
+        surface: {
+          surface: '#141826',
+          surfaceSecondary: 'rgba(20, 24, 38, 0.86)',
+          surfaceTertiary: 'rgba(26, 32, 50, 0.80)',
+          surfaceElevated: '#1D2336',
+          surfaceNested: 'rgba(16, 20, 32, 0.84)',
+          surfaceInteractive: 'rgba(30, 37, 56, 0.88)',
+        },
+        text: {
+          textPrimary: '#F1F5F9',
+          textHeading: '#F8FAFC',
+          textSecondary: '#CBD5E1',
+          textMuted: '#94A3B8',
+          textInverse: '#090D1A',
+          textLink: '#F472B6',
+        },
+        border: {
+          border: 'rgba(255, 255, 255, 0.18)',
+          borderSubtle: 'rgba(244, 114, 182, 0.20)',
+          borderStrong: 'rgba(244, 114, 182, 0.42)',
+          borderFocus: '#F472B6',
+          divider: 'rgba(255, 255, 255, 0.14)',
+        },
+        interactive: {
+          buttonPrimary: 'linear-gradient(135deg, #F472B6 0%, #C084FC 52%, #60A5FA 100%)',
+          buttonPrimaryHover: 'linear-gradient(135deg, #F9A8D4 0%, #D8B4FE 52%, #93C5FD 100%)',
+          buttonSecondary: 'rgba(26, 32, 50, 0.85)',
+          tabActive: '#F472B6',
+          tabHover: 'rgba(244, 114, 182, 0.15)',
+          link: '#F472B6',
+          selection: 'rgba(244, 114, 182, 0.24)',
+          focusRing: '#F472B6',
+        },
+        status,
+      };
+    }
+
+    case 'liquid-glass':
+    default: {
+      const primary = ctx?.primaryHex || (isDark ? '#B5A7F4' : '#7E22CE');
+      if (!isDark) {
+        return {
+          background: {
+            pageBg: '#F6F4FA',
+            pageBgSecondary: '#EDE9F6',
+            pageBgGradient:
+              ctx?.fallbackGradient ||
+              'radial-gradient(circle at 16% 18%, rgba(126, 34, 206, 0.14) 0%, transparent 48%), radial-gradient(circle at 84% 80%, rgba(219, 39, 119, 0.12) 0%, transparent 52%), linear-gradient(145deg, #F8F6FC 0%, #EFEBF8 52%, #E8F0FA 100%)',
+            pageOverlay: ctx?.overlayBg || 'rgba(246, 244, 250, 0.08)',
+            ambientColor: 'rgba(126, 34, 206, 0.12)',
+            wallpaperOverlay: 'rgba(246, 244, 250, 0.10)',
+          },
+          brand: {
+            primary,
+            primaryHover: '#6B21A8',
+            primaryActive: '#581C87',
+            primarySoft: 'rgba(126, 34, 206, 0.12)',
+            primaryContrast: '#FFFFFF',
+            secondary: '#DB2777',
+            secondaryHover: '#BE185D',
+            secondarySoft: 'rgba(219, 39, 119, 0.12)',
+            secondaryContrast: '#FFFFFF',
+            accent: '#0891B2',
+            accentHover: '#0E7490',
+            accentSoft: 'rgba(8, 145, 178, 0.14)',
+            accentContrast: '#FFFFFF',
+          },
+          surface: {
+            surface: ctx?.surfaceHex || 'rgba(255, 255, 255, 0.78)',
+            surfaceSecondary: 'rgba(255, 255, 255, 0.84)',
+            surfaceTertiary: 'rgba(255, 255, 255, 0.72)',
+            surfaceElevated: 'rgba(255, 255, 255, 0.92)',
+            surfaceNested: 'rgba(248, 246, 252, 0.70)',
+            surfaceInteractive: 'rgba(255, 255, 255, 0.88)',
+          },
+          text: {
+            textPrimary: '#1E293B',
+            textHeading: '#0F172A',
+            textSecondary: '#475569',
+            textMuted: '#64748B',
+            textInverse: '#FFFFFF',
+            textLink: primary,
+          },
+          border: {
+            border: 'rgba(255, 255, 255, 0.75)',
+            borderSubtle: 'rgba(15, 23, 42, 0.10)',
+            borderStrong: 'rgba(126, 34, 206, 0.35)',
+            borderFocus: primary,
+            divider: 'rgba(15, 23, 42, 0.10)',
+          },
+          interactive: {
+            buttonPrimary: `linear-gradient(135deg, ${primary} 0%, #DB2777 100%)`,
+            buttonPrimaryHover: 'linear-gradient(135deg, #6B21A8 0%, #BE185D 100%)',
+            buttonSecondary: 'rgba(255, 255, 255, 0.78)',
+            tabActive: primary,
+            tabHover: 'rgba(126, 34, 206, 0.10)',
+            link: primary,
+            selection: 'rgba(126, 34, 206, 0.18)',
+            focusRing: primary,
+          },
+          status,
+        };
+      }
+      return {
+        background: {
+          pageBg: '#101A2B',
+          pageBgSecondary: '#171F33',
+          pageBgGradient:
+            ctx?.fallbackGradient ||
+            'radial-gradient(circle at 18% 18%, rgba(181, 167, 244, 0.16) 0%, transparent 52%), radial-gradient(circle at 82% 82%, rgba(56, 189, 248, 0.14) 0%, transparent 54%), linear-gradient(145deg, #101A2B 0%, #171F33 52%, #0B1220 100%)',
+          pageOverlay: ctx?.overlayBg || 'rgba(16, 26, 43, 0.20)',
+          ambientColor: 'rgba(181, 167, 244, 0.16)',
+          wallpaperOverlay: 'rgba(16, 26, 43, 0.25)',
+        },
+        brand: {
+          primary,
+          primaryHover: '#C9BEF8',
+          primaryActive: '#9B89EC',
+          primarySoft: 'rgba(181, 167, 244, 0.16)',
+          primaryContrast: '#101A2B',
+          secondary: '#F472B6',
+          secondaryHover: '#F9A8D4',
+          secondarySoft: 'rgba(244, 114, 182, 0.18)',
+          secondaryContrast: '#101A2B',
+          accent: '#38BDF8',
+          accentHover: '#7DD3FC',
+          accentSoft: 'rgba(56, 189, 248, 0.18)',
+          accentContrast: '#101A2B',
+        },
+        surface: {
+          surface: ctx?.surfaceHex || 'rgba(20, 28, 46, 0.78)',
+          surfaceSecondary: 'rgba(24, 34, 56, 0.84)',
+          surfaceTertiary: 'rgba(28, 40, 64, 0.74)',
+          surfaceElevated: 'rgba(32, 46, 74, 0.90)',
+          surfaceNested: 'rgba(16, 24, 40, 0.76)',
+          surfaceInteractive: 'rgba(30, 42, 68, 0.85)',
+        },
+        text: {
+          textPrimary: '#F2F4FC',
+          textHeading: '#F8FAFC',
+          textSecondary: '#CBD5E1',
+          textMuted: '#94A3B8',
+          textInverse: '#101A2B',
+          textLink: primary,
+        },
+        border: {
+          border: 'rgba(255, 255, 255, 0.16)',
+          borderSubtle: 'rgba(255, 255, 255, 0.12)',
+          borderStrong: 'rgba(181, 167, 244, 0.42)',
+          borderFocus: primary,
+          divider: 'rgba(255, 255, 255, 0.12)',
+        },
+        interactive: {
+          buttonPrimary: `linear-gradient(135deg, ${primary} 0%, #38BDF8 100%)`,
+          buttonPrimaryHover: 'linear-gradient(135deg, #C9BEF8 0%, #7DD3FC 100%)',
+          buttonSecondary: 'rgba(28, 40, 64, 0.82)',
+          tabActive: primary,
+          tabHover: 'rgba(181, 167, 244, 0.14)',
+          link: primary,
+          selection: 'rgba(181, 167, 244, 0.24)',
+          focusRing: primary,
+        },
+        status,
+      };
+    }
+  }
+}
+
+export function mergeThemeColorPalette(
+  base: ThemeColorPalette,
+  patch?: ThemeColorPalettePatch
+): ThemeColorPalette {
+  if (!patch) return base;
+  return {
+    background: { ...base.background, ...(patch.background || {}) },
+    brand: { ...base.brand, ...(patch.brand || {}) },
+    surface: { ...base.surface, ...(patch.surface || {}) },
+    text: { ...base.text, ...(patch.text || {}) },
+    border: { ...base.border, ...(patch.border || {}) },
+    interactive: { ...base.interactive, ...(patch.interactive || {}) },
+    status: { ...base.status, ...(patch.status || {}) },
+  };
+}
+

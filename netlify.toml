@@ -1,15 +1,16 @@
+# Full-stack Vite + Express app: deploy using Node.js (`npm run build && npm start`)
+# so /api/* routes (Gemini AI & media proxies) execute cleanly.
+# If publishing static dist/ on Netlify, wire /api/* via Netlify Functions rather than
+# adding a global SPA redirect that would mask missing /api/* endpoints.
+
 [build]
   command = "npm run build"
   publish = "dist"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Frame-Options = "DENY"
+    X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

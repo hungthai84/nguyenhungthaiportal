@@ -18,12 +18,14 @@ export const U420_STYLES = `
 }
 
 .dark .u420-scope,
+[data-theme-appearance="dark"] .u420-scope,
+[data-theme-mode="dark"] .u420-scope,
 [data-theme="dark"] .u420-scope {
-  --ux-line: rgba(255, 255, 255, 0.1);
+  --ux-line: var(--border-subcard, rgba(255, 255, 255, 0.1));
   --ux-line-2: rgba(255, 255, 255, 0.26);
   --ux-shadow: rgba(0, 0, 0, 0.45);
   --ux-shadow-strong: rgba(0, 0, 0, 0.72);
-  --ux-accent: #B7A4FF;
+  --ux-accent: var(--color-primary, #B7A4FF);
 }
 
 .u420-t {

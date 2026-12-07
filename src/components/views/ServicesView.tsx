@@ -31,6 +31,7 @@ import { DomainData, SiteTheme } from '@/types';
 import { cn } from '@/lib/utils';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { useTheme } from '@/hooks/useTheme';
+import { resolveTheme } from '@/config/ui/themeResolver';
 import { useLanguage } from '@/context/LanguageContext';
 import { useBannerVideo } from '@/context/BannerVideoContext';
 import { ServiceDomainKey } from '@/utils/bannerVideoMatcher';
@@ -428,9 +429,12 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
   const { serviceAssignments } = useBannerVideo();
   const servicesBannerVideo = getDefaultBannerVideoConfig('services');
   const isEn = language === 'en';
+  const resolvedServicesTheme = resolveTheme(cardStyle);
   const isFlatSoftLight = !isDark;
   const isLeatherTheme =
-    cardStyle === 'cowhide-leather' || cardStyle === 'walnut-wood';
+    resolvedServicesTheme.isDark &&
+    (resolvedServicesTheme.familyId === 'cowhide-leather' ||
+      resolvedServicesTheme.familyId === 'walnut-wood');
   const micaServiceAccents = ['#C65927', '#FF7C17', '#3ABA8F', '#EA1A7F', '#16D6FA', '#5274FF'];
 
   const SERVICE_FLIP_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -866,9 +870,15 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
           pointer-events: none;
         }
 
-        html #services-page-container .service-card-grid-slot {
+        html #services-page-container .service-card-grid-slot,
+        html[data-card-style] #services-page-container #services-cards-grid > .service-card-grid-slot,
+        html.dark[data-card-style] #services-page-container #services-cards-grid > .service-card-grid-slot {
           min-width: 0;
           min-height: 0;
+          border: none !important;
+          border-top: none !important;
+          box-shadow: none !important;
+          background: transparent !important;
         }
 
         /* FLIP CSS classes: yield transform control 100% to Framer Motion during 800ms cubic-bezier(0.22, 1, 0.36, 1) expansion */
@@ -932,17 +942,8 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
 
         /* =================================================================== */
         /* CREATOR STUDIO BENTO (GIAO DIỆN PHẲNG SÁNG — FLAT-SOFT-UI)         */
-        /* Dotted pastel canvas + full-color Bento cards + Spotlight & 3D Tilt */
+        /* Giữ nền thẻ chính #service-main-card đồng bộ 100% với các thẻ chính */
         /* =================================================================== */
-        html[data-card-style="flat-soft-ui"] #services-page-container.services-flat-soft-bento-studio #service-main-card {
-          background-color: #f4f7fb !important;
-          background-image:
-            radial-gradient(circle at 12% 14%, rgba(168, 85, 247, 0.16) 0%, transparent 44%),
-            radial-gradient(circle at 88% 18%, rgba(14, 165, 233, 0.16) 0%, transparent 42%),
-            radial-gradient(circle at 52% 90%, rgba(244, 114, 182, 0.14) 0%, transparent 46%),
-            radial-gradient(rgba(71, 85, 105, 0.13) 1px, transparent 1px) !important;
-          background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px !important;
-        }
 
         html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-multicolor-bento="true"] {
           --mx: 50%;
@@ -978,25 +979,10 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
           color: #334155 !important;
         }
 
-        html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-multicolor-bento="true"]::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          border-radius: inherit;
-          pointer-events: none;
-          z-index: 5;
-          opacity: 0;
-          transition: opacity 0.28s ease;
-          background: radial-gradient(
-            380px circle at var(--mx, 50%) var(--my, 50%),
-            rgba(255, 255, 255, 0.48),
-            rgba(255, 255, 255, 0.14) 42%,
-            transparent 72%
-          ) !important;
-        }
-
+        html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-multicolor-bento="true"]::before,
         html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-multicolor-bento="true"]::after {
           display: none !important;
+          opacity: 0 !important;
         }
 
         html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card .service-card-header svg {
@@ -1011,10 +997,6 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
             box-shadow:
               0 22px 42px -12px rgba(15, 23, 42, 0.16),
               0 10px 20px -6px rgba(15, 23, 42, 0.09) !important;
-          }
-
-          html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card[data-multicolor-bento="true"]:hover::before {
-            opacity: 1 !important;
           }
 
           html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card:hover .service-card-header svg {
@@ -1092,8 +1074,13 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
           id="service-main-card"
           ref={mainCardRef}
           data-main-card="true"
-          data-bento-canvas={isFlatSoftLight ? 'true' : undefined}
+          data-shell-surface="main"
           data-floating-surface="main"
+          data-card-level="1"
+          data-card-type="hero"
+          data-card-surface="glass"
+          data-card-elevation="floating"
+          data-card-interaction="static"
           data-detail-open={expandedDomain ? 'true' : 'false'}
           data-detail-overlay={expandedDomain ? 'true' : 'false'}
           data-element-name="Thẻ chính Trang Dịch Vụ"
@@ -1126,11 +1113,17 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
             data-element-parent="service-main-card"
             className="w-full flex flex-col justify-start gap-[var(--space-card-gap,16px)] min-w-0 flex-1 min-h-full h-auto box-border"
           >
-            {/* 1. HERO BANNER ĐẦU TRANG LĨNH VỰC — GIỮ NGUYÊN VỊ TRÍ ĐỂ ZERO LAYOUT SHIFT */}
+            {/* 1. HERO BANNER ĐẦU TRANG LĨNH VỰC — ẨN KHI BUNG RỘNG THẺ DỊCH VỤ */}
+            {!isAnyCardExpanded && (
             <div
               id="services-hero-banner"
               data-element-type="section"
               data-section-card="true"
+              data-card-level="2"
+              data-card-type="hero"
+              data-card-surface="glass"
+              data-card-elevation="elevated"
+              data-card-interaction="static"
               data-has-compact-menu="true"
               className="banner-card hero-banner group w-full max-w-full min-h-[110px] h-[clamp(120px,17vh,155px)] mx-0 rounded-[var(--radius-banner,14px)] overflow-visible relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 p-[var(--space-card-padding,16px)] z-30 box-border transition-all duration-300"
                   style={{
@@ -1351,6 +1344,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                 )}
               </div>
             </div>
+            )}
 
             {/* 2. VÙNG LƯỚI 6 THẺ LĨNH VỰC & PROGRESSIVE FULL-GRID EXPANSION */}
             <LayoutGroup id="services-cards-layout-group">
@@ -1393,13 +1387,13 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                       driveServiceImg || domain.customIllustrationUrl || meta.illustrationSrc;
 
                     const accentColor =
-                      cardStyle === 'walnut-wood'
+                      resolvedServicesTheme.familyId === 'walnut-wood' && resolvedServicesTheme.isDark
                         ? '#F5C478'
-                        : cardStyle === 'cowhide-leather'
+                        : resolvedServicesTheme.familyId === 'cowhide-leather' && resolvedServicesTheme.isDark
                           ? '#E5B87E'
-                          : cardStyle === 'deep-ocean'
+                          : resolvedServicesTheme.familyId === 'deep-ocean' && resolvedServicesTheme.isDark
                             ? '#38BDF8'
-                            : cardStyle === 'mica-fluent'
+                            : resolvedServicesTheme.familyId === 'mica-fluent' && !resolvedServicesTheme.isDark
                               ? micaServiceAccents[idx % micaServiceAccents.length]
                               : isDark
                                 ? meta.accentDark
@@ -1477,6 +1471,11 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                         id={getCardDomId(domain.id)}
                         data-element-type="card"
                         data-section-card="true"
+                        data-card-level="2"
+                        data-card-type="interactive"
+                        data-card-surface="gradient"
+                        data-card-elevation="elevated"
+                        data-card-interaction="expandable"
                         data-expand-motion="true"
                         data-flip-motion="true"
                         data-scale-up-motion="true"
@@ -1612,7 +1611,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                           '--service-card-img-url': `url("${serviceImage}")`,
                         } as React.CSSProperties}
                         className={cn(
-                          'u420-t service-card domain-card service-theme-card bento-card bento-border group relative rounded-[12px] p-[var(--grid-cards-padding,var(--space-card-padding,16px))] box-border w-full h-full min-h-[196px] sm:min-h-[216px] flex flex-col justify-between text-left cursor-pointer overflow-hidden card-bounce',
+                          'u420-t service-card domain-card service-theme-card bento-card bento-border group relative rounded-[12px] p-[var(--grid-cards-padding,var(--space-card-padding,16px))] box-border w-full h-auto min-h-0 flex flex-col justify-between text-left cursor-pointer overflow-hidden card-bounce',
                           isOtherDimmed && 'service-card--sibling-hidden',
                           isFlipAnimating && 'service-card--flip-animating',
                           isFlatSoftLight && bentoTpl.isDarkTextCard ? 'text-slate-900' : 'text-white',
@@ -1640,7 +1639,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                                 )}
                                 <h3
                                   className={cn(
-                                    'service-title-text bento-unified-title font-play text-[16px] font-bold tracking-tight leading-snug m-0 min-w-0 flex-1 line-clamp-2 [text-wrap:balance]',
+                                    'service-title-text bento-unified-title font-play typo-h4 font-bold tracking-tight leading-snug m-0 min-w-0 flex-1 line-clamp-2 [text-wrap:balance]',
                                     bentoTpl.titleGradient && 'has-gradient-title'
                                   )}
                                   title={fullTitle}
@@ -1676,7 +1675,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                                 <p
                                   id={`service-card-desc-${domain.id}`}
                                   className={cn(
-                                    'service-desc-text relative z-10 m-0 leading-[1.52] text-[13px] font-normal line-clamp-4 break-words text-left',
+                                    'service-desc-text relative z-10 m-0 typo-body-sm font-normal line-clamp-4 break-words text-left',
                                     bentoTpl.descClass
                                   )}
                                   title={summaryText}
@@ -1732,7 +1731,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                             <span
                               data-bento-styled="true"
                               className={cn(
-                                'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] font-bold font-play transition-all duration-200 group-hover:translate-x-0.5 shrink-0 ml-auto',
+                                'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg typo-badge font-bold font-play transition-all duration-200 group-hover:translate-x-0.5 shrink-0 ml-auto',
                                 bentoTpl.ctaClass
                               )}
                             >

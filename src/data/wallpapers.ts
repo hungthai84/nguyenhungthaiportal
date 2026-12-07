@@ -1,11 +1,22 @@
 import React from 'react';
 import { toOptimizedWebPUrl } from '@/utils/imageWebp';
 import wpLiquidGlass from '@/assets/images/wp_liquid_glass_1795447886339.jpg';
-import darkRainbowGlassWallpaper from '@/assets/images/wallpaper_dark_rainbow_glass_clean_1795175810945.jpg';
-import deepOceanWallpaper from '@/assets/images/wallpaper_deep_ocean_1795175773255.jpg';
-import walnutWoodWallpaper from '@/assets/images/walnut_wood_grain_bg_1795551578186.jpg';
-import wpFlatSoftUi from '@/assets/images/wp_flat_soft_ui_1795447887016.jpg';
-import wpDarkFlatSoftUi from '@/assets/images/wp_dark_flat_soft_ui_1795447886342.jpg';
+import { getThemeMediaUrl } from '@/config/ui/themeMediaAssets';
+import { ACTIVE_THEME_MODES } from '@/config/ui/themeMigration';
+import { THEME_BACKGROUNDS } from '@/config/ui/themeDefaults';
+import { resolveCounterpart, resolveTheme } from '@/config/ui/themeResolver';
+
+const darkRainbowGlassWallpaper = getThemeMediaUrl('dark-liquid-glass');
+const deepOceanWallpaper = getThemeMediaUrl('deep-ocean');
+const walnutWoodWallpaper = getThemeMediaUrl('walnut-wood');
+const wpFlatSoftUi = getThemeMediaUrl('flat-soft-ui');
+const wpDarkFlatSoftUi = getThemeMediaUrl('dark-flat-soft-ui');
+const cowhideLeatherWallpaper = getThemeMediaUrl('cowhide-leather');
+const micaFluentWallpaper = getThemeMediaUrl('mica-fluent');
+const porcelainCeramicWallpaper = getThemeMediaUrl('porcelain-ceramic');
+const brushedMetalWallpaper = getThemeMediaUrl('brushed-metal');
+const velvetFabricWallpaper = getThemeMediaUrl('velvet-fabric');
+const marbleStoneWallpaper = getThemeMediaUrl('marble-stone');
 
 export type WallpaperType = 'image' | 'video' | 'css' | 'gradient' | 'webgl';
 
@@ -26,7 +37,30 @@ export interface WallpaperPreset {
   previewStyle?: React.CSSProperties;
   gravityConfig?: GravityWallpaperConfig;
   isCustom?: boolean;
+  legacy?: boolean;
   createdAt?: number;
+}
+
+export const LEGACY_WALLPAPER_IDS = new Set<string>([
+  'theme-bg-iridescent-liquid-glass',
+  'theme-bg-dark-iridescent-liquid-glass',
+  'theme-bg-frost-ice-neu',
+  'theme-bg-glassmorphism',
+  'theme-bg-light-glassmorphism',
+]);
+
+/**
+ * Legacy theme wallpapers stay resolvable by ID for existing users who pinned them,
+ * but are hidden from the picker gallery unless currently active.
+ */
+export function isVisibleInWallpaperGallery(
+  wp: Pick<WallpaperPreset, 'id' | 'legacy'> | null | undefined,
+  activeWallpaperId?: string | null
+): boolean {
+  if (!wp || !wp.id) return false;
+  const isLegacy = Boolean(wp.legacy || LEGACY_WALLPAPER_IDS.has(wp.id));
+  if (!isLegacy) return true;
+  return activeWallpaperId === wp.id;
 }
 
 export interface ThemeBackground {
@@ -34,114 +68,32 @@ export interface ThemeBackground {
   dark: string;
 }
 
-export const THEME_BACKGROUND_CONFIGS: Record<string, ThemeBackground> = {
-  'liquid-glass': {
-    light: 'https://i.pinimg.com/1200x/fc/6c/6a/fc6c6a2b63a7034a08aba58149feb702.jpg',
-    dark: darkRainbowGlassWallpaper,
-  },
-  'dark-liquid-glass': {
-    light: 'https://i.pinimg.com/1200x/fc/6c/6a/fc6c6a2b63a7034a08aba58149feb702.jpg',
-    dark: darkRainbowGlassWallpaper,
-  },
-  'glassmorphism': {
-    light:
-      'radial-gradient(ellipse 62% 56% at 14% 18%, rgba(6, 182, 212, 0.72) 0%, transparent 58%), radial-gradient(ellipse 58% 54% at 86% 20%, rgba(236, 72, 153, 0.68) 0%, transparent 56%), radial-gradient(ellipse 64% 58% at 50% 52%, rgba(99, 102, 241, 0.62) 0%, transparent 62%), radial-gradient(ellipse 58% 52% at 82% 84%, rgba(249, 115, 22, 0.54) 0%, transparent 56%), radial-gradient(ellipse 60% 56% at 16% 86%, rgba(139, 92, 246, 0.68) 0%, transparent 58%), linear-gradient(135deg, #0D102B 0%, #17143D 46%, #131B3A 100%)',
-    dark:
-      'radial-gradient(ellipse 62% 56% at 14% 18%, rgba(6, 182, 212, 0.72) 0%, transparent 58%), radial-gradient(ellipse 58% 54% at 86% 20%, rgba(236, 72, 153, 0.68) 0%, transparent 56%), radial-gradient(ellipse 64% 58% at 50% 52%, rgba(99, 102, 241, 0.62) 0%, transparent 62%), radial-gradient(ellipse 58% 52% at 82% 84%, rgba(249, 115, 22, 0.54) 0%, transparent 56%), radial-gradient(ellipse 60% 56% at 16% 86%, rgba(139, 92, 246, 0.68) 0%, transparent 58%), linear-gradient(135deg, #0D102B 0%, #17143D 46%, #131B3A 100%)',
-  },
-  'cowhide-leather': {
-    light:
-      'radial-gradient(circle at 22% 20%, rgba(180, 115, 58, 0.34) 0%, transparent 52%), linear-gradient(145deg, #3A1F0D 0%, #241206 55%, #4A2912 100%)',
-    dark:
-      'radial-gradient(circle at 22% 20%, rgba(180, 115, 58, 0.34) 0%, transparent 52%), linear-gradient(145deg, #3A1F0D 0%, #241206 55%, #4A2912 100%)',
-  },
-  'walnut-wood': {
-    light: walnutWoodWallpaper,
-    dark: walnutWoodWallpaper,
-  },
-  'deep-ocean': {
-    light: deepOceanWallpaper,
-    dark: deepOceanWallpaper,
-  },
-  'frost-ice-neu': {
-    light:
-      'radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.65) 0%, transparent 52%), radial-gradient(circle at 82% 84%, rgba(196, 212, 232, 0.55) 0%, transparent 56%), linear-gradient(145deg, #E6EEF8 0%, #E0E8F2 52%, #D6E1EE 100%)',
-    dark:
-      'radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.65) 0%, transparent 52%), radial-gradient(circle at 82% 84%, rgba(196, 212, 232, 0.55) 0%, transparent 56%), linear-gradient(145deg, #E6EEF8 0%, #E0E8F2 52%, #D6E1EE 100%)',
-  },
-  'neumorphism-soft-ui': {
-    light: '#E0E5EC',
-    dark: '#E0E5EC',
-  },
-  'flat-soft-ui': {
-    light: wpFlatSoftUi,
-    dark: wpDarkFlatSoftUi,
-  },
-  'dark-flat-soft-ui': {
-    light: wpFlatSoftUi,
-    dark: wpDarkFlatSoftUi,
-  },
-  'color-flat-soft-ui': {
-    light:
-      'radial-gradient(ellipse 56% 48% at 14% 16%, rgba(139, 92, 246, 0.22) 0%, transparent 56%), radial-gradient(ellipse 54% 48% at 86% 18%, rgba(6, 182, 212, 0.18) 0%, transparent 56%), radial-gradient(ellipse 52% 46% at 78% 84%, rgba(79, 70, 229, 0.18) 0%, transparent 54%), radial-gradient(ellipse 48% 44% at 18% 82%, rgba(16, 185, 129, 0.14) 0%, transparent 52%), linear-gradient(145deg, #090D16 0%, #0D1322 52%, #090D16 100%)',
-    dark:
-      'radial-gradient(ellipse 56% 48% at 14% 16%, rgba(139, 92, 246, 0.22) 0%, transparent 56%), radial-gradient(ellipse 54% 48% at 86% 18%, rgba(6, 182, 212, 0.18) 0%, transparent 56%), radial-gradient(ellipse 52% 46% at 78% 84%, rgba(79, 70, 229, 0.18) 0%, transparent 54%), radial-gradient(ellipse 48% 44% at 18% 82%, rgba(16, 185, 129, 0.14) 0%, transparent 52%), linear-gradient(145deg, #090D16 0%, #0D1322 52%, #090D16 100%)',
-  },
-  'light-glassmorphism': {
-    light:
-      'radial-gradient(ellipse 62% 54% at 14% 18%, rgba(56, 189, 248, 0.38) 0%, transparent 58%), radial-gradient(ellipse 58% 52% at 86% 20%, rgba(244, 114, 182, 0.30) 0%, transparent 56%), radial-gradient(ellipse 64% 58% at 50% 52%, rgba(167, 139, 250, 0.26) 0%, transparent 62%), linear-gradient(135deg, #F8FAFC 0%, #EEF5FF 48%, #F5F0FF 100%)',
-    dark:
-      'radial-gradient(ellipse 62% 56% at 14% 18%, rgba(6, 182, 212, 0.72) 0%, transparent 58%), radial-gradient(ellipse 58% 54% at 86% 20%, rgba(236, 72, 153, 0.68) 0%, transparent 56%), linear-gradient(135deg, #0D102B 0%, #17143D 46%, #131B3A 100%)',
-  },
-  'light-cowhide-leather': {
-    light:
-      'radial-gradient(circle at 18% 20%, rgba(245, 196, 120, 0.26) 0%, transparent 54%), radial-gradient(circle at 84% 24%, rgba(217, 119, 6, 0.14) 0%, transparent 52%), linear-gradient(145deg, #FBF5EA 0%, #F4E6CE 52%, #EAD5B5 100%)',
-    dark:
-      'radial-gradient(circle at 20% 18%, rgba(217, 119, 6, 0.32) 0%, transparent 54%), linear-gradient(145deg, #3A1F0D 0%, #241206 50%, #4A2912 100%)',
-  },
-  'light-walnut-wood': {
-    light:
-      'radial-gradient(circle at 18% 20%, rgba(217, 155, 78, 0.20) 0%, transparent 52%), radial-gradient(circle at 82% 80%, rgba(168, 122, 82, 0.18) 0%, transparent 54%), linear-gradient(145deg, #FBF7F0 0%, #EFE2D0 52%, #E5D1B8 100%)',
-    dark: walnutWoodWallpaper,
-  },
-  'light-deep-ocean': {
-    light:
-      'radial-gradient(circle at 18% 20%, rgba(115, 191, 255, 0.45) 0%, transparent 55%), radial-gradient(circle at 82% 82%, rgba(55, 129, 252, 0.32) 0%, transparent 60%), linear-gradient(145deg, #CBE9FD 0%, #9BD2FE 52%, #73BFFF 100%)',
-    dark: deepOceanWallpaper,
-  },
-  'dark-neumorphism-soft-ui': {
-    light: '#E0E5EC',
-    dark: '#202633',
-  },
-  'mica-fluent': {
-    light: 'https://assets.codepen.io/4927073/AdobeStock_78589840.jpeg',
-    dark: 'https://assets.codepen.io/4927073/AdobeStock_78589840.jpeg',
-  },
-  'dark-mica-fluent': {
-    light: 'https://assets.codepen.io/4927073/AdobeStock_78589840.jpeg',
-    dark:
-      'radial-gradient(circle at 12% 16%, rgba(251, 146, 60, 0.22) 0%, transparent 44%), radial-gradient(circle at 88% 24%, rgba(34, 211, 238, 0.22) 0%, transparent 46%), radial-gradient(circle at 52% 86%, rgba(192, 132, 252, 0.24) 0%, transparent 48%), linear-gradient(145deg, #090D1A 0%, #12162B 48%, #10192D 100%)',
-  },
-  'iridescent-liquid-glass': {
-    light:
-      'radial-gradient(ellipse 68% 58% at 14% 16%, rgba(56, 189, 248, 0.34) 0%, transparent 56%), radial-gradient(ellipse 64% 56% at 86% 18%, rgba(251, 146, 60, 0.28) 0%, transparent 54%), radial-gradient(ellipse 62% 58% at 50% 56%, rgba(168, 85, 247, 0.24) 0%, transparent 58%), linear-gradient(135deg, #F6FAFF 0%, #EEF6FF 46%, #FDF2FA 76%, #FFF7ED 100%)',
-    dark:
-      'radial-gradient(ellipse 66% 56% at 16% 16%, rgba(34, 211, 238, 0.30) 0%, transparent 56%), radial-gradient(ellipse 60% 52% at 86% 18%, rgba(251, 146, 60, 0.22) 0%, transparent 52%), radial-gradient(ellipse 64% 58% at 72% 84%, rgba(168, 85, 247, 0.28) 0%, transparent 56%), linear-gradient(140deg, #070B16 0%, #0F172A 52%, #130F26 100%)',
-  },
-  'dark-iridescent-liquid-glass': {
-    light:
-      'radial-gradient(ellipse 68% 58% at 14% 16%, rgba(56, 189, 248, 0.34) 0%, transparent 56%), radial-gradient(ellipse 64% 56% at 86% 18%, rgba(251, 146, 60, 0.28) 0%, transparent 54%), radial-gradient(ellipse 62% 58% at 50% 56%, rgba(168, 85, 247, 0.24) 0%, transparent 58%), linear-gradient(135deg, #F6FAFF 0%, #EEF6FF 46%, #FDF2FA 76%, #FFF7ED 100%)',
-    dark:
-      'radial-gradient(ellipse 66% 56% at 16% 16%, rgba(34, 211, 238, 0.30) 0%, transparent 56%), radial-gradient(ellipse 60% 52% at 86% 18%, rgba(251, 146, 60, 0.22) 0%, transparent 52%), radial-gradient(ellipse 64% 58% at 72% 84%, rgba(168, 85, 247, 0.28) 0%, transparent 56%), linear-gradient(140deg, #070B16 0%, #0F172A 52%, #130F26 100%)',
-  },
-};
+function resolveModeSurface(mode: (typeof ACTIVE_THEME_MODES)[number]): string {
+  const spec = THEME_BACKGROUNDS[mode];
+  return spec.imagePath || spec.fallbackGradient;
+}
+
+export const THEME_BACKGROUND_CONFIGS: Record<string, ThemeBackground> = Object.fromEntries(
+  ACTIVE_THEME_MODES.map((mode) => {
+    const resolved = resolveTheme(mode);
+    const lightMode = resolved.config.isDark ? resolveCounterpart(mode, false) : mode;
+    const darkMode = resolved.config.isDark ? mode : resolveCounterpart(mode, true);
+    return [
+      mode,
+      {
+        light: resolveModeSurface(lightMode),
+        dark: resolveModeSurface(darkMode),
+      },
+    ];
+  })
+);
 
 export function getThemeBackgroundForMode(themeId: string, isDark: boolean): string {
-  const direct = THEME_BACKGROUND_CONFIGS[themeId];
+  const resolved = resolveTheme(themeId);
+  const direct = THEME_BACKGROUND_CONFIGS[resolved.id];
   if (direct) return isDark ? direct.dark : direct.light;
-  const cleanId = themeId.replace('-dark', '');
-  const config = THEME_BACKGROUND_CONFIGS[cleanId] || THEME_BACKGROUND_CONFIGS['liquid-glass'];
-  return isDark ? config.dark : config.light;
+  const fallback = THEME_BACKGROUND_CONFIGS['liquid-glass'];
+  return isDark ? fallback.dark : fallback.light;
 }
 
 export const CUSTOM_WALLPAPERS_STORAGE_KEY = 'hungthai_custom_wallpapers_v2';
@@ -409,14 +361,32 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
   },
   {
     id: 'theme-bg-cowhide-leather',
-    name: '💼 Nền Da Bò Thủ Công (Giao diện riêng)',
-    type: 'css',
-    value:
-      'background: radial-gradient(circle at 22% 20%, rgba(180, 115, 58, 0.34) 0%, transparent 52%), linear-gradient(145deg, #3A1F0D 0%, #241206 55%, #4A2912 100%);',
-    bg: 'radial-gradient(circle at 22% 20%, rgba(180, 115, 58, 0.34) 0%, transparent 52%), linear-gradient(145deg, #3A1F0D 0%, #241206 55%, #4A2912 100%)',
+    name: '💼 Nền Da Bò Thủ Công Tối (Giao diện riêng)',
+    type: 'image',
+    value: cowhideLeatherWallpaper,
+    bg: `url('${cowhideLeatherWallpaper}') center/cover no-repeat`,
     previewStyle: {
       background:
-        'radial-gradient(circle at 22% 20%, rgba(180, 115, 58, 0.34) 0%, transparent 52%), linear-gradient(145deg, #3A1F0D 0%, #241206 55%, #4A2912 100%)',
+        'radial-gradient(circle at 22% 20%, rgba(180, 115, 58, 0.34) 0%, transparent 52%), linear-gradient(145deg, #2D180A 0%, #1C0E05 55%, #3A1F0D 100%)',
+      backgroundImage: `url('${cowhideLeatherWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1794300000005,
+  },
+  {
+    id: 'theme-bg-light-cowhide-leather',
+    name: '💼 Nền Da Thuộc Saddle Sáng (Giao diện riêng)',
+    type: 'image',
+    value: cowhideLeatherWallpaper,
+    bg: `url('${cowhideLeatherWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 18% 18%, rgba(196, 122, 58, 0.24) 0%, transparent 52%), linear-gradient(145deg, #F6EFE6 0%, #EDE2D3 52%, #E3D3BE 100%)',
+      backgroundImage: `linear-gradient(145deg, rgba(246, 239, 230, 0.72) 0%, rgba(235, 222, 206, 0.64) 100%), url('${cowhideLeatherWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
     },
     isCustom: false,
     createdAt: 1794300000005,
@@ -438,20 +408,52 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     createdAt: 1794300000006,
   },
   {
-    id: 'theme-bg-mica-fluent',
-    name: '🪟 Nền Kính Mờ Hiện Đại (Giao diện riêng)',
+    id: 'theme-bg-light-walnut-wood',
+    name: '🪵 Nền Gỗ Sồi Ấm Sáng (Giao diện riêng)',
     type: 'image',
-    value: 'https://assets.codepen.io/4927073/AdobeStock_78589840.jpeg',
-    bg: "url('https://assets.codepen.io/4927073/AdobeStock_78589840.jpeg') center/cover no-repeat",
+    value: walnutWoodWallpaper,
+    bg: `url('${walnutWoodWallpaper}') center/cover no-repeat`,
     previewStyle: {
       background:
-        'radial-gradient(circle at 18% 16%, rgba(232, 65, 24, 0.22) 0%, transparent 50%), linear-gradient(145deg, #d7c7b5 0%, #9b897a 55%, #5c4e44 100%)',
-      backgroundImage: "url('https://assets.codepen.io/4927073/AdobeStock_78589840.jpeg')",
+        'radial-gradient(circle at 18% 16%, rgba(168, 108, 56, 0.22) 0%, transparent 52%), linear-gradient(145deg, #F5EFE6 0%, #EBE1D3 52%, #E0D2BF 100%)',
+      backgroundImage: `linear-gradient(145deg, rgba(245, 239, 230, 0.74) 0%, rgba(234, 223, 207, 0.66) 100%), url('${walnutWoodWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1794300000006,
+  },
+  {
+    id: 'theme-bg-mica-fluent',
+    name: '🪟 Nền Kính Mờ Acrylic Sáng (Giao diện riêng)',
+    type: 'image',
+    value: micaFluentWallpaper,
+    bg: `url('${micaFluentWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 18% 16%, rgba(56, 189, 248, 0.20) 0%, transparent 50%), linear-gradient(145deg, #EEF4FB 0%, #E2ECF8 55%, #D8E5F4 100%)',
+      backgroundImage: `url('${micaFluentWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
     isCustom: false,
     createdAt: 1794300000007,
+  },
+  {
+    id: 'theme-bg-dark-mica-fluent',
+    name: '🪟 Nền Kính Mờ Acrylic Đêm (Giao diện riêng)',
+    type: 'image',
+    value: micaFluentWallpaper,
+    bg: `url('${micaFluentWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 18% 16%, rgba(56, 189, 248, 0.22) 0%, transparent 50%), linear-gradient(145deg, #0D131F 0%, #131C2E 55%, #0A0F19 100%)',
+      backgroundImage: `linear-gradient(145deg, rgba(11, 16, 27, 0.72) 0%, rgba(15, 23, 42, 0.78) 100%), url('${micaFluentWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1794300000008,
   },
   {
     id: 'theme-bg-iridescent-liquid-glass',
@@ -465,6 +467,7 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
         'radial-gradient(ellipse 68% 58% at 14% 16%, rgba(56, 189, 248, 0.42) 0%, transparent 56%), radial-gradient(ellipse 64% 56% at 86% 18%, rgba(251, 146, 60, 0.36) 0%, transparent 54%), linear-gradient(135deg, #F6FAFF 0%, #EEF6FF 50%, #FDF2FA 100%)',
     },
     isCustom: false,
+    legacy: true,
     createdAt: 1794300000012,
   },
   {
@@ -479,18 +482,19 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
         'radial-gradient(ellipse 66% 56% at 16% 16%, rgba(34, 211, 238, 0.36) 0%, transparent 56%), radial-gradient(ellipse 60% 52% at 86% 18%, rgba(251, 146, 60, 0.26) 0%, transparent 52%), linear-gradient(140deg, #070B16 0%, #0F172A 52%, #130F26 100%)',
     },
     isCustom: false,
+    legacy: true,
     createdAt: 1794300000013,
   },
   {
     id: 'theme-bg-liquid-glass',
     name: '✨ Nền Kính Lỏng Trong Suốt (Giao diện riêng)',
     type: 'image',
-    value: 'https://i.pinimg.com/1200x/fc/6c/6a/fc6c6a2b63a7034a08aba58149feb702.jpg',
-    bg: "url('https://i.pinimg.com/1200x/fc/6c/6a/fc6c6a2b63a7034a08aba58149feb702.jpg') center/cover no-repeat",
+    value: wpLiquidGlass,
+    bg: `url('${wpLiquidGlass}') center/cover no-repeat`,
     previewStyle: {
       background:
         'radial-gradient(at 14% 16%, rgba(165, 180, 252, 0.34) 0px, transparent 52%), linear-gradient(135deg, #f3f6fd 0%, #e9eefb 50%, #edf2fc 100%)',
-      backgroundImage: "url('https://i.pinimg.com/1200x/fc/6c/6a/fc6c6a2b63a7034a08aba58149feb702.jpg')",
+      backgroundImage: `url('${wpLiquidGlass}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
@@ -530,6 +534,22 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     createdAt: 1794300000020,
   },
   {
+    id: 'theme-bg-light-deep-ocean',
+    name: '🌊 Nền Đại Dương Ngọc Bích Sáng (Giao diện riêng)',
+    type: 'image',
+    value: deepOceanWallpaper,
+    bg: `url('${deepOceanWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.22) 0%, transparent 55%), linear-gradient(145deg, #E8F4FA 0%, #D9EEF8 52%, #CBE6F4 100%)',
+      backgroundImage: `linear-gradient(145deg, rgba(232, 244, 250, 0.72) 0%, rgba(213, 236, 247, 0.64) 100%), url('${deepOceanWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1794300000021,
+  },
+  {
     id: 'theme-bg-frost-ice-neu',
     name: '❄️ Nền Băng Tuyết Nổi Khối (Giao diện riêng)',
     type: 'css',
@@ -541,16 +561,19 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
         'radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.65) 0%, transparent 52%), radial-gradient(circle at 82% 84%, rgba(196, 212, 232, 0.55) 0%, transparent 56%), linear-gradient(145deg, #E6EEF8 0%, #E0E8F2 52%, #D6E1EE 100%)',
     },
     isCustom: false,
+    legacy: true,
     createdAt: 1794300000025,
   },
   {
     id: 'theme-bg-neumorphism-soft-ui',
     name: '☁️ Nền Lì Neumorphism Soft UI (#E0E5EC)',
     type: 'css',
-    value: 'background: #E0E5EC;',
-    bg: '#E0E5EC',
+    value:
+      'background: radial-gradient(circle at 16% 16%, rgba(255, 255, 255, 0.72) 0%, transparent 50%), radial-gradient(circle at 84% 84%, rgba(163, 177, 198, 0.42) 0%, transparent 54%), linear-gradient(145deg, #E6EBF2 0%, #E0E5EC 52%, #D7DEE8 100%);',
+    bg: 'radial-gradient(circle at 16% 16%, rgba(255, 255, 255, 0.72) 0%, transparent 50%), radial-gradient(circle at 84% 84%, rgba(163, 177, 198, 0.42) 0%, transparent 54%), linear-gradient(145deg, #E6EBF2 0%, #E0E5EC 52%, #D7DEE8 100%)',
     previewStyle: {
-      background: '#E0E5EC',
+      background:
+        'radial-gradient(circle at 16% 16%, rgba(255, 255, 255, 0.72) 0%, transparent 50%), radial-gradient(circle at 84% 84%, rgba(163, 177, 198, 0.42) 0%, transparent 54%), linear-gradient(145deg, #E6EBF2 0%, #E0E5EC 52%, #D7DEE8 100%)',
     },
     isCustom: false,
     createdAt: 1794300000027,
@@ -567,6 +590,7 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
         'radial-gradient(ellipse 62% 56% at 14% 18%, rgba(6, 182, 212, 0.72) 0%, transparent 58%), radial-gradient(ellipse 58% 54% at 86% 20%, rgba(236, 72, 153, 0.68) 0%, transparent 56%), radial-gradient(ellipse 64% 58% at 50% 52%, rgba(99, 102, 241, 0.62) 0%, transparent 62%), radial-gradient(ellipse 58% 52% at 82% 84%, rgba(249, 115, 22, 0.54) 0%, transparent 56%), radial-gradient(ellipse 60% 56% at 16% 86%, rgba(139, 92, 246, 0.68) 0%, transparent 58%), linear-gradient(135deg, #0D102B 0%, #17143D 46%, #131B3A 100%)',
     },
     isCustom: false,
+    legacy: true,
     createdAt: 1794300000026,
   },
   {
@@ -613,16 +637,19 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
         'radial-gradient(ellipse 62% 54% at 14% 18%, rgba(56, 189, 248, 0.42) 0%, transparent 58%), radial-gradient(ellipse 58% 52% at 86% 20%, rgba(244, 114, 182, 0.34) 0%, transparent 56%), linear-gradient(135deg, #F8FAFC 0%, #EEF5FF 48%, #F5F0FF 100%)',
     },
     isCustom: false,
+    legacy: true,
     createdAt: 1794300000034,
   },
   {
     id: 'theme-bg-dark-neumorphism-soft-ui',
     name: '🌑 Nền Lì Neumorphism Tối (#202633)',
     type: 'css',
-    value: 'background: #202633;',
-    bg: '#202633',
+    value:
+      'background: radial-gradient(circle at 16% 16%, rgba(45, 55, 72, 0.45) 0%, transparent 50%), radial-gradient(circle at 84% 84%, rgba(12, 16, 23, 0.65) 0%, transparent 54%), linear-gradient(145deg, #252C3B 0%, #202633 52%, #1A1F2A 100%);',
+    bg: 'radial-gradient(circle at 16% 16%, rgba(45, 55, 72, 0.45) 0%, transparent 50%), radial-gradient(circle at 84% 84%, rgba(12, 16, 23, 0.65) 0%, transparent 54%), linear-gradient(145deg, #252C3B 0%, #202633 52%, #1A1F2A 100%)',
     previewStyle: {
-      background: '#202633',
+      background:
+        'radial-gradient(circle at 16% 16%, rgba(45, 55, 72, 0.45) 0%, transparent 50%), radial-gradient(circle at 84% 84%, rgba(12, 16, 23, 0.65) 0%, transparent 54%), linear-gradient(145deg, #252C3B 0%, #202633 52%, #1A1F2A 100%)',
     },
     isCustom: false,
     createdAt: 1794300000035,
@@ -640,6 +667,134 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     },
     isCustom: false,
     createdAt: 1794300000030,
+  },
+  {
+    id: 'theme-bg-porcelain-ceramic-light',
+    name: '🏺 Nền Gốm Sứ Men Trắng Thanh Hoa (Giao diện riêng)',
+    type: 'image',
+    value: porcelainCeramicWallpaper,
+    bg: `url('${porcelainCeramicWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 16% 18%, rgba(59, 122, 110, 0.18) 0%, transparent 52%), linear-gradient(145deg, #F6F3EC 0%, #EFEAE0 52%, #E8E2D5 100%)',
+      backgroundImage: `url('${porcelainCeramicWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1794300000036,
+  },
+  {
+    id: 'theme-bg-porcelain-ceramic-dark',
+    name: '🏺 Nền Gốm Sứ Men Ngọc Đêm (Giao diện riêng)',
+    type: 'image',
+    value: porcelainCeramicWallpaper,
+    bg: `url('${porcelainCeramicWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 18% 18%, rgba(79, 191, 168, 0.22) 0%, transparent 52%), linear-gradient(145deg, #0B1514 0%, #101E1D 52%, #091110 100%)',
+      backgroundImage: `linear-gradient(145deg, rgba(11, 21, 20, 0.76) 0%, rgba(16, 30, 29, 0.82) 100%), url('${porcelainCeramicWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1794300000037,
+  },
+  {
+    id: 'theme-bg-brushed-metal-light',
+    name: '⚙️ Nền Nhôm Phay Xước Anodized Sáng (Giao diện riêng)',
+    type: 'image',
+    value: brushedMetalWallpaper,
+    bg: `url('${brushedMetalWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.80) 0%, transparent 50%), linear-gradient(135deg, #E7ECF2 0%, #DCE3EC 50%, #D0D9E4 100%)',
+      backgroundImage: `url('${brushedMetalWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1794300000038,
+  },
+  {
+    id: 'theme-bg-brushed-metal-dark',
+    name: '⚙️ Nền Titan Xám Đen Phay Xước (Giao diện riêng)',
+    type: 'image',
+    value: brushedMetalWallpaper,
+    bg: `url('${brushedMetalWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 20% 18%, rgba(138, 173, 212, 0.20) 0%, transparent 52%), linear-gradient(135deg, #12161C 0%, #1A2028 52%, #0E1217 100%)',
+      backgroundImage: `linear-gradient(135deg, rgba(18, 22, 28, 0.76) 0%, rgba(14, 18, 23, 0.84) 100%), url('${brushedMetalWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1794300000039,
+  },
+  {
+    id: 'theme-bg-velvet-fabric-light',
+    name: '🎀 Nền Vải Nhung Kem Hồng Hoàng Gia (Giao diện riêng)',
+    type: 'image',
+    value: velvetFabricWallpaper,
+    bg: `url('${velvetFabricWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 18% 18%, rgba(154, 66, 104, 0.16) 0%, transparent 52%), linear-gradient(145deg, #F6EFF2 0%, #EFE3E9 52%, #E8D8E0 100%)',
+      backgroundImage: `linear-gradient(145deg, rgba(246, 239, 242, 0.74) 0%, rgba(235, 222, 229, 0.66) 100%), url('${velvetFabricWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1794300000040,
+  },
+  {
+    id: 'theme-bg-velvet-fabric-dark',
+    name: '🎀 Nền Vải Nhung Tím Mận Hoàng Gia (Giao diện riêng)',
+    type: 'image',
+    value: velvetFabricWallpaper,
+    bg: `url('${velvetFabricWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 18% 18%, rgba(232, 121, 166, 0.18) 0%, transparent 52%), linear-gradient(145deg, #170E1A 0%, #221426 52%, #120A15 100%)',
+      backgroundImage: `url('${velvetFabricWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1794300000041,
+  },
+  {
+    id: 'theme-bg-marble-stone-light',
+    name: '🏛️ Nền Đá Cẩm Thạch Trắng Carrara (Giao diện riêng)',
+    type: 'image',
+    value: marbleStoneWallpaper,
+    bg: `url('${marbleStoneWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 18% 16%, rgba(184, 146, 74, 0.18) 0%, transparent 52%), linear-gradient(145deg, #F5F3EE 0%, #ECE9E2 52%, #E3DFD6 100%)',
+      backgroundImage: `url('${marbleStoneWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1794300000042,
+  },
+  {
+    id: 'theme-bg-marble-stone-dark',
+    name: '🏛️ Nền Đá Cẩm Thạch Đen Nero Marquina (Giao diện riêng)',
+    type: 'image',
+    value: marbleStoneWallpaper,
+    bg: `url('${marbleStoneWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 18% 18%, rgba(212, 175, 106, 0.18) 0%, transparent 52%), linear-gradient(145deg, #111317 0%, #171A20 52%, #0C0E12 100%)',
+      backgroundImage: `linear-gradient(145deg, rgba(17, 19, 23, 0.78) 0%, rgba(12, 14, 18, 0.85) 100%), url('${marbleStoneWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1794300000043,
   },
 
   {

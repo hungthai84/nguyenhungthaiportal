@@ -6,25 +6,11 @@ import { WebIcon } from '../ui/WebIcon';
 import { SpringDropdownMenu, SpringTick, useSpringDropdownHighlight } from '../ui/SpringDropdown';
 import { useTheme, getCardStyleProperties } from '@/hooks/useTheme';
 import { CARD_STYLE_GROUPS, THEME_FOUR_WORD_NAMES, getCardStyleConfig } from '@/config/ui/cardStyles';
-import { LETTER_14_LIGHT_HEXES, LETTER_14_PALETTE_THEME_STYLES } from '@/config/ui/themeDefaults';
+import { resolveFamilySwatches, resolveTheme } from '@/config/ui/themeResolver';
 import { useLanguage, LanguagePreference } from '@/context/LanguageContext';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 
 const UNIFORM_RIGHT_PILL_WIDTH = 176;
-
-const FAMILY_SWATCHES: Record<string, string[]> = {
-  'liquid-glass': LETTER_14_LIGHT_HEXES,
-  'glassmorphism': ['#38BDF8', '#8B5CF6', '#EC4899', '#2DD4BF'],
-  'cowhide-leather': ['#8B5A2B', '#2B221E', '#E5B87E'],
-  'walnut-wood': ['#F5C478', '#4E2F1B', '#2A190F'],
-  'deep-ocean': ['#1951FC', '#38BDF8', '#0A1128'],
-  'neumorphism-beyond': LETTER_14_LIGHT_HEXES,
-  'neumorphism-soft-ui': ['#E0E5EC', '#4F46E5', '#1E293B'],
-  'frost-ice-neu': ['#5B57E8', '#E0E8F2', '#94A3B8'],
-  'flat-soft-ui': ['#8B5CF6', '#4F46E5', '#06B6D4', '#10B981', '#FFDF25', '#E64C72'],
-  'mica-fluent': LETTER_14_LIGHT_HEXES,
-  'iridescent-liquid-glass': ['#06B6D4', '#FB923C', '#8B5CF6', '#EC4899'],
-};
 
 interface FooterProps {
   currentTabIndex: number;
@@ -149,44 +135,14 @@ const FooterComponent: React.FC<FooterProps> = ({
     );
   };
 
-  const { cardStyle, setCardStyle, isDark } = useTheme();
-  const isWalnutTheme = cardStyle === 'walnut-wood' || cardStyle === 'light-walnut-wood';
-  const isLeatherTheme = cardStyle === 'cowhide-leather' || cardStyle === 'light-cowhide-leather';
-  const isOceanTheme = cardStyle === 'deep-ocean' || cardStyle === 'light-deep-ocean';
-  const isMicaFluentTheme = cardStyle === 'mica-fluent' || cardStyle === 'dark-mica-fluent';
-  const isLetter14Theme = LETTER_14_PALETTE_THEME_STYLES.includes(cardStyle);
-  const leatherGoldAccent = isDark ? '#E5B87E' : '#9A4B16';
-  const walnutGoldAccent = isDark ? '#F5C478' : '#92400E';
-  const oceanAccent = isDark ? '#38BDF8' : '#1951FC';
-  const resolveFooterPillAccent = (defaultLight: string, defaultDark: string, letterLight: string, letterDark: string) =>
-    isWalnutTheme
-      ? walnutGoldAccent
-      : isLeatherTheme
-        ? leatherGoldAccent
-        : isOceanTheme
-          ? oceanAccent
-          : isLetter14Theme
-            ? isDark
-              ? letterDark
-              : letterLight
-            : isDark
-              ? defaultDark
-              : defaultLight;
-  const langPillAccent = resolveFooterPillAccent('#059669', '#34D399', '#059669', '#34D399');
-  const appearancePillAccent = resolveFooterPillAccent('#4F46E5', '#818CF8', '#7E22CE', '#C084FC');
-  const wallpaperPillAccent = resolveFooterPillAccent('#E11D48', '#FB7185', '#DB2777', '#F472B6');
-  const aiPillAccent = resolveFooterPillAccent('#0284C7', '#38BDF8', '#0891B2', '#22D3EE');
-  const rightPillAccent = isWalnutTheme
-    ? walnutGoldAccent
-    : isLeatherTheme
-      ? leatherGoldAccent
-      : isOceanTheme
-        ? oceanAccent
-        : isMicaFluentTheme
-          ? isDark
-            ? '#F472B6'
-            : '#DB2777'
-          : 'var(--color-primary)';
+  const { cardStyle, setCardStyle, isDark, colorSchemeMode, setColorSchemeMode } = useTheme();
+  const {
+    langPillAccent,
+    appearancePillAccent,
+    wallpaperPillAccent,
+    aiPillAccent,
+    rightPillAccent,
+  } = resolveTheme(cardStyle).footerAccents;
   const footerCardStyle = getCardStyleProperties(cardStyle);
   const {
     border: _b,
@@ -378,6 +334,54 @@ const FooterComponent: React.FC<FooterProps> = ({
             : 'left-auto right-0 w-[348px] max-w-[calc(100vw-32px)]'
         } rounded-[var(--radius-popup,16px)] border p-2 z-[9999] flex flex-col gap-1 font-play text-left pointer-events-auto`}
       >
+        <div
+          role="group"
+          aria-label={isEn ? 'Color Scheme Mode' : 'Chế độ màu hiển thị'}
+          className="relative z-10 grid grid-cols-3 gap-1 p-1 mb-1 rounded-full border"
+          style={{
+            background: 'var(--bg-subcard, var(--bg-card))',
+            borderColor: 'var(--border-subcard)',
+          }}
+        >
+          {(
+            [
+              { mode: 'light' as const, icon: 'sun', labelVi: 'Sáng', labelEn: 'Light' },
+              { mode: 'system' as const, icon: 'monitor', labelVi: 'Hệ thống', labelEn: 'System' },
+              { mode: 'dark' as const, icon: 'moon', labelVi: 'Tối', labelEn: 'Dark' },
+            ]
+          ).map((item) => {
+            const active = colorSchemeMode === item.mode;
+            return (
+              <button
+                key={item.mode}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  SoundEngine.playGlassChime();
+                  setColorSchemeMode(item.mode);
+                  onShowNotification(
+                    isEn
+                      ? `✓ Display mode: ${item.labelEn}`
+                      : `✓ Chế độ hiển thị: ${item.labelVi}`
+                  );
+                }}
+                className="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full typo-badge font-bold cursor-pointer whitespace-nowrap border-0 transition-colors"
+                style={
+                  active
+                    ? {
+                        background: 'var(--bg-button-primary)',
+                        color: 'var(--text-button-primary, #FFFFFF)',
+                      }
+                    : { color: 'var(--text-secondary)' }
+                }
+              >
+                <WebIcon name={item.icon} className="w-3 h-3 shrink-0" />
+                <span>{isEn ? item.labelEn : item.labelVi}</span>
+              </button>
+            );
+          })}
+        </div>
+
         <div className="relative z-10 max-h-[min(70vh,460px)] overflow-y-auto no-scrollbar flex flex-col gap-1">
           {CARD_STYLE_GROUPS.map((group) => {
             const lightMode = group.lightMode || group.defaultMode || group.presets[0]?.id;
@@ -390,7 +394,7 @@ const FooterComponent: React.FC<FooterProps> = ({
             const itemColor = isGroupActive
               ? 'var(--text-link, var(--color-primary))'
               : 'var(--text-primary)';
-            const swatches = FAMILY_SWATCHES[group.id] || [];
+            const swatches = resolveFamilySwatches(group.id);
 
             return (
               <div
@@ -527,6 +531,13 @@ const FooterComponent: React.FC<FooterProps> = ({
       data-element-type="card"
       data-element-page="global"
       data-element-parent="website-root"
+      data-shell-corners-locked="true"
+      data-shell-surface="footer"
+      data-floating-surface="footer"
+      data-card-level="1"
+      data-card-surface="glass"
+      data-card-elevation="floating"
+      data-card-interaction="static"
       style={{
         ...cleanFooterStyle,
         maxWidth: 'var(--main-card-target-w, 1200px)',
@@ -543,11 +554,11 @@ const FooterComponent: React.FC<FooterProps> = ({
         paddingBottom: '5px',
         paddingLeft: 'var(--shell-px, clamp(10px, 3vw, 45px))',
         paddingRight: 'var(--shell-px, clamp(10px, 3vw, 45px))',
-        borderTopLeftRadius: 'var(--radius-primary-surface, var(--radius-main, 14px))',
-        borderTopRightRadius: 'var(--radius-primary-surface, var(--radius-main, 14px))',
+        borderTopLeftRadius: 'var(--shell-edge-radius, var(--radius-footer, var(--radius-global, 14px)))',
+        borderTopRightRadius: 'var(--shell-edge-radius, var(--radius-footer, var(--radius-global, 14px)))',
         borderBottomLeftRadius: '0px',
         borderBottomRightRadius: '0px',
-        borderRadius: 'var(--radius-primary-surface, var(--radius-main, 14px)) var(--radius-primary-surface, var(--radius-main, 14px)) 0 0',
+        borderRadius: 'var(--shell-edge-radius, var(--radius-footer, var(--radius-global, 14px))) var(--shell-edge-radius, var(--radius-footer, var(--radius-global, 14px))) 0 0',
       }}
       className="floating-glass-surface floating-surface--footer mx-auto w-full h-full min-h-full flex flex-nowrap items-center justify-between px-2.5 sm:px-6 lg:px-[45px] z-50 relative flex-1 mb-0 overflow-visible pointer-events-auto"
     >
@@ -659,10 +670,10 @@ const FooterComponent: React.FC<FooterProps> = ({
                   />
                   <span
                     id="footer-page-counter"
-                    className="text-[13px] sm:text-[15px] font-play font-extrabold tracking-wide leading-none tabular-nums whitespace-nowrap"
+                    className="typo-nav font-play font-bold tracking-wide leading-none tabular-nums whitespace-nowrap"
                     style={{
                       color: rightPillAccent,
-                      fontWeight: 800,
+                      fontWeight: 700,
                       letterSpacing: '0.03em',
                       WebkitTextStroke: '0.28px currentColor',
                     }}
@@ -775,7 +786,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                       style={{
                         fontWeight: 'bold',
                       }}
-                      className="nav-pill-title text-[15px] font-bold leading-tight font-play tracking-tight truncate"
+                      className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate"
                     >
                       {activeLangTitle}
                     </span>
@@ -868,7 +879,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                           style={{
                             fontWeight: 'bold',
                           }}
-                          className="nav-pill-title text-[15px] font-bold leading-tight font-play tracking-tight truncate"
+                          className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate"
                         >
                           {isEn ? 'Theme' : 'Giao Diện'}
                         </span>
@@ -932,7 +943,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                       style={{
                         fontWeight: 'bold',
                       }}
-                      className="nav-pill-title text-[15px] font-bold leading-tight font-play tracking-tight truncate"
+                      className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate"
                     >
                       {isEn ? 'Wallpaper' : 'Hình Nền'}
                     </span>
@@ -997,7 +1008,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                       style={{
                         fontWeight: 'bold',
                       }}
-                      className="nav-pill-title text-[15px] font-bold leading-tight font-play tracking-tight truncate"
+                      className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate"
                     >
                       {isEn ? 'AI Tri Nhan' : 'AI Trí Nhân'}
                     </span>

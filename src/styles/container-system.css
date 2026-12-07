@@ -57,7 +57,7 @@ html #about-intro-grid-1 {
 html #about-hero-video-container,
 html #about-personal-info-card-right {
   height: auto !important;
-  min-height: clamp(275px, 41vh, 400px) !important;
+  min-height: 0 !important;
   min-width: 0 !important;
   align-self: stretch !important;
   box-sizing: border-box !important;
@@ -70,7 +70,16 @@ html #about-personal-info-card-right {
   flex-direction: column !important;
   justify-content: flex-start !important;
   align-items: stretch !important;
-  overflow: hidden !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+}
+
+html #about-operating-pillars-card,
+html #about-core-values-card {
+  container-type: inline-size;
+  container-name: about-triplet-card;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
 }
 
 html #about-personal-info-grid {
@@ -102,11 +111,28 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   overflow: hidden !important;
 }
 
-/* Subcard adaptation inside #about-personal-info-card-right across narrow & wide columns */
-@container about-info-panel (max-width: 319px) {
+/* Subcard & Chip adaptation inside #about-personal-info-card-right across narrow & wide columns */
+@container about-info-panel (max-width: 309px) {
   #about-personal-info-card-right {
-    padding: 8px !important;
+    padding: 10px !important;
     gap: 8px !important;
+  }
+
+  #about-personal-info-card-right .about-info-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  #about-personal-info-card-right .about-info-chip {
+    grid-column: 1 / -1 !important;
+    min-height: 0 !important;
+    padding: 8px 10px !important;
+  }
+
+  #about-personal-info-card-right .about-stats-strip {
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
   }
 
   #about-personal-info-grid {
@@ -123,6 +149,60 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     min-height: 44px !important;
     padding: 6px 8px !important;
     gap: 2px !important;
+  }
+}
+
+@container about-info-panel (min-width: 310px) and (max-width: 419px) {
+  #about-personal-info-card-right {
+    padding: 12px !important;
+    gap: 8px !important;
+  }
+
+  #about-personal-info-card-right .about-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  #about-personal-info-card-right .about-info-chip[data-chip-span="half"],
+  #about-personal-info-card-right .about-info-chip[data-chip-span="third"] {
+    grid-column: span 1 / span 1 !important;
+  }
+
+  #about-personal-info-card-right .about-info-chip[data-chip-span="third-last"],
+  #about-personal-info-card-right .about-info-chip[data-chip-span="full"] {
+    grid-column: 1 / -1 !important;
+  }
+
+  #about-personal-info-card-right .about-stats-strip {
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+}
+
+@container about-info-panel (min-width: 420px) {
+  #about-personal-info-card-right .about-info-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  #about-personal-info-card-right .about-info-chip[data-chip-span="half"] {
+    grid-column: span 3 / span 3 !important;
+  }
+
+  #about-personal-info-card-right .about-info-chip[data-chip-span="third"],
+  #about-personal-info-card-right .about-info-chip[data-chip-span="third-last"] {
+    grid-column: span 2 / span 2 !important;
+  }
+
+  #about-personal-info-card-right .about-info-chip[data-chip-span="full"] {
+    grid-column: 1 / -1 !important;
+  }
+
+  #about-personal-info-card-right .about-stats-strip {
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
   }
 }
 
@@ -144,11 +224,6 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 }
 
 @container about-info-panel (min-width: 320px) and (max-width: 429px) {
-  #about-personal-info-card-right {
-    padding: 10px !important;
-    gap: 8px !important;
-  }
-
   #about-personal-info-grid > .about-info-subcard {
     padding: 7px 9px !important;
     gap: 4px !important;
@@ -160,6 +235,43 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 
   #about-personal-info-grid > .about-info-subcard .about-info-value {
     font-size: var(--fs-body-sm, 14px) !important;
+  }
+}
+
+/* Triplet subcards adaptation inside Trụ cột vận hành & Giá trị cốt lõi */
+@container about-triplet-card (max-width: 359px) {
+  .about-triplet-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: auto !important;
+    gap: 10px !important;
+  }
+
+  .about-triplet-grid > .about-triplet-item {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@container about-triplet-card (min-width: 360px) and (max-width: 539px) {
+  .about-triplet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: auto !important;
+    gap: 10px !important;
+  }
+
+  .about-triplet-grid > .about-triplet-item:nth-child(3) {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@container about-triplet-card (min-width: 540px) {
+  .about-triplet-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-auto-rows: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .about-triplet-grid > .about-triplet-item:nth-child(3) {
+    grid-column: auto !important;
   }
 }
 
@@ -197,9 +309,9 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 [data-main-card="true"]:not(#pdf-page-container) > *,
 #about-intro-card-1 > *,
 #about-intro-card-2 > * {
-  --mc-gap: 14px;
-  --mc-card-pad: 16px;
-  --mc-subcard-pad: 12px;
+  --mc-gap: var(--card-gap, 14px);
+  --mc-card-pad: var(--card-padding, 16px);
+  --mc-subcard-pad: var(--subcard-padding, 12px);
   --layout-typo-factor: 1;
   --layout-col-factor: 1;
 }
@@ -245,35 +357,15 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 
 /* Services & Projects card grids are unified in src/styles/cards.css via master grid tokens */
 
-#systems-page-container .systems-cards-grid {
-  gap: var(--mc-gap, 15px) !important;
-  row-gap: var(--mc-gap, 15px) !important;
-  column-gap: var(--mc-gap, 15px) !important;
-  grid-auto-rows: auto !important;
-  align-items: start !important;
-  align-content: start !important;
-}
+/* System Cards Equal Grid (Desktop 3 cols, Desktop~Tablet 2 cols, Tablet 2 cols, Mobile 1 col) is governed strictly by viewport @media rules */
 
-.card-grid {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: var(--card-gap, 14px);
-  align-items: stretch;
-}
-
-.card {
-  min-width: 0;
-  height: auto;
-  padding: var(--card-padding, 16px);
-  border-radius: var(--card-radius, 15px);
-}
+/* Canonical .card-grid & .global-card-grid live in cards.css and bento-design-system.css */
 
 /* ========================================================================= */
 /* HOROSCOPE RESPONSIVE BENTO AUTO-FIT SMART WHITESPACE SYSTEM               */
 /* ========================================================================= */
 #horoscope-page-container [class*="grid"] {
-  align-items: stretch !important;
+  align-items: start !important;
   gap: var(--mc-gap, 15px) !important;
   row-gap: var(--mc-gap, 15px) !important;
   column-gap: var(--mc-gap, 15px) !important;
@@ -281,7 +373,8 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 
 #horoscope-page-container .grid > *,
 #horoscope-page-container [class*="grid"] > * {
-  align-self: stretch !important;
+  align-self: start !important;
+  height: auto;
   min-height: 0;
   box-sizing: border-box !important;
 }
@@ -292,17 +385,17 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 #horoscope-card-five-elements,
 #horoscope-card-leadership-philosophy,
 #horoscope-card-work-synergy-check {
-  height: auto;
-  min-height: 0;
-  align-self: stretch !important;
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: start !important;
   box-sizing: border-box !important;
 }
 
 #horoscope-page-container [data-subcard="true"],
 #horoscope-page-container .sub-card,
 #horoscope-page-container .domain-card-sub {
-  padding: 12px !important;
-  border-radius: var(--radius-subcard, 14px) !important;
+  padding: var(--subcard-padding, 12px) !important;
+  border-radius: var(--subcard-radius, var(--radius-subcard, 11px)) !important;
   box-sizing: border-box !important;
   backdrop-filter: blur(var(--surface-secondary-blur, 16px)) saturate(135%);
   -webkit-backdrop-filter: blur(var(--surface-secondary-blur, 16px)) saturate(135%);
@@ -661,20 +754,28 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 12px !important;
     row-gap: 12px !important;
+    column-gap: 12px !important;
   }
 
   #about-bento-grid > * {
+    order: 0 !important;
     grid-column: 1 / -1 !important;
     height: auto !important;
+    min-height: 0 !important;
   }
 
   #about-bento-grid > #about-hero-video-container {
-    min-height: 240px !important;
-    height: 260px !important;
+    min-height: 250px !important;
+    height: clamp(250px, 58cqi, 310px) !important;
+  }
+
+  #about-bento-grid > #about-hero-video-container[data-hero-mode="map"] {
+    min-height: 310px !important;
+    height: clamp(310px, 68cqi, 360px) !important;
   }
 
   #about-bento-grid > #about-personal-info-card-right {
-    min-height: auto !important;
+    min-height: 0 !important;
     height: auto !important;
   }
 
@@ -699,21 +800,9 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     gap: 8px !important;
   }
 
-  #about-operating-pillars-card .grid,
-  #about-core-values-card .grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
   /* Services Cards responsive columns (3x2 Desktop/Laptop, 2x3 Tablet, 1x6 Mobile) are governed strictly by viewport @media rules */
 
-  #systems-page-container .systems-cards-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-auto-rows: auto !important;
-    height: auto !important;
-    flex: 0 0 auto !important;
-    align-content: start !important;
-    align-items: start !important;
-  }
+  /* System Cards Equal Grid responsive columns are governed strictly by viewport @media rules */
 
   /* Project Cards responsive columns (3x2 Desktop/Laptop, 2x3 Tablet, 1x6 Mobile) are governed strictly by viewport @media rules */
 
@@ -730,37 +819,27 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 
   #horoscope-row-1-horizontal,
   #horoscope-card-1-grid,
-  #horoscope-card-2-grid,
   #horoscope-card-pillars-grid,
-  #horoscope-card-4-grid,
-  #horoscope-card-5-grid,
-  #horoscope-card-profile,
   #horoscope-card-management-style,
   #horoscope-card-career-portrait,
   #horoscope-card-leadership-philosophy,
-  #horoscope-card-work-synergy-check,
-  #horoscope-pillars-container,
-  #horoscope-slide-3,
-  #horoscope-lookup-card {
+  #horoscope-pillars-container {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 
-  #horoscope-card-3-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)) !important;
-    gap: 12px !important;
+  #horoscope-row-1-horizontal {
+    grid-template-rows: minmax(0, 1fr) !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    align-items: stretch !important;
+    overflow: hidden !important;
   }
 
   #horoscope-row-1-horizontal > *,
   #horoscope-card-1-grid > *,
-  #horoscope-card-2-grid > *,
-  #horoscope-card-pillars-grid > *,
-  #horoscope-card-4-grid > *,
-  #horoscope-card-5-grid > * {
+  #horoscope-card-pillars-grid > * {
     grid-column: 1 / -1 !important;
-  }
-
-  #horoscope-card-3-grid > * {
-    grid-column: auto !important;
   }
 }
 
@@ -858,29 +937,53 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     grid-column: 1 / -1 !important;
   }
 
-  #about-operating-pillars-card .grid,
-  #about-core-values-card .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-
   #about-bento-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 14px !important;
-    row-gap: 14px !important;
-  }
-
-  #about-bento-grid > * {
-    grid-column: 1 / -1 !important;
-    height: auto !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: var(--mc-gap, 14px) !important;
+    row-gap: var(--mc-gap, 14px) !important;
+    column-gap: var(--mc-gap, 14px) !important;
+    align-items: stretch !important;
   }
 
   #about-bento-grid > #about-hero-video-container {
-    min-height: 300px !important;
-    height: 320px !important;
+    order: 1 !important;
+    grid-column: 1 / -1 !important;
+    min-height: 290px !important;
+    height: clamp(290px, 42cqi, 350px) !important;
   }
 
   #about-bento-grid > #about-personal-info-card-right {
-    min-height: auto !important;
+    order: 2 !important;
+    grid-column: 1 / -1 !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  #about-bento-grid > #about-career-goal-card {
+    order: 3 !important;
+    grid-column: span 1 / span 1 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+  }
+
+  #about-bento-grid > #about-philosophy-card {
+    order: 4 !important;
+    grid-column: span 1 / span 1 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+  }
+
+  #about-bento-grid > #about-operating-pillars-card {
+    order: 5 !important;
+    grid-column: 1 / -1 !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  #about-bento-grid > #about-core-values-card {
+    order: 6 !important;
+    grid-column: 1 / -1 !important;
+    min-height: 0 !important;
     height: auto !important;
   }
 
@@ -893,15 +996,7 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 
   /* Services Cards responsive columns are governed strictly by viewport @media rules (768px / 1024px / 1440px) */
 
-  /* Systems shrinks cleanly to 2 columns on medium widths with content-fit height */
-  #systems-page-container .systems-cards-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-auto-rows: auto !important;
-    height: auto !important;
-    flex: 0 0 auto !important;
-    align-content: start !important;
-    align-items: start !important;
-  }
+  /* System Cards Equal Grid responsive columns are governed strictly by viewport @media rules */
 
   /* Project Cards responsive columns are governed strictly by viewport @media rules (768px / 1024px / 1440px) */
 
@@ -917,64 +1012,30 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
 
-  /* Horoscope Card 1..6: Card 6 = 70% width full height, Profile = 30% width full height */
+  /* Horoscope Book Card (#horoscope-card-6): full space inside main card */
   #horoscope-row-1-horizontal {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     grid-template-rows: minmax(0, 1fr) !important;
     align-items: stretch !important;
     height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
   }
 
   #horoscope-row-1-horizontal > #horoscope-card-6 {
-    grid-column: 1 / 2 !important;
-    height: 100% !important;
-    min-height: 100% !important;
-  }
-
-  #horoscope-row-1-horizontal > #horoscope-card-profile {
-    grid-column: 2 / 3 !important;
-    height: 100% !important;
-    min-height: 100% !important;
-  }
-
-  #horoscope-row-1-horizontal[data-book-expanded="true"] > #horoscope-card-6,
-  #horoscope-row-1-horizontal > #horoscope-card-6[data-expanded="true"] {
     grid-column: 1 / -1 !important;
     width: 100% !important;
     height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    align-self: stretch !important;
   }
 
-  #horoscope-card-2-grid {
+  #horoscope-card-pillars-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
-    align-items: stretch !important;
-  }
-
-  #horoscope-card-3-grid,
-  #horoscope-card-pillars-grid,
-  #horoscope-card-4-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-auto-rows: minmax(0, 1fr) !important;
-    align-items: stretch !important;
-  }
-
-  #horoscope-card-5-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: minmax(0, 1fr) !important;
-    align-items: stretch !important;
-  }
-
-  #horoscope-card-5-grid > .bento-view-card,
-  #horoscope-card-5-grid[data-card-layout] > article {
-    grid-column: auto !important;
-    height: 100% !important;
-    min-height: 100% !important;
-  }
-
-  #horoscope-card-5-grid[data-card-layout="bento"] > article:first-child,
-  #horoscope-card-5-grid[data-card-layout="bento"] > article:last-child {
-    grid-column: 1 / -1 !important;
-    height: auto !important;
+    grid-auto-rows: auto !important;
+    align-items: start !important;
   }
 }
 
@@ -1062,6 +1123,14 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 
   #about-bento-grid {
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: var(--mc-gap, 15px) !important;
+    row-gap: var(--mc-gap, 15px) !important;
+    column-gap: var(--mc-gap, 15px) !important;
+    align-items: stretch !important;
+  }
+
+  #about-bento-grid > * {
+    order: 0 !important;
   }
 
   #about-bento-grid > #about-hero-video-container {
@@ -1079,23 +1148,18 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   #about-career-goal-card,
   #about-philosophy-card {
     grid-column: span 5 / span 5 !important;
+    height: 100% !important;
   }
 
   #about-operating-pillars-card,
   #about-core-values-card {
     grid-column: span 7 / span 7 !important;
+    height: 100% !important;
   }
 
   /* Services Cards responsive columns are governed strictly by viewport @media rules */
 
-  #systems-page-container .systems-cards-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    grid-auto-rows: auto !important;
-    height: auto !important;
-    flex: 0 0 auto !important;
-    align-content: start !important;
-    align-items: start !important;
-  }
+  /* System Cards Equal Grid responsive columns are governed strictly by viewport @media rules */
 
   /* Project Cards responsive columns are governed strictly by viewport @media rules */
 
@@ -1113,56 +1177,29 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   }
 
   #horoscope-row-1-horizontal {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     grid-template-rows: minmax(0, 1fr) !important;
     align-items: stretch !important;
     height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
   }
 
   #horoscope-row-1-horizontal > #horoscope-card-6 {
-    grid-column: 1 / 2 !important;
-    height: 100% !important;
-    min-height: 100% !important;
-  }
-
-  #horoscope-row-1-horizontal > #horoscope-card-profile {
-    grid-column: 2 / 3 !important;
-    height: 100% !important;
-    min-height: 100% !important;
-  }
-
-  #horoscope-row-1-horizontal[data-book-expanded="true"] > #horoscope-card-6,
-  #horoscope-row-1-horizontal > #horoscope-card-6[data-expanded="true"] {
     grid-column: 1 / -1 !important;
     width: 100% !important;
     height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    align-self: stretch !important;
   }
 
-  #horoscope-card-2-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
-    align-items: stretch !important;
-  }
-
-  #horoscope-card-3-grid,
-  #horoscope-card-pillars-grid,
-  #horoscope-card-4-grid {
+  #horoscope-card-pillars-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
-    align-items: stretch !important;
-  }
-
-  #horoscope-card-5-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: minmax(0, 1fr) !important;
-    align-items: stretch !important;
-  }
-
-  #horoscope-card-5-grid > article,
-  #horoscope-card-5-grid[data-card-layout] > article {
-    grid-column: auto !important;
-    height: 100% !important;
-    min-height: 100% !important;
+    grid-template-rows: auto !important;
+    grid-auto-rows: auto !important;
+    align-items: start !important;
   }
 
   #horoscope-card-1-grid {
@@ -1265,6 +1302,14 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 
   #about-bento-grid {
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: var(--mc-gap, 15px) !important;
+    row-gap: var(--mc-gap, 15px) !important;
+    column-gap: var(--mc-gap, 15px) !important;
+    align-items: stretch !important;
+  }
+
+  #about-bento-grid > * {
+    order: 0 !important;
   }
 
   #about-bento-grid > #about-hero-video-container {
@@ -1282,23 +1327,18 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   #about-career-goal-card,
   #about-philosophy-card {
     grid-column: span 5 / span 5 !important;
+    height: 100% !important;
   }
 
   #about-operating-pillars-card,
   #about-core-values-card {
     grid-column: span 7 / span 7 !important;
+    height: 100% !important;
   }
 
   /* Services Cards responsive columns are governed strictly by viewport @media rules */
 
-  #systems-page-container .systems-cards-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    grid-auto-rows: auto !important;
-    height: auto !important;
-    flex: 0 0 auto !important;
-    align-content: start !important;
-    align-items: start !important;
-  }
+  /* System Cards Equal Grid responsive columns are governed strictly by viewport @media rules */
 
   /* Project Cards responsive columns are governed strictly by viewport @media rules */
 
@@ -1316,56 +1356,29 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   }
 
   #horoscope-row-1-horizontal {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     grid-template-rows: minmax(0, 1fr) !important;
     align-items: stretch !important;
     height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
   }
 
   #horoscope-row-1-horizontal > #horoscope-card-6 {
-    grid-column: 1 / 2 !important;
-    height: 100% !important;
-    min-height: 100% !important;
-  }
-
-  #horoscope-row-1-horizontal > #horoscope-card-profile {
-    grid-column: 2 / 3 !important;
-    height: 100% !important;
-    min-height: 100% !important;
-  }
-
-  #horoscope-row-1-horizontal[data-book-expanded="true"] > #horoscope-card-6,
-  #horoscope-row-1-horizontal > #horoscope-card-6[data-expanded="true"] {
     grid-column: 1 / -1 !important;
     width: 100% !important;
     height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    align-self: stretch !important;
   }
 
-  #horoscope-card-2-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
-    align-items: stretch !important;
-  }
-
-  #horoscope-card-3-grid,
-  #horoscope-card-pillars-grid,
-  #horoscope-card-4-grid {
+  #horoscope-card-pillars-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
-    align-items: stretch !important;
-  }
-
-  #horoscope-card-5-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: minmax(0, 1fr) !important;
-    align-items: stretch !important;
-  }
-
-  #horoscope-card-5-grid > article,
-  #horoscope-card-5-grid[data-card-layout] > article {
-    grid-column: auto !important;
-    height: 100% !important;
-    min-height: 100% !important;
+    grid-template-rows: auto !important;
+    grid-auto-rows: auto !important;
+    align-items: start !important;
   }
 
   #horoscope-card-1-grid {

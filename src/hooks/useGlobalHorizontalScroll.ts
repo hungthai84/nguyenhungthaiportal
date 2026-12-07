@@ -37,6 +37,8 @@ function stopWheelAnimation(container: HTMLElement) {
 export function useGlobalHorizontalScroll(): void {
   useEffect(() => {
     let activeDragContainer: HTMLElement | null = null;
+    let activeTouchContainer: HTMLElement | null = null;
+    const activeWheelContainers = new Set<HTMLElement>();
     let dragStartX = 0;
     let dragStartScrollLeft = 0;
     let didDragMove = false;
@@ -87,17 +89,24 @@ export function useGlobalHorizontalScroll(): void {
       state.target = Math.max(0, Math.min(maxScrollLeft, state.target + delta));
 
       if (state.rafId === null) {
+        container.classList.add('is-wheel-scrolling');
+        activeWheelContainers.add(container);
         const step = () => {
           const currentState = WHEEL_STATES.get(container);
-          if (!currentState) return;
+          if (!currentState || !container.isConnected) {
+            container.classList.remove('is-wheel-scrolling');
+            activeWheelContainers.delete(container);
+            if (currentState) currentState.rafId = null;
+            return;
+          }
           const diff = currentState.target - container.scrollLeft;
           if (Math.abs(diff) <= 0.75) {
             container.scrollLeft = currentState.target;
             container.classList.remove('is-wheel-scrolling');
+            activeWheelContainers.delete(container);
             currentState.rafId = null;
             return;
           }
-          container.classList.add('is-wheel-scrolling');
           container.scrollLeft += diff * 0.26;
           currentState.rafId = requestAnimationFrame(step);
         };
@@ -115,6 +124,8 @@ export function useGlobalHorizontalScroll(): void {
       if (!container) return;
 
       stopWheelAnimation(container);
+      container.classList.remove('is-wheel-scrolling');
+      activeWheelContainers.delete(container);
       activeDragContainer = container;
       dragStartX = e.clientX;
       dragStartScrollLeft = container.scrollLeft;
@@ -148,16 +159,23 @@ export function useGlobalHorizontalScroll(): void {
     };
 
     const handleTouchStart = (e: TouchEvent) => {
+      if (activeTouchContainer) {
+        activeTouchContainer.classList.remove('is-dragging');
+        activeTouchContainer = null;
+      }
       const container = findHorizontalScrollContainer(e.target);
       if (!container) return;
       stopWheelAnimation(container);
+      container.classList.remove('is-wheel-scrolling');
+      activeWheelContainers.delete(container);
       container.classList.add('is-dragging');
+      activeTouchContainer = container;
     };
 
-    const handleTouchEnd = (e: TouchEvent) => {
-      const container = findHorizontalScrollContainer(e.target);
-      if (container) {
-        container.classList.remove('is-dragging');
+    const handleTouchEnd = () => {
+      if (activeTouchContainer) {
+        activeTouchContainer.classList.remove('is-dragging');
+        activeTouchContainer = null;
       }
     };
 
@@ -175,8 +193,8 @@ export function useGlobalHorizontalScroll(): void {
     window.addEventListener('pointerup', endMouseDrag);
     window.addEventListener('pointercancel', endMouseDrag);
     document.addEventListener('touchstart', handleTouchStart, { passive: true });
-    document.addEventListener('touchend', handleTouchEnd, { passive: true });
-    document.addEventListener('touchcancel', handleTouchEnd, { passive: true });
+    window.addEventListener('touchend', handleTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', handleTouchEnd, { passive: true });
     document.addEventListener('click', handleClickCapture, true);
 
     return () => {
@@ -186,10 +204,23 @@ export function useGlobalHorizontalScroll(): void {
       window.removeEventListener('pointerup', endMouseDrag);
       window.removeEventListener('pointercancel', endMouseDrag);
       document.removeEventListener('touchstart', handleTouchStart);
-      document.removeEventListener('touchend', handleTouchEnd);
-      document.removeEventListener('touchcancel', handleTouchEnd);
+      window.removeEventListener('touchend', handleTouchEnd);
+      window.removeEventListener('touchcancel', handleTouchEnd);
       document.removeEventListener('click', handleClickCapture, true);
       if (suppressTimer !== null) window.clearTimeout(suppressTimer);
+      if (activeDragContainer) {
+        activeDragContainer.classList.remove('is-dragging');
+        activeDragContainer = null;
+      }
+      if (activeTouchContainer) {
+        activeTouchContainer.classList.remove('is-dragging');
+        activeTouchContainer = null;
+      }
+      activeWheelContainers.forEach((container) => {
+        stopWheelAnimation(container);
+        container.classList.remove('is-wheel-scrolling');
+      });
+      activeWheelContainers.clear();
     };
   }, []);
 }

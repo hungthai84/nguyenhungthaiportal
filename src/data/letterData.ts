@@ -344,35 +344,3 @@ export const CORE_VALUES_DATA: CoreValueItem[] = [
     },
   },
 ];
-
-export interface OperationalPrincipleItem {
-  id: string;
-  title: string;
-  titleVi: string;
-  descVi: string;
-  borderClass?: string;
-}
-
-export const OPERATIONAL_PRINCIPLES_DATA: OperationalPrincipleItem[] = [
-  {
-    id: '1',
-    title: 'Quy trình tạo nền tảng',
-    titleVi: 'Quy trình tạo nền tảng',
-    descVi: 'Chuẩn hóa SOP, SLA và lưu đồ xử lý giúp hệ thống vận hành nhất quán, minh bạch.',
-    borderClass: 'border-sky-300 dark:border-sky-500/40',
-  },
-  {
-    id: '2',
-    title: 'Con người tạo giá trị',
-    titleVi: 'Con người tạo giá trị',
-    descVi: 'Đào tạo, trao quyền và truyền cảm hứng để mỗi nhân sự là một đại sứ thương hiệu.',
-    borderClass: 'border-emerald-300 dark:border-emerald-500/40',
-  },
-  {
-    id: '3',
-    title: 'Công nghệ tạo đòn bẩy',
-    titleVi: 'Công nghệ tạo đòn bẩy',
-    descVi: 'Ứng dụng AI, CRM, Omnichannel và tự động hóa để bứt phá năng suất và trải nghiệm.',
-    borderClass: 'border-purple-300 dark:border-purple-500/40',
-  },
-];

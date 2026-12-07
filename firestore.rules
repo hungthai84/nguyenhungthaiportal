@@ -47,29 +47,19 @@ service cloud.firestore {
         && style in [
           'liquid-glass',
           'dark-liquid-glass',
-          'multicolor-glass',
-          'dark-neon-glass',
-          'neumorphism-beyond',
-          'dark-neumorphism-beyond',
-          'frost-ice-neu',
-          'dark-frost-ice-neu',
-          'flat-soft-ui',
-          'dark-flat-soft-ui',
-          'light-multicolor-glass',
-          'light-multicolor-glass-dark',
-          'light-multicolor-glass-color',
-          'light-cowhide-leather',
-          'black-cowhide-leather',
           'cowhide-leather',
-          'ice-blue-neu',
-          'dark-ice-blue-neu',
-          'glass-flat',
-          'rainbow-glass',
-          'dark-rainbow-glass',
-          'special-rainbow-glass',
+          'light-cowhide-leather',
+          'walnut-wood',
+          'light-walnut-wood',
           'deep-ocean',
           'light-deep-ocean',
-          'mica-fluent'
+          'neumorphism-soft-ui',
+          'dark-neumorphism-soft-ui',
+          'flat-soft-ui',
+          'dark-flat-soft-ui',
+          'color-flat-soft-ui',
+          'mica-fluent',
+          'dark-mica-fluent'
         ];
     }
 
@@ -118,6 +108,21 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isSafeWallpaperValue(wpType, value) {
+      return value is string
+        && value.size() >= 1
+        && value.size() <= 2048
+        && !value.matches('(?i).*(javascript:|vbscript:|data:text/html|data:image/svg\\+xml|<script|expression\\().*')
+        && (
+          (wpType == 'video' && value.matches('^https://[^\\s\'"<>]+$')) ||
+          (wpType == 'image' && (
+            value.matches('^https://[^\\s\'"<>]+$') ||
+            value.matches('^data:image/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$')
+          )) ||
+          (wpType in ['css', 'gradient', 'webgl'])
+        );
+    }
+
     function isValidCustomWallpaper(data) {
       return data.keys().hasAll([
           'ownerId',
@@ -142,17 +147,23 @@ service cloud.firestore {
         && data.name.size() <= 120
         && data.wallpaperType is string
         && data.wallpaperType in ['image', 'video', 'css', 'gradient', 'webgl']
-        && data.value is string
-        && data.value.size() >= 1
-        && data.value.size() <= 2048
+        && isSafeWallpaperValue(data.wallpaperType, data.value)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
+    }
+
+    function isValidTagItem(tag) {
+      return tag is string && tag.size() >= 1 && tag.size() <= 32;
     }
 
     function isValidTagList(tags) {
       return tags is list
         && tags.size() <= 5
-        && (tags.size() == 0 || (tags[0] is string && tags[0].size() >= 1 && tags[0].size() <= 32));
+        && (tags.size() < 1 || isValidTagItem(tags[0]))
+        && (tags.size() < 2 || isValidTagItem(tags[1]))
+        && (tags.size() < 3 || isValidTagItem(tags[2]))
+        && (tags.size() < 4 || isValidTagItem(tags[3]))
+        && (tags.size() < 5 || isValidTagItem(tags[4]));
     }
 
     function isValidContactInquiry(data) {

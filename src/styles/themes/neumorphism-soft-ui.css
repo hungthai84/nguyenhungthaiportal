@@ -16,7 +16,7 @@
 .card-neumorphism-soft-ui {
   background: var(--neu-base, #e0e5ec) !important;
   border: none !important;
-  border-radius: 22px !important;
+  border-radius: var(--radius-card, 14px) !important;
   box-shadow:
     -6px -6px 12px var(--neu-shadow-light, rgba(255, 255, 255, 0.85)),
     6px 6px 12px var(--neu-shadow-dark, rgba(163, 177, 198, 0.6)) !important;
@@ -216,20 +216,7 @@ html[data-card-style="neumorphism-soft-ui"] {
   --surface-interactive-active: var(--neu-accent);
   --surface-interactive-border: transparent;
 
-  /* Generous rounded corners */
-  --radius-main: 24px;
-  --radius-primary-surface: 24px;
-  --radius-header: 22px;
-  --radius-footer: 22px;
-  --radius-card: 22px;
-  --radius-subcard: 18px;
-  --radius-banner: 22px;
-  --radius-media: 20px;
-  --radius-video: 20px;
-  --radius-image: 18px;
-  --radius-modal: 24px;
-  --radius-popup: 22px;
-  --radius-input: 16px;
+  /* Structural card radii are governed by Global Card Design System tokens in tokens.css */
   --radius-pill: 9999px;
 
   --app-bg-base: var(--neu-base);
@@ -329,8 +316,6 @@ html[data-card-style="neumorphism-soft-ui"] :is(
    4. LEVEL 1: SHELL & MAIN CONTAINERS (RAISED DUAL SOFT SHADOWS, NO BORDERS)
    -------------------------------------------------------------------------- */
 html:root[data-card-style="neumorphism-soft-ui"] body :is(
-  #app-header,
-  #app-footer,
   .page-main-card,
   [data-main-card="true"],
   [id$="-main-card"],
@@ -360,7 +345,7 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(
   #wallpaper-main-card,
   #interface-main-card,
   #memories-main-card
-):not(#pdf-page-container) {
+):not(#pdf-page-container):not(#app-header):not(#app-footer) {
   background: var(--neu-base, #e0e5ec) !important;
   background-color: var(--neu-base, #e0e5ec) !important;
   background-image: none !important;
@@ -371,8 +356,34 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(
   color: #1e293b !important;
 }
 
-html:root[data-card-style="neumorphism-soft-ui"] body :is(#app-header, #app-footer) {
-  border-radius: var(--radius-header, 22px) !important;
+html:root[data-card-style="neumorphism-soft-ui"] body :is(#app-header, #app-header-container header) {
+  background: var(--neu-base, #e0e5ec) !important;
+  background-color: var(--neu-base, #e0e5ec) !important;
+  background-image: none !important;
+  border: none !important;
+  border-width: 0 !important;
+  box-shadow: var(--neu-raised-l1) !important;
+  color: #1e293b !important;
+  border-top-left-radius: 0px !important;
+  border-top-right-radius: 0px !important;
+  border-bottom-left-radius: var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) !important;
+  border-bottom-right-radius: var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) !important;
+  border-radius: var(--radius-header-shape, 0px 0px var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
+}
+
+html:root[data-card-style="neumorphism-soft-ui"] body :is(#app-footer, #el-p0-div-98 footer) {
+  background: var(--neu-base, #e0e5ec) !important;
+  background-color: var(--neu-base, #e0e5ec) !important;
+  background-image: none !important;
+  border: none !important;
+  border-width: 0 !important;
+  box-shadow: var(--neu-raised-l1) !important;
+  color: #1e293b !important;
+  border-top-left-radius: var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) !important;
+  border-top-right-radius: var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) !important;
+  border-bottom-left-radius: 0px !important;
+  border-bottom-right-radius: 0px !important;
+  border-radius: var(--radius-footer-shape, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) 0px 0px) !important;
 }
 
 /* Keep the transparent Home parallax stage clean & borderless */

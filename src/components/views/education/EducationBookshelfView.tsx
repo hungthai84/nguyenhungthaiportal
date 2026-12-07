@@ -79,6 +79,7 @@ interface BookItemProps {
 
 const ShelfBookItem: React.FC<BookItemProps> = ({
   course,
+  globalIdx,
   template,
   pattern,
   palette,
@@ -372,6 +373,7 @@ const ShelfBookItem: React.FC<BookItemProps> = ({
       className={isActive ? 'edu-book-slot is-active' : 'edu-book-slot'}
       data-book-template={template}
       data-pulled={isPulled ? 'true' : undefined}
+      style={{ '--book-idx': globalIdx } as React.CSSProperties}
       aria-label={`${title} — ${course.issuer} (${course.year}). ${
         isEn ? 'Open course book' : 'Mở sách khóa học'
       }`}
@@ -656,9 +658,17 @@ export const EducationBookshelfView: React.FC<EducationBookshelfViewProps> = ({
 }) => {
   const [internalSel, setInternalSel] = useState<number>(0);
   const [presentedBook, setPresentedBook] = useState<PresentedBookData | null>(null);
+  const [isIntroFlyin, setIsIntroFlyin] = useState<boolean>(true);
   const bookRefs = useRef<Record<number, HTMLButtonElement | null>>({});
   const timelineScrollRef = useRef<HTMLDivElement | null>(null);
   const timelineNodeRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsIntroFlyin(false);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
 
   const total = courses.length || 1;
   const lastIdx = Math.max(0, total - 1);
@@ -806,6 +816,7 @@ export const EducationBookshelfView: React.FC<EducationBookshelfViewProps> = ({
       id="education-disc-bookshelf-view"
       data-theme={isDark ? 'dark' : 'light'}
       data-has-pulled-book={presentedBook ? 'true' : 'false'}
+      data-intro-flyin={isIntroFlyin ? 'true' : 'false'}
       className="edu-wood-library font-play"
     >
       {topWallContent}

@@ -20,6 +20,8 @@ import { ENTERPRISE_SYSTEMS_LIST } from '@/data/systems';
 import { DRIVE_AVATARS } from '@/config/driveMediaLinks';
 import { CompactBannerMenu } from '@/components/ui/CompactBannerMenu';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
+import { useLanguage } from '@/context/LanguageContext';
+import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 
 const SERVICE_ACCENT_COLORS: Record<string, string> = {
   cyan: '#0284c7',
@@ -164,6 +166,15 @@ const PDF_TOC_SECTIONS = [
 ];
 
 export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigateTab }) => {
+  const { language } = useLanguage();
+  const hasPendingExportOnMount = (() => {
+    try {
+      return typeof sessionStorage !== 'undefined' && sessionStorage.getItem('hungthai_pending_pdf_export') === '1';
+    } catch {
+      return false;
+    }
+  })();
+  const pdfIntro = usePageIntroState(hasPendingExportOnMount);
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [activeSectionId, setActiveSectionId] = useState<string>('cv-section-01-home');
   const containerRef = useRef<HTMLDivElement>(null);
@@ -191,6 +202,7 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
 
   useEffect(() => {
     const triggerExport = () => {
+      pdfIntro.revealImmediately();
       try {
         sessionStorage.removeItem('hungthai_pending_pdf_export');
       } catch {}
@@ -232,7 +244,10 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
       style={{
         gap: '15px',
       }}
-      className="main-card page-main-card floating-glass-surface floating-surface--main w-full min-w-0 h-auto min-h-full mx-auto flex flex-col justify-start p-[15px] gap-[15px] overflow-visible font-play select-text text-left text-[var(--text-primary)] rounded-[var(--radius-global,var(--radius-main,14px))] box-border"
+      className={cn(
+        'main-card page-main-card floating-glass-surface floating-surface--main relative w-full min-w-0 h-auto min-h-full mx-auto flex flex-col justify-start p-[15px] gap-[15px] font-play select-text text-left text-[var(--text-primary)] rounded-[var(--radius-global,var(--radius-main,14px))] box-border',
+        pdfIntro.introState === 'active' ? 'overflow-hidden' : 'overflow-visible'
+      )}
     >
       <style>{`
         @media print {
@@ -363,6 +378,23 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
         }
       `}</style>
 
+      {pdfIntro.showIntroOverlay && (
+        <PageOpeningIntro
+          variant="pdf"
+          isVi={language !== 'en'}
+          onRevealStart={pdfIntro.onRevealStart}
+          onComplete={pdfIntro.onComplete}
+        />
+      )}
+
+      <div
+        className={cn(
+          'w-full flex flex-col justify-start gap-[15px] transition-all duration-500 print:!opacity-100 print:!scale-100',
+          pdfIntro.introState === 'active'
+            ? 'opacity-0 scale-[0.98] pointer-events-none'
+            : 'opacity-100 scale-100'
+        )}
+      >
       {/* THANH ĐIỀU KHIỂN XUẤT TẢI PDF (Mẫu Thẻ 27 Bento Studio: Bộ Nhận Diện Tài Nguyên) */}
       <header
         id="pdf-hero-banner"
@@ -1419,6 +1451,7 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
       >
         <WebIcon name="chevron-up" className="w-5 h-5" />
       </button>
+      </div>
     </div>
   );
 };

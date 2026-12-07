@@ -43,6 +43,7 @@ article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multico
 #about-unified-bento-card,
 #about-hero-video-container,
 #about-personal-info-card-right,
+#about-career-goal-card,
 #about-operating-pillars-card,
 #about-core-values-card,
 #about-philosophy-card,
@@ -184,6 +185,7 @@ article:not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):no
 #about-unified-bento-card:hover,
 #about-hero-video-container:hover,
 #about-personal-info-card-right:hover,
+#about-career-goal-card:hover,
 #about-operating-pillars-card:hover,
 #about-core-values-card:hover,
 #about-philosophy-card:hover,
@@ -571,8 +573,6 @@ html.dark .pillar-gradient-card[data-accent="purple"] .pillar-sub {
   background: var(--pillar-progress-fill);
 }
 
-#app-header,
-#education-main-card,
 #app-footer {
   background: var(--surface-primary-bg, var(--glass-background, var(--bg-main)));
   border: var(--card-border-width, var(--glass-border-width, 0.555px)) solid var(--surface-primary-border, var(--glass-border, var(--border-color)));
@@ -681,7 +681,7 @@ html.dark .pillar-gradient-card[data-accent="purple"] .pillar-sub {
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
-  flex: 0 0 auto !important;
+  flex: 1 0 auto !important;
   margin: 0 !important;
   padding: 0px !important;
   gap: 15px !important;
@@ -772,11 +772,8 @@ html.dark .pillar-gradient-card[data-accent="purple"] .pillar-sub {
   box-sizing: border-box !important;
 }
 
-.page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#horoscope-cards-track > *):not([id^="home-main-card-"]),
-[data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#horoscope-cards-track > *):not([id^="home-main-card-"]),
-#about-main-card,
-#about-intro-card-1,
-#about-intro-card-2 {
+[data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card):not(#horoscope-cards-track > *):not(#about-cards-track > *):not([id^="home-main-card-"]),
+#about-main-card {
   box-sizing: border-box !important;
   width: 100% !important;
   max-width: var(--main-card-target-w, 1200px) !important;
@@ -801,38 +798,14 @@ html.dark .pillar-gradient-card[data-accent="purple"] .pillar-sub {
   box-shadow: var(--layer-l1-shadow, var(--elevation-primary-surface, var(--shell-surface-shadow, var(--glass-shadow)))) !important;
 }
 
-/* Reconcile #education-main-card padding & gap with its class declaration */
-#education-main-card[data-bookshelf-mode="true"],
-.page-main-card#education-main-card[data-bookshelf-mode="true"] {
-  padding-top: 10px !important;
-  padding-left: 12px !important;
-  padding-right: 12px !important;
-  padding-bottom: 15px !important;
-  gap: 0px !important;
-  row-gap: 0px !important;
-  column-gap: 0px !important;
-  overflow: hidden !important;
-}
-
-#education-main-card:not([data-bookshelf-mode="true"]),
-.page-main-card#education-main-card:not([data-bookshelf-mode="true"]) {
-  padding: 15px !important;
-  gap: 0px !important;
-  row-gap: 0px !important;
-  column-gap: 0px !important;
-  overflow: hidden !important;
-}
-
 /* ========================================================================= */
 /* 1 & 2. ĐỒNG BỘ 100% VIỀN & NỀN TẤT CẢ THẺ CHÍNH VỚI THẺ CHÍNH TỬ VI 1    */
 /* ========================================================================= */
-.page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
-[data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
+[data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
 #home-main-card-1,
 [id^="home-main-card-"],
 #letter-main-card,
 #about-main-card,
-#education-main-card,
 #service-main-card,
 #services-main-card,
 #experience-main-card,
@@ -4506,8 +4479,7 @@ html #education-courses-grid .education-course-card,
 /* Main Card floating elevation is governed by elevation.css (Level 4, zero continuous animation jitter) */
 #home-main-card,
 [id^="home-main-card-"],
-[data-main-card="true"],
-.page-main-card,
+[data-main-card="true"]:not(#education-main-card),
 #about-intro-card-1,
 #about-intro-card-2 {
   animation: none !important;
@@ -4520,10 +4492,8 @@ html #education-courses-grid .education-course-card,
   #home-main-card:hover,
   [id^="home-main-card-"],
   [id^="home-main-card-"]:hover,
-  [data-main-card="true"],
-  [data-main-card="true"]:hover,
-  .page-main-card,
-  .page-main-card:hover,
+  [data-main-card="true"]:not(#education-main-card),
+  [data-main-card="true"]:not(#education-main-card):hover,
   #about-intro-card-1,
   #about-intro-card-1:hover,
   #about-intro-card-2,
@@ -5469,8 +5439,7 @@ html:not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"
 /* THEME-AWARE TIER RADII ACROSS ALL THEMES (DEFAULT 14PX, CUSTOM RADIUS)    */
 /* ========================================================================= */
 .u420-unified-surface:not(#pdf-page-container),
-.page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
-[data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
+[data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
 .page-cards-track,
 [id$="-cards-track"] {
   border-radius: var(--unified-surface-radius, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) !important;
@@ -5608,15 +5577,13 @@ html[data-card-style] #education-book-view .education-book-paper--right {
   box-sizing: border-box !important;
 }
 
-#app-header,
 #app-footer {
   max-width: var(--unified-shell-max-w, var(--main-card-target-w, 1200px));
   box-sizing: border-box;
 }
 
 .u420-unified-surface:not(#pdf-page-container):not(#app-header):not(#app-footer),
-.page-main-card:not(#pdf-page-container),
-[data-main-card="true"]:not(#pdf-page-container),
+[data-main-card="true"]:not(#pdf-page-container):not(#education-main-card),
 #main-card-container {
   max-width: var(--unified-shell-max-w, var(--main-card-target-w, 1200px)) !important;
   box-sizing: border-box !important;

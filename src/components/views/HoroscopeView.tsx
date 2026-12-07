@@ -1,20 +1,10 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useLayoutEffect, useMemo, useCallback } from 'react';
 import { createAnimatedIcon } from '@/components/ui/MotionIcons';
 import { WebIcon } from '@/components/ui/WebIcon';
 
 const Sparkles = createAnimatedIcon('sparkles');
-import {
-  Award,
-  Compass,
-  Shield,
-  Heart,
-  Zap,
-  BarChart2,
-  Copy,
-  Star,
-} from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
@@ -26,6 +16,7 @@ import { getDefaultBannerVideoConfig } from '@/data/driveBannerDefaults';
 import TuViBookCard from '@/components/views/horoscope/TuViBookCard';
 import { CompactBannerMenu } from '@/components/ui/CompactBannerMenu';
 import { BentoCard } from '@/components/ui/BentoCard';
+import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 
 const HOROSCOPE_CARD_GAP_PX = 10;
 
@@ -110,89 +101,13 @@ export interface HoroscopeViewProps {
 
 export const HOROSCOPE_SLIDES = [
   { idx: 0, label: '1. Sách tử vi & Luận giải', shortLabel: 'Sách tử vi', rawTitle: 'Sách tử vi trong công việc & Hồ sơ bản mệnh' },
-  { idx: 1, label: 'Công cụ tính tuổi hợp', shortLabel: 'Tính tuổi hợp', rawTitle: 'Công Cụ Tính Tuổi Hợp & Cộng Sự Làm Việc' },
 ];
-
-const ZODIAC_ANIMALS = [
-  { name: 'Tý (Chuột)', element: 'Thủy' },
-  { name: 'Sửu (Trâu)', element: 'Thổ' },
-  { name: 'Dần (Hổ)', element: 'Mộc' },
-  { name: 'Mão (Mèo)', element: 'Mộc' },
-  { name: 'Thìn (Rồng)', element: 'Thổ' },
-  { name: 'Tỵ (Rắn)', element: 'Hỏa' },
-  { name: 'Ngọ (Ngựa)', element: 'Hỏa' },
-  { name: 'Mùi (Dê)', element: 'Thổ' },
-  { name: 'Thân (Khỉ)', element: 'Kim' },
-  { name: 'Dậu (Gà)', element: 'Kim' },
-  { name: 'Tuất (Chó)', element: 'Thổ' },
-  { name: 'Hợi (Heo)', element: 'Thủy' },
-];
-
-const getCompatibilityAnalysis = (y1: number, y2: number) => {
-  const i1 = (y1 - 4) % 12;
-  const i2 = (y2 - 4) % 12;
-  
-  const tamHopGroups = [
-    [2, 6, 10], // Dần Ngọ Tuất
-    [0, 4, 8],  // Tý Thìn Thân
-    [5, 9, 1],  // Tỵ Dậu Sửu
-    [11, 3, 7], // Hợi Mão Mùi
-  ];
-  
-  const lucHopPairs = [[0,1], [2,11], [3,10], [4,9], [5,8], [6,7]];
-  const tuHanhXung = [
-    [2, 8, 5, 11], // Dần Thân Tỵ Hợi
-    [0, 6, 3, 9],  // Tý Ngọ Mão Dậu
-    [4, 10, 1, 7], // Thìn Tuất Sửu Mùi
-  ];
-
-  let type = 'Bình Hòa (Hợp Tác Ổn Định)';
-  let score = 78;
-  let badgeClass = 'bg-blue-500/20 text-blue-300 border-blue-400/30';
-  let desc = 'Sự kết hợp ổn định, hài hòa. Khi cùng chung mục tiêu và tuân thủ quy trình minh bạch, hiệu suất công việc đạt mức cao.';
-
-  const isSameTamHop = tamHopGroups.some(g => g.includes(i1) && g.includes(i2));
-  const isLucHop = lucHopPairs.some(p => (p[0] === i1 && p[1] === i2) || (p[0] === i2 && p[1] === i1));
-  const isTuXung = tuHanhXung.some(g => g.includes(i1) && g.includes(i2));
-
-  if (isSameTamHop) {
-    type = 'Tam Hợp (Đại Cát · Rất Hợp)';
-    score = 96;
-    badgeClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30';
-    desc = 'Cặp đôi Tam Hợp xuất sắc! Tầm nhìn đồng điệu, tư duy bổ trợ hoàn hảo, dễ dàng đạt tiếng nói chung và tạo ra đột phá lớn trong dự án.';
-  } else if (isLucHop) {
-    type = 'Lục Hợp (Tương Sinh · Ăn Ý)';
-    score = 92;
-    badgeClass = 'bg-purple-500/20 text-purple-300 border-purple-400/30';
-    desc = 'Cặp đôi Lục Hợp tương sinh! Âm dương phối hợp, bù trừ khuyết điểm cho nhau rất ăn ý, công việc hanh thông, gặp khó khăn có quý nhân tương trợ.';
-  } else if (i1 === i2) {
-    type = 'Đồng Giáp (Hòa Hợp)';
-    score = 84;
-    badgeClass = 'bg-amber-500/20 text-amber-300 border-amber-400/30';
-    desc = 'Cùng con giáp, thấu hiểu tâm lý và nhịp độ làm việc của nhau nhanh chóng. Cần lưu ý phân chia rõ vai trò để tránh dẫm chân lên nhau.';
-  } else if (isTuXung) {
-    type = 'Tứ Hành Xung (Cần Khéo Léo)';
-    score = 68;
-    badgeClass = 'bg-rose-500/20 text-rose-300 border-rose-400/30';
-    desc = 'Tính cách có điểm khác biệt rõ rệt. Cần đề cao tôn trọng ranh giới, giao tiếp cởi mở, minh bạch KPI và quy chế thưởng phạt rõ ràng để tối ưu hóa hiệu quả.';
-  }
-
-  return { 
-    type, 
-    score, 
-    badgeClass,
-    desc, 
-    z1: ZODIAC_ANIMALS[i1]?.name || 'Tý', 
-    z2: ZODIAC_ANIMALS[i2]?.name || 'Tý',
-    elem1: ZODIAC_ANIMALS[i1]?.element || 'Thủy',
-    elem2: ZODIAC_ANIMALS[i2]?.element || 'Thủy',
-  };
-};
 
 export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
   const { showToast } = useToast();
   const { language, t } = useLanguage();
   const shouldReduceMotion = useReducedMotion();
+  const horoscopeIntro = usePageIntroState();
 
   // Trạng thái chế độ hiệu ứng Bento Studio (Ánh sáng 3D / Nổi khối / Viền Neon / Tối giản)
   const [fxIndex, setFxIndex] = useState<number>(0);
@@ -207,33 +122,22 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
     });
   }, [showToast]);
 
-  const copySnippet = useCallback(
-    (text: string) => {
-      SoundEngine.playTap();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      } else {
-        const tempInput = document.createElement('textarea');
-        tempInput.value = text;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempInput);
-      }
-      showToast(`Đã sao chép: ${text}`);
-    },
-    [showToast]
-  );
-
-  // Active Card State: 0..5 (6 main cards arranged horizontally with 10px gap, centered like HomeView)
   const [activeCardIndex, setActiveCardIndex] = useState<number>(0);
   const [carouselMetrics, setCarouselMetrics] = useState<{
     containerWidth: number;
     cardWidth: number;
     alignLeftOffset: number;
   }>(() => {
-    const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
-    const fallbackCardW = vw < 640 ? Math.max(260, vw - 16) : Math.min(1050, Math.max(260, vw - 32));
+    const vw =
+      typeof window !== 'undefined'
+        ? document.documentElement.clientWidth || window.innerWidth || 1280
+        : 1280;
+    const fallbackCardW =
+      vw < 640
+        ? Math.max(260, vw - 16)
+        : vw < 768
+          ? Math.min(1200, Math.max(260, vw - 32))
+          : Math.min(1200, Math.max(260, vw - 116));
     const resolvedCardW = Math.min(vw, fallbackCardW);
     return {
       containerWidth: vw,
@@ -261,36 +165,34 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
   }, []);
 
   // Đo kích thước khung nhìn và đồng bộ chính xác mép trái + chiều rộng theo Header / Footer (#app-header / #app-footer)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const container = horoscopeContainerRef.current;
     if (!container) return;
 
     const measureCarousel = () => {
-      const containerRect = container.getBoundingClientRect();
-      const docW = document.documentElement.clientWidth || window.innerWidth || 1000;
-      const containerW = Math.max(260, Math.round(containerRect.width || docW));
+      const docW = document.documentElement.clientWidth || window.innerWidth || 1200;
+      const containerW = Math.max(260, Math.round(container.clientWidth || docW));
       const rawTargetW = getComputedStyle(document.documentElement)
         .getPropertyValue('--main-card-target-w')
         .trim();
       const parsedTargetW = Number.parseFloat(rawTargetW);
-      const targetMaxW = Number.isFinite(parsedTargetW) && parsedTargetW > 300 ? parsedTargetW : 1050;
+      const targetMaxW = Number.isFinite(parsedTargetW) && parsedTargetW > 300 ? parsedTargetW : 1200;
       const fallbackW =
         docW < 640
-          ? Math.max(260, docW - 16)
-          : Math.min(targetMaxW, Math.max(260, docW - 32));
-      const anchorEl =
-        document.getElementById('app-header') ||
-        document.getElementById('app-footer');
-      const anchorRect = anchorEl ? anchorEl.getBoundingClientRect() : null;
-      const hasValidAnchor = Boolean(anchorRect && anchorRect.width > 240);
+          ? Math.max(260, containerW - 16)
+          : docW < 768
+            ? Math.min(targetMaxW, Math.max(260, containerW - 32))
+            : Math.min(targetMaxW, Math.max(260, containerW - 116));
+      const headerEl = document.getElementById('app-header');
+      const footerEl = document.getElementById('app-footer');
+      const headerWidth = headerEl ? Math.round(headerEl.getBoundingClientRect().width) : 0;
+      const footerWidth = footerEl ? Math.round(footerEl.getBoundingClientRect().width) : 0;
+      const anchorWidth = headerWidth > 240 ? headerWidth : footerWidth > 240 ? footerWidth : 0;
       const resolvedCardW = Math.max(
         260,
-        Math.min(containerW, hasValidAnchor && anchorRect ? Math.round(anchorRect.width) : fallbackW)
+        Math.min(containerW, anchorWidth > 240 ? anchorWidth : fallbackW)
       );
-      const alignLeftOffset =
-        hasValidAnchor && anchorRect
-          ? Math.max(0, Math.round(anchorRect.left - containerRect.left))
-          : Math.max(0, Math.round((containerW - resolvedCardW) / 2));
+      const alignLeftOffset = Math.max(0, Math.round((containerW - resolvedCardW) / 2));
 
       setCarouselMetrics((prev) =>
         prev.containerWidth === containerW &&
@@ -301,11 +203,19 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
       );
     };
 
+    let rafId: number | null = null;
+    const scheduleMeasure = () => {
+      measureCarousel();
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(measureCarousel);
+    };
+
     measureCarousel();
-    const rafId = window.requestAnimationFrame(measureCarousel);
+    rafId = window.requestAnimationFrame(measureCarousel);
+    const settleTimer = window.setTimeout(measureCarousel, 260);
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(measureCarousel);
+      ro = new ResizeObserver(scheduleMeasure);
       ro.observe(container);
       const viewportEl = document.getElementById('global-content-viewport');
       const headerEl = document.getElementById('app-header');
@@ -314,11 +224,12 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
       if (headerEl) ro.observe(headerEl);
       if (footerEl) ro.observe(footerEl);
     }
-    window.addEventListener('resize', measureCarousel, { passive: true });
+    window.addEventListener('resize', scheduleMeasure, { passive: true });
     return () => {
-      window.cancelAnimationFrame(rafId);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.clearTimeout(settleTimer);
       if (ro) ro.disconnect();
-      window.removeEventListener('resize', measureCarousel);
+      window.removeEventListener('resize', scheduleMeasure);
     };
   }, []);
 
@@ -326,29 +237,31 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
     0,
     carouselMetrics.containerWidth - (carouselMetrics.alignLeftOffset + carouselMetrics.cardWidth)
   );
-  const trackOffsetX =
-    carouselMetrics.alignLeftOffset - activeCardIndex * (carouselMetrics.cardWidth + HOROSCOPE_CARD_GAP_PX);
   const canShowSidePeek =
+    HOROSCOPE_SLIDES.length > 1 &&
     carouselMetrics.alignLeftOffset - HOROSCOPE_CARD_GAP_PX >= 24 &&
     rightPeekSpacePx - HOROSCOPE_CARD_GAP_PX >= 24;
 
-  // Horoscope Main Card Style (Tách 6 card chính theo chiều ngang cách nhau 10px, cố định nằm ở center khi chuyển card)
+  // Horoscope Main Card Style (Đồng bộ thẳng hàng dọc 100% với Header và Footer ở mọi kích thước)
   const horoscopeMainCardStyle: React.CSSProperties = useMemo(
     () => ({
-      width: `${carouselMetrics.cardWidth}px`,
-      minWidth: `${carouselMetrics.cardWidth}px`,
-      maxWidth: `${carouselMetrics.cardWidth}px`,
+      width: 'var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px))))',
+      maxWidth: 'var(--home-main-card-w, var(--header-synced-w, var(--main-card-target-w, 1200px)))',
+      minWidth: '0px',
       flex: '0 0 auto',
       height: '100%',
       minHeight: '0px',
       maxHeight: '100%',
-      margin: '0px',
+      marginLeft: 'auto',
+      marginRight: 'auto',
+      marginTop: '0px',
+      marginBottom: '0px',
       padding: 'var(--main-card-padding, 20px)',
       gap: '15px',
       borderRadius: 'var(--radius-global, var(--radius-main, 14px))',
       boxSizing: 'border-box',
     }),
-    [carouselMetrics.cardWidth]
+    []
   );
 
   const scrollToHoroscopeCard = useCallback(
@@ -753,264 +666,6 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
     </>
   );
 
-  // Quick Header Action helper to jump back to Sách tử vi or step Prev/Next between cards
-  const renderCardHeaderQuickNav = (slideNumber: number) => {
-    const currentIdx = slideNumber - 1;
-    return (
-      <div className="flex items-center gap-1.5 shrink-0">
-        <button
-          type="button"
-          onClick={() => {
-            SoundEngine.playTap();
-            scrollToHoroscopeCard(0, true, -1);
-          }}
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full typo-badge font-semibold border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-heading)] transition-colors cursor-pointer"
-          title="Quay lại 1. Sách tử vi & Luận giải"
-        >
-          <span>← 1. Sách tử vi</span>
-        </button>
-        <div className="inline-flex items-center gap-1">
-          <button
-            type="button"
-            disabled={currentIdx <= 0}
-            onClick={() => {
-              SoundEngine.playTap();
-              scrollToHoroscopeCard(currentIdx - 1, true, -1);
-            }}
-            className="w-7 h-7 rounded-full border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-heading)] disabled:opacity-40 flex items-center justify-center transition-colors cursor-pointer"
-            title="Thẻ trước"
-            aria-label="Thẻ trước"
-          >
-            <WebIcon name="chevron-left" className="w-3.5 h-3.5" />
-          </button>
-          <span className="typo-badge px-2 py-0.5 rounded-full font-mono tabular-nums border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-secondary)]">
-            {slideNumber}/{HOROSCOPE_SLIDES.length}
-          </span>
-          <button
-            type="button"
-            disabled={currentIdx >= HOROSCOPE_SLIDES.length - 1}
-            onClick={() => {
-              SoundEngine.playTap();
-              scrollToHoroscopeCard(currentIdx + 1, true, 1);
-            }}
-            className="w-7 h-7 rounded-full border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-heading)] disabled:opacity-40 flex items-center justify-center transition-colors cursor-pointer"
-            title="Thẻ tiếp theo"
-            aria-label="Thẻ tiếp theo"
-          >
-            <WebIcon name="chevron-right" className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      </div>
-    );
-  };
-
-  // =========================================================================
-  // MAIN CARD 2: CÔNG CỤ TÍNH TUỔI HỢP & CỘNG SỰ LÀM VIỆC
-  // =========================================================================
-  const [compatMyYear, setCompatMyYear] = useState<number>(1990);
-  const [compatPartnerYear, setCompatPartnerYear] = useState<number>(1995);
-
-  const renderCardWorkCompatibilityCalculator = () => {
-    const isActive = activeCardIndex === 1;
-    const analysis = useMemo(() => getCompatibilityAnalysis(compatMyYear, compatPartnerYear), [compatMyYear, compatPartnerYear]);
-
-    return (
-      <section
-        id="horoscope-card-pillars"
-        data-element-name="Card chính Công Cụ Tính Tuổi Hợp Làm Việc"
-        data-element-type="card"
-        data-main-card="true"
-        data-card-level="1"
-        data-card-type="hero"
-        data-card-surface="glass"
-        data-card-elevation="floating"
-        data-card-interaction="static"
-        data-active-slide={isActive ? 'true' : 'false'}
-        data-floating-surface="main"
-        data-shell-surface="main"
-        data-element-page="horoscope"
-        data-element-parent="horoscope-cards-track"
-        onClickCapture={(e) => {
-          if (!isActive) {
-            e.preventDefault();
-            e.stopPropagation();
-            SoundEngine.playTap();
-            scrollToHoroscopeCard(1, true);
-          }
-        }}
-        style={horoscopeMainCardStyle}
-        className={cn(
-          'page-main-card floating-glass-surface floating-surface--main relative z-10 shrink-0 flex flex-col justify-start p-[15px] gap-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] overflow-y-auto overflow-x-hidden no-scrollbar font-play text-left select-none box-border transition-opacity duration-200',
-          isActive ? 'opacity-100' : 'cursor-pointer opacity-45 hover:opacity-80'
-        )}
-      >
-        <div className="w-full flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subcard)] shrink-0 min-w-0 max-w-full">
-          <div className="card-header-sync inline-flex items-center gap-2 text-amber-600 dark:text-amber-400 min-w-0 flex-1">
-            <WebIcon
-              name="sparkles"
-              size={16}
-              className="w-[16px] h-[16px] shrink-0 card-title-icon text-amber-600 dark:text-amber-400"
-              style={{ width: '16px', height: '16px' }}
-            />
-            <h3
-              className="card-title card-title-synced typo-h3 font-play font-bold tracking-tight text-amber-600 dark:text-amber-400 truncate m-0"
-              data-card-title="true"
-            >
-              Công Cụ Tính Tuổi Hợp &amp; Cộng Sự Làm Việc
-            </h3>
-          </div>
-          {renderCardHeaderQuickNav(2)}
-        </div>
-
-        {/* Calculator Inputs & Summary Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 shrink-0">
-          {/* Your Birth Year */}
-          <div className="p-3.5 rounded-xl bg-white/10 dark:bg-black/20 border border-white/15 flex flex-col gap-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center justify-between">
-              <span>Năm sinh của Bạn (Bản Mệnh)</span>
-              <span className="font-mono text-white px-2 py-0.5 rounded bg-black/30">{compatMyYear}</span>
-            </label>
-            <div className="flex items-center gap-2">
-              <select
-                value={compatMyYear}
-                onChange={(e) => {
-                  SoundEngine.playTap();
-                  setCompatMyYear(Number(e.target.value));
-                }}
-                className="w-full bg-black/40 border border-white/25 rounded-lg px-3 py-2 text-sm text-white font-play focus:outline-none focus:border-amber-400 cursor-pointer"
-              >
-                {Array.from({ length: 50 }, (_, i) => 1970 + i).map((yr) => (
-                  <option key={yr} value={yr} className="bg-gray-900 text-white">
-                    {yr} ({ZODIAC_ANIMALS[(yr - 4) % 12]?.name} - Mệnh {ZODIAC_ANIMALS[(yr - 4) % 12]?.element})
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="text-xs text-amber-200/90 flex items-center gap-1.5 pt-1">
-              <Compass className="w-3.5 h-3.5 shrink-0 text-amber-300" />
-              <span>Con giáp: <strong>{analysis.z1}</strong> · Ngũ hành: <strong>{analysis.elem1}</strong></span>
-            </div>
-          </div>
-
-          {/* Partner / Colleague Birth Year */}
-          <div className="p-3.5 rounded-xl bg-white/10 dark:bg-black/20 border border-white/15 flex flex-col gap-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center justify-between">
-              <span>Năm sinh Sếp / Đồng Nghiệp / Đối Tác</span>
-              <span className="font-mono text-white px-2 py-0.5 rounded bg-black/30">{compatPartnerYear}</span>
-            </label>
-            <div className="flex items-center gap-2">
-              <select
-                value={compatPartnerYear}
-                onChange={(e) => {
-                  SoundEngine.playTap();
-                  setCompatPartnerYear(Number(e.target.value));
-                }}
-                className="w-full bg-black/40 border border-white/25 rounded-lg px-3 py-2 text-sm text-white font-play focus:outline-none focus:border-cyan-400 cursor-pointer"
-              >
-                {Array.from({ length: 50 }, (_, i) => 1970 + i).map((yr) => (
-                  <option key={yr} value={yr} className="bg-gray-900 text-white">
-                    {yr} ({ZODIAC_ANIMALS[(yr - 4) % 12]?.name} - Mệnh {ZODIAC_ANIMALS[(yr - 4) % 12]?.element})
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="text-xs text-cyan-200/90 flex items-center gap-1.5 pt-1">
-              <Compass className="w-3.5 h-3.5 shrink-0 text-cyan-300" />
-              <span>Con giáp: <strong>{analysis.z2}</strong> · Ngũ hành: <strong>{analysis.elem2}</strong></span>
-            </div>
-          </div>
-        </div>
-
-        {/* Compatibility Result Bento Card */}
-        <HoroscopeBentoCard
-          as="div"
-          fxMode={currentFx.id}
-          disableTilt
-          style={{
-            background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f172a 100%)',
-            padding: '16px',
-          }}
-          className="flex flex-col gap-3 w-full"
-        >
-          <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/15">
-            <div className="flex items-center gap-2">
-              <Star className="w-5 h-5 text-amber-300 fill-amber-300 shrink-0" />
-              <h4 className="text-base sm:text-lg font-bold text-white tracking-tight m-0">
-                Đánh Giá Độ Hợp Tác &amp; Vận Thế Công Việc
-              </h4>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className={cn('text-xs font-mono font-bold px-3 py-1 rounded-full border', analysis.badgeClass)}>
-                {analysis.score}% · {analysis.type}
-              </span>
-            </div>
-          </div>
-
-          <p className="text-xs sm:text-sm text-indigo-100/95 leading-relaxed m-0 text-left">
-            {analysis.desc}
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-            <div className="p-2.5 rounded-lg bg-white/10 border border-white/10 flex flex-col gap-1">
-              <span className="typo-caption uppercase font-bold text-amber-300 tracking-wider">Giao Tiếp &amp; Tương Tác</span>
-              <span className="text-xs text-white font-medium">
-                {analysis.score >= 90 ? 'Tâm ý tương thông, ít hiểu lầm, phản hồi nhanh chóng.' : analysis.score >= 80 ? 'Hài hòa, tôn trọng lẫn nhau trong công việc.' : 'Cần quy chế rõ ràng, lắng nghe đa chiều.'}
-              </span>
-            </div>
-            <div className="p-2.5 rounded-lg bg-white/10 border border-white/10 flex flex-col gap-1">
-              <span className="typo-caption uppercase font-bold text-cyan-300 tracking-wider">Thế Mạnh Phối Hợp</span>
-              <span className="text-xs text-white font-medium">
-                {analysis.score >= 90 ? 'Tạo lực đẩy mạnh mẽ cho dự án chiến lược và quản lý.' : 'Bổ trợ kỹ năng chuyên môn, tối ưu hóa vận hành.'}
-              </span>
-            </div>
-            <div className="p-2.5 rounded-lg bg-white/10 border border-white/10 flex flex-col gap-1">
-              <span className="typo-caption uppercase font-bold text-emerald-300 tracking-wider">Lời Khuyên Tối Ưu</span>
-              <span className="text-xs text-white font-medium">
-                {analysis.score >= 90 ? 'Phát huy tối đa thế mạnh đồng sáng tạo.' : 'Tập trung vào KPI minh bạch và chia sẻ mục tiêu chung.'}
-              </span>
-            </div>
-          </div>
-        </HoroscopeBentoCard>
-
-        {/* Quote Footer / Snippet */}
-        <HoroscopeBentoCard
-          as="div"
-          fxMode={currentFx.id}
-          disableTilt
-          style={{
-            background: 'linear-gradient(135deg, #065f46 0%, #134e4a 52%, #111827 100%)',
-            padding: '12px 16px',
-          }}
-          className="shrink-0 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 box-border"
-        >
-          <div className="relative z-10 flex items-start sm:items-center gap-3 min-w-0 flex-1">
-            <span className="typo-badge font-bold uppercase tracking-wider text-emerald-300 bg-emerald-400/15 border border-emerald-400/30 px-2.5 py-1 rounded-full shrink-0">
-              Phong Thủy Nhân Sự
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="text-xs sm:text-sm font-play font-medium text-emerald-100 leading-snug m-0">
-                Kết hợp tuổi {compatMyYear} ({analysis.z1}) và {compatPartnerYear} ({analysis.z2}) đạt độ tương hợp {analysis.score}% ({analysis.type}).
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() =>
-              copySnippet(
-                `Đánh giá độ hợp tác công việc giữa tuổi ${compatMyYear} (${analysis.z1}) và ${compatPartnerYear} (${analysis.z2}): ${analysis.score}% - ${analysis.type}. ${analysis.desc}`
-              )
-            }
-            className="relative z-10 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-200 transition-colors cursor-pointer shrink-0 self-end sm:self-center flex items-center gap-1.5 text-xs"
-            title="Sao chép báo cáo"
-          >
-            <Copy className="w-4 h-4" />
-            <span>Sao chép kết quả</span>
-          </button>
-        </HoroscopeBentoCard>
-      </section>
-    );
-  };
-
   // =========================================================================
   // CARD 1: BANNER + SÁCH TỬ VI TRONG CÔNG VIỆC (FULL DƯỚI BANNER)
   // =========================================================================
@@ -1047,6 +702,22 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
           isActive ? 'opacity-100' : 'cursor-pointer opacity-45 hover:opacity-80'
         )}
       >
+        {horoscopeIntro.showIntroOverlay && isActive && (
+          <PageOpeningIntro
+            variant="horoscope"
+            isVi={language !== 'en'}
+            onRevealStart={horoscopeIntro.onRevealStart}
+            onComplete={horoscopeIntro.onComplete}
+          />
+        )}
+        <div
+          className={cn(
+            'w-full flex-1 min-h-0 flex flex-col justify-start gap-[15px] transition-all duration-500',
+            horoscopeIntro.introState === 'active' && isActive
+              ? 'opacity-0 scale-[0.97] pointer-events-none'
+              : 'opacity-100 scale-100'
+          )}
+        >
         {renderHeroBanner()}
 
         {/* SÁCH TỬ VI NẰM GỌN TRONG KHÔNG GIAN THẺ CHÍNH Ở MỌI KÍCH THƯỚC */}
@@ -1082,6 +753,7 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
           >
             {renderCard6LuanGiaiContent()}
           </HoroscopeBentoCard>
+        </div>
         </div>
       </section>
     );
@@ -1295,24 +967,18 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
               flexDirection: 'row',
               flexWrap: 'nowrap',
               alignItems: 'stretch',
-              justifyContent: 'flex-start',
+              justifyContent: 'center',
               gap: `${HOROSCOPE_CARD_GAP_PX}px`,
-              width: 'max-content',
+              width: '100%',
               height: '100%',
-              '--horoscope-card-w': `${carouselMetrics.cardWidth}px`,
-              '--horoscope-track-x': `${trackOffsetX}px`,
-              transform: `translate3d(${trackOffsetX}px, 0, 0)`,
-              transition: shouldReduceMotion
-                ? 'none'
-                : 'transform 380ms cubic-bezier(0.22, 1, 0.36, 1)',
-              willChange: 'transform',
+              transform: 'none',
+              transition: 'none',
               boxSizing: 'border-box',
             } as React.CSSProperties
           }
-          className="page-cards-track flex flex-row flex-nowrap items-stretch gap-[10px] h-full box-border"
+          className="page-cards-track flex flex-row flex-nowrap items-stretch justify-center gap-[10px] w-full h-full box-border"
         >
           {renderCard1HoSoVaLuanGiaiMainCard()}
-          {renderCardWorkCompatibilityCalculator()}
         </div>
       </div>
 

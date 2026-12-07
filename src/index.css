@@ -347,10 +347,7 @@ div#root:nth-of-type(1) > div#website-root:nth-of-type(1) > div#el-p0-div-97:nth
 html:not([data-surface-depth="flat"]) :is(
   #contact-main-card,
   #home-main-card,
-  .page-main-card,
-  [data-main-card="true"],
-  #about-intro-card-1,
-  #about-intro-card-2
+  [data-main-card="true"]:not(#education-main-card)
 ) {
   padding: 15px !important;
   gap: 15px !important;
@@ -359,8 +356,8 @@ html:not([data-surface-depth="flat"]) :is(
   box-shadow: var(--layer-l1-shadow, var(--surface-primary-shadow, var(--shadow-card))) !important;
 }
 
-/* Unified Full-Width Viewport, Outer Page Container & Centered Level-01 .page-main-card */
-html #global-content-viewport:not(:has(#pdf-page-container)):not(:has(#horoscope-page-shell)) {
+/* Unified Full-Width Viewport, Outer Page Container & Centered Level-01 Main Card */
+html #global-content-viewport:not(:has(#pdf-page-container)):not(:has(#horoscope-page-shell)):not(:has(#about-page-shell)) {
   width: 100% !important;
   max-width: 100% !important;
   margin-left: auto !important;
@@ -606,10 +603,9 @@ html #el-p1-div-85 #card-core-values-pursued [data-subcard="true"] {
 }
 
 /* Outer Page Containers: Max Full Width, 100% Transparent, 0px Radius, 1px Line Border & Padding 0px */
-div#root:nth-of-type(1) > div#website-root:nth-of-type(1) > main#global-content-viewport:nth-of-type(1) > div#el-p2-div-81:nth-of-type(1) > div#about-page-container:nth-of-type(1),
-html [id$="-page-container"]:not(#pdf-page-container):not(#letter-page-container):not(#horoscope-page-container),
-html[data-card-style] [id$="-page-container"]:not(#pdf-page-container):not(#letter-page-container):not(#horoscope-page-container),
-html.dark[data-card-style] [id$="-page-container"]:not(#pdf-page-container):not(#letter-page-container):not(#horoscope-page-container),
+html [id$="-page-container"]:not(#pdf-page-container):not(#letter-page-container):not(#horoscope-page-container):not(#about-page-container),
+html[data-card-style] [id$="-page-container"]:not(#pdf-page-container):not(#letter-page-container):not(#horoscope-page-container):not(#about-page-container),
+html.dark[data-card-style] [id$="-page-container"]:not(#pdf-page-container):not(#letter-page-container):not(#horoscope-page-container):not(#about-page-container),
 html [id$="-page-root"],
 html[data-card-style] [id$="-page-root"],
 html.dark[data-card-style] [id$="-page-root"] {
@@ -665,28 +661,14 @@ html #horoscope-page-container::-webkit-scrollbar {
   height: 0px !important;
 }
 
-html #about-page-container,
-html[data-card-style] #about-page-container,
-html [data-no-wheel-horizontal="true"] {
+html [data-no-wheel-horizontal="true"]:not(#about-page-container) {
   overflow-x: hidden !important;
 }
 
-/* Centered Inner Main Cards (Level 01): Unified 1000x600px, 14px radius, 10px gap Across All Pages */
-html .page-main-card:not(#horoscope-card-1):not(#horoscope-card-2):not(#horoscope-card-3):not(#horoscope-card-4):not(#horoscope-card-5):not(#horoscope-card-6):not(#horoscope-card-pillars),
-html[data-card-style] .page-main-card:not(#horoscope-card-1):not(#horoscope-card-2):not(#horoscope-card-3):not(#horoscope-card-4):not(#horoscope-card-5):not(#horoscope-card-6):not(#horoscope-card-pillars),
-html.dark[data-card-style] .page-main-card:not(#horoscope-card-1):not(#horoscope-card-2):not(#horoscope-card-3):not(#horoscope-card-4):not(#horoscope-card-5):not(#horoscope-card-6):not(#horoscope-card-pillars),
-html [data-main-card="true"]:not(#pdf-page-container):not(#horoscope-card-1):not(#horoscope-card-2):not(#horoscope-card-3):not(#horoscope-card-4):not(#horoscope-card-5):not(#horoscope-card-6):not(#horoscope-card-pillars),
-html[data-card-style] [data-main-card="true"]:not(#pdf-page-container):not(#horoscope-card-1):not(#horoscope-card-2):not(#horoscope-card-3):not(#horoscope-card-4):not(#horoscope-card-5):not(#horoscope-card-6):not(#horoscope-card-pillars),
-html.dark[data-card-style] [data-main-card="true"]:not(#pdf-page-container):not(#horoscope-card-1):not(#horoscope-card-2):not(#horoscope-card-3):not(#horoscope-card-4):not(#horoscope-card-5):not(#horoscope-card-6):not(#horoscope-card-pillars),
-html #about-intro-card-1,
-html #about-intro-card-2,
-html #about-intro-grid-2,
-html[data-card-style] #about-intro-card-1,
-html[data-card-style] #about-intro-card-2,
-html[data-card-style] #about-intro-grid-2,
-html.dark[data-card-style] #about-intro-card-1,
-html.dark[data-card-style] #about-intro-card-2,
-html.dark[data-card-style] #about-intro-grid-2 {
+/* Centered Inner Main Cards (Level 01): Unified width, 14px radius, 12px gap Across All Pages */
+html [data-main-card="true"]:not(#pdf-page-container):not(#education-main-card):not(#horoscope-card-1):not(#horoscope-card-2):not(#horoscope-card-3):not(#horoscope-card-4):not(#horoscope-card-5):not(#horoscope-card-6):not(#about-intro-card-1):not(#about-intro-card-2),
+html[data-card-style] [data-main-card="true"]:not(#pdf-page-container):not(#education-main-card):not(#horoscope-card-1):not(#horoscope-card-2):not(#horoscope-card-3):not(#horoscope-card-4):not(#horoscope-card-5):not(#horoscope-card-6):not(#about-intro-card-1):not(#about-intro-card-2),
+html.dark[data-card-style] [data-main-card="true"]:not(#pdf-page-container):not(#education-main-card):not(#horoscope-card-1):not(#horoscope-card-2):not(#horoscope-card-3):not(#horoscope-card-4):not(#horoscope-card-5):not(#horoscope-card-6):not(#about-intro-card-1):not(#about-intro-card-2) {
   width: var(--home-main-card-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px))) !important;
   max-width: var(--home-main-card-w, var(--main-card-target-w, 1200px)) !important;
   min-width: 0 !important;
@@ -711,10 +693,13 @@ html.dark[data-card-style] #about-intro-grid-2 {
   box-sizing: border-box !important;
 }
 
-/* Full-Viewport Horizontal Carousel Shell (Horoscope): 6 Separate Horizontal Cards with 10px Gap & Peeking Sides */
+/* Full-Viewport Horizontal Carousel Shells (Horoscope & About): Horizontal Cards with 10px Gap & Peeking Sides */
 html #horoscope-page-shell,
 html[data-card-style] #horoscope-page-shell,
-html.dark[data-card-style] #horoscope-page-shell {
+html.dark[data-card-style] #horoscope-page-shell,
+html #about-page-shell,
+html[data-card-style] #about-page-shell,
+html.dark[data-card-style] #about-page-shell {
   position: relative !important;
   align-self: center !important;
   width: 100% !important;
@@ -744,15 +729,39 @@ html.dark[data-card-style] #horoscope-page-container {
   border-width: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
-  overflow: hidden !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
   display: flex !important;
   flex-direction: row !important;
   align-items: stretch !important;
-  justify-content: flex-start !important;
+  justify-content: center !important;
   box-sizing: border-box !important;
 }
 
-/* Horizontal Centered Peeking Carousel Track (Horoscope): Matches Home Main Card Width + 10px Gap */
+html #about-page-container,
+html[data-card-style] #about-page-container,
+html.dark[data-card-style] #about-page-container {
+  --about-card-w: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px))));
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-width: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
+/* Horoscope Centered Single-Card Track */
 html #horoscope-cards-track,
 html[data-card-style] #horoscope-cards-track,
 html.dark[data-card-style] #horoscope-cards-track {
@@ -760,15 +769,44 @@ html.dark[data-card-style] #horoscope-cards-track {
   flex-direction: row !important;
   flex-wrap: nowrap !important;
   align-items: stretch !important;
-  justify-content: flex-start !important;
-  width: max-content !important;
-  max-width: none !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
   min-width: 0 !important;
   height: 100% !important;
   min-height: 100% !important;
   max-height: 100% !important;
-  flex: 0 0 auto !important;
+  flex: 1 1 0% !important;
   margin: 0 !important;
+  padding: 0px !important;
+  gap: 10px !important;
+  row-gap: 10px !important;
+  column-gap: 10px !important;
+  overflow: visible !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+}
+
+/* About Horizontal Centered Peeking Carousel Track (Card 1 aligned 1:1 with Header & Footer) */
+html #about-cards-track,
+html[data-card-style] #about-cards-track,
+html.dark[data-card-style] #about-cards-track {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  width: var(--about-card-w) !important;
+  min-width: var(--about-card-w) !important;
+  max-width: var(--about-card-w) !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  flex: 0 0 auto !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
   padding: 0px !important;
   gap: 10px !important;
   row-gap: 10px !important;
@@ -797,13 +835,34 @@ html.dark[data-card-style] #letter-cards-track {
   box-sizing: border-box !important;
 }
 
-/* Horoscope Main Cards 1..6: Synced with Letter Main Cards Format & Active Theme Surface */
-html #horoscope-cards-track > .page-main-card,
-html[data-card-style] #horoscope-cards-track > .page-main-card,
-html.dark[data-card-style] #horoscope-cards-track > .page-main-card,
+/* Horoscope Main Card Formatting (Synced with Header & Footer) */
 html #horoscope-cards-track > [data-main-card="true"],
 html[data-card-style] #horoscope-cards-track > [data-main-card="true"],
 html.dark[data-card-style] #horoscope-cards-track > [data-main-card="true"] {
+  flex: 0 0 auto !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: var(--main-card-padding, 15px) !important;
+  gap: 15px !important;
+  row-gap: 15px !important;
+  column-gap: 15px !important;
+  border-radius: var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))) !important;
+  box-sizing: border-box !important;
+}
+
+/* About Main Cards: Horizontal Carousel Card Formatting */
+html #about-cards-track > :is([data-main-card="true"], #about-intro-card-1, #about-intro-card-2),
+html[data-card-style] #about-cards-track > :is([data-main-card="true"], #about-intro-card-1, #about-intro-card-2),
+html.dark[data-card-style] #about-cards-track > :is([data-main-card="true"], #about-intro-card-1, #about-intro-card-2) {
   flex: 0 0 auto !important;
   height: 100% !important;
   min-height: 0 !important;
@@ -826,10 +885,14 @@ html.dark[data-card-style] #horoscope-cards-track > [data-main-card="true"] {
 #horoscope-page-shell,
 #horoscope-page-container,
 #horoscope-cards-track,
-#horoscope-cards-track > .page-main-card,
 #horoscope-cards-track > [data-main-card="true"],
 #horoscope-page-shell .main-card-scroll-viewport,
-#horoscope-page-shell [data-subcard="true"] {
+#horoscope-page-shell [data-subcard="true"],
+#about-page-shell,
+#about-page-container,
+#about-cards-track,
+#about-cards-track > :is([data-main-card="true"], #about-intro-card-1, #about-intro-card-2),
+#about-page-shell .main-card-scroll-viewport {
   scrollbar-width: none !important;
   -ms-overflow-style: none !important;
 }
@@ -837,10 +900,14 @@ html.dark[data-card-style] #horoscope-cards-track > [data-main-card="true"] {
 #horoscope-page-shell::-webkit-scrollbar,
 #horoscope-page-container::-webkit-scrollbar,
 #horoscope-cards-track::-webkit-scrollbar,
-#horoscope-cards-track > .page-main-card::-webkit-scrollbar,
 #horoscope-cards-track > [data-main-card="true"]::-webkit-scrollbar,
 #horoscope-page-shell .main-card-scroll-viewport::-webkit-scrollbar,
-#horoscope-page-shell [data-subcard="true"]::-webkit-scrollbar {
+#horoscope-page-shell [data-subcard="true"]::-webkit-scrollbar,
+#about-page-shell::-webkit-scrollbar,
+#about-page-container::-webkit-scrollbar,
+#about-cards-track::-webkit-scrollbar,
+#about-cards-track > :is([data-main-card="true"], #about-intro-card-1, #about-intro-card-2)::-webkit-scrollbar,
+#about-page-shell .main-card-scroll-viewport::-webkit-scrollbar {
   display: none !important;
   width: 0 !important;
 }
@@ -917,11 +984,10 @@ html [id$="-page-root"]:hover {
   transform: none !important;
 }
 
-/* Unified Level 1 Primary Floating Surfaces (Header, Main Card, Footer) */
+/* Unified Level 1 Primary Floating Surfaces (Main Card, Footer) */
 html:not([data-surface-depth="flat"]) :is(
   #app-footer,
-  .page-main-card,
-  [data-main-card="true"],
+  [data-main-card="true"]:not(#education-main-card),
   #about-intro-card-1,
   #about-intro-card-2,
   #experience-main-card,
@@ -940,8 +1006,7 @@ html:not([data-surface-depth="flat"]) :is(
 
 /* Explicit Flat Mode: Strip shadows when flat mode is actively selected */
 html[data-surface-depth="flat"] :is(
-  .page-main-card,
-  [data-main-card="true"],
+  [data-main-card="true"]:not(#education-main-card),
   #about-intro-card-1,
   #about-intro-card-2,
   #contact-main-card,
@@ -958,8 +1023,7 @@ html[data-surface-depth="flat"] :is(
 }
 
 /* Optimal Responsive Child Gap & Dynamic 15px Gap/Padding Rule for Grid & Card Containers */
-.page-main-card,
-[data-main-card="true"] {
+[data-main-card="true"]:not(#education-main-card) {
   display: flex !important;
   flex-direction: column !important;
   gap: 15px !important;
@@ -971,8 +1035,7 @@ html[data-surface-depth="flat"] :is(
   max-width: 100% !important;
 }
 
-.page-main-card > *,
-[data-main-card="true"] > * {
+[data-main-card="true"]:not(#education-main-card) > * {
   margin-top: 0;
   margin-bottom: 0;
   box-sizing: border-box;
@@ -983,10 +1046,10 @@ html[data-surface-depth="flat"] :is(
 .responsive-card-grid,
 .bento-grid,
 [data-section-grid="true"],
-.page-main-card .bento-grid,
-.page-main-card .page-cards-grid,
-.page-main-card [data-section-grid="true"],
-.page-main-card .grid {
+[data-main-card="true"] .bento-grid,
+[data-main-card="true"] .page-cards-grid,
+[data-main-card="true"] [data-section-grid="true"],
+[data-main-card="true"] .grid {
   gap: 15px !important;
   row-gap: 15px !important;
   column-gap: 15px !important;
@@ -996,8 +1059,7 @@ html[data-surface-depth="flat"] :is(
 }
 
 @media (max-width: 640px) {
-  .page-main-card,
-  [data-main-card="true"] {
+  [data-main-card="true"]:not(#education-main-card) {
     padding: 15px !important;
     padding-top: 15px !important;
     padding-right: 15px !important;
@@ -1012,10 +1074,10 @@ html[data-surface-depth="flat"] :is(
   .responsive-card-grid,
   .bento-grid,
   [data-section-grid="true"],
-  .page-main-card .bento-grid,
-  .page-main-card .page-cards-grid,
-  .page-main-card [data-section-grid="true"],
-  .page-main-card .grid {
+  [data-main-card="true"] .bento-grid,
+  [data-main-card="true"] .page-cards-grid,
+  [data-main-card="true"] [data-section-grid="true"],
+  [data-main-card="true"] .grid {
     gap: 15px !important;
     row-gap: 15px !important;
     column-gap: 15px !important;
@@ -1023,10 +1085,8 @@ html[data-surface-depth="flat"] :is(
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html:not([data-surface-depth="flat"]) .page-main-card:hover,
-  html:not([data-surface-depth="flat"])[data-card-style] .page-main-card:hover,
-  html:not([data-surface-depth="flat"]) [data-main-card="true"]:not(#pdf-page-container):hover,
-  html:not([data-surface-depth="flat"])[data-card-style] [data-main-card="true"]:not(#pdf-page-container):hover,
+  html:not([data-surface-depth="flat"]) [data-main-card="true"]:not(#pdf-page-container):not(#education-main-card):hover,
+  html:not([data-surface-depth="flat"])[data-card-style] [data-main-card="true"]:not(#pdf-page-container):not(#education-main-card):hover,
   html:not([data-surface-depth="flat"]) #about-intro-card-1:hover,
   html:not([data-surface-depth="flat"])[data-card-style] #about-intro-card-1:hover,
   html:not([data-surface-depth="flat"]) #about-intro-card-2:hover,
@@ -1041,8 +1101,7 @@ html[data-surface-depth="flat"] :is(
     box-shadow: var(--layer-l1-shadow, var(--surface-primary-shadow, var(--shadow-card))) !important;
   }
 
-  html[data-surface-depth="flat"] .page-main-card:hover,
-  html[data-surface-depth="flat"] [data-main-card="true"]:not(#pdf-page-container):hover,
+  html[data-surface-depth="flat"] [data-main-card="true"]:not(#pdf-page-container):not(#education-main-card):hover,
   html[data-surface-depth="flat"] #about-intro-card-1:hover,
   html[data-surface-depth="flat"] #about-intro-card-2:hover,
   html[data-surface-depth="flat"] #contact-main-card:hover,
@@ -1056,8 +1115,7 @@ html[data-surface-depth="flat"] :is(
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html .page-main-card:hover,
-  html [data-main-card="true"]:not(#pdf-page-container):hover,
+  html [data-main-card="true"]:not(#pdf-page-container):not(#education-main-card):hover,
   html #about-intro-card-1:hover,
   html #about-intro-card-2:hover {
     transform: none !important;
@@ -1200,8 +1258,8 @@ html :is(
 
 /* Enforce 0px border-radius, 100% transparent background & 0px padding on all outer page containers */
 html :is(
-  .main-card:not(#pdf-page-container):not(#letter-page-container):not(#horoscope-page-container),
-  [id$="-page-container"]:not(#pdf-page-container):not(#letter-page-container):not(#horoscope-page-container),
+  .main-card:not(#pdf-page-container):not(#letter-page-container):not(#horoscope-page-container):not(#about-page-container),
+  [id$="-page-container"]:not(#pdf-page-container):not(#letter-page-container):not(#horoscope-page-container):not(#about-page-container),
   [id$="-page-root"]
 ) {
   background: transparent !important;
@@ -1333,29 +1391,23 @@ div#root:nth-of-type(1) > div#website-root:nth-of-type(1) > main#global-content-
 /* ========================================================================= */
 
 /* All Main Cards across all pages: exact Header Surface + Deep Drop Shadow + 15px inset + Balanced Gap */
-html:is([data-card-style="liquid-glass"], [data-card-style="dark-liquid-glass"]) :is(.page-main-card, [data-main-card="true"], #contact-main-card, #about-intro-card-1, #about-intro-card-2) {
+html:is([data-card-style="liquid-glass"], [data-card-style="dark-liquid-glass"]) :is([data-main-card="true"]:not(#education-main-card), #contact-main-card, #about-intro-card-1, #about-intro-card-2) {
   backdrop-filter: blur(18px) saturate(188%) contrast(108%) !important;
   -webkit-backdrop-filter: blur(18px) saturate(188%) contrast(108%) !important;
 }
 
-html .page-main-card,
-html[data-card-style] .page-main-card,
-html.dark[data-card-style] .page-main-card,
-html [data-main-card="true"],
-html[data-card-style] [data-main-card="true"],
-html.dark[data-card-style] [data-main-card="true"],
+html [data-main-card="true"]:not(#education-main-card),
+html[data-card-style] [data-main-card="true"]:not(#education-main-card),
+html.dark[data-card-style] [data-main-card="true"]:not(#education-main-card),
 html #contact-main-card,
 html[data-card-style] #contact-main-card,
 html.dark[data-card-style] #contact-main-card,
 html #about-intro-card-1,
 html #about-intro-card-2,
-html #about-intro-grid-2,
 html[data-card-style] #about-intro-card-1,
 html[data-card-style] #about-intro-card-2,
-html[data-card-style] #about-intro-grid-2,
 html.dark[data-card-style] #about-intro-card-1,
-html.dark[data-card-style] #about-intro-card-2,
-html.dark[data-card-style] #about-intro-grid-2 {
+html.dark[data-card-style] #about-intro-card-2 {
   background: var(--surface-primary-bg, var(--bg-header)) !important;
   backdrop-filter: var(--lg-clear-backdrop, blur(var(--surface-primary-blur, 24px)) saturate(var(--surface-primary-saturate, 148%))) !important;
   -webkit-backdrop-filter: var(--lg-clear-backdrop, blur(var(--surface-primary-blur, 24px)) saturate(var(--surface-primary-saturate, 148%))) !important;
@@ -1390,10 +1442,8 @@ html.dark:root[data-card-style] body #experience-main-card[data-main-card="true"
   column-gap: 0px !important;
 }
 
-html:not([data-surface-depth="flat"]) .page-main-card,
-html:not([data-surface-depth="flat"])[data-card-style] .page-main-card,
-html:not([data-surface-depth="flat"]) [data-main-card="true"],
-html:not([data-surface-depth="flat"])[data-card-style] [data-main-card="true"],
+html:not([data-surface-depth="flat"]) [data-main-card="true"]:not(#education-main-card),
+html:not([data-surface-depth="flat"])[data-card-style] [data-main-card="true"]:not(#education-main-card),
 html:not([data-surface-depth="flat"]) #contact-main-card,
 html:not([data-surface-depth="flat"])[data-card-style] #contact-main-card,
 html:not([data-surface-depth="flat"]) #about-intro-card-1,
@@ -1403,28 +1453,23 @@ html:not([data-surface-depth="flat"])[data-card-style] #about-intro-card-2 {
   box-shadow: var(--main-card-deep-shadow, 0 20px 48px -10px rgba(15, 23, 42, 0.22), 0 10px 24px -6px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85)) !important;
 }
 
-html.dark:not([data-surface-depth="flat"]) .page-main-card,
-html.dark:not([data-surface-depth="flat"])[data-card-style] .page-main-card,
-html.dark:not([data-surface-depth="flat"]) [data-main-card="true"],
-html.dark:not([data-surface-depth="flat"])[data-card-style] [data-main-card="true"],
+html.dark:not([data-surface-depth="flat"]) [data-main-card="true"]:not(#education-main-card),
+html.dark:not([data-surface-depth="flat"])[data-card-style] [data-main-card="true"]:not(#education-main-card),
 html.dark:not([data-surface-depth="flat"]) #contact-main-card,
 html.dark:not([data-surface-depth="flat"])[data-card-style] #contact-main-card,
 html.dark:not([data-surface-depth="flat"]) #about-intro-card-1,
 html.dark:not([data-surface-depth="flat"]) #about-intro-card-2,
 html.dark:not([data-surface-depth="flat"])[data-card-style] #about-intro-card-1,
 html.dark:not([data-surface-depth="flat"])[data-card-style] #about-intro-card-2,
-html[data-theme-mode="dark"]:not([data-surface-depth="flat"]) .page-main-card,
-html[data-theme-mode="dark"]:not([data-surface-depth="flat"]) [data-main-card="true"],
+html[data-theme-mode="dark"]:not([data-surface-depth="flat"]) [data-main-card="true"]:not(#education-main-card),
 html[data-theme-mode="dark"]:not([data-surface-depth="flat"]) #contact-main-card,
 html[data-theme-mode="dark"]:not([data-surface-depth="flat"]) #about-intro-card-1,
 html[data-theme-mode="dark"]:not([data-surface-depth="flat"]) #about-intro-card-2 {
   box-shadow: var(--main-card-deep-shadow-dark, 0 24px 60px -12px rgba(0, 0, 0, 0.85), 0 12px 28px -6px rgba(0, 0, 0, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.16)) !important;
 }
 
-html[data-surface-depth="flat"] .page-main-card,
-html[data-surface-depth="flat"][data-card-style] .page-main-card,
-html[data-surface-depth="flat"] [data-main-card="true"],
-html[data-surface-depth="flat"][data-card-style] [data-main-card="true"],
+html[data-surface-depth="flat"] [data-main-card="true"]:not(#education-main-card),
+html[data-surface-depth="flat"][data-card-style] [data-main-card="true"]:not(#education-main-card),
 html[data-surface-depth="flat"] #contact-main-card,
 html[data-surface-depth="flat"][data-card-style] #contact-main-card,
 html[data-surface-depth="flat"] #about-intro-card-1,
@@ -1679,22 +1724,22 @@ html #home-cards-track,
 html #home-cards-track:hover,
 html #home-cards-track:focus,
 html #home-cards-track:active,
-html .page-cards-track:not(#horoscope-cards-track),
-html .page-cards-track:not(#horoscope-cards-track):hover,
-html .page-cards-track:not(#horoscope-cards-track):focus,
-html .page-cards-track:not(#horoscope-cards-track):active,
-html [id$="-cards-track"]:not(#horoscope-cards-track),
-html [id$="-cards-track"]:not(#horoscope-cards-track):hover,
-html [id$="-cards-track"]:not(#horoscope-cards-track):focus,
-html [id$="-cards-track"]:not(#horoscope-cards-track):active,
-html[data-card-style] .page-cards-track:not(#horoscope-cards-track),
-html[data-card-style] .page-cards-track:not(#horoscope-cards-track):hover,
-html[data-card-style] [id$="-cards-track"]:not(#horoscope-cards-track),
-html[data-card-style] [id$="-cards-track"]:not(#horoscope-cards-track):hover,
-html.dark .page-cards-track:not(#horoscope-cards-track),
-html.dark .page-cards-track:not(#horoscope-cards-track):hover,
-html.dark [id$="-cards-track"]:not(#horoscope-cards-track),
-html.dark [id$="-cards-track"]:not(#horoscope-cards-track):hover {
+html .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track),
+html .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track):hover,
+html .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track):focus,
+html .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track):active,
+html [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track),
+html [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track):hover,
+html [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track):focus,
+html [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track):active,
+html[data-card-style] .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track),
+html[data-card-style] .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track):hover,
+html[data-card-style] [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track),
+html[data-card-style] [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track):hover,
+html.dark .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track),
+html.dark .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track):hover,
+html.dark [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track),
+html.dark [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track):hover {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -1859,8 +1904,8 @@ html:not([data-surface-depth="depth"]) :is(
   #app-footer-wrapper,
   #app-footer,
   #letter-cards-track,
-  .page-cards-track:not(#horoscope-cards-track),
-  [id$="-cards-track"]:not(#horoscope-cards-track)
+  .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track),
+  [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track)
 ),
 html[data-card-style]:not([data-surface-depth="depth"]) :is(
   #el-p0-div-14,
@@ -1874,8 +1919,8 @@ html[data-card-style]:not([data-surface-depth="depth"]) :is(
   #app-footer-wrapper,
   #app-footer,
   #letter-cards-track,
-  .page-cards-track:not(#horoscope-cards-track),
-  [id$="-cards-track"]:not(#horoscope-cards-track)
+  .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track),
+  [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track)
 ),
 html:not([data-surface-depth="depth"]) :is(
   #el-p0-div-14,
@@ -1889,8 +1934,8 @@ html:not([data-surface-depth="depth"]) :is(
   #app-footer-wrapper,
   #app-footer,
   #letter-cards-track,
-  .page-cards-track:not(#horoscope-cards-track),
-  [id$="-cards-track"]:not(#horoscope-cards-track)
+  .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track),
+  [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track)
 ):is(:hover, :focus, :focus-within, :active),
 html[data-card-style]:not([data-surface-depth="depth"]) :is(
   #el-p0-div-14,
@@ -1904,8 +1949,8 @@ html[data-card-style]:not([data-surface-depth="depth"]) :is(
   #app-footer-wrapper,
   #app-footer,
   #letter-cards-track,
-  .page-cards-track:not(#horoscope-cards-track),
-  [id$="-cards-track"]:not(#horoscope-cards-track)
+  .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track),
+  [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track)
 ):is(:hover, :focus, :focus-within, :active) {
   box-shadow: none !important;
   filter: none !important;
@@ -4569,7 +4614,7 @@ html:root.dark[data-card-style] body #horoscope-page-container {
   display: flex !important;
   flex-direction: row !important;
   align-items: stretch !important;
-  justify-content: flex-start !important;
+  justify-content: center !important;
   width: 100% !important;
   max-width: 100vw !important;
   height: 100% !important;
@@ -4584,7 +4629,8 @@ html:root.dark[data-card-style] body #horoscope-page-container {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   border-radius: 0px !important;
-  overflow: hidden !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
   scrollbar-width: none !important;
   -ms-overflow-style: none !important;
 }
@@ -6223,20 +6269,14 @@ html:root[data-card-style] body #global-content-viewport:not(:has(#pdf-page-cont
   box-sizing: border-box !important;
 }
 
-html:root body .page-main-card:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > .page-main-card),
-html:root body [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > [data-main-card="true"]),
+html:root body [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#education-main-card):not(#horoscope-cards-track > [data-main-card="true"]):not(#about-cards-track > [data-main-card="true"]),
 html:root body #home-main-card-1,
 html:root body #letter-main-card,
-html:root body #about-intro-card-1,
-html:root body #about-intro-card-2,
 html:root body #experience-main-card,
 html:root body #contact-main-card,
-html:root[data-card-style] body .page-main-card:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > .page-main-card),
-html:root[data-card-style] body [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > [data-main-card="true"]),
+html:root[data-card-style] body [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#education-main-card):not(#horoscope-cards-track > [data-main-card="true"]):not(#about-cards-track > [data-main-card="true"]),
 html:root[data-card-style] body #home-main-card-1,
 html:root[data-card-style] body #letter-main-card,
-html:root[data-card-style] body #about-intro-card-1,
-html:root[data-card-style] body #about-intro-card-2,
 html:root[data-card-style] body #experience-main-card,
 html:root[data-card-style] body #contact-main-card {
   width: min(calc(100vw - 32px), var(--main-card-target-w, 1200px)) !important;
@@ -6246,7 +6286,7 @@ html:root[data-card-style] body #contact-main-card {
   margin-right: auto !important;
 }
 
-:is(#app-header, #app-header-container header, #app-footer, #el-p0-div-98 footer) {
+:is(#app-footer, #el-p0-div-98 footer) {
   width: min(calc(100vw - 32px), var(--main-card-target-w, 1200px));
   max-width: var(--main-card-target-w, 1200px);
   min-width: 0;
@@ -6255,34 +6295,30 @@ html:root[data-card-style] body #contact-main-card {
 }
 
 @media (max-width: 639px) {
-  html:root body .page-main-card:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > .page-main-card),
-  html:root body [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > [data-main-card="true"]),
+  html:root body [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#education-main-card):not(#horoscope-cards-track > [data-main-card="true"]):not(#about-cards-track > [data-main-card="true"]),
   html:root body #home-main-card-1,
   html:root body #letter-main-card,
-  html:root body #about-intro-card-1,
-  html:root body #about-intro-card-2,
   html:root body #experience-main-card,
   html:root body #contact-main-card,
-  html:root[data-card-style] body .page-main-card:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > .page-main-card),
-  html:root[data-card-style] body [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > [data-main-card="true"]),
+  html:root[data-card-style] body [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#education-main-card):not(#horoscope-cards-track > [data-main-card="true"]):not(#about-cards-track > [data-main-card="true"]),
   html:root[data-card-style] body #home-main-card-1,
   html:root[data-card-style] body #letter-main-card,
-  html:root[data-card-style] body #about-intro-card-1,
-  html:root[data-card-style] body #about-intro-card-2,
   html:root[data-card-style] body #experience-main-card,
   html:root[data-card-style] body #contact-main-card {
     width: calc(100% - 16px) !important;
     max-width: calc(100% - 16px) !important;
   }
 
-  :is(#app-header, #app-header-container header, #app-footer, #el-p0-div-98 footer) {
+  :is(#app-footer, #el-p0-div-98 footer) {
     width: calc(100% - 16px);
     max-width: calc(100% - 16px);
   }
 }
 
 html:root body #global-content-viewport:has(#horoscope-page-shell),
-html:root[data-card-style] body #global-content-viewport:has(#horoscope-page-shell) {
+html:root[data-card-style] body #global-content-viewport:has(#horoscope-page-shell),
+html:root body #global-content-viewport:has(#about-page-shell),
+html:root[data-card-style] body #global-content-viewport:has(#about-page-shell) {
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
@@ -6293,8 +6329,8 @@ html:root[data-card-style] body #global-content-viewport:has(#horoscope-page-she
 }
 
 /* KHOẢNG CÁCH HEADER VÀ FOOTER ĐẾN MAIN CARD = 0PX (ÁP DỤNG CHUNG TẤT CẢ GIAO DIỆN) */
-html:root body :is(#app-header-container, #app-header-wrapper, #global-content-viewport, .page-main-card:not(#pdf-page-container), [data-main-card="true"]:not(#pdf-page-container), #el-p0-div-98, #app-footer-wrapper),
-html:root[data-card-style] body :is(#app-header-container, #app-header-wrapper, #global-content-viewport, .page-main-card:not(#pdf-page-container), [data-main-card="true"]:not(#pdf-page-container), #el-p0-div-98, #app-footer-wrapper) {
+html:root body :is(#app-header-container, #app-header-wrapper, #global-content-viewport, [data-main-card="true"]:not(#pdf-page-container):not(#education-main-card), #el-p0-div-98, #app-footer-wrapper),
+html:root[data-card-style] body :is(#app-header-container, #app-header-wrapper, #global-content-viewport, [data-main-card="true"]:not(#pdf-page-container):not(#education-main-card), #el-p0-div-98, #app-footer-wrapper) {
   margin-top: 0px !important;
   margin-bottom: 0px !important;
 }
@@ -6313,7 +6349,7 @@ html:root[data-card-style] body :is(#app-header-container, #el-p0-div-98) {
   overflow: visible !important;
 }
 
-:is(#app-header, #app-header-container header, #app-footer, #el-p0-div-98 footer) {
+:is(#app-footer, #el-p0-div-98 footer) {
   position: relative;
   top: auto;
   bottom: auto;
@@ -6348,14 +6384,6 @@ html:root[data-card-style] body #systems-page-container #systems-expanded-card.i
   border-bottom-right-radius: var(--radius-footer-br, 0px);
 }
 
-/* HEADER: Không bo cong góc trên, CHỈ bo cong góc dưới bên trái và góc dưới bên phải */
-:is(#app-header, #app-header-container header) {
-  border-top-left-radius: var(--radius-header-tl, 0px);
-  border-top-right-radius: var(--radius-header-tr, 0px);
-  border-bottom-left-radius: var(--radius-header-bl, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
-  border-bottom-right-radius: var(--radius-header-br, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
-}
-
 /* KHU VỰC CHÍNH GIỮA: TỰ ĐỘNG CO GIÃN KHÍT GIỮA HEADER VÀ FOOTER, PADDING TOP/BOT 10PX */
 html:root body #global-content-viewport,
 html:root[data-card-style] body #global-content-viewport {
@@ -6386,6 +6414,8 @@ html:root[data-card-style] body #global-content-viewport:has(#pdf-page-container
 html:root body :is(
   #home-page-container,
   #home-cards-track,
+  #about-page-container,
+  #about-cards-track,
   #horoscope-page-container,
   #horoscope-cards-track,
   #letter-page-container,
@@ -6395,6 +6425,8 @@ html:root body :is(
 html:root[data-card-style] body :is(
   #home-page-container,
   #home-cards-track,
+  #about-page-container,
+  #about-cards-track,
   #horoscope-page-container,
   #horoscope-cards-track,
   #letter-page-container,
@@ -6407,10 +6439,8 @@ html:root[data-card-style] body :is(
 }
 
 /* MAIN CARD: CHIỀU CAO MAX FULL VÀ BO CONG THEO TÙY CHỈNH */
-html:root body .page-main-card:not(#pdf-page-container):not([id^="horoscope-card-"]):not(#app-footer):not(#app-header),
-html:root body [data-main-card="true"]:not(#pdf-page-container):not([id^="horoscope-card-"]):not(#app-footer):not(#app-header),
-html:root[data-card-style] body .page-main-card:not(#pdf-page-container):not([id^="horoscope-card-"]):not(#app-footer):not(#app-header),
-html:root[data-card-style] body [data-main-card="true"]:not(#pdf-page-container):not([id^="horoscope-card-"]):not(#app-footer):not(#app-header) {
+html:root body [data-main-card="true"]:not(#pdf-page-container):not([id^="horoscope-card-"]):not(#app-footer):not(#app-header):not(#education-main-card),
+html:root[data-card-style] body [data-main-card="true"]:not(#pdf-page-container):not([id^="horoscope-card-"]):not(#app-footer):not(#app-header):not(#education-main-card) {
   height: 100% !important;
   max-height: 100% !important;
   min-height: 0 !important;
@@ -6418,8 +6448,7 @@ html:root[data-card-style] body [data-main-card="true"]:not(#pdf-page-container)
 }
 
 html:root body :is(
-  .page-main-card:not(#app-footer):not(#app-header),
-  [data-main-card="true"]:not(#app-footer):not(#app-header),
+  [data-main-card="true"]:not(#app-footer):not(#app-header):not(#education-main-card),
   .home-screen-main-card,
   [id^="home-main-card-"],
   #about-intro-card-1,
@@ -6427,12 +6456,10 @@ html:root body :is(
   #experience-main-card,
   #contact-main-card,
   #letter-main-card,
-  #horoscope-cards-track .page-main-card,
   #horoscope-cards-track [data-main-card="true"]
 ),
 html:root[data-card-style] body :is(
-  .page-main-card:not(#app-footer):not(#app-header),
-  [data-main-card="true"]:not(#app-footer):not(#app-header),
+  [data-main-card="true"]:not(#app-footer):not(#app-header):not(#education-main-card),
   .home-screen-main-card,
   [id^="home-main-card-"],
   #about-intro-card-1,
@@ -6440,7 +6467,6 @@ html:root[data-card-style] body :is(
   #experience-main-card,
   #contact-main-card,
   #letter-main-card,
-  #horoscope-cards-track .page-main-card,
   #horoscope-cards-track [data-main-card="true"]
 ) {
   border-radius: var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))) !important;
@@ -6515,7 +6541,7 @@ html:root[data-card-style] body #letter-cards-track > [id^="letter-card-"] {
 }
 
 /* ========================================================================= */
-/* HOROSCOPE MAIN CARDS 1..5 EXACT SIZE PARITY WITH LETTER MAIN CARD         */
+/* HOROSCOPE & ABOUT MAIN CARDS EXACT SIZE PARITY WITH LETTER MAIN CARD      */
 /* ========================================================================= */
 html:root body #horoscope-page-shell,
 html:root[data-card-style] body #horoscope-page-shell,
@@ -6531,27 +6557,106 @@ html:root[data-card-style] body #horoscope-page-container {
   margin-left: auto !important;
   margin-right: auto !important;
   padding: 0px !important;
-  overflow: hidden !important;
+  justify-content: center !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
   border: none !important;
   outline: none !important;
-  border-radius: var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))) !important;
+  border-radius: 0px !important;
   box-sizing: border-box !important;
   background: transparent !important;
   box-shadow: none !important;
+}
+
+html:root body #about-page-shell,
+html:root[data-card-style] body #about-page-shell,
+html:root body #about-page-container,
+html:root[data-card-style] body #about-page-container {
+  --about-card-w: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px))));
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  flex: 1 1 0% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 0px !important;
+  justify-content: center !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  border: none !important;
+  outline: none !important;
+  border-radius: 0px !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 639px) {
+  html:root body #about-page-shell,
+  html:root[data-card-style] body #about-page-shell,
+  html:root body #about-page-container,
+  html:root[data-card-style] body #about-page-container {
+    --about-card-w: var(--home-main-card-w, calc(100vw - 16px));
+  }
+}
+
+@media (min-width: 768px) {
+  html:root body #about-page-shell,
+  html:root[data-card-style] body #about-page-shell,
+  html:root body #about-page-container,
+  html:root[data-card-style] body #about-page-container {
+    --about-card-w: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px))));
+  }
 }
 
 html:root body #horoscope-page-container #horoscope-cards-track,
 html:root[data-card-style] body #horoscope-page-container #horoscope-cards-track {
   display: flex !important;
   flex-direction: row !important;
+  flex-wrap: nowrap !important;
   align-items: stretch !important;
-  width: max-content !important;
-  max-width: none !important;
-  min-width: 100% !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  flex: 1 1 0% !important;
   height: 100% !important;
   max-height: 100% !important;
   min-height: 100% !important;
   margin: 0px !important;
+  padding: 0px !important;
+  gap: 10px !important;
+  column-gap: 10px !important;
+  overflow: visible !important;
+  transform: none !important;
+  border: none !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html:root body #about-page-container #about-cards-track,
+html:root[data-card-style] body #about-page-container #about-cards-track {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  width: var(--about-card-w) !important;
+  max-width: var(--about-card-w) !important;
+  min-width: var(--about-card-w) !important;
+  flex: 0 0 auto !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 100% !important;
+  margin-top: 0px !important;
+  margin-bottom: 0px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
   padding: 0px !important;
   gap: 10px !important;
   column-gap: 10px !important;
@@ -6563,12 +6668,49 @@ html:root[data-card-style] body #horoscope-page-container #horoscope-cards-track
   box-shadow: none !important;
 }
 
-html:root body #horoscope-cards-track > :is(.page-main-card, [data-main-card="true"], [id^="horoscope-card-"]),
-html:root[data-card-style] body #horoscope-cards-track > :is(.page-main-card, [data-main-card="true"], [id^="horoscope-card-"]) {
-  width: var(--horoscope-card-w, var(--home-main-card-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px)))) !important;
-  min-width: var(--horoscope-card-w, var(--home-main-card-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px)))) !important;
-  max-width: var(--home-main-card-w, var(--main-card-target-w, 1200px)) !important;
-  flex: 0 0 var(--horoscope-card-w, var(--home-main-card-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px)))) !important;
+html:root body #horoscope-cards-track > :is([data-main-card="true"], [id^="horoscope-card-"]),
+html:root[data-card-style] body #horoscope-cards-track > :is([data-main-card="true"], [id^="horoscope-card-"]) {
+  width: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px)))) !important;
+  min-width: 0 !important;
+  max-width: var(--home-main-card-w, var(--header-synced-w, var(--main-card-target-w, 1200px))) !important;
+  flex: 0 0 auto !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  margin-top: 0px !important;
+  margin-bottom: 0px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  border-radius: var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))) !important;
+  transform: none !important;
+  animation: none !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 639px) {
+  html:root body #horoscope-cards-track > :is([data-main-card="true"], [id^="horoscope-card-"]),
+  html:root[data-card-style] body #horoscope-cards-track > :is([data-main-card="true"], [id^="horoscope-card-"]) {
+    width: var(--home-main-card-w, calc(100vw - 16px)) !important;
+    max-width: var(--home-main-card-w, calc(100vw - 16px)) !important;
+  }
+}
+
+@media (min-width: 768px) {
+  html:root body #horoscope-cards-track > :is([data-main-card="true"], [id^="horoscope-card-"]),
+  html:root[data-card-style] body #horoscope-cards-track > :is([data-main-card="true"], [id^="horoscope-card-"]) {
+    width: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px)))) !important;
+    max-width: var(--home-main-card-w, var(--header-synced-w, var(--main-card-target-w, 1200px))) !important;
+  }
+}
+
+html:root body #about-cards-track > :is([data-main-card="true"], #about-intro-card-1, #about-intro-card-2),
+html:root[data-card-style] body #about-cards-track > :is([data-main-card="true"], #about-intro-card-1, #about-intro-card-2) {
+  width: var(--about-card-w) !important;
+  min-width: var(--about-card-w) !important;
+  max-width: var(--about-card-w) !important;
+  flex: 0 0 var(--about-card-w) !important;
   height: 100% !important;
   min-height: 0 !important;
   max-height: 100% !important;
@@ -6677,68 +6819,7 @@ html:root.dark[data-card-style] body #app-header-container {
   transform: none !important;
 }
 
-/* Header (#app-header) đồng bộ 100% bề mặt, viền, hiệu ứng kính/nổi khối theo đúng giao diện với Main Card và Footer */
-html:root:not([data-card-style="mica-fluent"]) body :is(#app-header, #app-header:hover, #app-header:focus-within, #app-header-container header),
-html:root[data-card-style]:not([data-card-style="mica-fluent"]) body :is(#app-header, #app-header:hover, #app-header:focus-within, #app-header-container header),
-html:root.dark[data-card-style]:not([data-card-style="mica-fluent"]) body :is(#app-header, #app-header:hover, #app-header:focus-within, #app-header-container header) {
-  width: var(--home-main-card-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px))) !important;
-  max-width: var(--home-main-card-w, var(--main-card-target-w, 1200px)) !important;
-  height: 100% !important;
-  min-height: 100% !important;
-  box-sizing: border-box !important;
-  padding: 5px var(--shell-px, clamp(10px, 3vw, 45px)) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  background: var(--surface-primary-bg, var(--bg-main)) !important;
-  border: var(--card-border-width, 1px) solid var(--surface-primary-border, var(--border-color)) !important;
-  box-shadow: var(--shell-surface-shadow, var(--surface-primary-shadow, var(--shadow-card, none))) !important;
-  backdrop-filter: var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 18px))) saturate(var(--surface-primary-saturate, var(--glass-saturate, 140%)))) !important;
-  -webkit-backdrop-filter: var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 18px))) saturate(var(--surface-primary-saturate, var(--glass-saturate, 140%)))) !important;
-  border-top-left-radius: var(--radius-header-tl, 0px) !important;
-  border-top-right-radius: var(--radius-header-tr, 0px) !important;
-  border-bottom-left-radius: var(--radius-header-bl, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
-  border-bottom-right-radius: var(--radius-header-br, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
-  border-radius: var(--radius-header-shape, 0px 0px var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
-  color: var(--text-primary) !important;
-  filter: none !important;
-  -webkit-filter: none !important;
-  text-shadow: none !important;
-  animation: none !important;
-  transform: none !important;
-  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease !important;
-}
-
-html:root[data-card-style="mica-fluent"] body :is(#app-header, #app-header:hover, #app-header:focus-within, #app-header-container header) {
-  width: var(--home-main-card-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px))) !important;
-  max-width: var(--home-main-card-w, var(--main-card-target-w, 1200px)) !important;
-  height: 100% !important;
-  min-height: 100% !important;
-  box-sizing: border-box !important;
-  padding: 5px var(--shell-px, clamp(10px, 3vw, 45px)) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  background: rgba(255, 255, 255, 0.30) !important;
-  background-color: rgba(255, 255, 255, 0.30) !important;
-  background-image: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.38) !important;
-  box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-  border-top-left-radius: var(--radius-header-tl, 0px) !important;
-  border-top-right-radius: var(--radius-header-tr, 0px) !important;
-  border-bottom-left-radius: var(--radius-header-bl, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
-  border-bottom-right-radius: var(--radius-header-br, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
-  border-radius: var(--radius-header-shape, 0px 0px var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
-  color: var(--text-primary) !important;
-  filter: none !important;
-  -webkit-filter: none !important;
-  text-shadow: none !important;
-  animation: none !important;
-  transform: none !important;
-  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease !important;
-}
+/* #app-header surface & layout managed cleanly via @layer components (.floating-glass-surface.floating-surface--header) + Tailwind utilities */
 
 /* Căn giữa dọc tuyệt đối cho thanh nav và toàn bộ menu icon trong Header */
 html:root body #app-header #header-center,
@@ -6768,11 +6849,11 @@ html:root[data-card-style] body #app-header .nav-pill-wrapper {
   margin-bottom: auto !important;
 }
 
-/* Menu icon header: nút có chiều cao bằng đúng nội dung bên trong nút */
-div#root:nth-of-type(1) > div#website-root:nth-of-type(1) > div#app-header-container:nth-of-type(2) > header#app-header:nth-of-type(1) > nav#header-center:nth-of-type(1) div button#nav-item-0,
-html:root body #app-header :is(button.nav-pill, button#header-btn-hungthai-avatar),
-html:root[data-card-style] body #app-header :is(button.nav-pill, button#header-btn-hungthai-avatar),
-html:root.dark[data-card-style] body #app-header :is(button.nav-pill, button#header-btn-hungthai-avatar),
+/* Menu icon header & footer: nút .nav-pill có chiều cao bằng nội dung bên trong (ngoại trừ .nav-item-btn) */
+div#root:nth-of-type(1) > div#website-root:nth-of-type(1) > div#app-header-container:nth-of-type(2) > header#app-header:nth-of-type(1) > nav#header-center:nth-of-type(1) div button#nav-item-0:not(.nav-item-btn),
+html:root body #app-header :is(button.nav-pill:not(.nav-item-btn), button#header-btn-hungthai-avatar),
+html:root[data-card-style] body #app-header :is(button.nav-pill:not(.nav-item-btn), button#header-btn-hungthai-avatar),
+html:root.dark[data-card-style] body #app-header :is(button.nav-pill:not(.nav-item-btn), button#header-btn-hungthai-avatar),
 html:root body #app-footer :is(#footer-lang-btn, #footer-appearance-btn, #footer-wallpaper-btn, #footer-ai-btn),
 html:root[data-card-style] body #app-footer :is(#footer-lang-btn, #footer-appearance-btn, #footer-wallpaper-btn, #footer-ai-btn) {
   display: inline-flex !important;
@@ -6803,9 +6884,9 @@ html:root[data-card-style] body #app-footer::after {
 }
 
 /* 1. #header-center, #el-p0-div-112 & #mobile-nav-menu-popup: đồng bộ cấu hình giao diện cho các nút điều hướng trạng thái mặc định */
-html:root body :is(#app-header #header-center, #app-footer #el-p0-div-112, #mobile-nav-menu-popup) button.nav-pill:not(:hover):not([aria-current="page"]):not([data-active="true"]),
-html:root[data-card-style] body :is(#app-header #header-center, #app-footer #el-p0-div-112, #mobile-nav-menu-popup) button.nav-pill:not(:hover):not([aria-current="page"]):not([data-active="true"]),
-html:root.dark[data-card-style] body :is(#app-header #header-center, #app-footer #el-p0-div-112, #mobile-nav-menu-popup) button.nav-pill:not(:hover):not([aria-current="page"]):not([data-active="true"]) {
+html:root body :is(#app-header #header-center, #app-footer #el-p0-div-112, #mobile-nav-menu-popup) button.nav-pill:not(.nav-item-btn):not(:hover):not([aria-current="page"]):not([data-active="true"]),
+html:root[data-card-style] body :is(#app-header #header-center, #app-footer #el-p0-div-112, #mobile-nav-menu-popup) button.nav-pill:not(.nav-item-btn):not(:hover):not([aria-current="page"]):not([data-active="true"]),
+html:root.dark[data-card-style] body :is(#app-header #header-center, #app-footer #el-p0-div-112, #mobile-nav-menu-popup) button.nav-pill:not(.nav-item-btn):not(:hover):not([aria-current="page"]):not([data-active="true"]) {
   background: var(--surface-interactive-bg, var(--bg-nav-pill, var(--bg-card))) !important;
   border: var(--card-border-width, 1px) solid var(--surface-interactive-border, var(--border-nav-arrow, var(--border-color))) !important;
   box-shadow: var(--surface-interactive-shadow, var(--elev-pill-rest, var(--shadow-nav-pill))) !important;
@@ -6817,8 +6898,8 @@ html:root.dark[data-card-style] body :is(#app-header #header-center, #app-footer
 }
 
 /* 2. #header-center, #el-p0-div-112 & #mobile-nav-menu-popup: giữ hiệu ứng nổi & đổi màu theo giao diện khi hover / active */
-html:not([data-surface-depth="flat"]):root body :is(#app-header #header-center, #app-footer #el-p0-div-112, #mobile-nav-menu-popup) button.nav-pill:is(:hover, [aria-current="page"], [data-active="true"]),
-html:not([data-surface-depth="flat"]):root[data-card-style] body :is(#app-header #header-center, #app-footer #el-p0-div-112, #mobile-nav-menu-popup) button.nav-pill:is(:hover, [aria-current="page"], [data-active="true"]) {
+html:not([data-surface-depth="flat"]):root body :is(#app-header #header-center, #app-footer #el-p0-div-112, #mobile-nav-menu-popup) button.nav-pill:not(.nav-item-btn):is(:hover, [aria-current="page"], [data-active="true"]),
+html:not([data-surface-depth="flat"]):root[data-card-style] body :is(#app-header #header-center, #app-footer #el-p0-div-112, #mobile-nav-menu-popup) button.nav-pill:not(.nav-item-btn):is(:hover, [aria-current="page"], [data-active="true"]) {
   box-shadow: var(--elev-pill-hover, var(--surface-interactive-shadow, var(--shadow-nav-pill))) !important;
   outline: var(--outline-nav-pill, none) !important;
   outline-offset: var(--outline-offset-nav-pill, -3px) !important;
@@ -6975,11 +7056,6 @@ html:root[data-card-style="mica-fluent"] body :is(#app-footer, #app-footer:hover
 }
 
 @media (max-width: 639px) {
-  html:root body :is(#app-header, #app-header-container header),
-  html:root[data-card-style] body :is(#app-header, #app-header-container header) {
-    padding: 5px 10px !important;
-  }
-
   html:root body :is(#app-footer, #el-p0-div-98 footer),
   html:root[data-card-style] body :is(#app-footer, #el-p0-div-98 footer) {
     padding: 5px 10px !important;
@@ -6988,11 +7064,9 @@ html:root[data-card-style="mica-fluent"] body :is(#app-footer, #app-footer:hover
   }
 }
 
-/* HEADER: GIỮ THANH HEADER ĐỨNG YÊN KHI RÊ CHUỘT, ĐỒNG THỜI CHO PHÉP NÚT MENU ICON CHẠY HIỆU ỨNG NHƯ CHỌN TRANG */
+/* HEADER: GIỮ THANH HEADER ĐỨNG YÊN KHI RÊ CHUỘT */
 html:root body #app-header-container:hover,
-html:root[data-card-style] body #app-header-container:hover,
-html:root body #app-header:hover,
-html:root[data-card-style] body #app-header:hover {
+html:root[data-card-style] body #app-header-container:hover {
   transform: none !important;
   animation: none !important;
   filter: none !important;
@@ -7391,15 +7465,13 @@ html:root[data-card-style] body :is(
 html:root:not([data-card-style="mica-fluent"]) body :is(
   #letter-main-card,
   [id^="letter-card-"],
-  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  .floating-surface--main:not(#pdf-page-container):not(#app-header):not(#app-footer),
+  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
   #about-intro-card-1,
   #about-intro-card-2,
   #home-main-card,
   [id^="home-main-card-"],
   .home-screen-main-card,
-  #education-main-card,
   #service-main-card,
   #services-main-card,
   #experience-main-card,
@@ -7412,7 +7484,7 @@ html:root:not([data-card-style="mica-fluent"]) body :is(
   #interface-main-card,
   #contact-main-card,
   #ai-assistant-main-card,
-  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
+  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
   #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"]
@@ -7420,15 +7492,13 @@ html:root:not([data-card-style="mica-fluent"]) body :is(
 html:root[data-card-style]:not([data-card-style="mica-fluent"]) body :is(
   #letter-main-card,
   [id^="letter-card-"],
-  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  .floating-surface--main:not(#pdf-page-container):not(#app-header):not(#app-footer),
+  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
   #about-intro-card-1,
   #about-intro-card-2,
   #home-main-card,
   [id^="home-main-card-"],
   .home-screen-main-card,
-  #education-main-card,
   #service-main-card,
   #services-main-card,
   #experience-main-card,
@@ -7441,7 +7511,7 @@ html:root[data-card-style]:not([data-card-style="mica-fluent"]) body :is(
   #interface-main-card,
   #contact-main-card,
   #ai-assistant-main-card,
-  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
+  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
   #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"]
@@ -7449,15 +7519,12 @@ html:root[data-card-style]:not([data-card-style="mica-fluent"]) body :is(
 html:root.dark[data-card-style]:not([data-card-style="mica-fluent"]) body :is(
   #letter-main-card,
   [id^="letter-card-"],
-  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  .floating-surface--main:not(#pdf-page-container):not(#app-header):not(#app-footer),
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
   #about-intro-card-1,
   #about-intro-card-2,
   #home-main-card,
   [id^="home-main-card-"],
   .home-screen-main-card,
-  #education-main-card,
   #service-main-card,
   #services-main-card,
   #experience-main-card,
@@ -7470,8 +7537,7 @@ html:root.dark[data-card-style]:not([data-card-style="mica-fluent"]) body :is(
   #interface-main-card,
   #contact-main-card,
   #ai-assistant-main-card,
-  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  #horoscope-cards-track > .page-main-card,
+  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"]
 ):is(*, :hover, :focus-within) {
@@ -7493,15 +7559,12 @@ html:root.dark[data-card-style]:not([data-card-style="mica-fluent"]) body :is(
 html:root[data-card-style="mica-fluent"] body :is(
   #letter-main-card,
   [id^="letter-card-"],
-  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  .floating-surface--main:not(#pdf-page-container):not(#app-header):not(#app-footer),
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
   #about-intro-card-1,
   #about-intro-card-2,
   #home-main-card,
   [id^="home-main-card-"],
   .home-screen-main-card,
-  #education-main-card,
   #service-main-card,
   #services-main-card,
   #experience-main-card,
@@ -7514,8 +7577,7 @@ html:root[data-card-style="mica-fluent"] body :is(
   #interface-main-card,
   #contact-main-card,
   #ai-assistant-main-card,
-  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  #horoscope-cards-track > .page-main-card,
+  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"]
 ):is(*, :hover, :focus-within) {
@@ -7556,9 +7618,7 @@ html:root body :is(
   [id^="home-main-card-"],
   .home-screen-main-card,
   [id^="horoscope-card-"],
-  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  .floating-surface--main:not(#pdf-page-container):not(#app-header):not(#app-footer)
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card)
 )::before,
 html:root body :is(
   #letter-main-card,
@@ -7567,9 +7627,7 @@ html:root body :is(
   [id^="home-main-card-"],
   .home-screen-main-card,
   [id^="horoscope-card-"],
-  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  .floating-surface--main:not(#pdf-page-container):not(#app-header):not(#app-footer)
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card)
 )::after {
   content: none !important;
   display: none !important;
@@ -7579,23 +7637,22 @@ html:root body :is(
 }
 
 /* Format nội dung luôn nằm center thẻ chính ở mọi kích thước thay đổi */
-html:root body :is(
-  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer)
-) {
+html:root body [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card) {
   margin-left: auto !important;
   margin-right: auto !important;
 }
 
-html:root body #horoscope-cards-track > :is(.page-main-card, [data-main-card="true"], [id^="horoscope-card-"]) {
+html:root body #horoscope-cards-track > :is([data-main-card="true"], [id^="horoscope-card-"]) {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+html:root body #about-cards-track > :is([data-main-card="true"], #about-intro-card-1, #about-intro-card-2) {
   margin-left: 0px !important;
   margin-right: 0px !important;
 }
 
-html:root body :is(
-  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer)
-) > :is(
+html:root body [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card) > :is(
   .main-card-scroll-viewport,
   [id$="-scroll-viewport"],
   [id$="-main-wrapper"],
@@ -8029,7 +8086,7 @@ html:root body #letter-main-card [data-media-card="video"] img {
 /* Focus mode targeted styling for #home-cards-track and similar page tracks */
 div#root > div#website-root > main#global-content-viewport > div#el-p0-div-76 > div#home-page-container > div#home-cards-track,
 #home-cards-track,
-.page-cards-track:not(#horoscope-cards-track) {
+.page-cards-track:not(#horoscope-cards-track):not(#about-cards-track) {
   width: 100% !important;
   max-width: 100% !important;
   margin-left: 0px !important;
@@ -8788,11 +8845,9 @@ html[data-card-style="dark-mica-fluent"] {
 
 /* 1. Giao diện phẳng thuần (Flat Soft UI Sáng/Tối/Màu): đồng bộ phẳng sạch tuyệt đối */
 html:root:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"], [data-card-style="color-flat-soft-ui"]) body :is(
-  #app-header,
   #app-footer,
-  .page-main-card,
-  [data-main-card="true"],
-  [id$="-main-card"],
+  [data-main-card="true"]:not(#education-main-card),
+  [id$="-main-card"]:not(#education-main-card),
   #letter-main-card,
   #about-main-card,
   #about-intro-card-1,
@@ -8802,7 +8857,6 @@ html:root:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-
   [id^="home-main-card-"],
   .home-screen-main-card,
   #experience-main-card,
-  #education-main-card,
   #skills-main-card,
   #service-main-card,
   #services-main-card,
@@ -8810,7 +8864,6 @@ html:root:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
-  #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   #pdf-page-container,
@@ -8821,11 +8874,9 @@ html:root:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-
   #memories-main-card
 ):is(*, :hover, :focus-within),
 html:root.dark:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"], [data-card-style="color-flat-soft-ui"]) body :is(
-  #app-header,
   #app-footer,
-  .page-main-card,
-  [data-main-card="true"],
-  [id$="-main-card"],
+  [data-main-card="true"]:not(#education-main-card),
+  [id$="-main-card"]:not(#education-main-card),
   #letter-main-card,
   #about-main-card,
   #about-intro-card-1,
@@ -8835,7 +8886,6 @@ html:root.dark:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-
   [id^="home-main-card-"],
   .home-screen-main-card,
   #experience-main-card,
-  #education-main-card,
   #skills-main-card,
   #service-main-card,
   #services-main-card,
@@ -8843,7 +8893,6 @@ html:root.dark:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
-  #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   #pdf-page-container,
@@ -8864,11 +8913,9 @@ html:root.dark:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-
 
 /* 2. Giao diện chất liệu thủ công (Da Bò Sáng & Gỗ Óc Chó Sáng/Tối): không kính mờ, bóng & bề mặt đồng nhất */
 html:root:is([data-card-style="cowhide-leather"], [data-card-style="light-cowhide-leather"], [data-card-style="walnut-wood"], [data-card-style="light-walnut-wood"]) body :is(
-  #app-header,
   #app-footer,
-  .page-main-card,
-  [data-main-card="true"],
-  [id$="-main-card"],
+  [data-main-card="true"]:not(#education-main-card),
+  [id$="-main-card"]:not(#education-main-card),
   #letter-main-card,
   #about-main-card,
   #about-intro-card-1,
@@ -8878,7 +8925,6 @@ html:root:is([data-card-style="cowhide-leather"], [data-card-style="light-cowhid
   [id^="home-main-card-"],
   .home-screen-main-card,
   #experience-main-card,
-  #education-main-card,
   #skills-main-card,
   #service-main-card,
   #services-main-card,
@@ -8886,7 +8932,6 @@ html:root:is([data-card-style="cowhide-leather"], [data-card-style="light-cowhid
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
-  #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   #pdf-page-container,
@@ -8897,11 +8942,9 @@ html:root:is([data-card-style="cowhide-leather"], [data-card-style="light-cowhid
   #memories-main-card
 ):is(*, :hover, :focus-within),
 html:root.dark:is([data-card-style="cowhide-leather"], [data-card-style="light-cowhide-leather"], [data-card-style="walnut-wood"], [data-card-style="light-walnut-wood"]) body :is(
-  #app-header,
   #app-footer,
-  .page-main-card,
-  [data-main-card="true"],
-  [id$="-main-card"],
+  [data-main-card="true"]:not(#education-main-card),
+  [id$="-main-card"]:not(#education-main-card),
   #letter-main-card,
   #about-main-card,
   #about-intro-card-1,
@@ -8911,7 +8954,6 @@ html:root.dark:is([data-card-style="cowhide-leather"], [data-card-style="light-c
   [id^="home-main-card-"],
   .home-screen-main-card,
   #experience-main-card,
-  #education-main-card,
   #skills-main-card,
   #service-main-card,
   #services-main-card,
@@ -8919,7 +8961,6 @@ html:root.dark:is([data-card-style="cowhide-leather"], [data-card-style="light-c
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
-  #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   #pdf-page-container,
@@ -8937,13 +8978,11 @@ html:root.dark:is([data-card-style="cowhide-leather"], [data-card-style="light-c
   box-shadow: var(--shell-surface-shadow) !important;
 }
 
-/* 4. Mica / Fluent Design: đồng nhất lớp kính mờ Windows 20px & bóng mượt trên cả 3 khu vực */
+/* 4. Mica / Fluent Design: đồng nhất lớp kính mờ Windows 20px & bóng mượt */
 html:root[data-card-style="mica-fluent"] body :is(
-  #app-header,
   #app-footer,
-  .page-main-card,
-  [data-main-card="true"],
-  [id$="-main-card"],
+  [data-main-card="true"]:not(#education-main-card),
+  [id$="-main-card"]:not(#education-main-card),
   #letter-main-card,
   #about-main-card,
   #about-intro-card-1,
@@ -8953,7 +8992,6 @@ html:root[data-card-style="mica-fluent"] body :is(
   [id^="home-main-card-"],
   .home-screen-main-card,
   #experience-main-card,
-  #education-main-card,
   #skills-main-card,
   #service-main-card,
   #services-main-card,
@@ -8961,7 +8999,6 @@ html:root[data-card-style="mica-fluent"] body :is(
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
-  #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   #pdf-page-container,
@@ -8982,11 +9019,9 @@ html:root[data-card-style="mica-fluent"] body :is(
 
 /* 4b. Neumorphism Soft UI: đồng nhất bề mặt lì không viền (#e0e5ec), bo góc rộng và bóng kép mềm */
 html:root[data-card-style="neumorphism-soft-ui"] body :is(
-  #app-header,
   #app-footer,
-  .page-main-card,
-  [data-main-card="true"],
-  [id$="-main-card"],
+  [data-main-card="true"]:not(#education-main-card),
+  [id$="-main-card"]:not(#education-main-card),
   #letter-main-card,
   #about-main-card,
   #about-intro-card-1,
@@ -8996,7 +9031,6 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(
   [id^="home-main-card-"],
   .home-screen-main-card,
   #experience-main-card,
-  #education-main-card,
   #skills-main-card,
   #service-main-card,
   #services-main-card,
@@ -9004,7 +9038,6 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
-  #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   #contact-main-card,
@@ -9025,11 +9058,9 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(
 
 /* 5. Toàn bộ các giao diện kính lỏng, đại dương: đồng nhất tuyệt đối */
 html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-card-style="dark-flat-soft-ui"]):not([data-card-style="color-flat-soft-ui"]):not([data-card-style="cowhide-leather"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="light-walnut-wood"]):not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="mica-fluent"]) body :is(
-  #app-header,
   #app-footer,
-  .page-main-card,
-  [data-main-card="true"],
-  [id$="-main-card"],
+  [data-main-card="true"]:not(#education-main-card),
+  [id$="-main-card"]:not(#education-main-card),
   #letter-main-card,
   #about-main-card,
   #about-intro-card-1,
@@ -9039,7 +9070,6 @@ html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-card-
   [id^="home-main-card-"],
   .home-screen-main-card,
   #experience-main-card,
-  #education-main-card,
   #skills-main-card,
   #service-main-card,
   #services-main-card,
@@ -9047,7 +9077,6 @@ html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-card-
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
-  #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   #pdf-page-container,
@@ -9058,11 +9087,9 @@ html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-card-
   #memories-main-card
 ):is(*, :hover, :focus-within),
 html:root.dark[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-card-style="dark-flat-soft-ui"]):not([data-card-style="color-flat-soft-ui"]):not([data-card-style="cowhide-leather"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="light-walnut-wood"]):not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="mica-fluent"]) body :is(
-  #app-header,
   #app-footer,
-  .page-main-card,
-  [data-main-card="true"],
-  [id$="-main-card"],
+  [data-main-card="true"]:not(#education-main-card),
+  [id$="-main-card"]:not(#education-main-card),
   #letter-main-card,
   #about-main-card,
   #about-intro-card-1,
@@ -9072,7 +9099,6 @@ html:root.dark[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-
   [id^="home-main-card-"],
   .home-screen-main-card,
   #experience-main-card,
-  #education-main-card,
   #skills-main-card,
   #service-main-card,
   #services-main-card,
@@ -9080,7 +9106,6 @@ html:root.dark[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
-  #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   #pdf-page-container,
@@ -9098,12 +9123,10 @@ html:root.dark[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-
   box-shadow: var(--shell-surface-shadow, var(--surface-primary-shadow, var(--shadow-card, none))) !important;
 }
 
-/* Đồng bộ viền chỉ khâu / viền trong cho Header, TẤT CẢ thẻ chính của các trang và Footer trên giao diện Da Bò Thủ Công (Tối & Sáng) */
+/* Đồng bộ viền chỉ khâu / viền trong cho TẤT CẢ thẻ chính của các trang và Footer trên giao diện Da Bò Thủ Công (Tối & Sáng) */
 html[data-card-style="cowhide-leather"] body :is(
-  #app-header,
   #app-footer,
-  .page-main-card:not(#pdf-page-container),
-  [data-main-card="true"]:not(#pdf-page-container),
+  [data-main-card="true"]:not(#pdf-page-container):not(#education-main-card),
   #home-main-card,
   #home-main-card-1,
   [id^="home-main-card-"],
@@ -9111,7 +9134,6 @@ html[data-card-style="cowhide-leather"] body :is(
   #about-main-card,
   #about-intro-card-1,
   #about-intro-card-2,
-  #education-main-card,
   #service-main-card,
   #services-main-card,
   #experience-main-card,
@@ -9120,7 +9142,6 @@ html[data-card-style="cowhide-leather"] body :is(
   #systems-main-card,
   #interview-main-card,
   #horoscope-card-1,
-  #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   #memories-main-card,
@@ -9139,10 +9160,8 @@ html[data-card-style="cowhide-leather"] body :is(
 }
 
 html[data-card-style="light-cowhide-leather"] body :is(
-  #app-header,
   #app-footer,
-  .page-main-card:not(#pdf-page-container),
-  [data-main-card="true"]:not(#pdf-page-container),
+  [data-main-card="true"]:not(#pdf-page-container):not(#education-main-card),
   #home-main-card,
   #home-main-card-1,
   [id^="home-main-card-"],
@@ -9150,7 +9169,6 @@ html[data-card-style="light-cowhide-leather"] body :is(
   #about-main-card,
   #about-intro-card-1,
   #about-intro-card-2,
-  #education-main-card,
   #service-main-card,
   #services-main-card,
   #experience-main-card,
@@ -9159,7 +9177,6 @@ html[data-card-style="light-cowhide-leather"] body :is(
   #systems-main-card,
   #interview-main-card,
   #horoscope-card-1,
-  #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   #memories-main-card,
@@ -9178,13 +9195,11 @@ html[data-card-style="light-cowhide-leather"] body :is(
 }
 
 html[data-card-style="walnut-wood"] body :is(
-  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
   #home-main-card-1,
   [id^="home-main-card-"],
   #letter-main-card,
   #about-main-card,
-  #education-main-card,
   #service-main-card,
   #services-main-card,
   #experience-main-card,
@@ -9202,7 +9217,7 @@ html[data-card-style="walnut-wood"] body :is(
   outline-offset: -5px !important;
 }
 
-/* Đảm bảo tùy chỉnh bo cong (--radius-global) áp dụng đồng bộ lên các container trang (#services-page-container, #systems-page-container...) & thẻ chính */
+/* Đảm bảo tùy chỉnh bo cong (--radius-global) áp dụng đồng bộ lên các container trang (#services-page-container, #systems-page-container...) */
 html:root body :is(
   #services-page-container,
   #systems-page-container,
@@ -9210,8 +9225,7 @@ html:root body :is(
   [id$="-page-container"]:not(#pdf-page-container),
   [id$="-cards-track"],
   .page-cards-track,
-  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer)
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card)
 ),
 html:root[data-card-style] body :is(
   #services-page-container,
@@ -9220,8 +9234,7 @@ html:root[data-card-style] body :is(
   [id$="-page-container"]:not(#pdf-page-container),
   [id$="-cards-track"],
   .page-cards-track,
-  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer)
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card)
 ) {
   border-radius: var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))) !important;
 }
@@ -9593,9 +9606,8 @@ html:root[data-card-style] body #home-hero-circle-frame .home-circle-video-media
 }
 
 /* ========================================================================= */
-/* HEADER & FOOTER STANDARDIZATION: 5PX PADDING + UNIFIED 3-LAYER ELEVATION  */
+/* FOOTER STANDARDIZATION: 5PX PADDING                                       */
 /* ========================================================================= */
-#app-header,
 #app-footer {
   padding-top: 5px !important;
   padding-bottom: 5px !important;
@@ -9631,37 +9643,11 @@ html:root[data-card-style] body #home-hero-circle-frame .home-circle-video-media
   gap: 15px !important;
 }
 
-/* Các thẻ chính Trang Tử Vi: luôn giữ padding 15px ở mọi kích thước màn hình, mọi thẻ con nằm gọn bên trong */
-html:root body :is(#horoscope-card-1, #horoscope-card-pillars),
-html:root[data-card-style] body :is(#horoscope-card-1, #horoscope-card-pillars) {
+/* Thẻ chính Trang Tử Vi: luôn giữ padding 15px ở mọi kích thước màn hình, mọi thẻ con nằm gọn bên trong */
+html:root body #horoscope-card-1,
+html:root[data-card-style] body #horoscope-card-1 {
   padding: 15px !important;
   gap: 15px !important;
-  box-sizing: border-box !important;
-}
-
-/* Lưới nội dung bên trong thẻ chính 6 Trụ cột: trong suốt, chiều cao vừa khít nội dung */
-html:root body #horoscope-card-pillars-grid,
-html:root[data-card-style] body #horoscope-card-pillars-grid,
-html:root.dark[data-card-style] body #horoscope-card-pillars-grid {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  gap: 15px !important;
-  row-gap: 15px !important;
-  column-gap: 15px !important;
-  flex: 0 0 auto !important;
-  height: auto !important;
-  min-height: 0 !important;
-  align-items: start !important;
-  align-content: start !important;
-  width: 100% !important;
   box-sizing: border-box !important;
 }
 
@@ -9693,7 +9679,8 @@ html:root[data-card-style] body #horoscope-card-6 {
   padding: 5px !important;
 }
 
-#horoscope-cards-track {
+#horoscope-cards-track,
+#about-cards-track {
   background: transparent !important;
   background-color: transparent !important;
   border: none !important;
@@ -9703,21 +9690,13 @@ html:root[data-card-style] body #horoscope-card-6 {
 /* ========================================================================= */
 /* THEME SYNC: ĐỒNG BỘ TẤT CẢ ĐỐI TƯỢNG THEO GIAO DIỆN ĐANG ĐƯỢC CHỌN       */
 /* ========================================================================= */
-.page-main-card,
-[data-main-card="true"],
-.floating-surface--main {
+[data-main-card="true"]:not(#education-main-card) {
   background: var(--surface-primary-bg, var(--bg-main, var(--bg-card))) !important;
   border: var(--card-border-width, 1px) solid var(--surface-primary-border, var(--border-color)) !important;
   backdrop-filter: var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 18px)))) !important;
   -webkit-backdrop-filter: var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 18px)))) !important;
 }
 
-.page-main-card h1,
-.page-main-card h2,
-.page-main-card h3,
-.page-main-card h4,
-.page-main-card h5,
-.page-main-card h6,
 [data-main-card="true"] h1,
 [data-main-card="true"] h2,
 [data-main-card="true"] h3,
@@ -9734,31 +9713,21 @@ html:root[data-card-style] body #horoscope-card-6 {
 /* FINAL OVERRIDE 1: ALL MAIN CARDS MATCH #home-main-card-1 DIMENSIONS       */
 /* ========================================================================= */
 html:root body :is(
-  #app-header,
-  #app-header-container header,
   #app-footer,
   #el-p0-div-98 footer,
-  .page-main-card:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > .page-main-card),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > [data-main-card="true"]),
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#education-main-card):not(#horoscope-cards-track > [data-main-card="true"]):not(#about-cards-track > [data-main-card="true"]),
   #home-main-card-1,
   #letter-main-card,
-  #about-intro-card-1,
-  #about-intro-card-2,
   #about-main-card,
   #experience-main-card,
   #contact-main-card
 ),
 html:root[data-card-style] body :is(
-  #app-header,
-  #app-header-container header,
   #app-footer,
   #el-p0-div-98 footer,
-  .page-main-card:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > .page-main-card),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > [data-main-card="true"]),
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#education-main-card):not(#horoscope-cards-track > [data-main-card="true"]):not(#about-cards-track > [data-main-card="true"]),
   #home-main-card-1,
   #letter-main-card,
-  #about-intro-card-1,
-  #about-intro-card-2,
   #about-main-card,
   #experience-main-card,
   #contact-main-card
@@ -9773,23 +9742,17 @@ html:root[data-card-style] body :is(
 }
 
 html:root body :is(
-  .page-main-card:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > .page-main-card),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > [data-main-card="true"]),
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#education-main-card):not(#horoscope-cards-track > [data-main-card="true"]):not(#about-cards-track > [data-main-card="true"]),
   #home-main-card-1,
   #letter-main-card,
-  #about-intro-card-1,
-  #about-intro-card-2,
   #about-main-card,
   #experience-main-card,
   #contact-main-card
 ),
 html:root[data-card-style] body :is(
-  .page-main-card:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > .page-main-card),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > [data-main-card="true"]),
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#education-main-card):not(#horoscope-cards-track > [data-main-card="true"]):not(#about-cards-track > [data-main-card="true"]),
   #home-main-card-1,
   #letter-main-card,
-  #about-intro-card-1,
-  #about-intro-card-2,
   #about-main-card,
   #experience-main-card,
   #contact-main-card
@@ -9811,33 +9774,31 @@ html:root[data-card-style] body :is(
   }
 }
 
+@media (min-width: 768px) {
+  html:root body :is(#app-footer, #el-p0-div-98 footer),
+  html:root[data-card-style] body :is(#app-footer, #el-p0-div-98 footer) {
+    width: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px)))) !important;
+    max-width: var(--home-main-card-w, var(--header-synced-w, var(--main-card-target-w, 1200px))) !important;
+  }
+}
+
 @media (max-width: 639px) {
   html:root body :is(
-    #app-header,
-    #app-header-container header,
     #app-footer,
     #el-p0-div-98 footer,
-    .page-main-card:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > .page-main-card),
-    [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > [data-main-card="true"]),
+    [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#education-main-card):not(#horoscope-cards-track > [data-main-card="true"]):not(#about-cards-track > [data-main-card="true"]),
     #home-main-card-1,
     #letter-main-card,
-    #about-intro-card-1,
-    #about-intro-card-2,
     #about-main-card,
     #experience-main-card,
     #contact-main-card
   ),
   html:root[data-card-style] body :is(
-    #app-header,
-    #app-header-container header,
     #app-footer,
     #el-p0-div-98 footer,
-    .page-main-card:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > .page-main-card),
-    [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > [data-main-card="true"]),
+    [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#education-main-card):not(#horoscope-cards-track > [data-main-card="true"]):not(#about-cards-track > [data-main-card="true"]),
     #home-main-card-1,
     #letter-main-card,
-    #about-intro-card-1,
-    #about-intro-card-2,
     #about-main-card,
     #experience-main-card,
     #contact-main-card
@@ -10633,13 +10594,7 @@ html:root[data-card-style] body #app-header-container button#header-pin-bars-btn
 /* Header: không bo góc trên (TL/TR = 0), chỉ bo 2 góc dưới (BL/BR)          */
 /* Footer: chỉ bo 2 góc trên (TL/TR), không bo góc dưới (BL/BR = 0)          */
 /* ========================================================================= */
-:is(#app-header, [data-shell-surface="header"], .floating-surface--header) {
-  border-top-left-radius: var(--radius-header-tl, 0px);
-  border-top-right-radius: var(--radius-header-tr, 0px);
-  border-bottom-left-radius: var(--radius-header-bl, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
-  border-bottom-right-radius: var(--radius-header-br, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
-}
-
+/* Footer corner policy */
 :is(#app-footer, [data-shell-surface="footer"], .floating-surface--footer) {
   border-top-left-radius: var(--radius-footer-tl, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
   border-top-right-radius: var(--radius-footer-tr, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
@@ -10881,27 +10836,22 @@ html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorph
 
 /* Cho phép đổ bóng của Thẻ chính hiển thị trọn vẹn, không bị cắt mép bởi khung bọc */
 html:root body :is(
-  [id$="-page-container"]:not(#pdf-page-container):not(#horoscope-page-container),
+  [id$="-page-container"]:not(#pdf-page-container):not(#horoscope-page-container):not(#about-page-container),
   #letter-page-container,
-  .page-cards-track:not(#horoscope-cards-track),
-  [id$="-cards-track"]:not(#horoscope-cards-track)
+  .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track),
+  [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track)
 ) {
   overflow: visible !important;
 }
 
 html:root body #horoscope-page-container,
-html:root[data-card-style] body #horoscope-page-container {
+html:root[data-card-style] body #horoscope-page-container,
+html:root body #about-page-shell,
+html:root[data-card-style] body #about-page-shell,
+html:root body #about-page-container,
+html:root[data-card-style] body #about-page-container {
   overflow-x: clip !important;
   overflow-y: visible !important;
-}
-
-/* Header nổi cùng cao độ trực quan */
-html:root body #app-header:is(*, :hover, :focus-within),
-html:root[data-card-style] body #app-header:is(*, :hover, :focus-within),
-html:root.dark[data-card-style] body #app-header:is(*, :hover, :focus-within) {
-  box-shadow: var(--shell-elev-header) !important;
-  position: relative;
-  z-index: 40;
 }
 
 /* Footer nổi đối xứng hướng lên cùng cao độ trực quan với Header & Thẻ chính */
@@ -10915,9 +10865,8 @@ html:root.dark[data-card-style] body #app-footer:is(*, :hover, :focus-within) {
 
 /* Tất cả Thẻ chính (Main Card) nổi đồng bộ bằng Header & Footer */
 html:root body :is(
-  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
+  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
   #letter-main-card,
   #about-main-card,
   #about-intro-card-1,
@@ -10927,7 +10876,6 @@ html:root body :is(
   [id^="home-main-card-"],
   .home-screen-main-card,
   #experience-main-card,
-  #education-main-card,
   #skills-main-card,
   #service-main-card,
   #services-main-card,
@@ -10935,7 +10883,6 @@ html:root body :is(
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
-  #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   #contact-main-card,
@@ -10945,9 +10892,8 @@ html:root body :is(
   #memories-main-card
 ):is(*, :hover, :focus-within),
 html:root[data-card-style] body :is(
-  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
+  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
   #letter-main-card,
   #about-main-card,
   #about-intro-card-1,
@@ -10957,7 +10903,6 @@ html:root[data-card-style] body :is(
   [id^="home-main-card-"],
   .home-screen-main-card,
   #experience-main-card,
-  #education-main-card,
   #skills-main-card,
   #service-main-card,
   #services-main-card,
@@ -10965,7 +10910,6 @@ html:root[data-card-style] body :is(
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
-  #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   #contact-main-card,
@@ -10975,9 +10919,8 @@ html:root[data-card-style] body :is(
   #memories-main-card
 ):is(*, :hover, :focus-within),
 html:root.dark[data-card-style] body :is(
-  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
-  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
+  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
   #letter-main-card,
   #about-main-card,
   #about-intro-card-1,
@@ -10987,7 +10930,6 @@ html:root.dark[data-card-style] body :is(
   [id^="home-main-card-"],
   .home-screen-main-card,
   #experience-main-card,
-  #education-main-card,
   #skills-main-card,
   #service-main-card,
   #services-main-card,
@@ -10995,7 +10937,6 @@ html:root.dark[data-card-style] body :is(
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
-  #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   #contact-main-card,
@@ -11368,17 +11309,14 @@ html.dark:root[data-card-style] body #services-page-container #services-cards-gr
 
 /* 0. SHELL L1 PARITY (DARK MICA) + EQUAL ELEVATION PRESERVATION */
 html:root[data-card-style="dark-mica-fluent"] body :is(
-  #app-header,
   #app-footer,
-  .page-main-card,
-  [data-main-card="true"],
-  [id$="-main-card"],
+  [data-main-card="true"]:not(#education-main-card),
+  [id$="-main-card"]:not(#education-main-card),
   #letter-main-card,
   #about-main-card,
   #home-main-card,
   #home-main-card-1,
   #experience-main-card,
-  #education-main-card,
   #skills-main-card,
   #service-main-card,
   #services-main-card,
@@ -11386,7 +11324,6 @@ html:root[data-card-style="dark-mica-fluent"] body :is(
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
-  #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #pdf-page-container,
   #contact-main-card,
@@ -11396,17 +11333,14 @@ html:root[data-card-style="dark-mica-fluent"] body :is(
   #memories-main-card
 ),
 html.dark:root[data-card-style="dark-mica-fluent"] body :is(
-  #app-header,
   #app-footer,
-  .page-main-card,
-  [data-main-card="true"],
-  [id$="-main-card"],
+  [data-main-card="true"]:not(#education-main-card),
+  [id$="-main-card"]:not(#education-main-card),
   #letter-main-card,
   #about-main-card,
   #home-main-card,
   #home-main-card-1,
   #experience-main-card,
-  #education-main-card,
   #skills-main-card,
   #service-main-card,
   #services-main-card,
@@ -11414,7 +11348,6 @@ html.dark:root[data-card-style="dark-mica-fluent"] body :is(
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
-  #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #pdf-page-container,
   #contact-main-card,
@@ -11432,21 +11365,15 @@ html.dark:root[data-card-style="dark-mica-fluent"] body :is(
   color: #F8FAFC !important;
 }
 
-html:root[data-card-style="mica-fluent"] body #app-header,
-html:root[data-card-style="dark-mica-fluent"] body #app-header,
-html.dark:root[data-card-style="dark-mica-fluent"] body #app-header {
-  box-shadow: var(--shell-elev-header) !important;
-}
-
 html:root[data-card-style="mica-fluent"] body #app-footer,
 html:root[data-card-style="dark-mica-fluent"] body #app-footer,
 html.dark:root[data-card-style="dark-mica-fluent"] body #app-footer {
   box-shadow: var(--shell-elev-footer) !important;
 }
 
-html:root[data-card-style="mica-fluent"] body :is(.page-main-card, [data-main-card="true"]),
-html:root[data-card-style="dark-mica-fluent"] body :is(.page-main-card, [data-main-card="true"]),
-html.dark:root[data-card-style="dark-mica-fluent"] body :is(.page-main-card, [data-main-card="true"]) {
+html:root[data-card-style="mica-fluent"] body [data-main-card="true"]:not(#education-main-card),
+html:root[data-card-style="dark-mica-fluent"] body [data-main-card="true"]:not(#education-main-card),
+html.dark:root[data-card-style="dark-mica-fluent"] body [data-main-card="true"]:not(#education-main-card) {
   box-shadow: var(--shell-elev-main) !important;
 }
 

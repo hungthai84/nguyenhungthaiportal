@@ -1,4 +1,4 @@
-import React, { Suspense, useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import React, { Suspense, useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef } from 'react';
 import { motion, MotionConfig, AnimatePresence } from 'motion/react';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
@@ -99,9 +99,9 @@ const MENU_ICON_ORDER = MENU_ICON_PAGE_ORDER;
 const PAGE_SLIDE_COUNTS: Record<number, number> = {
   0: 1,
   1: 1,
-  2: 1,
+  2: 2,
   5: 1,
-  10: 2,
+  10: 1,
 };
 
 const WEBSITE_ROOT_STYLE: React.CSSProperties = {
@@ -481,58 +481,64 @@ export default function App() {
     };
   }, [currentTabIndex, pageSlides, experienceShowJobCard, experienceActiveKey]);
 
-  // Đồng bộ chính xác chiều cao thanh Header và Footer và chiều rộng chuẩn Thẻ chính trên mọi màn hình
-  useEffect(() => {
+  // Đồng bộ chính xác chiều cao và chiều ngang giữa Header (#app-header) và Footer (#app-footer) ở mọi kích thước
+  useLayoutEffect(() => {
     const rootEl = document.getElementById('website-root');
     const headerEl = document.getElementById('app-header');
     const footerEl = document.getElementById('app-footer');
     if (!rootEl) return;
 
     let rafId: number | null = null;
-    const syncBarHeight = () => {
+    const applySyncedShellMetrics = () => {
+      const vw = Math.max(
+        280,
+        Math.round(document.documentElement.clientWidth || window.innerWidth || 1280)
+      );
+      const rawTargetW = getComputedStyle(document.documentElement)
+        .getPropertyValue('--main-card-target-w')
+        .trim();
+      const parsedTargetW = Number.parseFloat(rawTargetW);
+      const targetMaxW = Number.isFinite(parsedTargetW) && parsedTargetW > 300 ? parsedTargetW : 1200;
+      const targetWidth =
+        vw < 640
+          ? Math.max(260, vw - 16)
+          : vw < 768
+            ? Math.min(targetMaxW, Math.max(260, vw - 32))
+            : Math.min(targetMaxW, Math.max(260, vw - 116));
+
+      if (targetWidth > 0) {
+        const wVal = `${targetWidth}px`;
+        rootEl.style.setProperty('--home-main-card-w', wVal);
+        rootEl.style.setProperty('--header-synced-w', wVal);
+        document.documentElement.style.setProperty('--home-main-card-w', wVal);
+        document.documentElement.style.setProperty('--header-synced-w', wVal);
+      }
+
+      const headerMeasured = headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 64;
+      const footerMeasured = footerEl ? Math.round(footerEl.getBoundingClientRect().height) : 0;
+
+      const hVal = `${Math.max(0, headerMeasured)}px`;
+      rootEl.style.setProperty('--header-bar-h', hVal);
+      document.documentElement.style.setProperty('--header-bar-h', hVal);
+
+      const fVal = `${Math.max(0, footerMeasured)}px`;
+      rootEl.style.setProperty('--footer-bar-h', fVal);
+      document.documentElement.style.setProperty('--footer-bar-h', fVal);
+    };
+
+    const scheduleSync = () => {
+      applySyncedShellMetrics();
       if (rafId !== null) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
-        const headerMeasured = headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 64;
-        const footerMeasured = footerEl ? Math.round(footerEl.getBoundingClientRect().height) : 0;
-
-        // Tính chính xác chiều rộng mục tiêu của Thẻ chính Trang chủ 1 (#home-main-card-1) theo viewport & --main-card-target-w (tránh khóa vòng lặp CSS)
-        const vw = Math.max(
-          280,
-          Math.round(document.documentElement.clientWidth || window.innerWidth || 1280)
-        );
-        const rawTargetW = getComputedStyle(document.documentElement)
-          .getPropertyValue('--main-card-target-w')
-          .trim();
-        const parsedTargetW = Number.parseFloat(rawTargetW);
-        const targetMaxW = Number.isFinite(parsedTargetW) && parsedTargetW > 300 ? parsedTargetW : 1200;
-        const targetWidth =
-          vw < 640
-            ? Math.max(260, vw - 16)
-            : vw < 768
-              ? Math.min(targetMaxW, Math.max(260, vw - 32))
-              : Math.min(targetMaxW, Math.max(260, vw - 116));
-
-        const hVal = `${Math.max(0, headerMeasured)}px`;
-        rootEl.style.setProperty('--header-bar-h', hVal);
-        document.documentElement.style.setProperty('--header-bar-h', hVal);
-        if (targetWidth > 0) {
-          const wVal = `${targetWidth}px`;
-          rootEl.style.setProperty('--home-main-card-w', wVal);
-          rootEl.style.setProperty('--header-synced-w', wVal);
-          document.documentElement.style.setProperty('--home-main-card-w', wVal);
-          document.documentElement.style.setProperty('--header-synced-w', wVal);
-        }
-        const fVal = `${Math.max(0, footerMeasured)}px`;
-        rootEl.style.setProperty('--footer-bar-h', fVal);
-        document.documentElement.style.setProperty('--footer-bar-h', fVal);
+        applySyncedShellMetrics();
       });
     };
 
-    syncBarHeight();
-    const settleTimer = window.setTimeout(syncBarHeight, 160);
+    applySyncedShellMetrics();
+    const settleTimer = window.setTimeout(applySyncedShellMetrics, 160);
     const ro =
       typeof ResizeObserver !== 'undefined'
-        ? new ResizeObserver(() => syncBarHeight())
+        ? new ResizeObserver(() => scheduleSync())
         : null;
     if (headerEl) ro?.observe(headerEl);
     if (footerEl) ro?.observe(footerEl);
@@ -540,13 +546,13 @@ export default function App() {
     if (homeTarget) ro?.observe(homeTarget);
     const mainViewport = document.getElementById('global-content-viewport');
     if (mainViewport) ro?.observe(mainViewport);
-    window.addEventListener('resize', syncBarHeight, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
 
     return () => {
       if (rafId !== null) cancelAnimationFrame(rafId);
       window.clearTimeout(settleTimer);
       ro?.disconnect();
-      window.removeEventListener('resize', syncBarHeight);
+      window.removeEventListener('resize', scheduleSync);
     };
   }, [currentTabIndex, cardStyle, isDark]);
 

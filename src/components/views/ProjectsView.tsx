@@ -19,6 +19,8 @@ import { getDefaultBannerVideoConfig } from '@/data/driveBannerDefaults';
 import { CompactBannerMenu } from '@/components/ui/CompactBannerMenu';
 import { SpringDropdownMenu, SpringTick } from '@/components/ui/SpringDropdown';
 import { ViewState } from '@/components/common/ViewState';
+import { useLanguage } from '@/context/LanguageContext';
+import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 
 let projectsUxStyleInjected = false;
 
@@ -478,6 +480,8 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
   onReturnToOrigin,
 }) => {
   const { isDark: themeIsDark } = useTheme();
+  const { language } = useLanguage();
+  const projectsIntro = usePageIntroState(Boolean(requestedProject));
   const projectsBannerVideo = getDefaultBannerVideoConfig('projects');
   const isDark = themeIsDark;
   const isLight = !isDark;
@@ -842,11 +846,22 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
           data-element-parent="projects-cards-track"
           className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start p-[var(--space-main-padding,20px)] gap-0 rounded-[var(--radius-global,var(--radius-main,14px))] overflow-hidden font-play select-none text-left text-[var(--text-primary)] box-border"
         >
+          {projectsIntro.showIntroOverlay && !requestedProject && (
+            <PageOpeningIntro
+              variant="projects"
+              isVi={language !== 'en'}
+              onRevealStart={projectsIntro.onRevealStart}
+              onComplete={projectsIntro.onComplete}
+            />
+          )}
           <div
             id="projects-main-scroll-viewport"
             className={cn(
-              'main-card-scroll-viewport w-full max-w-full min-w-0 h-full flex-1 min-h-0 flex flex-col items-stretch justify-start gap-[var(--space-card-gap,16px)] overflow-x-hidden no-scrollbar box-border',
-              selectedGroup || selectedArticle ? 'overflow-hidden' : 'overflow-y-auto'
+              'main-card-scroll-viewport w-full max-w-full min-w-0 h-full flex-1 min-h-0 flex flex-col items-stretch justify-start gap-[var(--space-card-gap,16px)] overflow-x-hidden no-scrollbar box-border transition-all duration-500',
+              selectedGroup || selectedArticle ? 'overflow-hidden' : 'overflow-y-auto',
+              projectsIntro.introState === 'active' && !requestedProject
+                ? 'opacity-0 scale-[0.97] pointer-events-none'
+                : 'opacity-100 scale-100'
             )}
           >
           <div

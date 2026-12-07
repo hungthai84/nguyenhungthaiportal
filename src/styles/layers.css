@@ -14,14 +14,12 @@ html body #global-content-viewport {
 
 html body :is(
   .u420-unified-surface,
-  #app-header,
   #app-footer,
   #mobile-menu-trigger-btn,
   #mobile-floating-page-nav > div,
   [data-shell-surface="header"],
   [data-shell-surface="main"],
   [data-shell-surface="footer"],
-  .page-main-card,
   [data-main-card="true"],
   #home-main-card,
   [id^="home-main-card-"],
@@ -32,7 +30,7 @@ html body :is(
   #experience-main-card,
   #contact-main-card,
   [id^="letter-card-"]
-):not(#pdf-page-container) {
+):not(#pdf-page-container):not(#app-header):not(#education-main-card) {
   --shell-surface-bg: var(--surface-primary-bg, var(--glass-background, var(--bg-main)));
   --shell-surface-border: var(--surface-primary-border, var(--glass-border, var(--border-color)));
   --shell-surface-shadow: var(--layer-l1-shadow, var(--surface-primary-shadow, var(--elevation-primary-surface, var(--glass-shadow))));
@@ -51,7 +49,6 @@ html body :is(
   #mobile-menu-trigger-btn,
   #mobile-floating-page-nav > div,
   [data-shell-surface="main"],
-  .page-main-card,
   [data-main-card="true"],
   #home-main-card,
   [id^="home-main-card-"],
@@ -62,20 +59,18 @@ html body :is(
   #experience-main-card,
   #contact-main-card,
   [id^="letter-card-"]
-):not(#pdf-page-container):not(#app-header):not(#app-footer):not([data-shell-surface="header"]):not([data-shell-surface="footer"]) {
+):not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card):not([data-shell-surface="header"]):not([data-shell-surface="footer"]) {
   border-radius: var(--unified-surface-radius, var(--radius-primary-surface, var(--radius-main, 14px))) !important;
 }
 
 html body :is(
   .u420-unified-surface,
-  #app-header,
   #app-footer,
   #mobile-menu-trigger-btn,
   #mobile-floating-page-nav > div,
   [data-shell-surface="header"],
   [data-shell-surface="main"],
   [data-shell-surface="footer"],
-  .page-main-card,
   [data-main-card="true"],
   #home-main-card,
   [id^="home-main-card-"],
@@ -86,7 +81,7 @@ html body :is(
   #experience-main-card,
   #contact-main-card,
   [id^="letter-card-"]
-):not(#pdf-page-container):is(:hover, :focus-within) {
+):not(#pdf-page-container):not(#app-header):not(#education-main-card):is(:hover, :focus-within) {
   box-shadow: var(--unified-surface-hover-shadow, var(--unified-surface-shadow, var(--shell-surface-shadow))) !important;
   transform: none !important;
 }

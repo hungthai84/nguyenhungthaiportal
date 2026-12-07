@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback, useMemo, memo } from 'react';
+import React, { useState, useRef, useEffect, useLayoutEffect, useCallback, useMemo, memo } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Sparkles,
@@ -33,14 +33,26 @@ import {
   Volume1,
   Copy,
 } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/hooks/useTheme';
+import { useLanguage } from '@/context/LanguageContext';
+import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 import { BentoCard } from '@/components/ui/BentoCard';
+import { WebIcon } from '@/components/ui/WebIcon';
+import { SoundEngine } from '@/components/ui/SoundEngine';
+import { evaluateOverallLayoutTypography } from '@/config/typographyScale';
 import {
   enforceBgVideoAttributes,
   ensureBgVideoPlaying,
   restartBgVideoLoop,
 } from '@/utils/videoPlayback';
+
+const ABOUT_CARD_GAP_PX = 10;
+const ABOUT_SLIDES = [
+  { idx: 0, label: 'Giới thiệu 1' },
+  { idx: 1, label: 'Giới thiệu 2' },
+] as const;
 
 // ============================================================================
 // 1. DỮ LIỆU GỐC (GIỮ NGUYÊN 100% DATA CỦA CHUYÊN GIA NGUYỄN HÙNG THÁI)
@@ -111,6 +123,222 @@ interface ToastMessage {
 
 const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {}) => {
   const { isDark } = useTheme();
+  const { language } = useLanguage();
+  const aboutIntro = usePageIntroState();
+  const shouldReduceMotion = useReducedMotion();
+
+  const [activeCardIndex, setActiveCardIndex] = useState<number>(0);
+  const [isTrackSliding, setIsTrackSliding] = useState<boolean>(false);
+  const [carouselMetrics, setCarouselMetrics] = useState<{
+    containerWidth: number;
+    cardWidth: number;
+    alignLeftOffset: number;
+  }>(() => {
+    const vw =
+      typeof window !== 'undefined'
+        ? document.documentElement.clientWidth || window.innerWidth || 1280
+        : 1280;
+    const fallbackCardW =
+      vw < 640
+        ? Math.max(260, vw - 16)
+        : vw < 768
+          ? Math.min(1200, Math.max(260, vw - 32))
+          : Math.min(1200, Math.max(260, vw - 116));
+    const resolvedCardW = Math.min(vw, fallbackCardW);
+    return {
+      containerWidth: vw,
+      cardWidth: resolvedCardW,
+      alignLeftOffset: Math.max(0, Math.round((vw - resolvedCardW) / 2)),
+    };
+  });
+  const activeCardIndexRef = useRef<number>(0);
+  const aboutContainerRef = useRef<HTMLDivElement>(null);
+  const rafLayoutRef = useRef<number | null>(null);
+  const slideTimerRef = useRef<number | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    activeCardIndexRef.current = activeCardIndex;
+  }, [activeCardIndex]);
+
+  useEffect(() => {
+    return () => {
+      if (rafLayoutRef.current) window.cancelAnimationFrame(rafLayoutRef.current);
+      if (slideTimerRef.current) window.clearTimeout(slideTimerRef.current);
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    const container = aboutContainerRef.current;
+    if (!container) return;
+
+    const measureCarousel = () => {
+      const docW = document.documentElement.clientWidth || window.innerWidth || 1200;
+      const containerW = Math.max(260, Math.round(container.clientWidth || docW));
+      const rawTargetW = getComputedStyle(document.documentElement)
+        .getPropertyValue('--main-card-target-w')
+        .trim();
+      const parsedTargetW = Number.parseFloat(rawTargetW);
+      const targetMaxW = Number.isFinite(parsedTargetW) && parsedTargetW > 300 ? parsedTargetW : 1200;
+      const fallbackW =
+        docW < 640
+          ? Math.max(260, containerW - 16)
+          : docW < 768
+            ? Math.min(targetMaxW, Math.max(260, containerW - 32))
+            : Math.min(targetMaxW, Math.max(260, containerW - 116));
+
+      const headerEl = document.getElementById('app-header');
+      const footerEl = document.getElementById('app-footer');
+      const headerWidth = headerEl ? Math.round(headerEl.getBoundingClientRect().width) : 0;
+      const footerWidth = footerEl ? Math.round(footerEl.getBoundingClientRect().width) : 0;
+      const anchorWidth = headerWidth > 240 ? headerWidth : footerWidth > 240 ? footerWidth : 0;
+      const resolvedCardW = Math.max(
+        240,
+        Math.min(containerW, anchorWidth > 240 ? anchorWidth : fallbackW)
+      );
+      const alignLeftOffset = Math.max(0, Math.round((containerW - resolvedCardW) / 2));
+
+      setCarouselMetrics((prev) =>
+        prev.containerWidth === containerW &&
+        prev.cardWidth === resolvedCardW &&
+        prev.alignLeftOffset === alignLeftOffset
+          ? prev
+          : { containerWidth: containerW, cardWidth: resolvedCardW, alignLeftOffset }
+      );
+    };
+
+    let rafId: number | null = null;
+    const scheduleMeasure = () => {
+      measureCarousel();
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(measureCarousel);
+    };
+
+    measureCarousel();
+    rafId = window.requestAnimationFrame(measureCarousel);
+    const settleTimer = window.setTimeout(measureCarousel, 260);
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(scheduleMeasure);
+      ro.observe(container);
+      const viewportEl = document.getElementById('global-content-viewport');
+      const headerEl = document.getElementById('app-header');
+      const footerEl = document.getElementById('app-footer');
+      if (viewportEl) ro.observe(viewportEl);
+      if (headerEl) ro.observe(headerEl);
+      if (footerEl) ro.observe(footerEl);
+    }
+    window.addEventListener('resize', scheduleMeasure, { passive: true });
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.clearTimeout(settleTimer);
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', scheduleMeasure);
+    };
+  }, []);
+
+  const rightPeekSpacePx = Math.max(
+    0,
+    carouselMetrics.containerWidth - (carouselMetrics.alignLeftOffset + carouselMetrics.cardWidth)
+  );
+  const canShowSidePeek =
+    carouselMetrics.alignLeftOffset - ABOUT_CARD_GAP_PX >= 24 &&
+    rightPeekSpacePx - ABOUT_CARD_GAP_PX >= 24;
+
+  const aboutMainCardStyle: React.CSSProperties = useMemo(
+    () => ({
+      width: 'var(--about-card-w)',
+      minWidth: 'var(--about-card-w)',
+      maxWidth: 'var(--about-card-w)',
+      flex: '0 0 var(--about-card-w)',
+      height: '100%',
+      minHeight: '0px',
+      maxHeight: '100%',
+      margin: '0px',
+      borderRadius: 'var(--radius-global, var(--radius-main, 14px))',
+      boxSizing: 'border-box',
+    }),
+    []
+  );
+
+  const scrollToAboutCard = useCallback((targetIdx: number) => {
+    const count = ABOUT_SLIDES.length;
+    const clamped = Math.max(0, Math.min(count - 1, targetIdx));
+    if (clamped !== activeCardIndexRef.current) {
+      setIsTrackSliding(true);
+      if (slideTimerRef.current) window.clearTimeout(slideTimerRef.current);
+      slideTimerRef.current = window.setTimeout(() => {
+        setIsTrackSliding(false);
+      }, 420);
+    }
+    activeCardIndexRef.current = clamped;
+    setActiveCardIndex(clamped);
+
+    if (rafLayoutRef.current) window.cancelAnimationFrame(rafLayoutRef.current);
+    rafLayoutRef.current = window.requestAnimationFrame(() => {
+      evaluateOverallLayoutTypography(document.getElementById('global-content-viewport'));
+    });
+  }, []);
+
+  const handlePrevAboutCard = useCallback(() => {
+    if (activeCardIndexRef.current <= 0) return;
+    SoundEngine.playTap();
+    scrollToAboutCard(activeCardIndexRef.current - 1);
+  }, [scrollToAboutCard]);
+
+  const handleNextAboutCard = useCallback(() => {
+    if (activeCardIndexRef.current >= ABOUT_SLIDES.length - 1) return;
+    SoundEngine.playTap();
+    scrollToAboutCard(activeCardIndexRef.current + 1);
+  }, [scrollToAboutCard]);
+
+  const handleTouchStart = useCallback((e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  }, []);
+
+  const handleTouchEnd = useCallback(
+    (e: React.TouchEvent<HTMLDivElement>) => {
+      const start = touchStartRef.current;
+      touchStartRef.current = null;
+      if (!start) return;
+      const touch = e.changedTouches[0];
+      if (!touch) return;
+      const dx = touch.clientX - start.x;
+      const dy = touch.clientY - start.y;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        if (dx < 0 && activeCardIndexRef.current < ABOUT_SLIDES.length - 1) {
+          SoundEngine.playTap();
+          scrollToAboutCard(activeCardIndexRef.current + 1);
+        } else if (dx > 0 && activeCardIndexRef.current > 0) {
+          SoundEngine.playTap();
+          scrollToAboutCard(activeCardIndexRef.current - 1);
+        }
+      }
+    },
+    [scrollToAboutCard]
+  );
+
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent('app:slide-changed', {
+        detail: { tabIndex: 2, slide: activeCardIndex },
+      })
+    );
+  }, [activeCardIndex]);
+
+  useEffect(() => {
+    const handleExternalSlide = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (detail && (detail.tabIndex === undefined || detail.tabIndex === 2) && typeof detail.slide === 'number') {
+        const target = Math.max(0, Math.min(ABOUT_SLIDES.length - 1, detail.slide));
+        scrollToAboutCard(target);
+      }
+    };
+    window.addEventListener('app:set-slide', handleExternalSlide);
+    return () => window.removeEventListener('app:set-slide', handleExternalSlide);
+  }, [scrollToAboutCard]);
 
   // Hệ thống thông báo Toast
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -340,15 +568,24 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
       if (e.key === 'Escape') {
         if (focusedBentoCard) setFocusedBentoCard(null);
         else if (isPlayingIntro) handleCancelIntro();
-      } else if (e.key.toLowerCase() === 'm' && !focusedBentoCard) {
-        const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
-        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        return;
+      }
+      if (focusedBentoCard) return;
+      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.key.toLowerCase() === 'm') {
         setActiveHeroMedia((prev) => (prev === 'video' ? 'map' : 'video'));
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        handlePrevAboutCard();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        handleNextAboutCard();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [focusedBentoCard, isPlayingIntro, handleCancelIntro]);
+  }, [focusedBentoCard, isPlayingIntro, handleCancelIntro, handlePrevAboutCard, handleNextAboutCard]);
 
   useEffect(() => {
     return () => {
@@ -577,125 +814,176 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
 
   return (
     <div
-      id="about-page-container"
-      data-element-name="Trang giới thiệu"
+      id="about-page-shell"
+      data-element-name="Khung ngoài Trang giới thiệu"
       data-element-type="container"
       data-element-page="about"
-      data-element-parent="global-content-viewport"
-      data-theme-mode={isDark ? 'dark' : 'light'}
-      data-no-wheel-horizontal="true"
-      className="main-card relative w-full max-w-full min-w-0 h-full mx-0 flex-1 flex flex-row items-stretch justify-start p-0 gap-[15px] overflow-visible no-scrollbar font-play text-left rounded-[var(--radius-global,var(--radius-main,14px))] text-[var(--text-primary)] box-border"
+      className="relative w-full max-w-full min-w-0 h-full flex-1 flex flex-col items-center justify-start min-h-0 overflow-hidden bg-transparent"
     >
-      {/* Toàn bộ hệ thống CSS tĩnh (Đã xóa toàn bộ hiệu ứng động) */}
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap');
-
-        #about-page-container .bento-app-root {
-          font-family: 'Play', sans-serif;
-        }
-
-        #about-page-container .bento-card {
-          border-radius: 14px;
-          padding: 16px;
-          position: relative;
-          overflow: hidden;
-          transition: none !important;
-          transform: none !important;
-        }
-
-        #about-page-container .bento-card:hover {
-          transform: none !important;
-        }
-
-        #about-page-container .gradient-text {
-          background-clip: text;
-          -webkit-background-clip: text;
-          color: transparent;
-        }
-
-        #about-page-container .bento-border {
-          border: 1px solid var(--border-card, rgba(255, 255, 255, 0.12));
-        }
-
-        /* Chuẩn hóa đồng nhất 100% kích thước, độ đậm và giãn cách chữ cho tiêu đề Card & Sub-card */
-        #about-page-container .bento-unified-title {
-          font-family: 'Play', sans-serif;
-          font-size: 16px !important;
-          line-height: 1.3 !important;
-          font-weight: 700 !important;
-          letter-spacing: 0em !important;
-        }
-
-        #about-page-container .about-chip-label {
-          font-size: 0.6875rem;
-          line-height: 1.25;
-        }
-
-        #about-page-container .about-chip-value {
-          font-size: 0.8125rem;
-          line-height: 1.35;
-        }
-
-        #about-page-container .about-stat-caption {
-          font-size: 0.625rem;
-          line-height: 1.2;
-        }
-
-        #about-page-container .about-lead-paragraph {
-          font-size: 0.9375rem;
-          line-height: 1.625;
-        }
-      `}</style>
-
-      {typeof document !== 'undefined' ? createPortal(toastOverlay, document.body) : toastOverlay}
-
       <div
-        id="about-cards-track"
-        data-element-name="Track căn giữa Giới thiệu"
+        ref={aboutContainerRef}
+        id="about-page-container"
+        data-element-name="Trang giới thiệu"
         data-element-type="container"
         data-element-page="about"
-        data-element-parent="about-page-container"
-        className="page-cards-track"
+        data-element-parent="global-content-viewport"
+        data-theme-mode={isDark ? 'dark' : 'light'}
+        data-no-wheel-horizontal="true"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="main-card relative w-full max-w-full min-w-0 h-full mx-0 flex-1 flex flex-row items-stretch justify-center p-0 font-play text-left text-[var(--text-primary)] rounded-none overflow-x-clip overflow-y-visible no-scrollbar box-border"
       >
+        {/* Toàn bộ hệ thống CSS tĩnh (Đã xóa toàn bộ hiệu ứng động) */}
+        <style>{`
+          @import url('https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap');
+
+          #about-page-container .bento-app-root {
+            font-family: 'Play', sans-serif;
+          }
+
+          #about-page-container .bento-card {
+            border-radius: 14px;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: none !important;
+            transform: none !important;
+          }
+
+          #about-page-container .bento-card:hover {
+            transform: none !important;
+          }
+
+          #about-page-container .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+          }
+
+          #about-page-container .bento-border {
+            border: 1px solid var(--border-card, rgba(255, 255, 255, 0.12));
+          }
+
+          /* Chuẩn hóa đồng nhất 100% kích thước, độ đậm và giãn cách chữ cho tiêu đề Card & Sub-card */
+          #about-page-container .bento-unified-title {
+            font-family: 'Play', sans-serif;
+            font-size: 16px !important;
+            line-height: 1.3 !important;
+            font-weight: 700 !important;
+            letter-spacing: 0em !important;
+          }
+
+          #about-page-container .about-chip-label {
+            font-size: 0.6875rem;
+            line-height: 1.25;
+          }
+
+          #about-page-container .about-chip-value {
+            font-size: 0.8125rem;
+            line-height: 1.35;
+          }
+
+          #about-page-container .about-stat-caption {
+            font-size: 0.625rem;
+            line-height: 1.2;
+          }
+
+          #about-page-container .about-lead-paragraph {
+            font-size: 0.9375rem;
+            line-height: 1.625;
+          }
+        `}</style>
+
+        {typeof document !== 'undefined' ? createPortal(toastOverlay, document.body) : toastOverlay}
+
         <div
-          id="about-main-card"
-          data-main-card="true"
-          data-shell-surface="main"
-          data-floating-surface="main"
-          data-card-level="1"
-          data-card-type="hero"
-          data-card-surface="glass"
-          data-card-elevation="floating"
-          data-card-interaction="static"
-          data-element-name="Thẻ chính Trang giới thiệu"
-          data-element-type="card"
+          id="about-cards-track"
+          data-element-name="Track Giới thiệu Hàng Ngang"
+          data-element-type="container"
           data-element-page="about"
-          data-element-parent="about-cards-track"
-          className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start p-[var(--main-card-padding,20px)] gap-0 rounded-[var(--radius-global,var(--radius-main,14px))] overflow-hidden box-border"
-          style={{
-            padding: 'var(--main-card-padding, 20px)',
-            gap: '0px',
-            borderRadius: 'var(--radius-global, var(--radius-main, 14px))',
-          }}
+          data-element-parent="about-page-container"
+          style={
+            {
+              display: 'flex',
+              flexDirection: 'row',
+              flexWrap: 'nowrap',
+              alignItems: 'stretch',
+              justifyContent: 'flex-start',
+              gap: `${ABOUT_CARD_GAP_PX}px`,
+              width: 'var(--about-card-w)',
+              minWidth: 'var(--about-card-w)',
+              maxWidth: 'var(--about-card-w)',
+              flex: '0 0 auto',
+              marginLeft: 'auto',
+              marginRight: 'auto',
+              overflow: 'visible',
+              height: '100%',
+              transform:
+                activeCardIndex === 0
+                  ? 'translate3d(0px, 0, 0)'
+                  : `translate3d(calc(-1 * (var(--about-card-w) + ${ABOUT_CARD_GAP_PX}px)), 0, 0)`,
+              transition:
+                !shouldReduceMotion && isTrackSliding
+                  ? 'transform 380ms cubic-bezier(0.22, 1, 0.36, 1)'
+                  : 'none',
+              willChange: isTrackSliding ? 'transform' : 'auto',
+              boxSizing: 'border-box',
+            } as React.CSSProperties
+          }
+          className="page-cards-track flex flex-row flex-nowrap items-stretch gap-[10px] mx-auto h-full overflow-visible box-border"
         >
+          {/* ===================================================================== */}
+          {/* CARD CHÍNH 1: VIDEO / BẢN ĐỒ + THÔNG TIN CHI TIẾT                     */}
+          {/* ===================================================================== */}
           <div
-            id="about-main-scroll-viewport"
-            data-no-wheel-horizontal="true"
-            className="main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col items-stretch justify-start gap-[14px] overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y no-scrollbar box-border"
+            id="about-intro-card-1"
+            data-main-card="true"
+            data-shell-surface="main"
+            data-floating-surface="main"
+            data-card-level="1"
+            data-card-type="hero"
+            data-card-surface="glass"
+            data-card-elevation="floating"
+            data-card-interaction="static"
+            data-active-slide={activeCardIndex === 0 ? 'true' : 'false'}
+            data-element-name="Thẻ chính Giới thiệu 1"
+            data-element-type="card"
+            data-element-page="about"
+            data-element-parent="about-cards-track"
+            onClickCapture={(e) => {
+              if (activeCardIndex !== 0) {
+                e.preventDefault();
+                e.stopPropagation();
+                SoundEngine.playTap();
+                scrollToAboutCard(0);
+              }
+            }}
+            title={activeCardIndex !== 0 ? 'Nhấn để quay lại Thẻ chính Giới thiệu 1' : undefined}
+            style={aboutMainCardStyle}
+            className={cn(
+              'floating-glass-surface floating-surface--main bento-app-root relative z-10 shrink-0 flex flex-col justify-start overflow-x-hidden no-scrollbar font-play text-left text-[var(--text-primary)] antialiased selection:bg-purple-500 selection:text-white transition-opacity duration-200',
+              aboutIntro.introState === 'active' ? 'overflow-hidden' : 'overflow-y-auto',
+              activeCardIndex === 0 ? 'opacity-100' : 'cursor-pointer opacity-70 hover:opacity-95'
+            )}
           >
-            {/* Khung chứa chính */}
+            {aboutIntro.showIntroOverlay && activeCardIndex === 0 && (
+              <PageOpeningIntro
+                variant="about"
+                isVi={language !== 'en'}
+                onRevealStart={aboutIntro.onRevealStart}
+                onComplete={aboutIntro.onComplete}
+              />
+            )}
             <div
-              id="about-main-content"
-              data-element-parent="about-main-card"
-              className="bento-app-root text-[var(--text-primary)] antialiased selection:bg-purple-500 selection:text-white w-full h-auto shrink-0 flex flex-col justify-start gap-[14px] min-w-0 box-border"
+              id="about-intro-grid-1"
+              className={cn(
+                'grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch w-full min-w-0 transition-all duration-500',
+                activeCardIndex !== 0 && 'pointer-events-none select-none',
+                aboutIntro.introState === 'active' && activeCardIndex === 0
+                  ? 'opacity-0 scale-[0.97] pointer-events-none'
+                  : 'opacity-100 scale-100'
+              )}
             >
-              {/* ===================================================================== */}
-              {/* LƯỚI BENTO GRID CHÍNH                                                 */}
-              {/* ===================================================================== */}
-              <div
-                id="about-bento-grid"
-                className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch w-full min-w-0"
-              >
                 {/* ------------------------------------------------------------------- */}
                 {/* THẺ 1: CARD VIDEO CHÂN DUNG / BẢN ĐỒ TƯƠNG TÁC                      */}
                 {/* ------------------------------------------------------------------- */}
@@ -1170,7 +1458,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                     )}
                   >
                     {detailInfoTab === 'personal' ? (
-                      <div className="about-info-grid grid grid-cols-1 sm:grid-cols-6 gap-2 w-full min-w-0">
+                      <div className="about-info-grid flex-1 content-evenly grid grid-cols-1 sm:grid-cols-6 gap-2.5 w-full min-w-0">
                         {personalItems.map((item) => {
                           const IconComp = item.icon;
                           return (
@@ -1239,7 +1527,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                         </div>
                       </div>
                     ) : (
-                      <div className="about-info-grid grid grid-cols-1 sm:grid-cols-6 gap-2 w-full min-w-0">
+                      <div className="about-info-grid flex-1 content-evenly grid grid-cols-1 sm:grid-cols-6 gap-2.5 w-full min-w-0">
                         {contactItems.map((item) => {
                           const IconComp = item.icon;
                           if (item.href) {
@@ -1301,6 +1589,57 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                   </div>
                 </BentoCard>
 
+                {/* ------------------------------------------------------------------- */}
+                {/* THẺ 2: CARD THÔNG TIN CHI TIẾT (BOX TABS: CÁ NHÂN & LIÊN HỆ)        */}
+                {/* ------------------------------------------------------------------- */}
+              </div>
+          </div>
+
+          {/* ===================================================================== */}
+          {/* CARD CHÍNH 2: GIỚI THIỆU BẢN THÂN + TRỤ CỘT + GIÁ TRỊ + TRIẾT LÝ      */}
+          {/* ===================================================================== */}
+          <div
+            id="about-intro-card-2"
+            data-main-card="true"
+            data-shell-surface="main"
+            data-floating-surface="main"
+            data-card-level="1"
+            data-card-type="hero"
+            data-card-surface="glass"
+            data-card-elevation="floating"
+            data-card-interaction="static"
+            data-active-slide={activeCardIndex === 1 ? 'true' : 'false'}
+            data-element-name="Thẻ chính Giới thiệu 2"
+            data-element-type="card"
+            data-element-page="about"
+            data-element-parent="about-cards-track"
+            onClickCapture={(e) => {
+              if (activeCardIndex !== 1) {
+                e.preventDefault();
+                e.stopPropagation();
+                SoundEngine.playTap();
+                scrollToAboutCard(1);
+              }
+            }}
+            title={activeCardIndex !== 1 ? 'Nhấn để mở Thẻ chính Giới thiệu 2' : undefined}
+            style={aboutMainCardStyle}
+            className={cn(
+              'floating-glass-surface floating-surface--main bento-app-root relative z-10 shrink-0 flex flex-col justify-start overflow-hidden font-play text-left text-[var(--text-primary)] antialiased selection:bg-purple-500 selection:text-white transition-opacity duration-200',
+              activeCardIndex === 1 ? 'opacity-100' : 'cursor-pointer opacity-70 hover:opacity-95'
+            )}
+          >
+            <div
+              id="about-intro-card-2-scroll-viewport"
+              data-no-wheel-horizontal="true"
+              className={cn(
+                'main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col items-stretch justify-start gap-[14px] overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y no-scrollbar box-border',
+                activeCardIndex !== 1 && 'pointer-events-none select-none'
+              )}
+            >
+              <div
+                id="about-intro-grid-2"
+                className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch w-full min-w-0"
+              >
                 {/* ------------------------------------------------------------------- */}
                 {/* THẺ 3: CARD GIỚI THIỆU BẢN THÂN CHUYÊN GIA                          */}
                 {/* ------------------------------------------------------------------- */}
@@ -2035,6 +2374,40 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
           </div>
         </div>
       </div>
+
+      {/* NÚT TRÒN ĐIỀU HƯỚNG TRÁI / PHẢI */}
+      {!canShowSidePeek && (
+        <div
+          aria-label="Điều hướng thẻ ngang Giới thiệu"
+          className="pointer-events-none absolute inset-0 z-30"
+          style={{ position: 'absolute', inset: 0 }}
+        >
+          {activeCardIndex > 0 && (
+            <button
+              type="button"
+              id="about-nav-left-btn"
+              onClick={handlePrevAboutCard}
+              aria-label="Thẻ trước"
+              title={`Thẻ trước (${activeCardIndex}/${ABOUT_SLIDES.length})`}
+              className="pointer-events-auto absolute top-1/2 -translate-y-1/2 left-2 w-10 h-10 rounded-full bg-[var(--bg-nav-arrow,var(--bg-card))] text-[var(--text-nav-arrow,var(--text-primary))] border border-[var(--border-nav-arrow,var(--border-subcard))] shadow-[var(--shadow-nav-arrow,0_6px_20px_rgba(15,23,42,0.22))] backdrop-blur-md flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95"
+            >
+              <WebIcon name="chevron-left" className="w-5 h-5" />
+            </button>
+          )}
+          {activeCardIndex < ABOUT_SLIDES.length - 1 && (
+            <button
+              type="button"
+              id="about-nav-right-btn"
+              onClick={handleNextAboutCard}
+              aria-label="Thẻ tiếp theo"
+              title={`Thẻ tiếp theo (${activeCardIndex + 2}/${ABOUT_SLIDES.length})`}
+              className="pointer-events-auto absolute top-1/2 -translate-y-1/2 right-2 w-10 h-10 rounded-full bg-[var(--bg-nav-arrow,var(--bg-card))] text-[var(--text-nav-arrow,var(--text-primary))] border border-[var(--border-nav-arrow,var(--border-subcard))] shadow-[var(--shadow-nav-arrow,0_6px_20px_rgba(15,23,42,0.22))] backdrop-blur-md flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95"
+            >
+              <WebIcon name="chevron-right" className="w-5 h-5" />
+            </button>
+          )}
+        </div>
+      )}
 
       {/* ===================================================================== */}
       {/* MODAL PHÓNG TO CHI TIẾT (HERO / 4 DẤU ẤN)                             */}

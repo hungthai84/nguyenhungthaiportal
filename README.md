@@ -25,12 +25,6 @@ Full-stack Vite + React + Express portfolio application with server-side Gemini 
    `npm start`
 
 > **Deployment note:** This application requires a Node.js runtime (`npm run build && npm start`) so Express `/api/*` routes (Gemini assistant/translation/TTS and media proxies) execute cleanly.
->
-> **Security ENV Configuration (`.env.example`):**
-> - `ALLOWED_ORIGINS=` — Empty by default (same-origin); set comma-separated exact HTTP/HTTPS origins only when frontend and backend run on separate origins.
-> - `TRUST_PROXY=false` — Safe default; set `1` (or specific IP/CIDR) only behind a verified reverse proxy.
-> - `VITE_ALLOWED_HOSTS=` — Development-only Vite host allowlist (never store secrets with `VITE_` prefix).
-> - `AI_DAILY_QUOTA_PER_IP=100` — Shared daily IP quota across `/api/tts`, `/api/assistant/translate`, `/api/translate-batch`, and `/api/assistant/chat` (resets at `00:00 Asia/Ho_Chi_Minh`).
 
 ## Verification Scripts
 

@@ -12,6 +12,7 @@ import { DualLayerVideoPlayer } from '@/components/ui/DualLayerVideoPlayer';
 import { getCardStyleConfig, normalizeCardStyle } from '@/config/ui/cardStyles';
 import { resolveTheme } from '@/config/ui/themeResolver';
 import { HomeCursorParallaxFloatingHero } from '@/components/views/home/HomeCursorParallaxFloatingHero';
+import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 
 export interface HomeViewProps {
   slideIndex?: number;
@@ -40,6 +41,7 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
   const isEn = language === 'en';
   const { isDark: themeIsDark, cardStyle } = useTheme();
   const prefersReducedMotion = useReducedMotion();
+  const homeIntro = usePageIntroState();
 
   const effectiveCardStyle = cardStyle || currentTheme;
   const resolvedHomeTheme = resolveTheme(effectiveCardStyle);
@@ -244,13 +246,25 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
           style={mainCardInlineStyle}
           className="page-main-card floating-glass-surface floating-surface--main home-screen-main-card relative shrink-0 flex flex-col justify-center items-center overflow-hidden select-none font-play box-border opacity-100"
         >
+          {homeIntro.showIntroOverlay && (
+            <PageOpeningIntro
+              variant="home"
+              isVi={!isEn}
+              onRevealStart={homeIntro.onRevealStart}
+              onComplete={homeIntro.onComplete}
+            />
+          )}
           <div
             id="home-hero-stage-1"
             data-element-name="Bố cục Trang chủ 2 cột ngang"
             data-element-type="container"
             data-element-page="home"
             data-element-parent="home-main-card-1"
-            className="relative flex-1 w-full min-w-0 min-h-0 flex flex-col justify-start md:justify-center overflow-y-auto md:overflow-hidden no-scrollbar rounded-[var(--radius-card,14px)] box-border text-left !p-0 bg-transparent border-0 shadow-none"
+            className={`relative flex-1 w-full min-w-0 min-h-0 flex flex-col justify-start md:justify-center overflow-y-auto md:overflow-hidden no-scrollbar rounded-[var(--radius-card,14px)] box-border text-left !p-0 bg-transparent border-0 shadow-none transition-all duration-500 ${
+              homeIntro.introState === 'active'
+                ? 'opacity-0 scale-[0.97] pointer-events-none'
+                : 'opacity-100 scale-100'
+            }`}
             style={{
               borderRadius: 'var(--radius-card, 14px)',
               background: 'transparent',

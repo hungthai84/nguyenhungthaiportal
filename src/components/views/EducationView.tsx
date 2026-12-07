@@ -342,24 +342,7 @@ export const EducationView: React.FC<EducationViewProps> = ({ currentTheme }) =>
         data-element-type="card"
         data-element-page="education"
         data-element-parent="education-cards-track"
-        className={cn(
-          'page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start gap-0 rounded-[var(--radius-global,var(--radius-main,14px))] overflow-hidden font-play text-left box-border',
-          isBookshelfMode ? 'pt-[10px] px-[12px] pb-[15px]' : 'p-[15px]'
-        )}
-        style={{
-          background: 'var(--surface-primary-bg, var(--glass-background, var(--bg-main, var(--bg-card))))',
-          border: 'var(--card-border-width, var(--glass-border-width, 0.555px)) solid var(--surface-primary-border, var(--glass-border, var(--border-color)))',
-          boxShadow: 'var(--shell-elev-main, var(--layer-l1-shadow, var(--elevation-primary-surface, var(--shell-surface-shadow, var(--glass-shadow)))))',
-          backdropFilter: 'var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%))))',
-          WebkitBackdropFilter: 'var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%))))',
-          borderRadius: 'var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))',
-          transition: 'var(--surface-primary-transition, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease)',
-          paddingTop: isBookshelfMode ? '10px' : '15px',
-          paddingLeft: isBookshelfMode ? '12px' : '15px',
-          paddingRight: isBookshelfMode ? '12px' : '15px',
-          paddingBottom: '15px',
-          gap: '0px',
-        }}
+        className="floating-glass-surface floating-surface--main relative mx-auto flex h-full min-h-0 max-h-full w-[var(--home-main-card-w,min(calc(100vw_-_32px),var(--main-card-target-w,1200px)))] max-w-full shrink-0 flex-col justify-start gap-3 overflow-hidden p-[14px] text-left font-play"
       >
       <div
         id="education-main-scroll-viewport"
@@ -433,7 +416,7 @@ export const EducationView: React.FC<EducationViewProps> = ({ currentTheme }) =>
               selectedBookIndex={safeActiveBookIdx}
               onSelectBookIndex={setActiveBookIdx}
               hideTopTimeline={true}
-              shelfWallFrame={shelfVideoFrame}
+              shelfWallFrame={undefined}
             />
           );
         })()}

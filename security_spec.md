@@ -22,10 +22,8 @@
    - All single-document operations validate path IDs via `isValidId(id)` (`^[a-zA-Z0-9_\-]+$`, max 128 chars).
 6. **Backend API Boundaries (`server.ts`, `src/server/security.ts` & `vite.config.ts`)**:
    - `GEMINI_API_KEY` stays strictly server-side (never prefixed with `VITE_`).
-   - `TRUST_PROXY` is parsed dynamically via `parseTrustProxySetting()` (safe default `false`; rejects invalid tokens; never uses `Boolean()` coercion) and sets Express `trust proxy` so `req.ip` and `x-forwarded-host` cannot be spoofed when proxy trust is disabled.
-   - `ALLOWED_ORIGINS` (default empty `""`) enforces normalized HTTP/HTTPS origins with exact port matching, rejects wildcards `*` and malformed hosts, separates Origin/CSRF validation from user authentication (missing Origin never implies auth), and pairs with `createCorsMiddleware()` (`OPTIONS` preflight, allowlisted `Access-Control-Allow-Origin`, `Vary: Origin`, `Access-Control-Allow-Credentials: true`).
-   - `AI_DAILY_QUOTA_PER_IP` (default `100`) enforces a single shared `RateLimitStore` daily IP counter across `/api/tts`, `/api/assistant/translate`, `/api/translate-batch`, and `/api/assistant/chat`, resetting at `00:00` `Asia/Ho_Chi_Minh`, guarded against double-counting, returning HTTP `429` before any Gemini call, and excluding `/api/media/*` & `/api/health`.
-   - `VITE_ALLOWED_HOSTS` (via shared `resolveViteAllowedHosts()`) protects the Vite dev server only (`localhost`, `127.0.0.1`, `::1`, `APP_URL`, `SHARED_APP_URL`, valid comma-separated hostnames, and `.run.app`/`.usercontent.goog` only when `DISABLE_HMR=true`), rejecting `*`, `true`, URLs, and malformed hosts.
+   - Express runs with `trust proxy = false` and enforces strict same-origin validation + `createCorsMiddleware()` on `/api/*` routes.
+   - AI endpoints (`/api/tts`, `/api/assistant/translate`, `/api/translate-batch`, `/api/assistant/chat`) are protected by `createRateLimiter()` and `ConcurrencyGate`.
    - Media proxies (`/api/media/webp`, `/api/media/drive-video/:fileId`, `/api/media/photos-video`) enforce HTTPS + DNS/IP SSRF protection on every redirect hop, allowlisted Drive/Photos hosts, bounded stream reads, and rasterization of SVG via `sharp` to prevent same-origin SVG XSS.
 
 ---

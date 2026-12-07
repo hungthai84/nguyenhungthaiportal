@@ -11,22 +11,16 @@ import {
   buildTriNhanSystemPrompt,
   findVerifiedFallbackAnswer,
 } from './src/data/triNhanKnowledgeBase.ts';
-import crypto from 'node:crypto';
 import {
   SECURITY_LIMITS,
   ConcurrencyGate,
   assertSafePublicHttpsUrl,
   createCorsMiddleware,
-  createDailyAiQuotaMiddleware,
-  createMemoryRateLimitStore,
   createRateLimiter,
   isAllowedDriveVideoHost,
   isAllowedExtractedStreamHost,
   isAllowedGooglePhotosPageHost,
   isAllowedRequestOrigin,
-  parseAiDailyQuotaLimit,
-  parseAllowedOrigins,
-  parseTrustProxySetting,
   sanitizeChatHistory,
   validateBatchTextsInput,
   withTimeout,
@@ -308,58 +302,13 @@ async function fetchWithSafeValidatedRedirects(
   throw new Error('Too many redirects');
 }
 
-const { origins: ALLOWED_ORIGINS, invalid: INVALID_ALLOWED_ORIGINS } = parseAllowedOrigins(
-  process.env.ALLOWED_ORIGINS
-);
-if (INVALID_ALLOWED_ORIGINS.length > 0) {
-  console.warn(
-    `[Security Config] Bỏ qua ALLOWED_ORIGINS không hợp lệ: ${INVALID_ALLOWED_ORIGINS.join(', ')}`
-  );
-}
-
-const TRUST_PROXY_CONFIG = parseTrustProxySetting(process.env.TRUST_PROXY);
-if (!TRUST_PROXY_CONFIG.valid && TRUST_PROXY_CONFIG.reason) {
-  console.warn(`[Security Config] ${TRUST_PROXY_CONFIG.reason} Đã tự động đặt TRUST_PROXY=false.`);
-}
-if (isProduction && TRUST_PROXY_CONFIG.value === true) {
-  console.warn(
-    '[Security Config] TRUST_PROXY=true không được khuyến nghị trên Production; hãy dùng số cấp proxy (ví dụ 1) hoặc danh sách IP/CIDR đáng tin cậy.'
-  );
-}
-
-const AI_DAILY_QUOTA_CONFIG = parseAiDailyQuotaLimit(
-  process.env.AI_DAILY_QUOTA_PER_IP,
-  SECURITY_LIMITS.AI_DAILY_QUOTA_DEFAULT
-);
-if (!AI_DAILY_QUOTA_CONFIG.valid && AI_DAILY_QUOTA_CONFIG.reason) {
-  console.warn(`[Security Config] ${AI_DAILY_QUOTA_CONFIG.reason}`);
-}
-
 const DRIVE_VIDEO_MAX_REDIRECTS = 4;
 const PHOTOS_HTML_MAX_BYTES = 2 * 1024 * 1024;
-
-function isValidOptionalBearerToken(req: express.Request): boolean {
-  const configuredToken = (process.env.API_ACCESS_TOKEN || '').trim();
-  if (!configuredToken) {
-    return true;
-  }
-  const authHeader = req.headers.authorization;
-  if (typeof authHeader !== 'string' || !authHeader.startsWith('Bearer ')) {
-    return false;
-  }
-  const presented = authHeader.slice(7).trim();
-  if (!presented) {
-    return false;
-  }
-  const expectedDigest = crypto.createHash('sha256').update(configuredToken).digest();
-  const actualDigest = crypto.createHash('sha256').update(presented).digest();
-  return crypto.timingSafeEqual(expectedDigest, actualDigest);
-}
 
 async function startServer() {
   const app = express();
   app.disable('x-powered-by');
-  app.set('trust proxy', TRUST_PROXY_CONFIG.value);
+  app.set('trust proxy', false);
   app.use(express.json({ limit: '256kb' }));
 
   app.use((_req, res, next) => {
@@ -372,23 +321,19 @@ async function startServer() {
   app.use(
     '/api',
     createCorsMiddleware({
-      allowedOrigins: ALLOWED_ORIGINS,
-      trustProxy: TRUST_PROXY_CONFIG.isTrusted,
+      allowedOrigins: [],
+      trustProxy: false,
       isProduction,
     })
   );
 
   const requireAllowedOrigin: express.RequestHandler = (req, res, next) => {
     if (
-      !isAllowedRequestOrigin(req, ALLOWED_ORIGINS, isProduction, {
-        trustProxy: TRUST_PROXY_CONFIG.isTrusted,
+      !isAllowedRequestOrigin(req, [], isProduction, {
+        trustProxy: false,
       })
     ) {
       res.status(403).json({ error: 'Origin không được phép truy cập API.' });
-      return;
-    }
-    if (!isValidOptionalBearerToken(req)) {
-      res.status(401).json({ error: 'Yêu cầu xác thực Bearer token hợp lệ để truy cập API AI.' });
       return;
     }
     next();
@@ -414,13 +359,6 @@ async function startServer() {
     bucket: 'ai',
     windowMs: SECURITY_LIMITS.AI_RATE_WINDOW_MS,
     maxRequests: SECURITY_LIMITS.AI_RATE_MAX_REQUESTS,
-  });
-
-  const aiDailyQuotaStore = createMemoryRateLimitStore();
-  const aiDailyQuota = createDailyAiQuotaMiddleware({
-    bucket: 'ai-daily',
-    maxDailyRequests: AI_DAILY_QUOTA_CONFIG.limit,
-    store: aiDailyQuotaStore,
   });
 
   app.use('/api/media', mediaRateLimit);
@@ -705,7 +643,7 @@ async function startServer() {
   });
 
   // Gemini TTS endpoint using male Puck voice (Southern Vietnamese & English)
-  app.post('/api/tts', requireAllowedOrigin, aiRateLimit, aiDailyQuota, async (req, res) => {
+  app.post('/api/tts', requireAllowedOrigin, aiRateLimit, async (req, res) => {
     try {
       const rawText = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
       const lang = req.body?.lang === 'en' ? 'en' : 'vi';
@@ -826,7 +764,7 @@ async function startServer() {
   });
 
   // Bilingual translation helper grounded strictly on existing Vietnamese CV data
-  app.post('/api/assistant/translate', requireAllowedOrigin, aiRateLimit, aiDailyQuota, async (req, res) => {
+  app.post('/api/assistant/translate', requireAllowedOrigin, aiRateLimit, async (req, res) => {
     const rawText = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
     const targetLang: 'vi' | 'en' = req.body?.targetLang === 'en' ? 'en' : 'vi';
 
@@ -921,7 +859,7 @@ async function startServer() {
   });
 
   // Batch translation endpoint for instant whole-website switching (VI <-> EN)
-  app.post('/api/translate-batch', requireAllowedOrigin, aiRateLimit, aiDailyQuota, async (req, res) => {
+  app.post('/api/translate-batch', requireAllowedOrigin, aiRateLimit, async (req, res) => {
     const validatedBatch = validateBatchTextsInput(req.body?.texts);
     if (!validatedBatch.ok) {
       res.status(400).json({ error: validatedBatch.error });
@@ -1052,7 +990,7 @@ async function startServer() {
   });
 
   // Tri Nhan AI Assistant Chat endpoint (multi-turn Gemini grounded on Mr. Nguyen Hung Thai's portfolio & 47 Q&A)
-  app.post('/api/assistant/chat', requireAllowedOrigin, aiRateLimit, aiDailyQuota, async (req, res) => {
+  app.post('/api/assistant/chat', requireAllowedOrigin, aiRateLimit, async (req, res) => {
     const rawMessage = typeof req.body?.message === 'string' ? req.body.message.trim() : '';
     const language: 'vi' | 'en' = req.body?.language === 'en' ? 'en' : 'vi';
     const rawHistory = req.body?.history;

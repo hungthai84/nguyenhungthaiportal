@@ -7,8 +7,7 @@
 /* 1. CONTAINER DEFINITIONS (@container main-card)                           */
 /* Explicit inline-size comes from --about-card-w / --shared-frame-w         */
 /* ------------------------------------------------------------------------- */
-.page-main-card,
-[data-main-card="true"]:not(#pdf-page-container),
+[data-main-card="true"]:not(#pdf-page-container):not(#education-main-card),
 #about-intro-card-2 {
   container-type: inline-size;
   container-name: main-card;
@@ -40,9 +39,9 @@ html #about-intro-grid-1 {
   display: grid !important;
   grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr) !important;
   width: 100% !important;
-  flex: 0 0 auto !important;
+  flex: 1 0 auto !important;
   height: auto !important;
-  min-height: clamp(275px, 41vh, 400px) !important;
+  min-height: 100% !important;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
   padding: 0 !important;
@@ -91,8 +90,7 @@ html #about-personal-info-grid {
 /* Detail View Occupancy & Experience Chromatic Folds Full Fill: lấp đầy 100% thẻ chính */
 html #experience-main-card,
 html #experience-main-card[data-detail-open="true"],
-html .page-main-card[data-detail-open="true"]:not([data-detail-overlay="true"]),
-html [data-main-card="true"][data-detail-open="true"]:not([data-detail-overlay="true"]) {
+html [data-main-card="true"][data-detail-open="true"]:not([data-detail-overlay="true"]):not(#education-main-card) {
   position: relative !important;
   padding: 0 !important;
   padding-top: 0 !important;
@@ -105,8 +103,7 @@ html [data-main-card="true"][data-detail-open="true"]:not([data-detail-overlay="
   overflow: hidden !important;
 }
 
-html .page-main-card[data-detail-open="true"][data-detail-overlay="true"],
-html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"] {
+html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"]:not(#education-main-card) {
   position: relative !important;
   overflow: hidden !important;
 }
@@ -305,7 +302,6 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 /* 2. STANDARD 100% TYPOGRAPHY & SPACING TOKENS INSIDE MAIN CARDS            */
 /* Fixed 1:1 default scale — no dynamic cqi/vw shrink or zoom                */
 /* ------------------------------------------------------------------------- */
-.page-main-card > *,
 [data-main-card="true"]:not(#pdf-page-container) > *,
 #about-intro-card-1 > *,
 #about-intro-card-2 > * {
@@ -316,10 +312,10 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   --layout-col-factor: 1;
 }
 
-.page-main-card [data-subcard="true"],
-.page-main-card .sub-card,
-.page-main-card .exp-detail-subcard,
-.page-main-card .skill-swot-subcard {
+[data-main-card="true"] [data-subcard="true"],
+[data-main-card="true"] .sub-card,
+[data-main-card="true"] .exp-detail-subcard,
+[data-main-card="true"] .skill-swot-subcard {
   --layout-typo-factor: 1;
   --layout-col-factor: 1;
 }
@@ -416,19 +412,19 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 }
 
 /* Fluid inner card & subcard padding */
-.page-main-card [data-section-card="true"]:not(.page-main-card):not([data-main-card="true"]):not([data-media-card="video"]):not(#about-hero-video-container):not(#bento-letter-video):not(#experience-hero-video-card):not(#experience-video-card-2026):not(#interview-questions-card):not([id^="home-main-content-"]):not(#experience-timeline-board):not(#experience-job-detail-card):not(#horoscope-card-profile):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#horoscope-destiny-card):not(#horoscope-pillars-container):not(#horoscope-slide-3):not(#horoscope-lookup-card):not(.education-course-card):not([id^="education-card-"]):not(.project-card):not([id^="project-card-"]),
-.page-main-card .bento-view-card,
-.page-main-card .exp-bento-surface-card,
-.page-main-card .partner-card,
-.page-main-card .motto-card,
-.page-main-card #interview-answers-card {
+[data-main-card="true"] [data-section-card="true"]:not([data-main-card="true"]):not([data-media-card="video"]):not(#about-hero-video-container):not(#bento-letter-video):not(#experience-hero-video-card):not(#experience-video-card-2026):not(#interview-questions-card):not([id^="home-main-content-"]):not(#experience-timeline-board):not(#experience-job-detail-card):not(#horoscope-card-profile):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#horoscope-destiny-card):not(#horoscope-pillars-container):not(#horoscope-slide-3):not(#horoscope-lookup-card):not(.education-course-card):not([id^="education-card-"]):not(.project-card):not([id^="project-card-"]),
+[data-main-card="true"] .bento-view-card,
+[data-main-card="true"] .exp-bento-surface-card,
+[data-main-card="true"] .partner-card,
+[data-main-card="true"] .motto-card,
+[data-main-card="true"] #interview-answers-card {
   padding: var(--mc-card-pad, 16px) !important;
   gap: var(--mc-gap, 16px) !important;
 }
 
 /* Thẻ học vấn: padding từ nội dung bên trong đến mép thẻ học vấn là 8px */
-.page-main-card .education-course-card,
-.page-main-card #education-courses-grid .education-course-card,
+[data-main-card="true"] .education-course-card,
+[data-main-card="true"] #education-courses-grid .education-course-card,
 #education-courses-grid .education-course-card,
 .education-course-card {
   padding: 8px !important;
@@ -436,7 +432,7 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 }
 
 /* Thẻ Dự án: Banner lắp đầy phía trên, không padding thẻ ngoài */
-.page-main-card #projects-grid .project-card,
+[data-main-card="true"] #projects-grid .project-card,
 #projects-grid .project-card,
 #projects-grid article,
 .project-card,
@@ -707,9 +703,13 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   #letter-slide-2-grid,
   #letter-slide-3-grid,
   #letter-slide-4-bento-grid,
-  #about-intro-card-2-scroll-viewport,
   #about-intro-grid-2 {
     grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #about-intro-card-2-scroll-viewport {
+    display: flex !important;
+    flex-direction: column !important;
   }
 
   #interview-main-content {
@@ -721,7 +721,6 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   #letter-slide-2-grid > *,
   #letter-slide-3-grid > *,
   #letter-slide-4-bento-grid > *,
-  #about-intro-card-2-scroll-viewport > *,
   #about-intro-grid-2 > * {
     grid-column: 1 / -1 !important;
   }
@@ -913,12 +912,12 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     height: 100% !important;
   }
 
-  /* About Card 1 duy trì tỷ lệ Video / Thông tin chi tiết co giản cân đối */
+  /* About Card 1 duy trì tỷ lệ Video / Thông tin chi tiết co giãn cân đối lấp đầy Card 1 */
   html #about-intro-grid-1 {
     grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr) !important;
-    min-height: clamp(260px, 38vh, 370px) !important;
+    min-height: 100% !important;
     height: auto !important;
-    flex: 0 0 auto !important;
+    flex: 1 0 auto !important;
   }
 
   html #about-intro-grid-1 > #about-hero-video-container,
@@ -927,14 +926,38 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     min-height: clamp(260px, 38vh, 370px) !important;
   }
 
-  #about-intro-card-2-scroll-viewport,
-  #about-intro-grid-2 {
-    grid-template-columns: minmax(0, 1fr) !important;
+  #about-intro-card-2-scroll-viewport {
+    display: flex !important;
+    flex-direction: column !important;
   }
 
-  #about-intro-card-2-scroll-viewport > *,
-  #about-intro-grid-2 > * {
+  #about-intro-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+  }
+
+  #about-intro-grid-2 > #about-career-goal-card {
+    order: 1 !important;
+    grid-column: span 1 / span 1 !important;
+    height: 100% !important;
+  }
+
+  #about-intro-grid-2 > #about-philosophy-card {
+    order: 2 !important;
+    grid-column: span 1 / span 1 !important;
+    height: 100% !important;
+  }
+
+  #about-intro-grid-2 > #about-operating-pillars-card {
+    order: 3 !important;
     grid-column: 1 / -1 !important;
+    height: auto !important;
+  }
+
+  #about-intro-grid-2 > #about-core-values-card {
+    order: 4 !important;
+    grid-column: 1 / -1 !important;
+    height: auto !important;
   }
 
   #about-bento-grid {
@@ -1109,51 +1132,44 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     height: 100% !important;
   }
 
-  #about-intro-card-2-scroll-viewport,
+  #about-intro-card-2-scroll-viewport {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
   #about-intro-grid-2 {
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
   }
 
   html #about-intro-grid-1 {
     grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr) !important;
-    min-height: clamp(275px, 41vh, 400px) !important;
+    min-height: 100% !important;
     height: auto !important;
-    flex: 0 0 auto !important;
+    flex: 1 0 auto !important;
   }
 
-  #about-bento-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
-    gap: var(--mc-gap, 15px) !important;
-    row-gap: var(--mc-gap, 15px) !important;
-    column-gap: var(--mc-gap, 15px) !important;
-    align-items: stretch !important;
-  }
-
-  #about-bento-grid > * {
-    order: 0 !important;
-  }
-
-  #about-bento-grid > #about-hero-video-container {
-    grid-column: span 7 / span 7 !important;
-    height: auto !important;
-    min-height: clamp(310px, 41vh, 400px) !important;
-  }
-
-  #about-bento-grid > #about-personal-info-card-right {
-    grid-column: span 5 / span 5 !important;
-    height: auto !important;
-    min-height: clamp(310px, 41vh, 400px) !important;
-  }
-
-  #about-career-goal-card,
-  #about-philosophy-card {
+  #about-intro-grid-2 > #about-career-goal-card {
+    order: 1 !important;
     grid-column: span 5 / span 5 !important;
     height: 100% !important;
   }
 
-  #about-operating-pillars-card,
-  #about-core-values-card {
+  #about-intro-grid-2 > #about-operating-pillars-card {
+    order: 2 !important;
     grid-column: span 7 / span 7 !important;
+    height: 100% !important;
+  }
+
+  #about-intro-grid-2 > #about-core-values-card {
+    order: 3 !important;
+    grid-column: span 7 / span 7 !important;
+    height: 100% !important;
+  }
+
+  #about-intro-grid-2 > #about-philosophy-card {
+    order: 4 !important;
+    grid-column: span 5 / span 5 !important;
     height: 100% !important;
   }
 
@@ -1288,51 +1304,44 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     height: 100% !important;
   }
 
-  #about-intro-card-2-scroll-viewport,
+  #about-intro-card-2-scroll-viewport {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
   #about-intro-grid-2 {
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
   }
 
   html #about-intro-grid-1 {
     grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr) !important;
-    min-height: clamp(275px, 41vh, 400px) !important;
+    min-height: 100% !important;
     height: auto !important;
-    flex: 0 0 auto !important;
+    flex: 1 0 auto !important;
   }
 
-  #about-bento-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
-    gap: var(--mc-gap, 15px) !important;
-    row-gap: var(--mc-gap, 15px) !important;
-    column-gap: var(--mc-gap, 15px) !important;
-    align-items: stretch !important;
-  }
-
-  #about-bento-grid > * {
-    order: 0 !important;
-  }
-
-  #about-bento-grid > #about-hero-video-container {
-    grid-column: span 7 / span 7 !important;
-    height: auto !important;
-    min-height: clamp(310px, 41vh, 400px) !important;
-  }
-
-  #about-bento-grid > #about-personal-info-card-right {
-    grid-column: span 5 / span 5 !important;
-    height: auto !important;
-    min-height: clamp(310px, 41vh, 400px) !important;
-  }
-
-  #about-career-goal-card,
-  #about-philosophy-card {
+  #about-intro-grid-2 > #about-career-goal-card {
+    order: 1 !important;
     grid-column: span 5 / span 5 !important;
     height: 100% !important;
   }
 
-  #about-operating-pillars-card,
-  #about-core-values-card {
+  #about-intro-grid-2 > #about-operating-pillars-card {
+    order: 2 !important;
     grid-column: span 7 / span 7 !important;
+    height: 100% !important;
+  }
+
+  #about-intro-grid-2 > #about-core-values-card {
+    order: 3 !important;
+    grid-column: span 7 / span 7 !important;
+    height: 100% !important;
+  }
+
+  #about-intro-grid-2 > #about-philosophy-card {
+    order: 4 !important;
+    grid-column: span 5 / span 5 !important;
     height: 100% !important;
   }
 

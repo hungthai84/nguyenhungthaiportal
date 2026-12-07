@@ -25,6 +25,7 @@ import {
   DEFAULT_PUCK_VOICE_PERSONA,
   ENGLISH_PUCK_VOICE_PERSONA,
 } from '@/utils/speechVoice';
+import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 
 export { TRI_NHAN_CATEGORIES } from '@/data/aiSampleQuestions';
 
@@ -64,6 +65,7 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
   const { language } = useLanguage();
   const isEn = language === 'en';
   const { isDark } = useTheme();
+  const aiIntro = usePageIntroState();
 
   // Chế độ hiển thị trong khung trò chuyện: 'trinhan' (Hỏi đáp Trí Nhân) hoặc 'talk' (Talk AI · Voice-reactive dot loader #084)
   const [chatViewMode, setChatViewMode] = useState<'trinhan' | 'talk'>('trinhan');
@@ -422,9 +424,21 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
           data-element-parent="ai-assistant-cards-track"
           className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col items-stretch p-2.5 sm:p-[15px] gap-0 rounded-[var(--radius-global,var(--radius-main,14px))] overflow-hidden font-play text-left justify-start box-border"
         >
+          {aiIntro.showIntroOverlay && (
+            <PageOpeningIntro
+              variant="ai-assistant"
+              isVi={!isEn}
+              onRevealStart={aiIntro.onRevealStart}
+              onComplete={aiIntro.onComplete}
+            />
+          )}
           <div
             id="ai-assistant-main-scroll-viewport"
-            className="main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col lg:flex-row items-stretch justify-start gap-2.5 sm:gap-[15px] overflow-y-auto lg:overflow-hidden overflow-x-hidden no-scrollbar box-border"
+            className={`main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col lg:flex-row items-stretch justify-start gap-2.5 sm:gap-[15px] overflow-y-auto lg:overflow-hidden overflow-x-hidden no-scrollbar box-border transition-all duration-500 ${
+              aiIntro.introState === 'active'
+                ? 'opacity-0 scale-[0.97] pointer-events-none'
+                : 'opacity-100 scale-100'
+            }`}
           >
             {/* BANNER TRANG AI TRÍ NHÂN — BANNER DỌC BÊN TRÁI TRÊN DESKTOP */}
             <section

@@ -792,7 +792,16 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                           title={item.shortName}
                           style={{ border: 'none', outline: 'none' }}
                         >
-                          <WebIcon name="building-2" className="w-3.5 h-3.5 shrink-0 text-[#EC4899]" />
+                          <span className="w-5 h-5 rounded-full overflow-hidden flex items-center justify-center shrink-0 bg-transparent">
+                            <BlurUpImage
+                              src={item.logo}
+                              fallbackSrc={resolveCompanyLogo(item.shortName)}
+                              alt={`Logo ${item.shortName}`}
+                              variant="contain"
+                              draggable={false}
+                              className="w-full h-full object-contain rounded-full select-none pointer-events-none"
+                            />
+                          </span>
                           <h3 className="truncate min-w-0 flex-1 typo-body-sm font-bold leading-snug m-0">
                             {item.shortName}
                           </h3>

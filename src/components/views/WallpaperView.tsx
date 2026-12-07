@@ -31,6 +31,7 @@ import { VideoBanner } from '@/components/common/VideoBanner';
 import { getDefaultBannerVideoConfig } from '@/data/driveBannerDefaults';
 import { CompactBannerMenu } from '@/components/ui/CompactBannerMenu';
 import { SpringDropdownMenu, SpringTick } from '@/components/ui/SpringDropdown';
+import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 
 export interface WallpaperViewProps {
   activeWallpaper: WallpaperPreset;
@@ -49,6 +50,7 @@ export const WallpaperView: React.FC<WallpaperViewProps> = ({
   const { language, t } = useLanguage();
   const { user, cloudWallpapers, saveCloudWallpaper, deleteCloudWallpaper } = useFirebase();
   const isEn = language === 'en';
+  const wallpaperIntro = usePageIntroState();
 
   // Danh sách hình nền lưu trữ lâu dài trong localStorage kết hợp danh sách mặc định (loại bỏ các hình nền dạng CodePen)
   const [customWallpapers, setCustomWallpapers] = useState<WallpaperPreset[]>(() => {
@@ -554,8 +556,25 @@ export const WallpaperView: React.FC<WallpaperViewProps> = ({
           data-element-type="card"
           data-element-page="wallpaper"
           data-element-parent="wallpaper-cards-track"
-          className="page-main-card floating-glass-surface floating-surface--main flex flex-col justify-start p-[15px] gap-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] overflow-y-auto overflow-x-hidden glass-scrollbar font-play select-none text-left box-border"
+          className={`page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start p-[15px] gap-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] overflow-x-hidden glass-scrollbar font-play select-none text-left box-border ${
+            wallpaperIntro.introState === 'active' ? 'overflow-hidden' : 'overflow-y-auto'
+          }`}
         >
+          {wallpaperIntro.showIntroOverlay && (
+            <PageOpeningIntro
+              variant="wallpaper"
+              isVi={!isEn}
+              onRevealStart={wallpaperIntro.onRevealStart}
+              onComplete={wallpaperIntro.onComplete}
+            />
+          )}
+          <div
+            className={`w-full flex flex-col justify-start gap-[15px] transition-all duration-500 ${
+              wallpaperIntro.introState === 'active'
+                ? 'opacity-0 scale-[0.97] pointer-events-none'
+                : 'opacity-100 scale-100'
+            }`}
+          >
       {/* 1. BANNER HÌNH NỀN: FORMAT GIỐNG BANNER HỌC VẤN, XÓA NÚT GIAO DIỆN TỐI, CARD SECTION CÁCH 15PX */}
       <section
         id="wallpaper-hero-banner"
@@ -1265,6 +1284,7 @@ export const WallpaperView: React.FC<WallpaperViewProps> = ({
           ))}
         </div>
       )}
+          </div>
         </div>
       </div>
     </div>

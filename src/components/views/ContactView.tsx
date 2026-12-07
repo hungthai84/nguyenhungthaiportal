@@ -627,12 +627,13 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                       referrerPolicy="no-referrer-when-downgrade"
                       style={{
                         position: 'absolute',
-                        inset: 0,
+                        top: 0,
+                        left: 0,
                         display: 'block',
                         border: 0,
                         borderRadius: 'var(--subcard-radius, 11px)',
                         width: '100%',
-                        height: '100%',
+                        height: 'calc(100% + 58px)',
                         minWidth: 0,
                         minHeight: 0,
                         padding: '0px',
@@ -640,13 +641,13 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                         backgroundColor: '#ffffff',
                       }}
                       width="100%"
-                      height="100%"
+                      height="calc(100% + 58px)"
                       title={
                         isEn
                           ? 'Google Calendar Appointment Schedule'
                           : 'Đặt lịch hẹn Google Calendar'
                       }
-                      className={`absolute inset-0 w-full h-full rounded-[var(--subcard-radius,11px)] p-0 m-0 block transition-opacity duration-300 ${
+                      className={`absolute top-0 left-0 w-full h-[calc(100%+58px)] rounded-[var(--subcard-radius,11px)] p-0 m-0 block transition-opacity duration-300 ${
                         isCalendarLoaded ? 'opacity-100' : 'opacity-0'
                       }`}
                     />

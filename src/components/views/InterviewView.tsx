@@ -19,6 +19,8 @@ import {
   enforceBgVideoAttributes,
   restartBgVideoLoop,
 } from '@/utils/videoPlayback';
+import { useLanguage } from '@/context/LanguageContext';
+import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 
 export interface InterviewViewProps {
   currentTheme?: string;
@@ -45,6 +47,8 @@ const INTERVIEW_VIDEO_SHARED_CLASS =
 
 export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'liquid-glass' }) => {
   const { showToast } = useToast();
+  const { language } = useLanguage();
+  const interviewIntro = usePageIntroState();
   const video1Ref = useRef<HTMLVideoElement | null>(null);
   const video2Ref = useRef<HTMLVideoElement | null>(null);
   const hasInitializedRef = useRef<boolean>(false);
@@ -459,10 +463,23 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
           data-element-parent="interview-cards-track"
           className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col p-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] gap-0 justify-start select-none text-[var(--text-primary)] overflow-hidden font-play text-left box-border"
         >
+      {interviewIntro.showIntroOverlay && (
+        <PageOpeningIntro
+          variant="interview"
+          isVi={language !== 'en'}
+          onRevealStart={interviewIntro.onRevealStart}
+          onComplete={interviewIntro.onComplete}
+        />
+      )}
       {/* Main Content Row: Video + Answer Detail always on 1 row & equal height at all sizes */}
       <div
         id="interview-main-content"
-        className="w-full max-w-full min-w-0 flex-1 min-h-full h-full grid grid-cols-[minmax(0,7fr)_minmax(0,3fr)] grid-rows-[minmax(0,1fr)] items-stretch gap-[15px] overflow-hidden rounded-[var(--radius-card,14px)]"
+        className={cn(
+          'w-full max-w-full min-w-0 flex-1 min-h-full h-full grid grid-cols-[minmax(0,7fr)_minmax(0,3fr)] grid-rows-[minmax(0,1fr)] items-stretch gap-[15px] overflow-hidden rounded-[var(--radius-card,14px)] transition-all duration-500',
+          interviewIntro.introState === 'active'
+            ? 'opacity-0 scale-[0.97] pointer-events-none'
+            : 'opacity-100 scale-100'
+        )}
       >
         
         {/* 1. VIDEO BANNER SECTION (Equal height & same single row with Chi tiết trả lời at all sizes) */}

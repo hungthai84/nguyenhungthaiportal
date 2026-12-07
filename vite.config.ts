@@ -3,7 +3,26 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig, type Plugin} from 'vite';
 import {injectThemeBootScriptIntoHtml} from './src/config/ui/themeBootScript.ts';
-import {resolveViteAllowedHosts} from './src/server/security.ts';
+
+function resolvePreviewAllowedHosts(): string[] {
+  const hosts = new Set<string>(['localhost', '127.0.0.1', '::1']);
+  for (const rawUrl of [process.env.APP_URL, process.env.SHARED_APP_URL]) {
+    if (!rawUrl) continue;
+    try {
+      const parsed = new URL(rawUrl);
+      if ((parsed.protocol === 'http:' || parsed.protocol === 'https:') && parsed.hostname) {
+        hosts.add(parsed.hostname.toLowerCase());
+      }
+    } catch {
+      // Ignore malformed URL env values
+    }
+  }
+  if (process.env.DISABLE_HMR === 'true') {
+    hosts.add('.run.app');
+    hosts.add('.usercontent.goog');
+  }
+  return Array.from(hosts);
+}
 
 function themeBootScriptPlugin(): Plugin {
   return {
@@ -25,7 +44,7 @@ export default defineConfig(() => {
     server: {
       host: '0.0.0.0',
       port: 3000,
-      allowedHosts: resolveViteAllowedHosts(process.env),
+      allowedHosts: resolvePreviewAllowedHosts(),
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

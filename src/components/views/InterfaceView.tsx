@@ -22,6 +22,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { InterfaceHeroBanner } from './interface/InterfaceHeroBanner';
 import { ThemeGallery } from './interface/ThemeGallery';
 import { NeumorphismUiKitPanel } from './interface/NeumorphismUiKitPanel';
+import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 
 const INTERFACE_UI_PREFS_KEY = 'hungthai_interface_ui_prefs_v1';
 
@@ -71,6 +72,7 @@ export const InterfaceView: React.FC<InterfaceViewProps> = React.memo(({ onShowN
   const { cardStyle, setCardStyle, isDark } = useTheme();
   const { language, t } = useLanguage();
   const isEn = language === 'en';
+  const interfaceIntro = usePageIntroState();
 
   const initialPrefs = useMemo(() => readInterfaceUiPrefs(), []);
   const [selectedFamilyFilter, setSelectedFamilyFilter] = useState<'all' | ActiveThemeFamilyId>(
@@ -264,8 +266,25 @@ export const InterfaceView: React.FC<InterfaceViewProps> = React.memo(({ onShowN
           data-element-type="card"
           data-element-page="interface"
           data-element-parent="interface-cards-track"
-          className="page-main-card floating-glass-surface floating-surface--main flex flex-col justify-start p-[15px] gap-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] overflow-y-auto overflow-x-hidden glass-scrollbar font-play select-none text-left box-border"
+          className={`page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start p-[15px] gap-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] overflow-x-hidden glass-scrollbar font-play select-none text-left box-border ${
+            interfaceIntro.introState === 'active' ? 'overflow-hidden' : 'overflow-y-auto'
+          }`}
         >
+          {interfaceIntro.showIntroOverlay && (
+            <PageOpeningIntro
+              variant="interface"
+              isVi={!isEn}
+              onRevealStart={interfaceIntro.onRevealStart}
+              onComplete={interfaceIntro.onComplete}
+            />
+          )}
+          <div
+            className={`w-full flex flex-col justify-start gap-[15px] transition-all duration-500 ${
+              interfaceIntro.introState === 'active'
+                ? 'opacity-0 scale-[0.97] pointer-events-none'
+                : 'opacity-100 scale-100'
+            }`}
+          >
           <InterfaceHeroBanner
             isEn={isEn}
             isNeumorphismActive={isNeumorphismActive}
@@ -308,6 +327,7 @@ export const InterfaceView: React.FC<InterfaceViewProps> = React.memo(({ onShowN
               onShowNotification={onShowNotification}
             />
           )}
+          </div>
         </div>
       </div>
     </div>

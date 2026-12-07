@@ -7,14 +7,13 @@ import { PageMeta, SiteTheme } from '@/types';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { useLanguage } from '@/context/LanguageContext';
 import { WebIcon } from '@/components/ui/WebIcon';
-import { BlurUpImage } from '@/components/ui/BlurUpImage';
+import { cn } from '@/lib/utils';
 import { useTheme } from '@/hooks/useTheme';
 import {
   LETTER_14_DARK_HEXES,
   LETTER_14_LIGHT_HEXES,
 } from '@/config/ui/themeDefaults';
 import { resolveTheme } from '@/config/ui/themeResolver';
-import { RadialContactMenu } from './RadialContactMenu';
 
 export interface HeaderProps {
   pages: PageMeta[];
@@ -292,6 +291,23 @@ const HEADER_14_COLORS: Record<number, string> = {
 const HIDDEN_HEADER_PAGE_IDS = [13, 14, 15];
 const HEADER_ORDER_IDS = [0, 1, 2, 3, 6, 5, 8, 4, 7, 9, 10, 11, 16, 12];
 
+const NAV_KEY_BY_PAGE_ID: Record<number, string> = {
+  0: 'home',
+  1: 'letter',
+  2: 'profile',
+  3: 'education',
+  6: 'skills',
+  5: 'experience',
+  8: 'competency',
+  4: 'services',
+  7: 'projects',
+  9: 'interview',
+  10: 'direction',
+  11: 'memories',
+  16: 'documents',
+  12: 'contact',
+};
+
 export const Header: React.FC<HeaderProps> = React.memo(({
   pages,
   currentPage,
@@ -329,26 +345,18 @@ export const Header: React.FC<HeaderProps> = React.memo(({
 
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
-  const pillWrapperRefs = useRef<(HTMLDivElement | null)[]>([]);
   const pillBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const [focusedNavIndex, setFocusedNavIndex] = useState<number | null>(null);
   const [hoveredNavIndex, setHoveredNavIndex] = useState<number | null>(null);
-  const [isRadialMenuOpen, setIsRadialMenuOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [uniformPillWidth, setUniformPillWidth] = useState<number | null>(null);
-  const [trailingGapByIdx, setTrailingGapByIdx] = useState<number[]>([]);
-  const [isSmallScreen, setIsSmallScreen] = useState<boolean>(
-    typeof window !== 'undefined' ? window.innerWidth < 640 : false
-  );
   const [isCompactMobile, setIsCompactMobile] = useState<boolean>(
     typeof window !== 'undefined' ? window.innerWidth < 768 : false
   );
   const [viewportWidth, setViewportWidth] = useState<number>(
     typeof window !== 'undefined' ? window.innerWidth : 1280
   );
-  const avatarPillRef = useRef<HTMLDivElement>(null);
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   const mobileMenuPopupRef = useRef<HTMLDivElement>(null);
   const [mobilePopupCoords, setMobilePopupCoords] = useState<{
@@ -374,91 +382,20 @@ export const Header: React.FC<HeaderProps> = React.memo(({
     return (isDark ? styleCfg.darkAccentColor : styleCfg.accentColor) || '#4F46E5';
   };
 
-  // Đo kích thước tự nhiên và vị trí kết thúc chữ tiêu đề của từng nút ở Header
   useLayoutEffect(() => {
-    const measureUniformWidth = () => {
+    const syncViewportState = () => {
       const width = typeof window !== 'undefined' ? window.innerWidth : 1280;
-      const small = width < 640;
-      const compactMobile = width < 768;
       setViewportWidth(width);
-      setIsSmallScreen(small);
-      setIsCompactMobile(compactMobile);
-
-      if (compactMobile) {
-        return;
-      }
-
-      const wrappers = pillWrapperRefs.current.slice(0, headerPages.length + 1).filter(Boolean) as HTMLDivElement[];
-      const btns = pillBtnRefs.current.slice(0, headerPages.length + 1).filter(Boolean) as HTMLButtonElement[];
-      if (wrappers.length === 0 || btns.length === 0) return;
-
-      wrappers.forEach((w) => {
-        w.style.width = 'max-content';
-      });
-
-      let maxW = 0;
-      wrappers.forEach((w) => {
-        const rectWidth = Math.ceil(w.getBoundingClientRect().width);
-        if (rectWidth > maxW) maxW = rectWidth;
-      });
-
-      wrappers.forEach((w) => {
-        w.style.width = maxW > 0 ? `${maxW}px` : '';
-      });
-
-      if (maxW > 0) {
-        setUniformPillWidth((prev) => (prev !== maxW ? maxW : prev));
-      }
-
-      const gaps = pillBtnRefs.current.slice(0, headerPages.length + 1).map((btn, idx) => {
-        const wrapper = pillWrapperRefs.current[idx];
-        if (!btn || !wrapper) return 14;
-        const titleEl = btn.querySelector('.nav-pill-title') as HTMLElement | null;
-        if (!titleEl) return 14;
-        const wrapperRect = wrapper.getBoundingClientRect();
-        let textRight = titleEl.getBoundingClientRect().right;
-        try {
-          if (typeof document !== 'undefined' && document.createRange) {
-            const range = document.createRange();
-            range.selectNodeContents(titleEl);
-            const textRect = range.getBoundingClientRect();
-            if (textRect.width > 0) {
-              textRight = textRect.right;
-            }
-          }
-        } catch {
-          // Fallback to titleEl rect right
-        }
-        return Math.max(0, Math.round(wrapperRect.right - textRight));
-      });
-      setTrailingGapByIdx((prev) =>
-        prev.length === gaps.length && prev.every((v, i) => v === gaps[i]) ? prev : gaps
-      );
+      setIsCompactMobile(width < 768);
     };
 
-    measureUniformWidth();
-    let cancelled = false;
-    if (typeof document !== 'undefined' && document.fonts?.ready) {
-      document.fonts.ready.then(() => {
-        if (!cancelled) measureUniformWidth();
-      });
-    }
-    window.addEventListener('resize', measureUniformWidth);
-    return () => {
-      cancelled = true;
-      window.removeEventListener('resize', measureUniformWidth);
-    };
-  }, [language, cardStyle, headerPages.length, currentPage]);
+    syncViewportState();
+    window.addEventListener('resize', syncViewportState);
+    return () => window.removeEventListener('resize', syncViewportState);
+  }, []);
 
-  const toggleRadialMenu = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    SoundEngine.playTap();
-    setIsRadialMenuOpen((prev) => !prev);
-  };
-
-  // Tự động đóng menu phụ & cuộn mượt nút đang chọn vào chính giữa thanh Header trên máy tính bảng / desktop
+  // Tự động đóng menu phụ khi chuyển trang
   useEffect(() => {
-    setIsRadialMenuOpen(false);
     setIsMobileMenuOpen(false);
     setFocusedNavIndex(null);
     setHoveredNavIndex(null);
@@ -524,8 +461,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
     if (!nav) return;
 
     const rafId = window.requestAnimationFrame(() => {
-      const targetId = currentPage === 12 ? '#header-btn-hungthai-avatar' : `#nav-item-${currentPage}`;
-      const activeEl = nav.querySelector(targetId) as HTMLElement | null;
+      const activeEl = nav.querySelector(`#nav-item-${currentPage}`) as HTMLElement | null;
       if (!activeEl) return;
 
       const isScrollable = nav.scrollWidth > nav.clientWidth + 4;
@@ -540,36 +476,38 @@ export const Header: React.FC<HeaderProps> = React.memo(({
     });
 
     return () => window.cancelAnimationFrame(rafId);
-  }, [currentPage, viewportWidth, uniformPillWidth, isCompactMobile]);
-
-
-  const exposedWidth = isSmallScreen ? 44 : 46;
-  const effectivePillWidth = uniformPillWidth ?? 176;
-  const overlapPx = Math.max(0, effectivePillWidth - exposedWidth);
+  }, [currentPage, viewportWidth, isCompactMobile]);
 
   const selectedNavIndex = useMemo(() => {
-    if (isRadialMenuOpen || currentPage === 12) {
-      return headerPages.length;
-    }
     const idx = headerPages.findIndex((p) => p.id === currentPage);
     return idx >= 0 ? idx : null;
-  }, [headerPages, currentPage, isRadialMenuOpen]);
+  }, [headerPages, currentPage]);
 
-  const revealedNavIndex =
-    hoveredNavIndex !== null
-      ? hoveredNavIndex
-      : focusedNavIndex !== null
-        ? focusedNavIndex
-        : selectedNavIndex;
+  const handleNavKeyDown =
+    (index: number, pageId: number) => (e: React.KeyboardEvent<HTMLButtonElement>) => {
+      const total = headerPages.length;
+      if (total <= 0) return;
 
-  const getRevealOverlapPx = (prevIdx: number) => {
-    const trailingGap = trailingGapByIdx[prevIdx];
-    if (typeof trailingGap !== 'number' || Number.isNaN(trailingGap)) {
-      return 10;
-    }
-    // Chồng nhẹ vào phần đuôi trống sát ngay sau chữ tiêu đề nút trước, chừa tối thiểu 5px để không che mất chữ
-    return Math.max(2, Math.min(28, trailingGap - 5));
-  };
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        const nextIndex = (index + 1) % total;
+        pillBtnRefs.current[nextIndex]?.focus();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prevIndex = (index - 1 + total) % total;
+        pillBtnRefs.current[prevIndex]?.focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        pillBtnRefs.current[0]?.focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        pillBtnRefs.current[total - 1]?.focus();
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        SoundEngine.playPageSpecificSound(pageId);
+        onSelectPage(pageId);
+      }
+    };
 
   const activePageMeta = useMemo(
     () => (pages || []).find((p: any) => p.id === currentPage) || headerPages[0],
@@ -784,11 +722,11 @@ export const Header: React.FC<HeaderProps> = React.memo(({
       data-card-surface="glass"
       data-card-elevation="floating"
       data-card-interaction="static"
-      className={`neonav-bar floating-glass-surface floating-surface--header w-full h-full min-h-full max-h-full box-border mx-auto my-0 py-[5px] flex items-center ${
-        isCompactMobile ? 'justify-start' : 'justify-center'
-      } px-2.5 sm:px-6 lg:px-[45px] ${
-        isRadialMenuOpen || isMobileMenuOpen ? 'z-[99999]' : 'z-40'
-      } relative flex-shrink-0 overflow-visible pointer-events-auto`}
+      className={cn(
+        'floating-glass-surface floating-surface--header relative mx-auto flex h-full min-w-0 w-[var(--home-main-card-w,var(--header-synced-w,calc(100vw_-_16px)))] max-w-[var(--home-main-card-w,var(--header-synced-w,calc(100vw_-_16px)))] sm:w-[var(--home-main-card-w,var(--header-synced-w,min(calc(100vw_-_32px),var(--main-card-target-w,1200px))))] sm:max-w-[var(--home-main-card-w,var(--header-synced-w,var(--main-card-target-w,1200px)))] md:w-[var(--home-main-card-w,var(--header-synced-w,min(calc(100vw_-_116px),var(--main-card-target-w,1200px))))] md:max-w-[var(--home-main-card-w,var(--header-synced-w,var(--main-card-target-w,1200px)))] shrink-0 items-center px-2.5 py-[5px] sm:px-6 lg:px-[45px]',
+        isCompactMobile ? 'justify-start' : 'justify-center',
+        isMobileMenuOpen ? 'z-[99999]' : 'z-40'
+      )}
     >
       {/* Khu vực Menu chính: Mobile thu gọn thành thanh danh mục bên góc trái trên; Desktop giữ xếp chồng pill */}
       <nav
@@ -806,12 +744,12 @@ export const Header: React.FC<HeaderProps> = React.memo(({
             setFocusedNavIndex(null);
           }
         }}
-        className={`flex-1 min-w-0 h-full flex items-center ${
+        className={cn(
+          'flex-1 min-w-0 h-full flex items-center z-10 py-0 my-auto bg-transparent relative flex-nowrap',
           isCompactMobile
             ? 'justify-start overflow-visible px-0'
             : 'justify-start lg:justify-center overflow-x-auto overflow-y-visible horizontal-scroll-smooth px-1.5'
-        } z-10 py-0 my-auto bg-transparent relative flex-nowrap`}
-        style={{ background: 'transparent', alignItems: 'center', height: '100%' }}
+        )}
       >
         {isCompactMobile ? (
           <div className="relative inline-flex items-center justify-start max-w-full my-auto">
@@ -869,33 +807,37 @@ export const Header: React.FC<HeaderProps> = React.memo(({
             </button>
           </div>
         ) : (
-          <>
+          <ul
+            data-btn-style="pill-flat"
+            className="m-0 flex list-none flex-nowrap items-center p-0 shrink-0"
+          >
             {headerPages.map((page: any, index: number) => {
-              const accentColor = resolvePillAccent(page.id, index);
+              const navKey = NAV_KEY_BY_PAGE_ID[page.id] || 'home';
               const isSelected = page.id === currentPage;
               const isHovered = hoveredNavIndex === index;
-              const isActiveOrHovered = isSelected || isHovered;
-              const baseZIndex = index + 10;
-              const isAfterActiveOrHovered =
-                (hoveredNavIndex !== null && index === hoveredNavIndex + 1) ||
-                (selectedNavIndex !== null && index === selectedNavIndex + 1);
-              const itemMarginLeft =
-                index === 0
-                  ? '0px'
-                  : isActiveOrHovered || isAfterActiveOrHovered
-                    ? '-34px'
-                    : '-92px';
+              const isAfterActive = selectedNavIndex !== null && index === selectedNavIndex + 1;
+              const isAfterHovered = hoveredNavIndex !== null && index === hoveredNavIndex + 1;
 
               const pageTitle =
                 language === 'en' && page.shortTitleEn
                   ? page.shortTitleEn
                   : page.shortTitle || page.name;
-              const pageSub = language === 'en' ? PAGE_FOOTER_STYLE_MAP[page.id]?.subEn || '' : PAGE_FOOTER_STYLE_MAP[page.id]?.subVi || '';
+              const pageSub =
+                language === 'en'
+                  ? PAGE_FOOTER_STYLE_MAP[page.id]?.subEn || ''
+                  : PAGE_FOOTER_STYLE_MAP[page.id]?.subVi || '';
 
               return (
-                <div
+                <li
                   key={page.id}
                   id={`nav-wrapper-${page.id}`}
+                  data-nav-key={navKey}
+                  style={{ '--stack-z': index + 10 } as React.CSSProperties}
+                  className={cn(
+                    'nav-item-slot shrink-0 list-none',
+                    isAfterActive && 'is-after-active',
+                    isAfterHovered && 'is-after-hovered'
+                  )}
                   onPointerEnter={(e) => {
                     if (e.pointerType === 'mouse') {
                       setHoveredNavIndex(index);
@@ -906,97 +848,43 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                       setHoveredNavIndex((prev) => (prev === index ? null : prev));
                     }
                   }}
-                  className="relative pointer-events-auto shrink-0 flex items-center self-center my-auto transition-[margin] duration-250 ease-out"
-                  style={{
-                    marginLeft: itemMarginLeft,
-                    zIndex: baseZIndex,
-                  }}
                 >
-                  <div
+                  <button
                     ref={(el) => {
-                      pillWrapperRefs.current[index] = el;
+                      pillBtnRefs.current[index] = el;
                     }}
-                    className="nav-pill-wrapper group/menu-btn relative inline-flex items-center justify-between self-center my-auto rounded-[999px] select-none w-max h-auto p-0 bg-transparent border-0"
+                    id={`nav-item-${page.id}`}
+                    type="button"
+                    data-selectable="true"
+                    data-nav-key={navKey}
+                    data-active={isSelected ? 'true' : 'false'}
+                    aria-current={isSelected ? 'page' : undefined}
+                    onFocus={() => setFocusedNavIndex(index)}
+                    onKeyDown={handleNavKeyDown(index, page.id)}
+                    onClick={() => {
+                      SoundEngine.playPageSpecificSound(page.id);
+                      onSelectPage(page.id);
+                    }}
+                    title={`${pageTitle}${pageSub ? ` · ${pageSub}` : ''}`}
+                    className={cn('nav-item-btn', isSelected && 'is-active')}
                   >
-                    <button
-                      ref={(el) => {
-                        pillBtnRefs.current[index] = el;
-                      }}
-                      id={`nav-item-${page.id}`}
-                      type="button"
-                      role="button"
-                      aria-current={isSelected ? 'page' : undefined}
-                      data-active={isSelected ? 'true' : 'false'}
-                      onFocus={() => setFocusedNavIndex(index)}
-                      onClick={() => {
-                        SoundEngine.playPageSpecificSound(page.id);
-                        onSelectPage(page.id);
-                      }}
-                      title={`${pageTitle} · ${pageSub}`}
-                      className="nav-pill relative z-10 inline-flex items-center rounded-[999px] gap-[8px] cursor-pointer border transition-all duration-300 shadow-sm"
-                      style={
-                        {
-                          '--nav-pill-accent': accentColor,
-                          width: isActiveOrHovered ? '156px' : '136px',
-                          minWidth: isActiveOrHovered ? '156px' : '136px',
-                          height: '44px',
-                          minHeight: '44px',
-                          paddingLeft: '6px',
-                          paddingRight: isActiveOrHovered ? '44px' : '12px',
-                          borderRadius: '999px',
-                          background: isActiveOrHovered
-                            ? `linear-gradient(135deg, ${accentColor}, color-mix(in srgb, ${accentColor} 70%, #000))`
-                            : 'var(--surface-bg, var(--bg-card))',
-                          color: isActiveOrHovered ? '#FFFFFF' : accentColor,
-                          borderColor: isActiveOrHovered ? accentColor : `color-mix(in srgb, ${accentColor} 30%, transparent)`,
-                        } as React.CSSProperties
-                      }
-                    >
-                      {/* Round Circle Icon Frame (31x31px) */}
-                      <div
-                        className="nav-pill-icon-badge relative z-10 flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden transition-transform duration-300 group-hover/menu-btn:scale-110"
-                        style={{
-                          width: '31px',
-                          height: '31px',
-                          borderRadius: '999px',
-                          background: isActiveOrHovered
-                            ? 'rgba(255, 255, 255, 0.24)'
-                            : `color-mix(in srgb, ${accentColor} 14%, transparent)`,
-                          border: `1px solid ${
-                            isActiveOrHovered
-                              ? 'rgba(255, 255, 255, 0.6)'
-                              : `color-mix(in srgb, ${accentColor} 38%, transparent)`
-                          }`,
-                        }}
-                      >
-                        <WebIcon
-                          name={page.icon || 'home'}
-                          isActive={isSelected}
-                          isHovered={isHovered}
-                          className="nav-pill-icon-svg w-[16px] h-[16px] text-center block shrink-0"
-                          style={{
-                            color: isActiveOrHovered ? '#FFFFFF' : accentColor,
-                          }}
-                        />
-                      </div>
-
-                      {/* Title */}
-                      <div className="flex flex-col text-left justify-center min-w-0 flex-1 h-auto self-center pl-1">
-                        <span
-                          className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate"
-                          style={{
-                            color: isActiveOrHovered ? '#FFFFFF' : accentColor,
-                          }}
-                        >
-                          {pageTitle}
-                        </span>
-                      </div>
-                    </button>
-                  </div>
-                </div>
+                    <span className="nav-item-icon-wrap" aria-hidden="true">
+                      <WebIcon
+                        name={page.icon || 'home'}
+                        isActive={isSelected}
+                        isHovered={isHovered}
+                        className="nav-pill-icon-svg w-[16px] h-[16px] shrink-0 block"
+                      />
+                    </span>
+                    <span className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate">
+                      {pageTitle}
+                    </span>
+                    <span className="nav-active-indicator" aria-hidden="true" />
+                  </button>
+                </li>
               );
             })}
-          </>
+          </ul>
         )}
       </nav>
     </header>

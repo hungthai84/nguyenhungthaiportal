@@ -47,6 +47,7 @@ import {
   type ServiceInteractionState,
   type ServiceScaleOrigin,
 } from '@/components/views/services/ServiceExpandedDetail';
+import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
 
 export interface ServicesViewProps {
   currentTheme?: SiteTheme;
@@ -429,6 +430,12 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
   const { serviceAssignments } = useBannerVideo();
   const servicesBannerVideo = getDefaultBannerVideoConfig('services');
   const isEn = language === 'en';
+  const servicesIntro = {
+    introState: 'revealed' as const,
+    showIntroOverlay: false,
+    onRevealStart: () => {},
+    onComplete: () => {},
+  };
   const resolvedServicesTheme = resolveTheme(cardStyle);
   const isFlatSoftLight = !isDark;
   const isLeatherTheme =
@@ -1103,10 +1110,18 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
           className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start p-[var(--main-card-padding,20px)] gap-0 rounded-[var(--radius-global,var(--radius-main,14px))] overflow-hidden box-border"
           style={{ padding: 'var(--main-card-padding, 20px)', gap: '0px', borderRadius: 'var(--radius-global, var(--radius-main, 14px))' }}
         >
+          {servicesIntro.showIntroOverlay && (
+            <PageOpeningIntro
+              variant="services"
+              isVi={language !== 'en'}
+              onRevealStart={servicesIntro.onRevealStart}
+              onComplete={servicesIntro.onComplete}
+            />
+          )}
           <div
             id="services-main-scroll-viewport"
             ref={scrollViewportRef}
-            className="main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col items-center justify-start gap-[var(--space-card-gap,16px)] overflow-y-auto overflow-x-hidden no-scrollbar box-border"
+            className="main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col items-center justify-start gap-[var(--space-card-gap,16px)] overflow-y-auto overflow-x-hidden no-scrollbar box-border transition-all duration-500 opacity-100 scale-100"
           >
           <div
             id="services-main-content"

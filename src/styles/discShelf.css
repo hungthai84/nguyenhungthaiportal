@@ -1182,6 +1182,77 @@ html[data-card-style="cowhide-leather"] .edu-shelf-board-count {
   will-change: transform;
 }
 
+/* Opening entrance animation: Bookshelf appears first, books fly in from outside and settle onto shelves */
+@keyframes eduBookFlyInToShelf {
+  0% {
+    opacity: 0;
+    transform: translateY(-90px) translateX(36px) rotate(16deg) scale(0.72);
+    filter: blur(4px);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(6px) translateX(-4px) rotate(-3deg) scale(1.02);
+    filter: blur(0px);
+  }
+  82% {
+    transform: translateY(-2px) translateX(1px) rotate(1deg) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+    filter: none;
+  }
+}
+
+@keyframes eduBookShadowFlyIn {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.2) scaleY(0.2);
+  }
+  65% {
+    opacity: 0.6;
+    transform: scaleX(1.15) scaleY(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+@keyframes eduBookYearFlyIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#education-disc-bookshelf-view[data-intro-flyin="true"] .edu-book-slot .edu-tilt-book {
+  animation: eduBookFlyInToShelf 0.72s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--book-idx, 0) * 0.055s);
+}
+
+#education-disc-bookshelf-view[data-intro-flyin="true"] .edu-book-slot .edu-book-shadow {
+  animation: eduBookShadowFlyIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--book-idx, 0) * 0.055s);
+}
+
+#education-disc-bookshelf-view[data-intro-flyin="true"] .edu-book-slot .edu-book-shelf-year {
+  animation: eduBookYearFlyIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--book-idx, 0) * 0.055s + 0.2s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #education-disc-bookshelf-view[data-intro-flyin="true"] .edu-book-slot .edu-tilt-book,
+  #education-disc-bookshelf-view[data-intro-flyin="true"] .edu-book-slot .edu-book-shadow,
+  #education-disc-bookshelf-view[data-intro-flyin="true"] .edu-book-slot .edu-book-shelf-year {
+    animation: none !important;
+  }
+}
+
 /* Stage 1 Hover Lift: raises book 5px off shelf and slightly forward along Z */
 @media (hover: hover) and (pointer: fine) {
   .edu-book-slot:hover .edu-tilt-book {

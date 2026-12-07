@@ -13,6 +13,22 @@ import {
   getExpandDetailRevealTransition,
 } from '@/components/ui/ExpandCardMotion';
 import { type OrigamiFoldPhase } from './experience/origamiMotion';
+import { EXPERIENCE_MILESTONES } from '@/data/experience';
+import { PROJECTS_DATA } from '@/data/projects';
+import { useToast } from '@/components/ui/Toast';
+import { WebIcon } from '@/components/ui/WebIcon';
+import { cn } from '@/lib/utils';
+import { SoundEngine } from '@/components/ui/SoundEngine';
+import { useTheme } from '@/hooks/useTheme';
+import { useLanguage } from '@/context/LanguageContext';
+import { PageOpeningIntro, usePageIntroState } from '@/components/common/PageOpeningIntro';
+import { resolveTheme } from '@/config/ui/themeResolver';
+import { DualLayerVideoPlayer } from '@/components/ui/DualLayerVideoPlayer';
+import {
+  enforceBgVideoAttributes,
+  ensureBgVideoPlaying,
+  restartBgVideoLoop,
+} from '@/utils/videoPlayback';
 
 const Briefcase = createAnimatedIcon('briefcase');
 const Layers = createAnimatedIcon('layers');
@@ -30,20 +46,6 @@ const Clock = createAnimatedIcon('clock');
 const Compass = createAnimatedIcon('compass');
 const Folder = createAnimatedIcon('folder');
 const Shield = createAnimatedIcon('shield');
-import { EXPERIENCE_MILESTONES } from '@/data/experience';
-import { PROJECTS_DATA } from '@/data/projects';
-import { useToast } from '@/components/ui/Toast';
-import { WebIcon } from '@/components/ui/WebIcon';
-import { cn } from '@/lib/utils';
-import { SoundEngine } from '@/components/ui/SoundEngine';
-import { useTheme } from '@/hooks/useTheme';
-import { resolveTheme } from '@/config/ui/themeResolver';
-import { DualLayerVideoPlayer } from '@/components/ui/DualLayerVideoPlayer';
-import {
-  enforceBgVideoAttributes,
-  ensureBgVideoPlaying,
-  restartBgVideoLoop,
-} from '@/utils/videoPlayback';
 
 const EXPERIENCE_MAIN_CARD_BG_VIDEO_URL =
   'https://cdn.scena.ai/project/10223/a1534390c938a8803877e3c24ccef91f4995f09d6a1dcd305e7273eb406b6499.mp4';
@@ -201,6 +203,8 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
   onOpenProjectFromJob,
 }) => {
   const { showToast } = useToast();
+  const { language } = useLanguage();
+  const expIntro = usePageIntroState(Boolean(showJobCardProp));
   const { isDark: themeIsDark, cardStyle } = useTheme();
   const resolvedExpTheme = resolveTheme(cardStyle);
   const isDark = themeIsDark;
@@ -930,12 +934,24 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
         );
       })()}
 
+      {expIntro.showIntroOverlay && !showJobCard && (
+        <PageOpeningIntro
+          variant="experience"
+          isVi={language !== 'en'}
+          onRevealStart={expIntro.onRevealStart}
+          onComplete={expIntro.onComplete}
+        />
+      )}
+
       {/* KHUNG TIMELINE SLIDER CARD — lùi mượt theo cơ chế Expand Card khi mở chi tiết */}
       <div
         aria-hidden={showJobCard}
         className={cn(
-          'w-full h-full min-h-0',
-          showJobCard ? 'absolute inset-0 pointer-events-none z-0' : 'relative z-10'
+          'w-full h-full min-h-0 transition-all duration-500',
+          showJobCard ? 'absolute inset-0 pointer-events-none z-0' : 'relative z-10',
+          expIntro.introState === 'active' && !showJobCard
+            ? 'opacity-0 scale-[0.97] pointer-events-none'
+            : 'opacity-100 scale-100'
         )}
       >
         <motion.div

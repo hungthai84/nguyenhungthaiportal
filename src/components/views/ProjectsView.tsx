@@ -1111,12 +1111,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
                     title="Hiển thị dạng lưới (Grid)"
                     onClick={() => handleSwitchViewLayout('grid')}
                   >
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <rect x="2" y="2" width="5" height="5" rx="1.2" />
-                      <rect x="9" y="2" width="5" height="5" rx="1.2" />
-                      <rect x="2" y="9" width="5" height="5" rx="1.2" />
-                      <rect x="9" y="9" width="5" height="5" rx="1.2" />
-                    </svg>
+                    <WebIcon name="layout-grid" className="w-3.5 h-3.5 shrink-0" />
                     <span className="hidden sm:inline">Lưới</span>
                   </button>
                   <button
@@ -1129,12 +1124,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
                     title="Hiển thị dạng danh sách"
                     onClick={() => handleSwitchViewLayout('list')}
                   >
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <rect x="2" y="2.5" width="3.5" height="3.5" rx="1" />
-                      <path d="M8 4.2h6" />
-                      <rect x="2" y="10" width="3.5" height="3.5" rx="1" />
-                      <path d="M8 11.7h6" />
-                    </svg>
+                    <WebIcon name="list" className="w-3.5 h-3.5 shrink-0" />
                     <span className="hidden sm:inline">Danh sách</span>
                   </button>
                 </div>
@@ -1333,13 +1323,10 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
                           title={isRead ? 'Bấm để hoàn tác trạng thái chưa xem' : 'Đánh dấu đã xem dự án này'}
                           onClick={(e) => handleToggleProjectRead(e, proj.id)}
                         >
-                          <svg viewBox="0 0 16 16" aria-hidden="true">
-                            {isRead ? (
-                              <path d="M3 8.5l3.2 3.2L13 5" />
-                            ) : (
-                              <circle cx="8" cy="8" r="5" />
-                            )}
-                          </svg>
+                          <WebIcon
+                            name={isRead ? 'check' : 'circle'}
+                            className="w-3.5 h-3.5 shrink-0"
+                          />
                           <span>{isRead ? 'Đã xem' : 'Đánh dấu xem'}</span>
                         </button>
 

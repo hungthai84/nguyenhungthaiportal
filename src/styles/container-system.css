@@ -109,7 +109,7 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 }
 
 /* Subcard & Chip adaptation inside #about-personal-info-card-right across narrow & wide columns */
-@container about-info-panel (max-width: 309px) {
+@container about-info-panel (max-width: 279px) {
   #about-personal-info-card-right {
     padding: 10px !important;
     gap: 8px !important;
@@ -117,6 +117,7 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 
   #about-personal-info-card-right .about-info-grid {
     grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: max-content !important;
     gap: 6px !important;
   }
 
@@ -149,7 +150,7 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   }
 }
 
-@container about-info-panel (min-width: 310px) and (max-width: 419px) {
+@container about-info-panel (min-width: 280px) and (max-width: 349px) {
   #about-personal-info-card-right {
     padding: 12px !important;
     gap: 8px !important;
@@ -157,15 +158,19 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
 
   #about-personal-info-card-right .about-info-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
+    grid-auto-rows: minmax(max-content, auto) !important;
+    align-items: stretch !important;
+    gap: 7px !important;
   }
 
   #about-personal-info-card-right .about-info-chip[data-chip-span="half"],
-  #about-personal-info-card-right .about-info-chip[data-chip-span="third"] {
+  #about-personal-info-card-right .about-info-chip[data-chip-span="third"],
+  #about-personal-info-card-right .about-info-chip[data-chip-span="contact-pair"] {
     grid-column: span 1 / span 1 !important;
   }
 
   #about-personal-info-card-right .about-info-chip[data-chip-span="third-last"],
+  #about-personal-info-card-right .about-info-chip[data-chip-span="address"],
   #about-personal-info-card-right .about-info-chip[data-chip-span="full"] {
     grid-column: 1 / -1 !important;
   }
@@ -173,21 +178,53 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   #about-personal-info-card-right .about-stats-strip {
     grid-column: 1 / -1 !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
+    gap: 7px !important;
   }
 }
 
-@container about-info-panel (min-width: 420px) {
+@container about-info-panel (min-width: 350px) and (max-width: 399px) {
   #about-personal-info-card-right .about-info-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-    gap: 6px !important;
+    grid-auto-rows: minmax(max-content, auto) !important;
+    align-items: stretch !important;
+    gap: 7px !important;
   }
 
   #about-personal-info-card-right .about-info-chip {
-    padding: 7px 10px !important;
+    padding: 8px 10px !important;
   }
 
-  #about-personal-info-card-right .about-info-chip[data-chip-span="half"] {
+  #about-personal-info-card-right .about-info-chip[data-chip-span="half"],
+  #about-personal-info-card-right .about-info-chip[data-chip-span="contact-pair"] {
+    grid-column: span 3 / span 3 !important;
+  }
+
+  #about-personal-info-card-right .about-info-chip[data-chip-span="third"],
+  #about-personal-info-card-right .about-info-chip[data-chip-span="third-last"] {
+    grid-column: span 2 / span 2 !important;
+  }
+
+  #about-personal-info-card-right .about-info-chip[data-chip-span="address"],
+  #about-personal-info-card-right .about-info-chip[data-chip-span="full"] {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@container about-info-panel (min-width: 400px) {
+  #about-personal-info-card-right .about-info-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    grid-auto-rows: minmax(max-content, auto) !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  #about-personal-info-card-right .about-info-chip {
+    padding: 8px 10px !important;
+  }
+
+  #about-personal-info-card-right .about-info-chip[data-chip-span="half"],
+  #about-personal-info-card-right .about-info-chip[data-chip-span="contact-pair"],
+  #about-personal-info-card-right .about-info-chip[data-chip-span="address"] {
     grid-column: span 3 / span 3 !important;
   }
 
@@ -203,7 +240,7 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   #about-personal-info-card-right .about-stats-strip {
     grid-column: 1 / -1 !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 6px !important;
+    gap: 8px !important;
   }
 }
 
@@ -707,13 +744,13 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   #letter-slide-2-grid,
   #letter-slide-3-grid,
   #letter-slide-4-bento-grid,
-  #about-intro-grid-2 {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
+  #about-intro-grid-2,
   #about-intro-card-2-scroll-viewport {
-    display: flex !important;
-    flex-direction: column !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: max-content !important;
+    align-items: stretch !important;
+    align-content: start !important;
   }
 
   #interview-main-content {
@@ -931,16 +968,13 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     min-height: clamp(260px, 38vh, 370px) !important;
   }
 
-  #about-intro-card-2-scroll-viewport {
-    display: flex !important;
-    flex-direction: column !important;
-  }
-
   #about-intro-grid-2,
   #about-intro-card-2-scroll-viewport {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: minmax(min-content, auto) !important;
     align-items: stretch !important;
+    align-content: start !important;
   }
 
   #about-intro-grid-2 > #about-career-goal-card,
@@ -1147,16 +1181,13 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     height: 100% !important;
   }
 
-  #about-intro-card-2-scroll-viewport {
-    display: flex !important;
-    flex-direction: column !important;
-  }
-
   #about-intro-grid-2,
   #about-intro-card-2-scroll-viewport {
     display: grid !important;
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    grid-auto-rows: minmax(min-content, 1fr) !important;
     align-items: stretch !important;
+    align-content: start !important;
   }
 
   html #about-intro-grid-1 {
@@ -1329,16 +1360,13 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     height: 100% !important;
   }
 
-  #about-intro-card-2-scroll-viewport {
-    display: flex !important;
-    flex-direction: column !important;
-  }
-
   #about-intro-grid-2,
   #about-intro-card-2-scroll-viewport {
     display: grid !important;
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    grid-auto-rows: minmax(min-content, 1fr) !important;
     align-items: stretch !important;
+    align-content: start !important;
   }
 
   html #about-intro-grid-1 {

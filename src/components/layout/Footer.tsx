@@ -44,8 +44,6 @@ const FooterComponent: React.FC<FooterProps> = ({
   const langPopupRef = useRef<HTMLDivElement>(null);
   const langPopupHlRef = useRef<HTMLSpanElement>(null);
   const rightPillBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const themeLastClickTimeRef = useRef<number>(0);
-  const themeDblHandledRef = useRef<boolean>(false);
 
   useSpringDropdownHighlight(langPopupRef, langPopupHlRef, {
     itemSelector: '.theme-dropdown-option',
@@ -151,7 +149,7 @@ const FooterComponent: React.FC<FooterProps> = ({
     }
   };
 
-  const { cardStyle, setCardStyle, isDark, colorSchemeMode, setColorSchemeMode } = useTheme();
+  const { cardStyle, setCardStyle, isDark } = useTheme();
   const resolvedFooterTheme = resolveTheme(cardStyle);
   const {
     langPillAccent,
@@ -339,52 +337,26 @@ const FooterComponent: React.FC<FooterProps> = ({
             : 'left-auto right-0 w-[348px] max-w-[calc(100vw-32px)]'
         } rounded-[var(--radius-popup,16px)] border p-2 z-[9999] flex flex-col gap-1 font-play text-left pointer-events-auto`}
       >
-        <div
-          role="group"
-          aria-label={isEn ? 'Color Scheme Mode' : 'Chế độ màu hiển thị'}
-          className="relative z-10 grid grid-cols-3 gap-1 p-1 mb-1 rounded-full border"
-          style={{
-            background: 'var(--bg-subcard, var(--bg-card))',
-            borderColor: 'var(--border-subcard)',
-          }}
-        >
-          {(
-            [
-              { mode: 'light' as const, icon: 'sun', labelVi: 'Sáng', labelEn: 'Light' },
-              { mode: 'system' as const, icon: 'monitor', labelVi: 'Hệ thống', labelEn: 'System' },
-              { mode: 'dark' as const, icon: 'moon', labelVi: 'Tối', labelEn: 'Dark' },
-            ]
-          ).map((item) => {
-            const active = colorSchemeMode === item.mode;
-            return (
-              <button
-                key={item.mode}
-                type="button"
-                aria-pressed={active}
-                onClick={() => {
-                  SoundEngine.playGlassChime();
-                  setColorSchemeMode(item.mode);
-                  onShowNotification(
-                    isEn
-                      ? `✓ Display mode: ${item.labelEn}`
-                      : `✓ Chế độ hiển thị: ${item.labelVi}`
-                  );
-                }}
-                className="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-full typo-badge font-bold cursor-pointer whitespace-nowrap border-0 transition-colors"
-                style={
-                  active
-                    ? {
-                        background: 'var(--bg-button-primary)',
-                        color: 'var(--text-button-primary, #FFFFFF)',
-                      }
-                    : { color: 'var(--text-secondary)' }
-                }
-              >
-                <WebIcon name={item.icon} className="w-3 h-3 shrink-0" />
-                <span>{isEn ? item.labelEn : item.labelVi}</span>
-              </button>
-            );
-          })}
+        <div className="relative z-10 mb-1">
+          <button
+            id="footer-open-interface-page-btn"
+            type="button"
+            onClick={handleOpenAppearancePage}
+            className="w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-[12px] border cursor-pointer transition-all hover:opacity-95 active:scale-[0.99]"
+            style={{
+              background: 'var(--bg-button-primary)',
+              borderColor: 'color-mix(in srgb, var(--color-primary, #6366F1) 45%, transparent)',
+              color: 'var(--text-button-primary, #FFFFFF)',
+            }}
+          >
+            <span className="flex items-center gap-2 min-w-0">
+              <WebIcon name="palette" className="w-4 h-4 shrink-0" />
+              <span className="typo-body-sm font-bold truncate">
+                {isEn ? 'Open Theme Studio' : 'Vào trang Giao diện'}
+              </span>
+            </span>
+            <WebIcon name="arrow-right" className="w-4 h-4 shrink-0" />
+          </button>
         </div>
 
         <div className="relative z-10 max-h-[min(70vh,460px)] overflow-y-auto no-scrollbar flex flex-col gap-1">
@@ -803,37 +775,15 @@ const FooterComponent: React.FC<FooterProps> = ({
                     aria-current={currentTabIndex === 15 ? 'page' : undefined}
                     data-active={currentTabIndex === 15 || isThemeMenuOpen ? 'true' : 'false'}
                     onFocus={() => setFocusedRightBtn(1)}
-                    onClick={(e) => {
-                      setIsLangMenuOpen(false);
-                      const now = Date.now();
-                      const isRapidSecondClick =
-                        e.detail >= 2 || now - themeLastClickTimeRef.current <= 320;
-                      if (isRapidSecondClick) {
-                        themeDblHandledRef.current = true;
-                        themeLastClickTimeRef.current = 0;
-                        e.currentTarget.blur();
-                        handleOpenAppearancePage();
-                        return;
-                      }
-                      themeDblHandledRef.current = false;
-                      themeLastClickTimeRef.current = now;
+                    onClick={() => {
                       SoundEngine.playTap();
+                      setIsLangMenuOpen(false);
                       setIsThemeMenuOpen((prev) => !prev);
-                    }}
-                    onDoubleClick={(e) => {
-                      e.stopPropagation();
-                      e.currentTarget.blur();
-                      if (themeDblHandledRef.current) {
-                        themeDblHandledRef.current = false;
-                        return;
-                      }
-                      themeLastClickTimeRef.current = 0;
-                      handleOpenAppearancePage();
                     }}
                     title={
                       isEn
-                        ? `Theme (${THEME_FOUR_WORD_NAMES[cardStyle]?.en || t(activeThemeConfig.shortBadge)}) · Click: List · Double-click: Theme page`
-                        : `Giao diện (${THEME_FOUR_WORD_NAMES[cardStyle]?.vi || activeThemeConfig.shortBadge}) · Nhấn 1 lần: Danh sách · Nhấn đúp: Mở trang Giao diện`
+                        ? `Theme (${THEME_FOUR_WORD_NAMES[cardStyle]?.en || t(activeThemeConfig.shortBadge)})`
+                        : `Giao diện (${THEME_FOUR_WORD_NAMES[cardStyle]?.vi || activeThemeConfig.shortBadge})`
                     }
                     aria-expanded={isThemeMenuOpen}
                     className="nav-pill relative z-10 inline-flex items-center justify-center sm:justify-start rounded-[999px] gap-0 sm:gap-[8px] cursor-pointer border"

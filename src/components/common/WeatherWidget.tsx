@@ -66,51 +66,51 @@ interface WmoConditionMeta {
   condition: string;
   labelVi: string;
   labelEn: string;
-  faIcon: string;
+  lucideIcon: string;
   tone: 'sun' | 'cloud' | 'rain' | 'storm' | 'night';
 }
 
 const resolveWmoCondition = (code: number, isDay = true): WmoConditionMeta => {
   if (code === 0) {
     return isDay
-      ? { condition: 'Sunny', labelVi: 'Trời quang, nắng', labelEn: 'Clear Sky', faIcon: 'fa-solid fa-sun', tone: 'sun' }
-      : { condition: 'Sunny', labelVi: 'Đêm quang mây', labelEn: 'Clear Night', faIcon: 'fa-solid fa-moon', tone: 'night' };
+      ? { condition: 'Sunny', labelVi: 'Trời quang, nắng', labelEn: 'Clear Sky', lucideIcon: 'sun', tone: 'sun' }
+      : { condition: 'Sunny', labelVi: 'Đêm quang mây', labelEn: 'Clear Night', lucideIcon: 'moon', tone: 'night' };
   }
   if (code === 1) {
     return isDay
-      ? { condition: 'Cloudy', labelVi: 'Ít mây, nắng nhẹ', labelEn: 'Mainly Clear', faIcon: 'fa-solid fa-cloud-sun', tone: 'sun' }
-      : { condition: 'Cloudy', labelVi: 'Ít mây', labelEn: 'Mainly Clear', faIcon: 'fa-solid fa-cloud-moon', tone: 'night' };
+      ? { condition: 'Cloudy', labelVi: 'Ít mây, nắng nhẹ', labelEn: 'Mainly Clear', lucideIcon: 'cloud-sun', tone: 'sun' }
+      : { condition: 'Cloudy', labelVi: 'Ít mây', labelEn: 'Mainly Clear', lucideIcon: 'cloud-moon', tone: 'night' };
   }
   if (code === 2) {
     return isDay
-      ? { condition: 'Cloudy', labelVi: 'Có mây rải rác', labelEn: 'Partly Cloudy', faIcon: 'fa-solid fa-cloud-sun', tone: 'cloud' }
-      : { condition: 'Cloudy', labelVi: 'Có mây', labelEn: 'Partly Cloudy', faIcon: 'fa-solid fa-cloud-moon', tone: 'cloud' };
+      ? { condition: 'Cloudy', labelVi: 'Có mây rải rác', labelEn: 'Partly Cloudy', lucideIcon: 'cloud-sun', tone: 'cloud' }
+      : { condition: 'Cloudy', labelVi: 'Có mây', labelEn: 'Partly Cloudy', lucideIcon: 'cloud-moon', tone: 'cloud' };
   }
   if (code === 3) {
-    return { condition: 'Overcast', labelVi: 'Nhiều mây, âm u', labelEn: 'Overcast', faIcon: 'fa-solid fa-cloud', tone: 'cloud' };
+    return { condition: 'Overcast', labelVi: 'Nhiều mây, âm u', labelEn: 'Overcast', lucideIcon: 'cloud', tone: 'cloud' };
   }
   if (code === 45 || code === 48) {
-    return { condition: 'Overcast', labelVi: 'Sương mù', labelEn: 'Foggy', faIcon: 'fa-solid fa-smog', tone: 'cloud' };
+    return { condition: 'Overcast', labelVi: 'Sương mù', labelEn: 'Foggy', lucideIcon: 'cloud-fog', tone: 'cloud' };
   }
   if ([51, 53, 55, 56, 57].includes(code)) {
-    return { condition: 'Heavy Rain', labelVi: 'Mưa phùn nhẹ', labelEn: 'Drizzle', faIcon: 'fa-solid fa-cloud-rain', tone: 'rain' };
+    return { condition: 'Heavy Rain', labelVi: 'Mưa phùn nhẹ', labelEn: 'Drizzle', lucideIcon: 'cloud-drizzle', tone: 'rain' };
   }
   if ([61, 63, 80, 81].includes(code)) {
-    return { condition: 'Heavy Rain', labelVi: 'Mưa rào', labelEn: 'Rain Showers', faIcon: 'fa-solid fa-cloud-rain', tone: 'rain' };
+    return { condition: 'Heavy Rain', labelVi: 'Mưa rào', labelEn: 'Rain Showers', lucideIcon: 'cloud-rain', tone: 'rain' };
   }
   if ([65, 66, 67, 82].includes(code)) {
-    return { condition: 'Heavy Rain', labelVi: 'Mưa lớn', labelEn: 'Heavy Rain', faIcon: 'fa-solid fa-cloud-showers-heavy', tone: 'rain' };
+    return { condition: 'Heavy Rain', labelVi: 'Mưa lớn', labelEn: 'Heavy Rain', lucideIcon: 'cloud-showers-heavy', tone: 'rain' };
   }
   if ([71, 73, 75, 77, 85, 86].includes(code)) {
-    return { condition: 'Overcast', labelVi: 'Tuyết rơi', labelEn: 'Snow', faIcon: 'fa-solid fa-snowflake', tone: 'cloud' };
+    return { condition: 'Overcast', labelVi: 'Tuyết rơi', labelEn: 'Snow', lucideIcon: 'snowflake', tone: 'cloud' };
   }
   if (code === 95 || code === 96) {
-    return { condition: 'Thunder Storm', labelVi: 'Giông bão', labelEn: 'Thunderstorm', faIcon: 'fa-solid fa-cloud-bolt', tone: 'storm' };
+    return { condition: 'Thunder Storm', labelVi: 'Giông bão', labelEn: 'Thunderstorm', lucideIcon: 'cloud-lightning', tone: 'storm' };
   }
   if (code >= 99) {
-    return { condition: 'Lightning', labelVi: 'Giông sét mạnh', labelEn: 'Severe Thunderstorm', faIcon: 'fa-solid fa-bolt', tone: 'storm' };
+    return { condition: 'Lightning', labelVi: 'Giông sét mạnh', labelEn: 'Severe Thunderstorm', lucideIcon: 'zap', tone: 'storm' };
   }
-  return { condition: 'Cloudy', labelVi: 'Nhiều mây', labelEn: 'Cloudy', faIcon: 'fa-solid fa-cloud', tone: 'cloud' };
+  return { condition: 'Cloudy', labelVi: 'Nhiều mây', labelEn: 'Cloudy', lucideIcon: 'cloud', tone: 'cloud' };
 };
 
 const resolveCompactConditionLabel = (code: number, isEn: boolean): string => {
@@ -549,111 +549,111 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
     return [
       {
         id: 'condition',
-        icon: wmoMeta.faIcon,
+        icon: wmoMeta.lucideIcon,
         color: getToneColor(wmoMeta.tone),
         label: isEn ? 'Sky Condition' : 'Trạng thái thời tiết',
         value: `${fullConditionLabel} (WMO ${activeCode})`,
       },
       {
         id: 'temp',
-        icon: 'fa-solid fa-temperature-half',
+        icon: 'thermometer',
         color: '#F97316',
         label: isEn ? 'Current / Feels Like' : 'Nhiệt độ / Cảm giác như',
         value: `${displayTemp}°C / ${feelsLike}`,
       },
       {
         id: 'range',
-        icon: 'fa-solid fa-arrows-left-right',
+        icon: 'arrow-left-right',
         color: '#EF4444',
         label: isEn ? "Today's Low — High" : 'Biên độ nhiệt hôm nay (Thấp — Cao)',
         value: tempRange,
       },
       {
         id: 'humidity',
-        icon: 'fa-solid fa-droplet',
+        icon: 'droplet',
         color: '#0EA5E9',
         label: isEn ? 'Humidity / Dew Point' : 'Độ ẩm / Điểm sương',
         value: `${humidity} / ${dewPoint}`,
       },
       {
         id: 'rain',
-        icon: 'fa-solid fa-cloud-rain',
+        icon: 'cloud-rain',
         color: '#2563EB',
         label: isEn ? 'Rain Chance / Precipitation' : 'Xác suất mưa / Lượng mưa hiện tại',
         value: `${rainProb} · ${rainVol}`,
       },
       {
         id: 'rain-sum',
-        icon: 'fa-solid fa-umbrella',
+        icon: 'umbrella',
         color: '#3B82F6',
         label: isEn ? 'Total Daily Rainfall' : 'Tổng lượng mưa dự kiến hôm nay',
         value: rainDaily,
       },
       {
         id: 'wind',
-        icon: 'fa-solid fa-wind',
+        icon: 'wind',
         color: '#14B8A6',
         label: isEn ? 'Wind Speed / Gusts' : 'Tốc độ gió / Gió giật',
         value: `${windText} / ${gustText}`,
       },
       {
         id: 'wind-dir',
-        icon: 'fa-solid fa-compass',
+        icon: 'compass',
         color: '#06B6D4',
         label: isEn ? 'Wind Direction' : 'Hướng gió',
         value: formatWindDirection(snapshot?.windDirection ?? null, isEn),
       },
       {
         id: 'uv',
-        icon: 'fa-solid fa-sun',
+        icon: 'sun',
         color: '#F59E0B',
         label: isEn ? 'Max UV Index' : 'Chỉ số tia UV tối đa',
         value: formatUvLevel(todayForecast?.uvMax ?? null, isEn),
       },
       {
         id: 'clouds',
-        icon: 'fa-solid fa-cloud',
+        icon: 'cloud',
         color: '#64748B',
         label: isEn ? 'Cloud Cover' : 'Độ che phủ mây',
         value: clouds,
       },
       {
         id: 'pressure',
-        icon: 'fa-solid fa-gauge-high',
+        icon: 'gauge',
         color: '#8B5CF6',
         label: isEn ? 'Atmospheric Pressure' : 'Áp suất khí quyển (MSL)',
         value: pressure,
       },
       {
         id: 'visibility',
-        icon: 'fa-solid fa-eye',
+        icon: 'eye',
         color: '#10B981',
         label: isEn ? 'Visibility' : 'Tầm nhìn xa',
         value: visibility,
       },
       {
         id: 'sun-cycle',
-        icon: 'fa-solid fa-clock',
+        icon: 'clock',
         color: '#EA580C',
         label: isEn ? 'Sunrise / Sunset' : 'Bình minh / Hoàng hôn',
         value: sunCycle,
       },
       {
         id: 'location',
-        icon: 'fa-solid fa-location-dot',
+        icon: 'map-pin',
         color: '#EC4899',
         label: isEn ? 'Coordinates & Timezone' : 'Tọa độ & Múi giờ',
         value: `${coords} · ${tzLabel}`,
       },
       {
         id: 'updated',
-        icon: 'fa-solid fa-arrows-rotate',
+        icon: 'refresh-cw',
         color: '#6366F1',
         label: isEn ? 'Last Synced' : 'Cập nhật gần nhất',
         value: snapshot ? `${snapshot.updatedAt} (Open-Meteo)` : isEn ? 'Syncing...' : 'Đang đồng bộ...',
       },
     ];
-  }, [activeCode, displayTemp, fullConditionLabel, isEn, snapshot, todayForecast, wmoMeta.faIcon, wmoMeta.tone, iconPalette]);
+  }, [activeCode, displayTemp, fullConditionLabel, isEn, snapshot, todayForecast, wmoMeta.lucideIcon, wmoMeta.tone, iconPalette]);
 
   const handleOpenDetails = () => {
     onCycle?.();
@@ -709,19 +709,19 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
             aria-hidden="true"
           />
 
-          {/* 2. Ở GIỮA: ICON THỜI TIẾT FA 6.7.2 + NHIỆT ĐỘ + TRẠNG THÁI + KHU VỰC */}
+          {/* 2. Ở GIỮA: ICON THỜI TIẾT LUCIDE + NHIỆT ĐỘ + TRẠNG THÁI + KHU VỰC */}
           <div className="relative z-20 flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0 min-w-0">
             <div
               className="relative shrink-0 w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center"
               data-weather-theme={activeStyleId}
             >
-              <i
-                className={`${wmoMeta.faIcon} web-icon web-icon-fa w-5 h-5 sm:w-6 sm:h-6`}
+              <WebIcon
+                name={wmoMeta.lucideIcon}
+                className="w-5 h-5 sm:w-6 sm:h-6 shrink-0"
                 style={{
                   color: getToneColor(wmoMeta.tone),
                   filter: iconPalette.glyphShadow,
                 }}
-                aria-hidden="true"
               />
             </div>
             <div className="flex flex-col justify-center leading-tight text-left min-w-0">
@@ -796,10 +796,10 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
           onClose={() => setIsDetailsOpen(false)}
           title={isEn ? 'Detailed Weather Information' : 'Thông Tin Thời Tiết Chi Tiết'}
           icon={
-            <i
-              className={`${wmoMeta.faIcon} web-icon web-icon-fa w-5 h-5`}
+            <WebIcon
+              name={wmoMeta.lucideIcon}
+              className="w-5 h-5 shrink-0"
               style={{ color: getToneColor(wmoMeta.tone) }}
-              aria-hidden="true"
             />
           }
           maxWidth="2xl"
@@ -818,10 +818,10 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
                     borderColor: 'var(--border-subcard, var(--border-color))',
                   }}
                 >
-                  <i
-                    className={`${wmoMeta.faIcon} web-icon web-icon-fa w-7 h-7`}
+                  <WebIcon
+                    name={wmoMeta.lucideIcon}
+                    className="w-7 h-7 shrink-0"
                     style={{ color: getToneColor(wmoMeta.tone) }}
-                    aria-hidden="true"
                   />
                 </div>
                 <div className="min-w-0">
@@ -908,10 +908,10 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
                       className="flex items-center gap-2.5 min-w-0 typo-body-sm font-medium"
                       style={{ color: 'var(--text-secondary)' }}
                     >
-                      <i
-                        className={`${row.icon} web-icon web-icon-fa w-4 h-4 shrink-0`}
+                      <WebIcon
+                        name={row.icon}
+                        className="w-4 h-4 shrink-0"
                         style={{ color: row.color }}
-                        aria-hidden="true"
                       />
                       <span className="truncate">{row.label}</span>
                     </dt>
@@ -960,10 +960,10 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
                           className="flex items-center gap-2 flex-1 min-w-0"
                           style={{ color: 'var(--text-secondary)' }}
                         >
-                          <i
-                            className={`${slotMeta.faIcon} web-icon web-icon-fa w-4 h-4 shrink-0`}
+                          <WebIcon
+                            name={slotMeta.lucideIcon}
+                            className="w-4 h-4 shrink-0"
                             style={{ color: getToneColor(slotMeta.tone) }}
-                            aria-hidden="true"
                           />
                           <span className="truncate">
                             {isEn ? slotMeta.labelEn : slotMeta.labelVi}
@@ -973,7 +973,7 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
                           className="inline-flex items-center gap-1 typo-caption font-semibold tabular-nums w-14 justify-end shrink-0"
                           style={{ color: '#0EA5E9' }}
                         >
-                          <i className="fa-solid fa-droplet web-icon web-icon-fa w-3 h-3" aria-hidden="true" />
+                          <WebIcon name="droplet" className="w-3 h-3 shrink-0" />
                           <span>{slot.precipProb !== null ? `${slot.precipProb}%` : '—'}</span>
                         </span>
                         <span
@@ -1023,10 +1023,10 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
                           className="flex items-center gap-2 flex-1 min-w-0"
                           style={{ color: 'var(--text-secondary)' }}
                         >
-                          <i
-                            className={`${dayMeta.faIcon} web-icon web-icon-fa w-4 h-4 shrink-0`}
+                          <WebIcon
+                            name={dayMeta.lucideIcon}
+                            className="w-4 h-4 shrink-0"
                             style={{ color: getToneColor(dayMeta.tone) }}
-                            aria-hidden="true"
                           />
                           <span className="truncate">
                             {isEn ? dayMeta.labelEn : dayMeta.labelVi}
@@ -1036,7 +1036,7 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
                           className="hidden sm:inline-flex items-center gap-1 typo-caption font-semibold tabular-nums w-14 justify-end shrink-0"
                           style={{ color: '#0EA5E9' }}
                         >
-                          <i className="fa-solid fa-droplet web-icon web-icon-fa w-3 h-3" aria-hidden="true" />
+                          <WebIcon name="droplet" className="w-3 h-3 shrink-0" />
                           <span>{day.precipProbMax !== null ? `${Math.round(day.precipProbMax)}%` : '—'}</span>
                         </span>
                         <span

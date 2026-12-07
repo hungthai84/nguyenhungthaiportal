@@ -90,10 +90,11 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = React.memo(({
             borderColor: `${item.color}40`,
           }}
         >
-          <i
-            className={`fa-solid ${item.highlightIconName} typo-body-sm`}
+          <WebIcon
+            name={item.highlightIconName || 'award'}
+            className="w-4 h-4 shrink-0"
             style={{ color: item.color }}
-          ></i>
+          />
           <span className="typo-caption font-bold" style={{ color: item.color }}>
             {item.highlightVi}
           </span>

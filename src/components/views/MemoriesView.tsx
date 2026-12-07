@@ -122,20 +122,30 @@ const ParallaxMemoryCard: React.FC<ParallaxMemoryCardProps> = React.memo(
           }
         }}
         className={cn(
-          'pinterest-memory-card card memory-photo-item group relative break-inside-avoid mb-2 flex flex-col p-[5px] rounded-[var(--radius-card,14px)] overflow-hidden border border-[var(--surface-secondary-border,var(--border-subcard))] bg-[var(--surface-secondary-bg,var(--bg-card))] shadow-[var(--surface-secondary-shadow,var(--shadow-card))] transition-all duration-300 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-2',
+          'pinterest-memory-card card memory-photo-item group relative inline-block w-full break-inside-avoid mb-[10px] flex flex-col p-[5px] overflow-hidden border border-[var(--surface-secondary-border,var(--border-subcard))] bg-[var(--surface-secondary-bg,var(--bg-card))] shadow-[var(--surface-secondary-shadow,var(--shadow-card))] transition-all duration-300 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-2',
           isBlurred && 'blur'
         )}
-        style={{ padding: '5px' }}
+        style={{
+          padding: '5px',
+          borderRadius: 'var(--radius-image, var(--radius-card, var(--radius-global, 14px)))',
+        }}
       >
-        {/* Khung hình ảnh lấp đầy thẻ kỷ niệm */}
+        {/* Khung hình ảnh bên trong lấp đầy thẻ kỷ niệm với bo góc đồng tâm */}
         <div
-          data-media-card="image"
-          className="memory-card-media-frame relative w-full h-full min-h-[220px] overflow-hidden rounded-[calc(var(--radius-card,14px)-2px)] bg-slate-950/20 flex items-center justify-center"
+          data-memory-media-frame="true"
+          className={cn(
+            'memory-card-media-frame relative w-full overflow-hidden bg-slate-950/20',
+            !isLoaded && 'min-h-[180px] flex items-center justify-center'
+          )}
+          style={{
+            borderRadius: 'max(0px, calc(var(--radius-image, var(--radius-card, var(--radius-global, 14px))) - 5px))',
+            clipPath: 'inset(0 round max(0px, calc(var(--radius-image, var(--radius-card, var(--radius-global, 14px))) - 5px)))',
+          }}
         >
           {/* Lớp ánh sáng phản chiếu gương khi rê chuột */}
           <div ref={shineRef} className="shineLayer absolute inset-0 z-15 pointer-events-none" />
 
-          {/* Ảnh kỷ niệm độ nét cao lắp đầy */}
+          {/* Ảnh kỷ niệm độ nét cao theo tỷ lệ tự nhiên (Pinterest Waterfall) */}
           <BlurUpImage
             ref={imgRef}
             src={item.imageUrl}
@@ -146,10 +156,7 @@ const ParallaxMemoryCard: React.FC<ParallaxMemoryCardProps> = React.memo(
             onReadyChange={(ok) => {
               if (ok) setIsLoaded(true);
             }}
-            className={cn(
-              'absolute inset-0 w-full h-full object-cover block transition-transform duration-500 ease-out group-hover:scale-105',
-              !isLoaded && 'min-h-[220px]'
-            )}
+            className="memory-crisp-img w-full h-auto object-cover block rounded-[inherit] transition-transform duration-500 ease-out group-hover:scale-105"
           />
 
           {/* Huy hiệu năm cố định góc trên bên phải */}
@@ -564,7 +571,7 @@ export const MemoriesView: React.FC<MemoriesViewProps> = ({ currentTheme = 'liqu
               <div
                 id="memories-grid"
                 style={{ width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}
-                className="w-full max-w-full columns-1 sm:columns-2 lg:columns-4 gap-[10px] space-y-[10px] pt-1 mx-auto"
+                className="w-full max-w-full columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-[10px] pt-1 mx-auto"
               >
                 {filteredMemories.map((item, idx) => (
                   <ParallaxMemoryCard

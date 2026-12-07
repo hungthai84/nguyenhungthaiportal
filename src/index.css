@@ -311,9 +311,8 @@ body,
   display: none !important;
 }
 
-/* Keep header/footer inner nav wrapper transparent without shadow */
-#app-header,
-#app-header *,
+/* Keep header inner nav wrapper transparent without shadow */
+#app-header #header-center,
 #app-header nav {
   box-shadow: none !important;
   filter: none !important;
@@ -360,7 +359,6 @@ html:not([data-surface-depth="flat"]) :is(
   gap: 15px !important;
   row-gap: 15px !important;
   column-gap: 15px !important;
-  box-shadow: var(--layer-l1-shadow, var(--surface-primary-shadow, var(--shadow-card))) !important;
 }
 
 /* Unified Full-Width Viewport, Outer Page Container & Centered Level-01 Main Card */
@@ -476,8 +474,8 @@ html #about-intro-card-2-scroll-viewport {
   gap: 15px !important;
   row-gap: 15px !important;
   column-gap: 15px !important;
-  align-items: start !important;
-  align-content: safe center !important;
+  align-items: stretch !important;
+  align-content: start !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
   background: transparent !important;
@@ -1611,9 +1609,7 @@ html #project-detail-banner .project-detail-banner-media,
 html #project-detail-banner .project-detail-banner-scrim,
 html #wallpaper-page-container .themed-image-card[id^="wallpaper-card-"],
 html #wallpaper-page-container [id^="wallpaper-card-media-"],
-html #wallpaper-page-container #wallpaper-card-preview-none,
-html #memories-page-container [id^="memory-card-"],
-html .memory-photo-item {
+html #wallpaper-page-container #wallpaper-card-preview-none {
   border-radius: var(--radius-image, 14px) !important;
   overflow: hidden !important;
   isolation: isolate;
@@ -1621,15 +1617,35 @@ html .memory-photo-item {
   clip-path: inset(0 round var(--radius-image, 14px));
 }
 
+html #memories-page-container [id^="memory-card-"],
+html .memory-photo-item {
+  padding: 5px !important;
+  border-radius: var(--radius-image, var(--radius-card, var(--radius-global, 14px))) !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  -webkit-clip-path: inset(0 round var(--radius-image, var(--radius-card, var(--radius-global, 14px))));
+  clip-path: inset(0 round var(--radius-image, var(--radius-card, var(--radius-global, 14px))));
+}
+
+html .memory-photo-item .memory-card-media-frame {
+  border-radius: max(0px, calc(var(--radius-image, var(--radius-card, var(--radius-global, 14px))) - 5px)) !important;
+  overflow: hidden !important;
+  -webkit-clip-path: inset(0 round max(0px, calc(var(--radius-image, var(--radius-card, var(--radius-global, 14px))) - 5px)));
+  clip-path: inset(0 round max(0px, calc(var(--radius-image, var(--radius-card, var(--radius-global, 14px))) - 5px)));
+}
+
 html #education-courses-grid .education-course-card .education-card-banner img,
 html #education-certificates-card .education-card-banner img,
 html #project-detail-banner .project-detail-banner-media img,
 html #wallpaper-page-container [id^="wallpaper-card-media-"] > img,
 html #wallpaper-page-container [id^="wallpaper-card-media-"] > video,
-html #wallpaper-page-container [id^="wallpaper-card-media-"] > div,
-html #memories-page-container [id^="memory-card-"] > img,
-html .memory-photo-item > img.memory-crisp-img {
+html #wallpaper-page-container [id^="wallpaper-card-media-"] > div {
   border-radius: var(--radius-image, 14px) !important;
+}
+
+html #memories-page-container [id^="memory-card-"] img.memory-crisp-img,
+html .memory-photo-item img.memory-crisp-img {
+  border-radius: inherit !important;
 }
 
 /* 4. Hero Banners (#services-hero-banner & All Similar Banners): All-Theme Sync + Deep Drop Shadow across All Viewports */
@@ -1899,7 +1915,10 @@ html [id$="-cards-track"]::after {
   html [id^="education-detail-panel-"],
   html #el-p1-div-85,
   html #memories-page-container [id^="memory-card-"],
-  html .memory-photo-item,
+  html .memory-photo-item {
+    padding: 5px !important;
+  }
+
   html #wallpaper-page-container [id^="wallpaper-card-media-"],
   html .project-card-banner,
   html button.exp-bento-rect-btn.aspect-\[16\/10\] {
@@ -2619,7 +2638,18 @@ html.dark[data-card-style] :is(#weather-card, #weather-widget-card, .weather-car
 /*   - Strict 15px padding for inner hover overlay elements                  */
 /* ========================================================================= */
 html #memories-page-container [id^="memory-card-"],
-html[data-card-style] #memories-page-container [id^="memory-card-"],
+html[data-card-style] #memories-page-container [id^="memory-card-"] {
+  padding: 5px !important;
+  border-radius: var(--radius-image, var(--radius-card, var(--radius-global, 14px))) !important;
+  -webkit-clip-path: inset(0 round var(--radius-image, var(--radius-card, var(--radius-global, 14px)))) !important;
+  clip-path: inset(0 round var(--radius-image, var(--radius-card, var(--radius-global, 14px)))) !important;
+  border: var(--card-border-width, 1px) solid var(--border-image-card, var(--border-color)) !important;
+  outline: var(--outline-image-card, none) !important;
+  outline-offset: var(--outline-offset-image-card, 0px) !important;
+  box-shadow: var(--shadow-image-card, var(--shadow-card)) !important;
+  overflow: hidden !important;
+}
+
 html .themed-image-card:not([data-media-card="video"]):not(#wallpaper-cards-grid *),
 html[data-card-style] .themed-image-card:not([data-media-card="video"]):not(#wallpaper-cards-grid *),
 html [data-media-card="image"]:not(#wallpaper-cards-grid *):not(.project-card-banner),
@@ -2657,7 +2687,10 @@ html[data-card-style] #experience-video-card-2026 {
   overflow: hidden !important;
 }
 
-html #memories-page-container [id^="memory-card-"] > img.memory-crisp-img,
+html #memories-page-container [id^="memory-card-"] .memory-card-media-frame img.memory-crisp-img {
+  border-radius: inherit !important;
+}
+
 html [data-media-card="image"]:not(#wallpaper-cards-grid *):not(.project-card-banner) > img,
 html .themed-image-frame,
 html[data-card-style] .themed-image-frame {
@@ -4601,7 +4634,7 @@ html:root body #weather-widget-card[data-section-card="true"],
 html:root[data-card-style] body #weather-widget-card[data-section-card="true"],
 html:root body :is(#weather-widget-card, #weather-card, .weather-card),
 html:root[data-card-style] body :is(#weather-widget-card, #weather-card, .weather-card) {
-  border-radius: var(--radius-widget, var(--radius-subcard, var(--radius-card, 14px))) !important;
+  border-radius: 10px !important;
 }
 
 /* Card Elevation Hierarchy is defined at the end of this stylesheet */
@@ -4887,6 +4920,78 @@ html:root[data-card-style] body :is(
   html:root[data-card-style] body #horoscope-page-container #horoscope-hero-banner {
     display: none !important;
   }
+}
+
+/* ========================================================================= */
+/* EDUCATION HERO BANNER — COMPACT / COLLAPSIBLE STATE (ALL 25 THEMES)       */
+/* ========================================================================= */
+html:root body #education-hero-banner[data-banner-compact="true"],
+html:root[data-card-style] body #education-hero-banner[data-banner-compact="true"],
+html.dark:root body #education-hero-banner[data-banner-compact="true"],
+html.dark:root[data-card-style] body #education-hero-banner[data-banner-compact="true"] {
+  min-height: 56px !important;
+  height: auto !important;
+  max-height: none !important;
+  padding: 8px 14px !important;
+  gap: 0 !important;
+  row-gap: 0 !important;
+  justify-content: center !important;
+}
+
+html:root body #education-hero-banner[data-banner-compact="true"] > :is(.project-detail-banner-media, .project-detail-banner-scrim),
+html:root[data-card-style] body #education-hero-banner[data-banner-compact="true"] > :is(.project-detail-banner-media, .project-detail-banner-scrim),
+html:root body #education-hero-banner[data-banner-compact="true"] .banner-quote,
+html:root[data-card-style] body #education-hero-banner[data-banner-compact="true"] .banner-quote,
+html:root body #education-hero-banner[data-banner-compact="true"] #education-hero-banner-filter-row,
+html:root[data-card-style] body #education-hero-banner[data-banner-compact="true"] #education-hero-banner-filter-row {
+  display: none !important;
+}
+
+html:root body #education-hero-banner[data-banner-compact="true"] #education-hero-banner-header,
+html:root[data-card-style] body #education-hero-banner[data-banner-compact="true"] #education-hero-banner-header {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+
+html:root body #education-hero-banner[data-banner-compact="true"] .card-header-sync,
+html:root[data-card-style] body #education-hero-banner[data-banner-compact="true"] .card-header-sync,
+html.dark:root body #education-hero-banner[data-banner-compact="true"] .card-header-sync,
+html.dark:root[data-card-style] body #education-hero-banner[data-banner-compact="true"] .card-header-sync {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--text-link, var(--color-primary)) !important;
+}
+
+html:root body #education-hero-banner[data-banner-compact="true"] .card-header-sync :is(h1, h2, h3, svg),
+html:root[data-card-style] body #education-hero-banner[data-banner-compact="true"] .card-header-sync :is(h1, h2, h3, svg),
+html.dark:root body #education-hero-banner[data-banner-compact="true"] .card-header-sync :is(h1, h2, h3, svg),
+html.dark:root[data-card-style] body #education-hero-banner[data-banner-compact="true"] .card-header-sync :is(h1, h2, h3, svg) {
+  color: var(--text-link, var(--color-primary)) !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+html:root body #education-hero-banner[data-banner-compact="true"] .edu-header-timeline-slot,
+html:root[data-card-style] body #education-hero-banner[data-banner-compact="true"] .edu-header-timeline-slot {
+  display: inline-flex !important;
+}
+
+html:root body #education-hero-banner:not([data-banner-compact="true"]) .edu-header-timeline-slot,
+html:root[data-card-style] body #education-hero-banner:not([data-banner-compact="true"]) .edu-header-timeline-slot {
+  display: none !important;
 }
 
 /* ========================================================================= */
@@ -6966,13 +7071,13 @@ html:root[data-card-style="mica-fluent"] body :is(#app-footer, #app-footer:hover
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  background: rgba(255, 255, 255, 0.30) !important;
-  background-color: rgba(255, 255, 255, 0.30) !important;
+  background: rgba(255, 255, 255, 0.34) !important;
+  background-color: rgba(255, 255, 255, 0.34) !important;
   background-image: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.38) !important;
-  box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
+  box-shadow: var(--shell-surface-shadow, var(--surface-primary-shadow)) !important;
+  backdrop-filter: blur(24px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
   border-top-left-radius: var(--radius-footer-tl, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
   border-top-right-radius: var(--radius-footer-tr, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
   border-bottom-left-radius: var(--radius-footer-bl, 0px) !important;
@@ -7650,13 +7755,13 @@ html:root[data-card-style="mica-fluent"] body :is(
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"]
 ):is(*, :hover, :focus-within) {
-  background: rgba(255, 255, 255, 0.30) !important;
-  background-color: rgba(255, 255, 255, 0.30) !important;
+  background: rgba(255, 255, 255, 0.34) !important;
+  background-color: rgba(255, 255, 255, 0.34) !important;
   background-image: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.38) !important;
-  box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
+  box-shadow: var(--shell-surface-shadow, var(--surface-primary-shadow)) !important;
+  backdrop-filter: blur(24px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
   color: var(--text-primary) !important;
   filter: none !important;
   -webkit-filter: none !important;
@@ -7669,13 +7774,13 @@ html:root[data-card-style="mica-fluent"] body :is(
 
 @media screen {
   html:root[data-card-style="mica-fluent"] body #pdf-page-container {
-    background: rgba(255, 255, 255, 0.30) !important;
-    background-color: rgba(255, 255, 255, 0.30) !important;
+    background: rgba(255, 255, 255, 0.34) !important;
+    background-color: rgba(255, 255, 255, 0.34) !important;
     background-image: none !important;
-    border: 1px solid rgba(255, 255, 255, 0.38) !important;
-    box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.48) !important;
+    box-shadow: var(--shell-surface-shadow, var(--surface-primary-shadow)) !important;
+    backdrop-filter: blur(24px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
     border-radius: var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))) !important;
   }
 }
@@ -8992,6 +9097,7 @@ html:root.dark:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-
 
 /* 2. Giao diện chất liệu thủ công (Da Bò Sáng & Gỗ Óc Chó Sáng/Tối): không kính mờ, bóng & bề mặt đồng nhất */
 html:root:is([data-card-style="cowhide-leather"], [data-card-style="light-cowhide-leather"], [data-card-style="walnut-wood"], [data-card-style="light-walnut-wood"]) body :is(
+  #app-header,
   #app-footer,
   [data-main-card="true"]:not(#education-main-card),
   [id$="-main-card"]:not(#education-main-card),
@@ -9021,6 +9127,7 @@ html:root:is([data-card-style="cowhide-leather"], [data-card-style="light-cowhid
   #memories-main-card
 ):is(*, :hover, :focus-within),
 html:root.dark:is([data-card-style="cowhide-leather"], [data-card-style="light-cowhide-leather"], [data-card-style="walnut-wood"], [data-card-style="light-walnut-wood"]) body :is(
+  #app-header,
   #app-footer,
   [data-main-card="true"]:not(#education-main-card),
   [id$="-main-card"]:not(#education-main-card),
@@ -9057,8 +9164,9 @@ html:root.dark:is([data-card-style="cowhide-leather"], [data-card-style="light-c
   box-shadow: var(--shell-surface-shadow) !important;
 }
 
-/* 4. Mica / Fluent Design: đồng nhất lớp kính mờ Windows 20px & bóng mượt */
+/* 4. Mica / Fluent Design: đồng nhất lớp kính mờ Windows & bóng mượt */
 html:root[data-card-style="mica-fluent"] body :is(
+  #app-header,
   #app-footer,
   [data-main-card="true"]:not(#education-main-card),
   [id$="-main-card"]:not(#education-main-card),
@@ -9093,11 +9201,12 @@ html:root[data-card-style="mica-fluent"] body :is(
   border: 1px solid rgba(255, 255, 255, 0.48) !important;
   backdrop-filter: blur(24px) saturate(150%) !important;
   -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
-  box-shadow: var(--shell-elev-main, var(--shell-surface-shadow)) !important;
+  box-shadow: var(--shell-surface-shadow, var(--surface-primary-shadow)) !important;
 }
 
 /* 4b. Neumorphism Soft UI: đồng nhất bề mặt lì không viền (#e0e5ec), bo góc rộng và bóng kép mềm */
 html:root[data-card-style="neumorphism-soft-ui"] body :is(
+  #app-header,
   #app-footer,
   [data-main-card="true"]:not(#education-main-card),
   [id$="-main-card"]:not(#education-main-card),
@@ -9137,6 +9246,7 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(
 
 /* 5. Toàn bộ các giao diện kính lỏng, đại dương: đồng nhất tuyệt đối */
 html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-card-style="dark-flat-soft-ui"]):not([data-card-style="color-flat-soft-ui"]):not([data-card-style="cowhide-leather"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="light-walnut-wood"]):not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="mica-fluent"]) body :is(
+  #app-header,
   #app-footer,
   [data-main-card="true"]:not(#education-main-card),
   [id$="-main-card"]:not(#education-main-card),
@@ -9166,6 +9276,7 @@ html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-card-
   #memories-main-card
 ):is(*, :hover, :focus-within),
 html:root.dark[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-card-style="dark-flat-soft-ui"]):not([data-card-style="color-flat-soft-ui"]):not([data-card-style="cowhide-leather"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="light-walnut-wood"]):not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]):not([data-card-style="mica-fluent"]) body :is(
+  #app-header,
   #app-footer,
   [data-main-card="true"]:not(#education-main-card),
   [id$="-main-card"]:not(#education-main-card),
@@ -9202,45 +9313,9 @@ html:root.dark[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-
   box-shadow: var(--shell-surface-shadow, var(--surface-primary-shadow, var(--shadow-card, none))) !important;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  html:root[data-card-style]:not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]) body :is(
-    .page-main-card,
-    [data-shell-surface="main"],
-    [data-main-card="true"],
-    [id$="-main-card"],
-    #education-main-card,
-    #letter-main-card,
-    [id^="letter-card-"],
-    #about-main-card,
-    #about-intro-card-1,
-    #about-intro-card-2,
-    #home-main-card,
-    #home-main-card-1,
-    [id^="home-main-card-"],
-    .home-screen-main-card,
-    #experience-main-card,
-    #skills-main-card,
-    #service-main-card,
-    #services-main-card,
-    #systems-main-card,
-    #projects-main-card,
-    #interview-main-card,
-    #horoscope-card-1,
-    #horoscope-cards-track > [data-main-card="true"],
-    #horoscope-cards-track > [id^="horoscope-card-"],
-    #contact-main-card,
-    #ai-assistant-main-card,
-    #wallpaper-main-card,
-    #interface-main-card,
-    #memories-main-card
-  ):not(#pdf-page-container):is(:hover, :focus-within) {
-    box-shadow: 0 20px 48px -10px rgba(15, 23, 42, 0.28), 0 0 0 1px color-mix(in srgb, var(--color-primary, #6366F1) 25%, transparent) !important;
-    transform: translateY(-3px) !important;
-  }
-}
-
-/* Đồng bộ viền chỉ khâu / viền trong cho TẤT CẢ thẻ chính của các trang và Footer trên giao diện Da Bò Thủ Công (Tối & Sáng) */
+/* Đồng bộ viền chỉ khâu / viền trong cho Header, TẤT CẢ thẻ chính của các trang và Footer trên giao diện Da Bò & Gỗ Óc Chó */
 html[data-card-style="cowhide-leather"] body :is(
+  #app-header,
   #app-footer,
   [data-main-card="true"]:not(#pdf-page-container):not(#education-main-card),
   #home-main-card,
@@ -9276,6 +9351,7 @@ html[data-card-style="cowhide-leather"] body :is(
 }
 
 html[data-card-style="light-cowhide-leather"] body :is(
+  #app-header,
   #app-footer,
   [data-main-card="true"]:not(#pdf-page-container):not(#education-main-card),
   #home-main-card,
@@ -9311,7 +9387,9 @@ html[data-card-style="light-cowhide-leather"] body :is(
 }
 
 html[data-card-style="walnut-wood"] body :is(
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
+  #app-header,
+  #app-footer,
+  [data-main-card="true"]:not(#pdf-page-container):not(#education-main-card),
   #home-main-card-1,
   [id^="home-main-card-"],
   #letter-main-card,
@@ -9825,9 +9903,10 @@ html:root[data-card-style] body #horoscope-card-6 {
 }
 
 /* ========================================================================= */
-/* FINAL OVERRIDE 1: ALL MAIN CARDS MATCH #home-main-card-1 DIMENSIONS       */
+/* FINAL OVERRIDE 1: ALL SHELL SURFACES MATCH #home-main-card-1 DIMENSIONS   */
 /* ========================================================================= */
 html:root body :is(
+  #app-header,
   #app-footer,
   #el-p0-div-98 footer,
   [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#education-main-card):not(#horoscope-cards-track > [data-main-card="true"]):not(#about-cards-track > [data-main-card="true"]),
@@ -9838,6 +9917,7 @@ html:root body :is(
   #contact-main-card
 ),
 html:root[data-card-style] body :is(
+  #app-header,
   #app-footer,
   #el-p0-div-98 footer,
   [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#education-main-card):not(#horoscope-cards-track > [data-main-card="true"]):not(#about-cards-track > [data-main-card="true"]),
@@ -9890,8 +9970,8 @@ html:root[data-card-style] body :is(
 }
 
 @media (min-width: 768px) {
-  html:root body :is(#app-footer, #el-p0-div-98 footer),
-  html:root[data-card-style] body :is(#app-footer, #el-p0-div-98 footer) {
+  html:root body :is(#app-header, #app-footer, #el-p0-div-98 footer),
+  html:root[data-card-style] body :is(#app-header, #app-footer, #el-p0-div-98 footer) {
     width: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px)))) !important;
     max-width: var(--home-main-card-w, var(--header-synced-w, var(--main-card-target-w, 1200px))) !important;
   }
@@ -9899,6 +9979,7 @@ html:root[data-card-style] body :is(
 
 @media (max-width: 639px) {
   html:root body :is(
+    #app-header,
     #app-footer,
     #el-p0-div-98 footer,
     [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#education-main-card):not(#horoscope-cards-track > [data-main-card="true"]):not(#about-cards-track > [data-main-card="true"]),
@@ -9909,6 +9990,7 @@ html:root[data-card-style] body :is(
     #contact-main-card
   ),
   html:root[data-card-style] body :is(
+    #app-header,
     #app-footer,
     #el-p0-div-98 footer,
     [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#education-main-card):not(#horoscope-cards-track > [data-main-card="true"]):not(#about-cards-track > [data-main-card="true"]),
@@ -10485,12 +10567,12 @@ html:root body button#header-pin-bars-btn,
 html:root[data-card-style] body button#header-pin-bars-btn,
 html:root body #app-header-container button#header-pin-bars-btn,
 html:root[data-card-style] body #app-header-container button#header-pin-bars-btn {
-  width: 42px !important;
-  min-width: 42px !important;
-  max-width: 42px !important;
-  height: 42px !important;
-  min-height: 42px !important;
-  max-height: 42px !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
   padding: 0 !important;
   border-radius: 9999px !important;
   display: inline-flex !important;
@@ -11036,110 +11118,6 @@ html:root body #about-page-container,
 html:root[data-card-style] body #about-page-container {
   overflow-x: clip !important;
   overflow-y: visible !important;
-}
-
-/* Footer nổi đối xứng hướng lên cùng cao độ trực quan với Header & Thẻ chính */
-html:root body #app-footer:is(*, :hover, :focus-within),
-html:root[data-card-style] body #app-footer:is(*, :hover, :focus-within),
-html:root.dark[data-card-style] body #app-footer:is(*, :hover, :focus-within) {
-  box-shadow: var(--shell-elev-footer) !important;
-  position: relative;
-  z-index: 40;
-}
-
-/* Tất cả Thẻ chính (Main Card) nổi đồng bộ bằng Header & Footer */
-html:root body :is(
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
-  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
-  #letter-main-card,
-  #about-main-card,
-  #about-intro-card-1,
-  #about-intro-card-2,
-  #home-main-card,
-  #home-main-card-1,
-  [id^="home-main-card-"],
-  .home-screen-main-card,
-  #experience-main-card,
-  #skills-main-card,
-  #service-main-card,
-  #services-main-card,
-  #systems-main-card,
-  #projects-main-card,
-  #interview-main-card,
-  #horoscope-card-1,
-  #horoscope-cards-track > [data-main-card="true"],
-  #horoscope-cards-track > [id^="horoscope-card-"],
-  #contact-main-card,
-  #ai-assistant-main-card,
-  #wallpaper-main-card,
-  #interface-main-card,
-  #memories-main-card
-):is(*, :hover, :focus-within),
-html:root[data-card-style] body :is(
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
-  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
-  #letter-main-card,
-  #about-main-card,
-  #about-intro-card-1,
-  #about-intro-card-2,
-  #home-main-card,
-  #home-main-card-1,
-  [id^="home-main-card-"],
-  .home-screen-main-card,
-  #experience-main-card,
-  #skills-main-card,
-  #service-main-card,
-  #services-main-card,
-  #systems-main-card,
-  #projects-main-card,
-  #interview-main-card,
-  #horoscope-card-1,
-  #horoscope-cards-track > [data-main-card="true"],
-  #horoscope-cards-track > [id^="horoscope-card-"],
-  #contact-main-card,
-  #ai-assistant-main-card,
-  #wallpaper-main-card,
-  #interface-main-card,
-  #memories-main-card
-):is(*, :hover, :focus-within),
-html:root.dark[data-card-style] body :is(
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
-  [id$="-main-card"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
-  #letter-main-card,
-  #about-main-card,
-  #about-intro-card-1,
-  #about-intro-card-2,
-  #home-main-card,
-  #home-main-card-1,
-  [id^="home-main-card-"],
-  .home-screen-main-card,
-  #experience-main-card,
-  #skills-main-card,
-  #service-main-card,
-  #services-main-card,
-  #systems-main-card,
-  #projects-main-card,
-  #interview-main-card,
-  #horoscope-card-1,
-  #horoscope-cards-track > [data-main-card="true"],
-  #horoscope-cards-track > [id^="horoscope-card-"],
-  #contact-main-card,
-  #ai-assistant-main-card,
-  #wallpaper-main-card,
-  #interface-main-card,
-  #memories-main-card
-):is(*, :hover, :focus-within) {
-  box-shadow: var(--shell-elev-main) !important;
-  position: relative;
-  z-index: 30;
-}
-
-@media screen {
-  html:root body #pdf-page-container:is(*, :hover, :focus-within),
-  html:root[data-card-style] body #pdf-page-container:is(*, :hover, :focus-within),
-  html:root.dark[data-card-style] body #pdf-page-container:is(*, :hover, :focus-within) {
-    box-shadow: var(--shell-elev-main) !important;
-  }
 }
 
 /* ========================================================================= */
@@ -12354,7 +12332,7 @@ html:root[data-card-style] body :is(
   --shell-eq-border: var(--unified-surface-border, var(--shell-surface-border, var(--surface-primary-border, var(--glass-border, var(--border-color)))));
   --shell-eq-backdrop: var(--unified-surface-backdrop, var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%)))));
   --shell-eq-shadow: var(--unified-surface-shadow, var(--shell-surface-shadow, var(--layer-l1-shadow, var(--surface-primary-shadow, var(--elevation-primary-surface, var(--shell-floating-rest, var(--glass-shadow)))))));
-  --shell-eq-shadow-hover: var(--unified-surface-shadow-hover, var(--surface-primary-shadow-hover, var(--elevation-primary-surface-hover, var(--shell-floating-hover, var(--shell-eq-shadow)))));
+  --shell-eq-shadow-hover: var(--shell-eq-shadow);
   background: var(--shell-eq-bg) !important;
   border: var(--shell-eq-bw) solid var(--shell-eq-border) !important;
   backdrop-filter: var(--shell-eq-backdrop) !important;
@@ -12365,7 +12343,7 @@ html:root[data-card-style] body :is(
   transition: var(--unified-surface-transition, var(--surface-primary-transition, background-color 220ms ease, border-color 220ms ease, box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms ease)) !important;
 }
 
-/* Hover / focus-within: đồng bộ hiệu ứng nổi (floating lift shadow) cho Header, Main Card & Footer */
+/* Hover / focus-within: giữ nguyên mặt phẳng & bóng của Header, Main Card & Footer */
 html:root body :is(
   #app-header,
   #app-footer,
@@ -12385,7 +12363,7 @@ html:root[data-card-style] body :is(
   #education-main-card
 ):not(#pdf-page-container):is(:hover, :focus-within) {
   border-color: var(--shell-eq-border) !important;
-  box-shadow: var(--shell-eq-shadow-hover, var(--shell-eq-shadow)) !important;
+  box-shadow: var(--shell-eq-shadow) !important;
   transform: none !important;
 }
 
@@ -12433,6 +12411,47 @@ html:root[data-card-style="dark-mica-fluent"] body :is(
   background: rgba(16, 20, 34, 0.54) !important;
   border-color: rgba(255, 255, 255, 0.16) !important;
   color: #F8FAFC !important;
+}
+
+/* Preserve macro texture background sizing & position after shell background shorthand */
+html:root:is([data-card-style="cowhide-leather"], [data-card-style="light-cowhide-leather"]) body :is(
+  #app-header,
+  #app-footer,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  [data-main-card="true"],
+  #education-main-card
+):not(#pdf-page-container) {
+  background-size: 6px 6px, 100% 100% !important;
+}
+
+html:root:is([data-card-style="brushed-metal-light"], [data-card-style="brushed-metal-dark"]) body :is(
+  #app-header,
+  #app-footer,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  [data-main-card="true"],
+  #education-main-card
+):not(#pdf-page-container) {
+  background-size: 100% 100%, 100% 100%, cover !important;
+  background-position: center, center, center 36% !important;
+  background-repeat: no-repeat !important;
+}
+
+html:root:is([data-card-style="velvet-fabric-light"], [data-card-style="velvet-fabric-dark"]) body :is(
+  #app-header,
+  #app-footer,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  [data-main-card="true"],
+  #education-main-card
+):not(#pdf-page-container) {
+  background-size: 100% 100%, 100% 100%, 100% 100%, cover !important;
+  background-position: center, center, center, center 30% !important;
+  background-repeat: no-repeat !important;
 }
 
 /* ========================================================================= */
@@ -12622,12 +12641,19 @@ html[data-card-style] body table:not(#pdf-page-container *) tbody tr:nth-child(e
 
 /* About Card Video, Interview Card Video & Memory Photo Card (L2 Framed Media Cards across all 24 themes) */
 html[data-card-style] body #about-hero-video-container[data-about-video-card="true"],
-html[data-card-style] body #interview-questions-card[data-interview-video-card="true"],
-html[data-card-style] body .pinterest-memory-card[data-memory-photo-card="true"] {
+html[data-card-style] body #interview-questions-card[data-interview-video-card="true"] {
   background: var(--surface-secondary-bg, var(--bg-card));
   border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card, rgba(148, 163, 184, 0.28)));
   box-shadow: var(--surface-secondary-shadow, var(--elev-card-l2, var(--shadow-card)));
   border-radius: var(--radius-card, 14px);
+  color: var(--text-primary);
+}
+
+html[data-card-style] body .pinterest-memory-card[data-memory-photo-card="true"] {
+  background: var(--surface-secondary-bg, var(--bg-card));
+  border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card, rgba(148, 163, 184, 0.28)));
+  box-shadow: var(--surface-secondary-shadow, var(--elev-card-l2, var(--shadow-card)));
+  border-radius: var(--radius-image, var(--radius-card, var(--radius-global, 14px)));
   color: var(--text-primary);
 }
 
@@ -12641,11 +12667,15 @@ html[data-card-style] body :is(
 
 html[data-card-style] body :is(
   .about-hero-media-frame,
-  .interview-video-viewport,
-  .memory-card-media-frame
+  .interview-video-viewport
 ) {
   border-color: var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.24)));
   border-radius: calc(var(--radius-card, 14px) - 2px);
+}
+
+html[data-card-style] body .memory-card-media-frame {
+  border-color: var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.24)));
+  border-radius: max(0px, calc(var(--radius-image, var(--radius-card, var(--radius-global, 14px))) - 5px));
 }
 
 html[data-card-style] body .memory-card-footer {
@@ -13083,8 +13113,8 @@ html[data-card-style] body #app-header #header-center [data-btn-style="pill-flat
 }
 
 html[data-card-style] body #app-header #header-center [data-btn-style="pill-flat"] .nav-item-btn .nav-item-icon-wrap {
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 34px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -14161,107 +14191,22 @@ html:root[data-card-style] body #projects-page-container .project-card[data-read
 }
 
 /* ========================================================================= */
-/* FONT AWESOME 6.7.2 WEBSITE ICON SYSTEM PROTECTION & BOX SIZING            */
+/* LUCIDE WEBSITE ICON SYSTEM & MOTION HELPERS                             */
 /* ========================================================================= */
-html:root body :is(i, span).fa-solid,
-html:root body :is(i, span).fas,
-html:root body :is(i, span).fa-solid::before,
-html:root body :is(i, span).fas::before {
-  font-family: "Font Awesome 6 Free" !important;
-  font-weight: 900 !important;
-  font-style: normal !important;
-}
-
-html:root body :is(i, span).fa-regular,
-html:root body :is(i, span).far,
-html:root body :is(i, span).fa-regular::before,
-html:root body :is(i, span).far::before {
-  font-family: "Font Awesome 6 Free" !important;
-  font-weight: 400 !important;
-  font-style: normal !important;
-}
-
-html:root body :is(i, span).fa-brands,
-html:root body :is(i, span).fab,
-html:root body :is(i, span).fa-brands::before,
-html:root body :is(i, span).fab::before {
-  font-family: "Font Awesome 6 Brands" !important;
-  font-weight: 400 !important;
-  font-style: normal !important;
-}
-
-.web-icon-fa {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1 !important;
+.web-icon {
+  display: inline-block;
+  flex-shrink: 0;
   vertical-align: middle;
-  text-align: center;
-  font-variant: normal;
-  text-rendering: auto;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease, opacity 0.2s ease;
 }
 
-.web-icon-fa::before {
-  line-height: 1;
-}
-
-.web-icon-fa.web-icon--hovered {
+.web-icon.web-icon--hovered {
   transform: scale(1.08);
 }
 
-.web-icon-fa.w-2 { font-size: 7.5px; }
-.web-icon-fa.w-2\.5 { font-size: 9px; }
-.web-icon-fa.w-3 { font-size: 11px; }
-.web-icon-fa.w-3\.5 { font-size: 12.5px; }
-.web-icon-fa.w-4 { font-size: 14px; }
-.web-icon-fa.w-4\.5 { font-size: 16px; }
-.web-icon-fa.w-5 { font-size: 17.5px; }
-.web-icon-fa.w-6 { font-size: 21px; }
-.web-icon-fa.w-7 { font-size: 24px; }
-.web-icon-fa.w-8 { font-size: 28px; }
-.web-icon-fa.w-9 { font-size: 31px; }
-.web-icon-fa.w-10 { font-size: 34px; }
-.web-icon-fa.w-11 { font-size: 38px; }
-.web-icon-fa.w-12 { font-size: 42px; }
-.web-icon-fa.w-14 { font-size: 48px; }
-.web-icon-fa.w-16 { font-size: 54px; }
-.web-icon-fa.w-\[19px\] { font-size: 16.5px; }
-
-@media (min-width: 640px) {
-  .web-icon-fa.sm\:w-3 { font-size: 11px; }
-  .web-icon-fa.sm\:w-3\.5 { font-size: 12.5px; }
-  .web-icon-fa.sm\:w-4 { font-size: 14px; }
-  .web-icon-fa.sm\:w-5 { font-size: 17.5px; }
-  .web-icon-fa.sm\:w-6 { font-size: 21px; }
-  .web-icon-fa.sm\:w-7 { font-size: 24px; }
-  .web-icon-fa.sm\:w-8 { font-size: 28px; }
-}
-
-@media (min-width: 768px) {
-  .web-icon-fa.md\:w-3 { font-size: 11px; }
-  .web-icon-fa.md\:w-3\.5 { font-size: 12.5px; }
-  .web-icon-fa.md\:w-4 { font-size: 14px; }
-  .web-icon-fa.md\:w-5 { font-size: 17.5px; }
-  .web-icon-fa.md\:w-6 { font-size: 21px; }
-  .web-icon-fa.md\:w-7 { font-size: 24px; }
-  .web-icon-fa.md\:w-8 { font-size: 28px; }
-}
-
-@media (min-width: 1024px) {
-  .web-icon-fa.lg\:w-4 { font-size: 14px; }
-  .web-icon-fa.lg\:w-5 { font-size: 17.5px; }
-  .web-icon-fa.lg\:w-6 { font-size: 21px; }
-  .web-icon-fa.lg\:w-7 { font-size: 24px; }
-  .web-icon-fa.lg\:w-8 { font-size: 28px; }
-  .web-icon-fa.lg\:w-\[21px\] { font-size: 18px; }
-}
-
-.web-icon-fa.inline {
-  display: inline-flex;
-  vertical-align: -0.1em;
+.web-icon.inline {
+  display: inline;
+  vertical-align: -0.15em;
 }
 
 /* ========================================================================= */

@@ -220,24 +220,34 @@ article:not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):no
   transition-duration: 100ms !important;
 }
 
-/* MEMORIES & IMAGE CARDS: 0PX PADDING FRAME, MEDIA FITS CLEANLY INSIDE CARD */
+/* MEMORIES & IMAGE CARDS: 5PX OUTER PADDING FRAME ON MEMORIES WITH CONCENTRIC CUSTOM RADIUS */
 #memories-page-container [id^="memory-card-"],
-.memory-photo-item,
+.memory-photo-item {
+  padding: 5px !important;
+  border-radius: var(--radius-image, var(--radius-card, var(--radius-global, 14px))) !important;
+  overflow: hidden !important;
+}
+
+.memory-photo-item .memory-card-media-frame {
+  border-radius: max(0px, calc(var(--radius-image, var(--radius-card, var(--radius-global, 14px))) - 5px)) !important;
+  overflow: hidden !important;
+}
+
+.memory-photo-item img.memory-crisp-img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: cover !important;
+  border-radius: inherit !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 .pinterest-pin-card,
 [data-media-card="image"] {
   padding: 0px !important;
   border-radius: var(--radius-image, 14px) !important;
   overflow: hidden !important;
-}
-
-.memory-photo-item > img.memory-crisp-img {
-  display: block !important;
-  width: 100% !important;
-  height: auto !important;
-  object-fit: cover !important;
-  border-radius: var(--radius-image, 14px) !important;
-  margin: 0 !important;
-  padding: 0 !important;
 }
 
 [data-media-card="image"]:not(.memory-photo-item) > img {
@@ -707,8 +717,8 @@ html.dark .pillar-gradient-card[data-accent="purple"] .pillar-sub {
   gap: 15px !important;
   row-gap: 15px !important;
   column-gap: 15px !important;
-  align-items: start !important;
-  align-content: safe center !important;
+  align-items: stretch !important;
+  align-content: start !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
   background: transparent !important;
@@ -2053,8 +2063,8 @@ html[data-card-style="deep-ocean"] :is(
 }
 
 #memories-page-container [id^="memory-card-"] {
-  padding: 0px !important;
-  border-radius: var(--radius-card, 14px) !important;
+  padding: 5px !important;
+  border-radius: var(--radius-image, var(--radius-card, var(--radius-global, 14px))) !important;
 }
 
 #wallpaper-page-container .themed-image-card[id^="wallpaper-card-"],

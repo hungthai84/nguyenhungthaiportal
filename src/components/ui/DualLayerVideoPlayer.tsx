@@ -53,6 +53,7 @@ export interface DualLayerVideoPlayerProps {
   loopVideo1?: boolean;
   capsuleVariant?: 'home' | 'about';
   hideSpeaker?: boolean;
+  resumeSignal?: string | number | boolean;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -77,6 +78,7 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
   loopVideo1 = true,
   capsuleVariant = 'about',
   hideSpeaker = false,
+  resumeSignal,
   className,
   style,
 }) => {
@@ -268,18 +270,29 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
       const video = video1Ref.current;
       if (!video) return;
 
-      video.src = getVideo1StreamUrl(stage, video1Id);
+      const nextSrc = getVideo1StreamUrl(stage, video1Id);
+      const currentAttrSrc = video.getAttribute('src') || '';
+      const hasSameSrc = currentAttrSrc === nextSrc || video.src === nextSrc;
       video.preload = autoPlayVideo1 ? 'auto' : 'metadata';
-      const shouldAudioOn = !isPlayingIntroRef.current && isAudioOnRef.current;
+      const shouldAudioOn = !muteVideo1 && !isPlayingIntroRef.current && isAudioOnRef.current;
       enforceVideoAttributes(video, !shouldAudioOn, autoPlayVideo1, loopVideo1);
-      try {
-        video.load();
-      } catch {}
+
+      if (!hasSameSrc) {
+        video.src = nextSrc;
+        try {
+          video.load();
+        } catch {}
+      }
+
       if (!isPlayingIntroRef.current && autoPlayVideo1) {
-        tryStartVideo1(video, shouldAudioOn);
+        ensureBgVideoPlaying(video, {
+          muted: !shouldAudioOn,
+          autoplay: autoPlayVideo1,
+          loop: loopVideo1,
+        });
       }
     },
-    [autoPlayVideo1, enforceVideoAttributes, getVideo1StreamUrl, loopVideo1, tryStartVideo1, video1Id]
+    [autoPlayVideo1, enforceVideoAttributes, getVideo1StreamUrl, loopVideo1, muteVideo1, video1Id]
   );
 
   const warmUpVideo2 = useCallback(() => {
@@ -381,6 +394,20 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
       } catch {}
     };
   }, [autoPlayVideo1, tryStartVideo1, tryStartVideo2]);
+
+  useEffect(() => {
+    if (!resumeSignal || !autoPlayVideo1 || isPlayingIntroRef.current) return;
+    if (video1StageRef.current === 'iframe') return;
+    const v1 = video1Ref.current;
+    if (!v1) return;
+    const audioOn = !muteVideo1 && isAudioOnRef.current;
+    enforceVideoAttributes(v1, !audioOn, true, loopVideo1);
+    ensureBgVideoPlaying(v1, {
+      muted: !audioOn,
+      autoplay: true,
+      loop: loopVideo1,
+    });
+  }, [autoPlayVideo1, enforceVideoAttributes, loopVideo1, muteVideo1, resumeSignal]);
 
   const handleVideo1Error = useCallback(() => {
     if (video1StageRef.current === 'custom') {
@@ -810,10 +837,11 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
         ) : video1Stage !== 'iframe' ? (
           <video
             ref={video1Ref}
-            poster={video1Id ? `https://drive.google.com/thumbnail?id=${video1Id}&sz=w1600` : undefined}
+            src={video1Stage === 'custom' && resolvedVideo1Src ? resolvedVideo1Src : undefined}
+            poster={video1Stage !== 'custom' && video1Id ? `https://drive.google.com/thumbnail?id=${video1Id}&sz=w1600` : undefined}
             autoPlay={autoPlayVideo1}
             loop={loopVideo1}
-            muted={!(!isPlayingIntro && isAudioOn)}
+            muted={muteVideo1 || !(!isPlayingIntro && isAudioOn)}
             playsInline
             preload={autoPlayVideo1 ? 'auto' : 'metadata'}
             controls={false}
@@ -823,7 +851,7 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
             tabIndex={-1}
             onLoadedMetadata={(e) => {
               const v = e.currentTarget;
-              const audioOn = !isPlayingIntroRef.current && isAudioOnRef.current;
+              const audioOn = !muteVideo1 && !isPlayingIntroRef.current && isAudioOnRef.current;
               enforceVideoAttributes(v, !audioOn, autoPlayVideo1 && !isPlayingIntroRef.current, loopVideo1);
               if (autoPlayVideo1 && !isPlayingIntroRef.current && isInViewportRef.current && v.paused) {
                 tryStartVideo1(v, audioOn);
@@ -831,7 +859,7 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
             }}
             onLoadedData={(e) => {
               const v = e.currentTarget;
-              const audioOn = !isPlayingIntroRef.current && isAudioOnRef.current;
+              const audioOn = !muteVideo1 && !isPlayingIntroRef.current && isAudioOnRef.current;
               enforceVideoAttributes(v, !audioOn, autoPlayVideo1 && !isPlayingIntroRef.current, loopVideo1);
               if (autoPlayVideo1 && !isPlayingIntroRef.current && isInViewportRef.current && v.paused) {
                 tryStartVideo1(v, audioOn);
@@ -839,19 +867,19 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
             }}
             onCanPlay={(e) => {
               const v = e.currentTarget;
-              const audioOn = !isPlayingIntroRef.current && isAudioOnRef.current;
+              const audioOn = !muteVideo1 && !isPlayingIntroRef.current && isAudioOnRef.current;
               enforceVideoAttributes(v, !audioOn, autoPlayVideo1 && !isPlayingIntroRef.current, loopVideo1);
               if (autoPlayVideo1 && !isPlayingIntroRef.current && isInViewportRef.current && v.paused) {
                 tryStartVideo1(v, audioOn);
               }
             }}
             onPlaying={(e) => {
-              const audioOn = !isPlayingIntroRef.current && isAudioOnRef.current;
+              const audioOn = !muteVideo1 && !isPlayingIntroRef.current && isAudioOnRef.current;
               enforceVideoAttributes(e.currentTarget, !audioOn, autoPlayVideo1 && !isPlayingIntroRef.current, loopVideo1);
             }}
             onEnded={(e) => {
               if (isPlayingIntroRef.current || !loopVideo1 || !isInViewportRef.current) return;
-              const audioOn = isAudioOnRef.current;
+              const audioOn = !muteVideo1 && isAudioOnRef.current;
               restartBgVideoLoop(e.currentTarget, { muted: !audioOn, autoplay: autoPlayVideo1, loop: loopVideo1 });
             }}
             onPause={(e) => {
@@ -859,7 +887,7 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
               if (typeof document !== 'undefined' && document.hidden) return;
               const v = e.currentTarget;
               if (v.seeking) return;
-              tryStartVideo1(v, isAudioOnRef.current);
+              tryStartVideo1(v, !muteVideo1 && isAudioOnRef.current);
             }}
             onError={handleVideo1Error}
             style={sharedVideoStyle}

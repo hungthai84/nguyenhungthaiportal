@@ -1796,6 +1796,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                           muteVideo1={true}
                           loopVideo1={true}
                           hideSpeaker={true}
+                          resumeSignal={introState === 'revealed'}
                           className="absolute inset-0 z-0 pointer-events-auto"
                         />
                       </BentoCard>

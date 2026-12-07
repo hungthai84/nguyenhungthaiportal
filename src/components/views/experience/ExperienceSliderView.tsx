@@ -985,10 +985,8 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
               className="news-slider-arrow news-slider-prev absolute no-theme-btn"
               aria-label="Cột mốc trước"
             >
-              <span className="icon-font">
-                <svg className="w-4 h-4" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-                  <path d="M0.704 17.696l9.856 9.856c0.896 0.896 2.432 0.896 3.328 0s0.896-2.432 0-3.328l-5.792-5.856h21.568c1.312 0 2.368-1.056 2.368-2.368s-1.056-2.368-2.368-2.368h-21.568l5.824-5.824c0.896-0.896 0.896-2.432 0-3.328-0.48-0.48-1.088-0.704-1.696-0.704s-1.216 0.224-1.696 0.704l-9.824 9.824c-0.448 0.448-0.704 1.056-0.704 1.696s0.224 1.248 0.704 1.696z" />
-                </svg>
+              <span className="icon-font flex items-center justify-center">
+                <WebIcon name="arrow-left" className="w-4 h-4 shrink-0" />
               </span>
             </button>
 
@@ -999,10 +997,8 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
               className="news-slider-arrow news-slider-next absolute no-theme-btn"
               aria-label="Cột mốc tiếp theo"
             >
-              <span className="icon-font">
-                <svg className="w-4 h-4" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-                  <path d="M31.296 14.304l-9.856-9.856c-0.896-0.896-2.432-0.896-3.328 0s-0.896 2.432 0 3.328l5.792 5.856h-21.568c-1.312 0-2.368 1.056-2.368 2.368s1.056 2.368 2.368 2.368h21.568l-5.824 5.824c-0.896 0.896-0.896 2.432 0 3.328 0.48 0.48 1.088 0.704 1.696 0.704s1.216-0.224 1.696-0.704l9.824-9.824c0.448-0.448 0.704-1.056 0.704-1.696s-0.224-1.248-0.704-1.696z" />
-                </svg>
+              <span className="icon-font flex items-center justify-center">
+                <WebIcon name="arrow-right" className="w-4 h-4 shrink-0" />
               </span>
             </button>
           </div>

@@ -1209,7 +1209,7 @@ export default function App() {
           onMouseEnter={handleHeaderMouseEnter}
           onMouseLeave={handleHeaderMouseLeave}
           style={headerContainerStyle}
-          className="w-full relative z-50 hidden md:flex items-stretch justify-center bg-transparent border-0 shadow-none overflow-visible"
+          className="w-full relative z-20 hidden md:flex items-stretch justify-center bg-transparent border-0 shadow-none overflow-visible"
         >
           {/* Dấu gạch màu ở chính giữa phần nhỏ của Header khi Header thụt lên phía trên */}
           {isBarsPinned && (
@@ -1278,7 +1278,7 @@ export default function App() {
             : currentTabIndex === 10
               ? 'max-w-full overflow-x-clip overflow-y-visible'
               : 'max-w-full overflow-visible'
-        } mx-auto my-0 min-h-0 rounded-none px-0 flex flex-col justify-between shadow-none relative z-10 text-left bg-transparent [&>div]:w-full [&>div]:h-full [&>div]:max-w-full [&>div]:flex-1 [&>section]:w-full [&>section]:h-full [&>section]:max-w-full [&>section]:flex-1`}
+        } mx-auto my-0 min-h-0 rounded-none px-0 flex flex-col justify-between shadow-none relative z-20 text-left bg-transparent [&>div]:w-full [&>div]:h-full [&>div]:max-w-full [&>div]:flex-1 [&>section]:w-full [&>section]:h-full [&>section]:max-w-full [&>section]:flex-1`}
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -1308,7 +1308,7 @@ export default function App() {
           onMouseEnter={handleFooterMouseEnter}
           onMouseLeave={handleFooterMouseLeave}
           style={footerContainerStyle}
-          className="w-full relative z-50 hidden md:flex items-stretch justify-center bg-transparent border-0 shadow-none overflow-visible"
+          className="w-full relative z-20 hidden md:flex items-stretch justify-center bg-transparent border-0 shadow-none overflow-visible"
         >
           {/* Dấu gạch màu ở chính giữa phần nhỏ của Footer khi Footer thụt xuống phía dưới */}
           {isBarsPinned && (

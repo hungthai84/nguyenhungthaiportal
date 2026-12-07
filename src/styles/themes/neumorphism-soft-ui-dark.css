@@ -120,9 +120,9 @@ html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorph
   --surface-tertiary-border: transparent;
   --surface-tertiary-shadow: var(--neu-dark-raised-l3);
 
+  --shadow-header: var(--neu-dark-raised-l1);
   --shadow-main-card: var(--neu-dark-raised-l1);
-  --shadow-header: var(--neu-dark-raised-l2);
-  --shadow-footer: var(--neu-dark-raised-l2);
+  --shadow-footer: var(--neu-dark-raised-l1);
   --shadow-card: var(--neu-dark-raised-l2);
   --shadow-subcard: var(--neu-dark-raised-l3);
   --shadow-popup: var(--neu-dark-raised-l1);

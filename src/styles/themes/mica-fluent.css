@@ -187,12 +187,12 @@ html[data-theme="mica-fluent"] {
   /* 3-Tier Layered Frosted Mica Tokens (L1 Shell -> L2 Card -> L3 Subcard) */
   --surface-primary-bg: rgba(255, 255, 255, 0.34);
   --surface-primary-border: rgba(255, 255, 255, 0.52);
-  --surface-primary-shadow: var(--shadow-card);
-  --surface-header-shadow: var(--shadow-card);
-  --surface-footer-shadow: var(--shadow-card);
-  --shadow-header: var(--shadow-card);
-  --shadow-main-card: var(--shadow-card);
-  --shadow-footer: var(--shadow-card);
+  --surface-primary-shadow: 0 0 26px -4px rgba(15, 23, 42, 0.12), 0 6px 16px -4px rgba(15, 23, 42, 0.08), 0 -6px 16px -4px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.76);
+  --surface-header-shadow: var(--surface-primary-shadow);
+  --surface-footer-shadow: var(--surface-primary-shadow);
+  --shadow-header: var(--surface-primary-shadow);
+  --shadow-main-card: var(--surface-primary-shadow);
+  --shadow-footer: var(--surface-primary-shadow);
   --surface-primary-blur: 24px;
   --surface-primary-saturate: 150%;
 

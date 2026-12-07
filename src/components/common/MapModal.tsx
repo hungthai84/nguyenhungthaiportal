@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { WebIcon } from '@/components/ui/WebIcon';
 import { MapLocation } from '../../data/aboutData';
 
 interface MapModalProps {
@@ -42,11 +43,10 @@ export const MapModal: React.FC<MapModalProps> = React.memo(({ location, onClose
                 location.type === 'cu_tru' ? 'bg-emerald-600' : 'bg-purple-600'
               }`}
             >
-              <i
-                className={`fa-solid ${
-                  location.type === 'cu_tru' ? 'fa-house' : 'fa-location-dot'
-                }`}
-              ></i>
+              <WebIcon
+                name={location.type === 'cu_tru' ? 'home' : 'map-pin'}
+                className="w-4 h-4 shrink-0 text-white"
+              />
             </div>
             <div>
               <h3
@@ -66,7 +66,7 @@ export const MapModal: React.FC<MapModalProps> = React.memo(({ location, onClose
             aria-label="Đóng"
             className="theme-modal-close w-7 h-7 rounded-full flex items-center justify-center cursor-pointer font-bold shrink-0"
           >
-            ✕
+            <WebIcon name="x" className="w-4 h-4 shrink-0" />
           </button>
         </div>
         <div

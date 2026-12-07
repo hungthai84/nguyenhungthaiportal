@@ -611,7 +611,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                   </button>
                 </div>
 
-                <div className="flex flex-col gap-1.5">
+                  <div className="flex flex-col gap-1.5">
                   {headerPages.map((page: any, index: number) => {
                     const styleCfg = PAGE_FOOTER_STYLE_MAP[page.id] || PAGE_FOOTER_STYLE_MAP[0];
                     const isSelected = page.id === currentPage;
@@ -634,22 +634,22 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                           onSelectPage(page.id);
                           setIsMobileMenuOpen(false);
                         }}
-                        className="nav-pill relative w-full inline-flex items-center rounded-[999px] gap-[8px] cursor-pointer border px-2.5 py-1.5 text-left"
+                        className="nav-pill relative w-full inline-flex items-center rounded-[999px] gap-[8px] cursor-pointer border px-2 sm:px-3 py-1 sm:py-1.5 text-left"
                         style={
                           {
                             '--nav-pill-accent': resolvePillAccent(page.id, index),
-                            minHeight: '42px',
+                            minHeight: viewportWidth < 640 ? '36px' : '50px',
                           } as React.CSSProperties
                         }
                       >
-                        <div className="nav-pill-icon-badge relative z-10 w-[30px] h-[30px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
+                        <div className="nav-pill-icon-badge relative z-10 w-[30px] h-[30px] sm:w-[34px] sm:h-[34px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
                           <WebIcon
                             name={page.icon || 'home'}
                             isActive={isSelected}
-                            className="nav-pill-icon-svg w-[16px] h-[16px] text-center block shrink-0"
+                            className="nav-pill-icon-svg w-[17px] h-[17px] sm:w-[19px] sm:h-[19px] text-center block shrink-0"
                           />
                         </div>
-                        <div className="nav-pill-divider w-[1.5px] h-[18px] shrink-0 rounded-[999px]" />
+                        <div className="nav-pill-divider w-[1.5px] h-[18px] sm:h-[22px] shrink-0 rounded-[999px]" />
                         <div className="flex items-center justify-between gap-2 min-w-0 flex-1">
                           <span className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate">
                             {pageTitle}
@@ -682,19 +682,19 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                           onSelectPage(12);
                           setIsMobileMenuOpen(false);
                         }}
-                        className="nav-pill relative w-full inline-flex items-center rounded-[999px] gap-[8px] cursor-pointer border px-2.5 py-1.5 text-left"
+                        className="nav-pill relative w-full inline-flex items-center rounded-[999px] gap-[8px] cursor-pointer border px-2 sm:px-3 py-1 sm:py-1.5 text-left"
                         style={
                           {
                             '--nav-pill-accent': resolvePillAccent(12, contactIdx),
-                            minHeight: '42px',
+                            minHeight: viewportWidth < 640 ? '36px' : '50px',
                           } as React.CSSProperties
                         }
                       >
-                        <div className="nav-pill-icon-badge relative z-10 w-[30px] h-[30px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
+                        <div className="nav-pill-icon-badge relative z-10 w-[30px] h-[30px] sm:w-[34px] sm:h-[34px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
                           <WebIcon
                             name="contact"
                             isActive={isContactSelected}
-                            className="nav-pill-icon-svg w-[16px] h-[16px] text-center block shrink-0"
+                            className="nav-pill-icon-svg w-[17px] h-[17px] sm:w-[19px] sm:h-[19px] text-center block shrink-0"
                           />
                         </div>
                         <div className="nav-pill-divider w-[1.5px] h-[18px] shrink-0 rounded-[999px]" />
@@ -737,7 +737,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
       className={cn(
         'floating-glass-surface floating-surface--header relative mx-auto flex h-full min-w-0 w-[var(--home-main-card-w,var(--header-synced-w,calc(100vw_-_16px)))] max-w-[var(--home-main-card-w,var(--header-synced-w,calc(100vw_-_16px)))] sm:w-[var(--home-main-card-w,var(--header-synced-w,min(calc(100vw_-_32px),var(--main-card-target-w,1200px))))] sm:max-w-[var(--home-main-card-w,var(--header-synced-w,var(--main-card-target-w,1200px)))] md:w-[var(--home-main-card-w,var(--header-synced-w,min(calc(100vw_-_32px),var(--main-card-target-w,1200px))))] md:max-w-[var(--home-main-card-w,var(--header-synced-w,var(--main-card-target-w,1200px)))] shrink-0 items-center px-2.5 py-[5px] sm:px-6 lg:px-[45px]',
         isCompactMobile ? 'justify-start' : 'justify-center',
-        isMobileMenuOpen ? 'z-[99999]' : 'z-40'
+        isMobileMenuOpen ? 'z-[99999]' : 'z-20'
       )}
     >
       {/* Khu vực Menu chính: Mobile thu gọn thành thanh danh mục bên góc trái trên; Desktop giữ xếp chồng pill */}
@@ -773,7 +773,8 @@ export const Header: React.FC<HeaderProps> = React.memo(({
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-nav-menu-popup"
               data-active={isMobileMenuOpen ? 'true' : 'false'}
-              onClick={() => {
+              onClick={(e) => {
+                if (e.detail > 0) e.currentTarget.blur();
                 SoundEngine.playTap();
                 setIsMobileMenuOpen((prev) => !prev);
               }}
@@ -783,23 +784,24 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                   '--nav-pill-accent': mobileTriggerAccent,
                   width: 'auto',
                   maxWidth: '100%',
-                  minHeight: '42px',
-                  paddingTop: '4px',
+                  height: viewportWidth < 640 ? '36px' : '50px',
+                  minHeight: viewportWidth < 640 ? '36px' : '50px',
+                  paddingTop: viewportWidth < 640 ? '1px' : '4px',
                   paddingRight: '12px',
-                  paddingBottom: '4px',
-                  paddingLeft: '8px',
+                  paddingBottom: viewportWidth < 640 ? '1px' : '4px',
+                  paddingLeft: viewportWidth < 640 ? '4px' : '12px',
                   fontWeight: 'normal',
                 } as React.CSSProperties
               }
             >
-              <div className="nav-pill-icon-badge relative z-10 w-[30px] h-[30px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
+              <div className="nav-pill-icon-badge relative z-10 w-[30px] h-[30px] sm:w-[34px] sm:h-[34px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
                 <WebIcon
                   name={isMobileMenuOpen ? 'x' : 'menu'}
                   isActive={isMobileMenuOpen}
-                  className="nav-pill-icon-svg w-[17px] h-[17px] text-center block shrink-0"
+                  className="nav-pill-icon-svg w-[17px] h-[17px] sm:w-[19px] sm:h-[19px] text-center block shrink-0"
                 />
               </div>
-              <div className="nav-pill-divider w-[1.5px] h-[20px] shrink-0 rounded-[999px]" />
+              <div className="nav-pill-divider w-[1.5px] h-[20px] sm:h-[22px] shrink-0 rounded-[999px]" />
               <div className="flex items-center gap-1.5 min-w-0">
                 <span
                   style={{ fontWeight: 'bold' }}
@@ -874,7 +876,8 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                     aria-current={isSelected ? 'page' : undefined}
                     onFocus={() => setFocusedNavIndex(index)}
                     onKeyDown={handleNavKeyDown(index, page.id)}
-                    onClick={() => {
+                    onClick={(e) => {
+                      if (e.detail > 0) e.currentTarget.blur();
                       SoundEngine.playPageSpecificSound(page.id);
                       onSelectPage(page.id);
                     }}
@@ -891,7 +894,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                         name={page.icon || 'home'}
                         isActive={isSelected}
                         isHovered={isHovered}
-                        className="nav-pill-icon-svg w-[16px] h-[16px] shrink-0 block"
+                        className="nav-pill-icon-svg w-[19px] h-[19px] shrink-0 block"
                       />
                     </span>
                     <span className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate">
@@ -932,6 +935,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
         data-active={isBarsPinned ? 'true' : 'false'}
         onClick={(e) => {
           e.stopPropagation();
+          if (e.detail > 0) e.currentTarget.blur();
           SoundEngine.playSelect();
           onTogglePinBars();
         }}
@@ -952,32 +956,25 @@ export const Header: React.FC<HeaderProps> = React.memo(({
         style={
           {
             '--nav-pill-accent': isBarsPinned ? '#10B981' : mobileTriggerAccent,
-            width: '42px',
-            minWidth: '42px',
-            maxWidth: '42px',
-            height: '42px',
-            minHeight: '42px',
-            maxHeight: '42px',
+            width: viewportWidth < 640 ? '36px' : '50px',
+            minWidth: viewportWidth < 640 ? '36px' : '50px',
+            maxWidth: viewportWidth < 640 ? '36px' : '50px',
+            height: viewportWidth < 640 ? '36px' : '50px',
+            minHeight: viewportWidth < 640 ? '36px' : '50px',
+            maxHeight: viewportWidth < 640 ? '36px' : '50px',
             padding: '0px',
           } as React.CSSProperties
         }
         className="nav-pill relative inline-flex items-center justify-center rounded-full cursor-pointer border transition-all duration-200 select-none"
       >
-        <div className="nav-pill-icon-badge relative z-10 w-[32px] h-[32px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.1"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={`nav-pill-icon-svg w-[17px] h-[17px] transition-transform duration-200 ${
+        <div className="nav-pill-icon-badge relative z-10 w-[30px] h-[30px] sm:w-[34px] sm:h-[34px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
+          <WebIcon
+            name="pin"
+            isActive={isBarsPinned}
+            className={`nav-pill-icon-svg w-[17px] h-[17px] sm:w-[19px] sm:h-[19px] transition-transform duration-200 ${
               isBarsPinned ? 'rotate-45' : 'rotate-0'
             }`}
-          >
-            <line x1="12" y1="17" x2="12" y2="22" />
-            <path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z" />
-          </svg>
+          />
         </div>
       </button>
     </div>

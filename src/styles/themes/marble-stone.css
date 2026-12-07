@@ -42,15 +42,12 @@ html[data-theme="marble-stone-light"],
   --surface-primary-bg: var(--material-texture);
   --surface-primary-border: #DDD6CA;
   --surface-primary-shadow:
-    0 18px 38px -12px rgba(24, 24, 27, 0.14),
-    0 6px 16px -4px rgba(154, 107, 47, 0.07),
+    0 0 26px -4px rgba(24, 24, 27, 0.13),
+    0 8px 18px -6px rgba(154, 107, 47, 0.08),
+    0 -8px 18px -6px rgba(154, 107, 47, 0.07),
     inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
     inset 0 -1px 0 rgba(154, 107, 47, 0.18);
-  --surface-primary-shadow-hover:
-    0 22px 44px -12px rgba(24, 24, 27, 0.18),
-    0 8px 20px -4px rgba(154, 107, 47, 0.11),
-    inset 0 1.5px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(154, 107, 47, 0.24);
+  --surface-primary-shadow-hover: var(--surface-primary-shadow);
 
   --surface-secondary-bg:
     linear-gradient(128deg, transparent 40%, rgba(154, 107, 47, 0.05) 42%, transparent 44%),
@@ -157,15 +154,12 @@ html[data-theme="marble-stone-dark"],
   --surface-primary-bg: var(--material-texture);
   --surface-primary-border: rgba(214, 174, 102, 0.28);
   --surface-primary-shadow:
-    0 20px 42px -12px rgba(2, 4, 8, 0.82),
-    0 6px 18px -4px rgba(214, 174, 102, 0.08),
+    0 0 30px -4px rgba(2, 4, 8, 0.78),
+    0 10px 22px -6px rgba(214, 174, 102, 0.10),
+    0 -10px 22px -6px rgba(214, 174, 102, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.15),
     inset 0 -1px 0 rgba(214, 174, 102, 0.18);
-  --surface-primary-shadow-hover:
-    0 24px 48px -12px rgba(2, 4, 8, 0.88),
-    0 8px 22px -4px rgba(214, 174, 102, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.20),
-    inset 0 -1px 0 rgba(214, 174, 102, 0.24);
+  --surface-primary-shadow-hover: var(--surface-primary-shadow);
 
   --surface-secondary-bg:
     linear-gradient(128deg, transparent 40%, rgba(214, 174, 102, 0.09) 42%, transparent 44%),

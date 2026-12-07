@@ -72,16 +72,29 @@
   animation: none !important;
 }
 
+#app-header-container,
+#app-content-wrapper,
+#el-p0-div-98 {
+  z-index: 20 !important;
+}
+
 #app-header-container {
   grid-row: 1 !important;
-  z-index: 40 !important;
   border-radius: 0px !important;
 }
 
 #el-p0-div-98 {
   grid-row: 3 !important;
-  z-index: 50 !important;
   border-radius: 0px !important;
+}
+
+#app-header-container:is([data-pinned="true"][data-hovered="true"], :has([aria-expanded="true"]), :has(#mobile-nav-menu-popup)),
+#el-p0-div-98:is([data-pinned="true"][data-hovered="true"], :has(#footer-theme-popup, #footer-lang-popup)) {
+  z-index: 120 !important;
+}
+
+#app-content-wrapper:has([role="dialog"], [aria-modal="true"], .fixed.inset-0) {
+  z-index: 200 !important;
 }
 
 @media (max-width: 767px) {
@@ -377,7 +390,7 @@ html[data-theme-appearance="dark"] {
   [data-btn-style="pill-flat"] .nav-item-slot {
     position: relative;
     z-index: var(--stack-z, 10);
-    margin-left: -92px;
+    margin-left: -118px;
     transition: margin 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -389,7 +402,7 @@ html[data-theme-appearance="dark"] {
   [data-btn-style="pill-flat"] .nav-item-slot.is-after-hovered,
   [data-btn-style="pill-flat"] .nav-item-slot:has(.is-active) + .nav-item-slot,
   [data-btn-style="pill-flat"] .nav-item-slot:hover + .nav-item-slot {
-    margin-left: -34px;
+    margin-left: -10px;
   }
 
   [data-btn-style="pill-flat"] .nav-item-slot:has(.nav-item-btn:hover),
@@ -408,10 +421,11 @@ html[data-theme-appearance="dark"] {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    width: 136px;
-    min-width: 136px;
-    height: 44px;
-    padding: 0 14px 0 11px;
+    width: 164px;
+    min-width: 164px;
+    height: 50px;
+    min-height: 50px;
+    padding: 4px 12px;
     border-radius: var(--nav-radius, 999px);
     background: var(--theme-surface);
     background-image: var(--nav-texture-overlay);
@@ -434,8 +448,8 @@ html[data-theme-appearance="dark"] {
   }
 
   [data-btn-style="pill-flat"] .nav-item-btn .nav-item-icon-wrap {
-    width: 24px;
-    height: 24px;
+    width: 34px;
+    height: 34px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -475,8 +489,8 @@ html[data-theme-appearance="dark"] {
   [data-btn-style="pill-flat"] .nav-item-btn:hover {
     z-index: 40;
     width: auto;
-    min-width: 156px;
-    padding-right: 44px;
+    min-width: 164px;
+    padding-right: 20px;
     transform: translateY(-3px);
     background: linear-gradient(
       var(--nav-gradient-angle, 135deg),
@@ -504,8 +518,8 @@ html[data-theme-appearance="dark"] {
   [data-btn-style="pill-flat"] .nav-item-btn.is-active {
     z-index: var(--stack-z, 10);
     width: auto;
-    min-width: 156px;
-    padding-right: 44px;
+    min-width: 164px;
+    padding-right: 20px;
     transform: translateY(-2px);
     background: linear-gradient(
       var(--nav-gradient-angle, 135deg),
@@ -639,6 +653,8 @@ html[data-theme-appearance="dark"] {
 }
 
 @media (max-height: 620px) {
+  #app-header [data-btn-style="pill-flat"] .nav-item-btn,
+  #app-header button.nav-pill,
   #app-footer button.nav-pill,
   #app-footer #footer-nav-capsule,
   #app-footer #weather-widget-card {
@@ -646,6 +662,16 @@ html[data-theme-appearance="dark"] {
     min-height: 44px !important;
     padding-top: 4px !important;
     padding-bottom: 4px !important;
+  }
+
+  #app-header button#header-pin-bars-btn {
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    flex: 0 0 44px !important;
   }
 
   #app-footer #footer-prev-btn,
@@ -1743,6 +1769,16 @@ html[data-theme-appearance="dark"] {
     display: none !important;
   }
 
+  html:root body #education-hero-banner .edu-header-timeline-slot,
+  html:root[data-card-style] body #education-hero-banner .edu-header-timeline-slot {
+    display: inline-flex !important;
+  }
+
+  html:root body #education-hero-banner #education-banner-toggle-btn,
+  .edu-banner-menu-toggle {
+    display: none !important;
+  }
+
   /* Hiển thị 1 nút gom nhóm duy nhất ở bên phải */
   .banner-compact-menu-anchor {
     display: inline-flex !important;
@@ -1873,6 +1909,16 @@ html[data-theme-appearance="dark"] {
   }
 
   html:root body #education-hero-banner #education-hero-banner-filter-row {
+    display: none !important;
+  }
+
+  html:root body #education-hero-banner .edu-header-timeline-slot,
+  html:root[data-card-style] body #education-hero-banner .edu-header-timeline-slot {
+    display: inline-flex !important;
+  }
+
+  html:root body #education-hero-banner #education-banner-toggle-btn,
+  .edu-banner-menu-toggle {
     display: none !important;
   }
 
@@ -2532,18 +2578,18 @@ html[data-active-page="pdf"] #global-content-viewport,
 }
 
 #app-header button#header-pin-bars-btn {
-  width: 42px !important;
-  min-width: 42px !important;
-  max-width: 42px !important;
-  height: 42px !important;
-  min-height: 42px !important;
-  max-height: 42px !important;
+  width: 50px !important;
+  min-width: 50px !important;
+  max-width: 50px !important;
+  height: 50px !important;
+  min-height: 50px !important;
+  max-height: 50px !important;
   padding: 0 !important;
   border-radius: 9999px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  flex: 0 0 42px !important;
+  flex: 0 0 50px !important;
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;

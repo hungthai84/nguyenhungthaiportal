@@ -38,7 +38,6 @@ const UserCheck = createFaIcon('user-check');
 const CheckCircle = createFaIcon('check-circle');
 const Info = createFaIcon('info');
 const Maximize2 = createFaIcon('maximize-2');
-const Volume1 = createFaIcon('volume-1');
 const Copy = createFaIcon('copy');
 import { evaluateOverallLayoutTypography } from '@/config/typographyScale';
 import {
@@ -413,9 +412,6 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
   // Modal phóng to chi tiết từng Bento Card
   const [focusedBentoCard, setFocusedBentoCard] = useState<'hero' | 'stats' | null>(null);
 
-  // State đọc thuyết minh TTS
-  const [speakingId, setSpeakingId] = useState<string | null>(null);
-
   const showToast = useCallback(
     (message: string, type: 'info' | 'success' = 'info') => {
       const id = Date.now() + Math.random();
@@ -518,34 +514,6 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
     showToast(nextAudio ? 'Đã bật âm thanh video' : 'Đã tắt âm thanh video', 'info');
   }, [isAudioOn, isPlayingIntro, showToast]);
 
-  // Thuyết minh giọng đọc Web Speech API
-  const handleSpeakSection = useCallback(
-    (id: string, title: string, text: string) => {
-      if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-        showToast(`${title}: ${text}`, 'info');
-        return;
-      }
-
-      if (speakingId === id) {
-        window.speechSynthesis.cancel();
-        setSpeakingId(null);
-        showToast(`Đã dừng thuyết trình: ${title}`, 'info');
-        return;
-      }
-
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(`${title}. ${text}`);
-      utterance.lang = 'vi-VN';
-      utterance.rate = 1.02;
-      utterance.onstart = () => setSpeakingId(id);
-      utterance.onend = () => setSpeakingId(null);
-      utterance.onerror = () => setSpeakingId(null);
-      window.speechSynthesis.speak(utterance);
-      showToast(`Đang thuyết trình: ${title}...`, 'success');
-    },
-    [speakingId, showToast]
-  );
-
   // Tương quan sáng viền giữa 3 Trụ Cột & 3 Giá Trị Cốt Lõi
   const isPillarHighlighted = useCallback(
     (pillarId: string) => {
@@ -593,14 +561,6 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [focusedBentoCard, isPlayingIntro, handleCancelIntro, handlePrevAboutCard, handleNextAboutCard]);
 
-  useEffect(() => {
-    return () => {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-    };
-  }, []);
-
   // Danh sách thông tin Cá nhân (Giữ nguyên 100% dữ liệu)
   const personalItems = useMemo(
     () => [
@@ -609,10 +569,15 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         label: 'Sinh nhật',
         value: '22/06/1984',
         icon: Calendar,
+        accent: 'amber' as const,
+        hint: 'info' as const,
         iconCls: isDark ? 'text-amber-300' : 'text-amber-700',
+        iconBoxCls: isDark
+          ? 'bg-amber-400/15 border-amber-300/25'
+          : 'bg-amber-500/15 border-amber-400/35',
         chipCls: isDark
-          ? 'bg-amber-500/15 border-amber-400/30 hover:bg-amber-500/25'
-          : 'bg-amber-500/12 border-amber-500/35 hover:bg-amber-500/20',
+          ? 'bg-gradient-to-br from-amber-500/18 via-amber-500/10 to-orange-900/20 border-amber-400/30 hover:border-amber-300/55 hover:from-amber-500/25'
+          : 'bg-gradient-to-br from-amber-50/95 via-amber-50/75 to-orange-100/75 border-amber-300/65 hover:border-amber-400',
         chipSpan: 'half' as const,
         colSpan: 'col-span-1 sm:col-span-3',
         action: () => showToast('Sinh nhật: 22/06/1984', 'info'),
@@ -622,10 +587,15 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         label: 'Tử vi',
         value: 'Giáp Tý · Hải Trung Kim',
         icon: Sparkles,
+        accent: 'purple' as const,
+        hint: 'info' as const,
         iconCls: isDark ? 'text-purple-300' : 'text-purple-700',
+        iconBoxCls: isDark
+          ? 'bg-purple-400/15 border-purple-300/25'
+          : 'bg-purple-500/15 border-purple-400/35',
         chipCls: isDark
-          ? 'bg-purple-500/15 border-purple-400/30 hover:bg-purple-500/25'
-          : 'bg-purple-500/12 border-purple-500/35 hover:bg-purple-500/20',
+          ? 'bg-gradient-to-br from-purple-500/18 via-purple-500/10 to-indigo-900/20 border-purple-400/30 hover:border-purple-300/55 hover:from-purple-500/25'
+          : 'bg-gradient-to-br from-purple-50/95 via-purple-50/75 to-indigo-100/75 border-purple-300/65 hover:border-purple-400',
         chipSpan: 'half' as const,
         colSpan: 'col-span-1 sm:col-span-3',
         action: () => showToast('Tử vi: Giáp Tý - Mệnh Hải Trung Kim', 'info'),
@@ -635,10 +605,15 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         label: 'Giới tính',
         value: 'Nam giới',
         icon: User,
+        accent: 'sky' as const,
+        hint: 'info' as const,
         iconCls: isDark ? 'text-sky-300' : 'text-sky-700',
+        iconBoxCls: isDark
+          ? 'bg-sky-400/15 border-sky-300/25'
+          : 'bg-sky-500/15 border-sky-400/35',
         chipCls: isDark
-          ? 'bg-sky-500/15 border-sky-400/30 hover:bg-sky-500/25'
-          : 'bg-sky-500/12 border-sky-500/35 hover:bg-sky-500/20',
+          ? 'bg-gradient-to-br from-sky-500/18 via-sky-500/10 to-blue-900/20 border-sky-400/30 hover:border-sky-300/55 hover:from-sky-500/25'
+          : 'bg-gradient-to-br from-sky-50/95 via-sky-50/75 to-blue-100/75 border-sky-300/65 hover:border-sky-400',
         chipSpan: 'third' as const,
         colSpan: 'col-span-1 sm:col-span-2',
         action: () => showToast('Giới tính: Nam giới', 'info'),
@@ -648,10 +623,15 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         label: 'Dân tộc',
         value: 'Kinh',
         icon: Globe,
+        accent: 'emerald' as const,
+        hint: 'info' as const,
         iconCls: isDark ? 'text-emerald-300' : 'text-emerald-700',
+        iconBoxCls: isDark
+          ? 'bg-emerald-400/15 border-emerald-300/25'
+          : 'bg-emerald-500/15 border-emerald-400/35',
         chipCls: isDark
-          ? 'bg-emerald-500/15 border-emerald-400/30 hover:bg-emerald-500/25'
-          : 'bg-emerald-500/12 border-emerald-500/35 hover:bg-emerald-500/20',
+          ? 'bg-gradient-to-br from-emerald-500/18 via-emerald-500/10 to-teal-900/20 border-emerald-400/30 hover:border-emerald-300/55 hover:from-emerald-500/25'
+          : 'bg-gradient-to-br from-emerald-50/95 via-emerald-50/75 to-teal-100/75 border-emerald-300/65 hover:border-emerald-400',
         chipSpan: 'third' as const,
         colSpan: 'col-span-1 sm:col-span-2',
         action: () => showToast('Dân tộc: Kinh', 'info'),
@@ -661,10 +641,15 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         label: 'Hôn nhân',
         value: 'Độc thân',
         icon: Heart,
+        accent: 'rose' as const,
+        hint: 'info' as const,
         iconCls: isDark ? 'text-rose-300' : 'text-rose-700',
+        iconBoxCls: isDark
+          ? 'bg-rose-400/15 border-rose-300/25'
+          : 'bg-rose-500/15 border-rose-400/35',
         chipCls: isDark
-          ? 'bg-rose-500/15 border-rose-400/30 hover:bg-rose-500/25'
-          : 'bg-rose-500/12 border-rose-500/35 hover:bg-rose-500/20',
+          ? 'bg-gradient-to-br from-rose-500/18 via-rose-500/10 to-pink-900/20 border-rose-400/30 hover:border-rose-300/55 hover:from-rose-500/25'
+          : 'bg-gradient-to-br from-rose-50/95 via-rose-50/75 to-pink-100/75 border-rose-300/65 hover:border-rose-400',
         chipSpan: 'third-last' as const,
         colSpan: 'col-span-1 sm:col-span-2',
         action: () => showToast('Hôn nhân: Độc thân', 'info'),
@@ -681,11 +666,16 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         label: 'Điện thoại',
         value: '+84 0909097882',
         icon: Phone,
+        accent: 'orange' as const,
+        hint: 'link' as const,
         iconCls: isDark ? 'text-orange-300' : 'text-orange-700',
+        iconBoxCls: isDark
+          ? 'bg-orange-400/15 border-orange-300/25'
+          : 'bg-orange-500/15 border-orange-400/35',
         chipCls: isDark
-          ? 'bg-orange-500/15 border-orange-400/30 hover:bg-orange-500/25'
-          : 'bg-orange-500/12 border-orange-500/35 hover:bg-orange-500/20',
-        chipSpan: 'half' as const,
+          ? 'bg-gradient-to-br from-orange-500/18 via-orange-500/10 to-amber-900/20 border-orange-400/30 hover:border-orange-300/55 hover:from-orange-500/25'
+          : 'bg-gradient-to-br from-orange-50/95 via-orange-50/75 to-amber-100/75 border-orange-300/65 hover:border-orange-400',
+        chipSpan: 'contact-pair' as const,
         colSpan: 'col-span-1 sm:col-span-3',
         href: 'https://zalo.me/0909097882',
         action: () => showToast('📞 Zalo: +84 0909097882', 'info'),
@@ -695,11 +685,16 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         label: 'Hộp thư',
         value: 'hungthai84@gmail.com',
         icon: Mail,
+        accent: 'pink' as const,
+        hint: 'copy' as const,
         iconCls: isDark ? 'text-pink-300' : 'text-pink-700',
+        iconBoxCls: isDark
+          ? 'bg-pink-400/15 border-pink-300/25'
+          : 'bg-pink-500/15 border-pink-400/35',
         chipCls: isDark
-          ? 'bg-pink-500/15 border-pink-400/30 hover:bg-pink-500/25'
-          : 'bg-pink-500/12 border-pink-500/35 hover:bg-pink-500/20',
-        chipSpan: 'half' as const,
+          ? 'bg-gradient-to-br from-pink-500/18 via-pink-500/10 to-rose-900/20 border-pink-400/30 hover:border-pink-300/55 hover:from-pink-500/25'
+          : 'bg-gradient-to-br from-pink-50/95 via-pink-50/75 to-rose-100/75 border-pink-300/65 hover:border-pink-400',
+        chipSpan: 'contact-pair' as const,
         colSpan: 'col-span-1 sm:col-span-3',
         action: () => copySnippet('hungthai84@gmail.com', 'Email'),
       },
@@ -708,10 +703,15 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         label: 'Website',
         value: 'Vào website',
         icon: Globe,
+        accent: 'sky' as const,
+        hint: 'link' as const,
         iconCls: isDark ? 'text-sky-300' : 'text-sky-700',
+        iconBoxCls: isDark
+          ? 'bg-sky-400/15 border-sky-300/25'
+          : 'bg-sky-500/15 border-sky-400/35',
         chipCls: isDark
-          ? 'bg-sky-500/15 border-sky-400/30 hover:bg-sky-500/25'
-          : 'bg-sky-500/12 border-sky-500/35 hover:bg-sky-500/20',
+          ? 'bg-gradient-to-br from-sky-500/18 via-sky-500/10 to-cyan-900/20 border-sky-400/30 hover:border-sky-300/55 hover:from-sky-500/25'
+          : 'bg-gradient-to-br from-sky-50/95 via-sky-50/75 to-cyan-100/75 border-sky-300/65 hover:border-sky-400',
         chipSpan: 'half' as const,
         colSpan: 'col-span-1 sm:col-span-3',
         href: 'https://nguyenhungthai.powerservice.one/',
@@ -722,10 +722,15 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         label: 'LinkedIn',
         value: 'Vào linkedin',
         icon: UserCheck,
+        accent: 'indigo' as const,
+        hint: 'link' as const,
         iconCls: isDark ? 'text-indigo-300' : 'text-indigo-700',
+        iconBoxCls: isDark
+          ? 'bg-indigo-400/15 border-indigo-300/25'
+          : 'bg-indigo-500/15 border-indigo-400/35',
         chipCls: isDark
-          ? 'bg-indigo-500/15 border-indigo-400/30 hover:bg-indigo-500/25'
-          : 'bg-indigo-500/12 border-indigo-500/35 hover:bg-indigo-500/20',
+          ? 'bg-gradient-to-br from-indigo-500/18 via-indigo-500/10 to-violet-900/20 border-indigo-400/30 hover:border-indigo-300/55 hover:from-indigo-500/25'
+          : 'bg-gradient-to-br from-indigo-50/95 via-indigo-50/75 to-violet-100/75 border-indigo-300/65 hover:border-indigo-400',
         chipSpan: 'half' as const,
         colSpan: 'col-span-1 sm:col-span-3',
         href: 'https://www.linkedin.com/in/hungthai84/',
@@ -736,18 +741,23 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         label: 'Tạm trú',
         value: 'P.Tân Phú (Q7) , TP. Hồ Chí Minh',
         icon: MapPin,
+        accent: 'cyan' as const,
+        hint: 'map' as const,
         iconCls: isDark ? 'text-cyan-300' : 'text-cyan-700',
+        iconBoxCls: isDark
+          ? 'bg-cyan-400/15 border-cyan-300/25'
+          : 'bg-cyan-500/15 border-cyan-400/35',
         chipCls: cn(
           isDark
-            ? 'bg-cyan-500/15 border-cyan-400/30 hover:bg-cyan-500/25'
-            : 'bg-cyan-500/12 border-cyan-500/35 hover:bg-cyan-500/20',
+            ? 'bg-gradient-to-br from-cyan-500/18 via-cyan-500/10 to-sky-900/20 border-cyan-400/30 hover:border-cyan-300/55 hover:from-cyan-500/25'
+            : 'bg-gradient-to-br from-cyan-50/95 via-cyan-50/75 to-sky-100/75 border-cyan-300/65 hover:border-cyan-400',
           activeHeroMedia === 'map' && activeHeroMapType === 'tam_tru'
             ? isDark
               ? 'ring-2 ring-cyan-300'
               : 'ring-2 ring-cyan-500'
             : ''
         ),
-        chipSpan: 'half' as const,
+        chipSpan: 'address' as const,
         colSpan: 'col-span-1 sm:col-span-3',
         action: () => {
           setActiveHeroMedia('map');
@@ -760,18 +770,23 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         label: 'Cư trú',
         value: 'Phường Mỹ Tho, Tỉnh Đồng Tháp',
         icon: Home,
+        accent: 'teal' as const,
+        hint: 'map' as const,
         iconCls: isDark ? 'text-teal-300' : 'text-teal-700',
+        iconBoxCls: isDark
+          ? 'bg-teal-400/15 border-teal-300/25'
+          : 'bg-teal-500/15 border-teal-400/35',
         chipCls: cn(
           isDark
-            ? 'bg-teal-500/15 border-teal-400/30 hover:bg-teal-500/25'
-            : 'bg-teal-500/12 border-teal-500/35 hover:bg-teal-500/20',
+            ? 'bg-gradient-to-br from-teal-500/18 via-teal-500/10 to-emerald-900/20 border-teal-400/30 hover:border-teal-300/55 hover:from-teal-500/25'
+            : 'bg-gradient-to-br from-teal-50/95 via-teal-50/75 to-emerald-100/75 border-teal-300/65 hover:border-teal-400',
           activeHeroMedia === 'map' && activeHeroMapType === 'cu_tru'
             ? isDark
               ? 'ring-2 ring-teal-300'
               : 'ring-2 ring-teal-500'
             : ''
         ),
-        chipSpan: 'half' as const,
+        chipSpan: 'address' as const,
         colSpan: 'col-span-1 sm:col-span-3',
         action: () => {
           setActiveHeroMedia('map');
@@ -1552,110 +1567,213 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       : 'text-[var(--text-primary)]'
                   )}
                 >
-                  <div className="flex items-center justify-between gap-2 px-1 shrink-0">
-                    <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--text-link,var(--color-primary))]">
-                      <User className="w-4 h-4 shrink-0" />
-                      <span>Thông tin Cá nhân &amp; Liên hệ</span>
+                  <div
+                    className="about-card-header flex items-center justify-between gap-2 pb-2 border-b shrink-0 min-w-0"
+                    style={{
+                      borderColor: 'var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.22)))',
+                    }}
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        className="w-7 h-7 rounded-lg border flex items-center justify-center shrink-0"
+                        style={{
+                          background: 'var(--surface-tertiary-bg, var(--bg-subcard))',
+                          borderColor: 'var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.24)))',
+                        }}
+                      >
+                        <User
+                          className="w-3.5 h-3.5 shrink-0"
+                          style={{ color: 'var(--text-link, var(--color-primary, #0ea5e9))' }}
+                        />
+                      </span>
+                      <h2
+                        className="typo-title-card font-bold leading-tight truncate"
+                        style={{ color: 'var(--text-heading, var(--text-primary))' }}
+                      >
+                        Thông tin Cá nhân &amp; Liên hệ
+                      </h2>
                     </div>
                   </div>
 
-                  <div
-                    className={cn(
-                      'flex-1 rounded-xl p-2 sm:p-2.5 border flex flex-col justify-between gap-2 relative z-10 min-w-0 overflow-y-auto no-scrollbar',
-                      isFlatSoftUi
-                        ? isDark
-                          ? 'bg-[#0b101b] border-white/15'
-                          : 'bg-[var(--bg-subcard)] border-[var(--border-subcard,var(--border-color))]'
-                        : 'bg-[var(--surface-tertiary-bg,var(--bg-subcard))] border-[var(--surface-tertiary-border,var(--border-subcard))]'
-                    )}
-                  >
-                    <div className="about-info-grid flex-1 content-evenly grid grid-cols-1 sm:grid-cols-6 gap-1.5 w-full min-w-0">
-                      {personalItems.map((item) => {
-                        const IconComp = item.icon;
-                        return (
-                          <div
-                            key={item.id}
-                            onClick={item.action}
-                            data-chip-span={item.chipSpan}
-                            title={`${item.label}: ${item.value}`}
-                            className={`about-info-chip flex flex-col justify-center gap-0.5 p-2 rounded-xl border cursor-pointer min-w-0 ${item.colSpan} ${item.chipCls}`}
-                          >
+                  <div className="about-info-grid flex-1 grid grid-cols-1 sm:grid-cols-6 gap-2 w-full min-w-0 content-stretch items-stretch relative z-10 overflow-y-auto no-scrollbar">
+                    {personalItems.map((item) => {
+                      const IconComp = item.icon;
+                      return (
+                        <div
+                          key={item.id}
+                          role="button"
+                          tabIndex={0}
+                          onClick={item.action}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              item.action();
+                            }
+                          }}
+                          data-card-level="3"
+                          data-bento-accent={item.accent}
+                          data-interactive="true"
+                          data-chip-span={item.chipSpan}
+                          data-chip-group="personal"
+                          title={`${item.label}: ${item.value}`}
+                          className={cn(
+                            'about-info-chip group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-2.5 rounded-[var(--subcard-radius,11px)] border cursor-pointer min-w-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
+                            item.colSpan,
+                            item.chipCls
+                          )}
+                        >
+                          <IconComp
+                            aria-hidden="true"
+                            className={cn(
+                              'w-9 h-9 absolute -bottom-1.5 -right-1.5 opacity-[0.08] pointer-events-none transition-transform duration-300 group-hover/info-tile:scale-110',
+                              item.iconCls
+                            )}
+                          />
+                          <div className="relative z-10 flex items-center justify-between gap-1.5 min-w-0">
                             <div className="flex items-center gap-1.5 min-w-0">
-                              <IconComp className={`w-3.5 h-3.5 shrink-0 ${item.iconCls}`} />
-                              <span className={`about-chip-label font-bold truncate ${item.iconCls}`}>
-                                {item.label}
-                              </span>
-                            </div>
-                            <div
-                              className={cn(
-                                'about-chip-value font-bold leading-snug break-words',
-                                isDark ? 'text-white' : 'text-[var(--text-primary)]'
-                              )}
-                            >
-                              {item.value}
-                            </div>
-                          </div>
-                        );
-                      })}
-
-                      {contactItems.map((item) => {
-                        const IconComp = item.icon;
-                        if (item.href) {
-                          return (
-                            <a
-                              key={item.id}
-                              href={item.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              data-chip-span={item.chipSpan}
-                              onClick={() => item.action?.()}
-                              title={`${item.label}: ${item.value}`}
-                              className={`about-info-chip flex flex-col justify-center gap-0.5 p-2 rounded-xl border cursor-pointer min-w-0 no-underline ${item.colSpan} ${item.chipCls}`}
-                            >
-                              <div className="flex items-center gap-1.5 min-w-0">
-                                <IconComp className={`w-3.5 h-3.5 shrink-0 ${item.iconCls}`} />
-                                <span className={`about-chip-label font-bold truncate ${item.iconCls}`}>
-                                  {item.label}
-                                </span>
-                              </div>
-                              <div
+                              <span
                                 className={cn(
-                                  'about-chip-value font-bold leading-snug break-words',
-                                  isDark ? 'text-white' : 'text-[var(--text-primary)]'
+                                  'w-5 h-5 rounded-md border flex items-center justify-center shrink-0',
+                                  item.iconBoxCls
                                 )}
                               >
-                                {item.value}
-                              </div>
-                            </a>
-                          );
-                        }
-                        return (
-                          <div
-                            key={item.id}
-                            onClick={item.action}
-                            data-chip-span={item.chipSpan}
-                            title={`${item.label}: ${item.value}`}
-                            className={`about-info-chip flex flex-col justify-center gap-0.5 p-2 rounded-xl border cursor-pointer min-w-0 ${item.colSpan} ${item.chipCls}`}
-                          >
-                            <div className="flex items-center gap-1.5 min-w-0">
-                              <IconComp className={`w-3.5 h-3.5 shrink-0 ${item.iconCls}`} />
-                              <span className={`about-chip-label font-bold truncate ${item.iconCls}`}>
+                                <IconComp className={cn('w-3 h-3 shrink-0', item.iconCls)} />
+                              </span>
+                              <span className={cn('about-chip-label font-bold truncate', item.iconCls)}>
                                 {item.label}
                               </span>
                             </div>
-                            <div
-                              className={cn(
-                                'about-chip-value font-bold leading-snug break-words',
-                                isDark ? 'text-white' : 'text-[var(--text-primary)]'
-                              )}
-                            >
-                              {item.value}
-                            </div>
                           </div>
-                        );
-                      })}
+                          <div
+                            className={cn(
+                              'relative z-10 about-chip-value font-bold leading-snug break-words tabular-nums',
+                              isDark ? 'text-white' : 'text-[var(--text-primary)]'
+                            )}
+                          >
+                            {item.value}
+                          </div>
+                        </div>
+                      );
+                    })}
 
-                    </div>
+                    {contactItems.map((item) => {
+                      const IconComp = item.icon;
+                      const isMapActive =
+                        activeHeroMedia === 'map' &&
+                        ((item.id === 'tam_tru' && activeHeroMapType === 'tam_tru') ||
+                          (item.id === 'cu_tru' && activeHeroMapType === 'cu_tru'));
+                      const tileContent = (
+                        <>
+                          <IconComp
+                            aria-hidden="true"
+                            className={cn(
+                              'w-9 h-9 absolute -bottom-1.5 -right-1.5 opacity-[0.08] pointer-events-none transition-transform duration-300 group-hover/info-tile:scale-110',
+                              item.iconCls
+                            )}
+                          />
+                          <div className="relative z-10 flex items-center justify-between gap-1.5 min-w-0">
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <span
+                                className={cn(
+                                  'w-5 h-5 rounded-md border flex items-center justify-center shrink-0',
+                                  item.iconBoxCls
+                                )}
+                              >
+                                <IconComp className={cn('w-3 h-3 shrink-0', item.iconCls)} />
+                              </span>
+                              <span className={cn('about-chip-label font-bold truncate', item.iconCls)}>
+                                {item.label}
+                              </span>
+                            </div>
+                            {item.hint === 'link' ? (
+                              <ExternalLink
+                                className={cn(
+                                  'w-3 h-3 shrink-0 opacity-50 group-hover/info-tile:opacity-100 transition-opacity',
+                                  item.iconCls
+                                )}
+                              />
+                            ) : item.hint === 'copy' ? (
+                              <Copy
+                                className={cn(
+                                  'w-3 h-3 shrink-0 opacity-50 group-hover/info-tile:opacity-100 transition-opacity',
+                                  item.iconCls
+                                )}
+                              />
+                            ) : item.hint === 'map' ? (
+                              <Navigation
+                                className={cn(
+                                  'w-3 h-3 shrink-0 transition-opacity',
+                                  isMapActive
+                                    ? 'opacity-100'
+                                    : 'opacity-50 group-hover/info-tile:opacity-100',
+                                  item.iconCls
+                                )}
+                              />
+                            ) : null}
+                          </div>
+                          <div
+                            className={cn(
+                              'relative z-10 about-chip-value font-bold leading-snug break-words tabular-nums',
+                              isDark ? 'text-white' : 'text-[var(--text-primary)]'
+                            )}
+                          >
+                            {item.value}
+                          </div>
+                        </>
+                      );
+
+                      if (item.href) {
+                        return (
+                          <a
+                            key={item.id}
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-card-level="3"
+                            data-bento-accent={item.accent}
+                            data-interactive="true"
+                            data-chip-span={item.chipSpan}
+                            data-chip-group="contact"
+                            onClick={() => item.action?.()}
+                            title={`${item.label}: ${item.value}`}
+                            className={cn(
+                              'about-info-chip group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-2.5 rounded-[var(--subcard-radius,11px)] border cursor-pointer min-w-0 no-underline transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
+                              item.colSpan,
+                              item.chipCls
+                            )}
+                          >
+                            {tileContent}
+                          </a>
+                        );
+                      }
+                      return (
+                        <div
+                          key={item.id}
+                          role="button"
+                          tabIndex={0}
+                          onClick={item.action}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              item.action();
+                            }
+                          }}
+                          data-card-level="3"
+                          data-bento-accent={item.accent}
+                          data-interactive="true"
+                          data-chip-span={item.chipSpan}
+                          data-chip-group="contact"
+                          title={`${item.label}: ${item.value}`}
+                          className={cn(
+                            'about-info-chip group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-2.5 rounded-[var(--subcard-radius,11px)] border cursor-pointer min-w-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
+                            item.colSpan,
+                            item.chipCls
+                          )}
+                        >
+                          {tileContent}
+                        </div>
+                      );
+                    })}
                   </div>
                 </BentoCard>
 
@@ -1702,7 +1820,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
               id="about-intro-card-2-scroll-viewport"
               data-no-wheel-horizontal="true"
               className={cn(
-                'main-card-scroll-viewport w-full h-full flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch content-start overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y no-scrollbar box-border',
+                'main-card-scroll-viewport w-full h-full flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 items-stretch content-stretch overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y no-scrollbar box-border',
                 activeCardIndex !== 1 && 'pointer-events-none select-none'
               )}
             >
@@ -1723,7 +1841,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-section-card="true"
                   data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
-                    'lg:col-span-5 flex flex-col justify-between gap-3 relative overflow-hidden',
+                    'md:col-span-1 lg:col-span-5 h-full min-h-0 flex flex-col justify-between gap-3 relative overflow-hidden',
                     isFlatSoftUi
                       ? isDark
                         ? 'bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-900 text-white'
@@ -1762,29 +1880,6 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleSpeakSection(
-                            'intro',
-                            'Giới thiệu bản thân',
-                            'Một chuyên gia dịch vụ khách hàng với hơn 22 năm kinh nghiệm thực chiến. Với tôi, Chăm Sóc Khách Hàng không chỉ là phục vụ, mà là sự đồng hành. Mỗi cuộc trò chuyện, mỗi khoảnh khắc, dù là nhỏ nhất, đều là một cơ hội quý giá để lắng nghe, để thấu hiểu, và để tạo ra những trải nghiệm vượt trên cả sự mong đợi.'
-                          )
-                        }
-                        className={cn(
-                          'p-1.5 rounded-lg border cursor-pointer',
-                          speakingId === 'intro'
-                            ? isDark
-                              ? 'bg-white text-purple-900 border-white'
-                              : 'bg-purple-700 text-white border-purple-700'
-                            : isDark
-                              ? 'bg-purple-950/50 hover:bg-purple-900 text-purple-200 border-purple-400/30'
-                              : 'bg-purple-50 hover:bg-purple-100 text-purple-700 border-purple-200'
-                        )}
-                        title="Nghe thuyết minh Giới thiệu bản thân"
-                      >
-                        <Volume1 className="w-4 h-4" />
-                      </button>
                       <span
                         className={cn(
                           'about-chip-label font-bold uppercase px-2.5 py-1 rounded-full border',
@@ -1839,7 +1934,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-section-card="true"
                   data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
-                    'lg:col-span-7 flex flex-col justify-between gap-3',
+                    'md:col-span-2 lg:col-span-7 h-full min-h-0 flex flex-col justify-between gap-3 relative overflow-hidden',
                     isFlatSoftUi
                       ? isDark
                         ? 'bg-gray-800/90 backdrop-blur-md text-white'
@@ -1863,14 +1958,15 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="about-triplet-grid flex-1 grid grid-cols-1 xl:grid-cols-3 gap-2.5 items-stretch min-w-0">
+                  <div className="about-triplet-grid flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 items-stretch min-w-0">
                     {/* Pillar 1: Hiệu Quả */}
                     <div
                       data-pillar-slot="1"
+                      data-card-level="3"
                       onMouseEnter={() => setHoveredPillarOrValue('pillar-1')}
                       onMouseLeave={() => setHoveredPillarOrValue(null)}
                       className={cn(
-                        'about-triplet-item rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden min-w-0',
+                        'about-triplet-item h-full min-h-0 rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-cyan-600/35 to-blue-900/55 border-cyan-400/30'
                           : 'bg-gradient-to-br from-cyan-50 to-sky-100/85 border-cyan-200',
@@ -1932,10 +2028,11 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                     {/* Pillar 2: Nhân Văn */}
                     <div
                       data-pillar-slot="2"
+                      data-card-level="3"
                       onMouseEnter={() => setHoveredPillarOrValue('pillar-2')}
                       onMouseLeave={() => setHoveredPillarOrValue(null)}
                       className={cn(
-                        'about-triplet-item rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden min-w-0',
+                        'about-triplet-item h-full min-h-0 rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-rose-600/35 via-pink-800/45 to-purple-900/55 border-rose-400/30'
                           : 'bg-gradient-to-br from-rose-50 to-pink-100/85 border-rose-200',
@@ -1997,10 +2094,11 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                     {/* Pillar 3: Bền Vững */}
                     <div
                       data-pillar-slot="3"
+                      data-card-level="3"
                       onMouseEnter={() => setHoveredPillarOrValue('pillar-3')}
                       onMouseLeave={() => setHoveredPillarOrValue(null)}
                       className={cn(
-                        'about-triplet-item rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden min-w-0',
+                        'about-triplet-item h-full min-h-0 rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-emerald-600/35 to-teal-900/55 border-emerald-400/30'
                           : 'bg-gradient-to-br from-emerald-50 to-teal-100/85 border-emerald-200',
@@ -2078,7 +2176,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-section-card="true"
                   data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
-                    'lg:col-span-7 flex flex-col justify-between gap-3',
+                    'md:col-span-2 lg:col-span-7 h-full min-h-0 flex flex-col justify-between gap-3 relative overflow-hidden',
                     isFlatSoftUi
                       ? isDark
                         ? 'bg-gray-800/90 backdrop-blur-md text-white'
@@ -2107,17 +2205,18 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="about-triplet-grid flex-1 grid grid-cols-1 xl:grid-cols-3 gap-2.5 items-stretch min-w-0">
+                  <div className="about-triplet-grid flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 items-stretch min-w-0">
                     {/* Core Value 1: Tận tâm trách nhiệm */}
                     <div
                       data-value-slot="1"
+                      data-card-level="3"
                       onMouseEnter={() => setHoveredPillarOrValue('val-1')}
                       onMouseLeave={() => setHoveredPillarOrValue(null)}
                       onClick={() =>
                         showToast('Giá trị 01: Tận tâm trách nhiệm - Dốc trọn tâm sức', 'success')
                       }
                       className={cn(
-                        'about-triplet-item rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden cursor-pointer min-w-0',
+                        'about-triplet-item h-full min-h-0 rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden cursor-pointer min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-amber-500/35 via-orange-600/45 to-amber-950/60 border-amber-400/35'
                           : 'bg-gradient-to-br from-amber-50 to-orange-100/85 border-amber-200',
@@ -2180,13 +2279,14 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                     {/* Core Value 2: Kịp thời nhanh nhạy */}
                     <div
                       data-value-slot="2"
+                      data-card-level="3"
                       onMouseEnter={() => setHoveredPillarOrValue('val-2')}
                       onMouseLeave={() => setHoveredPillarOrValue(null)}
                       onClick={() =>
                         showToast('Giá trị 02: Kịp Thời - Nhanh nhạy & Đúng lúc', 'success')
                       }
                       className={cn(
-                        'about-triplet-item rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden cursor-pointer min-w-0',
+                        'about-triplet-item h-full min-h-0 rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden cursor-pointer min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-pink-600/35 to-purple-900/55 border-pink-400/35'
                           : 'bg-gradient-to-br from-pink-50 to-fuchsia-100/85 border-pink-200',
@@ -2249,13 +2349,14 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                     {/* Core Value 3: Đồng cảm chân thành */}
                     <div
                       data-value-slot="3"
+                      data-card-level="3"
                       onMouseEnter={() => setHoveredPillarOrValue('val-3')}
                       onMouseLeave={() => setHoveredPillarOrValue(null)}
                       onClick={() =>
                         showToast('Giá trị 03: Đồng Cảm Chân Thành - Lắng nghe & Thấu cảm', 'success')
                       }
                       className={cn(
-                        'about-triplet-item rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden cursor-pointer min-w-0',
+                        'about-triplet-item h-full min-h-0 rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden cursor-pointer min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-violet-600/35 to-fuchsia-900/55 border-violet-400/35'
                           : 'bg-gradient-to-br from-violet-50 to-purple-100/85 border-violet-200',
@@ -2334,7 +2435,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-section-card="true"
                   data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
-                    'lg:col-span-5 flex flex-col justify-between gap-3 relative overflow-hidden',
+                    'md:col-span-1 lg:col-span-5 h-full min-h-0 flex flex-col justify-between gap-3 relative overflow-hidden',
                     isFlatSoftUi
                       ? isDark
                         ? 'bg-gradient-to-br from-violet-800 via-purple-900 to-slate-900 text-white'
@@ -2373,29 +2474,6 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleSpeakSection(
-                            'quote',
-                            'Triết lý tầm nhìn',
-                            'Tôi luôn nỗ lực để mang lại sản phẩm, dịch vụ chất lượng cao với chi phí hợp lý. Và trên hết, để mỗi khách hàng cảm nhận được một điều đơn giản mà rất lớn: họ luôn được lắng nghe.'
-                          )
-                        }
-                        className={cn(
-                          'p-1.5 rounded-lg border cursor-pointer',
-                          speakingId === 'quote'
-                            ? isDark
-                              ? 'bg-amber-400 text-gray-950 border-amber-300'
-                              : 'bg-amber-600 text-white border-amber-600'
-                            : isDark
-                              ? 'bg-white/10 hover:bg-white/20 text-amber-300 border-amber-400/30'
-                              : 'bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-200'
-                        )}
-                        title="Nghe thuyết minh Triết lý tầm nhìn"
-                      >
-                        <Volume1 className="w-4 h-4" />
-                      </button>
                       <button
                         type="button"
                         onClick={() =>

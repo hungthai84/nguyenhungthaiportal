@@ -7,6 +7,8 @@ const BarChart3 = createFaIcon('bar-chart-3');
 const BookOpen = createFaIcon('book-open');
 const Check = createFaIcon('check');
 const CheckSquare = createFaIcon('check-square');
+const ChevronDown = createFaIcon('chevron-down');
+const ChevronUp = createFaIcon('chevron-up');
 const Code2 = createFaIcon('code-2');
 const Crown = createFaIcon('crown');
 const ExternalLink = createFaIcon('external-link');
@@ -15,6 +17,7 @@ const Headphones = createFaIcon('headphones');
 const Maximize2 = createFaIcon('maximize-2');
 const MessageSquare = createFaIcon('message-square');
 const Mic = createFaIcon('mic');
+const Minimize2 = createFaIcon('minimize-2');
 const Monitor = createFaIcon('monitor');
 const Network = createFaIcon('network');
 const Server = createFaIcon('server');
@@ -25,6 +28,9 @@ const UserPlus = createFaIcon('user-plus');
 const Users = createFaIcon('users');
 const X = createFaIcon('x');
 import type { CredentialVerifyInfo, EducationCourse } from '@/data/education';
+import { getDefaultBannerVideoConfig } from '@/data/driveBannerDefaults';
+import { VideoBanner } from '@/components/common/VideoBanner';
+import { CompactBannerMenu } from '@/components/ui/CompactBannerMenu';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 
 const PATTERNS = [
@@ -700,12 +706,15 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
   onOpenLightbox,
 }) => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [isBannerCompact, setIsBannerCompact] = useState<boolean>(true);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [readerOpen, setReaderOpen] = useState<boolean>(false);
   const [mediaTab, setMediaTab] = useState<'course' | 'cert'>('course');
   const [cols, setCols] = useState<number>(7);
   const [bookSize, setBookSize] = useState<number>(142);
   const [isResized, setIsResized] = useState<boolean>(false);
+
+  const eduBannerVideo = useMemo(() => getDefaultBannerVideoConfig('education'), []);
 
   const shelfRef = useRef<HTMLDivElement | null>(null);
   const cardBookRef = useRef<HTMLDivElement | null>(null);
@@ -1242,70 +1251,254 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
     setSelectedId(null);
   };
 
+  const timelineSpines = (
+    <>
+      <span className="edu-room-spine-strip hidden sm:flex items-end gap-[3px]" aria-hidden="true">
+        {courses.map((course, idx) => (
+          <i
+            key={course.id}
+            title={`${course.title} (${isEn ? 'Year' : 'Năm'} ${course.year})`}
+            style={
+              {
+                '--accent': resolveCourseAccent(course, idx),
+                '--done': progress[course.id]?.done ? '1' : '0',
+              } as React.CSSProperties
+            }
+            className="edu-room-spine"
+          />
+        ))}
+      </span>
+      <span className="leading-none whitespace-nowrap">
+        {isEn ? 'Read' : 'Đã xem'}{' '}
+        <strong className="font-bold text-[var(--text-primary)]">{doneCount}</strong> /{' '}
+        {courses.length}
+      </span>
+    </>
+  );
+
   return (
     <div id="education-reading-room" className="edu-room-root edu-room-pattern">
       {/* Main Scroll Area */}
-      <div className="relative z-[1] flex flex-1 min-h-0 flex-col justify-between overflow-x-hidden overflow-y-auto no-scrollbar py-4 pb-5">
-        {/* Reading Room Header */}
-        <header className="edu-room-header-anim mx-auto flex w-[min(100%-24px,1210px)] flex-wrap items-end justify-between gap-3 px-2.5 pb-2 sm:px-3">
-          <div className="flex flex-col gap-2 max-sm:w-full">
-            <h1 className="typo-h1 text-[clamp(24px,3.2vw,38px)] font-bold leading-none tracking-tight text-[var(--text-primary)] m-0">
-              {isEn ? 'Education Reading Room' : 'Phòng đọc học vấn'}
-            </h1>
-
-            {/* Category Filters (derived from live EDUCATION_COURSES) */}
+      <div className="relative z-[1] flex flex-1 min-h-0 flex-col justify-between overflow-x-hidden overflow-y-auto no-scrollbar py-3 sm:py-4 pb-5">
+        {/* Compact / Expandable Hero Banner Card */}
+        <div className="edu-room-header-anim mx-auto w-[min(100%-24px,1210px)] shrink-0 mb-2">
+          <div
+            id="education-hero-banner"
+            data-element-name="Banner card"
+            data-element-type="banner-card"
+            data-section-card="true"
+            data-card-level="2"
+            data-card-type="hero"
+            data-has-compact-menu="true"
+            data-banner-compact={isBannerCompact ? 'true' : 'false'}
+            className="banner-card hero-banner group relative rounded-[var(--radius-banner,14px)] border overflow-visible text-[var(--text-primary)] shrink-0 flex flex-col justify-between transition-all duration-300 z-30"
+          >
+            {/* Background media & protective scrim (shown when expanded on desktop) */}
             <div
-              role="tablist"
-              aria-label={isEn ? 'Filter by category' : 'Lọc theo danh mục'}
-              className="flex flex-wrap gap-1.5 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:pb-1 no-scrollbar"
+              id="education-hero-banner-bg"
+              className="project-detail-banner-media absolute inset-0 z-0 rounded-[inherit] overflow-hidden pointer-events-none"
             >
-              {categoryTabs.map((tab) => {
-                const active = activeCategory === tab.key;
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => {
-                      SoundEngine.playTap();
-                      setActiveCategory(tab.key);
-                    }}
-                    className={`shrink-0 cursor-pointer rounded-full border px-3 py-1.5 text-xs font-bold leading-none transition ${
-                      active ? 'edu-room-tab--active' : 'edu-room-tab'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
+              <VideoBanner
+                videoId={eduBannerVideo.videoId}
+                title={eduBannerVideo.title}
+                className="rounded-[inherit]"
+              />
+            </div>
+            <div className="project-detail-banner-scrim absolute inset-0 pointer-events-none rounded-[inherit] z-0" />
+
+            {/* Top Header Row */}
+            <div
+              id="education-hero-banner-header"
+              className="banner-header-row relative z-20 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 w-full min-w-0"
+            >
+              <div
+                className="card-header-sync flex items-center gap-2 min-w-0"
+                style={{ color: 'var(--text-link, var(--color-primary))' }}
+              >
+                <GraduationCap className="banner-header-icon w-5 h-5 shrink-0" />
+                <h1
+                  id="education-hero-banner-title"
+                  className="typo-h3 card-title-synced font-play not-italic tracking-tight truncate m-0"
+                  data-card-title="true"
+                  style={{ textTransform: 'none', fontStyle: 'normal', transform: 'none' }}
+                >
+                  {isEn ? 'Education Reading Room' : 'Phòng đọc học vấn'}
+                </h1>
+              </div>
+
+              <p
+                id="education-hero-banner-quote"
+                className="banner-quote typo-h3 font-handwriting font-quote not-italic font-semibold select-none text-left sm:text-right sm:ml-auto whitespace-normal break-words overflow-visible max-w-full sm:max-w-[52%] m-0"
+                style={{
+                  color: 'var(--text-secondary)',
+                  fontFamily: "var(--font-quote, 'Dancing Script', cursive)",
+                  fontWeight: 600,
+                  fontStyle: 'normal',
+                }}
+              >
+                {isEn
+                  ? '"Knowledge is the key to every future door ♡"'
+                  : '"Tri thức là chìa khóa mở mọi cánh cửa tương lai ♡"'}
+              </p>
+
+              <div className="edu-banner-header-actions flex items-center gap-2 shrink-0 ml-auto">
+                <div className="edu-header-timeline-slot items-center gap-2.5 text-[13px] text-[var(--text-secondary)] tabular-nums">
+                  {timelineSpines}
+                </div>
+
+                <CompactBannerMenu
+                  id="education-compact-menu-btn"
+                  alwaysVisible={isBannerCompact}
+                  label={isEn ? 'Filters' : 'Bộ lọc'}
+                  ariaLabel={
+                    isEn
+                      ? 'Filter education courses and toggle banner'
+                      : 'Lọc khóa học và thu gọn banner'
+                  }
+                  activeCount={activeCategory !== 'all' ? 1 : 0}
+                >
+                  {(closeMenu) => (
+                    <>
+                      <div className="flex flex-col gap-1">
+                        <span className="typo-label text-[var(--text-muted)] px-1">
+                          {isEn ? 'Course Categories' : 'Danh mục đào tạo'}
+                        </span>
+                        {categoryTabs.map((tab) => {
+                          const active = activeCategory === tab.key;
+                          return (
+                            <button
+                              key={tab.key}
+                              type="button"
+                              data-selected={active ? 'true' : 'false'}
+                              onClick={() => {
+                                SoundEngine.playTap();
+                                setActiveCategory(tab.key);
+                                closeMenu();
+                              }}
+                              className="theme-dropdown-option w-full flex items-center justify-between px-3 py-1.5 rounded-[12px] typo-nav font-play transition-all cursor-pointer text-left"
+                            >
+                              <span className="truncate">{tab.label}</span>
+                              {active && <Check className="w-3.5 h-3.5 text-current shrink-0" />}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          SoundEngine.playTap();
+                          setIsBannerCompact((prev) => !prev);
+                          closeMenu();
+                        }}
+                        className="edu-banner-menu-toggle banner-control-pill w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full typo-button font-play cursor-pointer"
+                      >
+                        {isBannerCompact ? (
+                          <Maximize2 className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
+                        ) : (
+                          <Minimize2 className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
+                        )}
+                        <span>
+                          {isBannerCompact
+                            ? isEn
+                              ? 'Expand Banner'
+                              : 'Mở rộng banner'
+                            : isEn
+                              ? 'Collapse Banner'
+                              : 'Thu gọn banner'}
+                        </span>
+                      </button>
+                    </>
+                  )}
+                </CompactBannerMenu>
+
+                <button
+                  id="education-banner-toggle-btn"
+                  type="button"
+                  onClick={() => {
+                    SoundEngine.playTap();
+                    setIsBannerCompact((prev) => !prev);
+                  }}
+                  aria-expanded={!isBannerCompact}
+                  aria-label={
+                    isBannerCompact
+                      ? isEn
+                        ? 'Expand banner'
+                        : 'Mở rộng banner'
+                      : isEn
+                        ? 'Collapse banner'
+                        : 'Thu gọn banner'
+                  }
+                  title={
+                    isBannerCompact
+                      ? isEn
+                        ? 'Expand banner'
+                        : 'Mở rộng banner'
+                      : isEn
+                        ? 'Collapse banner'
+                        : 'Thu gọn banner'
+                  }
+                  className="banner-control-pill h-9 inline-flex items-center gap-1.5 px-3 py-0 rounded-full cursor-pointer typo-button font-play shrink-0 whitespace-nowrap"
+                >
+                  {isBannerCompact ? (
+                    <ChevronDown className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
+                  ) : (
+                    <ChevronUp className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
+                  )}
+                  <span>
+                    {isBannerCompact
+                      ? isEn
+                        ? 'Expand'
+                        : 'Mở rộng'
+                      : isEn
+                        ? 'Collapse'
+                        : 'Thu gọn'}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {/* Expanded Bottom Control Row (Category Filters & Timeline) */}
+            <div
+              id="education-hero-banner-filter-row"
+              className="banner-desktop-controls relative z-20 flex flex-wrap items-center justify-between gap-2 mt-auto w-full"
+            >
+              <div
+                role="tablist"
+                aria-label={isEn ? 'Filter by category' : 'Lọc theo danh mục'}
+                className="flex flex-wrap gap-1.5 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:pb-1 no-scrollbar"
+              >
+                {categoryTabs.map((tab) => {
+                  const active = activeCategory === tab.key;
+                  return (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => {
+                        SoundEngine.playTap();
+                        setActiveCategory(tab.key);
+                      }}
+                      className={`shrink-0 cursor-pointer rounded-full border px-3 py-1.5 text-xs font-bold leading-none transition ${
+                        active ? 'edu-room-tab--active' : 'edu-room-tab'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div
+                id="education-banner-timeline"
+                className="flex items-center gap-2.5 text-[13px] text-[var(--text-secondary)] tabular-nums"
+              >
+                {timelineSpines}
+              </div>
             </div>
           </div>
-
-          {/* Vertical Book Spine Reading Progress */}
-          <div className="flex items-end gap-2.5 pb-1 text-[13px] text-[var(--text-secondary)] tabular-nums max-sm:w-full max-sm:justify-between max-sm:border-t max-sm:border-[var(--border-subcard)] max-sm:pt-1.5">
-            <span className="flex items-end gap-[3px]" aria-hidden="true">
-              {courses.map((course, idx) => (
-                <i
-                  key={course.id}
-                  title={`${course.title} (${isEn ? 'Year' : 'Năm'} ${course.year})`}
-                  style={
-                    {
-                      '--accent': resolveCourseAccent(course, idx),
-                      '--done': progress[course.id]?.done ? '1' : '0',
-                    } as React.CSSProperties
-                  }
-                  className="edu-room-spine"
-                />
-              ))}
-            </span>
-            <span className="leading-none">
-              {isEn ? 'Read' : 'Đã xem'}{' '}
-              <strong className="font-bold text-[var(--text-primary)]">{doneCount}</strong> /{' '}
-              {courses.length}
-            </span>
-          </div>
-        </header>
+        </div>
 
         {/* Responsive 3D Wooden Bookshelf Grid */}
         <div

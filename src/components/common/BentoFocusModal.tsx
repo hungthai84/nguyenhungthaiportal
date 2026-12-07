@@ -40,7 +40,7 @@ export const BentoFocusModal: React.FC<BentoFocusModalProps> = React.memo(({
       >
         <div className="theme-modal-header flex items-center justify-between -mx-5 -mt-5 sm:-mx-6 sm:-mt-6 px-5 sm:px-6 py-3.5 rounded-t-[var(--radius-modal,24px)] shrink-0">
           <div className="flex items-center gap-2" style={{ color: 'var(--color-primary)' }}>
-            <i className="fa-solid fa-bullseye typo-h4"></i>
+            <WebIcon name="target" className="w-5 h-5 shrink-0" />
             <h3 className="typo-popup-title card-title-synced" style={{ color: 'var(--color-primary)' }}>
               Trụ Cột Vận Hành Chiến Lược (22+ Năm Kinh Nghiệm)
             </h3>
@@ -51,7 +51,7 @@ export const BentoFocusModal: React.FC<BentoFocusModalProps> = React.memo(({
             aria-label="Đóng"
             className="theme-modal-close w-8 h-8 rounded-full flex items-center justify-center font-bold cursor-pointer shrink-0"
           >
-            ✕
+            <WebIcon name="x" className="w-4 h-4 shrink-0" />
           </button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 typo-body-sm text-left">

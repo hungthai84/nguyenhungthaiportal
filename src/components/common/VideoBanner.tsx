@@ -1,5 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
+import {
+  enforceBgVideoAttributes,
+  ensureBgVideoPlaying,
+  extractGoogleDriveFileId,
+  normalizePlayableMp4Src,
+  restartBgVideoLoop,
+} from '@/utils/videoPlayback';
 
 export interface VideoBannerProps {
   videoId: string;
@@ -24,7 +31,7 @@ export interface VideoBannerProps {
 
 export const buildGoogleDrivePreviewUrl = (videoId: string): string => {
   const cleanId = videoId.trim();
-  return `https://drive.google.com/file/d/${encodeURIComponent(cleanId)}/preview`;
+  return `https://drive.google.com/file/d/${encodeURIComponent(cleanId)}/preview?autoplay=1&mute=1&loop=1`;
 };
 
 export const buildSameOriginDriveVideoUrl = (videoId: string): string => {
@@ -37,13 +44,13 @@ export const buildDirectDriveVideoUrl = (videoId: string): string => {
   return `https://drive.usercontent.google.com/download?id=${encodeURIComponent(cleanId)}&export=download&confirm=t`;
 };
 
-type BannerStreamStage = 'proxy' | 'direct' | 'iframe';
+type BannerStreamStage = 'custom' | 'proxy' | 'direct' | 'iframe';
 
 /**
  * Component VideoBanner dùng chung cho toàn bộ Banner Card:
- * - Lazy loading bằng IntersectionObserver: chỉ gắn và tải video Google Drive khi banner sắp vào viewport.
+ * - Lazy loading bằng IntersectionObserver: chỉ gắn và tải video khi banner sắp vào viewport.
  * - Tự động tạm dừng khi cuộn ra khỏi viewport để tiết kiệm GPU/băng thông và phát tiếp khi cuộn lại.
- * - Phát video nền trực tiếp bằng thẻ HTML5 <video> qua luồng MP4 cùng nguồn (206 Partial Content),
+ * - Phát video nền trực tiếp bằng thẻ HTML5 <video> qua luồng MP4 trực tiếp hoặc cùng nguồn (206 Partial Content),
  *   đảm bảo Autoplay, Loop vô tận, Mute mặc định, Không hiển thị nút control và tự co giãn phủ kín khung card.
  * - Tự động dự phòng sang luồng MP4 trực tiếp từ Google Drive và cuối cùng sang iframe /preview nếu cần.
  */
@@ -60,32 +67,34 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
     lazyRootMargin = '250px',
     backgroundMode = true,
   }) => {
-    const isDirectUrl = videoId.startsWith('http://') || videoId.startsWith('https://') || videoId.startsWith('/');
+    const trimmedInput = videoId.trim();
+    const isDirectHttpOrLocal =
+      trimmedInput.startsWith('http://') ||
+      trimmedInput.startsWith('https://') ||
+      trimmedInput.startsWith('/');
+    const extractedDriveId = extractGoogleDriveFileId(trimmedInput);
+    const isDriveHostedUrl =
+      Boolean(extractedDriveId) &&
+      (trimmedInput.includes('drive.google.com') ||
+        trimmedInput.includes('drive.usercontent.google.com'));
+    const normalizedDirectUrl = isDirectHttpOrLocal
+      ? normalizePlayableMp4Src(trimmedInput)
+      : '';
+    const hasCustomDirectStream = isDirectHttpOrLocal && !isDriveHostedUrl;
+    const driveFallbackId = extractedDriveId || (!isDirectHttpOrLocal ? trimmedInput : '');
+
     const supportsIO = typeof IntersectionObserver !== 'undefined';
     const containerRef = useRef<HTMLDivElement | null>(null);
     const videoElRef = useRef<HTMLVideoElement | null>(null);
-    const isInViewportRef = useRef<boolean>(!supportsIO || isDirectUrl);
-    const [shouldLoad, setShouldLoad] = useState<boolean>(!supportsIO || isDirectUrl);
-    const [stage, setStage] = useState<BannerStreamStage>('proxy');
+    const isInViewportRef = useRef<boolean>(!supportsIO || hasCustomDirectStream);
+    const [shouldLoad, setShouldLoad] = useState<boolean>(!supportsIO || hasCustomDirectStream);
+    const initialStage: BannerStreamStage = hasCustomDirectStream ? 'custom' : 'proxy';
+    const [stage, setStage] = useState<BannerStreamStage>(initialStage);
     const [isReady, setIsReady] = useState<boolean>(false);
 
     const enforceVideoAttributes = useCallback(
       (el: HTMLVideoElement | null) => {
-        if (!el) return;
-        el.defaultMuted = muted;
-        el.muted = muted;
-        el.loop = loop;
-        el.autoplay = autoplay;
-        el.playsInline = true;
-        el.controls = false;
-        el.disablePictureInPicture = true;
-        (el as HTMLVideoElement & { disableRemotePlayback?: boolean }).disableRemotePlayback = true;
-        if (muted) el.setAttribute('muted', '');
-        if (autoplay) el.setAttribute('autoplay', '');
-        if (loop) el.setAttribute('loop', '');
-        el.setAttribute('playsinline', '');
-        el.setAttribute('webkit-playsinline', '');
-        el.removeAttribute('controls');
+        enforceBgVideoAttributes(el, { muted, autoplay, loop });
       },
       [autoplay, loop, muted]
     );
@@ -93,21 +102,9 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
     const tryAutoPlay = useCallback(
       (el: HTMLVideoElement | null) => {
         if (!el || !autoplay || !isInViewportRef.current) return;
-        enforceVideoAttributes(el);
-        if (el.paused) {
-          const playPromise = el.play();
-          if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(() => {
-              // Retry once muted is explicitly enforced in DOM
-              el.muted = true;
-              el.defaultMuted = true;
-              el.setAttribute('muted', '');
-              el.play().catch(() => {});
-            });
-          }
-        }
+        ensureBgVideoPlaying(el, { muted, autoplay, loop, allowMutedFallback: true });
       },
-      [autoplay, enforceVideoAttributes]
+      [autoplay, loop, muted]
     );
 
     const attachVideoRef = useCallback(
@@ -124,10 +121,10 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
     );
 
     useEffect(() => {
-      setStage('proxy');
+      setStage(hasCustomDirectStream ? 'custom' : 'proxy');
       setIsReady(false);
-      setShouldLoad(isDirectUrl || isInViewportRef.current);
-    }, [videoId, isDirectUrl]);
+      setShouldLoad(hasCustomDirectStream || isInViewportRef.current);
+    }, [videoId, hasCustomDirectStream]);
 
     // Lazy load khi banner sắp xuất hiện trong viewport + tạm dừng khi cuộn ra ngoài
     useEffect(() => {
@@ -136,6 +133,26 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
         isInViewportRef.current = true;
         setShouldLoad(true);
         return;
+      }
+
+      // Synchronous initial viewport check so mounted banners begin buffering & playing immediately
+      try {
+        const rect = el.getBoundingClientRect();
+        const vw = window.innerWidth || 1280;
+        const vh = window.innerHeight || 800;
+        if (
+          rect.width > 0 &&
+          rect.height > 0 &&
+          rect.bottom >= -250 &&
+          rect.top <= vh + 250 &&
+          rect.right >= -250 &&
+          rect.left <= vw + 250
+        ) {
+          isInViewportRef.current = true;
+          setShouldLoad(true);
+        }
+      } catch {
+        // Ignore bounding rect check failure
       }
 
       const observer = new IntersectionObserver(
@@ -161,7 +178,7 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
       return () => observer.disconnect();
     }, [autoplay, lazyRootMargin, stage, tryAutoPlay]);
 
-    // Pause when tab hides, resume playback if tab returns to foreground or after first user gesture
+    // Pause when tab hides, resume playback on tab return, focus, or user gesture
     useEffect(() => {
       if (!shouldLoad || !autoplay || stage === 'iframe') return;
 
@@ -174,15 +191,22 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
           return;
         }
         if (!isInViewportRef.current) return;
-        tryAutoPlay(video);
+        if (video && video.paused) {
+          tryAutoPlay(video);
+        }
       };
 
+      handleVisibilityOrResume();
       document.addEventListener('visibilitychange', handleVisibilityOrResume);
-      window.addEventListener('pointerdown', handleVisibilityOrResume, { passive: true, once: true });
-      window.addEventListener('touchstart', handleVisibilityOrResume, { passive: true, once: true });
+      window.addEventListener('focus', handleVisibilityOrResume);
+      window.addEventListener('pageshow', handleVisibilityOrResume);
+      window.addEventListener('pointerdown', handleVisibilityOrResume, { passive: true });
+      window.addEventListener('touchstart', handleVisibilityOrResume, { passive: true });
 
       return () => {
         document.removeEventListener('visibilitychange', handleVisibilityOrResume);
+        window.removeEventListener('focus', handleVisibilityOrResume);
+        window.removeEventListener('pageshow', handleVisibilityOrResume);
         window.removeEventListener('pointerdown', handleVisibilityOrResume);
         window.removeEventListener('touchstart', handleVisibilityOrResume);
       };
@@ -201,15 +225,26 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
       };
     }, []);
 
-    const activeVideoSrc = isDirectUrl
-      ? videoId
-      : stage === 'proxy'
-        ? buildSameOriginDriveVideoUrl(videoId)
-        : buildDirectDriveVideoUrl(videoId);
-    const previewSrc = isDirectUrl ? videoId : buildGoogleDrivePreviewUrl(videoId);
+    const activeVideoSrc =
+      stage === 'custom'
+        ? normalizedDirectUrl
+        : stage === 'proxy' && driveFallbackId
+          ? buildSameOriginDriveVideoUrl(driveFallbackId)
+          : driveFallbackId
+            ? buildDirectDriveVideoUrl(driveFallbackId)
+            : normalizedDirectUrl;
+
+    const previewSrc = driveFallbackId
+      ? buildGoogleDrivePreviewUrl(driveFallbackId)
+      : normalizedDirectUrl;
 
     const handleStreamError = () => {
-      if (isDirectUrl) return;
+      if (stage === 'custom') {
+        if (driveFallbackId) {
+          setStage('proxy');
+        }
+        return;
+      }
       if (stage === 'proxy') {
         setStage('direct');
       } else if (stage === 'direct') {
@@ -238,7 +273,7 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
           className
         )}
       >
-        {shouldLoad && stage !== 'iframe' && (
+        {shouldLoad && stage !== 'iframe' && activeVideoSrc && (
           <video
             ref={attachVideoRef}
             key={`banner-video-${videoId}-${stage}`}
@@ -247,7 +282,7 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
             loop={loop}
             muted={muted}
             playsInline
-            preload={isDirectUrl ? 'auto' : 'metadata'}
+            preload={autoplay ? 'auto' : 'metadata'}
             controls={false}
             disablePictureInPicture
             controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
@@ -269,16 +304,15 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
               enforceVideoAttributes(e.currentTarget);
             }}
             onEnded={(e) => {
-              const v = e.currentTarget;
-              enforceVideoAttributes(v);
-              v.currentTime = 0;
-              v.play().catch(() => {});
+              if (!loop || !isInViewportRef.current) return;
+              restartBgVideoLoop(e.currentTarget, { muted, autoplay, loop });
             }}
             onPause={(e) => {
+              if (!autoplay || !isInViewportRef.current) return;
               if (typeof document !== 'undefined' && document.hidden) return;
               const v = e.currentTarget;
-              enforceVideoAttributes(v);
-              v.play().catch(() => {});
+              if (v.seeking || v.ended) return;
+              tryAutoPlay(v);
             }}
             onError={handleStreamError}
             style={{

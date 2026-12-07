@@ -1095,12 +1095,10 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
         }
 
         html:not(.dark) #letter-page-container #pageContainer.nht-letter-sheet {
-          background: #ffffff !important;
-          color: #0f172a !important;
-          border: 1px solid rgba(226, 232, 240, 0.92) !important;
-          box-shadow:
-            0 4px 20px -4px rgba(15, 23, 42, 0.05),
-            0 12px 32px -10px rgba(15, 23, 42, 0.06) !important;
+          background: transparent !important;
+          color: var(--text-primary, #0f172a) !important;
+          border: none !important;
+          box-shadow: none !important;
         }
 
         html:not(.dark) #letter-page-container .nht-timeline-item {
@@ -1290,7 +1288,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
         data-element-page="letter"
         data-element-parent="global-content-viewport"
         data-no-wheel-horizontal="true"
-        className="main-card relative w-full max-w-full min-w-0 h-full mx-0 flex-1 flex flex-col items-center justify-start p-0 font-play text-left text-[var(--text-primary)] rounded-none overflow-hidden z-10 select-none box-border bg-transparent"
+        className="main-card relative w-full max-w-full min-w-0 h-full mx-0 flex-1 flex flex-col items-center justify-start p-0 font-play text-left text-[var(--text-primary)] rounded-none overflow-visible z-10 select-none box-border bg-transparent"
       >
         <div
           id="letter-cards-track"
@@ -1298,7 +1296,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           data-element-type="container"
           data-element-page="letter"
           data-element-parent="letter-page-container"
-          className="page-cards-track relative w-full max-w-full min-w-0 h-full flex-1 min-h-0 flex flex-col items-stretch overflow-hidden m-0 p-0 box-border"
+          className="page-cards-track relative w-full max-w-full min-w-0 h-full flex-1 min-h-0 flex flex-col items-stretch overflow-visible m-0 p-0 box-border"
         >
           {/* THẺ CHÍNH DUY NHẤT TRANG THƯ NGỎ (#letter-main-card) */}
           <div

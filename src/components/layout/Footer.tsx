@@ -4,7 +4,7 @@ import { TABS_DATA, MENU_ICON_PAGE_ORDER } from '../../data/tabs';
 import { WeatherWidget } from '../common/WeatherWidget';
 import { WebIcon } from '../ui/WebIcon';
 import { SpringDropdownMenu, SpringTick, useSpringDropdownHighlight } from '../ui/SpringDropdown';
-import { useTheme, getCardStyleProperties } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/useTheme';
 import { CARD_STYLE_GROUPS, THEME_FOUR_WORD_NAMES, getCardStyleConfig } from '@/config/ui/cardStyles';
 import { resolveFamilySwatches, resolveTheme } from '@/config/ui/themeResolver';
 import { useLanguage, LanguagePreference } from '@/context/LanguageContext';
@@ -143,20 +143,6 @@ const FooterComponent: React.FC<FooterProps> = ({
     aiPillAccent,
     rightPillAccent,
   } = resolveTheme(cardStyle).footerAccents;
-  const footerCardStyle = getCardStyleProperties(cardStyle);
-  const {
-    border: _b,
-    borderColor: _bc,
-    borderWidth: _bw,
-    borderStyle: _bs,
-    borderRadius: _br,
-    background: _fb,
-    backgroundColor: _fbc,
-    boxShadow: _fbs,
-    backdropFilter: _fbf,
-    WebkitBackdropFilter: _fwbf,
-    ...cleanFooterStyle
-  } = footerCardStyle as unknown as Record<string, unknown>;
   const activeThemeConfig = getCardStyleConfig(cardStyle);
 
   // Theo dõi chiều rộng viewport tối ưu bằng requestAnimationFrame (không gây layout thrashing khi đổi trang)
@@ -531,36 +517,13 @@ const FooterComponent: React.FC<FooterProps> = ({
       data-element-type="card"
       data-element-page="global"
       data-element-parent="website-root"
-      data-shell-corners-locked="true"
       data-shell-surface="footer"
       data-floating-surface="footer"
       data-card-level="1"
       data-card-surface="glass"
       data-card-elevation="floating"
       data-card-interaction="static"
-      style={{
-        ...cleanFooterStyle,
-        maxWidth: 'var(--main-card-target-w, 1200px)',
-        width: '100%',
-        height: '100%',
-        minHeight: '100%',
-        maxHeight: '100%',
-        boxSizing: 'border-box',
-        marginLeft: 'auto',
-        marginRight: 'auto',
-        marginTop: '0px',
-        marginBottom: '0px',
-        paddingTop: '5px',
-        paddingBottom: '5px',
-        paddingLeft: 'var(--shell-px, clamp(10px, 3vw, 45px))',
-        paddingRight: 'var(--shell-px, clamp(10px, 3vw, 45px))',
-        borderTopLeftRadius: 'var(--shell-edge-radius, var(--radius-footer, var(--radius-global, 14px)))',
-        borderTopRightRadius: 'var(--shell-edge-radius, var(--radius-footer, var(--radius-global, 14px)))',
-        borderBottomLeftRadius: '0px',
-        borderBottomRightRadius: '0px',
-        borderRadius: 'var(--shell-edge-radius, var(--radius-footer, var(--radius-global, 14px))) var(--shell-edge-radius, var(--radius-footer, var(--radius-global, 14px))) 0 0',
-      }}
-      className="floating-glass-surface floating-surface--footer mx-auto w-full h-full min-h-full flex flex-nowrap items-center justify-between px-2.5 sm:px-6 lg:px-[45px] z-50 relative flex-1 mb-0 overflow-visible pointer-events-auto"
+      className="floating-glass-surface floating-surface--footer mx-auto my-0 w-full h-full min-h-full max-h-full box-border flex flex-nowrap items-center justify-between py-[5px] px-2.5 sm:px-6 lg:px-[45px] z-50 relative flex-1 overflow-visible pointer-events-auto"
     >
       <div
         className="w-full h-full relative flex flex-nowrap items-center justify-between gap-1 sm:gap-2 md:gap-0 overflow-visible"

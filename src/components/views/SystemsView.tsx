@@ -31,6 +31,11 @@ import { CompactBannerMenu } from '@/components/ui/CompactBannerMenu';
 import { SpringDropdownMenu, SpringTick } from '@/components/ui/SpringDropdown';
 import { SystemBentoCard } from './systems/SystemBentoCard';
 import { SYSTEM_TECH_SPECS_MAP, SYSTEM_DESIGN_MAP } from './systems/systemsMeta';
+import {
+  enforceBgVideoAttributes,
+  ensureBgVideoPlaying,
+  restartBgVideoLoop,
+} from '@/utils/videoPlayback';
 
 export interface SystemsViewProps {
   currentTheme?: SiteTheme;
@@ -166,23 +171,53 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
     }, 80);
   }, []);
 
+  const isIntroStageMutedRef = useRef<boolean>(false);
+  isIntroStageMutedRef.current = isIntroStageMuted;
+
   useEffect(() => {
     if (!isCircleVideoPlaying) return;
     const video = introStageVideoRef.current;
     if (!video) return;
-    video.currentTime = 0;
-    video.muted = false;
-    setIsIntroStageMuted(false);
-    const p = video.play();
-    if (p !== undefined) {
-      p.catch(() => {
-        if (introStageVideoRef.current) {
-          introStageVideoRef.current.muted = true;
-          setIsIntroStageMuted(true);
-          introStageVideoRef.current.play().catch(() => {});
-        }
-      });
+    try {
+      video.currentTime = 0;
+    } catch {
+      // Ignore seek error
     }
+    setIsIntroStageMuted(false);
+    isIntroStageMutedRef.current = false;
+    ensureBgVideoPlaying(video, {
+      muted: false,
+      autoplay: true,
+      loop: true,
+      onMutedFallback: () => {
+        isIntroStageMutedRef.current = true;
+        setIsIntroStageMuted(true);
+      },
+    });
+
+    const resumeIntro = () => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      const v = introStageVideoRef.current;
+      if (!v || !v.paused) return;
+      ensureBgVideoPlaying(v, {
+        muted: isIntroStageMutedRef.current,
+        autoplay: true,
+        loop: true,
+        onMutedFallback: () => {
+          isIntroStageMutedRef.current = true;
+          setIsIntroStageMuted(true);
+        },
+      });
+    };
+
+    document.addEventListener('visibilitychange', resumeIntro);
+    window.addEventListener('focus', resumeIntro);
+    window.addEventListener('pageshow', resumeIntro);
+    return () => {
+      document.removeEventListener('visibilitychange', resumeIntro);
+      window.removeEventListener('focus', resumeIntro);
+      window.removeEventListener('pageshow', resumeIntro);
+    };
   }, [isCircleVideoPlaying]);
 
   const handleCloseIntroVideo = useCallback(() => {
@@ -298,11 +333,11 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
           data-element-type="card"
           data-element-page="systems"
           data-element-parent="systems-cards-track"
-          className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start p-[15px] gap-0 rounded-[var(--radius-main,14px)] overflow-hidden font-play select-none text-left box-border"
+          className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start p-[15px] gap-0 rounded-[var(--radius-global,var(--radius-main,14px))] overflow-hidden font-play select-none text-left box-border"
           style={{
             padding: '15px',
             gap: '0px',
-            borderRadius: 'var(--radius-main, 14px)',
+            borderRadius: 'var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))',
           }}
         >
           <div
@@ -823,7 +858,16 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
                   </div>
 
                   <video
-                    ref={introStageVideoRef}
+                    ref={(el) => {
+                      introStageVideoRef.current = el;
+                      if (el) {
+                        enforceBgVideoAttributes(el, {
+                          muted: isIntroStageMutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }
+                    }}
                     src={SYSTEM_FLOATING_INTRO_VIDEO_URL}
                     controls={false}
                     disablePictureInPicture
@@ -831,9 +875,74 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
                     autoPlay
                     loop
                     playsInline
-                    preload="metadata"
+                    preload="auto"
                     muted={isIntroStageMuted}
-                    onEnded={() => setIsCircleVideoPlaying(false)}
+                    aria-hidden="true"
+                    tabIndex={-1}
+                    onLoadedMetadata={(e) =>
+                      ensureBgVideoPlaying(e.currentTarget, {
+                        muted: isIntroStageMutedRef.current,
+                        autoplay: true,
+                        loop: true,
+                        onMutedFallback: () => {
+                          isIntroStageMutedRef.current = true;
+                          setIsIntroStageMuted(true);
+                        },
+                      })
+                    }
+                    onLoadedData={(e) =>
+                      ensureBgVideoPlaying(e.currentTarget, {
+                        muted: isIntroStageMutedRef.current,
+                        autoplay: true,
+                        loop: true,
+                        onMutedFallback: () => {
+                          isIntroStageMutedRef.current = true;
+                          setIsIntroStageMuted(true);
+                        },
+                      })
+                    }
+                    onCanPlay={(e) =>
+                      ensureBgVideoPlaying(e.currentTarget, {
+                        muted: isIntroStageMutedRef.current,
+                        autoplay: true,
+                        loop: true,
+                        onMutedFallback: () => {
+                          isIntroStageMutedRef.current = true;
+                          setIsIntroStageMuted(true);
+                        },
+                      })
+                    }
+                    onPlaying={(e) =>
+                      enforceBgVideoAttributes(e.currentTarget, {
+                        muted: isIntroStageMutedRef.current,
+                        autoplay: true,
+                        loop: true,
+                      })
+                    }
+                    onPause={(e) => {
+                      if (typeof document !== 'undefined' && document.hidden) return;
+                      if (e.currentTarget.seeking) return;
+                      ensureBgVideoPlaying(e.currentTarget, {
+                        muted: isIntroStageMutedRef.current,
+                        autoplay: true,
+                        loop: true,
+                        onMutedFallback: () => {
+                          isIntroStageMutedRef.current = true;
+                          setIsIntroStageMuted(true);
+                        },
+                      });
+                    }}
+                    onEnded={(e) =>
+                      restartBgVideoLoop(e.currentTarget, {
+                        muted: isIntroStageMutedRef.current,
+                        autoplay: true,
+                        loop: true,
+                        onMutedFallback: () => {
+                          isIntroStageMutedRef.current = true;
+                          setIsIntroStageMuted(true);
+                        },
+                      })
+                    }
                     style={{
                       position: 'absolute',
                       inset: 0,

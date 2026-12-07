@@ -131,71 +131,63 @@
 
 #app-header,
 #app-footer {
-  position: relative !important;
-  top: auto !important;
-  bottom: auto !important;
-  flex: 1 1 auto !important;
-  align-self: stretch !important;
-  width: var(--home-main-card-w, min(calc(100vw - 2 * var(--shell-px, 16px)), var(--main-card-target-w, 1200px))) !important;
-  max-width: var(--home-main-card-w, var(--main-card-target-w, 1200px)) !important;
-  height: 100% !important;
-  min-height: 100% !important;
-  max-height: 100% !important;
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-top: 5px !important;
-  padding-bottom: 5px !important;
-  padding-left: var(--shell-px, clamp(10px, 3vw, 45px)) !important;
-  padding-right: var(--shell-px, clamp(10px, 3vw, 45px)) !important;
-  box-sizing: border-box !important;
-  display: flex !important;
-  align-items: center !important;
-  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease !important;
-  animation: none !important;
+  position: relative;
+  top: auto;
+  bottom: auto;
+  flex: 1 1 auto;
+  align-self: stretch;
+  width: var(--home-main-card-w, min(calc(100vw - 2 * var(--shell-px, 16px)), var(--main-card-target-w, 1200px)));
+  max-width: var(--unified-shell-max-w, var(--home-main-card-w, var(--main-card-target-w, 1200px)));
+  height: 100%;
+  min-height: 100%;
+  max-height: 100%;
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-left: var(--shell-px, clamp(10px, 3vw, 45px));
+  padding-right: var(--shell-px, clamp(10px, 3vw, 45px));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+  animation: none;
 }
 
 /* ========================================================================= */
 /* THREE-LAYER UNIFIED GLASS SURFACE SYSTEM (Header – Main Card – Footer)    */
 /* ========================================================================= */
-.floating-glass-surface {
-  background: var(--shell-surface-bg, var(--surface-primary-bg, var(--glass-background, rgba(20, 24, 38, 0.56))));
-  border: var(--shell-surface-border-width, var(--card-border-width, var(--glass-border-width, 0.555px))) solid var(--shell-surface-border, var(--surface-primary-border, var(--glass-border, rgba(255, 255, 255, 0.16))));
-  backdrop-filter: blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%)));
-  -webkit-backdrop-filter: blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%)));
-  box-shadow: var(--shell-surface-shadow, var(--layer-l1-shadow, var(--elevation-primary-surface, var(--glass-shadow, 0 6px 18px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.18)), var(--glass-inset-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.10)))));
-  transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    color 0.3s ease;
-}
+@layer components {
+  .floating-glass-surface {
+    background: var(--shell-surface-bg, var(--surface-primary-bg, var(--glass-background, rgba(0, 0, 0, 0))));
+    border: var(--shell-surface-border-width, 1.5px) solid var(--shell-surface-border, rgb(61, 33, 11));
+    color: var(--text-primary, rgb(255, 255, 255));
+    backdrop-filter: blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%)));
+    -webkit-backdrop-filter: blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%)));
+    box-shadow: var(--shell-surface-shadow, var(--layer-l1-shadow, var(--elevation-primary-surface, var(--glass-shadow, 0 6px 18px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.18)))));
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      color 0.3s ease;
+  }
 
-#app-header,
-.floating-surface--header {
-  border-top-left-radius: 0px !important;
-  border-top-right-radius: 0px !important;
-  border-bottom-left-radius: var(--shell-edge-radius, var(--radius-header, var(--radius-global, 14px))) !important;
-  border-bottom-right-radius: var(--shell-edge-radius, var(--radius-header, var(--radius-global, 14px))) !important;
-  border-radius: 0 0 var(--shell-edge-radius, var(--radius-header, var(--radius-global, 14px))) var(--shell-edge-radius, var(--radius-header, var(--radius-global, 14px))) !important;
-  overflow: visible;
-}
+  .floating-surface--header {
+    border-radius: 0 0 14px 14px;
+  }
 
-#education-main-card,
-.floating-surface--main {
-  border-radius: var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))) !important;
-  overflow: hidden;
-}
+  .floating-surface--main {
+    border-radius: var(--radius-main, 14px);
+  }
 
-#app-footer,
-.floating-surface--footer {
-  border-top-left-radius: var(--shell-edge-radius, var(--radius-footer, var(--radius-global, 14px))) !important;
-  border-top-right-radius: var(--shell-edge-radius, var(--radius-footer, var(--radius-global, 14px))) !important;
-  border-bottom-left-radius: 0px !important;
-  border-bottom-right-radius: 0px !important;
-  border-radius: var(--shell-edge-radius, var(--radius-footer, var(--radius-global, 14px))) var(--shell-edge-radius, var(--radius-footer, var(--radius-global, 14px))) 0 0 !important;
-  overflow: visible;
+  .floating-surface--footer {
+    border-top-left-radius: var(--radius-footer-tl, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
+    border-top-right-radius: var(--radius-footer-tr, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
 }
 
 #home-cards-track {
@@ -242,7 +234,8 @@
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
-    overflow: hidden !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
   }
 
   #global-content-viewport:has(#pdf-page-container) {
@@ -667,27 +660,22 @@
 
 #app-header,
 #app-header-container header {
-  width: var(--home-main-card-w, min(calc(100vw - 2 * var(--shell-px, 16px)), var(--main-card-target-w, 1200px))) !important;
-  max-width: var(--home-main-card-w, var(--main-card-target-w, 1200px)) !important;
-  height: 100% !important;
-  min-height: 100% !important;
-  max-height: 100% !important;
-  box-sizing: border-box !important;
-  padding: 5px var(--shell-px, clamp(10px, 3vw, 45px)) !important;
-  padding-top: 5px !important;
-  padding-bottom: 5px !important;
-  padding-left: var(--shell-px, clamp(10px, 3vw, 45px)) !important;
-  padding-right: var(--shell-px, clamp(10px, 3vw, 45px)) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  border-top-left-radius: 0px !important;
-  border-top-right-radius: 0px !important;
-  border-bottom-left-radius: var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) !important;
-  border-bottom-right-radius: var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) !important;
-  border-radius: var(--radius-header-shape, 0px 0px var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
+  width: var(--home-main-card-w, min(calc(100vw - 2 * var(--shell-px, 16px)), var(--main-card-target-w, 1200px)));
+  max-width: var(--unified-shell-max-w, var(--home-main-card-w, var(--main-card-target-w, 1200px)));
+  height: 100%;
+  min-height: 100%;
+  max-height: 100%;
+  box-sizing: border-box;
+  padding: 5px var(--shell-px, clamp(10px, 3vw, 45px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  border-top-left-radius: var(--radius-header-tl, 0px);
+  border-top-right-radius: var(--radius-header-tr, 0px);
+  border-bottom-left-radius: var(--radius-header-bl, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
+  border-bottom-right-radius: var(--radius-header-br, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
 }
 
 #home-page-container {
@@ -731,43 +719,36 @@
 
 #app-footer,
 #el-p0-div-98 footer {
-  width: var(--home-main-card-w, min(calc(100vw - 2 * var(--shell-px, 16px)), var(--main-card-target-w, 1200px))) !important;
-  max-width: var(--home-main-card-w, var(--main-card-target-w, 1200px)) !important;
-  flex: 0 0 auto !important;
-  align-self: stretch !important;
-  height: 100% !important;
-  min-height: 100% !important;
-  max-height: 100% !important;
-  box-sizing: border-box !important;
-  padding: 5px var(--shell-px, clamp(10px, 3vw, 45px)) !important;
-  padding-top: 5px !important;
-  padding-bottom: 5px !important;
-  padding-left: var(--shell-px, clamp(10px, 3vw, 45px)) !important;
-  padding-right: var(--shell-px, clamp(10px, 3vw, 45px)) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  border-top-left-radius: var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) !important;
-  border-top-right-radius: var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) !important;
-  border-bottom-left-radius: 0px !important;
-  border-bottom-right-radius: 0px !important;
-  border-radius: var(--radius-footer-shape, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) 0px 0px) !important;
-  overflow: visible !important;
-  z-index: 50 !important;
+  width: var(--home-main-card-w, min(calc(100vw - 2 * var(--shell-px, 16px)), var(--main-card-target-w, 1200px)));
+  max-width: var(--unified-shell-max-w, var(--home-main-card-w, var(--main-card-target-w, 1200px)));
+  flex: 0 0 auto;
+  align-self: stretch;
+  height: 100%;
+  min-height: 100%;
+  max-height: 100%;
+  box-sizing: border-box;
+  padding: 5px var(--shell-px, clamp(10px, 3vw, 45px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-left: auto;
+  margin-right: auto;
+  border-top-left-radius: var(--radius-footer-tl, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
+  border-top-right-radius: var(--radius-footer-tr, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
+  border-bottom-left-radius: var(--radius-footer-bl, 0px);
+  border-bottom-right-radius: var(--radius-footer-br, 0px);
+  overflow: visible;
+  z-index: 50;
 }
 
 @media (max-width: 639px) {
   #app-header,
   #app-header-container header {
-    padding: 5px 10px !important;
+    padding: 5px 10px;
   }
   #app-footer,
   #el-p0-div-98 footer {
-    padding: 5px 10px !important;
-    padding-top: 5px !important;
-    padding-bottom: 5px !important;
+    padding: 5px 10px;
   }
 }
 

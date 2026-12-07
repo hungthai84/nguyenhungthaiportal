@@ -272,9 +272,25 @@ const PAGE_FOOTER_STYLE_MAP: Record<number, HeaderButtonStyle> = {
   },
 };
 
-// Danh sách các trang hiển thị trên menu icon Header (Ẩn: 12 - Liên hệ / Đặt lịch, 13 - Trợ lý AI, 14 - Hình nền, 15 - Giao diện)
-const HIDDEN_HEADER_PAGE_IDS = [12, 13, 14, 15];
-const HEADER_ORDER_IDS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+const HEADER_14_COLORS: Record<number, string> = {
+  0: '#4F46E5',  // Trang chủ
+  1: '#3861EB',  // Thư ngỏ
+  2: '#2875E8',  // Cá nhân
+  3: '#168FC6',  // Học vấn
+  6: '#169C9B',  // Kỹ năng
+  5: '#239E86',  // Kinh nghiệm
+  8: '#2D9C6B',  // Năng lực
+  4: '#80A329',  // Dịch vụ
+  7: '#D39A20',  // Dự án
+  9: '#E58A22',  // Phỏng vấn
+  10: '#EC672D', // Định hướng
+  11: '#E43B62', // Kỷ niệm
+  16: '#DC3F84', // Tài liệu
+  12: '#A33BC5', // Liên hệ
+};
+
+const HIDDEN_HEADER_PAGE_IDS = [13, 14, 15];
+const HEADER_ORDER_IDS = [0, 1, 2, 3, 6, 5, 8, 4, 7, 9, 10, 11, 16, 12];
 
 export const Header: React.FC<HeaderProps> = React.memo(({
   pages,
@@ -347,6 +363,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
   }, []);
 
   const resolvePillAccent = (pageId: number, paletteIndex: number) => {
+    if (HEADER_14_COLORS[pageId]) return HEADER_14_COLORS[pageId];
     const styleCfg = PAGE_FOOTER_STYLE_MAP[pageId] || PAGE_FOOTER_STYLE_MAP[0];
     if (isWalnutTheme) return isDark ? '#F5C478' : '#9A5B25';
     if (isLeatherTheme) return leatherGoldAccent;
@@ -761,39 +778,13 @@ export const Header: React.FC<HeaderProps> = React.memo(({
       data-element-type="container"
       data-element-page="global"
       data-element-parent="website-root"
-      data-shell-corners-locked="true"
       data-shell-surface="header"
       data-floating-surface="header"
       data-card-level="1"
       data-card-surface="glass"
       data-card-elevation="floating"
       data-card-interaction="static"
-      style={{
-        maxWidth: 'var(--main-card-target-w, 1200px)',
-        width: '100%',
-        height: '100%',
-        minHeight: '100%',
-        maxHeight: '100%',
-        boxSizing: 'border-box',
-        marginLeft: 'auto',
-        marginRight: 'auto',
-        marginTop: '0px',
-        marginBottom: '0px',
-        paddingTop: '5px',
-        paddingBottom: '5px',
-        paddingLeft: 'var(--shell-px, clamp(10px, 3vw, 45px))',
-        paddingRight: 'var(--shell-px, clamp(10px, 3vw, 45px))',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: isCompactMobile ? 'flex-start' : 'center',
-        zIndex: isRadialMenuOpen || isMobileMenuOpen ? 99999 : 40,
-        borderTopLeftRadius: '0px',
-        borderTopRightRadius: '0px',
-        borderBottomLeftRadius: 'var(--shell-edge-radius, var(--radius-header, var(--radius-global, 14px)))',
-        borderBottomRightRadius: 'var(--shell-edge-radius, var(--radius-header, var(--radius-global, 14px)))',
-        borderRadius: '0 0 var(--shell-edge-radius, var(--radius-header, var(--radius-global, 14px))) var(--shell-edge-radius, var(--radius-header, var(--radius-global, 14px)))',
-      }}
-      className={`neonav-bar floating-glass-surface floating-surface--header mx-auto py-[5px] flex items-center ${
+      className={`neonav-bar floating-glass-surface floating-surface--header w-full h-full min-h-full max-h-full box-border mx-auto my-0 py-[5px] flex items-center ${
         isCompactMobile ? 'justify-start' : 'justify-center'
       } px-2.5 sm:px-6 lg:px-[45px] ${
         isRadialMenuOpen || isMobileMenuOpen ? 'z-[99999]' : 'z-40'
@@ -880,28 +871,31 @@ export const Header: React.FC<HeaderProps> = React.memo(({
         ) : (
           <>
             {headerPages.map((page: any, index: number) => {
-              const styleCfg = PAGE_FOOTER_STYLE_MAP[page.id] || PAGE_FOOTER_STYLE_MAP[0];
+              const accentColor = resolvePillAccent(page.id, index);
               const isSelected = page.id === currentPage;
-              // Hiệu ứng nút sau nằm trên nút trước: z-index tăng dần từ trái sang phải, kể cả nút liền sau nút đang chọn
-              // Đồng thời tính khoảng chồng sát phần cuối tiêu đề của nút nằm dưới để thấy trọn vẹn tiêu đề nút đang chọn
+              const isHovered = hoveredNavIndex === index;
+              const isActiveOrHovered = isSelected || isHovered;
               const baseZIndex = index + 10;
-              const isAfterRevealed = revealedNavIndex !== null && index === revealedNavIndex + 1;
+              const isAfterActiveOrHovered =
+                (hoveredNavIndex !== null && index === hoveredNavIndex + 1) ||
+                (selectedNavIndex !== null && index === selectedNavIndex + 1);
               const itemMarginLeft =
                 index === 0
                   ? '0px'
-                  : isAfterRevealed
-                    ? `-${getRevealOverlapPx(index - 1)}px`
-                    : `-${overlapPx}px`;
+                  : isActiveOrHovered || isAfterActiveOrHovered
+                    ? '-34px'
+                    : '-92px';
 
               const pageTitle =
                 language === 'en' && page.shortTitleEn
                   ? page.shortTitleEn
                   : page.shortTitle || page.name;
-              const pageSub = language === 'en' ? styleCfg.subEn : styleCfg.subVi;
+              const pageSub = language === 'en' ? PAGE_FOOTER_STYLE_MAP[page.id]?.subEn || '' : PAGE_FOOTER_STYLE_MAP[page.id]?.subVi || '';
 
               return (
                 <div
                   key={page.id}
+                  id={`nav-wrapper-${page.id}`}
                   onPointerEnter={(e) => {
                     if (e.pointerType === 'mouse') {
                       setHoveredNavIndex(index);
@@ -923,11 +917,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                       pillWrapperRefs.current[index] = el;
                     }}
                     className="nav-pill-wrapper group/menu-btn relative inline-flex items-center justify-between self-center my-auto rounded-[999px] select-none w-max h-auto p-0 bg-transparent border-0"
-                    style={{
-                      width: uniformPillWidth ? `${uniformPillWidth}px` : undefined,
-                    }}
                   >
-                    {/* Main Inner Button */}
                     <button
                       ref={(el) => {
                         pillBtnRefs.current[index] = el;
@@ -943,53 +933,60 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                         onSelectPage(page.id);
                       }}
                       title={`${pageTitle} · ${pageSub}`}
-                      className="nav-pill relative z-10 inline-flex items-center rounded-[999px] gap-[8px] cursor-pointer border"
+                      className="nav-pill relative z-10 inline-flex items-center rounded-[999px] gap-[8px] cursor-pointer border transition-all duration-300 shadow-sm"
                       style={
                         {
-                          '--nav-pill-accent': resolvePillAccent(page.id, index),
-                          width: '176px',
-                          height: '50px',
-                          minHeight: '50px',
-                          paddingTop: '4px',
-                          paddingRight: '12px',
-                          paddingBottom: '4px',
-                          paddingLeft: '12px',
-                          fontWeight: 'normal',
+                          '--nav-pill-accent': accentColor,
+                          width: isActiveOrHovered ? '156px' : '136px',
+                          minWidth: isActiveOrHovered ? '156px' : '136px',
+                          height: '44px',
+                          minHeight: '44px',
+                          paddingLeft: '6px',
+                          paddingRight: isActiveOrHovered ? '44px' : '12px',
+                          borderRadius: '999px',
+                          background: isActiveOrHovered
+                            ? `linear-gradient(135deg, ${accentColor}, color-mix(in srgb, ${accentColor} 70%, #000))`
+                            : 'var(--surface-bg, var(--bg-card))',
+                          color: isActiveOrHovered ? '#FFFFFF' : accentColor,
+                          borderColor: isActiveOrHovered ? accentColor : `color-mix(in srgb, ${accentColor} 30%, transparent)`,
                         } as React.CSSProperties
                       }
                     >
-                      {/* Round Circle Badge with Icon or Avatar */}
-                      <div className="nav-pill-icon-badge relative z-10 w-[34px] h-[34px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
-                        {styleCfg.avatarGif ? (
-                          <BlurUpImage
-                            src={styleCfg.avatarGif}
-                            alt={pageTitle}
-                            priority="eager"
-                            variant="cover"
-                            className="w-full h-full object-cover rounded-full"
-                            onError={(e) => {
-                              (e.target as HTMLElement).style.display = 'none';
-                            }}
-                          />
-                        ) : (
-                          <WebIcon
-                            name={page.icon || 'home'}
-                            isActive={isSelected}
-                            isHovered={hoveredNavIndex === index}
-                            className="nav-pill-icon-svg w-[19px] h-[19px] text-center block shrink-0"
-                          />
-                        )}
+                      {/* Round Circle Icon Frame (31x31px) */}
+                      <div
+                        className="nav-pill-icon-badge relative z-10 flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden transition-transform duration-300 group-hover/menu-btn:scale-110"
+                        style={{
+                          width: '31px',
+                          height: '31px',
+                          borderRadius: '999px',
+                          background: isActiveOrHovered
+                            ? 'rgba(255, 255, 255, 0.24)'
+                            : `color-mix(in srgb, ${accentColor} 14%, transparent)`,
+                          border: `1px solid ${
+                            isActiveOrHovered
+                              ? 'rgba(255, 255, 255, 0.6)'
+                              : `color-mix(in srgb, ${accentColor} 38%, transparent)`
+                          }`,
+                        }}
+                      >
+                        <WebIcon
+                          name={page.icon || 'home'}
+                          isActive={isSelected}
+                          isHovered={isHovered}
+                          className="nav-pill-icon-svg w-[16px] h-[16px] text-center block shrink-0"
+                          style={{
+                            color: isActiveOrHovered ? '#FFFFFF' : accentColor,
+                          }}
+                        />
                       </div>
 
-                      {/* Vertical Divider */}
-                      <div className="nav-pill-divider w-[1.5px] h-[22px] shrink-0 rounded-[999px]" />
-
-                      <div className="flex flex-col text-left justify-center min-w-0 flex-1 h-auto self-center">
+                      {/* Title */}
+                      <div className="flex flex-col text-left justify-center min-w-0 flex-1 h-auto self-center pl-1">
                         <span
-                          style={{
-                            fontWeight: 'bold',
-                          }}
                           className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate"
+                          style={{
+                            color: isActiveOrHovered ? '#FFFFFF' : accentColor,
+                          }}
                         >
                           {pageTitle}
                         </span>
@@ -999,130 +996,6 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                 </div>
               );
             })}
-
-            {/* Nút Liên hệ (kế thừa nút avatar Hùng Thái cũ) nằm sau nút cuối */}
-            {(() => {
-              const avatarNavIndex = headerPages.length;
-              // Hiệu ứng nút sau nằm trên nút trước (nút liên hệ nằm ở cuối, z-index cao nhất)
-              const baseZIndex = isRadialMenuOpen ? 99999 : avatarNavIndex + 10;
-              const isAfterRevealed = revealedNavIndex !== null && avatarNavIndex === revealedNavIndex + 1;
-              const itemMarginLeft =
-                headerPages.length === 0
-                  ? '0px'
-                  : isAfterRevealed
-                    ? `-${getRevealOverlapPx(avatarNavIndex - 1)}px`
-                    : `-${overlapPx}px`;
-
-              return (
-                <div
-                  key="header-hungthai-avatar-pill"
-                  ref={avatarPillRef}
-                  onPointerEnter={(e) => {
-                    if (e.pointerType === 'mouse') {
-                      setHoveredNavIndex(avatarNavIndex);
-                    }
-                  }}
-                  onPointerLeave={(e) => {
-                    if (e.pointerType === 'mouse') {
-                      setHoveredNavIndex((prev) => (prev === avatarNavIndex ? null : prev));
-                    }
-                  }}
-                  className="relative pointer-events-auto shrink-0 flex items-center self-center my-auto transition-[margin] duration-250 ease-out"
-                  style={{
-                    marginLeft: itemMarginLeft,
-                    zIndex: baseZIndex,
-                  }}
-                >
-                  <div
-                    ref={(el) => {
-                      pillWrapperRefs.current[avatarNavIndex] = el;
-                    }}
-                    className="nav-pill-wrapper group/menu-btn relative inline-flex items-center justify-between self-center my-auto rounded-[999px] select-none w-max h-auto p-0 bg-transparent border-0"
-                    style={{
-                      width: uniformPillWidth ? `${uniformPillWidth}px` : undefined,
-                    }}
-                  >
-                    <button
-                      ref={(el) => {
-                        pillBtnRefs.current[avatarNavIndex] = el;
-                      }}
-                      id="header-btn-hungthai-avatar"
-                      type="button"
-                      role="tab"
-                      aria-selected={currentPage === 12 || isRadialMenuOpen}
-                      aria-haspopup="dialog"
-                      aria-label={
-                        language === 'en'
-                          ? 'Contact · Booking and Customer Support Menu'
-                          : 'Liên hệ · Đặt lịch và Chăm sóc khách hàng'
-                      }
-                      aria-current={currentPage === 12 ? 'page' : undefined}
-                      data-active={currentPage === 12 || isRadialMenuOpen ? 'true' : 'false'}
-                      aria-expanded={isRadialMenuOpen}
-                      onFocus={() => setFocusedNavIndex(avatarNavIndex)}
-                      onClick={(e) => {
-                        toggleRadialMenu(e);
-                      }}
-                      title={
-                        language === 'en'
-                          ? 'Contact · Booking & CS'
-                          : 'Liên hệ · Đặt lịch & CSKH'
-                      }
-                      className="nav-pill relative z-10 inline-flex items-center rounded-[999px] gap-[8px] cursor-pointer border"
-                      style={
-                        {
-                          '--nav-pill-accent': resolvePillAccent(12, avatarNavIndex),
-                          width: '176px',
-                          height: '50px',
-                          minHeight: '50px',
-                          paddingTop: '4px',
-                          paddingRight: '12px',
-                          paddingBottom: '4px',
-                          paddingLeft: '12px',
-                          fontWeight: 'normal',
-                          borderWidth: '1px',
-                        } as React.CSSProperties
-                      }
-                    >
-                      <div className="nav-pill-icon-badge relative z-10 w-[34px] h-[34px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
-                        <WebIcon
-                          name="contact"
-                          isActive={currentPage === 12 || isRadialMenuOpen}
-                          isHovered={hoveredNavIndex === avatarNavIndex}
-                          className="nav-pill-icon-svg w-[19px] h-[19px] text-center block shrink-0"
-                        />
-                      </div>
-                      <div className="nav-pill-divider w-[1.5px] h-[22px] shrink-0 rounded-[999px]" />
-                      <div className="flex flex-col text-left justify-center min-w-0 flex-1 h-auto self-center">
-                        <span
-                          style={{
-                            fontWeight: 'bold',
-                          }}
-                          className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate"
-                        >
-                          {language === 'en' ? 'Contact' : 'Liên hệ'}
-                        </span>
-                      </div>
-                    </button>
-                  </div>
-
-                  {/* Radial Contact Menu Popup */}
-                  <RadialContactMenu
-                    isOpen={isRadialMenuOpen}
-                    onClose={() => setIsRadialMenuOpen(false)}
-                    onSelectTab={(tabId) => {
-                      onSelectPage(tabId);
-                      setIsRadialMenuOpen(false);
-                    }}
-                    onShowNotification={onShowNotification}
-                    currentTab={currentPage}
-                    position="top"
-                    align="left"
-                    anchorRef={avatarPillRef}
-                  />
-                </div>
-              );
-            })()}
           </>
         )}
       </nav>

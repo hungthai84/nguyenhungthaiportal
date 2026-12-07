@@ -364,11 +364,6 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(#app-header, #app-head
   border-width: 0 !important;
   box-shadow: var(--neu-raised-l1) !important;
   color: #1e293b !important;
-  border-top-left-radius: 0px !important;
-  border-top-right-radius: 0px !important;
-  border-bottom-left-radius: var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) !important;
-  border-bottom-right-radius: var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) !important;
-  border-radius: var(--radius-header-shape, 0px 0px var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
 }
 
 html:root[data-card-style="neumorphism-soft-ui"] body :is(#app-footer, #el-p0-div-98 footer) {
@@ -379,11 +374,6 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(#app-footer, #el-p0-di
   border-width: 0 !important;
   box-shadow: var(--neu-raised-l1) !important;
   color: #1e293b !important;
-  border-top-left-radius: var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) !important;
-  border-top-right-radius: var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) !important;
-  border-bottom-left-radius: 0px !important;
-  border-bottom-right-radius: 0px !important;
-  border-radius: var(--radius-footer-shape, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) 0px 0px) !important;
 }
 
 /* Keep the transparent Home parallax stage clean & borderless */

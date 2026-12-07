@@ -39,6 +39,21 @@
   --page-padding-laptop: 24px;
   --page-padding-tablet: 20px;
   --page-padding-mobile: 16px;
+
+  /* Theme: Glass UI Sáng (LIGHT) | Nút: Phỏng vấn (Cam vàng) */
+  --nav-interview-color: #E58A22;
+  --nav-interview-light: #fda23a;
+  --nav-interview-dark: #cb7008;
+  --nav-interview-rgb: 229, 138, 34;
+
+  /* Resolved Button State Tokens */
+  --nav-background-default: var(--theme-surface, var(--bg-card));
+  --nav-background-hover: linear-gradient(135deg, #fda23a, #E58A22, #cb7008);
+  --nav-background-active: linear-gradient(135deg, #fda23a, #E58A22, #cb7008);
+  --nav-icon-default: #ffffff;
+  --nav-focus-ring: rgba(229, 138, 34, 0.92);
+  --nav-glow-alpha: 0.25;
+  --nav-glow: 0 8px 16px rgba(229, 138, 34, var(--nav-glow-alpha));
 }
 html {
   width: 100%;
@@ -6208,8 +6223,6 @@ html:root[data-card-style] body #global-content-viewport:not(:has(#pdf-page-cont
   box-sizing: border-box !important;
 }
 
-html:root body #app-header,
-html:root body #app-header-container header,
 html:root body .page-main-card:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > .page-main-card),
 html:root body [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > [data-main-card="true"]),
 html:root body #home-main-card-1,
@@ -6218,10 +6231,6 @@ html:root body #about-intro-card-1,
 html:root body #about-intro-card-2,
 html:root body #experience-main-card,
 html:root body #contact-main-card,
-html:root body #app-footer,
-html:root body #el-p0-div-98 footer,
-html:root[data-card-style] body #app-header,
-html:root[data-card-style] body #app-header-container header,
 html:root[data-card-style] body .page-main-card:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > .page-main-card),
 html:root[data-card-style] body [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > [data-main-card="true"]),
 html:root[data-card-style] body #home-main-card-1,
@@ -6229,9 +6238,7 @@ html:root[data-card-style] body #letter-main-card,
 html:root[data-card-style] body #about-intro-card-1,
 html:root[data-card-style] body #about-intro-card-2,
 html:root[data-card-style] body #experience-main-card,
-html:root[data-card-style] body #contact-main-card,
-html:root[data-card-style] body #app-footer,
-html:root[data-card-style] body #el-p0-div-98 footer {
+html:root[data-card-style] body #contact-main-card {
   width: min(calc(100vw - 32px), var(--main-card-target-w, 1200px)) !important;
   max-width: var(--main-card-target-w, 1200px) !important;
   min-width: 0 !important;
@@ -6239,9 +6246,15 @@ html:root[data-card-style] body #el-p0-div-98 footer {
   margin-right: auto !important;
 }
 
+:is(#app-header, #app-header-container header, #app-footer, #el-p0-div-98 footer) {
+  width: min(calc(100vw - 32px), var(--main-card-target-w, 1200px));
+  max-width: var(--main-card-target-w, 1200px);
+  min-width: 0;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 @media (max-width: 639px) {
-  html:root body #app-header,
-  html:root body #app-header-container header,
   html:root body .page-main-card:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > .page-main-card),
   html:root body [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > [data-main-card="true"]),
   html:root body #home-main-card-1,
@@ -6250,10 +6263,6 @@ html:root[data-card-style] body #el-p0-div-98 footer {
   html:root body #about-intro-card-2,
   html:root body #experience-main-card,
   html:root body #contact-main-card,
-  html:root body #app-footer,
-  html:root body #el-p0-div-98 footer,
-  html:root[data-card-style] body #app-header,
-  html:root[data-card-style] body #app-header-container header,
   html:root[data-card-style] body .page-main-card:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > .page-main-card),
   html:root[data-card-style] body [data-main-card="true"]:not(#pdf-page-container):not(#app-footer):not(#app-header):not(#horoscope-cards-track > [data-main-card="true"]),
   html:root[data-card-style] body #home-main-card-1,
@@ -6261,11 +6270,14 @@ html:root[data-card-style] body #el-p0-div-98 footer {
   html:root[data-card-style] body #about-intro-card-1,
   html:root[data-card-style] body #about-intro-card-2,
   html:root[data-card-style] body #experience-main-card,
-  html:root[data-card-style] body #contact-main-card,
-  html:root[data-card-style] body #app-footer,
-  html:root[data-card-style] body #el-p0-div-98 footer {
+  html:root[data-card-style] body #contact-main-card {
     width: calc(100% - 16px) !important;
     max-width: calc(100% - 16px) !important;
+  }
+
+  :is(#app-header, #app-header-container header, #app-footer, #el-p0-div-98 footer) {
+    width: calc(100% - 16px);
+    max-width: calc(100% - 16px);
   }
 }
 
@@ -6276,12 +6288,13 @@ html:root[data-card-style] body #global-content-viewport:has(#horoscope-page-she
   min-width: 0 !important;
   margin-left: 0px !important;
   margin-right: 0px !important;
-  overflow: hidden !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
 }
 
 /* KHOẢNG CÁCH HEADER VÀ FOOTER ĐẾN MAIN CARD = 0PX (ÁP DỤNG CHUNG TẤT CẢ GIAO DIỆN) */
-html:root body :is(#app-header-container, #app-header-wrapper, #app-header, #global-content-viewport, .page-main-card:not(#pdf-page-container), [data-main-card="true"]:not(#pdf-page-container), #el-p0-div-98, #app-footer-wrapper, #app-footer),
-html:root[data-card-style] body :is(#app-header-container, #app-header-wrapper, #app-header, #global-content-viewport, .page-main-card:not(#pdf-page-container), [data-main-card="true"]:not(#pdf-page-container), #el-p0-div-98, #app-footer-wrapper, #app-footer) {
+html:root body :is(#app-header-container, #app-header-wrapper, #global-content-viewport, .page-main-card:not(#pdf-page-container), [data-main-card="true"]:not(#pdf-page-container), #el-p0-div-98, #app-footer-wrapper),
+html:root[data-card-style] body :is(#app-header-container, #app-header-wrapper, #global-content-viewport, .page-main-card:not(#pdf-page-container), [data-main-card="true"]:not(#pdf-page-container), #el-p0-div-98, #app-footer-wrapper) {
   margin-top: 0px !important;
   margin-bottom: 0px !important;
 }
@@ -6300,27 +6313,20 @@ html:root[data-card-style] body :is(#app-header-container, #el-p0-div-98) {
   overflow: visible !important;
 }
 
-div#root:nth-of-type(1) > div#website-root:nth-of-type(1) > div#app-header-container:nth-of-type(2) > div#app-header-wrapper > header#app-header:nth-of-type(1) {
-  height: 100% !important;
-}
-
-div#root:nth-of-type(1) > div#website-root:nth-of-type(1) > div#el-p0-div-98:nth-of-type(3) > div#app-footer-wrapper > footer#app-footer:nth-of-type(1) {
-  height: 100% !important;
-  padding-left: var(--shell-px, clamp(10px, 3vw, 45px)) !important;
-  padding-right: var(--shell-px, clamp(10px, 3vw, 45px)) !important;
-}
-
-html:root body :is(#app-header, #app-header-container header, #app-footer, #el-p0-div-98 footer),
-html:root[data-card-style] body :is(#app-header, #app-header-container header, #app-footer, #el-p0-div-98 footer) {
-  position: relative !important;
-  top: auto !important;
-  bottom: auto !important;
-  height: 100% !important;
-  min-height: 100% !important;
-  max-height: 100% !important;
-  padding-top: 5px !important;
-  padding-bottom: 5px !important;
-  overflow: visible !important;
+:is(#app-header, #app-header-container header, #app-footer, #el-p0-div-98 footer) {
+  position: relative;
+  top: auto;
+  bottom: auto;
+  height: 100%;
+  min-height: 100%;
+  max-height: 100%;
+  margin-top: 0px;
+  margin-bottom: 0px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-left: var(--shell-px, clamp(10px, 3vw, 45px));
+  padding-right: var(--shell-px, clamp(10px, 3vw, 45px));
+  overflow: visible;
 }
 
 /* Giữ hiệu ứng mở rộng từ từ bằng 9 thẻ cộng lại cho Thẻ hệ thống khi click */
@@ -6334,26 +6340,20 @@ html:root[data-card-style] body #systems-page-container #systems-expanded-card.i
     border-radius 0.72s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-/* FOOTER: Không bo cong 4 góc, CHỈ bo cong góc trên bên trái và góc trên bên phải theo tùy chỉnh giao diện */
-html:root body :is(#app-footer, #app-footer:hover, #app-footer:active, #app-footer:focus-within, #el-p0-div-98 footer),
-html:root[data-card-style] body :is(#app-footer, #app-footer:hover, #app-footer:active, #app-footer:focus-within, #el-p0-div-98 footer),
-html.dark:root[data-card-style] body :is(#app-footer, #app-footer:hover, #app-footer:active, #app-footer:focus-within, #el-p0-div-98 footer) {
-  border-top-left-radius: var(--radius-footer-tl, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
-  border-top-right-radius: var(--radius-footer-tr, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
-  border-bottom-left-radius: var(--radius-footer-bl, 0px) !important;
-  border-bottom-right-radius: var(--radius-footer-br, 0px) !important;
-  border-radius: var(--radius-footer-shape, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) 0px 0px) !important;
+/* FOOTER: Không bo cong góc dưới, CHỈ bo cong góc trên bên trái và góc trên bên phải */
+:is(#app-footer, #el-p0-div-98 footer) {
+  border-top-left-radius: var(--radius-footer-tl, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
+  border-top-right-radius: var(--radius-footer-tr, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
+  border-bottom-left-radius: var(--radius-footer-bl, 0px);
+  border-bottom-right-radius: var(--radius-footer-br, 0px);
 }
 
-/* HEADER: Không bo cong 4 góc, CHỈ bo cong góc dưới bên trái và góc dưới bên phải theo tùy chỉnh giao diện */
-html:root body :is(#app-header, #app-header:hover, #app-header:active, #app-header:focus-within, #app-header-container header),
-html:root[data-card-style] body :is(#app-header, #app-header:hover, #app-header:active, #app-header:focus-within, #app-header-container header),
-html.dark:root[data-card-style] body :is(#app-header, #app-header:hover, #app-header:active, #app-header:focus-within, #app-header-container header) {
-  border-top-left-radius: var(--radius-header-tl, 0px) !important;
-  border-top-right-radius: var(--radius-header-tr, 0px) !important;
-  border-bottom-left-radius: var(--radius-header-bl, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
-  border-bottom-right-radius: var(--radius-header-br, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
-  border-radius: var(--radius-header-shape, 0px 0px var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
+/* HEADER: Không bo cong góc trên, CHỈ bo cong góc dưới bên trái và góc dưới bên phải */
+:is(#app-header, #app-header-container header) {
+  border-top-left-radius: var(--radius-header-tl, 0px);
+  border-top-right-radius: var(--radius-header-tr, 0px);
+  border-bottom-left-radius: var(--radius-header-bl, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
+  border-bottom-right-radius: var(--radius-header-br, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
 }
 
 /* KHU VỰC CHÍNH GIỮA: TỰ ĐỘNG CO GIÃN KHÍT GIỮA HEADER VÀ FOOTER, PADDING TOP/BOT 10PX */
@@ -10629,32 +10629,22 @@ html:root[data-card-style] body #app-header-container button#header-pin-bars-btn
 }
 
 /* ========================================================================= */
-/* FINAL LOCKED SHELL CORNER POLICY ACROSS ALL THEMES                        */
-/* Header: không bo 4 góc, chỉ bo góc dưới trái & dưới phải theo từng theme  */
-/* Footer: không bo 4 góc, chỉ bo góc trên trái & trên phải theo từng theme  */
+/* ASYMMETRIC SHELL CORNER POLICY ACROSS ALL THEMES (EDITABLE, NO LOCKS)     */
+/* Header: không bo góc trên (TL/TR = 0), chỉ bo 2 góc dưới (BL/BR)          */
+/* Footer: chỉ bo 2 góc trên (TL/TR), không bo góc dưới (BL/BR = 0)          */
 /* ========================================================================= */
-html:root body :is(#app-header, #app-header:hover, #app-header:active, #app-header:focus-within, #app-header-container header, .floating-surface--header),
-html:root[data-card-style] body :is(#app-header, #app-header:hover, #app-header:active, #app-header:focus-within, #app-header-container header, .floating-surface--header),
-html.dark:root[data-card-style] body :is(#app-header, #app-header:hover, #app-header:active, #app-header:focus-within, #app-header-container header, .floating-surface--header),
-html:root[data-theme][data-shell-corners-locked="true"] body :is(#app-header, #app-header:hover, #app-header:active, #app-header:focus-within, #app-header-container header, .floating-surface--header),
-html.dark:root[data-theme][data-shell-corners-locked="true"] body :is(#app-header, #app-header:hover, #app-header:active, #app-header:focus-within, #app-header-container header, .floating-surface--header) {
-  border-top-left-radius: var(--radius-header-tl, 0px) !important;
-  border-top-right-radius: var(--radius-header-tr, 0px) !important;
-  border-bottom-left-radius: var(--radius-header-bl, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
-  border-bottom-right-radius: var(--radius-header-br, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
-  border-radius: var(--radius-header-shape, 0px 0px var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
+:is(#app-header, [data-shell-surface="header"], .floating-surface--header) {
+  border-top-left-radius: var(--radius-header-tl, 0px);
+  border-top-right-radius: var(--radius-header-tr, 0px);
+  border-bottom-left-radius: var(--radius-header-bl, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
+  border-bottom-right-radius: var(--radius-header-br, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
 }
 
-html:root body :is(#app-footer, #app-footer:hover, #app-footer:active, #app-footer:focus-within, #el-p0-div-98 footer, .floating-surface--footer),
-html:root[data-card-style] body :is(#app-footer, #app-footer:hover, #app-footer:active, #app-footer:focus-within, #el-p0-div-98 footer, .floating-surface--footer),
-html.dark:root[data-card-style] body :is(#app-footer, #app-footer:hover, #app-footer:active, #app-footer:focus-within, #el-p0-div-98 footer, .floating-surface--footer),
-html:root[data-theme][data-shell-corners-locked="true"] body :is(#app-footer, #app-footer:hover, #app-footer:active, #app-footer:focus-within, #el-p0-div-98 footer, .floating-surface--footer),
-html.dark:root[data-theme][data-shell-corners-locked="true"] body :is(#app-footer, #app-footer:hover, #app-footer:active, #app-footer:focus-within, #el-p0-div-98 footer, .floating-surface--footer) {
-  border-top-left-radius: var(--radius-footer-tl, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
-  border-top-right-radius: var(--radius-footer-tr, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
-  border-bottom-left-radius: var(--radius-footer-bl, 0px) !important;
-  border-bottom-right-radius: var(--radius-footer-br, 0px) !important;
-  border-radius: var(--radius-footer-shape, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) 0px 0px) !important;
+:is(#app-footer, [data-shell-surface="footer"], .floating-surface--footer) {
+  border-top-left-radius: var(--radius-footer-tl, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
+  border-top-right-radius: var(--radius-footer-tr, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
+  border-bottom-left-radius: var(--radius-footer-bl, 0px);
+  border-bottom-right-radius: var(--radius-footer-br, 0px);
 }
 
 /* ========================================================================= */
@@ -10760,126 +10750,132 @@ html.dark:root[data-card-style] body :is(#projects-grid, #projects-main-wrapper,
 /* ========================================================================= */
 html:root {
   --shell-elev-header:
-    0 10px 26px -6px rgba(15, 23, 42, 0.16),
-    0 4px 12px -3px rgba(15, 23, 42, 0.10),
-    0 1px 0 rgba(15, 23, 42, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.48);
-  --shell-elev-main:
-    0 12px 30px -8px rgba(15, 23, 42, 0.17),
-    0 -4px 16px -6px rgba(15, 23, 42, 0.08),
+    0 12px 28px -6px rgba(15, 23, 42, 0.16),
     0 4px 12px -3px rgba(15, 23, 42, 0.10),
     0 0 0 1px rgba(15, 23, 42, 0.04),
     inset 0 1px 0 rgba(255, 255, 255, 0.74),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.36);
-  --shell-elev-footer:
-    0 -10px 26px -6px rgba(15, 23, 42, 0.16),
-    0 -4px 12px -3px rgba(15, 23, 42, 0.10),
-    0 -1px 0 rgba(15, 23, 42, 0.06),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.44);
+  --shell-elev-main:
+    0 12px 28px -6px rgba(15, 23, 42, 0.16),
+    0 -12px 28px -6px rgba(15, 23, 42, 0.11),
+    0 4px 12px -3px rgba(15, 23, 42, 0.10),
+    0 0 0 1px rgba(15, 23, 42, 0.04),
     inset 0 1px 0 rgba(255, 255, 255, 0.74),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.42);
+    inset 0 -1px 0 rgba(255, 255, 255, 0.44);
+  --shell-elev-footer:
+    0 -12px 28px -6px rgba(15, 23, 42, 0.16),
+    0 -4px 12px -3px rgba(15, 23, 42, 0.10),
+    0 0 0 1px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.74),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.44);
 }
 
 html.dark,
+html[data-theme-appearance="dark"],
 html[data-card-style="dark-liquid-glass"],
 html[data-card-style="dark-flat-soft-ui"],
+html[data-card-style="dark-soft-elevated-ui"],
 html[data-card-style="dark-mica-fluent"],
+html[data-card-style="dark-porcelain-ceramic"],
+html[data-card-style="dark-brushed-metal"],
+html[data-card-style="dark-velvet-fabric"],
+html[data-card-style="dark-marble-stone"],
 html[data-card-style="deep-ocean"],
 html[data-card-style="cowhide-leather"],
 html[data-card-style="walnut-wood"] {
   --shell-elev-header:
     0 12px 30px -6px rgba(2, 6, 23, 0.56),
     0 4px 12px -2px rgba(2, 6, 23, 0.38),
-    0 1px 0 rgba(255, 255, 255, 0.09),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.10);
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.17),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24);
   --shell-elev-main:
-    0 14px 34px -8px rgba(2, 6, 23, 0.58),
-    0 -6px 18px -6px rgba(2, 6, 23, 0.32),
+    0 12px 30px -6px rgba(2, 6, 23, 0.56),
+    0 -12px 30px -6px rgba(2, 6, 23, 0.42),
     0 4px 12px -2px rgba(2, 6, 23, 0.38),
     0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+    inset 0 1px 0 rgba(255, 255, 255, 0.17),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24);
   --shell-elev-footer:
     0 -12px 30px -6px rgba(2, 6, 23, 0.56),
     0 -4px 12px -2px rgba(2, 6, 23, 0.38),
-    0 -1px 0 rgba(255, 255, 255, 0.09),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.17),
     inset 0 -1px 0 rgba(0, 0, 0, 0.24);
 }
 
-/* Đổ bóng nổi đều cho Da Bò Thủ Công (Tối) — ánh sáng ấm hổ phách & mép da dập nổi */
-html[data-card-style="cowhide-leather"],
-html.dark[data-card-style="cowhide-leather"] {
+/* Đổ bóng nổi đều cho Da Bò Thủ Công (Tối) & Gỗ Óc Chó (Tối) — ánh sáng ấm & mép chất liệu dập nổi */
+html:is([data-card-style="cowhide-leather"], [data-card-style="walnut-wood"]),
+html.dark:is([data-card-style="cowhide-leather"], [data-card-style="walnut-wood"]) {
   --shell-elev-header:
-    0 12px 28px -6px rgba(18, 8, 2, 0.62),
+    0 12px 30px -6px rgba(18, 8, 2, 0.62),
     0 4px 12px -2px rgba(32, 14, 4, 0.44),
     inset 0 1.5px 3px rgba(255, 224, 182, 0.24),
     inset 0 -2px 4px rgba(0, 0, 0, 0.44);
   --shell-elev-main:
-    0 14px 32px -8px rgba(18, 8, 2, 0.64),
-    0 -6px 18px -6px rgba(18, 8, 2, 0.34),
+    0 12px 30px -6px rgba(18, 8, 2, 0.62),
+    0 -12px 26px -6px rgba(18, 8, 2, 0.42),
     0 4px 12px -2px rgba(32, 14, 4, 0.44),
-    inset 0 1.5px 3px rgba(255, 224, 182, 0.26),
-    inset 0 -2px 5px rgba(0, 0, 0, 0.48);
+    inset 0 1.5px 3px rgba(255, 224, 182, 0.24),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.44);
   --shell-elev-footer:
-    0 -12px 28px -6px rgba(18, 8, 2, 0.62),
+    0 -12px 30px -6px rgba(18, 8, 2, 0.62),
     0 -4px 12px -2px rgba(32, 14, 4, 0.44),
-    inset 0 1.5px 3px rgba(255, 224, 182, 0.26),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.42);
+    inset 0 1.5px 3px rgba(255, 224, 182, 0.24),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.44);
 }
 
-/* Đổ bóng nổi đều cho Da Bò Thủ Công (Sáng) — bóng nâu yên ngựa ấm áp */
-html[data-card-style="light-cowhide-leather"] {
+/* Đổ bóng nổi đều cho Da Bò (Sáng) & Gỗ Óc Chó (Sáng) — bóng nâu ấm áp */
+html:is([data-card-style="light-cowhide-leather"], [data-card-style="light-walnut-wood"]) {
   --shell-elev-header:
-    0 10px 24px -6px rgba(92, 50, 16, 0.20),
+    0 12px 28px -6px rgba(92, 50, 16, 0.21),
     0 4px 10px -3px rgba(92, 50, 16, 0.13),
     inset 0 1.5px 2px rgba(255, 255, 255, 0.88),
     inset 0 -2px 4px rgba(139, 90, 43, 0.14);
   --shell-elev-main:
-    0 12px 28px -8px rgba(92, 50, 16, 0.22),
-    0 -5px 16px -6px rgba(92, 50, 16, 0.10),
+    0 12px 28px -6px rgba(92, 50, 16, 0.21),
+    0 -12px 24px -6px rgba(92, 50, 16, 0.14),
     0 4px 10px -3px rgba(92, 50, 16, 0.13),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.90),
-    inset 0 -2px 5px rgba(139, 90, 43, 0.16);
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.88),
+    inset 0 -2px 4px rgba(139, 90, 43, 0.14);
   --shell-elev-footer:
-    0 -10px 24px -6px rgba(92, 50, 16, 0.20),
+    0 -12px 28px -6px rgba(92, 50, 16, 0.21),
     0 -4px 10px -3px rgba(92, 50, 16, 0.13),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.90),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.88),
     inset 0 -2px 4px rgba(139, 90, 43, 0.14);
 }
 
 html[data-card-style="neumorphism-soft-ui"] {
   --shell-elev-header:
     0 10px 22px rgba(163, 177, 198, 0.62),
-    -6px 0 14px rgba(255, 255, 255, 0.72),
-    6px 6px 16px rgba(163, 177, 198, 0.55),
+    -8px -4px 16px rgba(255, 255, 255, 0.82),
+    8px 8px 18px rgba(163, 177, 198, 0.58),
     inset 0 -1px 0 rgba(255, 255, 255, 0.65);
   --shell-elev-main:
-    -9px -9px 20px rgba(255, 255, 255, 0.86),
-    9px 9px 20px rgba(163, 177, 198, 0.64),
-    0 6px 16px -4px rgba(163, 177, 198, 0.35);
+    -9px -9px 20px rgba(255, 255, 255, 0.85),
+    9px 9px 20px rgba(163, 177, 198, 0.62),
+    0 10px 22px -6px rgba(163, 177, 198, 0.42);
   --shell-elev-footer:
-    0 -10px 22px rgba(163, 177, 198, 0.58),
-    -6px -4px 16px rgba(255, 255, 255, 0.82),
-    6px 0 14px rgba(163, 177, 198, 0.50),
+    0 -10px 22px rgba(163, 177, 198, 0.60),
+    -8px -6px 16px rgba(255, 255, 255, 0.84),
+    8px 4px 16px rgba(163, 177, 198, 0.56),
     inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) {
   --shell-elev-header:
-    0 10px 24px rgba(8, 12, 20, 0.76),
-    -6px 0 14px rgba(55, 66, 85, 0.45),
-    6px 6px 16px rgba(8, 12, 20, 0.68),
+    0 10px 24px rgba(8, 12, 20, 0.74),
+    -8px -4px 16px rgba(55, 66, 85, 0.52),
+    8px 8px 18px rgba(8, 12, 20, 0.72),
     inset 0 -1px 0 rgba(255, 255, 255, 0.08);
   --shell-elev-main:
     -9px -9px 20px rgba(55, 66, 85, 0.56),
     9px 9px 20px rgba(8, 12, 20, 0.76),
-    0 8px 18px -4px rgba(4, 8, 16, 0.48);
+    0 10px 22px -6px rgba(4, 8, 16, 0.50);
   --shell-elev-footer:
-    0 -10px 24px rgba(8, 12, 20, 0.72),
-    -6px -4px 16px rgba(55, 66, 85, 0.50),
-    6px 0 14px rgba(8, 12, 20, 0.64),
+    0 -10px 24px rgba(8, 12, 20, 0.74),
+    -8px -6px 16px rgba(55, 66, 85, 0.54),
+    8px 4px 16px rgba(8, 12, 20, 0.68),
     inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
@@ -10891,6 +10887,12 @@ html:root body :is(
   [id$="-cards-track"]:not(#horoscope-cards-track)
 ) {
   overflow: visible !important;
+}
+
+html:root body #horoscope-page-container,
+html:root[data-card-style] body #horoscope-page-container {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
 }
 
 /* Header nổi cùng cao độ trực quan */
@@ -11003,6 +11005,16 @@ html:root.dark[data-card-style] body :is(
   #memories-main-card
 ):is(*, :hover, :focus-within) {
   box-shadow: var(--shell-elev-main) !important;
+  position: relative;
+  z-index: 30;
+}
+
+@media screen {
+  html:root body #pdf-page-container:is(*, :hover, :focus-within),
+  html:root[data-card-style] body #pdf-page-container:is(*, :hover, :focus-within),
+  html:root.dark[data-card-style] body #pdf-page-container:is(*, :hover, :focus-within) {
+    box-shadow: var(--shell-elev-main) !important;
+  }
 }
 
 /* ========================================================================= */

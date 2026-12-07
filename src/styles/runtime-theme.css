@@ -32,10 +32,40 @@
   ):not(#pdf-page-container) {
     background: var(--unified-surface-bg, var(--shell-surface-bg, var(--surface-primary-bg, var(--bg-main))));
     border-color: var(--unified-surface-border, var(--shell-surface-border, var(--surface-primary-border, var(--border-color))));
-    border-radius: var(--unified-surface-radius, var(--shell-surface-radius, var(--radius-primary-surface, 14px)));
     box-shadow: var(--unified-surface-shadow, var(--shell-surface-shadow, var(--surface-primary-shadow)));
     transition: var(--unified-surface-transition, var(--shell-surface-transition));
     color: var(--text-primary);
+  }
+
+  html[data-runtime-tokens="true"] :is(
+    .u420-unified-surface,
+    #mobile-menu-trigger-btn,
+    #mobile-floating-page-nav > div,
+    [data-shell-surface="main"],
+    .page-main-card,
+    [data-main-card="true"],
+    #home-main-card,
+    #about-intro-card-1,
+    #about-intro-card-2,
+    #contact-main-card,
+    #experience-main-card,
+    #letter-main-card
+  ):not(#pdf-page-container):not(#app-header):not(#app-footer):not([data-shell-surface="header"]):not([data-shell-surface="footer"]) {
+    border-radius: var(--unified-surface-radius, var(--shell-surface-radius, var(--radius-primary-surface, 14px)));
+  }
+
+  html[data-runtime-tokens="true"] :is(#app-header, [data-shell-surface="header"], .floating-surface--header) {
+    border-top-left-radius: var(--radius-header-tl, 0px);
+    border-top-right-radius: var(--radius-header-tr, 0px);
+    border-bottom-left-radius: var(--radius-header-bl, var(--radius-header, var(--radius-global, var(--radius-primary-surface, 14px))));
+    border-bottom-right-radius: var(--radius-header-br, var(--radius-header, var(--radius-global, var(--radius-primary-surface, 14px))));
+  }
+
+  html[data-runtime-tokens="true"] :is(#app-footer, [data-shell-surface="footer"], .floating-surface--footer) {
+    border-top-left-radius: var(--radius-footer-tl, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, 14px))));
+    border-top-right-radius: var(--radius-footer-tr, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, 14px))));
+    border-bottom-left-radius: var(--radius-footer-bl, 0px);
+    border-bottom-right-radius: var(--radius-footer-br, 0px);
   }
 
   html[data-runtime-tokens="true"][data-surface-kind="glass"] :is(

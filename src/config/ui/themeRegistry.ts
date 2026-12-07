@@ -547,7 +547,7 @@ export const ACTIVE_THEME_REGISTRY: Record<ActiveCardStyleMode, UnifiedThemeEntr
         outlineOffset: '-6px',
       }),
       demoVideoUrl:
-        'https://cdn.scena.ai/project/10223/50b7b30031d4b9124af4948a069cdf530ca8f0942767f6e6b713c350cb8bd6b2.mp4',
+        'https://cdn.scena.ai/project/10223/cc5a8e558d2380dc8bfb96fd26cd877e444d63b6a7036a8530abd823d6d6da63.mp4',
       gradientBars: [
         { label: 'B1', width: '88%', gradient: 'linear-gradient(90deg, #f59e0b, #fde68a)' },
         { label: 'B2', width: '72%', gradient: 'linear-gradient(90deg, #d97706, #fbbf24)' },
@@ -655,7 +655,7 @@ export const ACTIVE_THEME_REGISTRY: Record<ActiveCardStyleMode, UnifiedThemeEntr
         outlineOffset: '-6px',
       }),
       demoVideoUrl:
-        'https://cdn.scena.ai/project/10223/50b7b30031d4b9124af4948a069cdf530ca8f0942767f6e6b713c350cb8bd6b2.mp4',
+        'https://cdn.scena.ai/project/10223/cc5a8e558d2380dc8bfb96fd26cd877e444d63b6a7036a8530abd823d6d6da63.mp4',
       gradientBars: [
         { label: 'Cream Hide', width: '88%', gradient: 'linear-gradient(90deg, #D97706, #B45309)' },
         { label: 'Saddle Stitch', width: '72%', gradient: 'linear-gradient(90deg, #92400E, #D97706)' },
@@ -762,7 +762,7 @@ export const ACTIVE_THEME_REGISTRY: Record<ActiveCardStyleMode, UnifiedThemeEntr
         outlineOffset: '-6px',
       }),
       demoVideoUrl:
-        'https://cdn.scena.ai/project/10223/50b7b30031d4b9124af4948a069cdf530ca8f0942767f6e6b713c350cb8bd6b2.mp4',
+        'https://cdn.scena.ai/project/10223/cc5a8e558d2380dc8bfb96fd26cd877e444d63b6a7036a8530abd823d6d6da63.mp4',
       gradientBars: [
         { label: 'Grain', width: '92%', gradient: 'linear-gradient(90deg, #F5C478, #D97706)' },
         { label: 'Walnut', width: '78%', gradient: 'linear-gradient(90deg, #8B5A2B, #F5C478)' },
@@ -870,7 +870,7 @@ export const ACTIVE_THEME_REGISTRY: Record<ActiveCardStyleMode, UnifiedThemeEntr
         outlineOffset: '-6px',
       }),
       demoVideoUrl:
-        'https://cdn.scena.ai/project/10223/50b7b30031d4b9124af4948a069cdf530ca8f0942767f6e6b713c350cb8bd6b2.mp4',
+        'https://cdn.scena.ai/project/10223/cc5a8e558d2380dc8bfb96fd26cd877e444d63b6a7036a8530abd823d6d6da63.mp4',
       gradientBars: [
         { label: 'Maple Grain', width: '92%', gradient: 'linear-gradient(90deg, #B47236, #7C471C)' },
         { label: 'Warm Oak', width: '78%', gradient: 'linear-gradient(90deg, #D97706, #9A5B25)' },

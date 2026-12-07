@@ -446,7 +446,7 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                 <BentoCard
                   as="div"
                   id="contact-info-container"
-                  variant="main"
+                  variant="info"
                   cardType="nested"
                   elevation="elevated"
                   surface="glass"

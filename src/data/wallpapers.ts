@@ -1799,8 +1799,8 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     id: 'video-wp-aurora-stream',
     name: 'Cực quang Chuyển động Aurora Stream 4K',
     type: 'video',
-    value: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-    bg: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+    value: 'https://cdn.scena.ai/project/10223/93137f897eb5f97382f02d64e99ca0270133bea596646ca5f574e96e80aab770.mp4',
+    bg: 'https://cdn.scena.ai/project/10223/93137f897eb5f97382f02d64e99ca0270133bea596646ca5f574e96e80aab770.mp4',
     previewStyle: {
       backgroundImage: "url('https://images.unsplash.com/photo-1531306728370-e2ebd9d7bb99?auto=format&fit=crop&q=80&w=400')",
       backgroundSize: 'cover',
@@ -1813,8 +1813,8 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     id: 'video-wp-cosmic-flow',
     name: 'Dải Ngân hà Cosmic Flow Motion HD',
     type: 'video',
-    value: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
-    bg: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+    value: 'https://cdn.scena.ai/project/10223/f05fad8258c2979cd5d67217df4e4258a6f7da100249899f7bfd535a17e29cee.mp4',
+    bg: 'https://cdn.scena.ai/project/10223/f05fad8258c2979cd5d67217df4e4258a6f7da100249899f7bfd535a17e29cee.mp4',
     previewStyle: {
       backgroundImage: "url('https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&q=80&w=400')",
       backgroundSize: 'cover',

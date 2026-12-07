@@ -10,31 +10,54 @@ import { BlurUpImage } from '@/components/ui/BlurUpImage';
 import { AnimatedSceneWallpaper } from '@/components/backgrounds/AnimatedSceneWallpaper';
 import { isAnimatedSceneWallpaper } from '@/components/backgrounds/animatedSceneUtils';
 
+import {
+  enforceBgVideoAttributes,
+  ensureBgVideoPlaying,
+  normalizePlayableMp4Src,
+  restartBgVideoLoop,
+} from '@/utils/videoPlayback';
+
 const FALLBACK_GRADIENT =
   'linear-gradient(135deg, #0284c7 0%, #4f46e5 50%, #e11d48 100%)';
 
 const LazyWallpaperVideo: React.FC<{ src: string }> = React.memo(({ src }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const isInViewRef = useRef<boolean>(false);
   const [hasEnteredView, setHasEnteredView] = useState<boolean>(false);
   const [isInView, setIsInView] = useState<boolean>(false);
   const [hasError, setHasError] = useState<boolean>(false);
+  const playableSrc = normalizePlayableMp4Src(src);
 
   useEffect(() => {
     setHasError(false);
-  }, [src]);
+  }, [playableSrc]);
+
+  useEffect(() => {
+    isInViewRef.current = isInView;
+  }, [isInView]);
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
+      isInViewRef.current = true;
       setHasEnteredView(true);
       setIsInView(true);
       return;
     }
 
+    const rect = el.getBoundingClientRect();
+    const viewH = window.innerHeight || document.documentElement.clientHeight || 0;
+    if (rect.width > 0 && rect.height > 0 && rect.bottom >= -150 && rect.top <= viewH + 150) {
+      isInViewRef.current = true;
+      setHasEnteredView(true);
+      setIsInView(true);
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.some((entry) => entry.isIntersecting);
+        isInViewRef.current = visible;
         if (visible) {
           setHasEnteredView(true);
         }
@@ -42,11 +65,16 @@ const LazyWallpaperVideo: React.FC<{ src: string }> = React.memo(({ src }) => {
         const video = videoRef.current;
         if (!video) return;
         if (visible) {
-          if (video.paused && video.readyState >= 2) {
-            video.play().catch(() => {});
+          ensureBgVideoPlaying(video, { muted: true, autoplay: true, loop: true });
+        } else {
+          enforceBgVideoAttributes(video, { muted: true, autoplay: false, loop: true });
+          if (!video.paused) {
+            try {
+              video.pause();
+            } catch {
+              // Ignore pause exception
+            }
           }
-        } else if (!video.paused) {
-          video.pause();
         }
       },
       { rootMargin: '150px' }
@@ -55,6 +83,38 @@ const LazyWallpaperVideo: React.FC<{ src: string }> = React.memo(({ src }) => {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!hasEnteredView || hasError || typeof document === 'undefined') return;
+    const resume = () => {
+      const video = videoRef.current;
+      if (!video) return;
+      if (document.hidden || !isInViewRef.current) {
+        if (!video.paused) {
+          try {
+            video.pause();
+          } catch {
+            // Ignore pause exception
+          }
+        }
+        return;
+      }
+      ensureBgVideoPlaying(video, { muted: true, autoplay: true, loop: true });
+    };
+
+    document.addEventListener('visibilitychange', resume);
+    window.addEventListener('focus', resume);
+    window.addEventListener('pageshow', resume);
+    window.addEventListener('pointerdown', resume, { passive: true, once: true });
+    window.addEventListener('touchstart', resume, { passive: true, once: true });
+    return () => {
+      document.removeEventListener('visibilitychange', resume);
+      window.removeEventListener('focus', resume);
+      window.removeEventListener('pageshow', resume);
+      window.removeEventListener('pointerdown', resume);
+      window.removeEventListener('touchstart', resume);
+    };
+  }, [hasEnteredView, hasError]);
 
   if (hasError) {
     return (
@@ -77,8 +137,13 @@ const LazyWallpaperVideo: React.FC<{ src: string }> = React.memo(({ src }) => {
     >
       {hasEnteredView && (
         <video
-          ref={videoRef}
-          src={src}
+          ref={(el) => {
+            videoRef.current = el;
+            if (el) {
+              enforceBgVideoAttributes(el, { muted: true, autoplay: isInViewRef.current, loop: true });
+            }
+          }}
+          src={playableSrc}
           autoPlay={isInView}
           loop
           muted
@@ -86,32 +151,42 @@ const LazyWallpaperVideo: React.FC<{ src: string }> = React.memo(({ src }) => {
           controls={false}
           disablePictureInPicture
           controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-          preload="metadata"
+          preload="auto"
           aria-hidden="true"
           tabIndex={-1}
           onLoadedMetadata={(e) => {
             const v = e.currentTarget;
-            v.defaultMuted = true;
-            v.muted = true;
-            v.loop = true;
-            v.controls = false;
-            v.disablePictureInPicture = true;
-            (v as HTMLVideoElement & { disableRemotePlayback?: boolean }).disableRemotePlayback = true;
-          }}
-          onCanPlay={(e) => {
-            const v = e.currentTarget;
-            v.defaultMuted = true;
-            v.muted = true;
-            v.loop = true;
-            if (isInView && v.paused) {
-              v.play().catch(() => {});
+            if (isInViewRef.current) {
+              ensureBgVideoPlaying(v, { muted: true, autoplay: true, loop: true });
+            } else {
+              enforceBgVideoAttributes(v, { muted: true, autoplay: false, loop: true });
             }
           }}
-          onEnded={(e) => {
-            if (!isInView) return;
+          onLoadedData={(e) => {
+            if (!isInViewRef.current) return;
+            ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
+          }}
+          onCanPlay={(e) => {
+            if (!isInViewRef.current) return;
+            ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
+          }}
+          onPlaying={(e) => {
+            enforceBgVideoAttributes(e.currentTarget, {
+              muted: true,
+              autoplay: isInViewRef.current,
+              loop: true,
+            });
+          }}
+          onPause={(e) => {
+            if (!isInViewRef.current) return;
+            if (typeof document !== 'undefined' && document.hidden) return;
             const v = e.currentTarget;
-            v.currentTime = 0;
-            v.play().catch(() => {});
+            if (v.seeking) return;
+            ensureBgVideoPlaying(v, { muted: true, autoplay: true, loop: true });
+          }}
+          onEnded={(e) => {
+            if (!isInViewRef.current) return;
+            restartBgVideoLoop(e.currentTarget, { muted: true, autoplay: true, loop: true });
           }}
           onError={() => setHasError(true)}
           style={{

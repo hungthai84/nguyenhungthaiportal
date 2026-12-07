@@ -313,7 +313,7 @@ export const EducationView: React.FC<EducationViewProps> = ({ currentTheme }) =>
       data-element-type="container"
       data-element-page="education"
       data-element-parent="global-content-viewport"
-      className="main-card relative w-full max-w-full min-w-0 h-full mx-0 flex-1 flex flex-row items-stretch justify-start p-0 gap-[15px] overflow-hidden no-scrollbar font-play select-none text-left rounded-none box-border"
+      className="main-card relative w-full max-w-full min-w-0 h-full mx-0 flex-1 flex flex-row items-stretch justify-start p-0 gap-[15px] overflow-visible no-scrollbar font-play select-none text-left rounded-none box-border"
     >
       {/* ========================================================================= */}
       {/* CARD HỌC VẤN: CHỨA TOÀN BỘ NỘI DUNG TRANG, FORMAT NHƯ CARD GIỚI THIỆU 1   */}
@@ -324,7 +324,7 @@ export const EducationView: React.FC<EducationViewProps> = ({ currentTheme }) =>
         data-element-type="container"
         data-element-page="education"
         data-element-parent="education-page-container"
-        className="page-cards-track min-w-0 max-w-full"
+        className="page-cards-track min-w-0 max-w-full overflow-visible"
       >
       <div
         id="education-main-card"
@@ -343,9 +343,23 @@ export const EducationView: React.FC<EducationViewProps> = ({ currentTheme }) =>
         data-element-page="education"
         data-element-parent="education-cards-track"
         className={cn(
-          'page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start gap-0 rounded-[var(--radius-main,14px)] overflow-hidden font-play text-left box-border',
+          'page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start gap-0 rounded-[var(--radius-global,var(--radius-main,14px))] overflow-hidden font-play text-left box-border',
           isBookshelfMode ? 'pt-[10px] px-[12px] pb-[15px]' : 'p-[15px]'
         )}
+        style={{
+          background: 'var(--surface-primary-bg, var(--glass-background, var(--bg-main, var(--bg-card))))',
+          border: 'var(--card-border-width, var(--glass-border-width, 0.555px)) solid var(--surface-primary-border, var(--glass-border, var(--border-color)))',
+          boxShadow: 'var(--shell-elev-main, var(--layer-l1-shadow, var(--elevation-primary-surface, var(--shell-surface-shadow, var(--glass-shadow)))))',
+          backdropFilter: 'var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%))))',
+          WebkitBackdropFilter: 'var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%))))',
+          borderRadius: 'var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))',
+          transition: 'var(--surface-primary-transition, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease)',
+          paddingTop: isBookshelfMode ? '10px' : '15px',
+          paddingLeft: isBookshelfMode ? '12px' : '15px',
+          paddingRight: isBookshelfMode ? '12px' : '15px',
+          paddingBottom: '15px',
+          gap: '0px',
+        }}
       >
       <div
         id="education-main-scroll-viewport"

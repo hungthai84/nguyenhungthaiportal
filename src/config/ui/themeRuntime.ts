@@ -489,8 +489,7 @@ export function applyGlobalCornerRadiusCssVariables(
   const px = `${concentric.main}px`;
   const subPx = `${concentric.subcard}px`;
   const miniPx = `${concentric.mini}px`;
-  const list: DomElementLike[] = pair.body ? [pair.root, pair.body] : [pair.root];
-
+  const root = pair.root;
   const {
     headerTopLeft,
     headerTopRight,
@@ -503,42 +502,39 @@ export function applyGlobalCornerRadiusCssVariables(
     footerBottomRight,
     footerRadius,
   } = getLockedShellCornerRadiusCss(px);
-
-  for (const el of list) {
-    el.setAttribute('data-shell-corners-locked', 'true');
-    el.style.setProperty('--radius-global', px, 'important');
-    el.style.setProperty('--radius-main', px, 'important');
-    el.style.setProperty('--radius-card', px, 'important');
-    el.style.setProperty('--card-radius', px, 'important');
-    el.style.setProperty('--radius-subcard', subPx, 'important');
-    el.style.setProperty('--subcard-radius', subPx, 'important');
-    el.style.setProperty('--radius-mini-card', miniPx, 'important');
-    el.style.setProperty('--mini-card-radius', miniPx, 'important');
-    el.style.setProperty('--radius-banner', px, 'important');
-    el.style.setProperty('--radius-media', px, 'important');
-    el.style.setProperty('--radius-video', px, 'important');
-    el.style.setProperty('--radius-image', px, 'important');
-    el.style.setProperty('--radius-modal', px, 'important');
-    el.style.setProperty('--radius-popup', px, 'important');
-    el.style.setProperty('--radius-widget', px, 'important');
-    el.style.setProperty('--radius-input', subPx, 'important');
-    el.style.setProperty('--radius-primary-surface', px, 'important');
-    el.style.setProperty('--surface-radius-main', px, 'important');
-    el.style.setProperty('--surface-radius-header', px, 'important');
-    el.style.setProperty('--radius-header', px, 'important');
-    el.style.setProperty('--radius-header-shape', headerRadius, 'important');
-    el.style.setProperty('--radius-header-tl', headerTopLeft, 'important');
-    el.style.setProperty('--radius-header-tr', headerTopRight, 'important');
-    el.style.setProperty('--radius-header-bl', headerBottomLeft, 'important');
-    el.style.setProperty('--radius-header-br', headerBottomRight, 'important');
-    el.style.setProperty('--surface-radius-footer', px, 'important');
-    el.style.setProperty('--radius-footer', px, 'important');
-    el.style.setProperty('--radius-footer-shape', footerRadius, 'important');
-    el.style.setProperty('--radius-footer-tl', footerTopLeft, 'important');
-    el.style.setProperty('--radius-footer-tr', footerTopRight, 'important');
-    el.style.setProperty('--radius-footer-bl', footerBottomLeft, 'important');
-    el.style.setProperty('--radius-footer-br', footerBottomRight, 'important');
-  }
+  root.setAttribute('data-shell-corners-locked', 'true');
+  root.style.setProperty('--radius-global', px);
+  root.style.setProperty('--radius-main', px);
+  root.style.setProperty('--radius-card', px);
+  root.style.setProperty('--card-radius', px);
+  root.style.setProperty('--radius-subcard', subPx);
+  root.style.setProperty('--subcard-radius', subPx);
+  root.style.setProperty('--radius-mini-card', miniPx);
+  root.style.setProperty('--mini-card-radius', miniPx);
+  root.style.setProperty('--radius-banner', px);
+  root.style.setProperty('--radius-media', px);
+  root.style.setProperty('--radius-video', px);
+  root.style.setProperty('--radius-image', px);
+  root.style.setProperty('--radius-modal', px);
+  root.style.setProperty('--radius-popup', px);
+  root.style.setProperty('--radius-widget', px);
+  root.style.setProperty('--radius-input', subPx);
+  root.style.setProperty('--radius-primary-surface', px);
+  root.style.setProperty('--surface-radius-main', px);
+  root.style.setProperty('--surface-radius-header', px);
+  root.style.setProperty('--radius-header', px);
+  root.style.setProperty('--radius-header-shape', headerRadius);
+  root.style.setProperty('--radius-header-tl', headerTopLeft);
+  root.style.setProperty('--radius-header-tr', headerTopRight);
+  root.style.setProperty('--radius-header-bl', headerBottomLeft);
+  root.style.setProperty('--radius-header-br', headerBottomRight);
+  root.style.setProperty('--surface-radius-footer', px);
+  root.style.setProperty('--radius-footer', px);
+  root.style.setProperty('--radius-footer-shape', footerRadius);
+  root.style.setProperty('--radius-footer-tl', footerTopLeft);
+  root.style.setProperty('--radius-footer-tr', footerTopRight);
+  root.style.setProperty('--radius-footer-bl', footerBottomLeft);
+  root.style.setProperty('--radius-footer-br', footerBottomRight);
 }
 
 export function applyCustomSurfaceColorVariables(

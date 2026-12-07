@@ -36,6 +36,11 @@ import {
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/hooks/useTheme';
 import { BentoCard } from '@/components/ui/BentoCard';
+import {
+  enforceBgVideoAttributes,
+  ensureBgVideoPlaying,
+  restartBgVideoLoop,
+} from '@/utils/videoPlayback';
 
 // ============================================================================
 // 1. DỮ LIỆU GỐC (GIỮ NGUYÊN 100% DATA CỦA CHUYÊN GIA NGUYỄN HÙNG THÁI)
@@ -120,6 +125,52 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
   const [isPlayingIntro, setIsPlayingIntro] = useState(false);
   const [isVideo2Ready, setIsVideo2Ready] = useState(false);
   const [isAudioOn, setIsAudioOn] = useState(false);
+  const isPlayingIntroRef = useRef(false);
+  const isAudioOnRef = useRef(false);
+  const activeHeroMediaRef = useRef<'video' | 'map'>('video');
+  isPlayingIntroRef.current = isPlayingIntro;
+  isAudioOnRef.current = isAudioOn;
+  activeHeroMediaRef.current = activeHeroMedia;
+
+  useEffect(() => {
+    if (activeHeroMedia !== 'video' || typeof document === 'undefined') return;
+    const resumeActiveVideo = () => {
+      if (document.hidden || activeHeroMediaRef.current !== 'video') return;
+      if (isPlayingIntroRef.current) {
+        const v2 = video2Ref.current;
+        if (v2 && v2.paused) {
+          ensureBgVideoPlaying(v2, {
+            muted: !isAudioOnRef.current,
+            autoplay: true,
+            loop: true,
+            onMutedFallback: () => setIsAudioOn(false),
+          });
+        }
+      } else {
+        const v1 = video1Ref.current;
+        if (v1 && v1.paused) {
+          ensureBgVideoPlaying(v1, {
+            muted: !isAudioOnRef.current,
+            autoplay: true,
+            loop: true,
+            onMutedFallback: () => setIsAudioOn(false),
+          });
+        }
+      }
+    };
+    document.addEventListener('visibilitychange', resumeActiveVideo);
+    window.addEventListener('focus', resumeActiveVideo);
+    window.addEventListener('pageshow', resumeActiveVideo);
+    window.addEventListener('pointerdown', resumeActiveVideo, { passive: true, once: true });
+    window.addEventListener('touchstart', resumeActiveVideo, { passive: true, once: true });
+    return () => {
+      document.removeEventListener('visibilitychange', resumeActiveVideo);
+      window.removeEventListener('focus', resumeActiveVideo);
+      window.removeEventListener('pageshow', resumeActiveVideo);
+      window.removeEventListener('pointerdown', resumeActiveVideo);
+      window.removeEventListener('touchstart', resumeActiveVideo);
+    };
+  }, [activeHeroMedia]);
 
   // Box Tabs trong Card Thông tin chi tiết ('personal' | 'contact')
   const [detailInfoTab, setDetailInfoTab] = useState<'personal' | 'contact'>('personal');
@@ -159,20 +210,26 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
 
   // Điều khiển Video 1 (nền mặc định) & Video 2 (giới thiệu có tiếng)
   const handlePlayIntro = useCallback(() => {
+    isPlayingIntroRef.current = true;
+    isAudioOnRef.current = true;
     setIsPlayingIntro(true);
     setIsAudioOn(true);
     setIsVideo2Ready(false);
 
     const v2 = video2Ref.current;
     if (v2) {
-      v2.muted = false;
-      v2.volume = 1;
-      v2.currentTime = 0;
+      enforceBgVideoAttributes(v2, { muted: false, autoplay: true, loop: true });
+      try {
+        v2.currentTime = 0;
+      } catch {
+        // Ignore seek before metadata
+      }
       const p = v2.play();
       if (p && typeof p.catch === 'function') {
         p.catch(() => {
-          v2.muted = true;
+          isAudioOnRef.current = false;
           setIsAudioOn(false);
+          enforceBgVideoAttributes(v2, { muted: true, autoplay: true, loop: true });
           v2.play().catch(() => {});
           showToast('Trình duyệt tạm chặn âm thanh tự động — bấm biểu tượng loa để bật tiếng.');
         });
@@ -182,6 +239,8 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
   }, [showToast]);
 
   const handleCancelIntro = useCallback(() => {
+    isPlayingIntroRef.current = false;
+    isAudioOnRef.current = false;
     setIsPlayingIntro(false);
     setIsVideo2Ready(false);
     setIsAudioOn(false);
@@ -189,32 +248,36 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
     const v2 = video2Ref.current;
     if (v2) {
       v2.pause();
-      v2.muted = true;
-      v2.currentTime = 0;
+      enforceBgVideoAttributes(v2, { muted: true, autoplay: false, loop: true });
+      try {
+        v2.currentTime = 0;
+      } catch {
+        // Ignore seek error
+      }
     }
 
     const v1 = video1Ref.current;
     if (v1) {
-      v1.muted = true;
-      v1.play().catch(() => {});
+      ensureBgVideoPlaying(v1, { muted: true, autoplay: true, loop: true });
     }
     showToast('Đã hủy video — quay về Video 1 mặc định (tắt âm thanh)', 'info');
   }, [showToast]);
 
   const toggleVideoMute = useCallback(() => {
     const nextAudio = !isAudioOn;
+    isAudioOnRef.current = nextAudio;
     setIsAudioOn(nextAudio);
 
     if (isPlayingIntro) {
       const v2 = video2Ref.current;
       if (v2) {
-        v2.muted = !nextAudio;
+        enforceBgVideoAttributes(v2, { muted: !nextAudio, autoplay: true, loop: true });
         if (v2.paused) v2.play().catch(() => {});
       }
     } else {
       const v1 = video1Ref.current;
       if (v1) {
-        v1.muted = !nextAudio;
+        enforceBgVideoAttributes(v1, { muted: !nextAudio, autoplay: true, loop: true });
         if (v1.paused) v1.play().catch(() => {});
       }
     }
@@ -668,7 +731,16 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
 
                         {/* VIDEO 1 — Hình nền mặc định (tự động phát, tắt âm thanh, phát vòng lặp) */}
                         <video
-                          ref={video1Ref}
+                          ref={(el) => {
+                            video1Ref.current = el;
+                            if (el) {
+                              enforceBgVideoAttributes(el, {
+                                muted: !(!isPlayingIntroRef.current && isAudioOnRef.current),
+                                autoplay: !isPlayingIntroRef.current,
+                                loop: true,
+                              });
+                            }
+                          }}
                           src={ABOUT_VIDEO_1_STREAM_URL}
                           poster={ABOUT_VIDEO_1_POSTER_URL}
                           autoPlay
@@ -678,10 +750,62 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                           preload="auto"
                           controls={false}
                           disablePictureInPicture
+                          controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                          aria-hidden="true"
+                          tabIndex={-1}
                           onLoadedMetadata={(e) => {
-                            if (!isPlayingIntro && e.currentTarget.paused) {
-                              e.currentTarget.play().catch(() => {});
-                            }
+                            if (isPlayingIntroRef.current) return;
+                            ensureBgVideoPlaying(e.currentTarget, {
+                              muted: !isAudioOnRef.current,
+                              autoplay: true,
+                              loop: true,
+                              onMutedFallback: () => setIsAudioOn(false),
+                            });
+                          }}
+                          onLoadedData={(e) => {
+                            if (isPlayingIntroRef.current) return;
+                            ensureBgVideoPlaying(e.currentTarget, {
+                              muted: !isAudioOnRef.current,
+                              autoplay: true,
+                              loop: true,
+                              onMutedFallback: () => setIsAudioOn(false),
+                            });
+                          }}
+                          onCanPlay={(e) => {
+                            if (isPlayingIntroRef.current) return;
+                            ensureBgVideoPlaying(e.currentTarget, {
+                              muted: !isAudioOnRef.current,
+                              autoplay: true,
+                              loop: true,
+                              onMutedFallback: () => setIsAudioOn(false),
+                            });
+                          }}
+                          onPlaying={(e) => {
+                            enforceBgVideoAttributes(e.currentTarget, {
+                              muted: !(!isPlayingIntroRef.current && isAudioOnRef.current),
+                              autoplay: !isPlayingIntroRef.current,
+                              loop: true,
+                            });
+                          }}
+                          onPause={(e) => {
+                            if (isPlayingIntroRef.current || activeHeroMediaRef.current !== 'video') return;
+                            if (typeof document !== 'undefined' && document.hidden) return;
+                            if (e.currentTarget.seeking) return;
+                            ensureBgVideoPlaying(e.currentTarget, {
+                              muted: !isAudioOnRef.current,
+                              autoplay: true,
+                              loop: true,
+                              onMutedFallback: () => setIsAudioOn(false),
+                            });
+                          }}
+                          onEnded={(e) => {
+                            if (isPlayingIntroRef.current) return;
+                            restartBgVideoLoop(e.currentTarget, {
+                              muted: !isAudioOnRef.current,
+                              autoplay: true,
+                              loop: true,
+                              onMutedFallback: () => setIsAudioOn(false),
+                            });
                           }}
                           className={`absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none ${
                             isPlayingIntro && isVideo2Ready ? 'opacity-0 z-[1]' : 'opacity-100 z-[1]'
@@ -690,21 +814,87 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
 
                         {/* VIDEO 2 — Video giới thiệu khi bấm Phát Video */}
                         <video
-                          ref={video2Ref}
+                          ref={(el) => {
+                            video2Ref.current = el;
+                            if (el) {
+                              enforceBgVideoAttributes(el, {
+                                muted: !(isPlayingIntroRef.current && isAudioOnRef.current),
+                                autoplay: isPlayingIntroRef.current,
+                                loop: true,
+                              });
+                            }
+                          }}
                           src={ABOUT_VIDEO_2_STREAM_URL}
                           loop
                           muted={!(isPlayingIntro && isAudioOn)}
                           playsInline
-                          preload="metadata"
+                          preload="auto"
                           controls={false}
                           disablePictureInPicture
-                          onPlaying={() => {
-                            if (isPlayingIntro) {
+                          controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                          aria-hidden="true"
+                          tabIndex={-1}
+                          onLoadedMetadata={(e) => {
+                            if (!isPlayingIntroRef.current) return;
+                            ensureBgVideoPlaying(e.currentTarget, {
+                              muted: !isAudioOnRef.current,
+                              autoplay: true,
+                              loop: true,
+                              onMutedFallback: () => setIsAudioOn(false),
+                            });
+                          }}
+                          onLoadedData={(e) => {
+                            if (!isPlayingIntroRef.current) return;
+                            ensureBgVideoPlaying(e.currentTarget, {
+                              muted: !isAudioOnRef.current,
+                              autoplay: true,
+                              loop: true,
+                              onMutedFallback: () => setIsAudioOn(false),
+                            });
+                          }}
+                          onCanPlay={(e) => {
+                            if (!isPlayingIntroRef.current) return;
+                            ensureBgVideoPlaying(e.currentTarget, {
+                              muted: !isAudioOnRef.current,
+                              autoplay: true,
+                              loop: true,
+                              onMutedFallback: () => setIsAudioOn(false),
+                            });
+                          }}
+                          onPlaying={(e) => {
+                            if (isPlayingIntroRef.current) {
+                              enforceBgVideoAttributes(e.currentTarget, {
+                                muted: !isAudioOnRef.current,
+                                autoplay: true,
+                                loop: true,
+                              });
                               setIsVideo2Ready(true);
                               if (video1Ref.current && !video1Ref.current.paused) {
                                 video1Ref.current.pause();
                               }
+                            } else {
+                              e.currentTarget.pause();
                             }
+                          }}
+                          onPause={(e) => {
+                            if (!isPlayingIntroRef.current || activeHeroMediaRef.current !== 'video') return;
+                            if (typeof document !== 'undefined' && document.hidden) return;
+                            if (e.currentTarget.seeking) return;
+                            ensureBgVideoPlaying(e.currentTarget, {
+                              muted: !isAudioOnRef.current,
+                              autoplay: true,
+                              loop: true,
+                              onMutedFallback: () => setIsAudioOn(false),
+                            });
+                          }}
+                          onEnded={(e) => {
+                            if (!isPlayingIntroRef.current) return;
+                            restartBgVideoLoop(e.currentTarget, {
+                              muted: !isAudioOnRef.current,
+                              autoplay: true,
+                              loop: true,
+                              onMutedFallback: () => setIsAudioOn(false),
+                            });
                           }}
                           className={`absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none ${
                             isPlayingIntro && isVideo2Ready ? 'opacity-100 z-[2]' : 'opacity-0 z-[0]'
@@ -1934,12 +2124,65 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
                     <div className="relative aspect-video rounded-xl overflow-hidden bg-black border border-white/15">
                       <video
+                        ref={(el) =>
+                          enforceBgVideoAttributes(el, { muted: true, autoplay: true, loop: true })
+                        }
                         src={ABOUT_VIDEO_2_STREAM_URL}
                         autoPlay
                         loop
                         muted
                         playsInline
-                        className="w-full h-full object-cover object-[50%_20%]"
+                        preload="auto"
+                        controls={false}
+                        disablePictureInPicture
+                        controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                        aria-hidden="true"
+                        tabIndex={-1}
+                        onLoadedMetadata={(e) =>
+                          ensureBgVideoPlaying(e.currentTarget, {
+                            muted: true,
+                            autoplay: true,
+                            loop: true,
+                          })
+                        }
+                        onLoadedData={(e) =>
+                          ensureBgVideoPlaying(e.currentTarget, {
+                            muted: true,
+                            autoplay: true,
+                            loop: true,
+                          })
+                        }
+                        onCanPlay={(e) =>
+                          ensureBgVideoPlaying(e.currentTarget, {
+                            muted: true,
+                            autoplay: true,
+                            loop: true,
+                          })
+                        }
+                        onPlaying={(e) =>
+                          enforceBgVideoAttributes(e.currentTarget, {
+                            muted: true,
+                            autoplay: true,
+                            loop: true,
+                          })
+                        }
+                        onPause={(e) => {
+                          if (typeof document !== 'undefined' && document.hidden) return;
+                          if (e.currentTarget.seeking) return;
+                          ensureBgVideoPlaying(e.currentTarget, {
+                            muted: true,
+                            autoplay: true,
+                            loop: true,
+                          });
+                        }}
+                        onEnded={(e) =>
+                          restartBgVideoLoop(e.currentTarget, {
+                            muted: true,
+                            autoplay: true,
+                            loop: true,
+                          })
+                        }
+                        className="w-full h-full object-cover object-[50%_20%] pointer-events-none select-none"
                       />
                     </div>
                     <div

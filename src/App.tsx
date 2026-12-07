@@ -19,6 +19,12 @@ import {
 } from './config/typographyScale';
 import { SoundEngine } from './components/ui/SoundEngine';
 import { isAnimatedSceneWallpaper } from './components/backgrounds/animatedSceneUtils';
+import {
+  enforceBgVideoAttributes,
+  ensureBgVideoPlaying,
+  normalizePlayableMp4Src,
+  restartBgVideoLoop,
+} from './utils/videoPlayback';
 
 const AnimatedSceneWallpaper = React.lazy(() =>
   import('./components/backgrounds/AnimatedSceneWallpaper').then((m) => ({
@@ -190,10 +196,18 @@ export default function App() {
   const mainViewportRef = useRef<HTMLElement | null>(null);
   const [loadedWallpaperUrl, setLoadedWallpaperUrl] = useState<string>('');
   const wallpaperImgRef = useRef<HTMLImageElement | null>(null);
+  const wallpaperVideoRef = useRef<HTMLVideoElement | null>(null);
+  const [wallpaperVideoError, setWallpaperVideoError] = useState<boolean>(false);
   const activeImageUrl =
     activeWallpaper?.type === 'image' && activeWallpaper?.id !== 'none'
       ? getCleanImageUrl(activeWallpaper.value || activeWallpaper.bg || '')
       : '';
+  const activeWallpaperVideoSrc =
+    activeWallpaper?.type === 'video'
+      ? normalizePlayableMp4Src(activeWallpaper.value || activeWallpaper.bg || '')
+      : '';
+  const isYoutubeWallpaperVideo =
+    activeWallpaperVideoSrc.includes('youtube.com') || activeWallpaperVideoSrc.includes('youtu.be');
 
   useEffect(() => {
     if (!activeImageUrl) {
@@ -204,6 +218,48 @@ export default function App() {
       setLoadedWallpaperUrl(activeImageUrl);
     }
   }, [activeImageUrl]);
+
+  useEffect(() => {
+    setWallpaperVideoError(false);
+  }, [activeWallpaper?.id, activeWallpaperVideoSrc]);
+
+  const attachWallpaperVideoRef = useCallback((el: HTMLVideoElement | null) => {
+    wallpaperVideoRef.current = el;
+    if (!el) return;
+    enforceBgVideoAttributes(el, { muted: true, autoplay: true, loop: true });
+    if (el.readyState >= 2) {
+      ensureBgVideoPlaying(el, { muted: true, autoplay: true, loop: true });
+    }
+  }, []);
+
+  useEffect(() => {
+    if (activeWallpaper?.type !== 'video' || isYoutubeWallpaperVideo || wallpaperVideoError) return;
+
+    const resumeWallpaperVideo = () => {
+      const video = wallpaperVideoRef.current;
+      if (!video) return;
+      if (typeof document !== 'undefined' && document.hidden) {
+        if (!video.paused) video.pause();
+        return;
+      }
+      ensureBgVideoPlaying(video, { muted: true, autoplay: true, loop: true });
+    };
+
+    resumeWallpaperVideo();
+    document.addEventListener('visibilitychange', resumeWallpaperVideo);
+    window.addEventListener('focus', resumeWallpaperVideo);
+    window.addEventListener('pageshow', resumeWallpaperVideo);
+    window.addEventListener('pointerdown', resumeWallpaperVideo, { passive: true });
+    window.addEventListener('touchstart', resumeWallpaperVideo, { passive: true });
+
+    return () => {
+      document.removeEventListener('visibilitychange', resumeWallpaperVideo);
+      window.removeEventListener('focus', resumeWallpaperVideo);
+      window.removeEventListener('pageshow', resumeWallpaperVideo);
+      window.removeEventListener('pointerdown', resumeWallpaperVideo);
+      window.removeEventListener('touchstart', resumeWallpaperVideo);
+    };
+  }, [activeWallpaper?.type, activeWallpaperVideoSrc, isYoutubeWallpaperVideo, wallpaperVideoError]);
 
   useGlobalHorizontalScroll();
   useDesktopMomentumScroll();
@@ -995,38 +1051,61 @@ export default function App() {
             style={WALLPAPER_CONTENT_STYLE}
           >
             {activeWallpaper.type === 'video' ? (
-              (activeWallpaper.value || activeWallpaper.bg || '').includes('youtube.com') ||
-              (activeWallpaper.value || activeWallpaper.bg || '').includes('youtu.be') ? (
+              isYoutubeWallpaperVideo ? (
                 <div
                   className="w-full h-full relative overflow-hidden flex items-center justify-center bg-cover bg-center"
                   style={activeWallpaper.previewStyle || EMPTY_STYLE}
                 >
                   <iframe
-                    key={activeWallpaper.id + '-' + (activeWallpaper.value || activeWallpaper.bg)}
-                    src={activeWallpaper.value || activeWallpaper.bg}
+                    key={activeWallpaper.id + '-' + activeWallpaperVideoSrc}
+                    src={activeWallpaperVideoSrc}
                     title={activeWallpaper.name}
                     className="w-[120vw] h-[120vh] min-w-[120vw] min-h-[120vh] border-0 pointer-events-none scale-125"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                   />
                 </div>
+              ) : wallpaperVideoError ? (
+                <div
+                  key={activeWallpaper.id + '-fallback'}
+                  className="w-full h-full bg-cover bg-center transition-opacity duration-500"
+                  style={activeWallpaper.previewStyle || EMPTY_STYLE}
+                />
               ) : (
                 <video
-                  key={activeWallpaper.id + '-' + (activeWallpaper.value || activeWallpaper.bg)}
-                  src={activeWallpaper.value || activeWallpaper.bg}
+                  ref={attachWallpaperVideoRef}
+                  key={activeWallpaper.id + '-' + activeWallpaperVideoSrc}
+                  src={activeWallpaperVideoSrc}
                   autoPlay
                   loop
                   muted
                   playsInline
-                  preload="metadata"
+                  preload="auto"
                   controls={false}
                   disablePictureInPicture
-                  controlsList="nodownload nofullscreen noremoteplayback"
-                  onEnded={(e) => {
-                    const v = e.currentTarget;
-                    v.currentTime = 0;
-                    v.play().catch(() => {});
+                  controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                  onLoadedMetadata={(e) => {
+                    ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
                   }}
+                  onLoadedData={(e) => {
+                    ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
+                  }}
+                  onCanPlay={(e) => {
+                    ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
+                  }}
+                  onPlaying={(e) => {
+                    enforceBgVideoAttributes(e.currentTarget, { muted: true, autoplay: true, loop: true });
+                  }}
+                  onEnded={(e) => {
+                    restartBgVideoLoop(e.currentTarget, { muted: true, autoplay: true, loop: true });
+                  }}
+                  onPause={(e) => {
+                    if (typeof document !== 'undefined' && document.hidden) return;
+                    const v = e.currentTarget;
+                    if (v.seeking) return;
+                    ensureBgVideoPlaying(v, { muted: true, autoplay: true, loop: true });
+                  }}
+                  onError={() => setWallpaperVideoError(true)}
                   style={WALLPAPER_VIDEO_STYLE}
                   className="w-full h-full min-w-full min-h-full object-cover banner-video-sharp"
                 />
@@ -1189,7 +1268,7 @@ export default function App() {
           currentTabIndex === 16
             ? 'max-w-full overflow-visible py-4'
             : currentTabIndex === 10
-              ? 'max-w-full overflow-hidden'
+              ? 'max-w-full overflow-x-clip overflow-y-visible'
               : 'max-w-full overflow-visible'
         } mx-auto my-0 min-h-0 rounded-none px-0 flex flex-col justify-between shadow-none relative z-10 text-left bg-transparent [&>div]:w-full [&>div]:h-full [&>div]:max-w-full [&>div]:flex-1 [&>section]:w-full [&>section]:h-full [&>section]:max-w-full [&>section]:flex-1`}
       >

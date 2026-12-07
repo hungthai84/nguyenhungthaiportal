@@ -48,13 +48,9 @@ html body :is(
 
 html body :is(
   .u420-unified-surface,
-  #app-header,
-  #app-footer,
   #mobile-menu-trigger-btn,
   #mobile-floating-page-nav > div,
-  [data-shell-surface="header"],
   [data-shell-surface="main"],
-  [data-shell-surface="footer"],
   .page-main-card,
   [data-main-card="true"],
   #home-main-card,
@@ -66,7 +62,7 @@ html body :is(
   #experience-main-card,
   #contact-main-card,
   [id^="letter-card-"]
-):not(#pdf-page-container) {
+):not(#pdf-page-container):not(#app-header):not(#app-footer):not([data-shell-surface="header"]):not([data-shell-surface="footer"]) {
   border-radius: var(--unified-surface-radius, var(--radius-primary-surface, var(--radius-main, 14px))) !important;
 }
 

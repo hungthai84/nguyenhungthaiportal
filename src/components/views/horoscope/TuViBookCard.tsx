@@ -11,6 +11,11 @@ import React, {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { stopActiveSpeech } from '@/utils/speechVoice';
+import {
+  enforceBgVideoAttributes,
+  ensureBgVideoPlaying,
+  restartBgVideoLoop,
+} from '@/utils/videoPlayback';
 
 const BOOK_OPEN_SOUND_URL =
   'https://cdn.scena.ai/project/9626/b40b848d5a2ad108760073e8c64bd80f963850ab7e79c19af228c82a83f6419d.mp3';
@@ -1404,16 +1409,12 @@ export default function TuViBookCard({
     setIsMp3Playing(false);
   }, [clearPendingTimers]);
 
-  // Khi click bìa sách: xoay vòng tròn 360° trước rồi mới mở sách
+  // Khi click bìa sách: mở sách trực tiếp lập tức không qua bước trung gian
   const handleRequestOpenBook = useCallback(() => {
-    if (spinOpenTimerRef.current !== null || isBookOpenRef.current) return;
+    if (isBookOpenRef.current) return;
     unlockBookAudio();
-    setIsSpinningToOpen(true);
-    spinOpenTimerRef.current = window.setTimeout(() => {
-      spinOpenTimerRef.current = null;
-      setIsSpinningToOpen(false);
-      pageFlipRef.current?.openBook();
-    }, 900);
+    setIsSpinningToOpen(false);
+    pageFlipRef.current?.openBook();
   }, [unlockBookAudio]);
 
   // Báo bung rộng thẻ khi mở sách; sau khi mở sách khoảng 5 giây mới phát tiếng
@@ -1626,13 +1627,39 @@ export default function TuViBookCard({
             </svg>
             <div className="thien-co-video-circle" style={{ width: 232, height: 232 }}>
               <video
+                ref={(el) => enforceBgVideoAttributes(el, { muted: true, autoplay: true, loop: true })}
                 className="thien-co-video"
                 src={THIEN_CO_VIDEO_URL}
                 autoPlay
                 loop
                 muted
                 playsInline
+                controls={false}
+                disablePictureInPicture
+                controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
                 preload="auto"
+                aria-hidden="true"
+                tabIndex={-1}
+                onLoadedMetadata={(e) =>
+                  ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true })
+                }
+                onLoadedData={(e) =>
+                  ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true })
+                }
+                onCanPlay={(e) =>
+                  ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true })
+                }
+                onPlaying={(e) =>
+                  enforceBgVideoAttributes(e.currentTarget, { muted: true, autoplay: true, loop: true })
+                }
+                onPause={(e) => {
+                  if (typeof document !== 'undefined' && document.hidden) return;
+                  if (e.currentTarget.seeking) return;
+                  ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
+                }}
+                onEnded={(e) =>
+                  restartBgVideoLoop(e.currentTarget, { muted: true, autoplay: true, loop: true })
+                }
               />
               <div className="thien-co-video-overlay" />
             </div>
@@ -1701,13 +1728,39 @@ export default function TuViBookCard({
             </svg>
             <div className="thien-co-video-circle" style={{ width: 114, height: 114 }}>
               <video
+                ref={(el) => enforceBgVideoAttributes(el, { muted: true, autoplay: true, loop: true })}
                 className="thien-co-video"
                 src={THIEN_CO_VIDEO_URL}
                 autoPlay
                 loop
                 muted
                 playsInline
+                controls={false}
+                disablePictureInPicture
+                controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
                 preload="auto"
+                aria-hidden="true"
+                tabIndex={-1}
+                onLoadedMetadata={(e) =>
+                  ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true })
+                }
+                onLoadedData={(e) =>
+                  ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true })
+                }
+                onCanPlay={(e) =>
+                  ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true })
+                }
+                onPlaying={(e) =>
+                  enforceBgVideoAttributes(e.currentTarget, { muted: true, autoplay: true, loop: true })
+                }
+                onPause={(e) => {
+                  if (typeof document !== 'undefined' && document.hidden) return;
+                  if (e.currentTarget.seeking) return;
+                  ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
+                }}
+                onEnded={(e) =>
+                  restartBgVideoLoop(e.currentTarget, { muted: true, autoplay: true, loop: true })
+                }
               />
               <div className="thien-co-video-overlay" />
             </div>

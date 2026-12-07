@@ -17,6 +17,12 @@ import {
 import { resolveThemePreview } from '@/config/ui/themePreview';
 import { WALLPAPER_PRESETS_LIST, getWallpaperThumbnailUrl } from '@/data/wallpapers';
 import { useTheme } from '@/hooks/useTheme';
+import {
+  enforceBgVideoAttributes,
+  ensureBgVideoPlaying,
+  normalizePlayableMp4Src,
+  restartBgVideoLoop,
+} from '@/utils/videoPlayback';
 
 export interface ThemePresetCardProps {
   preset: CardStyleConfig;
@@ -877,38 +883,64 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                 >
                   {showHoverVideo ? (
                     <video
-                      src={meta.demoVideoUrl}
+                      ref={(el) =>
+                        enforceBgVideoAttributes(el, { muted: true, autoplay: true, loop: true })
+                      }
+                      src={normalizePlayableMp4Src(meta.demoVideoUrl)}
                       autoPlay
                       loop
                       muted
                       playsInline
-                      preload="metadata"
+                      preload="auto"
                       controls={false}
                       disablePictureInPicture
                       controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
                       aria-hidden="true"
                       tabIndex={-1}
-                      onLoadedMetadata={(e) => {
-                        const v = e.currentTarget;
-                        v.defaultMuted = true;
-                        v.muted = true;
-                        v.loop = true;
-                        v.controls = false;
-                        v.disablePictureInPicture = true;
-                        (v as HTMLVideoElement & { disableRemotePlayback?: boolean }).disableRemotePlayback = true;
+                      onLoadedMetadata={(e) =>
+                        ensureBgVideoPlaying(e.currentTarget, {
+                          muted: true,
+                          autoplay: true,
+                          loop: true,
+                        })
+                      }
+                      onLoadedData={(e) =>
+                        ensureBgVideoPlaying(e.currentTarget, {
+                          muted: true,
+                          autoplay: true,
+                          loop: true,
+                        })
+                      }
+                      onCanPlay={(e) =>
+                        ensureBgVideoPlaying(e.currentTarget, {
+                          muted: true,
+                          autoplay: true,
+                          loop: true,
+                        })
+                      }
+                      onPlaying={(e) =>
+                        enforceBgVideoAttributes(e.currentTarget, {
+                          muted: true,
+                          autoplay: true,
+                          loop: true,
+                        })
+                      }
+                      onPause={(e) => {
+                        if (typeof document !== 'undefined' && document.hidden) return;
+                        if (e.currentTarget.seeking) return;
+                        ensureBgVideoPlaying(e.currentTarget, {
+                          muted: true,
+                          autoplay: true,
+                          loop: true,
+                        });
                       }}
-                      onCanPlay={(e) => {
-                        const v = e.currentTarget;
-                        v.defaultMuted = true;
-                        v.muted = true;
-                        v.loop = true;
-                        if (v.paused) v.play().catch(() => {});
-                      }}
-                      onEnded={(e) => {
-                        const v = e.currentTarget;
-                        v.currentTime = 0;
-                        v.play().catch(() => {});
-                      }}
+                      onEnded={(e) =>
+                        restartBgVideoLoop(e.currentTarget, {
+                          muted: true,
+                          autoplay: true,
+                          loop: true,
+                        })
+                      }
                       onError={() => onVideoError(preset.id)}
                       className="absolute inset-0 z-20 w-full h-full object-cover rounded-[inherit] pointer-events-none select-none banner-video-sharp"
                     />

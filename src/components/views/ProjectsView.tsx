@@ -840,7 +840,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
           data-element-type="card"
           data-element-page="projects"
           data-element-parent="projects-cards-track"
-          className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start p-[var(--space-main-padding,20px)] gap-0 rounded-[var(--radius-main,14px)] overflow-hidden font-play select-none text-left text-[var(--text-primary)] box-border"
+          className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start p-[var(--space-main-padding,20px)] gap-0 rounded-[var(--radius-global,var(--radius-main,14px))] overflow-hidden font-play select-none text-left text-[var(--text-primary)] box-border"
         >
           <div
             id="projects-main-scroll-viewport"

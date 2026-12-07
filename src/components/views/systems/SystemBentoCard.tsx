@@ -23,6 +23,11 @@ import { BlurUpImage } from '@/components/ui/BlurUpImage';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { useTheme } from '@/hooks/useTheme';
 import { getCardSettleTransition } from '@/components/ui/ExpandCardMotion';
+import {
+  enforceBgVideoAttributes,
+  ensureBgVideoPlaying,
+  restartBgVideoLoop,
+} from '@/utils/videoPlayback';
 
 export interface SystemBentoStyleConfig {
   cardBg: string;
@@ -234,6 +239,10 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
   const thumbImgRef = useRef<HTMLImageElement>(null);
   const inlineVideoRef = useRef<HTMLVideoElement>(null);
   const fullVideoRef = useRef<HTMLVideoElement>(null);
+  const isThumbHoveredRef = useRef(false);
+  const isVideoFullRef = useRef(false);
+  isThumbHoveredRef.current = isThumbHovered;
+  isVideoFullRef.current = isVideoFull;
 
   const displayName = isEn ? sys.nameEn || sys.name : sys.nameVi || sys.name;
   const displayDesc = isEn
@@ -273,16 +282,19 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
 
   const handleThumbMouseEnter = () => {
     if (isVideoFull || !sys.videoUrl) return;
+    isThumbHoveredRef.current = true;
     setIsThumbHovered(true);
     smartAlignInlineVideo();
     if (inlineVideoRef.current) {
-      inlineVideoRef.current.play().catch(() => {});
+      ensureBgVideoPlaying(inlineVideoRef.current, { muted: true, autoplay: true, loop: true });
     }
   };
 
   const handleThumbMouseLeave = () => {
+    isThumbHoveredRef.current = false;
     setIsThumbHovered(false);
     if (inlineVideoRef.current) {
+      enforceBgVideoAttributes(inlineVideoRef.current, { muted: true, autoplay: false, loop: true });
       inlineVideoRef.current.pause();
     }
   };
@@ -290,19 +302,27 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
   const enterFullCardVideo = useCallback(() => {
     if (!sys.videoUrl) return;
     SoundEngine.playTap();
+    isVideoFullRef.current = true;
+    isThumbHoveredRef.current = false;
     setIsVideoFull(true);
     setIsThumbHovered(false);
     if (inlineVideoRef.current) inlineVideoRef.current.pause();
     if (fullVideoRef.current) {
-      fullVideoRef.current.currentTime = 0;
-      fullVideoRef.current.play().catch(() => {});
+      try {
+        fullVideoRef.current.currentTime = 0;
+      } catch {
+        // Ignore seek before metadata
+      }
+      ensureBgVideoPlaying(fullVideoRef.current, { muted: true, autoplay: true, loop: true });
     }
   }, [sys.videoUrl]);
 
   const exitFullCardVideo = useCallback(() => {
     SoundEngine.playTap();
+    isVideoFullRef.current = false;
     setIsVideoFull(false);
     if (fullVideoRef.current) {
+      enforceBgVideoAttributes(fullVideoRef.current, { muted: true, autoplay: false, loop: true });
       fullVideoRef.current.pause();
     }
   }, []);
@@ -401,15 +421,48 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
             }`}
           >
             <video
-              ref={fullVideoRef}
+              ref={(el) => {
+                fullVideoRef.current = el;
+                if (el) {
+                  enforceBgVideoAttributes(el, {
+                    muted: true,
+                    autoplay: isVideoFullRef.current,
+                    loop: true,
+                  });
+                }
+              }}
               src={sys.videoUrl}
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="auto"
+              controls={false}
               disablePictureInPicture
               controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-              className="w-full h-full object-cover origin-center"
+              aria-hidden="true"
+              tabIndex={-1}
+              onLoadedMetadata={(e) => {
+                if (isVideoFullRef.current) {
+                  ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
+                } else {
+                  enforceBgVideoAttributes(e.currentTarget, { muted: true, autoplay: false, loop: true });
+                }
+              }}
+              onCanPlay={(e) => {
+                if (!isVideoFullRef.current) return;
+                ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
+              }}
+              onPause={(e) => {
+                if (!isVideoFullRef.current) return;
+                if (typeof document !== 'undefined' && document.hidden) return;
+                if (e.currentTarget.seeking) return;
+                ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
+              }}
+              onEnded={(e) => {
+                if (!isVideoFullRef.current) return;
+                restartBgVideoLoop(e.currentTarget, { muted: true, autoplay: true, loop: true });
+              }}
+              className="w-full h-full object-cover origin-center pointer-events-none select-none"
             />
           </div>
 
@@ -545,15 +598,48 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
 
           {sys.videoUrl && (
             <video
-              ref={inlineVideoRef}
+              ref={(el) => {
+                inlineVideoRef.current = el;
+                if (el) {
+                  enforceBgVideoAttributes(el, {
+                    muted: true,
+                    autoplay: isThumbHoveredRef.current,
+                    loop: true,
+                  });
+                }
+              }}
               src={sys.videoUrl}
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="auto"
+              controls={false}
               disablePictureInPicture
               controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-              onLoadedMetadata={smartAlignInlineVideo}
+              aria-hidden="true"
+              tabIndex={-1}
+              onLoadedMetadata={(e) => {
+                smartAlignInlineVideo();
+                if (isThumbHoveredRef.current) {
+                  ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
+                } else {
+                  enforceBgVideoAttributes(e.currentTarget, { muted: true, autoplay: false, loop: true });
+                }
+              }}
+              onCanPlay={(e) => {
+                if (!isThumbHoveredRef.current) return;
+                ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
+              }}
+              onPause={(e) => {
+                if (!isThumbHoveredRef.current) return;
+                if (typeof document !== 'undefined' && document.hidden) return;
+                if (e.currentTarget.seeking) return;
+                ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
+              }}
+              onEnded={(e) => {
+                if (!isThumbHoveredRef.current) return;
+                restartBgVideoLoop(e.currentTarget, { muted: true, autoplay: true, loop: true });
+              }}
               style={{
                 ...inlineVideoStyle,
                 transform: 'scale(2)',

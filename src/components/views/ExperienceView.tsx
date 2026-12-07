@@ -39,6 +39,11 @@ import { SoundEngine } from '@/components/ui/SoundEngine';
 import { useTheme } from '@/hooks/useTheme';
 import { resolveTheme } from '@/config/ui/themeResolver';
 import { DualLayerVideoPlayer } from '@/components/ui/DualLayerVideoPlayer';
+import {
+  enforceBgVideoAttributes,
+  ensureBgVideoPlaying,
+  restartBgVideoLoop,
+} from '@/utils/videoPlayback';
 
 const EXPERIENCE_MAIN_CARD_BG_VIDEO_URL =
   'https://cdn.scena.ai/project/10223/a1534390c938a8803877e3c24ccef91f4995f09d6a1dcd305e7273eb406b6499.mp4';
@@ -237,10 +242,42 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
   const prefersReducedMotionHook = useReducedMotion();
 
   const experienceMainCardRef = useRef<HTMLDivElement | null>(null);
+  const bgVideoRef = useRef<HTMLVideoElement | null>(null);
   const milestoneRefs = useRef<Record<string, HTMLElement | null>>({});
   const [morphRect, setMorphRect] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
   const [animPhase, setAnimPhase] = useState<'idle' | 'entering' | 'open' | 'closing'>('idle');
   const [isBoardDimmed, setIsBoardDimmed] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const resumeBgVideo = () => {
+      const v = bgVideoRef.current;
+      if (!v) return;
+      if (document.hidden) {
+        if (!v.paused) {
+          try {
+            v.pause();
+          } catch {
+            // Ignore pause error
+          }
+        }
+        return;
+      }
+      ensureBgVideoPlaying(v, { muted: true, autoplay: true, loop: true });
+    };
+    document.addEventListener('visibilitychange', resumeBgVideo);
+    window.addEventListener('focus', resumeBgVideo);
+    window.addEventListener('pageshow', resumeBgVideo);
+    window.addEventListener('pointerdown', resumeBgVideo, { passive: true, once: true });
+    window.addEventListener('touchstart', resumeBgVideo, { passive: true, once: true });
+    return () => {
+      document.removeEventListener('visibilitychange', resumeBgVideo);
+      window.removeEventListener('focus', resumeBgVideo);
+      window.removeEventListener('pageshow', resumeBgVideo);
+      window.removeEventListener('pointerdown', resumeBgVideo);
+      window.removeEventListener('touchstart', resumeBgVideo);
+    };
+  }, []);
 
   const computeTargetBounds = useCallback(() => {
     const hostEl = experienceMainCardRef.current;
@@ -807,12 +844,12 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
           data-element-page="experience"
           data-element-parent="experience-cards-track"
           className={cn(
-            'page-main-card floating-glass-surface floating-surface--main relative flex flex-col items-stretch justify-start select-none text-[var(--text-primary)] glass-scrollbar font-play text-left box-border rounded-[var(--radius-main,14px)] w-full h-full',
+            'page-main-card floating-glass-surface floating-surface--main relative flex flex-col items-stretch justify-start select-none text-[var(--text-primary)] glass-scrollbar font-play text-left box-border rounded-[var(--radius-global,var(--radius-main,14px))] w-full h-full',
             showJobCard ? 'overflow-y-auto overflow-x-hidden p-[15px] gap-[15px]' : 'overflow-hidden p-0 gap-0'
           )}
           style={{
             padding: showJobCard ? '15px' : '0px',
-            borderRadius: 'var(--radius-main, 14px)',
+            borderRadius: 'var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))',
             gap: showJobCard ? '15px' : '0px',
           }}
         >
@@ -823,6 +860,12 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit]"
       >
         <video
+          ref={(el) => {
+            bgVideoRef.current = el;
+            if (el) {
+              enforceBgVideoAttributes(el, { muted: true, autoplay: true, loop: true });
+            }
+          }}
           src={EXPERIENCE_MAIN_CARD_BG_VIDEO_URL}
           autoPlay
           loop
@@ -832,11 +875,28 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
           controls={false}
           disablePictureInPicture
           controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-          onLoadedMetadata={(e) => {
-            if (e.currentTarget.paused) {
-              e.currentTarget.play().catch(() => {});
-            }
+          aria-hidden="true"
+          tabIndex={-1}
+          onLoadedMetadata={(e) =>
+            ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true })
+          }
+          onLoadedData={(e) =>
+            ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true })
+          }
+          onCanPlay={(e) =>
+            ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true })
+          }
+          onPlaying={(e) =>
+            enforceBgVideoAttributes(e.currentTarget, { muted: true, autoplay: true, loop: true })
+          }
+          onPause={(e) => {
+            if (typeof document !== 'undefined' && document.hidden) return;
+            if (e.currentTarget.seeking) return;
+            ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
           }}
+          onEnded={(e) =>
+            restartBgVideoLoop(e.currentTarget, { muted: true, autoplay: true, loop: true })
+          }
           className="w-full h-full object-cover select-none pointer-events-none"
         />
       </div>

@@ -572,15 +572,16 @@ html.dark .pillar-gradient-card[data-accent="purple"] .pillar-sub {
 }
 
 #app-header,
+#education-main-card,
 #app-footer {
-  background: var(--surface-primary-bg, var(--glass-background, var(--bg-main))) !important;
-  border: var(--card-border-width, var(--glass-border-width, 0.555px)) solid var(--surface-primary-border, var(--glass-border, var(--border-color))) !important;
-  box-shadow: var(--layer-l1-shadow, var(--elevation-primary-surface, var(--shell-surface-shadow, var(--glass-shadow)))) !important;
-  backdrop-filter: blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%))) !important;
-  -webkit-backdrop-filter: blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%))) !important;
-  transform: none !important;
-  animation: none !important;
-  transition: var(--surface-primary-transition, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease) !important;
+  background: var(--surface-primary-bg, var(--glass-background, var(--bg-main)));
+  border: var(--card-border-width, var(--glass-border-width, 0.555px)) solid var(--surface-primary-border, var(--glass-border, var(--border-color)));
+  box-shadow: var(--layer-l1-shadow, var(--elevation-primary-surface, var(--shell-surface-shadow, var(--glass-shadow))));
+  backdrop-filter: blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%)));
+  -webkit-backdrop-filter: blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%)));
+  transform: none;
+  animation: none;
+  transition: var(--surface-primary-transition, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease);
 }
 
 #el-p1-div-85,
@@ -800,13 +801,22 @@ html.dark .pillar-gradient-card[data-accent="purple"] .pillar-sub {
   box-shadow: var(--layer-l1-shadow, var(--elevation-primary-surface, var(--shell-surface-shadow, var(--glass-shadow)))) !important;
 }
 
-/* Reconcile #education-main-card padding & gap with its class declaration (pt-[10px] px-[12px] pb-[15px] gap-0) */
-#education-main-card,
-.page-main-card#education-main-card {
+/* Reconcile #education-main-card padding & gap with its class declaration */
+#education-main-card[data-bookshelf-mode="true"],
+.page-main-card#education-main-card[data-bookshelf-mode="true"] {
   padding-top: 10px !important;
   padding-left: 12px !important;
   padding-right: 12px !important;
   padding-bottom: 15px !important;
+  gap: 0px !important;
+  row-gap: 0px !important;
+  column-gap: 0px !important;
+  overflow: hidden !important;
+}
+
+#education-main-card:not([data-bookshelf-mode="true"]),
+.page-main-card#education-main-card:not([data-bookshelf-mode="true"]) {
+  padding: 15px !important;
   gap: 0px !important;
   row-gap: 0px !important;
   column-gap: 0px !important;
@@ -5585,14 +5595,9 @@ html[data-card-style] #education-book-view .education-book-paper--right {
   border-radius: var(--radius-video, var(--radius-banner, 14px)) !important;
 }
 
-#app-header,
 #mobile-menu-trigger-btn,
 #mobile-floating-page-nav > div {
   border-radius: var(--unified-surface-radius, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
-}
-
-#app-footer {
-  border-radius: var(--unified-surface-radius, var(--radius-footer, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))))) !important;
 }
 
 /* ========================================================================= */
@@ -5604,8 +5609,12 @@ html[data-card-style] #education-book-view .education-book-paper--right {
 }
 
 #app-header,
-#app-footer,
-.u420-unified-surface:not(#pdf-page-container),
+#app-footer {
+  max-width: var(--unified-shell-max-w, var(--main-card-target-w, 1200px));
+  box-sizing: border-box;
+}
+
+.u420-unified-surface:not(#pdf-page-container):not(#app-header):not(#app-footer),
 .page-main-card:not(#pdf-page-container),
 [data-main-card="true"]:not(#pdf-page-container),
 #main-card-container {

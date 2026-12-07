@@ -420,7 +420,7 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
           data-element-type="card"
           data-element-page="ai-assistant"
           data-element-parent="ai-assistant-cards-track"
-          className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col items-stretch p-2.5 sm:p-[15px] gap-0 rounded-[var(--radius-main,14px)] overflow-hidden font-play text-left justify-start box-border"
+          className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col items-stretch p-2.5 sm:p-[15px] gap-0 rounded-[var(--radius-global,var(--radius-main,14px))] overflow-hidden font-play text-left justify-start box-border"
         >
           <div
             id="ai-assistant-main-scroll-viewport"

@@ -2,8 +2,8 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig, type Plugin} from 'vite';
-import {injectThemeBootScriptIntoHtml} from './src/config/ui/themeBootScript';
-import {resolveViteAllowedHosts} from './src/server/security';
+import {injectThemeBootScriptIntoHtml} from './src/config/ui/themeBootScript.ts';
+import {resolveViteAllowedHosts} from './src/server/security.ts';
 
 function themeBootScriptPlugin(): Plugin {
   return {

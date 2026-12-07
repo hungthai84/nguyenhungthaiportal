@@ -15,6 +15,10 @@ import {
 import { useToast } from '@/components/ui/Toast';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { cn } from '@/lib/utils';
+import {
+  enforceBgVideoAttributes,
+  restartBgVideoLoop,
+} from '@/utils/videoPlayback';
 
 export interface InterviewViewProps {
   currentTheme?: string;
@@ -70,30 +74,7 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
   }, []);
 
   const enforceVideoAttributes = useCallback((el: HTMLVideoElement | null, muted: boolean, autoplay: boolean) => {
-    if (!el) return;
-    el.defaultMuted = muted;
-    el.muted = muted;
-    el.volume = 1;
-    el.loop = true;
-    el.autoplay = autoplay;
-    el.playsInline = true;
-    el.controls = false;
-    el.disablePictureInPicture = true;
-    (el as HTMLVideoElement & { disableRemotePlayback?: boolean }).disableRemotePlayback = true;
-    if (muted) {
-      el.setAttribute('muted', '');
-    } else {
-      el.removeAttribute('muted');
-    }
-    if (autoplay) {
-      el.setAttribute('autoplay', '');
-    } else {
-      el.removeAttribute('autoplay');
-    }
-    el.setAttribute('loop', '');
-    el.setAttribute('playsinline', '');
-    el.setAttribute('webkit-playsinline', '');
-    el.removeAttribute('controls');
+    enforceBgVideoAttributes(el, { muted, autoplay, loop: true });
   }, []);
 
   const tryStartVideo1 = useCallback(
@@ -217,10 +198,14 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
       }
     };
     document.addEventListener('visibilitychange', resumeActivePlayback);
+    window.addEventListener('focus', resumeActivePlayback);
+    window.addEventListener('pageshow', resumeActivePlayback);
     window.addEventListener('pointerdown', resumeActivePlayback, { passive: true, once: true });
     window.addEventListener('touchstart', resumeActivePlayback, { passive: true, once: true });
     return () => {
       document.removeEventListener('visibilitychange', resumeActivePlayback);
+      window.removeEventListener('focus', resumeActivePlayback);
+      window.removeEventListener('pageshow', resumeActivePlayback);
       window.removeEventListener('pointerdown', resumeActivePlayback);
       window.removeEventListener('touchstart', resumeActivePlayback);
     };
@@ -472,7 +457,7 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
           data-element-type="card"
           data-element-page="interview"
           data-element-parent="interview-cards-track"
-          className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col p-[15px] rounded-[var(--radius-main,14px)] gap-0 justify-start select-none text-[var(--text-primary)] overflow-hidden font-play text-left box-border"
+          className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col p-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] gap-0 justify-start select-none text-[var(--text-primary)] overflow-hidden font-play text-left box-border"
         >
       {/* Main Content Row: Video + Answer Detail always on 1 row & equal height at all sizes */}
       <div
@@ -532,7 +517,7 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
                 loop
                 muted={!(!isPlayingVideo2 && isAudioOn)}
                 playsInline
-                preload="metadata"
+                preload="auto"
                 controls={false}
                 disablePictureInPicture
                 controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
@@ -562,11 +547,16 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
                 }}
                 onEnded={(e) => {
                   if (isPlayingVideo2Ref.current) return;
-                  const v = e.currentTarget;
                   const audioOn = isAudioOnRef.current;
-                  enforceVideoAttributes(v, !audioOn, true);
-                  v.currentTime = 0;
-                  tryStartVideo1(v, audioOn);
+                  restartBgVideoLoop(e.currentTarget, {
+                    muted: !audioOn,
+                    autoplay: true,
+                    loop: true,
+                    onMutedFallback: () => {
+                      isAudioOnRef.current = false;
+                      setIsAudioOn(false);
+                    },
+                  });
                 }}
                 onPause={(e) => {
                   if (isPlayingVideo2Ref.current) return;
@@ -609,7 +599,7 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
                 loop
                 muted={!(isPlayingVideo2 && isAudioOn)}
                 playsInline
-                preload={isPlayingVideo2 ? 'metadata' : 'none'}
+                preload={isPlayingVideo2 ? 'auto' : 'metadata'}
                 controls={false}
                 disablePictureInPicture
                 controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
@@ -702,11 +692,16 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
                 }}
                 onEnded={(e) => {
                   if (!isPlayingVideo2Ref.current) return;
-                  const v = e.currentTarget;
                   const audioOn = isAudioOnRef.current;
-                  enforceVideoAttributes(v, !audioOn, true);
-                  v.currentTime = 0;
-                  tryStartVideo2(v, audioOn);
+                  restartBgVideoLoop(e.currentTarget, {
+                    muted: !audioOn,
+                    autoplay: true,
+                    loop: true,
+                    onMutedFallback: () => {
+                      isAudioOnRef.current = false;
+                      setIsAudioOn(false);
+                    },
+                  });
                 }}
                 onPause={(e) => {
                   if (!isPlayingVideo2Ref.current) return;

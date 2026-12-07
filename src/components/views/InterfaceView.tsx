@@ -264,7 +264,7 @@ export const InterfaceView: React.FC<InterfaceViewProps> = React.memo(({ onShowN
           data-element-type="card"
           data-element-page="interface"
           data-element-parent="interface-cards-track"
-          className="page-main-card floating-glass-surface floating-surface--main flex flex-col justify-start p-[15px] gap-[15px] overflow-y-auto overflow-x-hidden glass-scrollbar font-play select-none text-left box-border"
+          className="page-main-card floating-glass-surface floating-surface--main flex flex-col justify-start p-[15px] gap-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] overflow-y-auto overflow-x-hidden glass-scrollbar font-play select-none text-left box-border"
         >
           <InterfaceHeroBanner
             isEn={isEn}

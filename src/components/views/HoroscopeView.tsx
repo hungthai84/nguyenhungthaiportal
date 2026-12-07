@@ -110,41 +110,84 @@ export interface HoroscopeViewProps {
 
 export const HOROSCOPE_SLIDES = [
   { idx: 0, label: '1. Sách tử vi & Luận giải', shortLabel: 'Sách tử vi', rawTitle: 'Sách tử vi trong công việc & Hồ sơ bản mệnh' },
-  { idx: 1, label: '6 Trụ cột Triết lý lãnh đạo', shortLabel: '6 Trụ cột Triết lý', rawTitle: '6 Trụ Cột Triết Lý Lãnh Đạo & Hành Động' },
+  { idx: 1, label: 'Công cụ tính tuổi hợp', shortLabel: 'Tính tuổi hợp', rawTitle: 'Công Cụ Tính Tuổi Hợp & Cộng Sự Làm Việc' },
 ];
 
-const ACTION_PHILOSOPHY_CARDS = [
-  {
-    title: 'Tư Duy Bằng Chiến Lược',
-    color: 'text-sky-600 dark:text-sky-400',
-    desc: 'Xây dựng tầm nhìn dài hạn, định hình mô hình vận hành bền vững và dự báo chuẩn xác các xu thế chuyển dịch thị trường.',
-  },
-  {
-    title: 'Dẫn Dắt Bằng Dữ Liệu',
-    color: 'text-indigo-600 dark:text-indigo-400',
-    desc: 'Mọi quyết định, cải tiến và tối ưu hóa quy trình đều dựa trên số liệu thực chứng minh bạch, khách quan và khoa học.',
-  },
-  {
-    title: 'Thấu Cảm Bằng Trái Tim',
-    color: 'text-rose-600 dark:text-rose-400',
-    desc: 'Đặt trải nghiệm khách hàng và giá trị con người làm trọng tâm, lắng nghe đa chiều và thấu hiểu sâu sắc từng điểm chạm.',
-  },
-  {
-    title: 'Lấy Chân Lý Làm Gốc',
-    color: 'text-emerald-600 dark:text-emerald-400',
-    desc: 'Mọi quyết sách đều dựa trên sự thật khách quan, dữ liệu minh bạch và giá trị đạo đức bền vững.',
-  },
-  {
-    title: 'Lấy Hành Động Làm Đường',
-    color: 'text-amber-600 dark:text-amber-400',
-    desc: 'Không dừng lại ở lý thuyết suông; kiên trì thực thi, tối ưu từng quy trình và từng điểm chạm mỗi ngày.',
-  },
-  {
-    title: 'Lấy Kết Quả Làm Thước Đo',
-    color: 'text-purple-600 dark:text-purple-400',
-    desc: 'Đo lường thành công bằng sự hài lòng của khách hàng (CSAT), hiệu quả chi phí (Cost-to-Serve) và sự trưởng thành của đội ngũ.',
-  },
+const ZODIAC_ANIMALS = [
+  { name: 'Tý (Chuột)', element: 'Thủy' },
+  { name: 'Sửu (Trâu)', element: 'Thổ' },
+  { name: 'Dần (Hổ)', element: 'Mộc' },
+  { name: 'Mão (Mèo)', element: 'Mộc' },
+  { name: 'Thìn (Rồng)', element: 'Thổ' },
+  { name: 'Tỵ (Rắn)', element: 'Hỏa' },
+  { name: 'Ngọ (Ngựa)', element: 'Hỏa' },
+  { name: 'Mùi (Dê)', element: 'Thổ' },
+  { name: 'Thân (Khỉ)', element: 'Kim' },
+  { name: 'Dậu (Gà)', element: 'Kim' },
+  { name: 'Tuất (Chó)', element: 'Thổ' },
+  { name: 'Hợi (Heo)', element: 'Thủy' },
 ];
+
+const getCompatibilityAnalysis = (y1: number, y2: number) => {
+  const i1 = (y1 - 4) % 12;
+  const i2 = (y2 - 4) % 12;
+  
+  const tamHopGroups = [
+    [2, 6, 10], // Dần Ngọ Tuất
+    [0, 4, 8],  // Tý Thìn Thân
+    [5, 9, 1],  // Tỵ Dậu Sửu
+    [11, 3, 7], // Hợi Mão Mùi
+  ];
+  
+  const lucHopPairs = [[0,1], [2,11], [3,10], [4,9], [5,8], [6,7]];
+  const tuHanhXung = [
+    [2, 8, 5, 11], // Dần Thân Tỵ Hợi
+    [0, 6, 3, 9],  // Tý Ngọ Mão Dậu
+    [4, 10, 1, 7], // Thìn Tuất Sửu Mùi
+  ];
+
+  let type = 'Bình Hòa (Hợp Tác Ổn Định)';
+  let score = 78;
+  let badgeClass = 'bg-blue-500/20 text-blue-300 border-blue-400/30';
+  let desc = 'Sự kết hợp ổn định, hài hòa. Khi cùng chung mục tiêu và tuân thủ quy trình minh bạch, hiệu suất công việc đạt mức cao.';
+
+  const isSameTamHop = tamHopGroups.some(g => g.includes(i1) && g.includes(i2));
+  const isLucHop = lucHopPairs.some(p => (p[0] === i1 && p[1] === i2) || (p[0] === i2 && p[1] === i1));
+  const isTuXung = tuHanhXung.some(g => g.includes(i1) && g.includes(i2));
+
+  if (isSameTamHop) {
+    type = 'Tam Hợp (Đại Cát · Rất Hợp)';
+    score = 96;
+    badgeClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30';
+    desc = 'Cặp đôi Tam Hợp xuất sắc! Tầm nhìn đồng điệu, tư duy bổ trợ hoàn hảo, dễ dàng đạt tiếng nói chung và tạo ra đột phá lớn trong dự án.';
+  } else if (isLucHop) {
+    type = 'Lục Hợp (Tương Sinh · Ăn Ý)';
+    score = 92;
+    badgeClass = 'bg-purple-500/20 text-purple-300 border-purple-400/30';
+    desc = 'Cặp đôi Lục Hợp tương sinh! Âm dương phối hợp, bù trừ khuyết điểm cho nhau rất ăn ý, công việc hanh thông, gặp khó khăn có quý nhân tương trợ.';
+  } else if (i1 === i2) {
+    type = 'Đồng Giáp (Hòa Hợp)';
+    score = 84;
+    badgeClass = 'bg-amber-500/20 text-amber-300 border-amber-400/30';
+    desc = 'Cùng con giáp, thấu hiểu tâm lý và nhịp độ làm việc của nhau nhanh chóng. Cần lưu ý phân chia rõ vai trò để tránh dẫm chân lên nhau.';
+  } else if (isTuXung) {
+    type = 'Tứ Hành Xung (Cần Khéo Léo)';
+    score = 68;
+    badgeClass = 'bg-rose-500/20 text-rose-300 border-rose-400/30';
+    desc = 'Tính cách có điểm khác biệt rõ rệt. Cần đề cao tôn trọng ranh giới, giao tiếp cởi mở, minh bạch KPI và quy chế thưởng phạt rõ ràng để tối ưu hóa hiệu quả.';
+  }
+
+  return { 
+    type, 
+    score, 
+    badgeClass,
+    desc, 
+    z1: ZODIAC_ANIMALS[i1]?.name || 'Tý', 
+    z2: ZODIAC_ANIMALS[i2]?.name || 'Tý',
+    elem1: ZODIAC_ANIMALS[i1]?.element || 'Thủy',
+    elem2: ZODIAC_ANIMALS[i2]?.element || 'Thủy',
+  };
+};
 
 export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
   const { showToast } = useToast();
@@ -762,77 +805,19 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
   };
 
   // =========================================================================
-  // MAIN CARD 2: 6 TRỤ CỘT TRIẾT LÝ LÃNH ĐẠO & HÀNH ĐỘNG
+  // MAIN CARD 2: CÔNG CỤ TÍNH TUỔI HỢP & CỘNG SỰ LÀM VIỆC
   // =========================================================================
-  const renderCardPillarsTrietLy = () => {
+  const [compatMyYear, setCompatMyYear] = useState<number>(1990);
+  const [compatPartnerYear, setCompatPartnerYear] = useState<number>(1995);
+
+  const renderCardWorkCompatibilityCalculator = () => {
     const isActive = activeCardIndex === 1;
-    const pillarTemplates = [
-      {
-        // 01: Mẫu Thẻ 19 (Sky-500 via Blue-600 to Indigo-800)
-        bg: 'linear-gradient(135deg, #0ea5e9 0%, #2563eb 50%, #3730a3 100%)',
-        isDarkText: false,
-        icon: <Compass className="lucide shrink-0 w-5 h-5 text-yellow-300" />,
-        titleClass: 'text-white',
-        descClass: 'text-sky-100/95',
-        badgeClass: 'bg-white/15 text-yellow-200 border-white/20',
-        footerLabel: 'Tầm nhìn 3–5 năm • Kiến trúc bền vững',
-      },
-      {
-        // 02: Mẫu Thẻ 9 / Thẻ 73 (Slate-900 via Indigo-900 to Violet-950 + Mini Bar Chart)
-        bg: 'linear-gradient(135deg, #312e81 0%, #4c1d95 52%, #0f172a 100%)',
-        isDarkText: false,
-        icon: <BarChart2 className="lucide shrink-0 w-5 h-5 text-cyan-300" />,
-        titleClass: 'text-white',
-        descClass: 'text-indigo-100/95',
-        badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
-        footerLabel: '100% Data-Driven • Minh bạch thực chứng',
-      },
-      {
-        // 03: Mẫu Thẻ 10 (Rose-600 via Pink-700 to Purple-900)
-        bg: 'linear-gradient(135deg, #e11d48 0%, #be185d 52%, #581c87 100%)',
-        isDarkText: false,
-        icon: <Heart className="lucide shrink-0 w-5 h-5 text-rose-200" />,
-        titleClass: 'text-white',
-        descClass: 'text-rose-100/95',
-        badgeClass: 'bg-white/15 text-rose-200 border-white/20',
-        footerLabel: 'Lắng nghe đa chiều • Thấu cảm từng điểm chạm',
-      },
-      {
-        // 04: Mẫu Thẻ 16 (Emerald-800 via Teal-900 to Gray-900)
-        bg: 'linear-gradient(135deg, #065f46 0%, #134e4a 52%, #111827 100%)',
-        isDarkText: false,
-        icon: <Shield className="lucide shrink-0 w-5 h-5 text-emerald-400" />,
-        titleClass: 'text-white',
-        descClass: 'text-emerald-100/90',
-        badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
-        footerLabel: 'Chính trực khách quan • Giá trị đạo đức gốc',
-      },
-      {
-        // 05: Mẫu Thẻ 5 (Cập Nhật Siêu Tốc: Amber-400 via Orange-500 to Orange-600 + text-gray-950)
-        bg: 'linear-gradient(135deg, #fbbf24 0%, #f97316 52%, #ea580c 100%)',
-        isDarkText: true,
-        icon: <Zap className="lucide shrink-0 w-5 h-5 text-gray-950" />,
-        titleClass: 'text-gray-950',
-        descClass: 'text-gray-900/90 font-medium',
-        badgeClass: 'bg-gray-950/15 text-gray-950 border-gray-950/20',
-        footerLabel: 'Thực thi quyết liệt • Tối ưu mỗi ngày',
-      },
-      {
-        // 06: Mẫu Thẻ 22 (Đánh Giá Khách Hàng: Fuchsia-700 to Purple-950 + 5 Stars)
-        bg: 'linear-gradient(135deg, #a21caf 0%, #6b21a8 52%, #3b0764 100%)',
-        isDarkText: false,
-        icon: <Award className="lucide shrink-0 w-5 h-5 text-amber-300" />,
-        titleClass: 'text-white',
-        descClass: 'text-fuchsia-100/95',
-        badgeClass: 'bg-amber-400/20 text-amber-300 border-amber-300/30',
-        footerLabel: 'Thước đo: CSAT • Cost-to-Serve • Đội ngũ',
-      },
-    ];
+    const analysis = useMemo(() => getCompatibilityAnalysis(compatMyYear, compatPartnerYear), [compatMyYear, compatPartnerYear]);
 
     return (
       <section
         id="horoscope-card-pillars"
-        data-element-name="Card chính 6 Trụ Cột Triết Lý Lãnh Đạo & Hành Động"
+        data-element-name="Card chính Công Cụ Tính Tuổi Hợp Làm Việc"
         data-element-type="card"
         data-main-card="true"
         data-card-level="1"
@@ -871,133 +856,155 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
               className="card-title card-title-synced typo-h3 font-play font-bold tracking-tight text-amber-600 dark:text-amber-400 truncate m-0"
               data-card-title="true"
             >
-              6 Trụ Cột Triết Lý Lãnh Đạo &amp; Hành Động
+              Công Cụ Tính Tuổi Hợp &amp; Cộng Sự Làm Việc
             </h3>
           </div>
           {renderCardHeaderQuickNav(2)}
         </div>
 
-        <div
-          id="horoscope-card-pillars-grid"
-          data-element-name="Lưới nội dung Tử vi main card 4"
-          data-element-parent="horoscope-card-pillars"
-          data-card-layout={resolveAdaptiveCardLayout(ACTION_PHILOSOPHY_CARDS.length, false)}
-          data-subcard-count={ACTION_PHILOSOPHY_CARDS.length}
-          className="w-full max-w-full min-w-0 flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2 items-stretch gap-[15px] p-0 bg-transparent border-0 shadow-none outline-none box-border"
-        >
-          {ACTION_PHILOSOPHY_CARDS.map((card, idx) => {
-            const tpl = pillarTemplates[idx % pillarTemplates.length];
-            return (
-              <HoroscopeBentoCard
-                key={idx}
-                fxMode={currentFx.id}
-                isDarkText={tpl.isDarkText}
-                onClick={() => showToast(`Trụ cột 0${idx + 1}: ${card.title}`)}
-                style={{
-                  background: tpl.bg,
-                  padding: '15px',
+        {/* Calculator Inputs & Summary Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 shrink-0">
+          {/* Your Birth Year */}
+          <div className="p-3.5 rounded-xl bg-white/10 dark:bg-black/20 border border-white/15 flex flex-col gap-2">
+            <label className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center justify-between">
+              <span>Năm sinh của Bạn (Bản Mệnh)</span>
+              <span className="font-mono text-white px-2 py-0.5 rounded bg-black/30">{compatMyYear}</span>
+            </label>
+            <div className="flex items-center gap-2">
+              <select
+                value={compatMyYear}
+                onChange={(e) => {
+                  SoundEngine.playTap();
+                  setCompatMyYear(Number(e.target.value));
                 }}
-                className="flex flex-col justify-between gap-3 w-full h-full min-h-0 min-w-0 text-left cursor-pointer"
+                className="w-full bg-black/40 border border-white/25 rounded-lg px-3 py-2 text-sm text-white font-play focus:outline-none focus:border-amber-400 cursor-pointer"
               >
-                <div className="relative z-10 w-full flex flex-col gap-2.5 min-w-0">
-                  <div
-                    className={cn(
-                      'pb-2.5 border-b flex items-center justify-between gap-2',
-                      tpl.isDarkText ? 'border-gray-950/15' : 'border-white/15'
-                    )}
-                  >
-                    <div className="flex items-center gap-2 min-w-0">
-                      {tpl.icon}
-                      <h4
-                        className={cn(
-                          'text-base sm:text-lg font-play font-bold tracking-tight break-words leading-snug m-0',
-                          tpl.titleClass
-                        )}
-                        data-subcard-title="true"
-                      >
-                        {card.title}
-                      </h4>
-                    </div>
-                    <span
-                      className={cn(
-                        'text-xs font-mono tabular-nums font-bold px-2.5 py-0.5 rounded-full border shrink-0',
-                        tpl.badgeClass
-                      )}
-                    >
-                      0{idx + 1}
-                    </span>
-                  </div>
+                {Array.from({ length: 50 }, (_, i) => 1970 + i).map((yr) => (
+                  <option key={yr} value={yr} className="bg-gray-900 text-white">
+                    {yr} ({ZODIAC_ANIMALS[(yr - 4) % 12]?.name} - Mệnh {ZODIAC_ANIMALS[(yr - 4) % 12]?.element})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="text-xs text-amber-200/90 flex items-center gap-1.5 pt-1">
+              <Compass className="w-3.5 h-3.5 shrink-0 text-amber-300" />
+              <span>Con giáp: <strong>{analysis.z1}</strong> · Ngũ hành: <strong>{analysis.elem1}</strong></span>
+            </div>
+          </div>
 
-                  {idx === 5 && (
-                    <div className="flex items-center gap-1 text-amber-300">
-                      {[...Array(5)].map((_, sIdx) => (
-                        <Star key={sIdx} className="w-3.5 h-3.5 fill-current" />
-                      ))}
-                    </div>
-                  )}
-
-                  <p className={cn('text-xs sm:text-sm leading-relaxed text-left break-words m-0', tpl.descClass)}>
-                    {card.desc}
-                  </p>
-                </div>
-
-                <div
-                  className={cn(
-                    'relative z-10 pt-2.5 border-t flex items-center justify-between typo-overline font-bold uppercase tracking-wider',
-                    tpl.isDarkText ? 'border-gray-950/15 text-gray-950' : 'border-white/15 text-white/80'
-                  )}
-                >
-                  <span className="truncate">{tpl.footerLabel}</span>
-                  {idx === 1 && (
-                    <div className="flex items-end gap-1 h-4 shrink-0 ml-2">
-                      <span className="w-1.5 bg-cyan-400/50 rounded-t h-2" />
-                      <span className="w-1.5 bg-cyan-400/75 rounded-t h-3" />
-                      <span className="w-1.5 bg-cyan-300 rounded-t h-4" />
-                    </div>
-                  )}
-                </div>
-              </HoroscopeBentoCard>
-            );
-          })}
+          {/* Partner / Colleague Birth Year */}
+          <div className="p-3.5 rounded-xl bg-white/10 dark:bg-black/20 border border-white/15 flex flex-col gap-2">
+            <label className="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center justify-between">
+              <span>Năm sinh Sếp / Đồng Nghiệp / Đối Tác</span>
+              <span className="font-mono text-white px-2 py-0.5 rounded bg-black/30">{compatPartnerYear}</span>
+            </label>
+            <div className="flex items-center gap-2">
+              <select
+                value={compatPartnerYear}
+                onChange={(e) => {
+                  SoundEngine.playTap();
+                  setCompatPartnerYear(Number(e.target.value));
+                }}
+                className="w-full bg-black/40 border border-white/25 rounded-lg px-3 py-2 text-sm text-white font-play focus:outline-none focus:border-cyan-400 cursor-pointer"
+              >
+                {Array.from({ length: 50 }, (_, i) => 1970 + i).map((yr) => (
+                  <option key={yr} value={yr} className="bg-gray-900 text-white">
+                    {yr} ({ZODIAC_ANIMALS[(yr - 4) % 12]?.name} - Mệnh {ZODIAC_ANIMALS[(yr - 4) % 12]?.element})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="text-xs text-cyan-200/90 flex items-center gap-1.5 pt-1">
+              <Compass className="w-3.5 h-3.5 shrink-0 text-cyan-300" />
+              <span>Con giáp: <strong>{analysis.z2}</strong> · Ngũ hành: <strong>{analysis.elem2}</strong></span>
+            </div>
+          </div>
         </div>
 
-        {/* Câu nói hay bên dưới Card 4 -> Mẫu Thẻ 51 (Trích Dẫn Truyền Cảm Hứng Tương Tác) */}
+        {/* Compatibility Result Bento Card */}
         <HoroscopeBentoCard
           as="div"
-          id="horoscope-card-pillars-quote"
           fxMode={currentFx.id}
           disableTilt
           style={{
-            background: 'linear-gradient(135deg, #5b21b6 0%, #4c1d95 48%, #0f172a 100%)',
-            padding: '14px 16px',
+            background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f172a 100%)',
+            padding: '16px',
+          }}
+          className="flex flex-col gap-3 w-full"
+        >
+          <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/15">
+            <div className="flex items-center gap-2">
+              <Star className="w-5 h-5 text-amber-300 fill-amber-300 shrink-0" />
+              <h4 className="text-base sm:text-lg font-bold text-white tracking-tight m-0">
+                Đánh Giá Độ Hợp Tác &amp; Vận Thế Công Việc
+              </h4>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className={cn('text-xs font-mono font-bold px-3 py-1 rounded-full border', analysis.badgeClass)}>
+                {analysis.score}% · {analysis.type}
+              </span>
+            </div>
+          </div>
+
+          <p className="text-xs sm:text-sm text-indigo-100/95 leading-relaxed m-0 text-left">
+            {analysis.desc}
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+            <div className="p-2.5 rounded-lg bg-white/10 border border-white/10 flex flex-col gap-1">
+              <span className="typo-caption uppercase font-bold text-amber-300 tracking-wider">Giao Tiếp &amp; Tương Tác</span>
+              <span className="text-xs text-white font-medium">
+                {analysis.score >= 90 ? 'Tâm ý tương thông, ít hiểu lầm, phản hồi nhanh chóng.' : analysis.score >= 80 ? 'Hài hòa, tôn trọng lẫn nhau trong công việc.' : 'Cần quy chế rõ ràng, lắng nghe đa chiều.'}
+              </span>
+            </div>
+            <div className="p-2.5 rounded-lg bg-white/10 border border-white/10 flex flex-col gap-1">
+              <span className="typo-caption uppercase font-bold text-cyan-300 tracking-wider">Thế Mạnh Phối Hợp</span>
+              <span className="text-xs text-white font-medium">
+                {analysis.score >= 90 ? 'Tạo lực đẩy mạnh mẽ cho dự án chiến lược và quản lý.' : 'Bổ trợ kỹ năng chuyên môn, tối ưu hóa vận hành.'}
+              </span>
+            </div>
+            <div className="p-2.5 rounded-lg bg-white/10 border border-white/10 flex flex-col gap-1">
+              <span className="typo-caption uppercase font-bold text-emerald-300 tracking-wider">Lời Khuyên Tối Ưu</span>
+              <span className="text-xs text-white font-medium">
+                {analysis.score >= 90 ? 'Phát huy tối đa thế mạnh đồng sáng tạo.' : 'Tập trung vào KPI minh bạch và chia sẻ mục tiêu chung.'}
+              </span>
+            </div>
+          </div>
+        </HoroscopeBentoCard>
+
+        {/* Quote Footer / Snippet */}
+        <HoroscopeBentoCard
+          as="div"
+          fxMode={currentFx.id}
+          disableTilt
+          style={{
+            background: 'linear-gradient(135deg, #065f46 0%, #134e4a 52%, #111827 100%)',
+            padding: '12px 16px',
           }}
           className="shrink-0 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 box-border"
         >
-          <div className="absolute -right-10 -bottom-10 w-44 h-44 bg-amber-400/15 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 flex items-start sm:items-center gap-3 min-w-0 flex-1">
-            <span className="typo-badge font-bold uppercase tracking-wider text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2.5 py-1 rounded-full shrink-0">
-              Triết Lý Lãnh Đạo
+            <span className="typo-badge font-bold uppercase tracking-wider text-emerald-300 bg-emerald-400/15 border border-emerald-400/30 px-2.5 py-1 rounded-full shrink-0">
+              Phong Thủy Nhân Sự
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-xs sm:text-sm font-play font-bold italic text-white leading-snug m-0">
-                “Lãnh đạo bền vững không đến từ uy quyền áp đặt, mà từ tầm nhìn sáng rõ, dữ liệu minh bạch, trái tim thấu cảm và kỷ luật hành động nhất quán mỗi ngày.”
+              <p className="text-xs sm:text-sm font-play font-medium text-emerald-100 leading-snug m-0">
+                Kết hợp tuổi {compatMyYear} ({analysis.z1}) và {compatPartnerYear} ({analysis.z2}) đạt độ tương hợp {analysis.score}% ({analysis.type}).
               </p>
-              <span className="typo-caption font-bold text-amber-300 mt-0.5 block">
-                — Triết lý lãnh đạo · Nguyễn Hùng Thái
-              </span>
             </div>
           </div>
           <button
             type="button"
             onClick={() =>
               copySnippet(
-                '“Lãnh đạo bền vững không đến từ uy quyền áp đặt, mà từ tầm nhìn sáng rõ, dữ liệu minh bạch, trái tim thấu cảm và kỷ luật hành động nhất quán mỗi ngày.” — Triết lý lãnh đạo · Nguyễn Hùng Thái'
+                `Đánh giá độ hợp tác công việc giữa tuổi ${compatMyYear} (${analysis.z1}) và ${compatPartnerYear} (${analysis.z2}): ${analysis.score}% - ${analysis.type}. ${analysis.desc}`
               )
             }
-            className="relative z-10 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-gray-200 transition-colors cursor-pointer shrink-0 self-end sm:self-center"
-            title="Sao chép câu nói"
+            className="relative z-10 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-200 transition-colors cursor-pointer shrink-0 self-end sm:self-center flex items-center gap-1.5 text-xs"
+            title="Sao chép báo cáo"
           >
             <Copy className="w-4 h-4" />
+            <span>Sao chép kết quả</span>
           </button>
         </HoroscopeBentoCard>
       </section>
@@ -1062,7 +1069,9 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
             fxMode={currentFx.id}
             disableTilt
             style={{
-              background: 'linear-gradient(135deg, #1e1b4b 0%, #0f172a 55%, #172554 100%)',
+              background: 'linear-gradient(135deg, rgba(30, 27, 75, 0.65) 0%, rgba(15, 23, 42, 0.65) 55%, rgba(23, 37, 84, 0.65) 100%)',
+              backdropFilter: 'blur(12px)',
+              WebkitBackdropFilter: 'blur(12px)',
               padding: '5px',
               gap: '0px',
               height: '100%',
@@ -1269,9 +1278,10 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
           border: 'none',
           borderRadius: '0px',
           background: 'transparent',
-          overflow: 'hidden',
+          overflowX: 'clip',
+          overflowY: 'visible',
         }}
-        className="main-card relative w-full max-w-full min-w-0 h-full mx-0 flex-1 flex flex-row items-stretch justify-start p-0 font-play text-left text-[var(--text-primary)] rounded-none overflow-hidden no-scrollbar z-10 select-none box-border"
+        className="main-card relative w-full max-w-full min-w-0 h-full mx-0 flex-1 flex flex-row items-stretch justify-start p-0 font-play text-left text-[var(--text-primary)] rounded-none overflow-x-clip overflow-y-visible no-scrollbar z-10 select-none box-border"
       >
         <div
           id="horoscope-cards-track"
@@ -1302,7 +1312,7 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = React.memo(() => {
           className="page-cards-track flex flex-row flex-nowrap items-stretch gap-[10px] h-full box-border"
         >
           {renderCard1HoSoVaLuanGiaiMainCard()}
-          {renderCardPillarsTrietLy()}
+          {renderCardWorkCompatibilityCalculator()}
         </div>
       </div>
 

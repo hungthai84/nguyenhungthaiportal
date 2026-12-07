@@ -18,6 +18,7 @@ import { ViewState } from '@/components/common/ViewState';
 import { getDefaultBannerVideoConfig } from '@/data/driveBannerDefaults';
 import { CompactBannerMenu } from '@/components/ui/CompactBannerMenu';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
+import { resolveTheme } from '@/config/ui/themeResolver';
 
 export interface MemoriesViewProps {
   currentTheme?: string;
@@ -27,6 +28,7 @@ interface ParallaxMemoryCardProps {
   item: MemoryPhoto;
   globalIdx: number;
   isBlurred?: boolean;
+  surfaceKind?: string;
   onHoverChange: (id: string | null) => void;
   onSelect: (idx: number) => void;
 }
@@ -36,7 +38,7 @@ interface ParallaxMemoryCardProps {
  * và hình ảnh hiển thị trong trẻo, sạch sẽ, không bị che khuất bởi chữ.
  */
 const ParallaxMemoryCard: React.FC<ParallaxMemoryCardProps> = React.memo(
-  ({ item, globalIdx, isBlurred = false, onHoverChange, onSelect }) => {
+  ({ item, globalIdx, isBlurred = false, surfaceKind = 'glass', onHoverChange, onSelect }) => {
     const cardRef = useRef<HTMLDivElement>(null);
     const shineRef = useRef<HTMLDivElement>(null);
     const imgRef = useRef<HTMLImageElement>(null);
@@ -56,7 +58,7 @@ const ParallaxMemoryCard: React.FC<ParallaxMemoryCardProps> = React.memo(
       const offsetY = e.clientY - rect.top;
       const offsetXPercentage = offsetX / w;
       const offsetYPercentage = offsetY / h;
-      const scale = 1.03;
+      const scale = 1.02;
       const dx = offsetX - w / 2;
       const dy = offsetY - h / 2;
       const theta = Math.atan2(dy, dx);
@@ -65,15 +67,15 @@ const ParallaxMemoryCard: React.FC<ParallaxMemoryCardProps> = React.memo(
         angle += 360;
       }
 
-      cardEl.style.transform = `perspective(1000px) translateX(${(0.5 - offsetXPercentage) * 8}px) translateY(${(0.5 - offsetYPercentage) * 8}px) scale3d(${scale}, ${scale}, ${scale}) rotateX(${(0.5 - offsetYPercentage) * 12}deg) rotateY(${(offsetXPercentage - 0.5) * 12}deg)`;
+      cardEl.style.transform = `perspective(1000px) translateX(${(0.5 - offsetXPercentage) * 6}px) translateY(${(0.5 - offsetYPercentage) * 6}px) scale3d(${scale}, ${scale}, ${scale}) rotateX(${(0.5 - offsetYPercentage) * 8}deg) rotateY(${(offsetXPercentage - 0.5) * 8}deg)`;
 
       if (shineRef.current) {
-        const shineAlpha = Math.max(0, (offsetYPercentage - 0.25) * 0.35);
+        const shineAlpha = Math.max(0, (offsetYPercentage - 0.25) * 0.28);
         shineRef.current.style.background = `linear-gradient(${angle}deg, rgba(255,255,255,${shineAlpha}) 0%, rgba(255,255,255,0) 80%)`;
       }
 
       if (imgRef.current) {
-        imgRef.current.style.transform = `translateX(${(offsetXPercentage - 0.5) * 8}px) translateY(${(offsetYPercentage - 0.5) * 8}px)`;
+        imgRef.current.style.transform = `translateX(${(offsetXPercentage - 0.5) * 6}px) translateY(${(offsetYPercentage - 0.5) * 6}px)`;
       }
     };
 
@@ -96,10 +98,11 @@ const ParallaxMemoryCard: React.FC<ParallaxMemoryCardProps> = React.memo(
         ref={cardRef}
         id={`memory-card-${item.id}`}
         data-element-name={`Thẻ kỷ niệm Pinterest: ${item.titleVi}`}
-        data-media-card="image"
+        data-memory-photo-card="true"
+        data-section-card="true"
         data-card-level="2"
         data-card-type="media"
-        data-card-surface="glass"
+        data-card-surface={surfaceKind}
         data-card-elevation="elevated"
         data-card-interaction="clickable"
         role="button"
@@ -119,60 +122,59 @@ const ParallaxMemoryCard: React.FC<ParallaxMemoryCardProps> = React.memo(
           }
         }}
         className={cn(
-          'pinterest-memory-card card memory-photo-item group relative break-inside-avoid mb-3.5 block rounded-[14px] overflow-hidden border border-[var(--border-subcard)] bg-[var(--surface-primary-bg,var(--bg-card))] shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-2',
+          'pinterest-memory-card card memory-photo-item group relative break-inside-avoid mb-2 flex flex-col p-[5px] rounded-[var(--radius-card,14px)] overflow-hidden border border-[var(--surface-secondary-border,var(--border-subcard))] bg-[var(--surface-secondary-bg,var(--bg-card))] shadow-[var(--surface-secondary-shadow,var(--shadow-card))] transition-all duration-300 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-2',
           isBlurred && 'blur'
         )}
+        style={{ padding: '5px' }}
       >
-        {/* Lớp ánh sáng phản chiếu gương khi rê chuột */}
-        <div ref={shineRef} className="shineLayer absolute inset-0 z-15 pointer-events-none" />
-
-        {/* Ảnh kỷ niệm độ nét cao với BlurUpImage & lazy loading */}
-        <BlurUpImage
-          ref={imgRef}
-          src={item.imageUrl}
-          fallbackSrc="https://i.postimg.cc/zBnjzm2t/Khong-bang-cap.png"
-          alt={item.titleVi}
-          priority={globalIdx < 6 ? 'eager' : 'lazy'}
-          variant="cover"
-          onReadyChange={(ok) => {
-            if (ok) setIsLoaded(true);
-          }}
-          className={cn(
-            'w-full h-auto object-cover block transition-transform duration-500 ease-out group-hover:scale-105',
-            !isLoaded && 'min-h-[220px]'
-          )}
-        />
-
-        {/* Huy hiệu năm cố định nhẹ nhàng góc trên bên phải */}
-        <div className="absolute top-2.5 right-2.5 z-20 pointer-events-none">
-          <span className="px-2 py-0.5 rounded-full typo-badge font-mono font-bold bg-black/60 text-amber-300 backdrop-blur-md border border-white/20 shadow-xs">
-            {item.year}
-          </span>
-        </div>
-
-        {/* Lớp thông tin tinh tế chỉ hiển thị dịu dàng khi rê chuột vào ảnh */}
+        {/* Khung hình ảnh lấp đầy thẻ kỷ niệm */}
         <div
-          aria-hidden="true"
-          className="memory-parallax-meta absolute inset-x-0 bottom-0 z-20 p-3 pt-8 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/45 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 pointer-events-none text-left"
+          data-media-card="image"
+          className="memory-card-media-frame relative w-full h-full min-h-[220px] overflow-hidden rounded-[calc(var(--radius-card,14px)-2px)] bg-slate-950/20 flex items-center justify-center"
         >
-          <div className="flex items-center gap-1.5 mb-1">
-            <span className="px-2 py-0.5 rounded-full typo-badge font-mono font-semibold bg-white/20 text-white backdrop-blur-md border border-white/25">
-              {item.tagVi}
-            </span>
-            {item.locationVi && (
-              <span className="typo-caption text-white/80 font-play truncate">
-                · {item.locationVi}
-              </span>
+          {/* Lớp ánh sáng phản chiếu gương khi rê chuột */}
+          <div ref={shineRef} className="shineLayer absolute inset-0 z-15 pointer-events-none" />
+
+          {/* Ảnh kỷ niệm độ nét cao lắp đầy */}
+          <BlurUpImage
+            ref={imgRef}
+            src={item.imageUrl}
+            fallbackSrc="https://i.postimg.cc/zBnjzm2t/Khong-bang-cap.png"
+            alt={item.titleVi}
+            priority={globalIdx < 6 ? 'eager' : 'lazy'}
+            variant="cover"
+            onReadyChange={(ok) => {
+              if (ok) setIsLoaded(true);
+            }}
+            className={cn(
+              'absolute inset-0 w-full h-full object-cover block transition-transform duration-500 ease-out group-hover:scale-105',
+              !isLoaded && 'min-h-[220px]'
             )}
+          />
+
+          {/* Huy hiệu năm cố định góc trên bên phải */}
+          <div className="absolute top-2.5 right-2.5 z-20 pointer-events-none">
+            <span className="px-2 py-0.5 rounded-md typo-badge font-mono font-bold bg-black/70 text-amber-300 backdrop-blur-md border border-white/20 shadow-xs">
+              {item.year}
+            </span>
           </div>
 
-          <h3 className="typo-h4 font-play font-bold text-white leading-snug line-clamp-2 drop-shadow-sm m-0">
-            {formatCardTitle(item.titleVi)}
-          </h3>
+          {/* Overlay tiêu đề và nội dung: Chỉ xuất hiện khi hover */}
+          <div className="absolute inset-0 z-25 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 text-left">
+            <div className="flex items-center gap-1.5 typo-caption mb-1">
+              <span className="font-bold uppercase tracking-wider text-[11px] text-amber-300 shrink-0">
+                {item.tagVi}
+              </span>
+              {item.locationVi && (
+                <span className="text-slate-200 truncate text-[11px]">
+                  · {item.locationVi}
+                </span>
+              )}
+            </div>
 
-          <div className="flex items-center gap-1 mt-1 typo-caption text-emerald-300 font-medium">
-            <WebIcon name="maximize-2" className="w-3 h-3 shrink-0" />
-            <span>Bấm xem chi tiết</span>
+            <h3 className="typo-h4 font-play font-bold text-white leading-snug line-clamp-2 m-0 drop-shadow-sm">
+              {formatCardTitle(item.titleVi)}
+            </h3>
           </div>
         </div>
       </div>
@@ -208,10 +210,11 @@ LazyFilmstripThumb.displayName = 'LazyFilmstripThumb';
 
 export const MemoriesView: React.FC<MemoriesViewProps> = ({ currentTheme = 'liquid-glass' }) => {
   const { showToast } = useToast();
-  const { isDark: themeIsDark } = useTheme();
+  const { isDark: themeIsDark, cardStyle } = useTheme();
   const { language } = useLanguage();
   const isEn = language === 'en';
-  const isDark = themeIsDark || currentTheme.includes('dark');
+  const resolvedTheme = useMemo(() => resolveTheme(cardStyle || currentTheme), [cardStyle, currentTheme]);
+  const isDark = themeIsDark || resolvedTheme.isDark;
   const [companyFilter, setCompanyFilter] = useState<string>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -350,10 +353,12 @@ export const MemoriesView: React.FC<MemoriesViewProps> = ({ currentTheme = 'liqu
           data-element-type="card"
           data-element-page="memories"
           data-element-parent="memories-cards-track"
-          className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start p-2.5 sm:p-[15px] gap-3 rounded-[var(--radius-global,var(--radius-main,14px))] overflow-x-hidden overflow-y-auto glass-scrollbar font-play select-none text-left box-border"
+          style={{ padding: '10px', gap: '10px' }}
+          className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start p-[10px] gap-[10px] rounded-[var(--radius-global,var(--radius-main,14px))] overflow-x-hidden overflow-y-auto glass-scrollbar font-play select-none text-left box-border"
         >
           <div
-            className="w-full flex flex-col justify-start gap-3 transition-all duration-500 opacity-100 scale-100"
+            style={{ width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}
+            className="w-full flex flex-col justify-start items-center gap-[10px] transition-all duration-500 opacity-100 scale-100"
           >
           {/* 1. HERO BANNER TRANG KỶ NIM */}
           <section
@@ -540,7 +545,8 @@ export const MemoriesView: React.FC<MemoriesViewProps> = ({ currentTheme = 'liqu
           <div
             data-scrollable="true"
             data-no-wheel-horizontal="true"
-            className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden glass-scrollbar"
+            style={{ width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}
+            className="flex-1 w-full max-w-full min-h-0 overflow-y-auto overflow-x-hidden glass-scrollbar px-[10px] pb-[10px]"
           >
             {filteredMemories.length === 0 ? (
               <div className="w-full flex-grow relative min-h-[360px]">
@@ -557,7 +563,8 @@ export const MemoriesView: React.FC<MemoriesViewProps> = ({ currentTheme = 'liqu
             ) : (
               <div
                 id="memories-grid"
-                className="w-full columns-1 sm:columns-2 lg:columns-4 gap-3.5 space-y-3.5 pt-1"
+                style={{ width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}
+                className="w-full max-w-full columns-1 sm:columns-2 lg:columns-4 gap-[10px] space-y-[10px] pt-1 mx-auto"
               >
                 {filteredMemories.map((item, idx) => (
                   <ParallaxMemoryCard
@@ -565,6 +572,7 @@ export const MemoriesView: React.FC<MemoriesViewProps> = ({ currentTheme = 'liqu
                     item={item}
                     globalIdx={idx}
                     isBlurred={hoveredCardId !== null && hoveredCardId !== String(item.id)}
+                    surfaceKind={resolvedTheme.effect.surfaceKind}
                     onHoverChange={setHoveredCardId}
                     onSelect={(selectIdx) => {
                       setActiveLightboxIdx(selectIdx);

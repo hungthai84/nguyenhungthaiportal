@@ -544,7 +544,7 @@ export default function App() {
     if (footerEl) ro?.observe(footerEl);
     const homeTarget = document.getElementById('home-main-card-1');
     if (homeTarget) ro?.observe(homeTarget);
-    const mainViewport = document.getElementById('global-content-viewport');
+    const mainViewport = document.getElementById('app-content-wrapper') || document.getElementById('global-content-viewport');
     if (mainViewport) ro?.observe(mainViewport);
     window.addEventListener('resize', scheduleSync, { passive: true });
 
@@ -710,7 +710,7 @@ export default function App() {
       rootEl.scrollTo({ top: 0, behavior: 'smooth' });
       rootEl
         .querySelectorAll<HTMLElement>(
-          '.overflow-y-auto, .overflow-auto, #global-content-viewport, .main-card'
+          '.overflow-y-auto, .overflow-auto, #app-content-wrapper, #global-content-viewport, .main-card'
         )
         .forEach((el) => {
           el.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1265,7 +1265,8 @@ export default function App() {
       {/* MAIN CENTER CARD: Center Zone 82% chiều cao, padding trên/dưới 10px, trái/phải 0px (100% khi xem Trang Tải PDF) */}
       <main
         ref={mainViewportRef}
-        id="global-content-viewport"
+        id="app-content-wrapper"
+        data-viewport="app-content-wrapper"
         data-element-name="Khung hiển thị nội dung chính"
         data-element-type="container"
         data-element-page="global"

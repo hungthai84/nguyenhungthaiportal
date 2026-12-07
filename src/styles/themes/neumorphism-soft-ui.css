@@ -934,10 +934,10 @@ html[data-card-style="neumorphism-soft-ui"] :is(
    -------------------------------------------------------------------------- */
 html:root[data-card-style="neumorphism-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"],
 html:root[data-card-style="neumorphism-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:hover,
-html:root[data-card-style="neumorphism-soft-ui"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"],
-html:root[data-card-style="neumorphism-soft-ui"] body #services-page-container #services-expanded-card.service-bento-light-host,
-html:root[data-card-style="neumorphism-soft-ui"] body #services-page-container #services-expanded-card.service-bento-light-host .bento-item,
-html:root[data-card-style="neumorphism-soft-ui"] body #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id],
+html:root[data-card-style="neumorphism-soft-ui"] body #services-page-container .service-card.domain-card,
+html:root[data-card-style="neumorphism-soft-ui"] body #services-page-container #services-expanded-card:is(.service-bento-light-host, .service-expanded-theme-sync),
+html:root[data-card-style="neumorphism-soft-ui"] body #services-page-container #services-expanded-card:is(.service-bento-light-host, .service-expanded-theme-sync) .bento-item,
+html:root[data-card-style="neumorphism-soft-ui"] body #services-page-container #services-expanded-card:is(.service-bento-light-host, .service-expanded-theme-sync) .bento-item[data-bento-tile-id],
 html:root[data-card-style="neumorphism-soft-ui"] body #experience-main-card #experience-bento-grid .exp-studio-card {
   background: var(--neu-base, #e0e5ec) !important;
   background-color: var(--neu-base, #e0e5ec) !important;
@@ -949,7 +949,7 @@ html:root[data-card-style="neumorphism-soft-ui"] body #experience-main-card #exp
   color: #1e293b !important;
 }
 
-html:root[data-card-style="neumorphism-soft-ui"] body #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-bento-subtile,
+html:root[data-card-style="neumorphism-soft-ui"] body #services-page-container #services-expanded-card:is(.service-bento-light-host, .service-expanded-theme-sync) .bento-item .service-bento-subtile,
 html:root[data-card-style="neumorphism-soft-ui"] body #experience-main-card #experience-bento-grid .exp-studio-card .exp-studio-subtile,
 html:root[data-card-style="neumorphism-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"] .sys-category-pill {
   background: var(--neu-base, #e0e5ec) !important;

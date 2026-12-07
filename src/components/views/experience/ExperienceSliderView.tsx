@@ -569,146 +569,38 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                       isPeekSlide && 'swiper-slide-peek'
                     )}
                   >
-                    {/* Merged Timeline Node Cap: Continuous Dashed Rail + Logo Halo + Year & Year Pill */}
-                    <div className="exp-merged-timeline-cap relative w-full flex flex-col items-center shrink-0 pt-2 pb-0.5 select-none">
-                      {extendedSlides.length > 1 && (
-                        <span
-                          aria-hidden="true"
-                          className={cn(
-                            'pointer-events-none absolute top-[34px] sm:top-[37px] h-0 border-t-2 border-dashed',
-                            isFirstSlide
-                              ? 'left-1/2 right-0'
-                              : isLastSlide
-                                ? 'left-0 right-1/2'
-                                : 'inset-x-0'
-                          )}
-                          style={{
-                            borderColor: isWalnutWood
-                              ? 'rgba(245, 196, 120, 0.85)'
-                              : isDarkLeather || isBrownLeather
-                                ? 'rgba(229, 184, 126, 0.85)'
-                                : isDarkSurface
-                                  ? 'rgba(56, 189, 248, 0.78)'
-                                  : 'rgba(37, 99, 235, 0.68)',
-                          }}
-                        />
-                      )}
-
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (didDragRef.current) return;
-                          if (isActiveCenter) {
-                            SoundEngine.playTap?.();
-                            onSelectMilestone(item.key, origIdx);
-                          } else {
-                            handleSelectBullet(origIdx);
-                          }
-                        }}
-                        aria-current={isActiveCenter ? 'step' : undefined}
-                        title={`${item.yearBadge} · ${item.shortName}`}
-                        data-transparent-btn="true"
+                    {/* Continuous Horizontal Dashed Timeline Rail behind the attached crest */}
+                    {extendedSlides.length > 1 && (
+                      <span
+                        aria-hidden="true"
                         className={cn(
-                          'no-theme-btn exp-timeline-node-btn group relative z-20 flex flex-col items-center gap-1.5 shrink-0 cursor-pointer bg-transparent border-0 p-0 shadow-none transition-transform duration-200 focus-visible:outline-none',
-                          isActiveCenter ? 'scale-[1.03]' : 'opacity-90 hover:opacity-100 hover:scale-[1.03]'
+                          'exp-timeline-rail pointer-events-none absolute top-[34px] sm:top-[37px] h-0 border-t-2 border-dashed z-0',
+                          isFirstSlide
+                            ? 'left-1/2 right-0'
+                            : isLastSlide
+                              ? 'left-0 right-1/2'
+                              : 'inset-x-0'
                         )}
                         style={{
-                          background: 'transparent',
-                          backgroundColor: 'transparent',
-                          backgroundImage: 'none',
-                          border: 'none',
-                          boxShadow: 'none',
-                          backdropFilter: 'none',
-                          WebkitBackdropFilter: 'none',
+                          borderColor: isWalnutWood
+                            ? 'rgba(245, 196, 120, 0.85)'
+                            : isDarkLeather || isBrownLeather
+                              ? 'rgba(229, 184, 126, 0.85)'
+                              : isDarkSurface
+                                ? 'rgba(56, 189, 248, 0.78)'
+                                : 'rgba(37, 99, 235, 0.68)',
                         }}
-                      >
-                        <span className="relative flex items-center justify-center w-[52px] h-[52px] sm:w-[58px] sm:h-[58px]">
-                          {isActiveCenter && (
-                            <>
-                              <span
-                                aria-hidden="true"
-                                className="absolute -inset-2 rounded-full opacity-75 blur-[8px] pointer-events-none"
-                                style={{
-                                  background:
-                                    'conic-gradient(from 45deg, #EC4899, #8B5CF6, #38BDF8, #EC4899)',
-                                }}
-                              />
-                              <span
-                                aria-hidden="true"
-                                className="absolute -inset-[2.5px] rounded-full pointer-events-none"
-                                style={{
-                                  background:
-                                    'conic-gradient(from 45deg, #EC4899, #8B5CF6, #38BDF8, #EC4899)',
-                                }}
-                              />
-                            </>
-                          )}
-                          <span className="relative z-10 w-full h-full rounded-full p-0 flex items-center justify-center overflow-hidden bg-transparent border-0 ring-0 shadow-none transition-transform duration-200">
-                            <BlurUpImage
-                              src={item.logo}
-                              fallbackSrc={resolveCompanyLogo(item.shortName)}
-                              alt={item.shortName}
-                              priority={isActiveCenter ? 'eager' : 'lazy'}
-                              variant="contain"
-                              draggable={false}
-                              className="w-full h-full object-contain rounded-full select-none pointer-events-none"
-                            />
-                          </span>
-                        </span>
+                      />
+                    )}
 
-                        <div className="relative flex flex-col items-center">
-                          <span
-                            className={cn(
-                              'inline-flex items-center justify-center gap-1 typo-badge leading-none tabular-nums whitespace-nowrap transition-all duration-200',
-                              isActiveCenter
-                                ? 'px-3 py-1 rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#2563EB] text-white font-bold shadow-md border border-white/40'
-                                : 'px-2 py-0.5 rounded-full font-bold'
-                            )}
-                            style={
-                              isActiveCenter
-                                ? undefined
-                                : {
-                                    color:
-                                      isWalnutWood || isDarkLeather || isBrownLeather
-                                        ? 'rgba(255, 245, 232, 0.92)'
-                                        : isDarkSurface
-                                          ? '#E2E8F0'
-                                          : '#0F172A',
-                                  }
-                            }
-                          >
-                            <WebIcon
-                              name="calendar"
-                              className={cn(
-                                'w-3 h-3 shrink-0',
-                                isActiveCenter ? 'text-amber-300' : 'text-[#2563EB] dark:text-sky-400'
-                              )}
-                            />
-                            <span>{item.period || shortYear}</span>
-                            {isActiveCenter && (
-                              <span className="typo-badge font-semibold opacity-95">· Đang xem</span>
-                            )}
-                          </span>
-                          <span
-                            aria-hidden="true"
-                            className={cn(
-                              'w-2.5 h-2.5 rotate-45 -mt-1 rounded-[1px] transition-opacity duration-200',
-                              isActiveCenter ? 'bg-[#2563EB] opacity-100' : 'opacity-0'
-                            )}
-                          />
-                        </div>
-                      </button>
-                    </div>
-
-                    {/* 3D Curved Perspective Shell & Interactive 360° Rotor Card */}
+                    {/* 3D Curved Perspective Shell & Interactive 360° Rotor Card (Logo Crest attached directly to Board) */}
                     <div
                       ref={(el) => {
                         slotItemRefs.current[slotIdx] = el;
                       }}
                       id={isActiveCenter ? `milestone-card-${item.key}` : undefined}
                       data-milestone-key={item.key}
-                      className="exp-360-card-shell relative flex-1 min-h-0 flex flex-col justify-between overflow-visible"
+                      className="exp-360-card-shell relative z-10 flex-1 min-h-0 flex flex-col justify-between overflow-visible"
                       onPointerMove={(e) => {
                         const rect = e.currentTarget.getBoundingClientRect();
                         const x = e.clientX - rect.left;
@@ -731,7 +623,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                     >
                       <div
                         className={cn(
-                          'exp-360-card-rotor',
+                          'exp-360-card-rotor flex flex-col items-stretch w-full h-full overflow-visible',
                           isTilting && 'is-tilting',
                           spinDeg > 0 && 'is-spinning-360'
                         )}
@@ -739,231 +631,343 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                           transform: `translateZ(${baseTranslateZ}px) rotateY(${baseRotateY + spinDeg + tiltState.ry}deg) rotateX(${tiltState.rx}deg) scale(${baseScale})`,
                         }}
                       >
-                        {/* FRONT FACE */}
-                        <div
-                          role="button"
-                          tabIndex={0}
-                          onClick={() => {
-                            if (didDragRef.current) return;
-                            SoundEngine.playTap?.();
-                            setActiveCarouselIdx(origIdx);
-                            setVisualTrackIdx(slotIdx);
-                            onSelectMilestone(item.key, origIdx);
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              SoundEngine.playTap?.();
-                              setActiveCarouselIdx(origIdx);
-                              setVisualTrackIdx(slotIdx);
-                              onSelectMilestone(item.key, origIdx);
-                            }
-                          }}
-                          className={cn(
-                            'exp-360-face exp-360-face-front news-card-item relative w-full h-full flex flex-col justify-between gap-2 overflow-hidden cursor-pointer',
-                            isHighlighted && 'active'
-                          )}
-                          style={{ padding: '14px' }}
-                        >
-                          {/* Specular Sheen Highlight */}
-                          <div
-                            aria-hidden="true"
-                            className="absolute inset-0 pointer-events-none opacity-25 transition-opacity duration-300"
-                            style={{
-                              background: `radial-gradient(circle 260px at ${tiltState.sx}% ${tiltState.sy}%, rgba(255,255,255,0.38) 0%, transparent 70%)`,
+                        {/* Attached Logo Crest: moves, tilts, scales & spins 360° in lockstep with the card board */}
+                        <div className="exp-merged-timeline-cap exp-card-attached-logo relative w-full flex flex-col items-center shrink-0 pt-2 pb-0 select-none z-20">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (didDragRef.current) return;
+                              if (isActiveCenter) {
+                                SoundEngine.playTap?.();
+                                onSelectMilestone(item.key, origIdx);
+                              } else {
+                                handleSelectBullet(origIdx);
+                              }
                             }}
-                          />
-
-                          {/* Hàng trên cùng: Icon lịch + Năm + Thời gian + Nút 360° trực tiếp trên thẻ */}
-                          <div className="exp-card-top-row w-full flex items-start justify-between gap-2.5 shrink-0 pt-0.5 relative z-10">
-                            <div className="news-card-date !mb-0 flex flex-col gap-1 min-w-0 flex-1">
-                              <span className="news-card-date-title !flex flex-row items-center gap-1.5 !mb-0 whitespace-nowrap">
-                                <WebIcon
-                                  name="calendar"
-                                  className={cn(
-                                    'w-4 h-4 shrink-0',
-                                    isActiveCenter ? 'text-[#EC4899]' : 'text-[#2563EB] dark:text-sky-400'
-                                  )}
-                                />
-                                <span className="leading-none font-bold text-[#2563EB] dark:text-sky-400">
-                                  {item.yearBadge}
-                                </span>
-                              </span>
-                              <span className="news-card-date-txt inline-flex items-center gap-1 typo-caption font-semibold opacity-90 truncate">
-                                <WebIcon name="calendar" className="w-3 h-3 shrink-0 opacity-75" />
-                                <span className="truncate">
-                                  {item.period && item.tenure
-                                    ? `${item.period} · ${item.tenure}`
-                                    : item.period || item.tenure || item.yearBadge}
-                                </span>
-                              </span>
-                              <span
-                                aria-hidden="true"
-                                className="h-[2px] w-full max-w-[180px] rounded-full mt-0.5 opacity-80"
-                                style={{
-                                  background:
-                                    'linear-gradient(90deg, #38BDF8 0%, #818CF8 45%, #F472B6 80%, #FBBF24 100%)',
-                                }}
-                              />
-                            </div>
-
-                            <div className="flex items-center gap-1.5 shrink-0">
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  triggerCardSpin360(slotKey);
-                                }}
-                                className="exp-card-360-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full typo-caption font-bold shadow-sm transition-transform hover:scale-110 active:scale-95 bg-gradient-to-r from-[#0EA5E9] to-[#2563EB] text-white border border-white/30 cursor-pointer"
-                                title="Xoay thẻ 360°"
-                              >
-                                <WebIcon name="rotate-cw" className="w-3 h-3 text-amber-200 animate-spin-slow" />
-                                <span>360°</span>
-                              </button>
-
-                              {cardLogos.length > 1 && (
-                                <div className="exp-card-logo-group flex items-center justify-end shrink-0 -space-x-2">
-                                  {cardLogos.map((lg, lgIdx) => (
-                                    <div
-                                      key={`${item.key}-logo-${lgIdx}`}
-                                      className={cn(
-                                        logoSizeClass,
-                                        'rounded-full bg-transparent border-0 ring-0 p-0 shadow-none overflow-hidden flex items-center justify-center shrink-0'
-                                      )}
-                                      title={lg.alt}
-                                    >
-                                      <BlurUpImage
-                                        src={lg.src}
-                                        fallbackSrc={resolveCompanyLogo(lg.alt || item.shortName)}
-                                        alt={lg.alt}
-                                        variant="contain"
-                                        draggable={false}
-                                        className="w-full h-full object-contain rounded-full select-none pointer-events-none"
-                                      />
-                                    </div>
-                                  ))}
-                                </div>
+                            aria-current={isActiveCenter ? 'step' : undefined}
+                            title={`${item.yearBadge} · ${item.shortName}`}
+                            data-transparent-btn="true"
+                            className={cn(
+                              'no-theme-btn exp-timeline-node-btn group relative z-20 flex flex-col items-center gap-1.5 shrink-0 cursor-pointer bg-transparent border-0 p-0 shadow-none transition-transform duration-200 focus-visible:outline-none',
+                              isActiveCenter ? 'scale-[1.03]' : 'opacity-90 hover:opacity-100 hover:scale-[1.03]'
+                            )}
+                            style={{
+                              background: 'transparent',
+                              backgroundColor: 'transparent',
+                              backgroundImage: 'none',
+                              border: 'none',
+                              boxShadow: 'none',
+                              backdropFilter: 'none',
+                              WebkitBackdropFilter: 'none',
+                            }}
+                          >
+                            <span className="relative flex items-center justify-center w-[52px] h-[52px] sm:w-[58px] sm:h-[58px]">
+                              {isActiveCenter && (
+                                <>
+                                  <span
+                                    aria-hidden="true"
+                                    className="absolute -inset-2 rounded-full opacity-75 blur-[8px] pointer-events-none"
+                                    style={{
+                                      background:
+                                        'conic-gradient(from 45deg, #EC4899, #8B5CF6, #38BDF8, #EC4899)',
+                                    }}
+                                  />
+                                  <span
+                                    aria-hidden="true"
+                                    className="absolute -inset-[2.5px] rounded-full pointer-events-none"
+                                    style={{
+                                      background:
+                                        'conic-gradient(from 45deg, #EC4899, #8B5CF6, #38BDF8, #EC4899)',
+                                    }}
+                                  />
+                                </>
                               )}
-                            </div>
-                          </div>
-
-                          {/* 4 Sub-row đồng bộ */}
-                          <div className="news-card-txt !mb-0 w-full !flex flex-col gap-1 typo-caption leading-snug shrink-0 relative z-10">
-                            <div
-                              className="exp-card-framed-box news-card-title !my-0 w-full rounded-[9px] border-0 px-2.5 py-1.5 flex flex-row items-center gap-2 shrink-0 min-w-0"
-                              title={item.shortName}
-                              style={{ border: 'none', outline: 'none' }}
-                            >
-                              <span className="w-5 h-5 rounded-full overflow-hidden flex items-center justify-center shrink-0 bg-transparent">
+                              <span className="relative z-10 w-full h-full rounded-full p-0 flex items-center justify-center overflow-hidden bg-transparent border-0 ring-0 shadow-none transition-transform duration-200">
                                 <BlurUpImage
                                   src={item.logo}
                                   fallbackSrc={resolveCompanyLogo(item.shortName)}
-                                  alt={`Logo ${item.shortName}`}
+                                  alt={item.shortName}
+                                  priority={isActiveCenter ? 'eager' : 'lazy'}
                                   variant="contain"
                                   draggable={false}
                                   className="w-full h-full object-contain rounded-full select-none pointer-events-none"
                                 />
                               </span>
-                              <h3 className="truncate min-w-0 flex-1 typo-body-sm font-bold leading-snug m-0">
-                                {item.shortName}
-                              </h3>
-                            </div>
+                            </span>
 
-                            <div
-                              className="exp-card-framed-box w-full rounded-[9px] border-0 px-2.5 py-1 flex items-center gap-2 min-w-0"
-                              style={{ border: 'none', outline: 'none' }}
-                            >
-                              <WebIcon name="user-check" className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
-                              <span className="min-w-0 truncate typo-caption">
-                                <strong className="font-bold">Chức vụ:</strong>{' '}
-                                <span className="font-bold text-[#EE2A7B]">
-                                  {item.roleTitle || item.roleSummary}
-                                </span>
+                            <div className="relative flex flex-col items-center">
+                              <span
+                                className={cn(
+                                  'inline-flex items-center justify-center gap-1 typo-badge leading-none tabular-nums whitespace-nowrap transition-all duration-200',
+                                  isActiveCenter
+                                    ? 'px-3 py-1 rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#2563EB] text-white font-bold shadow-md border border-white/40'
+                                    : 'px-2 py-0.5 rounded-full font-bold'
+                                )}
+                                style={
+                                  isActiveCenter
+                                    ? undefined
+                                    : {
+                                        color:
+                                          isWalnutWood || isDarkLeather || isBrownLeather
+                                            ? 'rgba(255, 245, 232, 0.92)'
+                                            : isDarkSurface
+                                              ? '#E2E8F0'
+                                              : '#0F172A',
+                                      }
+                                }
+                              >
+                                <WebIcon
+                                  name="calendar"
+                                  className={cn(
+                                    'w-3 h-3 shrink-0',
+                                    isActiveCenter ? 'text-amber-300' : 'text-[#2563EB] dark:text-sky-400'
+                                  )}
+                                />
+                                <span>{item.period || shortYear}</span>
+                                {isActiveCenter && (
+                                  <span className="typo-badge font-semibold opacity-95">· Đang xem</span>
+                                )}
                               </span>
-                            </div>
-
-                            <div
-                              className="exp-card-framed-box w-full rounded-[9px] border-0 px-2.5 py-1 flex items-center gap-2 min-w-0"
-                              style={{ border: 'none', outline: 'none' }}
-                            >
-                              <WebIcon name="users" className="w-3.5 h-3.5 shrink-0 text-amber-500" />
-                              <span className="min-w-0 truncate typo-caption">
-                                <strong className="font-bold">Quản lý:</strong>{' '}
-                                <span>{item.headcountLabel}</span>
-                              </span>
-                            </div>
-
-                            <div
-                              className="exp-card-framed-box w-full rounded-[9px] border-0 px-2.5 py-1 flex items-start gap-2 min-w-0"
-                              title={item.description}
-                              style={{ border: 'none', outline: 'none' }}
-                            >
-                              <WebIcon
-                                name="info"
-                                className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#2563EB] dark:text-sky-400"
+                              <span
+                                aria-hidden="true"
+                                className={cn(
+                                  'w-2.5 h-2.5 rotate-45 -mt-1 -mb-[3px] rounded-[1px] transition-opacity duration-200',
+                                  isActiveCenter ? 'bg-[#2563EB] opacity-100' : 'opacity-0'
+                                )}
                               />
-                              <span className="min-w-0 line-clamp-2 typo-caption">
-                                <strong className="font-bold">Giới thiệu:</strong>{' '}
-                                <span>{item.description}</span>
-                              </span>
                             </div>
-                          </div>
-
-                          {/* Banner đáy thẻ sắc nét */}
-                          <div className="news-card-img !mt-auto flex-1 min-h-[108px] w-full overflow-hidden rounded-[12px] relative bg-slate-900/5 dark:bg-white/5 flex items-center justify-center z-10">
-                            <BlurUpImage
-                              src={item.bannerUrl || item.logo}
-                              fallbackSrc={item.logo || resolveCompanyLogo(item.shortName)}
-                              alt={`Banner công việc ${item.shortName}`}
-                              variant="cover"
-                              draggable={false}
-                              className="w-full h-full object-cover object-center select-none pointer-events-none"
-                            />
-                          </div>
+                          </button>
                         </div>
 
-                        {/* BACK FACE (3D Collector Reverse Side) */}
-                        <div
-                          role="button"
-                          tabIndex={0}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            triggerCardSpin360(slotKey);
-                          }}
-                          className="exp-360-face exp-360-face-back relative w-full h-full p-4 flex flex-col items-center justify-center gap-3 text-center cursor-pointer select-none"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="absolute inset-0 rounded-[14px] opacity-15 pointer-events-none"
-                            style={{
-                              background:
-                                'radial-gradient(circle at 50% 30%, #38BDF8 0%, #8B5CF6 60%, transparent 100%)',
+                        {/* Card Faces Container (Front & Back isolated from attached logo crest) */}
+                        <div className="exp-360-card-faces relative flex-1 min-h-0 w-full flex flex-col [transform-style:preserve-3d]">
+                          {/* FRONT FACE */}
+                          <div
+                            role="button"
+                            tabIndex={0}
+                            onClick={() => {
+                              if (didDragRef.current) return;
+                              SoundEngine.playTap?.();
+                              setActiveCarouselIdx(origIdx);
+                              setVisualTrackIdx(slotIdx);
+                              onSelectMilestone(item.key, origIdx);
                             }}
-                          />
-                          <div className="relative z-10 w-16 h-16 rounded-full p-2 bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg">
-                            <BlurUpImage
-                              src={item.logo}
-                              fallbackSrc={resolveCompanyLogo(item.shortName)}
-                              alt={item.shortName}
-                              variant="contain"
-                              draggable={false}
-                              className="w-full h-full object-contain rounded-full select-none pointer-events-none"
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                SoundEngine.playTap?.();
+                                setActiveCarouselIdx(origIdx);
+                                setVisualTrackIdx(slotIdx);
+                                onSelectMilestone(item.key, origIdx);
+                              }
+                            }}
+                            className={cn(
+                              'exp-360-face exp-360-face-front news-card-item relative w-full h-full flex flex-col justify-between gap-2 overflow-hidden cursor-pointer',
+                              isHighlighted && 'active'
+                            )}
+                            style={{ padding: '14px' }}
+                          >
+                            {/* Specular Sheen Highlight */}
+                            <div
+                              aria-hidden="true"
+                              className="absolute inset-0 pointer-events-none opacity-25 transition-opacity duration-300"
+                              style={{
+                                background: `radial-gradient(circle 260px at ${tiltState.sx}% ${tiltState.sy}%, rgba(255,255,255,0.38) 0%, transparent 70%)`,
+                              }}
                             />
+
+                            {/* Hàng trên cùng: Icon lịch + Năm + Thời gian + Nút 360° trực tiếp trên thẻ */}
+                            <div className="exp-card-top-row w-full flex items-start justify-between gap-2.5 shrink-0 pt-0.5 relative z-10">
+                              <div className="news-card-date !mb-0 flex flex-col gap-1 min-w-0 flex-1">
+                                <span className="news-card-date-title !flex flex-row items-center gap-1.5 !mb-0 whitespace-nowrap">
+                                  <WebIcon
+                                    name="calendar"
+                                    className={cn(
+                                      'w-4 h-4 shrink-0',
+                                      isActiveCenter ? 'text-[#EC4899]' : 'text-[#2563EB] dark:text-sky-400'
+                                    )}
+                                  />
+                                  <span className="leading-none font-bold text-[#2563EB] dark:text-sky-400">
+                                    {item.yearBadge}
+                                  </span>
+                                </span>
+                                <span className="news-card-date-txt inline-flex items-center gap-1 typo-caption font-semibold opacity-90 truncate">
+                                  <WebIcon name="calendar" className="w-3 h-3 shrink-0 opacity-75" />
+                                  <span className="truncate">
+                                    {item.period && item.tenure
+                                      ? `${item.period} · ${item.tenure}`
+                                      : item.period || item.tenure || item.yearBadge}
+                                  </span>
+                                </span>
+                                <span
+                                  aria-hidden="true"
+                                  className="h-[2px] w-full max-w-[180px] rounded-full mt-0.5 opacity-80"
+                                  style={{
+                                    background:
+                                      'linear-gradient(90deg, #38BDF8 0%, #818CF8 45%, #F472B6 80%, #FBBF24 100%)',
+                                  }}
+                                />
+                              </div>
+
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    triggerCardSpin360(slotKey);
+                                  }}
+                                  className="exp-card-360-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full typo-caption font-bold shadow-sm transition-transform hover:scale-110 active:scale-95 bg-gradient-to-r from-[#0EA5E9] to-[#2563EB] text-white border border-white/30 cursor-pointer"
+                                  title="Xoay thẻ 360°"
+                                >
+                                  <WebIcon name="rotate-cw" className="w-3 h-3 text-amber-200 animate-spin-slow" />
+                                  <span>360°</span>
+                                </button>
+
+                                {cardLogos.length > 1 && (
+                                  <div className="exp-card-logo-group flex items-center justify-end shrink-0 -space-x-2">
+                                    {cardLogos.map((lg, lgIdx) => (
+                                      <div
+                                        key={`${item.key}-logo-${lgIdx}`}
+                                        className={cn(
+                                          logoSizeClass,
+                                          'rounded-full bg-transparent border-0 ring-0 p-0 shadow-none overflow-hidden flex items-center justify-center shrink-0'
+                                        )}
+                                        title={lg.alt}
+                                      >
+                                        <BlurUpImage
+                                          src={lg.src}
+                                          fallbackSrc={resolveCompanyLogo(lg.alt || item.shortName)}
+                                          alt={lg.alt}
+                                          variant="contain"
+                                          draggable={false}
+                                          className="w-full h-full object-contain rounded-full select-none pointer-events-none"
+                                        />
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+
+                            {/* 4 Sub-row đồng bộ */}
+                            <div className="news-card-txt !mb-0 w-full !flex flex-col gap-1 typo-caption leading-snug shrink-0 relative z-10">
+                              <div
+                                className="exp-card-framed-box news-card-title !my-0 w-full rounded-[9px] border-0 px-2.5 py-1.5 flex flex-row items-center gap-2 shrink-0 min-w-0"
+                                title={item.shortName}
+                                style={{ border: 'none', outline: 'none' }}
+                              >
+                                <span className="w-5 h-5 rounded-full overflow-hidden flex items-center justify-center shrink-0 bg-transparent">
+                                  <BlurUpImage
+                                    src={item.logo}
+                                    fallbackSrc={resolveCompanyLogo(item.shortName)}
+                                    alt={`Logo ${item.shortName}`}
+                                    variant="contain"
+                                    draggable={false}
+                                    className="w-full h-full object-contain rounded-full select-none pointer-events-none"
+                                  />
+                                </span>
+                                <h3 className="truncate min-w-0 flex-1 typo-body-sm font-bold leading-snug m-0">
+                                  {item.shortName}
+                                </h3>
+                              </div>
+
+                              <div
+                                className="exp-card-framed-box w-full rounded-[9px] border-0 px-2.5 py-1 flex items-center gap-2 min-w-0"
+                                style={{ border: 'none', outline: 'none' }}
+                              >
+                                <WebIcon name="user-check" className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
+                                <span className="min-w-0 truncate typo-caption">
+                                  <strong className="font-bold">Chức vụ:</strong>{' '}
+                                  <span className="font-bold text-[#EE2A7B]">
+                                    {item.roleTitle || item.roleSummary}
+                                  </span>
+                                </span>
+                              </div>
+
+                              <div
+                                className="exp-card-framed-box w-full rounded-[9px] border-0 px-2.5 py-1 flex items-center gap-2 min-w-0"
+                                style={{ border: 'none', outline: 'none' }}
+                              >
+                                <WebIcon name="users" className="w-3.5 h-3.5 shrink-0 text-amber-500" />
+                                <span className="min-w-0 truncate typo-caption">
+                                  <strong className="font-bold">Quản lý:</strong>{' '}
+                                  <span>{item.headcountLabel}</span>
+                                </span>
+                              </div>
+
+                              <div
+                                className="exp-card-framed-box w-full rounded-[9px] border-0 px-2.5 py-1 flex items-start gap-2 min-w-0"
+                                title={item.description}
+                                style={{ border: 'none', outline: 'none' }}
+                              >
+                                <WebIcon
+                                  name="info"
+                                  className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#2563EB] dark:text-sky-400"
+                                />
+                                <span className="min-w-0 line-clamp-2 typo-caption">
+                                  <strong className="font-bold">Giới thiệu:</strong>{' '}
+                                  <span>{item.description}</span>
+                                </span>
+                              </div>
+                            </div>
+
+                            {/* Banner đáy thẻ sắc nét */}
+                            <div className="news-card-img !mt-auto flex-1 min-h-[108px] w-full overflow-hidden rounded-[12px] relative bg-slate-900/5 dark:bg-white/5 flex items-center justify-center z-10">
+                              <BlurUpImage
+                                src={item.bannerUrl || item.logo}
+                                fallbackSrc={item.logo || resolveCompanyLogo(item.shortName)}
+                                alt={`Banner công việc ${item.shortName}`}
+                                variant="cover"
+                                draggable={false}
+                                className="w-full h-full object-cover object-center select-none pointer-events-none"
+                              />
+                            </div>
                           </div>
-                          <div className="relative z-10 flex flex-col gap-1">
-                            <span className="px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-xs font-bold text-sky-300">
-                              {item.yearBadge} · {item.period}
-                            </span>
-                            <h4 className="typo-h3 font-bold text-white tracking-wide m-0">
-                              {item.shortName}
-                            </h4>
-                            <p className="typo-caption text-slate-300 font-medium max-w-[280px] line-clamp-2">
-                              {item.roleTitle || item.roleSummary} ({item.headcountLabel})
-                            </p>
-                          </div>
-                          <div className="relative z-10 mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition-colors text-xs font-bold text-amber-300 border border-white/20">
-                            <WebIcon name="rotate-cw" className="w-3.5 h-3.5 animate-spin-slow" />
-                            <span>Nhấn để lật mặt trước</span>
+
+                          {/* BACK FACE (3D Collector Reverse Side) */}
+                          <div
+                            role="button"
+                            tabIndex={0}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              triggerCardSpin360(slotKey);
+                            }}
+                            className="exp-360-face exp-360-face-back relative w-full h-full p-4 flex flex-col items-center justify-center gap-3 text-center cursor-pointer select-none"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="absolute inset-0 rounded-[14px] opacity-15 pointer-events-none"
+                              style={{
+                                background:
+                                  'radial-gradient(circle at 50% 30%, #38BDF8 0%, #8B5CF6 60%, transparent 100%)',
+                              }}
+                            />
+                            <div className="relative z-10 w-16 h-16 rounded-full p-2 bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg">
+                              <BlurUpImage
+                                src={item.logo}
+                                fallbackSrc={resolveCompanyLogo(item.shortName)}
+                                alt={item.shortName}
+                                variant="contain"
+                                draggable={false}
+                                className="w-full h-full object-contain rounded-full select-none pointer-events-none"
+                              />
+                            </div>
+                            <div className="relative z-10 flex flex-col gap-1">
+                              <span className="px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-xs font-bold text-sky-300">
+                                {item.yearBadge} · {item.period}
+                              </span>
+                              <h4 className="typo-h3 font-bold text-white tracking-wide m-0">
+                                {item.shortName}
+                              </h4>
+                              <p className="typo-caption text-slate-300 font-medium max-w-[280px] line-clamp-2">
+                                {item.roleTitle || item.roleSummary} ({item.headcountLabel})
+                              </p>
+                            </div>
+                            <div className="relative z-10 mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition-colors text-xs font-bold text-amber-300 border border-white/20">
+                              <WebIcon name="rotate-cw" className="w-3.5 h-3.5 animate-spin-slow" />
+                              <span>Nhấn để lật mặt trước</span>
+                            </div>
                           </div>
                         </div>
                       </div>

@@ -430,7 +430,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
   const servicesBannerVideo = getDefaultBannerVideoConfig('services');
   const isEn = language === 'en';
   const resolvedServicesTheme = resolveTheme(cardStyle);
-  const isFlatSoftLight = !isDark;
+  const isFlatSoftLight = resolvedServicesTheme.id === 'flat-soft-ui';
   const isLeatherTheme =
     resolvedServicesTheme.isDark &&
     (resolvedServicesTheme.familyId === 'cowhide-leather' ||
@@ -561,8 +561,10 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
               clipBottomPct,
               clipLeftPct: isMobile ? 2 : rawClipLeft,
               isMobile,
-              cardBgCss: bentoTpl.cardBgCss,
-              isDarkTextCard: bentoTpl.isDarkTextCard,
+              cardBgCss: isFlatSoftLight
+                ? bentoTpl.cardBgCss
+                : 'var(--surface-secondary-bg, var(--bg-card))',
+              isDarkTextCard: isFlatSoftLight ? bentoTpl.isDarkTextCard : !isDark,
             },
           };
         }
@@ -597,12 +599,14 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
           clipBottomPct: row === 0 ? 52 : 0,
           clipLeftPct: col === 0 ? 0 : col === 1 ? 34 : 68,
           isMobile,
-          cardBgCss: bentoTpl.cardBgCss,
-          isDarkTextCard: bentoTpl.isDarkTextCard,
+          cardBgCss: isFlatSoftLight
+            ? bentoTpl.cardBgCss
+            : 'var(--surface-secondary-bg, var(--bg-card))',
+          isDarkTextCard: isFlatSoftLight ? bentoTpl.isDarkTextCard : !isDark,
         },
       };
     },
-    [isFlatSoftLight]
+    [isFlatSoftLight, isDark]
   );
 
   const openExpandedCard = useCallback(
@@ -1404,7 +1408,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                     const bentoTpl = isFlatSoftLight
                       ? DOMAIN_FLAT_LIGHT_TEMPLATES[domain.id] || DOMAIN_FLAT_LIGHT_TEMPLATES['01']
                       : DOMAIN_BENTO_TEMPLATES[domain.id] || DOMAIN_BENTO_TEMPLATES['01'];
-                    const effectiveIconColor = bentoTpl.iconColor;
+                    const effectiveIconColor = isFlatSoftLight ? bentoTpl.iconColor : accentColor;
 
                     const isSelectedCard = expanded === domain.id;
                     const isOtherDimmed = isAnyCardExpanded && !isSelectedCard;
@@ -1476,17 +1480,27 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                         data-section-card="true"
                         data-card-level="2"
                         data-card-type="interactive"
-                        data-card-surface="gradient"
+                        data-card-surface={
+                          isFlatSoftLight ? 'gradient' : resolvedServicesTheme.effect.surfaceKind
+                        }
+                        data-theme-id={resolvedServicesTheme.id}
+                        data-theme-family={resolvedServicesTheme.familyId}
                         data-card-elevation="elevated"
                         data-card-interaction="expandable"
                         data-expand-motion="true"
                         data-flip-motion="true"
                         data-scale-up-motion="true"
                         data-service-themed="true"
-                        data-multicolor-bento="true"
-                        data-bento-styled="true"
+                        data-multicolor-bento={isFlatSoftLight ? 'true' : undefined}
+                        data-bento-styled={isFlatSoftLight ? 'true' : undefined}
                         data-dark-text-card={
-                          isFlatSoftLight && bentoTpl.isDarkTextCard ? 'true' : 'false'
+                          isFlatSoftLight
+                            ? bentoTpl.isDarkTextCard
+                              ? 'true'
+                              : 'false'
+                            : !isDark
+                              ? 'true'
+                              : 'false'
                         }
                         data-expanded="false"
                         data-expanded-active={isAnyCardExpanded ? 'true' : 'false'}
@@ -1604,10 +1618,14 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                           }
                         }}
                         style={{
-                          borderRadius: 12,
+                          borderRadius: isFlatSoftLight ? 12 : undefined,
                           '--service-card-icon-color': effectiveIconColor,
-                          '--bento-card-bg': bentoTpl.cardBgCss,
-                          '--bento-card-border': bentoTpl.borderColor,
+                          ...(isFlatSoftLight
+                            ? {
+                                '--bento-card-bg': bentoTpl.cardBgCss,
+                                '--bento-card-border': bentoTpl.borderColor,
+                              }
+                            : {}),
                           '--service-card-accent': meta.accentLight,
                           '--service-card-accent-dark': meta.accentDark,
                           '--service-card-active-accent': accentColor,
@@ -1615,20 +1633,28 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                           '--service-card-img-url': `url("${serviceImage}")`,
                         } as React.CSSProperties}
                         className={cn(
-                          'u420-t service-card domain-card service-theme-card bento-card bento-border group relative rounded-[12px] p-[var(--grid-cards-padding,var(--space-card-padding,16px))] box-border w-full h-auto min-h-0 flex flex-col justify-between text-left cursor-pointer overflow-hidden card-bounce',
+                          'u420-t service-card domain-card service-theme-card bento-card bento-border group relative rounded-[var(--radius-card,14px)] p-[var(--grid-cards-padding,var(--space-card-padding,16px))] box-border w-full h-auto min-h-0 flex flex-col justify-between text-left cursor-pointer overflow-hidden card-bounce',
                           isOtherDimmed && 'service-card--sibling-hidden',
                           isFlipAnimating && 'service-card--flip-animating',
-                          isFlatSoftLight && bentoTpl.isDarkTextCard ? 'text-slate-900' : 'text-white',
-                          bentoTpl.cardBgClass
+                          isFlatSoftLight
+                            ? cn(
+                                bentoTpl.isDarkTextCard ? 'text-slate-900' : 'text-white',
+                                bentoTpl.cardBgClass
+                              )
+                            : 'service-card-theme-adaptive text-[var(--text-primary)]'
                         )}
                       >
-                        {/* Ambient Glowing Orb góc thẻ từ mẫu Creator Studio Bento (tắt lóe sáng khi rê chuột) */}
-                        <div
-                          className={cn(
-                            'absolute -right-12 -top-12 w-48 h-48 rounded-full blur-3xl pointer-events-none opacity-65',
-                            bentoTpl.orbClass
-                          )}
-                        />
+                        {/* Ambient Glowing Orb chỉ hiển thị trên Flat Soft UI hoặc nền kính trong suốt */}
+                        {(isFlatSoftLight || resolvedServicesTheme.effect.surfaceKind === 'glass') && (
+                          <div
+                            className={cn(
+                              'absolute -right-12 -top-12 w-48 h-48 rounded-full blur-3xl pointer-events-none',
+                              isFlatSoftLight
+                                ? cn('opacity-65', bentoTpl.orbClass)
+                                : 'opacity-25 bg-[var(--service-card-active-accent)]'
+                            )}
+                          />
+                        )}
 
                         {/* 3-Part Flexible Card Body */}
                         <div className="service-card-body relative z-10 flex flex-col flex-1 min-h-0 justify-between gap-2.5 w-full min-w-0">
@@ -1669,7 +1695,9 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                                   id={`service-card-desc-${domain.id}`}
                                   className={cn(
                                     'service-desc-text relative z-10 m-0 typo-body-sm font-normal line-clamp-4 break-words text-left',
-                                    bentoTpl.descClass
+                                    isFlatSoftLight
+                                      ? bentoTpl.descClass
+                                      : 'text-[var(--text-secondary)]'
                                   )}
                                   title={summaryText}
                                 >
@@ -1696,7 +1724,13 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                           {/* BOTTOM: Thẻ 4 Overlapping Partner Avatar Stack + Creator Studio CTA Pill */}
                           <div
                             className="service-divider mt-auto pt-2.5 flex items-center justify-between gap-2 min-w-0 shrink-0"
-                            style={{ borderTop: `1px solid ${bentoTpl.dividerColor}` }}
+                            style={{
+                              borderTop: `1px solid ${
+                                isFlatSoftLight
+                                  ? bentoTpl.dividerColor
+                                  : 'var(--border-subcard, rgba(148, 163, 184, 0.22))'
+                              }`,
+                            }}
                           >
                             {(domain.companyLogos || []).length > 0 && (
                               <div className="service-partner-logos-row flex items-center flex-nowrap min-w-0">
@@ -1722,10 +1756,10 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                             )}
 
                             <span
-                              data-bento-styled="true"
+                              data-bento-styled={isFlatSoftLight ? 'true' : undefined}
                               className={cn(
                                 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg typo-badge font-bold font-play transition-all duration-200 group-hover:translate-x-0.5 shrink-0 ml-auto',
-                                bentoTpl.ctaClass
+                                isFlatSoftLight ? bentoTpl.ctaClass : 'service-card-cta-pill'
                               )}
                             >
                               <span>{isEn ? 'Explore' : 'Chi tiết'}</span>
@@ -1757,6 +1791,9 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                       isDarkMode={isDark}
                       isFlatSoftLight={isFlatSoftLight}
                       isLeatherTheme={isLeatherTheme}
+                      themeId={resolvedServicesTheme.id}
+                      themeFamilyId={resolvedServicesTheme.familyId}
+                      surfaceKind={resolvedServicesTheme.effect.surfaceKind}
                       expandedCardRef={expandedCardRef}
                       expandedBodyRef={expandedBodyRef}
                       closeButtonRef={closeButtonRef}

@@ -296,8 +296,8 @@ html.dark:root[data-card-style] body #systems-page-container #systems-cards-grid
   background-image: none !important;
 }
 
-html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"],
-html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"] {
+html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"],
+html:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"] {
   border-radius: 14px !important;
   position: relative !important;
   overflow: hidden !important;
@@ -327,9 +327,7 @@ html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys
     border-color 0.32s ease !important;
 }
 
-html.dark:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"],
-html[data-theme-mode="dark"]:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"],
-html:is([data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"], [data-card-style="dark-flat-soft-ui"], [data-card-style="dark-soft-elevated-ui"], [data-card-style="cowhide-leather"], [data-card-style="walnut-wood"]) body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"] {
+html.dark:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"] {
   color: #ffffff !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
@@ -339,61 +337,88 @@ html:is([data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"], [
     inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
 }
 
-html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]::before,
-html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]::after,
-html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]::before,
-html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]::after {
+/* Adaptive Theme Mode for All Non-flat-soft-ui Themes */
+html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-multicolor-bento="true"]) {
+  border-radius: var(--radius-card, 14px);
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-secondary-bg, var(--bg-card));
+  border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card));
+  box-shadow: var(--surface-secondary-shadow, var(--shadow-card));
+  color: var(--text-primary);
+  padding: 14px 16px !important;
+  gap: 0px !important;
+  height: 100% !important;
+  min-height: 156px !important;
+  justify-content: space-between !important;
+  align-self: stretch !important;
+  transition:
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    background 0.28s ease !important;
+}
+
+html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-multicolor-bento="true"]):not([data-thumb-hover="true"]) :is(.card-header-top h3, .card-header-top h3 span, .sys-icon, .sys-abbr-badge) {
+  color: var(--text-link, var(--color-primary));
+}
+
+html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-multicolor-bento="true"]):not([data-thumb-hover="true"]) .sys-desc-copy {
+  color: var(--text-primary);
+}
+
+html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-multicolor-bento="true"]):not([data-thumb-hover="true"]) .sys-fullname-copy {
+  color: var(--text-secondary);
+}
+
+html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]::before,
+html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]::after,
+html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]::before,
+html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]::after {
   content: none !important;
   display: none !important;
 }
 
-/* Preserve vibrant contrast colors on Light & Dark Bento cards */
-html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .card-header-top h3,
-html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .card-header-top h3 span,
-html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-icon,
-html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-abbr-badge,
-html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-section-label,
-html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .card-header-top h3,
-html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .card-header-top h3 span,
-html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-icon,
-html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-abbr-badge,
-html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-section-label {
+/* Preserve vibrant contrast colors on Light & Dark Bento cards (flat-soft-ui) */
+html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .card-header-top h3,
+html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .card-header-top h3 span,
+html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-icon,
+html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-abbr-badge,
+html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-section-label,
+html:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .card-header-top h3,
+html:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .card-header-top h3 span,
+html:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-icon,
+html:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-abbr-badge,
+html:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-section-label {
   color: var(--sys-bento-accent, #1e293b) !important;
   text-shadow: none !important;
 }
 
-html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-desc-copy,
-html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-desc-copy {
+html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-desc-copy,
+html:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-desc-copy {
   color: #1e293b !important;
 }
 
-html.dark:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-desc-copy,
-html[data-theme-mode="dark"]:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-desc-copy,
-html:is([data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"], [data-card-style="dark-flat-soft-ui"], [data-card-style="dark-soft-elevated-ui"], [data-card-style="cowhide-leather"], [data-card-style="walnut-wood"]) body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-desc-copy {
+html.dark:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-desc-copy {
   color: rgba(255, 255, 255, 0.92) !important;
 }
 
-html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-fullname-copy,
-html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-fullname-copy {
+html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-fullname-copy,
+html:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-fullname-copy {
   color: #475569 !important;
 }
 
-html.dark:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-fullname-copy,
-html[data-theme-mode="dark"]:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-fullname-copy,
-html:is([data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"], [data-card-style="dark-flat-soft-ui"], [data-card-style="dark-soft-elevated-ui"], [data-card-style="cowhide-leather"], [data-card-style="walnut-wood"]) body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-fullname-copy {
+html.dark:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-fullname-copy {
   color: rgba(255, 255, 255, 0.78) !important;
 }
 
-html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-category-pill,
-html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-category-pill {
+html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-category-pill,
+html:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-category-pill {
   background: rgba(255, 255, 255, 0.90) !important;
   color: #334155 !important;
   border-color: rgba(148, 163, 184, 0.30) !important;
 }
 
-html.dark:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-category-pill,
-html[data-theme-mode="dark"]:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-category-pill,
-html:is([data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"], [data-card-style="dark-flat-soft-ui"], [data-card-style="dark-soft-elevated-ui"], [data-card-style="cowhide-leather"], [data-card-style="walnut-wood"]) body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-thumb-hover="true"]) .sys-category-pill {
+html.dark:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-category-pill {
   background: rgba(0, 0, 0, 0.25) !important;
   color: rgba(255, 255, 255, 0.88) !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
@@ -441,8 +466,8 @@ html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys
     transform: translateY(-6px) scale(1.015) !important;
   }
 
-  html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:hover,
-  html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:hover {
+  html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:hover,
+  html:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:hover {
     background: var(--sys-bento-bg) !important;
     background-image: var(--sys-bento-bg) !important;
     border-color: color-mix(in srgb, var(--sys-bento-accent, #4f46e5) 40%, rgba(148, 163, 184, 0.35)) !important;
@@ -453,9 +478,7 @@ html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys
       inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
   }
 
-  html.dark:root[data-card-style] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:hover,
-  html[data-theme-mode="dark"]:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:hover,
-  html:is([data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"], [data-card-style="dark-flat-soft-ui"], [data-card-style="dark-soft-elevated-ui"], [data-card-style="cowhide-leather"], [data-card-style="walnut-wood"]) body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:hover {
+  html.dark:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:hover {
     border-color: rgba(255, 255, 255, 0.34) !important;
     border-top-color: rgba(255, 255, 255, 0.34) !important;
     box-shadow:
@@ -463,6 +486,11 @@ html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys
       0 16px 28px -8px rgba(0, 0, 0, 0.46),
       0 0 0 1px rgba(255, 255, 255, 0.24),
       inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+  }
+
+  html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:not([data-multicolor-bento="true"]):hover {
+    border-color: color-mix(in srgb, var(--color-primary, #4973FF) 38%, var(--surface-secondary-border, var(--border-card)));
+    box-shadow: var(--surface-secondary-shadow-hover, var(--shadow-card-hover, var(--shadow-card)));
   }
 }
 

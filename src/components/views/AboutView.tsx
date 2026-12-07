@@ -7,6 +7,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { BentoCard } from '@/components/ui/BentoCard';
 import { WebIcon, createFaIcon } from '@/components/ui/WebIcon';
 import { SoundEngine } from '@/components/ui/SoundEngine';
+import { resolveTheme } from '@/config/ui/themeResolver';
 
 const Sparkles = createFaIcon('sparkles');
 const Play = createFaIcon('play');
@@ -117,10 +118,19 @@ interface ToastMessage {
 // 2. ỨNG DỤNG CHÍNH: HỒ SƠ CHUYÊN GIA NGUYỄN HÙNG THÁI (ABOUT VIEW)
 // ============================================================================
 
-const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {}) => {
-  const { isDark } = useTheme();
+const AboutViewComponent: React.FC<AboutViewProps> = ({
+  currentTheme = 'liquid-glass',
+  onShowNotification,
+} = {}) => {
+  const { isDark: themeIsDark, cardStyle } = useTheme();
   const { language } = useLanguage();
   const shouldReduceMotion = useReducedMotion();
+  const resolvedTheme = useMemo(
+    () => resolveTheme(cardStyle || currentTheme || 'liquid-glass'),
+    [cardStyle, currentTheme]
+  );
+  const isDark = themeIsDark || resolvedTheme.isDark;
+  const isFlatSoftUi = resolvedTheme.id === 'flat-soft-ui';
 
   const [activeCardIndex, setActiveCardIndex] = useState<number>(0);
   const [isTrackSliding, setIsTrackSliding] = useState<boolean>(false);
@@ -969,7 +979,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
               )}
             >
                 {/* ------------------------------------------------------------------- */}
-                {/* THẺ 1: CARD VIDEO CHÂN DUNG / BẢN ĐỒ TƯƠNG TÁC                      */}
+                {/* THẺ 1: CARD VIDEO GIỚI THIỆU / BẢN ĐỒ TƯƠNG TÁC                    */}
                 {/* ------------------------------------------------------------------- */}
                 <BentoCard
                   id="about-hero-video-container"
@@ -977,21 +987,123 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                   variant="info"
                   cardType="hero"
                   elevation="elevated"
-                  surface={isDark ? 'gradient' : 'solid'}
+                  surface={isFlatSoftUi ? (isDark ? 'gradient' : 'solid') : (resolvedTheme.effect.surfaceKind === 'glass' ? 'glass' : 'solid')}
                   accent="cyan"
                   disableTilt
                   hasRipple={false}
                   isDarkText={!isDark}
+                  data-about-video-card="true"
                   data-section-card="true"
+                  data-card-level="2"
+                  data-card-type="media"
+                  data-card-surface={resolvedTheme.effect.surfaceKind}
                   data-hero-mode={activeHeroMedia}
                   className={cn(
-                    'lg:col-span-7 flex flex-col justify-between min-h-[250px] sm:min-h-[320px] min-w-0',
-                    isDark
-                      ? 'bg-gray-800/90 backdrop-blur-md text-white'
-                      : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+                    'lg:col-span-7 flex flex-col justify-between gap-2.5 p-[15px] min-h-[260px] sm:min-h-[340px] min-w-0',
+                    isFlatSoftUi
+                      ? isDark
+                        ? 'bg-gray-800/90 backdrop-blur-md text-white'
+                        : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+                      : 'text-[var(--text-primary)]'
                   )}
                 >
-                  <div className="about-hero-media-frame relative w-full h-full flex-1 rounded-xl overflow-hidden min-h-[240px] flex items-center justify-center border border-white/15 bg-gray-950 shadow-inner">
+                  {/* Card Header Bar (Đồng bộ Card Video Phỏng Vấn & 24 Theme) */}
+                  <div
+                    className="about-video-card-header flex items-center justify-between gap-2 pb-2 border-b shrink-0 min-w-0"
+                    style={{
+                      borderColor: 'var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.22)))',
+                    }}
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        className="w-7 h-7 rounded-lg border flex items-center justify-center shrink-0"
+                        style={{
+                          background: 'var(--surface-tertiary-bg, var(--bg-subcard))',
+                          borderColor: 'var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.24)))',
+                        }}
+                      >
+                        <WebIcon
+                          name={activeHeroMedia === 'video' ? 'video' : 'map-pin'}
+                          className="w-3.5 h-3.5 shrink-0"
+                          style={{ color: 'var(--text-link, var(--color-primary, #0ea5e9))' }}
+                        />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <h2
+                            className="typo-title-card font-bold leading-tight truncate"
+                            style={{ color: 'var(--text-heading, var(--text-primary))' }}
+                          >
+                            {activeHeroMedia === 'video'
+                              ? isPlayingIntro
+                                ? 'Đang phát Video Giới Thiệu'
+                                : 'Card Video Giới Thiệu'
+                              : 'Bản đồ Định vị & Địa chỉ'}
+                          </h2>
+                          {activeHeroMedia === 'video' && isPlayingIntro && (
+                            <span
+                              className="font-mono typo-label tabular-nums shrink-0 opacity-80 hidden sm:inline"
+                              style={{ color: 'var(--text-secondary, var(--text-muted))' }}
+                            >
+                              {introTimeLabel}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          SoundEngine.playTap();
+                          setActiveHeroMedia((prev) => (prev === 'video' ? 'map' : 'video'));
+                        }}
+                        className="h-7 px-2.5 rounded-lg border typo-caption font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
+                        style={{
+                          background: 'var(--surface-interactive-bg, var(--surface-tertiary-bg, rgba(148, 163, 184, 0.14)))',
+                          borderColor: 'var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.28)))',
+                          color: 'var(--text-primary)',
+                        }}
+                        title={activeHeroMedia === 'video' ? 'Xem bản đồ định vị' : 'Quay lại video giới thiệu'}
+                      >
+                        {activeHeroMedia === 'video' ? (
+                          <>
+                            <MapPin className="w-3.5 h-3.5 shrink-0" />
+                            <span className="hidden sm:inline">Bản đồ</span>
+                          </>
+                        ) : (
+                          <>
+                            <WebIcon name="video" className="w-3.5 h-3.5 shrink-0" />
+                            <span className="hidden sm:inline">Video</span>
+                          </>
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setFocusedBentoCard('hero')}
+                        className="w-7 h-7 rounded-lg border inline-flex items-center justify-center cursor-pointer transition-colors"
+                        style={{
+                          background: 'var(--surface-interactive-bg, var(--surface-tertiary-bg, rgba(148, 163, 184, 0.14)))',
+                          borderColor: 'var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.28)))',
+                          color: 'var(--text-primary)',
+                        }}
+                        title="Mở rộng xem video giới thiệu"
+                        aria-label="Mở rộng xem video giới thiệu"
+                      >
+                        <Maximize2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div
+                    data-media-card={activeHeroMedia === 'video' ? 'video' : undefined}
+                    className="about-hero-media-frame relative w-full h-full flex-1 rounded-xl overflow-hidden min-h-[210px] flex items-center justify-center border bg-slate-950 shadow-inner"
+                    style={{
+                      borderColor: 'var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.25)))',
+                    }}
+                  >
                     {activeHeroMedia === 'video' ? (
                       <div
                         data-intro-video-card="true"
@@ -1191,40 +1303,10 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                           aria-hidden="true"
                           className={`absolute inset-0 z-[5] pointer-events-none transition-opacity duration-300 ${
                             isPlayingIntro
-                              ? 'bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/35'
-                              : 'bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-slate-950/40'
+                              ? 'bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/20'
+                              : 'bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-slate-950/25'
                           }`}
                         />
-
-                        {/* Thanh tiêu đề trên cùng của Card Video Giới Thiệu */}
-                        <div className="absolute top-0 inset-x-0 z-20 p-3 sm:p-3.5 flex items-center justify-between gap-2">
-                          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-950/60 backdrop-blur-md border border-white/15 text-white">
-                            <WebIcon
-                              name="video"
-                              className={`w-3.5 h-3.5 shrink-0 ${
-                                isPlayingIntro ? 'text-emerald-400' : 'text-cyan-300'
-                              }`}
-                            />
-                            <span className="typo-caption font-bold tracking-wide whitespace-nowrap">
-                              {isPlayingIntro ? 'Đang phát video giới thiệu' : 'Video giới thiệu'}
-                            </span>
-                            {isPlayingIntro && (
-                              <span className="font-mono typo-label text-white/80 tabular-nums hidden sm:inline">
-                                · {introTimeLabel}
-                              </span>
-                            )}
-                          </div>
-
-                          <button
-                            type="button"
-                            onClick={() => setFocusedBentoCard('hero')}
-                            className="w-8 h-8 rounded-lg bg-slate-950/60 hover:bg-slate-950/85 backdrop-blur-md border border-white/20 text-white inline-flex items-center justify-center cursor-pointer transition-colors shadow-lg"
-                            title="Mở rộng xem video giới thiệu"
-                            aria-label="Mở rộng xem video giới thiệu"
-                          >
-                            <Maximize2 className="w-4 h-4" />
-                          </button>
-                        </div>
 
                         {/* Nút Play trung tâm khi card đang ở trạng thái chờ */}
                         {!isPlayingIntro && (
@@ -1454,21 +1536,24 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                   variant="info"
                   cardType="info"
                   elevation="elevated"
-                  surface={isDark ? 'gradient' : 'solid'}
+                  surface={isFlatSoftUi ? (isDark ? 'gradient' : 'solid') : (resolvedTheme.effect.surfaceKind === 'glass' ? 'glass' : 'solid')}
                   accent="blue"
                   disableTilt
                   hasRipple={false}
                   isDarkText={!isDark}
                   data-section-card="true"
+                  data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
                     'lg:col-span-5 flex flex-col justify-between gap-2',
-                    isDark
-                      ? 'bg-gradient-to-br from-slate-800 via-gray-800 to-slate-900 text-white'
-                      : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+                    isFlatSoftUi
+                      ? isDark
+                        ? 'bg-gradient-to-br from-slate-800 via-gray-800 to-slate-900 text-white'
+                        : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+                      : 'text-[var(--text-primary)]'
                   )}
                 >
                   <div className="flex items-center justify-between gap-2 px-1 shrink-0">
-                    <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--color-primary)]">
+                    <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--text-link,var(--color-primary))]">
                       <User className="w-4 h-4 shrink-0" />
                       <span>Thông tin Cá nhân &amp; Liên hệ</span>
                     </div>
@@ -1477,9 +1562,11 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                   <div
                     className={cn(
                       'flex-1 rounded-xl p-2 sm:p-2.5 border flex flex-col justify-between gap-2 relative z-10 min-w-0 overflow-y-auto no-scrollbar',
-                      isDark
-                        ? 'bg-[#0b101b] border-white/15'
-                        : 'bg-[var(--bg-subcard)] border-[var(--border-subcard,var(--border-color))]'
+                      isFlatSoftUi
+                        ? isDark
+                          ? 'bg-[#0b101b] border-white/15'
+                          : 'bg-[var(--bg-subcard)] border-[var(--border-subcard,var(--border-color))]'
+                        : 'bg-[var(--surface-tertiary-bg,var(--bg-subcard))] border-[var(--surface-tertiary-border,var(--border-subcard))]'
                     )}
                   >
                     <div className="about-info-grid flex-1 content-evenly grid grid-cols-1 sm:grid-cols-6 gap-1.5 w-full min-w-0">
@@ -1568,44 +1655,6 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                         );
                       })}
 
-                      {/* Quick Stats Strip (4 chỉ số cốt lõi) */}
-                      <div className="about-stats-strip col-span-1 sm:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1 min-w-0">
-                        {ABOUT_PROFILE_STATS.map((st) => (
-                          <button
-                            key={st.id}
-                            type="button"
-                            onClick={() => setFocusedBentoCard('stats')}
-                            className={cn(
-                              'about-stat-tile p-1.5 sm:p-2 rounded-xl border text-center cursor-pointer min-w-0',
-                              isDark
-                                ? 'bg-gray-900/75 hover:bg-gray-800 border-white/10'
-                                : 'bg-[var(--bg-card)] hover:bg-[var(--surface-hover-bg,var(--bg-subcard))] border-[var(--border-subcard,var(--border-color))]'
-                            )}
-                            title={st.desc}
-                          >
-                            <div
-                              className="text-sm sm:text-base font-bold leading-tight"
-                              style={{ color: st.color }}
-                            >
-                              {st.metric}
-                            </div>
-                            <div
-                              className={cn(
-                                'about-stat-caption font-bold truncate mt-0.5',
-                                isDark ? 'text-gray-300' : 'text-[var(--text-secondary)]'
-                              )}
-                            >
-                              {st.id === 'experience'
-                                ? 'Kinh nghiệm'
-                                : st.id === 'scale'
-                                ? 'Quy mô lớn'
-                                : st.id === 'automation'
-                                ? 'AI CRM'
-                                : 'Hài lòng'}
-                            </div>
-                          </button>
-                        ))}
-                      </div>
                     </div>
                   </div>
                 </BentoCard>
@@ -1663,26 +1712,31 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                 <BentoCard
                   id="about-career-goal-card"
                   as="div"
-                  variant={isDark ? 'gradient' : 'info'}
+                  variant={isFlatSoftUi && isDark ? 'gradient' : 'info'}
                   cardType="info"
                   elevation="elevated"
-                  surface={isDark ? 'gradient' : 'solid'}
+                  surface={isFlatSoftUi ? (isDark ? 'gradient' : 'solid') : (resolvedTheme.effect.surfaceKind === 'glass' ? 'glass' : 'solid')}
                   accent="purple"
                   disableTilt
                   hasRipple={false}
                   isDarkText={!isDark}
                   data-section-card="true"
+                  data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
                     'lg:col-span-5 flex flex-col justify-between gap-3 relative overflow-hidden',
-                    isDark
-                      ? 'bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-900 text-white'
-                      : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+                    isFlatSoftUi
+                      ? isDark
+                        ? 'bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-900 text-white'
+                        : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+                      : 'text-[var(--text-primary)]'
                   )}
                 >
                   <div
                     className={cn(
                       'about-card-header relative z-10 flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b',
-                      isDark ? 'border-white/15' : 'border-[var(--border-subcard,var(--border-color))]'
+                      isFlatSoftUi && isDark
+                        ? 'border-white/15'
+                        : 'border-[var(--surface-tertiary-border,var(--border-subcard))]'
                     )}
                   >
                     <div
@@ -1777,23 +1831,28 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                   variant="info"
                   cardType="nested"
                   elevation="elevated"
-                  surface={isDark ? 'gradient' : 'solid'}
+                  surface={isFlatSoftUi ? (isDark ? 'gradient' : 'solid') : (resolvedTheme.effect.surfaceKind === 'glass' ? 'glass' : 'solid')}
                   accent="cyan"
                   disableTilt
                   hasRipple={false}
                   isDarkText={!isDark}
                   data-section-card="true"
+                  data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
                     'lg:col-span-7 flex flex-col justify-between gap-3',
-                    isDark
-                      ? 'bg-gray-800/90 backdrop-blur-md text-white'
-                      : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+                    isFlatSoftUi
+                      ? isDark
+                        ? 'bg-gray-800/90 backdrop-blur-md text-white'
+                        : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+                      : 'text-[var(--text-primary)]'
                   )}
                 >
                   <div
                     className={cn(
                       'flex items-center justify-between pb-2.5 border-b',
-                      isDark ? 'border-white/10' : 'border-[var(--border-subcard,var(--border-color))]'
+                      isFlatSoftUi && isDark
+                        ? 'border-white/10'
+                        : 'border-[var(--surface-tertiary-border,var(--border-subcard))]'
                     )}
                   >
                     <div className={cn('flex items-start gap-2', isDark ? 'text-cyan-400' : 'text-cyan-700')}>
@@ -2011,23 +2070,28 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                   variant="info"
                   cardType="nested"
                   elevation="elevated"
-                  surface={isDark ? 'gradient' : 'solid'}
+                  surface={isFlatSoftUi ? (isDark ? 'gradient' : 'solid') : (resolvedTheme.effect.surfaceKind === 'glass' ? 'glass' : 'solid')}
                   accent="amber"
                   disableTilt
                   hasRipple={false}
                   isDarkText={!isDark}
                   data-section-card="true"
+                  data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
                     'lg:col-span-7 flex flex-col justify-between gap-3',
-                    isDark
-                      ? 'bg-gray-800/90 backdrop-blur-md text-white'
-                      : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+                    isFlatSoftUi
+                      ? isDark
+                        ? 'bg-gray-800/90 backdrop-blur-md text-white'
+                        : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+                      : 'text-[var(--text-primary)]'
                   )}
                 >
                   <div
                     className={cn(
                       'flex items-center justify-between pb-2.5 border-b',
-                      isDark ? 'border-white/10' : 'border-[var(--border-subcard,var(--border-color))]'
+                      isFlatSoftUi && isDark
+                        ? 'border-white/10'
+                        : 'border-[var(--surface-tertiary-border,var(--border-subcard))]'
                     )}
                   >
                     <div className={cn('flex items-start gap-2', isDark ? 'text-amber-300' : 'text-amber-700')}>
@@ -2259,26 +2323,31 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                 <BentoCard
                   id="about-philosophy-card"
                   as="div"
-                  variant={isDark ? 'gradient' : 'info'}
+                  variant={isFlatSoftUi && isDark ? 'gradient' : 'info'}
                   cardType="info"
                   elevation="elevated"
-                  surface={isDark ? 'gradient' : 'solid'}
+                  surface={isFlatSoftUi ? (isDark ? 'gradient' : 'solid') : (resolvedTheme.effect.surfaceKind === 'glass' ? 'glass' : 'solid')}
                   accent="purple"
                   disableTilt
                   hasRipple={false}
                   isDarkText={!isDark}
                   data-section-card="true"
+                  data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
                     'lg:col-span-5 flex flex-col justify-between gap-3 relative overflow-hidden',
-                    isDark
-                      ? 'bg-gradient-to-br from-violet-800 via-purple-900 to-slate-900 text-white'
-                      : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+                    isFlatSoftUi
+                      ? isDark
+                        ? 'bg-gradient-to-br from-violet-800 via-purple-900 to-slate-900 text-white'
+                        : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+                      : 'text-[var(--text-primary)]'
                   )}
                 >
                   <div
                     className={cn(
                       'about-card-header relative z-10 flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b',
-                      isDark ? 'border-white/10' : 'border-[var(--border-subcard,var(--border-color))]'
+                      isFlatSoftUi && isDark
+                        ? 'border-white/10'
+                        : 'border-[var(--surface-tertiary-border,var(--border-subcard))]'
                     )}
                   >
                     <div
@@ -2438,16 +2507,20 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
               <div
                 onClick={(e) => e.stopPropagation()}
                 className={cn(
-                  'w-full max-w-4xl rounded-2xl border p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto',
-                  isDark
-                    ? 'bg-gray-900/95 border-white/15 text-white'
-                    : 'bg-white/95 border-slate-200 text-slate-900'
+                  'theme-modal-card w-full max-w-4xl rounded-2xl border p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto',
+                  isFlatSoftUi
+                    ? isDark
+                      ? 'bg-gray-900/95 border-white/15 text-white'
+                      : 'bg-white/95 border-slate-200 text-slate-900'
+                    : 'bg-[var(--bg-popup,var(--surface-primary-bg,var(--bg-card)))] border-[var(--border-popup,var(--surface-primary-border,var(--border-card)))] text-[var(--text-primary)]'
                 )}
               >
                 <div
                   className={cn(
                     'flex items-center justify-between pb-3 mb-4 border-b',
-                    isDark ? 'border-white/10' : 'border-slate-200'
+                    isFlatSoftUi
+                      ? isDark ? 'border-white/10' : 'border-slate-200'
+                      : 'border-[var(--surface-tertiary-border,var(--border-subcard))]'
                   )}
                 >
                   <div
@@ -2629,9 +2702,11 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                             key={stat.id}
                             className={cn(
                               'p-4 rounded-xl border flex flex-col justify-between',
-                              isDark
-                                ? 'bg-gray-800/90 border-white/10'
-                                : 'bg-slate-50 border-slate-200'
+                              isFlatSoftUi
+                                ? isDark
+                                  ? 'bg-gray-800/90 border-white/10'
+                                  : 'bg-slate-50 border-slate-200'
+                                : 'bg-[var(--surface-secondary-bg,var(--bg-card))] border-[var(--surface-secondary-border,var(--border-subcard))]'
                             )}
                           >
                             <div
@@ -2650,7 +2725,9 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                               <span
                                 className={cn(
                                   'text-xs font-bold block mt-0.5',
-                                  isDark ? 'text-gray-400' : 'text-slate-600'
+                                  isFlatSoftUi
+                                    ? isDark ? 'text-gray-400' : 'text-slate-600'
+                                    : 'text-[var(--text-muted,var(--text-secondary))]'
                                 )}
                               >
                                 {stat.unitVi}
@@ -2659,7 +2736,9 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                             <p
                               className={cn(
                                 'text-xs leading-relaxed',
-                                isDark ? 'text-gray-300' : 'text-slate-700'
+                                isFlatSoftUi
+                                  ? isDark ? 'text-gray-300' : 'text-slate-700'
+                                  : 'text-[var(--text-secondary,var(--text-primary))]'
                               )}
                             >
                               {stat.desc}
@@ -2671,12 +2750,14 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                     <div
                       className={cn(
                         'p-3.5 rounded-xl border text-xs sm:text-sm',
-                        isDark
-                          ? 'bg-white/5 border-white/10 text-gray-300'
-                          : 'bg-slate-50 border-slate-200 text-slate-700'
+                        isFlatSoftUi
+                          ? isDark
+                            ? 'bg-white/5 border-white/10 text-gray-300'
+                            : 'bg-slate-50 border-slate-200 text-slate-700'
+                          : 'bg-[var(--surface-tertiary-bg,var(--bg-subcard))] border-[var(--surface-tertiary-border,var(--border-subcard))] text-[var(--text-secondary,var(--text-primary))]'
                       )}
                     >
-                      <strong className={isDark ? 'text-white' : 'text-slate-900'}>
+                      <strong className={isFlatSoftUi ? (isDark ? 'text-white' : 'text-slate-900') : 'text-[var(--text-heading,var(--text-primary))]'}>
                         💡 Triết lý đo lường thực chiến:
                       </strong>{' '}
                       Số liệu phản ánh năng lực kiểm soát chi tiết từ vi mô (từng cuộc gọi, khiếu

@@ -75,10 +75,10 @@ article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multico
   transition: box-shadow 300ms ease-in-out, border-color 300ms ease-in-out, background 300ms ease-in-out, background-color 300ms ease-in-out, color 300ms ease-in-out !important;
 }
 
-#about-hero-video-container,
+#about-hero-video-container .about-hero-media-frame,
+#interview-questions-card .interview-video-viewport,
 #bento-letter-video,
 #experience-video-card-2026,
-#interview-questions-card,
 [id^="home-main-content-"],
 [data-media-card="video"] {
   padding: 0 !important;
@@ -98,10 +98,10 @@ article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multico
   padding: 0 !important;
 }
 
-#about-hero-video-container > div,
+#about-hero-video-container .about-hero-media-frame > div,
+#interview-questions-card .interview-video-viewport > div,
 #bento-letter-video > div,
 #experience-video-card-2026 > div,
-#interview-questions-card > div,
 [id^="home-main-content-"] > div,
 [data-media-card="video"] > div {
   position: relative !important;
@@ -6798,7 +6798,7 @@ html[data-card-effect="static"] :is(.bento-card, .bento-view-card, .glass-card, 
 }
 
 /* ========================================================================= */
-/* EXPERIENCE EXPANDED BENTO DETAIL CARD (DARK & LIGHT THEME SUPPORT)        */
+/* EXPERIENCE EXPANDED BENTO DETAIL CARD (ALL 24 THEMES SUPPORTED)           */
 /* ========================================================================= */
 
 .exp-bento-stage {
@@ -6808,92 +6808,131 @@ html[data-card-effect="static"] :is(.bento-card, .bento-view-card, .glass-card, 
   min-width: 0;
 }
 
-/* Preserve exact dark gradients from BentoCardItem in Dark mode */
-html.dark #experience-main-card #experience-bento-grid.exp-bento-detail-shell {
+/* Flat Soft UI (Dark): Keep rich studio obsidian-rose gradient */
+html.dark[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell {
   background-image: linear-gradient(to bottom right, #020617, rgba(30, 27, 75, 0.92), rgba(76, 5, 25, 0.92)) !important;
   border-color: rgba(255, 255, 255, 0.15) !important;
   color: #ffffff !important;
 }
 
-/* Light Mode Counterpart for Experience Detail Bento Card (All Light Themes) */
-html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell {
+/* Flat Soft UI (Light): Keep luminous pastel studio counters */
+html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell {
   background: linear-gradient(135deg, #F8FAFC 0%, #EEF2FF 52%, #FFF1F2 100%) !important;
   border: 1px solid #CBD5E1 !important;
   box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.18) !important;
   color: #0F172A !important;
 }
 
-html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-bento-header-row {
-  border-bottom-color: rgba(15, 23, 42, 0.12) !important;
-}
-
-html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--rose {
+html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--rose {
   background: linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 55%, #FFFBEB 100%) !important;
   border-color: #FDA4AF !important;
 }
 
-html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--purple {
+html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--purple {
   background: linear-gradient(135deg, #F5F3FF 0%, #EEF2FF 55%, #F8FAFC 100%) !important;
   border-color: #C4B5FD !important;
 }
 
-html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--media {
+html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--media {
   background: linear-gradient(135deg, #FFF1F2 0%, #F8FAFC 50%, #EEF2FF 100%) !important;
   border-color: #FDA4AF !important;
 }
 
-html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--dark {
+html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--dark {
   background: rgba(255, 255, 255, 0.92) !important;
   border-color: #CBD5E1 !important;
 }
 
-html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--kpi {
+html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--kpi {
   background: linear-gradient(90deg, #EEF2FF 0%, #F5F3FF 50%, #FFF1F2 100%) !important;
   border-color: #C7D2FE !important;
 }
 
-html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--emerald {
+html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--emerald {
   background: linear-gradient(135deg, #ECFDF5 0%, #F0FDFA 55%, #F8FAFC 100%) !important;
   border-color: #6EE7B7 !important;
 }
 
-html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-inner-tile {
+html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-inner-tile {
   background: rgba(255, 255, 255, 0.92) !important;
   border-color: rgba(148, 163, 184, 0.35) !important;
   color: #0F172A !important;
 }
 
-html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-quote-box {
+html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-quote-box {
   background: linear-gradient(90deg, #FEF3C7 0%, #FFE4E6 50%, #F3E8FF 100%) !important;
   border-color: #F59E0B !important;
 }
 
-html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-task-item {
+/* ALL OTHER 22 THEMES (Light + Dark): Sync L1 Shell, L2 Masonry Cards, & L3 Inner Tiles */
+html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell {
+  background: var(--surface-primary-bg, var(--bg-card)) !important;
+  background-image: none !important;
+  border: var(--card-border-width, 1px) solid var(--surface-primary-border, var(--border-card)) !important;
+  box-shadow: var(--surface-primary-shadow, var(--shadow-card)) !important;
+  backdrop-filter: blur(var(--surface-primary-blur, var(--glass-blur, 14px))) saturate(var(--surface-primary-saturate, 130%));
+  -webkit-backdrop-filter: blur(var(--surface-primary-blur, var(--glass-blur, 14px))) saturate(var(--surface-primary-saturate, 130%));
+  color: var(--text-primary) !important;
+}
+
+html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card {
+  background: var(--surface-secondary-bg, var(--bg-card)) !important;
+  background-image: none !important;
+  border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card)) !important;
+  box-shadow: var(--surface-secondary-shadow, var(--shadow-card)) !important;
+  backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 12px))) saturate(var(--surface-secondary-saturate, 130%));
+  -webkit-backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 12px))) saturate(var(--surface-secondary-saturate, 130%));
+  color: var(--text-primary) !important;
+}
+
+html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell :is(.exp-inner-tile, .exp-task-item, .exp-quote-box) {
+  background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
+  background-image: none !important;
+  border: 1px solid var(--surface-tertiary-border, var(--border-subcard)) !important;
+  color: var(--text-primary) !important;
+}
+
+html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-task-item:hover {
+  background: var(--surface-hover-bg, var(--surface-tertiary-bg)) !important;
+}
+
+html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-search-input {
+  background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
+  border-color: var(--surface-tertiary-border, var(--border-subcard)) !important;
+  color: var(--text-primary) !important;
+}
+
+html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-task-item {
   background: #F8FAFC !important;
   border-color: #E2E8F0 !important;
   color: #1E293B !important;
 }
 
-html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-task-item:hover {
+html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-task-item:hover {
   background: #F1F5F9 !important;
 }
 
-html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-search-input {
+html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-search-input {
   background: #FFFFFF !important;
   border-color: #CBD5E1 !important;
   color: #0F172A !important;
 }
 
+/* Shared Light-Mode Readability across Light Crafted Materials, Glass, Mica, Flat & Matte Neu */
+html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-bento-header-row {
+  border-bottom-color: var(--border-subcard, rgba(15, 23, 42, 0.12)) !important;
+}
+
 html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell :is(h1, h2, h3, h4, h5, blockquote) {
-  color: #0F172A !important;
+  color: var(--text-heading, #0F172A) !important;
 }
 
 html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell :is(.text-white, .text-gray-100, .text-gray-200, .text-purple-100\/95):not(#experience-memories-card *) {
-  color: #1E293B !important;
+  color: var(--text-primary, #1E293B) !important;
 }
 
 html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell :is(.text-gray-300, .text-gray-400) {
-  color: #475569 !important;
+  color: var(--text-secondary, #475569) !important;
 }
 
 html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell :is(.text-rose-100, .text-rose-200, .text-rose-200\/80, .text-rose-200\/90, .text-rose-300) {
@@ -6917,16 +6956,16 @@ html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-sh
 }
 
 html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell :is(.border-white\/10, .border-white\/15) {
-  border-color: rgba(15, 23, 42, 0.12) !important;
+  border-color: var(--border-subcard, rgba(15, 23, 42, 0.12)) !important;
 }
 
 html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .divide-white\/10 > :not(:first-child) {
-  border-color: rgba(15, 23, 42, 0.10) !important;
+  border-color: var(--border-subcard, rgba(15, 23, 42, 0.10)) !important;
 }
 
 html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell :is(.exp-pill-tag, .exp-pill-location) {
-  background: rgba(255, 255, 255, 0.85) !important;
-  border-color: rgba(148, 163, 184, 0.35) !important;
+  background: var(--surface-tertiary-bg, rgba(255, 255, 255, 0.85)) !important;
+  border-color: var(--surface-tertiary-border, rgba(148, 163, 184, 0.35)) !important;
 }
 
 /* ========================================================================= */

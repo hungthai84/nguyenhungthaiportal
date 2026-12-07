@@ -259,7 +259,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
   // Measure visual scroll progress relative to total scrollable page height
   const updateScrollProgress = useCallback((eventTarget?: EventTarget | null) => {
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
-    const viewport = document.getElementById('global-content-viewport');
+    const viewport = document.getElementById('app-content-wrapper') || document.getElementById('global-content-viewport');
     let targetEl: HTMLElement | null = null;
 
     if (
@@ -320,7 +320,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
 
-    const viewport = document.getElementById('global-content-viewport');
+    const viewport = document.getElementById('app-content-wrapper') || document.getElementById('global-content-viewport');
     const ro =
       typeof ResizeObserver !== 'undefined' && viewport
         ? new ResizeObserver(() => scheduleMeasure())

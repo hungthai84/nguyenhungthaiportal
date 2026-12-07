@@ -533,7 +533,7 @@ export function evaluateOverallLayoutTypography(
   let activeMainCard: HTMLElement | null = null;
 
   if (typeof document !== 'undefined') {
-    const searchRoot = targetEl || document.getElementById('global-content-viewport') || document.body;
+    const searchRoot = targetEl || document.getElementById('app-content-wrapper') || document.getElementById('global-content-viewport') || document.body;
     const allMainCards = Array.from(
       searchRoot.querySelectorAll<HTMLElement>('.page-main-card, [data-main-card="true"]')
     );
@@ -556,7 +556,7 @@ export function evaluateOverallLayoutTypography(
     }
 
     if (!activeMainCard) {
-      activeMainCard = targetEl || document.getElementById('global-content-viewport');
+      activeMainCard = targetEl || document.getElementById('app-content-wrapper') || document.getElementById('global-content-viewport');
     }
 
     if (activeMainCard) {

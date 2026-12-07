@@ -5886,9 +5886,6 @@ Feel free to ask about any specific project (e.g., *"Project 1.1"*, *"RPA projec
   };
 }
 
-// server.ts
-import crypto from "node:crypto";
-
 // src/server/security.ts
 import dns from "node:dns/promises";
 import net from "node:net";
@@ -5908,11 +5905,7 @@ var SECURITY_LIMITS = {
   AI_RATE_WINDOW_MS: 6e4,
   AI_RATE_MAX_REQUESTS: 30,
   MEDIA_RATE_WINDOW_MS: 6e4,
-  MEDIA_RATE_MAX_REQUESTS: 90,
-  AI_DAILY_QUOTA_DEFAULT: 100,
-  AI_DAILY_QUOTA_MAX: 1e6,
-  AI_QUOTA_TIMEZONE: "Asia/Ho_Chi_Minh",
-  TRUST_PROXY_MAX_HOPS: 20
+  MEDIA_RATE_MAX_REQUESTS: 90
 };
 function createMemoryRateLimitStore(maxEntries = 5e3) {
   const map = /* @__PURE__ */ new Map();
@@ -5980,85 +5973,6 @@ function createRateLimiter(options) {
     next();
   };
 }
-var EXPRESS_TRUST_PROXY_PRESETS = /* @__PURE__ */ new Set(["loopback", "linklocal", "uniquelocal"]);
-function isValidTrustProxyIpOrCidr(token) {
-  if (!token) return false;
-  if (EXPRESS_TRUST_PROXY_PRESETS.has(token.toLowerCase())) {
-    return true;
-  }
-  if (token.includes("/")) {
-    const parts = token.split("/");
-    if (parts.length !== 2) return false;
-    const [ipPart, prefixPart] = parts;
-    if (!/^\d+$/.test(prefixPart)) return false;
-    const prefix = Number(prefixPart);
-    const ipVersion = net.isIP(ipPart);
-    if (ipVersion === 4) {
-      return prefix >= 0 && prefix <= 32;
-    }
-    if (ipVersion === 6) {
-      return prefix >= 0 && prefix <= 128;
-    }
-    return false;
-  }
-  return net.isIP(token) !== 0;
-}
-function parseTrustProxySetting(raw) {
-  if (raw === void 0 || raw.trim() === "") {
-    return { value: false, valid: true, isTrusted: false };
-  }
-  const trimmed = raw.trim();
-  const lower = trimmed.toLowerCase();
-  if (lower === "false") {
-    return { value: false, valid: true, isTrusted: false };
-  }
-  if (lower === "true") {
-    return { value: true, valid: true, isTrusted: true };
-  }
-  if (/^\d+$/.test(trimmed)) {
-    const hops = Number(trimmed);
-    if (!Number.isSafeInteger(hops) || hops > SECURITY_LIMITS.TRUST_PROXY_MAX_HOPS) {
-      return {
-        value: false,
-        valid: false,
-        isTrusted: false,
-        reason: `TRUST_PROXY hop count "${trimmed}" v\u01B0\u1EE3t qu\xE1 gi\u1EDBi h\u1EA1n an to\xE0n (0\u2013${SECURITY_LIMITS.TRUST_PROXY_MAX_HOPS}).`
-      };
-    }
-    if (hops === 0) {
-      return { value: false, valid: true, isTrusted: false };
-    }
-    return { value: hops, valid: true, isTrusted: true };
-  }
-  const tokens = trimmed.split(",").map((item) => item.trim()).filter((item) => item.length > 0);
-  if (tokens.length === 0) {
-    return {
-      value: false,
-      valid: false,
-      isTrusted: false,
-      reason: `TRUST_PROXY kh\xF4ng h\u1EE3p l\u1EC7: "${raw}".`
-    };
-  }
-  const normalizedTokens = [];
-  for (const token of tokens) {
-    if (!isValidTrustProxyIpOrCidr(token)) {
-      return {
-        value: false,
-        valid: false,
-        isTrusted: false,
-        reason: `TRUST_PROXY ch\u1EE9a gi\xE1 tr\u1ECB kh\xF4ng h\u1EE3p l\u1EC7: "${token}".`
-      };
-    }
-    normalizedTokens.push(
-      EXPRESS_TRUST_PROXY_PRESETS.has(token.toLowerCase()) ? token.toLowerCase() : token
-    );
-  }
-  return {
-    value: normalizedTokens.length === 1 ? normalizedTokens[0] : normalizedTokens,
-    valid: true,
-    isTrusted: true
-  };
-}
 function normalizeSingleAllowedOrigin(rawOrigin) {
   const trimmed = rawOrigin.trim();
   if (!trimmed || trimmed.includes("*") || /\s/.test(trimmed)) {
@@ -6083,27 +5997,6 @@ function normalizeSingleAllowedOrigin(rawOrigin) {
     return null;
   }
   return parsed.origin.toLowerCase();
-}
-function parseAllowedOrigins(raw) {
-  if (!raw || !raw.trim()) {
-    return { origins: [], invalid: [] };
-  }
-  const origins = /* @__PURE__ */ new Set();
-  const invalid = [];
-  for (const part of raw.split(",")) {
-    const trimmed = part.trim();
-    if (!trimmed) continue;
-    const normalized = normalizeSingleAllowedOrigin(trimmed);
-    if (!normalized) {
-      invalid.push(trimmed);
-      continue;
-    }
-    origins.add(normalized);
-  }
-  return {
-    origins: Array.from(origins),
-    invalid
-  };
 }
 function isValidHttpHostHeader(raw) {
   const trimmed = raw.trim();
@@ -6248,117 +6141,6 @@ function createCorsMiddleware(options) {
       res.status(204).end();
       return;
     }
-    next();
-  };
-}
-var ASIA_HCM_OFFSET_MS = 7 * 60 * 60 * 1e3;
-function parseAiDailyQuotaLimit(raw, fallbackLimit = SECURITY_LIMITS.AI_DAILY_QUOTA_DEFAULT) {
-  if (raw === void 0 || raw.trim() === "") {
-    return { limit: fallbackLimit, valid: true };
-  }
-  const trimmed = raw.trim();
-  if (!/^\d+$/.test(trimmed)) {
-    return {
-      limit: fallbackLimit,
-      valid: false,
-      reason: `AI_DAILY_QUOTA_PER_IP="${raw}" kh\xF4ng h\u1EE3p l\u1EC7; d\xF9ng gi\xE1 tr\u1ECB m\u1EB7c \u0111\u1ECBnh ${fallbackLimit}.`
-    };
-  }
-  const parsed = Number(trimmed);
-  if (!Number.isSafeInteger(parsed) || parsed < 1 || parsed > SECURITY_LIMITS.AI_DAILY_QUOTA_MAX) {
-    return {
-      limit: fallbackLimit,
-      valid: false,
-      reason: `AI_DAILY_QUOTA_PER_IP="${raw}" ph\u1EA3i trong kho\u1EA3ng 1\u2013${SECURITY_LIMITS.AI_DAILY_QUOTA_MAX}; d\xF9ng m\u1EB7c \u0111\u1ECBnh ${fallbackLimit}.`
-    };
-  }
-  return { limit: parsed, valid: true };
-}
-function getAsiaHoChiMinhDayWindow(nowMs = Date.now()) {
-  const shifted = new Date(nowMs + ASIA_HCM_OFFSET_MS);
-  const year = shifted.getUTCFullYear();
-  const month = String(shifted.getUTCMonth() + 1).padStart(2, "0");
-  const day = String(shifted.getUTCDate()).padStart(2, "0");
-  const dayKey = `${year}-${month}-${day}`;
-  const nextMidnightShifted = Date.UTC(year, shifted.getUTCMonth(), shifted.getUTCDate() + 1, 0, 0, 0, 0);
-  const resetAt = nextMidnightShifted - ASIA_HCM_OFFSET_MS;
-  const retryAfterSec = Math.max(1, Math.ceil((resetAt - nowMs) / 1e3));
-  return { dayKey, resetAt, retryAfterSec };
-}
-function formatVietnameseDuration(totalSeconds) {
-  const safeSeconds = Math.max(1, Math.ceil(totalSeconds));
-  const hours = Math.floor(safeSeconds / 3600);
-  const minutes = Math.floor(safeSeconds % 3600 / 60);
-  const seconds = safeSeconds % 60;
-  if (hours > 0 && minutes > 0) {
-    return `${hours} gi\u1EDD ${minutes} ph\xFAt`;
-  }
-  if (hours > 0) {
-    return `${hours} gi\u1EDD`;
-  }
-  if (minutes > 0) {
-    return `${minutes} ph\xFAt`;
-  }
-  return `${seconds} gi\xE2y`;
-}
-function createDailyAiQuotaMiddleware(options) {
-  const bucket = options.bucket ?? "ai-daily";
-  const maxDailyRequests = Math.max(1, Math.floor(options.maxDailyRequests));
-  const store = options.store ?? createMemoryRateLimitStore();
-  const nowFn = options.now ?? (() => Date.now());
-  const countedRequests = /* @__PURE__ */ new WeakSet();
-  let ops = 0;
-  const pruneExpired = (now) => {
-    for (const [key, rec] of store.entries()) {
-      if (rec.resetAt <= now) {
-        store.delete(key);
-      }
-    }
-  };
-  return function dailyAiQuotaMiddleware(req, res, next) {
-    if (countedRequests.has(req)) {
-      next();
-      return;
-    }
-    const now = nowFn();
-    ops += 1;
-    if (ops % 100 === 0) {
-      pruneExpired(now);
-    }
-    const { dayKey, resetAt, retryAfterSec } = getAsiaHoChiMinhDayWindow(now);
-    const ip = extractClientIp(req);
-    const key = `${bucket}::${dayKey}::${ip}`;
-    const existing = store.get(key);
-    res.setHeader("X-RateLimit-Limit", String(maxDailyRequests));
-    res.setHeader("X-RateLimit-Reset", String(Math.ceil(resetAt / 1e3)));
-    if (!existing || existing.resetAt <= now) {
-      store.set(key, { count: 1, resetAt });
-      countedRequests.add(req);
-      res.setHeader("X-RateLimit-Remaining", String(Math.max(0, maxDailyRequests - 1)));
-      next();
-      return;
-    }
-    if (existing.count >= maxDailyRequests) {
-      const remainingTimeText = formatVietnameseDuration(retryAfterSec);
-      res.setHeader("Retry-After", String(retryAfterSec));
-      res.setHeader("X-RateLimit-Remaining", "0");
-      res.status(429).json({
-        error: `B\u1EA1n \u0111\xE3 s\u1EED d\u1EE5ng h\u1EBFt gi\u1EDBi h\u1EA1n ${maxDailyRequests} l\u01B0\u1EE3t g\u1ECDi AI trong ng\xE0y cho \u0111\u1ECBa ch\u1EC9 IP n\xE0y. H\u1EC7 th\u1ED1ng s\u1EBD \u0111\u1EB7t l\u1EA1i l\xFAc 00:00 (gi\u1EDD Vi\u1EC7t Nam, c\xF2n ${remainingTimeText}).`,
-        quotaExceeded: true,
-        dailyLimit: maxDailyRequests,
-        used: existing.count,
-        remaining: 0,
-        retryAfterSec,
-        remainingTimeText,
-        resetAt: new Date(resetAt).toISOString(),
-        timezone: SECURITY_LIMITS.AI_QUOTA_TIMEZONE
-      });
-      return;
-    }
-    existing.count += 1;
-    store.set(key, existing);
-    countedRequests.add(req);
-    res.setHeader("X-RateLimit-Remaining", String(Math.max(0, maxDailyRequests - existing.count)));
     next();
   };
 }
@@ -6647,7 +6429,21 @@ var ALLOWED_DRIVE_VIDEO_IDS = /* @__PURE__ */ new Set([
   "1GLEn1qcwUCTdzcoCxy715IrvQe3l4QVn",
   "1rbcqxl4WUeZvXg98OfQUIxOO1ja5_vIY",
   "1e1yYVIngi93onbPdKdKL9TdiI_lIOfzP",
-  "1Hj-mzRUy2Z_XX4pXEVfCMIwpHV9KYL2U"
+  "1Hj-mzRUy2Z_XX4pXEVfCMIwpHV9KYL2U",
+  // System Videos (13 Systems)
+  "179Ba81_6ykQAMjp1ogyaolfPIhyz32kk",
+  "1JmFAmjRUqwNdknEfy4oonMDPodj64TdW",
+  "1-e9vmijUSHcSPN-oNORtJNQw5lHICGGD",
+  "1dvllOsJN5SBN1SeR2r6QUunJFzkdLSuO",
+  "1k7n3D4HotTBkh-34wRQRU6MYad6IHbsH",
+  "1fcBeTT6Fao9y_Mzfkb3bU3w0tb_kacKf",
+  "1yxonN-6inK6xMiRRsJEiE-WgSCaWRssV",
+  "1NQ3i1GT3qB8_bQ-TUoCax6fs8m1noLqY",
+  "1eF17zSBBDouSURRjL57rUon_tvlycPsi",
+  "1VYVxFPSyVZlH8yRBpXFeWiBrkq_lDPdB",
+  "1Ma_e0nYubC0zWdwV3vuiFgKJlDi54BfJ",
+  "1u2LeXzU83AIf_qMsOM6sYVP7xjzQ9Yr9",
+  "1i3aEPWdyRSoOQCy3zIv5r7w4MjL2bpcH"
 ]);
 var WEBP_CACHE_MAX_ENTRIES = 160;
 var WEBP_CACHE_MAX_TOTAL_BYTES = 40 * 1024 * 1024;
@@ -6754,53 +6550,12 @@ async function fetchWithSafeValidatedRedirects(initialUrl, options) {
   }
   throw new Error("Too many redirects");
 }
-var { origins: ALLOWED_ORIGINS, invalid: INVALID_ALLOWED_ORIGINS } = parseAllowedOrigins(
-  process.env.ALLOWED_ORIGINS
-);
-if (INVALID_ALLOWED_ORIGINS.length > 0) {
-  console.warn(
-    `[Security Config] B\u1ECF qua ALLOWED_ORIGINS kh\xF4ng h\u1EE3p l\u1EC7: ${INVALID_ALLOWED_ORIGINS.join(", ")}`
-  );
-}
-var TRUST_PROXY_CONFIG = parseTrustProxySetting(process.env.TRUST_PROXY);
-if (!TRUST_PROXY_CONFIG.valid && TRUST_PROXY_CONFIG.reason) {
-  console.warn(`[Security Config] ${TRUST_PROXY_CONFIG.reason} \u0110\xE3 t\u1EF1 \u0111\u1ED9ng \u0111\u1EB7t TRUST_PROXY=false.`);
-}
-if (isProduction && TRUST_PROXY_CONFIG.value === true) {
-  console.warn(
-    "[Security Config] TRUST_PROXY=true kh\xF4ng \u0111\u01B0\u1EE3c khuy\u1EBFn ngh\u1ECB tr\xEAn Production; h\xE3y d\xF9ng s\u1ED1 c\u1EA5p proxy (v\xED d\u1EE5 1) ho\u1EB7c danh s\xE1ch IP/CIDR \u0111\xE1ng tin c\u1EADy."
-  );
-}
-var AI_DAILY_QUOTA_CONFIG = parseAiDailyQuotaLimit(
-  process.env.AI_DAILY_QUOTA_PER_IP,
-  SECURITY_LIMITS.AI_DAILY_QUOTA_DEFAULT
-);
-if (!AI_DAILY_QUOTA_CONFIG.valid && AI_DAILY_QUOTA_CONFIG.reason) {
-  console.warn(`[Security Config] ${AI_DAILY_QUOTA_CONFIG.reason}`);
-}
 var DRIVE_VIDEO_MAX_REDIRECTS = 4;
 var PHOTOS_HTML_MAX_BYTES = 2 * 1024 * 1024;
-function isValidOptionalBearerToken(req) {
-  const configuredToken = (process.env.API_ACCESS_TOKEN || "").trim();
-  if (!configuredToken) {
-    return true;
-  }
-  const authHeader = req.headers.authorization;
-  if (typeof authHeader !== "string" || !authHeader.startsWith("Bearer ")) {
-    return false;
-  }
-  const presented = authHeader.slice(7).trim();
-  if (!presented) {
-    return false;
-  }
-  const expectedDigest = crypto.createHash("sha256").update(configuredToken).digest();
-  const actualDigest = crypto.createHash("sha256").update(presented).digest();
-  return crypto.timingSafeEqual(expectedDigest, actualDigest);
-}
 async function startServer() {
   const app = express();
   app.disable("x-powered-by");
-  app.set("trust proxy", TRUST_PROXY_CONFIG.value);
+  app.set("trust proxy", false);
   app.use(express.json({ limit: "256kb" }));
   app.use((_req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
@@ -6811,20 +6566,16 @@ async function startServer() {
   app.use(
     "/api",
     createCorsMiddleware({
-      allowedOrigins: ALLOWED_ORIGINS,
-      trustProxy: TRUST_PROXY_CONFIG.isTrusted,
+      allowedOrigins: [],
+      trustProxy: false,
       isProduction
     })
   );
   const requireAllowedOrigin = (req, res, next) => {
-    if (!isAllowedRequestOrigin(req, ALLOWED_ORIGINS, isProduction, {
-      trustProxy: TRUST_PROXY_CONFIG.isTrusted
+    if (!isAllowedRequestOrigin(req, [], isProduction, {
+      trustProxy: false
     })) {
       res.status(403).json({ error: "Origin kh\xF4ng \u0111\u01B0\u1EE3c ph\xE9p truy c\u1EADp API." });
-      return;
-    }
-    if (!isValidOptionalBearerToken(req)) {
-      res.status(401).json({ error: "Y\xEAu c\u1EA7u x\xE1c th\u1EF1c Bearer token h\u1EE3p l\u1EC7 \u0111\u1EC3 truy c\u1EADp API AI." });
       return;
     }
     next();
@@ -6847,12 +6598,6 @@ async function startServer() {
     bucket: "ai",
     windowMs: SECURITY_LIMITS.AI_RATE_WINDOW_MS,
     maxRequests: SECURITY_LIMITS.AI_RATE_MAX_REQUESTS
-  });
-  const aiDailyQuotaStore = createMemoryRateLimitStore();
-  const aiDailyQuota = createDailyAiQuotaMiddleware({
-    bucket: "ai-daily",
-    maxDailyRequests: AI_DAILY_QUOTA_CONFIG.limit,
-    store: aiDailyQuotaStore
   });
   app.use("/api/media", mediaRateLimit);
   app.get("/api/media/webp", async (req, res) => {
@@ -7087,7 +6832,7 @@ async function startServer() {
       }
     }
   });
-  app.post("/api/tts", requireAllowedOrigin, aiRateLimit, aiDailyQuota, async (req, res) => {
+  app.post("/api/tts", requireAllowedOrigin, aiRateLimit, async (req, res) => {
     try {
       const rawText = typeof req.body?.text === "string" ? req.body.text.trim() : "";
       const lang = req.body?.lang === "en" ? "en" : "vi";
@@ -7194,7 +6939,7 @@ async function startServer() {
       });
     }
   });
-  app.post("/api/assistant/translate", requireAllowedOrigin, aiRateLimit, aiDailyQuota, async (req, res) => {
+  app.post("/api/assistant/translate", requireAllowedOrigin, aiRateLimit, async (req, res) => {
     const rawText = typeof req.body?.text === "string" ? req.body.text.trim() : "";
     const targetLang = req.body?.targetLang === "en" ? "en" : "vi";
     if (!rawText) {
@@ -7275,7 +7020,7 @@ async function startServer() {
       retryAfterSec: lastQuotaRetrySec || getRemainingCooldownSec(TEXT_TRANSLATION_MODELS)
     });
   });
-  app.post("/api/translate-batch", requireAllowedOrigin, aiRateLimit, aiDailyQuota, async (req, res) => {
+  app.post("/api/translate-batch", requireAllowedOrigin, aiRateLimit, async (req, res) => {
     const validatedBatch = validateBatchTextsInput(req.body?.texts);
     if (!validatedBatch.ok) {
       res.status(400).json({ error: validatedBatch.error });
@@ -7388,7 +7133,7 @@ async function startServer() {
       retryAfterSec: lastQuotaRetrySec || getRemainingCooldownSec(TEXT_TRANSLATION_MODELS)
     });
   });
-  app.post("/api/assistant/chat", requireAllowedOrigin, aiRateLimit, aiDailyQuota, async (req, res) => {
+  app.post("/api/assistant/chat", requireAllowedOrigin, aiRateLimit, async (req, res) => {
     const rawMessage = typeof req.body?.message === "string" ? req.body.message.trim() : "";
     const language = req.body?.language === "en" ? "en" : "vi";
     const rawHistory = req.body?.history;

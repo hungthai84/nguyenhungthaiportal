@@ -4,7 +4,7 @@
 /* ========================================================================= */
 
 /* Level 1 Primary Floating Surfaces (Header, Footer, Main Page Cards — equal plane & single shadow contract) */
-html body #global-content-viewport {
+html body :is(#app-content-wrapper, #global-content-viewport) {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -68,8 +68,6 @@ html body :is(
 
 html body :is(
   .u420-unified-surface,
-  #app-header,
-  #app-footer,
   #mobile-menu-trigger-btn,
   #mobile-floating-page-nav > div,
   [data-shell-surface="header"],
@@ -88,8 +86,8 @@ html body :is(
   [id^="letter-card-"]
 ):not(#pdf-page-container):is(:hover, :focus-within) {
   border-color: var(--unified-surface-border, var(--shell-surface-border)) !important;
-  box-shadow: var(--unified-surface-shadow, var(--shell-surface-shadow)) !important;
-  transform: none !important;
+  box-shadow: 0 20px 48px -10px rgba(15, 23, 42, 0.28), 0 0 0 1px color-mix(in srgb, var(--color-primary, #6366F1) 25%, transparent) !important;
+  transform: translateY(-3px) !important;
 }
 
 @keyframes bentoGlassReveal {

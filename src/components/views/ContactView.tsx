@@ -329,47 +329,6 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                           </dd>
                         </div>
                       </dl>
-
-                      {/* Kênh liên hệ nhanh + Nút thao tác */}
-                      <div
-                        id="contact-hero-banner-controls"
-                        className="banner-desktop-controls relative z-30 flex flex-col gap-2 pt-2.5 border-t border-white/15 dark:border-white/10 w-full"
-                      >
-                        <div className="flex items-center gap-1.5 w-full">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCopy(
-                                'phone',
-                                DIRECT_CONTACT.phoneRaw,
-                                isEn ? 'phone number' : 'số điện thoại'
-                              )
-                            }
-                            aria-label={isEn ? 'Copy phone number' : 'Sao chép số điện thoại'}
-                            title={isEn ? 'Copy phone number' : 'Sao chép số điện thoại'}
-                            className="banner-control-pill w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer"
-                          >
-                            <WebIcon
-                              name={copiedField === 'phone' ? 'check' : 'copy'}
-                              className="w-3.5 h-3.5 shrink-0"
-                            />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCopy('email', DIRECT_CONTACT.email, 'Email')
-                            }
-                            aria-label={isEn ? 'Copy email address' : 'Sao chép địa chỉ email'}
-                            title={isEn ? 'Copy email address' : 'Sao chép địa chỉ email'}
-                            className="banner-control-pill w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer"
-                          >
-                            <WebIcon
-                              name={copiedField === 'email' ? 'check' : 'copy'}
-                              className="w-3.5 h-3.5 shrink-0"
-                            />
-                          </button>
-                        </div>
-                      </div>
                     </div>
                   </section>
                 )}

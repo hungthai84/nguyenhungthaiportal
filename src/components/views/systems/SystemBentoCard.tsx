@@ -22,6 +22,7 @@ import { SystemData } from '@/types';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { useTheme } from '@/hooks/useTheme';
+import { resolveTheme } from '@/config/ui/themeResolver';
 import { getCardSettleTransition } from '@/components/ui/ExpandCardMotion';
 import {
   enforceBgVideoAttributes,
@@ -224,7 +225,9 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
   showToast,
   cardRef,
 }) => {
-  const { isDark } = useTheme();
+  const { isDark, cardStyle } = useTheme();
+  const resolvedTheme = resolveTheme(cardStyle);
+  const isFlatSoftUi = resolvedTheme.id === 'flat-soft-ui';
   const prefersReducedMotion = useReducedMotion();
   const bentoStyle = BENTO_SYSTEM_STYLES[sys.id] || BENTO_SYSTEM_STYLES.sdp;
 
@@ -355,9 +358,17 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
   };
 
   const settleTransition = getCardSettleTransition(Boolean(prefersReducedMotion));
-  const activeAccent = isDark ? bentoStyle.darkAccentText : bentoStyle.accentText;
+  const activeAccent = isFlatSoftUi
+    ? isDark
+      ? bentoStyle.darkAccentText
+      : bentoStyle.accentText
+    : 'var(--text-link, var(--color-primary))';
   const activeBg = isDark ? bentoStyle.darkCardBg : bentoStyle.cardBg;
-  const dividerBorderCls = isDark ? 'border-white/15' : 'border-slate-900/10';
+  const dividerBorderCls = isFlatSoftUi
+    ? isDark
+      ? 'border-white/15'
+      : 'border-slate-900/10'
+    : 'border-[var(--border-subcard)]';
 
   return (
     <motion.article
@@ -368,12 +379,12 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
       data-section-card="true"
       data-card-level="2"
       data-card-type="interactive"
-      data-card-surface="gradient"
+      data-card-surface={isFlatSoftUi ? 'gradient' : resolvedTheme.effect.surfaceKind}
       data-card-elevation="elevated"
       data-card-interaction="static"
       data-element-page="systems"
       data-element-parent="systems-cards-grid"
-      data-multicolor-bento="true"
+      data-multicolor-bento={isFlatSoftUi ? 'true' : undefined}
       data-system-bento-studio="true"
       data-video-full={isVideoFull ? 'true' : 'false'}
       data-thumb-hover={isThumbHovered ? 'true' : 'false'}
@@ -392,16 +403,24 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
         {
           '--theme-color': sys.themeColor || '#38bdf8',
           '--badge-dark': bentoStyle.badgeTextColor,
-          '--sys-bento-bg': activeBg,
           '--sys-bento-accent': activeAccent,
           '--sys-bento-border': bentoStyle.borderTint,
-          background: activeBg,
-          backgroundImage: activeBg,
+          ...(isFlatSoftUi
+            ? {
+                '--sys-bento-bg': activeBg,
+                background: activeBg,
+                backgroundImage: activeBg,
+              }
+            : {}),
           zIndex: 1,
         } as React.CSSProperties
       }
       className={`sys-bento-studio-card system-card bento-card rounded-[var(--radius-card,14px)] h-full min-h-[158px] sm:min-h-[168px] p-3.5 sm:px-4 sm:py-3.5 justify-between relative ${
-        isDark ? 'text-white' : 'text-slate-900'
+        isFlatSoftUi
+          ? isDark
+            ? 'text-white'
+            : 'text-slate-900'
+          : 'text-[var(--text-primary)]'
       } flex flex-col text-left`}
     >
       {/* Video toàn thẻ khi nhấp vào hình minh họa */}
@@ -655,7 +674,11 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
         <div className="card-content flex-1 sm:h-full flex flex-col justify-between gap-1.5 min-w-0">
           <p
             className={`sys-desc-copy typo-body-sm leading-snug m-0 line-clamp-3 ${
-              isDark ? 'text-white/90' : 'text-slate-800'
+              isFlatSoftUi
+                ? isDark
+                  ? 'text-white/90'
+                  : 'text-slate-800'
+                : 'text-[var(--text-primary)]'
             }`}
             title={displayDesc}
           >
@@ -673,7 +696,11 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
             </span>
             <div
               className={`sys-fullname-copy typo-caption leading-tight truncate m-0 text-right ${
-                isDark ? 'text-white/85' : 'text-slate-600'
+                isFlatSoftUi
+                  ? isDark
+                    ? 'text-white/85'
+                    : 'text-slate-600'
+                  : 'text-[var(--text-secondary)]'
               }`}
               title={displayFullName}
             >

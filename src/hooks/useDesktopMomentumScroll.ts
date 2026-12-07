@@ -86,9 +86,9 @@ const resolveVerticalScrollContainer = (startEl: HTMLElement | null): HTMLElemen
     cursor = cursor.parentElement;
   }
 
-  // Fallback to active primary scroll viewport inside #global-content-viewport if cursor didn't match
+  // Fallback to active primary scroll viewport inside #app-content-wrapper if cursor didn't match
   const mainViewport = document.querySelector<HTMLElement>(
-    '#global-content-viewport .main-card-scroll-viewport, #global-content-viewport [data-main-card="true"], #global-content-viewport .page-main-card'
+    '#app-content-wrapper .main-card-scroll-viewport, #app-content-wrapper [data-main-card="true"], #app-content-wrapper .page-main-card, #global-content-viewport .main-card-scroll-viewport, #global-content-viewport [data-main-card="true"], #global-content-viewport .page-main-card'
   );
   if (mainViewport && hasVerticalScrollableRange(mainViewport)) {
     return mainViewport;

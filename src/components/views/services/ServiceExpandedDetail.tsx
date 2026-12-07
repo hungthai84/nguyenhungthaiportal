@@ -109,6 +109,7 @@ export interface ServiceScaleOrigin {
 interface ExpandedBentoTileProps {
   tileId: BentoTileId;
   tileBgCss: string;
+  useStudioPastel?: boolean;
   fxMode?: 'spotlight-3d' | 'float-shadow' | 'neon' | 'minimal';
   prefersReducedMotion?: boolean;
   className?: string;
@@ -118,6 +119,7 @@ interface ExpandedBentoTileProps {
 const ExpandedBentoTile: React.FC<ExpandedBentoTileProps> = ({
   tileId,
   tileBgCss,
+  useStudioPastel = false,
   fxMode = 'spotlight-3d',
   prefersReducedMotion = false,
   className = '',
@@ -209,8 +211,10 @@ const ExpandedBentoTile: React.FC<ExpandedBentoTileProps> = ({
     <div
       ref={tileRef}
       data-subcard="true"
-      data-multicolor-bento="true"
-      data-bento-styled="true"
+      data-section-card="true"
+      data-card-level="2"
+      data-multicolor-bento={useStudioPastel ? 'true' : undefined}
+      data-bento-styled={useStudioPastel ? 'true' : undefined}
       data-bento-tile-id={tileId}
       data-fx-mode={fxMode}
       data-scale-clicked={isScaleClicked ? 'true' : 'false'}
@@ -218,10 +222,12 @@ const ExpandedBentoTile: React.FC<ExpandedBentoTileProps> = ({
       onMouseLeave={handleMouseLeave}
       onMouseDown={handleMouseDown}
       onClick={handleTileClick}
-      style={{ ['--bento-tile-bg' as string]: tileBgCss }}
+      style={useStudioPastel ? { ['--bento-tile-bg' as string]: tileBgCss } : undefined}
       className={`u420-t bento-item service-bento-tile service-bento-studio-card bento-studio-card bento-card bento-border card-reveal ${
         isVisible ? 'is-visible' : ''
-      } relative overflow-hidden flex flex-col text-white cursor-pointer ${className}`}
+      } relative overflow-hidden flex flex-col ${
+        useStudioPastel ? 'text-slate-900' : 'text-[var(--text-primary)]'
+      } cursor-pointer ${className}`}
     >
       {children}
     </div>
@@ -241,6 +247,9 @@ interface ServiceExpandedDetailProps {
   isDarkMode?: boolean;
   isFlatSoftLight?: boolean;
   isLeatherTheme: boolean;
+  themeId?: string;
+  themeFamilyId?: string;
+  surfaceKind?: string;
   expandedCardRef: React.RefObject<HTMLDivElement | null>;
   expandedBodyRef: React.RefObject<HTMLDivElement | null>;
   closeButtonRef: React.RefObject<HTMLButtonElement | null>;
@@ -272,6 +281,9 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
   isEn,
   isDarkMode = false,
   isFlatSoftLight = false,
+  themeId,
+  themeFamilyId,
+  surfaceKind,
   expandedCardRef,
   expandedBodyRef,
   closeButtonRef,
@@ -281,6 +293,8 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
   renderDomainIcon,
   renderKpiIcon,
 }) => {
+  const useStudioPastel = Boolean(isFlatSoftLight);
+  const showGlassOrbs = useStudioPastel || surfaceKind === 'glass';
   const [copiedNotice, setCopiedNotice] = useState<string | null>(null);
   const copyTimerRef = useRef<number | null>(null);
 
@@ -391,8 +405,11 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
       }}
       data-element-type="card"
       data-section-card="true"
-      data-bento-styled={!isDarkMode ? 'true' : undefined}
-      data-bento-canvas={isFlatSoftLight ? 'true' : undefined}
+      data-bento-styled={useStudioPastel ? 'true' : undefined}
+      data-bento-canvas={useStudioPastel ? 'true' : undefined}
+      data-theme-id={themeId}
+      data-theme-family={themeFamilyId}
+      data-card-surface={useStudioPastel ? 'gradient' : surfaceKind}
       data-expand-motion="true"
       data-flip-motion="true"
       data-expanded="true"
@@ -404,20 +421,18 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
       role="region"
       aria-label={fullTitle}
       className={`u420-scope service-expanded-bento-shell service-card--expanded service-card-flip-surface col-start-1 row-start-1 bento-card glass-card relative w-full min-w-0 rounded-[var(--radius-card,var(--radius-global,16px))] p-3 sm:p-4 md:p-5 box-border text-[var(--text-primary)] shadow-2xl no-scrollbar ${
-        !isDarkMode
-          ? isFlatSoftLight
-            ? 'service-bento-light-host service-flat-soft-bento-studio'
-            : 'service-bento-light-host'
-          : ''
+        useStudioPastel
+          ? 'service-bento-light-host service-flat-soft-bento-studio'
+          : 'service-expanded-theme-sync'
       }`}
       style={{
         height: lockToGridHeight ? `${minHeightPx}px` : undefined,
         maxHeight: lockToGridHeight ? `${minHeightPx}px` : undefined,
         minHeight: minHeightPx && !isMobileExpand ? `${minHeightPx}px` : undefined,
-        borderRadius: 16,
+        borderRadius: useStudioPastel ? 16 : undefined,
         transformOrigin: `${originX} ${originY}`,
         willChange: 'transform, opacity',
-        ...(isFlatSoftLight && scaleOrigin?.cardBgCss
+        ...(useStudioPastel && scaleOrigin?.cardBgCss
           ? { ['--service-hero-matched-bg' as string]: scaleOrigin.cardBgCss }
           : {}),
       } as React.CSSProperties}
@@ -450,14 +465,10 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           align-items: stretch !important;
         }
 
-        html #services-page-container #services-expanded-card .bento-item,
-        html[data-card-style] #services-page-container #services-expanded-card .bento-item {
+        html #services-page-container #services-expanded-card .bento-item {
           font-family: 'Play', sans-serif;
-          background: var(--bento-tile-bg, #1e293b) !important;
-          border-radius: 24px !important;
-          padding: 24px !important;
-          border: 1px solid rgba(255, 255, 255, 0.12) !important;
-          color: #ffffff !important;
+          border-radius: var(--radius-card, 16px) !important;
+          padding: 20px !important;
           width: 100% !important;
           height: 100% !important;
           min-width: 0 !important;
@@ -465,14 +476,22 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           align-self: stretch !important;
           box-sizing: border-box !important;
           transform-origin: center center;
-          box-shadow:
-            0 12px 26px -8px rgba(0, 0, 0, 0.48),
-            0 4px 12px -3px rgba(0, 0, 0, 0.32),
-            inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
           transition:
             transform 0.46s cubic-bezier(0.34, 1.56, 0.64, 1),
             box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
             border-color 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+        }
+
+        html #services-page-container #services-expanded-card:not(.service-expanded-theme-sync) .bento-item {
+          background: var(--bento-tile-bg, #1e293b) !important;
+          border-radius: 24px !important;
+          padding: 24px !important;
+          border: 1px solid rgba(255, 255, 255, 0.12) !important;
+          color: #ffffff !important;
+          box-shadow:
+            0 12px 26px -8px rgba(0, 0, 0, 0.48),
+            0 4px 12px -3px rgba(0, 0, 0, 0.32),
+            inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
         }
 
         html #services-page-container #services-expanded-card .bento-container .col-span-2 {
@@ -490,7 +509,6 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           line-height: 1.3 !important;
           font-weight: 700 !important;
           letter-spacing: 0em !important;
-          color: #ffffff !important;
           text-transform: none !important;
         }
 
@@ -697,7 +715,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         }
 
         @media (hover: hover) and (pointer: fine) {
-          html #services-page-container #services-expanded-card .bento-item.u420-t:hover {
+          html #services-page-container #services-expanded-card:not(.service-expanded-theme-sync) .bento-item.u420-t:hover {
             transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px) scale(1.012) !important;
             border-color: rgba(255, 255, 255, 0.26) !important;
             box-shadow:
@@ -712,6 +730,10 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
               0 20px 36px -10px rgba(15, 23, 42, 0.14),
               0 8px 18px -6px rgba(99, 102, 241, 0.15),
               inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+          }
+
+          html #services-page-container #services-expanded-card.service-expanded-theme-sync .bento-item.u420-t:hover {
+            transform: translateY(-3px) scale(1.008) !important;
           }
         }
 
@@ -897,25 +919,32 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         {/* BENTO ITEM 1 (Cols 1-2, Row 1): Tổng Quan Lĩnh Vực — 2x1 nổi bật */}
         <ExpandedBentoTile
           tileId="hero"
+          useStudioPastel={useStudioPastel}
           fxMode="spotlight-3d"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #9333ea 0%, #7e22ce 50%, #312e81 100%)"
-          className="col-span-2 justify-between gap-4 bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-900"
+          className={`col-span-2 justify-between gap-4 ${
+            useStudioPastel ? 'bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-900' : ''
+          }`}
         >
-          <div className="absolute -right-14 -top-14 w-56 h-56 rounded-full bg-white/10 blur-3xl pointer-events-none" />
-          <div className="absolute -left-16 -bottom-16 w-48 h-48 rounded-full bg-indigo-400/20 blur-3xl pointer-events-none" />
+          {showGlassOrbs && (
+            <>
+              <div className="absolute -right-14 -top-14 w-56 h-56 rounded-full bg-white/10 blur-3xl pointer-events-none" />
+              <div className="absolute -left-16 -bottom-16 w-48 h-48 rounded-full bg-indigo-400/20 blur-3xl pointer-events-none" />
+            </>
+          )}
 
           <div className="bento-hero-layout relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 min-w-0 max-[1099px]:pr-12">
             <div className="flex-1 min-w-0 flex flex-col gap-2.5 w-full">
               <div className="flex items-start sm:items-center gap-3 min-w-0">
                 <span
-                  data-bento-styled="true"
+                  data-bento-styled={useStudioPastel ? 'true' : undefined}
                   className="service-light-hero-chip inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-purple-950/60 border border-purple-400/35 text-purple-100 shrink-0 shadow-md mt-0.5 sm:mt-0"
                 >
                   {renderDomainIcon(
                     expandedMeta.iconKey,
                     'w-5 h-5 shrink-0 stroke-[2.2]',
-                    !isDarkMode ? '#6d28d9' : '#e9d5ff'
+                    useStudioPastel ? '#6d28d9' : isDarkMode ? '#7dd3fc' : 'var(--color-primary)'
                   )}
                 </span>
                 <div className="min-w-0 flex flex-col flex-1">
@@ -970,10 +999,11 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         {/* BENTO ITEM 2 (Col 3, Row 1): Doanh nghiệp tiêu biểu — 1x1 (Thẻ 4 + Thẻ 21) */}
         <ExpandedBentoTile
           tileId="partners"
+          useStudioPastel={useStudioPastel}
           fxMode="float-shadow"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #1f2937 0%, #111827 100%)"
-          className="justify-between gap-3.5 bg-gray-800/90"
+          className={`justify-between gap-3.5 ${useStudioPastel ? 'bg-gray-800/90' : ''}`}
         >
           <div className="relative z-10 flex flex-col gap-1.5">
             <div className="flex items-center justify-between gap-2">
@@ -1058,12 +1088,17 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         {/* BENTO ITEM 3 (Col 4, Rows 1-2): Năng lực & Phạm vi — 1x2 thẻ dọc nổi bật */}
         <ExpandedBentoTile
           tileId="capability"
+          useStudioPastel={useStudioPastel}
           fxMode="spotlight-3d"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #0891b2 0%, #1d4ed8 52%, #312e81 100%)"
-          className="row-span-2 justify-start gap-3.5 bg-gradient-to-br from-cyan-600 via-blue-700 to-indigo-900"
+          className={`row-span-2 justify-start gap-3.5 ${
+            useStudioPastel ? 'bg-gradient-to-br from-cyan-600 via-blue-700 to-indigo-900' : ''
+          }`}
         >
-          <div className="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none" />
+          {showGlassOrbs && (
+            <div className="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none" />
+          )}
 
           <div className="relative z-10 flex items-center gap-2.5 min-[1100px]:pr-11">
             <Compass className="w-5 h-5 shrink-0 text-cyan-200 service-light-cyan" />
@@ -1101,12 +1136,17 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         {/* BENTO ITEM 4 (Cols 1-2, Row 2): Kết quả đạt được & Chỉ số KPI — 2x1 nổi bật */}
         <ExpandedBentoTile
           tileId="kpis"
+          useStudioPastel={useStudioPastel}
           fxMode="neon"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #be123c 0%, #9d174d 50%, #3b0764 100%)"
-          className="col-span-2 justify-between gap-3.5 bg-gradient-to-br from-rose-700 via-pink-800 to-purple-950"
+          className={`col-span-2 justify-between gap-3.5 ${
+            useStudioPastel ? 'bg-gradient-to-br from-rose-700 via-pink-800 to-purple-950' : ''
+          }`}
         >
-          <div className="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-amber-300/20 blur-3xl pointer-events-none" />
+          {showGlassOrbs && (
+            <div className="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-amber-300/20 blur-3xl pointer-events-none" />
+          )}
 
           <div className="relative z-10 flex items-center justify-between gap-2 min-w-0">
             <div className="flex items-center gap-2 min-w-0">
@@ -1158,12 +1198,17 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         {/* BENTO ITEM 5 (Col 3, Row 2): Kinh nghiệm & Vai trò — 1x1 */}
         <ExpandedBentoTile
           tileId="experience"
+          useStudioPastel={useStudioPastel}
           fxMode="minimal"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #1e293b 0%, #0f172a 52%, #1e1b4b 100%)"
-          className="justify-between gap-3.5 bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950"
+          className={`justify-between gap-3.5 ${
+            useStudioPastel ? 'bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950' : ''
+          }`}
         >
-          <div className="absolute -right-12 -bottom-12 w-44 h-44 rounded-full bg-purple-500/20 blur-3xl pointer-events-none" />
+          {showGlassOrbs && (
+            <div className="absolute -right-12 -bottom-12 w-44 h-44 rounded-full bg-purple-500/20 blur-3xl pointer-events-none" />
+          )}
 
           <div className="relative z-10 flex flex-col gap-3">
             <div className="flex items-center gap-2 min-w-0">
@@ -1228,12 +1273,17 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         {/* BENTO ITEM 6 (Col 1, Row 3): Công cụ chuẩn hóa — 1x1 */}
         <ExpandedBentoTile
           tileId="tools"
+          useStudioPastel={useStudioPastel}
           fxMode="spotlight-3d"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #7c3aed 0%, #7e22ce 50%, #86198f 100%)"
-          className="justify-between gap-3.5 bg-gradient-to-br from-violet-600 via-purple-700 to-fuchsia-800"
+          className={`justify-between gap-3.5 ${
+            useStudioPastel ? 'bg-gradient-to-br from-violet-600 via-purple-700 to-fuchsia-800' : ''
+          }`}
         >
-          <div className="absolute -right-10 -bottom-10 w-40 h-40 rounded-full bg-fuchsia-300/20 blur-3xl pointer-events-none" />
+          {showGlassOrbs && (
+            <div className="absolute -right-10 -bottom-10 w-40 h-40 rounded-full bg-fuchsia-300/20 blur-3xl pointer-events-none" />
+          )}
 
           <div className="relative z-10 flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2 min-w-0">
@@ -1276,12 +1326,15 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         {/* BENTO ITEM 7 (Col 2, Row 3): Trọng tâm vận hành — 1x1 (Thẻ 7) */}
         <ExpandedBentoTile
           tileId="focus"
+          useStudioPastel={useStudioPastel}
           fxMode="float-shadow"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #1f2937 0%, #111827 100%)"
-          className="justify-start gap-3.5 bg-gray-800/90"
+          className={`justify-start gap-3.5 ${useStudioPastel ? 'bg-gray-800/90' : ''}`}
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-purple-600 opacity-15 pointer-events-none" />
+          {showGlassOrbs && (
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-purple-600 opacity-15 pointer-events-none" />
+          )}
 
           <div className="relative z-10 flex items-center gap-2.5">
             <Activity className="w-5 h-5 shrink-0 text-blue-400 service-light-blue" />
@@ -1319,12 +1372,17 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         {/* BENTO ITEM 8 (Cols 3-4, Row 3): Giải pháp công nghệ — 2x1 nổi bật */}
         <ExpandedBentoTile
           tileId="tech"
+          useStudioPastel={useStudioPastel}
           fxMode="spotlight-3d"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #1e293b 0%, #1f2937 52%, #022c22 100%)"
-          className="col-span-2 justify-between gap-3.5 bg-gradient-to-br from-slate-800 via-gray-800 to-emerald-950"
+          className={`col-span-2 justify-between gap-3.5 ${
+            useStudioPastel ? 'bg-gradient-to-br from-slate-800 via-gray-800 to-emerald-950' : ''
+          }`}
         >
-          <div className="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none" />
+          {showGlassOrbs && (
+            <div className="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none" />
+          )}
 
           <div className="relative z-10 flex items-center justify-between gap-2 min-w-0">
             <div className="flex items-center gap-2 min-w-0">

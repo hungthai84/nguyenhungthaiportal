@@ -20,6 +20,8 @@ import {
   restartBgVideoLoop,
 } from '@/utils/videoPlayback';
 import { useLanguage } from '@/context/LanguageContext';
+import { useTheme } from '@/hooks/useTheme';
+import { resolveTheme } from '@/config/ui/themeResolver';
 
 export interface InterviewViewProps {
   currentTheme?: string;
@@ -47,6 +49,8 @@ const INTERVIEW_VIDEO_SHARED_CLASS =
 export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'liquid-glass' }) => {
   const { showToast } = useToast();
   const { language } = useLanguage();
+  const { cardStyle } = useTheme();
+  const resolvedTheme = resolveTheme(cardStyle || currentTheme);
   const video1Ref = useRef<HTMLVideoElement | null>(null);
   const video2Ref = useRef<HTMLVideoElement | null>(null);
   const hasInitializedRef = useRef<boolean>(false);
@@ -467,39 +471,60 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
         className="w-full max-w-full min-w-0 flex-1 min-h-full h-full grid grid-cols-[minmax(0,7fr)_minmax(0,3fr)] grid-rows-[minmax(0,1fr)] items-stretch gap-[15px] overflow-hidden bg-transparent border-0 shadow-none"
       >
         
-        {/* 1. VIDEO BANNER SECTION (Equal height & same single row with Chi tiết trả lời at all sizes) */}
+        {/* 1. CARD VIDEO PHỎNG VẤN (Framed L2 Video Card matching Chi tiết trả lời) */}
         <section
           id="interview-questions-card"
           data-element-name="Card Video Phỏng Vấn"
           data-element-type="card"
-          data-media-card="video"
+          data-interview-video-card="true"
           data-section-card="true"
           data-card-level="2"
           data-card-type="media"
-          data-card-surface="glass"
+          data-card-surface={resolvedTheme.effect.surfaceKind}
           data-card-elevation="elevated"
           data-card-interaction="static"
           data-video-slot={activeVideoSlot}
           data-video-id={activeVideoId}
           style={{
             borderRadius: 'var(--radius-card, 14px)',
-            padding: '0px',
           }}
-          className="bento-card glass-card w-full h-full min-h-0 max-h-full self-stretch rounded-[var(--radius-card,14px)] relative overflow-hidden text-[var(--text-primary)] min-w-0 z-30 flex flex-col justify-center items-center border group/video p-0 text-left"
+          className="bento-card glass-card w-full h-full min-h-0 max-h-full min-w-0 self-stretch rounded-[var(--radius-card,14px)] relative overflow-hidden text-[var(--text-primary)] z-30 flex flex-col justify-between gap-3 border p-[15px] group/video text-left transition-all duration-300"
         >
+          {/* Thanh tiêu đề Card Video Phỏng Vấn (Đồng bộ với Card Chi tiết trả lời & 24 giao diện) */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border-subcard)] min-w-0 shrink-0">
+            <h1
+              id="interview-hero-banner-title"
+              className="card-title card-header-sync card-title-synced typo-h3 flex items-center gap-2 min-w-0 m-0 font-bold font-play"
+              data-card-title="true"
+              style={{
+                color: 'var(--text-link, var(--color-primary))',
+                textTransform: 'none',
+                fontStyle: 'normal',
+                transform: 'none',
+              }}
+            >
+              <WebIcon name="video" className="w-5 h-5 shrink-0" />
+              <span className="truncate">
+                {language === 'en' ? 'Interview Dialogue Video' : 'Card Video Phỏng Vấn'}
+              </span>
+            </h1>
+
+            <div className="flex items-center gap-1.5 min-w-0 shrink-0">
+              <span className="typo-caption font-semibold text-[var(--text-secondary)] whitespace-nowrap tabular-nums">
+                Video {activeVideoSlot}/2
+              </span>
+              <span aria-hidden="true" className="text-[var(--text-muted)] hidden sm:inline">
+                ·
+              </span>
+              <span className="typo-caption font-medium text-[var(--text-secondary)] truncate hidden sm:inline max-w-[260px]">
+                &quot;Giao lưu cởi mở để thấu hiểu và sẻ chia ♡&quot;
+              </span>
+            </div>
+          </div>
+
           <div
-            style={{
-              position: 'relative',
-              width: '100%',
-              height: '100%',
-              minWidth: '100%',
-              minHeight: '100%',
-              padding: 0,
-              margin: 0,
-              borderRadius: 'inherit',
-              overflow: 'hidden',
-            }}
-            className="relative w-full h-full flex-1 rounded-[inherit] overflow-hidden min-h-0 flex items-center justify-center"
+            data-media-card="video"
+            className="interview-video-viewport relative w-full flex-1 min-h-[220px] rounded-[calc(var(--radius-card,14px)-4px)] overflow-hidden border border-[var(--border-subcard,rgba(148,163,184,0.28))] flex flex-col justify-between bg-slate-950"
           >
             {/* Lớp nền Video Phỏng vấn: Video 1 (mặc định tắt tiếng, vòng lặp) & Video 2 (cùng định dạng Video 1, phát mở tiếng khi bấm Phát Video) */}
             <div
@@ -735,68 +760,35 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
             )}
             </div>
 
-            {/* Overlay Nội dung & Điều khiển bên trong khung Video */}
-            <div className="relative z-10 w-full h-full flex flex-col justify-between p-2.5 sm:p-3.5 pointer-events-none">
-              {/* Hàng trên: Icon + Tiêu đề bên trái, Câu nói chữ ký bên phải */}
-              <div className="relative z-10 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4 w-full shrink-0 pointer-events-auto">
-                <div
-                  id="interview-hero-banner-title-pill"
-                  className="banner-control-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[999px] border shadow-xs min-w-0"
-                  style={{
-                    borderRadius: '999px',
-                    borderColor: 'rgba(101, 163, 13, 0.45)',
-                    backgroundColor: 'rgba(101, 163, 13, 0.12)',
-                    backdropFilter: 'blur(12px)',
-                    WebkitBackdropFilter: 'blur(12px)',
-                    color: '#65A30D',
-                  }}
-                >
-                  <WebIcon name="mic" className="w-[18px] h-[18px] shrink-0" style={{ color: '#65A30D' }} />
-                  <h1
-                    id="interview-hero-banner-title"
-                    className="typo-h3 font-play not-italic tracking-tight truncate m-0 font-bold"
-                    data-card-title="true"
-                    style={{
-                      textTransform: 'none',
-                      fontStyle: 'normal',
-                      transform: 'none',
-                      color: '#65A30D',
-                    }}
-                  >
-                    Phỏng vấn đối thoại
-                  </h1>
-                </div>
+            {/* Lớp phủ chuyển sắc dưới chân video giúp câu hỏi và nút điều khiển nổi rõ */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 z-[5] bg-gradient-to-t from-black/75 via-black/30 to-transparent"
+            />
 
-                <p
-                  className="banner-quote typo-h3 font-handwriting font-quote not-italic font-bold select-none text-left sm:text-right sm:ml-auto whitespace-normal break-words overflow-visible max-w-full sm:max-w-[65%]"
-                  style={{
-                    color: '#FFFFFF',
-                    fontFamily: "var(--font-quote, 'Dancing Script', cursive)",
-                    fontWeight: 700,
-                    fontStyle: 'normal',
-                    textShadow: '0 2px 4px rgba(0, 0, 0, 0.85), 0 4px 12px rgba(0, 0, 0, 0.65), 0 0 2px rgba(0, 0, 0, 0.95)',
-                    background: 'transparent',
-                    border: 'none',
-                    boxShadow: 'none',
-                    padding: 0,
-                    margin: 0,
-                  }}
-                >
-                  &quot;Giao lưu cởi mở để thấu hiểu và sẻ chia ♡&quot;
-                </p>
+            {/* Hàng dưới trong khung video: Câu hỏi đang chọn (trái) + Nút Phát/Hủy Video & Loa (phải) */}
+            <div
+              id="interview-video-banner-controls"
+              className="relative z-20 mt-auto flex flex-wrap items-end justify-between gap-2 p-2.5 sm:p-3 w-full min-w-0 shrink-0 pointer-events-auto"
+            >
+              <div className="inline-flex items-center gap-2 min-w-0 max-w-full sm:max-w-[60%] px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-md border border-white/15 text-white">
+                <span className="font-mono typo-badge font-bold text-emerald-300 shrink-0 tabular-nums">
+                  Q{String(currentQ.stt).padStart(2, '0')} · {currentQ.timestamp}
+                </span>
+                <span className="typo-caption font-medium text-white/90 truncate">
+                  {currentQ.questionVi.replace(/^Câu hỏi\s*\d+:\s*/, '')}
+                </span>
               </div>
 
-              {/* Hàng dưới: Nút Phát Video / Hủy Phát + Loa (phải) */}
-              <div id="interview-video-banner-controls" className="relative z-30 flex flex-wrap items-center justify-end gap-2 mt-auto w-full min-w-0 shrink-0 pointer-events-auto">
-            {/* Nút Phát Video / Hủy Phát kèm nút bật tắt âm thanh (cùng định dạng Card Giới thiệu) */}
-            <div
-              id="interview-play-video-capsule"
-              style={{ borderRadius: '999px' }}
-              className={cn(
-                'theme-video-capsule video-play-btn video-play-btn--interview ml-auto max-w-[calc(100%-16px)] inline-flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3 py-1 sm:py-1.5 !rounded-[999px] rounded-[999px] transition-all duration-300 cursor-pointer pointer-events-auto select-none shrink-0',
-                isPlayingVideo2 ? 'is-playing' : ''
-              )}
-            >
+              {/* Nút Phát Video / Hủy Phát kèm nút bật tắt âm thanh */}
+              <div
+                id="interview-play-video-capsule"
+                style={{ borderRadius: '999px' }}
+                className={cn(
+                  'theme-video-capsule video-play-btn video-play-btn--interview ml-auto max-w-[calc(100%-16px)] inline-flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3 py-1 sm:py-1.5 !rounded-[999px] rounded-[999px] transition-all duration-300 cursor-pointer pointer-events-auto select-none shrink-0',
+                  isPlayingVideo2 ? 'is-playing' : ''
+                )}
+              >
               {/* Nút bật / tắt âm thanh */}
               <button
                 type="button"
@@ -873,7 +865,6 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
                   </span>
                 </button>
               )}
-            </div>
               </div>
             </div>
           </div>

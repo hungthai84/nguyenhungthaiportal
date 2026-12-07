@@ -992,12 +992,42 @@ html [id$="-page-root"]:hover {
 }
 
 /* Unified Level 1 Primary Floating Surfaces (Header, Main Card, Footer) */
-html:not([data-surface-depth="flat"]) :is(
+:root {
+  --shell-floating-rest:
+    0 14px 36px -10px rgba(15, 23, 42, 0.16),
+    0 6px 16px -4px rgba(15, 23, 42, 0.10),
+    0 2px 6px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68);
+  --shell-floating-hover:
+    0 22px 48px -12px rgba(15, 23, 42, 0.22),
+    0 10px 22px -6px rgba(15, 23, 42, 0.13),
+    0 3px 8px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.80);
+}
+
+html.dark,
+html[data-theme-mode="dark"],
+html[data-theme-mechanism="dark"],
+html[data-theme-mechanism="color"] {
+  --shell-floating-rest:
+    0 18px 42px -10px rgba(0, 0, 0, 0.56),
+    0 8px 20px -4px rgba(0, 0, 0, 0.40),
+    0 2px 6px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shell-floating-hover:
+    0 26px 56px -12px rgba(0, 0, 0, 0.68),
+    0 12px 26px -4px rgba(0, 0, 0, 0.48),
+    0 4px 10px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+html :is(
   #app-header,
   #app-footer,
   [data-shell-surface="header"],
   [data-shell-surface="main"],
   [data-shell-surface="footer"],
+  .page-main-card,
   [data-main-card="true"],
   #education-main-card,
   #about-intro-card-1,
@@ -1009,35 +1039,12 @@ html:not([data-surface-depth="flat"]) :is(
   #home-main-card-1,
   [id^="home-main-card-"],
   .home-screen-main-card,
-  #letter-main-card
+  #letter-main-card,
+  [id^="letter-card-"]
 ):not(#pdf-page-container) {
-  box-shadow: var(--unified-surface-shadow, var(--shell-surface-shadow, var(--layer-l1-shadow, var(--elevation-primary-surface)))) !important;
+  box-shadow: var(--unified-surface-shadow, var(--shell-surface-shadow, var(--layer-l1-shadow, var(--elevation-primary-surface, var(--shell-floating-rest))))) !important;
   transform: none !important;
-  transition: var(--surface-primary-transition, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease, color 220ms ease) !important;
-}
-
-/* Explicit Flat Mode: Strip shadows when flat mode is actively selected */
-html[data-surface-depth="flat"] :is(
-  #app-header,
-  #app-footer,
-  [data-shell-surface="header"],
-  [data-shell-surface="main"],
-  [data-shell-surface="footer"],
-  [data-main-card="true"],
-  #education-main-card,
-  #about-intro-card-1,
-  #about-intro-card-2,
-  #contact-main-card,
-  #about-main-card,
-  #home-main-card,
-  #home-main-card-1,
-  [id^="home-main-card-"],
-  .home-screen-main-card,
-  #letter-main-card
-):not(#pdf-page-container) {
-  box-shadow: none !important;
-  transform: none !important;
-  animation: none !important;
+  transition: var(--surface-primary-transition, box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, background 220ms ease, color 220ms ease) !important;
 }
 
 /* Optimal Responsive Child Gap & Dynamic 15px Gap/Padding Rule for Grid & Card Containers */
@@ -1103,44 +1110,28 @@ html[data-surface-depth="flat"] :is(
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html:not([data-surface-depth="flat"]) #app-header:hover,
-  html:not([data-surface-depth="flat"]) #app-footer:hover,
-  html:not([data-surface-depth="flat"]) [data-shell-surface="header"]:hover,
-  html:not([data-surface-depth="flat"]) [data-shell-surface="footer"]:hover,
-  html:not([data-surface-depth="flat"]) [data-shell-surface="main"]:not(#pdf-page-container):hover,
-  html:not([data-surface-depth="flat"]) [data-main-card="true"]:not(#pdf-page-container):hover,
-  html:not([data-surface-depth="flat"])[data-card-style] [data-main-card="true"]:not(#pdf-page-container):hover,
-  html:not([data-surface-depth="flat"]) #education-main-card:hover,
-  html:not([data-surface-depth="flat"]) #about-intro-card-1:hover,
-  html:not([data-surface-depth="flat"])[data-card-style] #about-intro-card-1:hover,
-  html:not([data-surface-depth="flat"]) #about-intro-card-2:hover,
-  html:not([data-surface-depth="flat"])[data-card-style] #about-intro-card-2:hover,
-  html:not([data-surface-depth="flat"]) #contact-main-card:hover,
-  html:not([data-surface-depth="flat"]) #home-main-card:hover,
-  html:not([data-surface-depth="flat"]) #home-main-card-1:hover,
-  html:not([data-surface-depth="flat"]) [id^="home-main-card-"]:hover,
-  html:not([data-surface-depth="flat"]) #letter-main-card:hover {
+  html #app-header:hover,
+  html #app-footer:hover,
+  html [data-shell-surface="header"]:hover,
+  html [data-shell-surface="footer"]:hover,
+  html [data-shell-surface="main"]:not(#pdf-page-container):is(:hover, :focus-within),
+  html .page-main-card:not(#pdf-page-container):is(:hover, :focus-within),
+  html [data-main-card="true"]:not(#pdf-page-container):is(:hover, :focus-within),
+  html[data-card-style] [data-main-card="true"]:not(#pdf-page-container):is(:hover, :focus-within),
+  html #education-main-card:is(:hover, :focus-within),
+  html #about-intro-card-1:is(:hover, :focus-within),
+  html[data-card-style] #about-intro-card-1:is(:hover, :focus-within),
+  html #about-intro-card-2:is(:hover, :focus-within),
+  html[data-card-style] #about-intro-card-2:is(:hover, :focus-within),
+  html #contact-main-card:is(:hover, :focus-within),
+  html #experience-main-card:is(:hover, :focus-within),
+  html #home-main-card:is(:hover, :focus-within),
+  html #home-main-card-1:is(:hover, :focus-within),
+  html [id^="home-main-card-"]:is(:hover, :focus-within),
+  html #letter-main-card:is(:hover, :focus-within) {
     border-color: var(--unified-surface-border, var(--shell-surface-border, var(--surface-primary-border))) !important;
     transform: none !important;
-    box-shadow: var(--unified-surface-shadow, var(--shell-surface-shadow, var(--layer-l1-shadow, var(--surface-primary-shadow, var(--shadow-card))))) !important;
-  }
-
-  html[data-surface-depth="flat"] #app-header:hover,
-  html[data-surface-depth="flat"] #app-footer:hover,
-  html[data-surface-depth="flat"] [data-shell-surface="header"]:hover,
-  html[data-surface-depth="flat"] [data-shell-surface="footer"]:hover,
-  html[data-surface-depth="flat"] [data-shell-surface="main"]:not(#pdf-page-container):hover,
-  html[data-surface-depth="flat"] [data-main-card="true"]:not(#pdf-page-container):hover,
-  html[data-surface-depth="flat"] #education-main-card:hover,
-  html[data-surface-depth="flat"] #about-intro-card-1:hover,
-  html[data-surface-depth="flat"] #about-intro-card-2:hover,
-  html[data-surface-depth="flat"] #contact-main-card:hover,
-  html[data-surface-depth="flat"] #home-main-card:hover,
-  html[data-surface-depth="flat"] #home-main-card-1:hover,
-  html[data-surface-depth="flat"] [id^="home-main-card-"]:hover,
-  html[data-surface-depth="flat"] #letter-main-card:hover {
-    transform: none !important;
-    box-shadow: none !important;
+    box-shadow: var(--shell-eq-shadow-hover, var(--shell-floating-hover, var(--unified-surface-shadow, var(--shell-surface-shadow)))) !important;
   }
 }
 
@@ -1924,17 +1915,16 @@ html [id$="-cards-track"]::after {
 /*   - Default / 'flat': Minimalist flat, zero shadow, zero floating lift    */
 /*   - 'depth'          : Restores layered shadows & gentle hover elevation    */
 /* ========================================================================= */
+/* Outer transparent layout wrappers remain flat/static while Level-1 Shell & Main Cards stay elevated */
 html:not([data-surface-depth="depth"]) :is(
   #el-p0-div-14,
   div#el-p0-div-14,
   #website-root > div:has(#app-header),
   #app-header-wrapper,
-  #app-header,
   #el-p0-div-98,
   div#el-p0-div-98,
   #website-root > div:has(#app-footer),
   #app-footer-wrapper,
-  #app-footer,
   #letter-cards-track,
   .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track),
   [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track)
@@ -1944,67 +1934,26 @@ html[data-card-style]:not([data-surface-depth="depth"]) :is(
   div#el-p0-div-14,
   #website-root > div:has(#app-header),
   #app-header-wrapper,
-  #app-header,
   #el-p0-div-98,
   div#el-p0-div-98,
   #website-root > div:has(#app-footer),
   #app-footer-wrapper,
-  #app-footer,
   #letter-cards-track,
   .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track),
   [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track)
-),
-html:not([data-surface-depth="depth"]) :is(
-  #el-p0-div-14,
-  div#el-p0-div-14,
-  #website-root > div:has(#app-header),
-  #app-header-wrapper,
-  #app-header,
-  #el-p0-div-98,
-  div#el-p0-div-98,
-  #website-root > div:has(#app-footer),
-  #app-footer-wrapper,
-  #app-footer,
-  #letter-cards-track,
-  .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track),
-  [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track)
-):is(:hover, :focus, :focus-within, :active),
-html[data-card-style]:not([data-surface-depth="depth"]) :is(
-  #el-p0-div-14,
-  div#el-p0-div-14,
-  #website-root > div:has(#app-header),
-  #app-header-wrapper,
-  #app-header,
-  #el-p0-div-98,
-  div#el-p0-div-98,
-  #website-root > div:has(#app-footer),
-  #app-footer-wrapper,
-  #app-footer,
-  #letter-cards-track,
-  .page-cards-track:not(#horoscope-cards-track):not(#about-cards-track),
-  [id$="-cards-track"]:not(#horoscope-cards-track):not(#about-cards-track)
-):is(:hover, :focus, :focus-within, :active) {
+) {
   box-shadow: none !important;
   filter: none !important;
   -webkit-filter: none !important;
   transform: none !important;
   animation: none !important;
   will-change: auto !important;
-  transition: min-height 240ms ease, padding 240ms ease !important;
 }
 
 html:not([data-surface-depth="depth"]) :is(
-  #letter-card-1,
-  [id^="letter-card-"],
-  .page-main-card:not([data-expand-motion="true"]),
-  [data-main-card="true"]:not([data-expand-motion="true"]),
-  #about-intro-card-1,
-  #about-intro-card-2,
-  #contact-main-card,
-  #pdf-page-container,
-  .bento-card:not(#el-p0-div-16):not(#footer-nav-capsule):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.theme-capsule-btn):not([data-expand-motion="true"]),
+  .bento-card:not(#el-p0-div-16):not(#footer-nav-capsule):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.theme-capsule-btn):not([data-expand-motion="true"]):not([data-interview-video-card="true"]):not([data-about-video-card="true"]),
   .glass-card:not(#el-p0-div-16):not(#footer-nav-capsule):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.theme-capsule-btn):not([data-expand-motion="true"]),
-  [data-section-card="true"]:not(#el-p0-div-16):not(#footer-nav-capsule):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#app-header):not(#app-footer):not([data-expand-motion="true"]),
+  [data-section-card="true"]:not(#el-p0-div-16):not(#footer-nav-capsule):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#app-header):not(#app-footer):not([data-expand-motion="true"]):not([data-interview-video-card="true"]):not([data-about-video-card="true"]):not([data-memory-photo-card="true"]),
   [data-subcard="true"]:not([data-expand-motion="true"]),
   .sub-card:not([data-expand-motion="true"]),
   .hero-banner,
@@ -2016,17 +1965,9 @@ html:not([data-surface-depth="depth"]) :is(
   .exp-bento-item-card
 ),
 html[data-card-style]:not([data-surface-depth="depth"]) :is(
-  #letter-card-1,
-  [id^="letter-card-"],
-  .page-main-card:not([data-expand-motion="true"]),
-  [data-main-card="true"]:not([data-expand-motion="true"]),
-  #about-intro-card-1,
-  #about-intro-card-2,
-  #contact-main-card,
-  #pdf-page-container,
-  .bento-card:not(#el-p0-div-16):not(#footer-nav-capsule):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.theme-capsule-btn):not([data-expand-motion="true"]),
+  .bento-card:not(#el-p0-div-16):not(#footer-nav-capsule):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.theme-capsule-btn):not([data-expand-motion="true"]):not([data-interview-video-card="true"]):not([data-about-video-card="true"]),
   .glass-card:not(#el-p0-div-16):not(#footer-nav-capsule):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.theme-capsule-btn):not([data-expand-motion="true"]),
-  [data-section-card="true"]:not(#el-p0-div-16):not(#footer-nav-capsule):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#app-header):not(#app-footer):not([data-expand-motion="true"]),
+  [data-section-card="true"]:not(#el-p0-div-16):not(#footer-nav-capsule):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#app-header):not(#app-footer):not([data-expand-motion="true"]):not([data-interview-video-card="true"]):not([data-about-video-card="true"]):not([data-memory-photo-card="true"]),
   [data-subcard="true"]:not([data-expand-motion="true"]),
   .sub-card:not([data-expand-motion="true"]),
   .hero-banner,
@@ -2036,51 +1977,7 @@ html[data-card-style]:not([data-surface-depth="depth"]) :is(
   .education-course-card,
   .exp-bento-surface-card,
   .exp-bento-item-card
-),
-html:not([data-surface-depth="depth"]) :is(
-  #letter-card-1,
-  [id^="letter-card-"],
-  .page-main-card:not([data-expand-motion="true"]),
-  [data-main-card="true"]:not([data-expand-motion="true"]),
-  #about-intro-card-1,
-  #about-intro-card-2,
-  #contact-main-card,
-  #pdf-page-container,
-  .bento-card:not(#el-p0-div-16):not(#footer-nav-capsule):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.theme-capsule-btn):not([data-expand-motion="true"]),
-  .glass-card:not(#el-p0-div-16):not(#footer-nav-capsule):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.theme-capsule-btn):not([data-expand-motion="true"]),
-  [data-section-card="true"]:not(#el-p0-div-16):not(#footer-nav-capsule):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#app-header):not(#app-footer):not([data-expand-motion="true"]),
-  [data-subcard="true"]:not([data-expand-motion="true"]),
-  .sub-card:not([data-expand-motion="true"]),
-  .hero-banner,
-  .banner-card,
-  .project-card,
-  .education-card,
-  .education-course-card,
-  .exp-bento-surface-card,
-  .exp-bento-item-card
-):is(:hover, :focus, :focus-within, :active),
-html[data-card-style]:not([data-surface-depth="depth"]) :is(
-  #letter-card-1,
-  [id^="letter-card-"],
-  .page-main-card:not([data-expand-motion="true"]),
-  [data-main-card="true"]:not([data-expand-motion="true"]),
-  #about-intro-card-1,
-  #about-intro-card-2,
-  #contact-main-card,
-  #pdf-page-container,
-  .bento-card:not(#el-p0-div-16):not(#footer-nav-capsule):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.theme-capsule-btn):not([data-expand-motion="true"]),
-  .glass-card:not(#el-p0-div-16):not(#footer-nav-capsule):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.theme-capsule-btn):not([data-expand-motion="true"]),
-  [data-section-card="true"]:not(#el-p0-div-16):not(#footer-nav-capsule):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#app-header):not(#app-footer):not([data-expand-motion="true"]),
-  [data-subcard="true"]:not([data-expand-motion="true"]),
-  .sub-card:not([data-expand-motion="true"]),
-  .hero-banner,
-  .banner-card,
-  .project-card,
-  .education-card,
-  .education-course-card,
-  .exp-bento-surface-card,
-  .exp-bento-item-card
-):is(:hover, :focus, :focus-within, :active) {
+) {
   box-shadow: none !important;
   filter: none !important;
   -webkit-filter: none !important;
@@ -2137,7 +2034,6 @@ html :is(
   #services-hero-banner,
   #contact-hero-banner,
   #ai-assistant-hero-banner,
-  #interview-questions-card,
   #pdf-hero-banner,
   [id$="-hero-banner"]
 ):not(#project-detail-banner),
@@ -2148,7 +2044,6 @@ html[data-card-style] :is(
   #services-hero-banner,
   #contact-hero-banner,
   #ai-assistant-hero-banner,
-  #interview-questions-card,
   #pdf-hero-banner,
   [id$="-hero-banner"]
 ):not(#project-detail-banner) {
@@ -2182,7 +2077,6 @@ html:not([data-surface-depth="flat"]) :is(
   #project-detail-banner,
   #contact-hero-banner,
   #ai-assistant-hero-banner,
-  #interview-questions-card,
   #pdf-hero-banner,
   [id$="-hero-banner"]
 ),
@@ -2194,7 +2088,6 @@ html[data-card-style]:not([data-surface-depth="flat"]) :is(
   #project-detail-banner,
   #contact-hero-banner,
   #ai-assistant-hero-banner,
-  #interview-questions-card,
   #pdf-hero-banner,
   [id$="-hero-banner"]
 ) {
@@ -2209,7 +2102,6 @@ html[data-surface-depth="flat"] :is(
   #project-detail-banner,
   #contact-hero-banner,
   #ai-assistant-hero-banner,
-  #interview-questions-card,
   #pdf-hero-banner,
   [id$="-hero-banner"]
 ) {
@@ -2225,7 +2117,6 @@ html :is(
   #project-detail-banner,
   #contact-hero-banner,
   #ai-assistant-hero-banner,
-  #interview-questions-card,
   #pdf-hero-banner,
   [id$="-hero-banner"]
 ) {
@@ -2236,17 +2127,16 @@ html #interview-questions-card,
 html[data-card-style] #interview-questions-card {
   border-radius: var(--radius-card, 14px) !important;
   transition:
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 260ms ease,
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 220ms ease,
-    outline-color 220ms ease !important;
-  will-change: transform;
+    background 220ms ease !important;
 }
 
+html #interview-questions-card .interview-video-viewport,
 html #interview-questions-card .project-detail-banner-media,
 html #interview-questions-card .project-detail-banner-media :is(img, video),
 html #interview-questions-card .project-detail-banner-scrim {
-  border-radius: inherit !important;
+  border-radius: calc(var(--radius-card, 14px) - 2px) !important;
 }
 
 html .project-detail-banner-media :is(img, video),
@@ -2255,13 +2145,13 @@ html[data-card-style] .project-detail-banner-media :is(img, video) {
 }
 
 /* Leather stitched frames match their sibling cards */
-html[data-card-style="cowhide-leather"] :is(.hero-banner, .banner-card, [data-element-type="banner-card"], [id$="-hero-banner"], #interview-questions-card, #project-detail-banner) {
+html[data-card-style="cowhide-leather"] :is(.hero-banner, .banner-card, [data-element-type="banner-card"], [id$="-hero-banner"], #project-detail-banner) {
   border: 2px solid #522E10 !important;
   outline: 1.5px dashed rgba(245, 222, 179, 0.55) !important;
   outline-offset: -7px !important;
 }
 
-html[data-card-style="walnut-wood"] :is(.hero-banner, .banner-card, [data-element-type="banner-card"], [id$="-hero-banner"], #interview-questions-card, #project-detail-banner) {
+html[data-card-style="walnut-wood"] :is(.hero-banner, .banner-card, [data-element-type="banner-card"], [id$="-hero-banner"], #project-detail-banner) {
   border: 1.5px solid #4E2F1B !important;
   outline: 1px solid rgba(245, 196, 120, 0.28) !important;
   outline-offset: -5px !important;
@@ -2279,7 +2169,6 @@ html[data-card-style="walnut-wood"] :is(.hero-banner, .banner-card, [data-elemen
     #pdf-hero-banner,
     #letter-hero-banner,
     #experience-hero-banner,
-    #interview-questions-card,
     #services-hero-banner,
     #systems-hero-banner,
     #education-hero-banner,
@@ -2750,12 +2639,12 @@ html .themed-image-card[data-media-card="video"]:not(#wallpaper-cards-grid *),
 html[data-card-style] .themed-image-card[data-media-card="video"]:not(#wallpaper-cards-grid *),
 html [data-media-card="video"]:not(#wallpaper-cards-grid *),
 html[data-card-style] [data-media-card="video"]:not(#wallpaper-cards-grid *),
-html #about-hero-video-container,
-html[data-card-style] #about-hero-video-container,
+html #about-hero-video-container .about-hero-media-frame,
+html[data-card-style] #about-hero-video-container .about-hero-media-frame,
 html #bento-letter-video,
 html[data-card-style] #bento-letter-video,
-html #interview-questions-card,
-html[data-card-style] #interview-questions-card,
+html #interview-questions-card .interview-video-viewport,
+html[data-card-style] #interview-questions-card .interview-video-viewport,
 html [id^="home-main-content-"],
 html[data-card-style] [id^="home-main-content-"],
 html #experience-video-card-2026,
@@ -2764,7 +2653,7 @@ html[data-card-style] #experience-video-card-2026 {
   gap: 0 !important;
   row-gap: 0 !important;
   column-gap: 0 !important;
-  border-radius: var(--radius-card, 14px) !important;
+  border-radius: calc(var(--radius-card, 14px) - 2px) !important;
   overflow: hidden !important;
 }
 
@@ -2791,9 +2680,9 @@ html[data-card-style] #education-book-view img.education-book-media-img {
 
 html [data-media-card="video"]:not(#wallpaper-cards-grid *) > div,
 html[data-card-style] [data-media-card="video"]:not(#wallpaper-cards-grid *) > div,
-html #about-hero-video-container > div,
+html #about-hero-video-container .about-hero-media-frame > div,
 html #bento-letter-video > div,
-html #interview-questions-card > div,
+html #interview-questions-card .interview-video-viewport > div,
 html [id^="home-main-content-"] > div,
 html #experience-video-card-2026 > div {
   position: relative !important;
@@ -2807,9 +2696,9 @@ html #experience-video-card-2026 > div {
   transform: none !important;
   -webkit-transform: none !important;
   filter: none !important;
-  border-radius: var(--radius-card, 14px) !important;
-  -webkit-clip-path: inset(0 round var(--radius-card, 14px)) !important;
-  clip-path: inset(0 round var(--radius-card, 14px)) !important;
+  border-radius: calc(var(--radius-card, 14px) - 2px) !important;
+  -webkit-clip-path: inset(0 round calc(var(--radius-card, 14px) - 2px)) !important;
+  clip-path: inset(0 round calc(var(--radius-card, 14px) - 2px)) !important;
   overflow: hidden !important;
 }
 
@@ -2826,9 +2715,9 @@ html[data-card-style] [data-media-card="video"]:not(#wallpaper-cards-grid *) vid
   max-height: none !important;
   object-fit: cover !important;
   object-position: 50% 22% !important;
-  border-radius: var(--radius-card, 14px) !important;
-  -webkit-clip-path: inset(0 round var(--radius-card, 14px)) !important;
-  clip-path: inset(0 round var(--radius-card, 14px)) !important;
+  border-radius: calc(var(--radius-card, 14px) - 2px) !important;
+  -webkit-clip-path: inset(0 round calc(var(--radius-card, 14px) - 2px)) !important;
+  clip-path: inset(0 round calc(var(--radius-card, 14px) - 2px)) !important;
   transform: translateZ(0) scale(1.02) !important;
   -webkit-transform: translateZ(0) scale(1.02) !important;
   backface-visibility: hidden;
@@ -2838,8 +2727,8 @@ html[data-card-style] [data-media-card="video"]:not(#wallpaper-cards-grid *) vid
   filter: contrast(1.07) saturate(1.08) brightness(1.02) !important;
 }
 
-html #about-hero-video-container > #el-p2-div-87,
-html[data-card-style] #about-hero-video-container > #el-p2-div-87 {
+html #about-hero-video-container .about-hero-media-frame > #el-p2-div-87,
+html[data-card-style] #about-hero-video-container .about-hero-media-frame > #el-p2-div-87 {
   position: relative !important;
   inset: 0 !important;
   width: 100% !important;
@@ -2851,13 +2740,13 @@ html[data-card-style] #about-hero-video-container > #el-p2-div-87 {
   transform: none !important;
   -webkit-transform: none !important;
   filter: none !important;
-  border-radius: var(--radius-card, 14px) !important;
-  -webkit-clip-path: inset(0 round var(--radius-card, 14px)) !important;
-  clip-path: inset(0 round var(--radius-card, 14px)) !important;
+  border-radius: calc(var(--radius-card, 14px) - 2px) !important;
+  -webkit-clip-path: inset(0 round calc(var(--radius-card, 14px) - 2px)) !important;
+  clip-path: inset(0 round calc(var(--radius-card, 14px) - 2px)) !important;
   overflow: hidden !important;
 }
 
-html #about-hero-video-container > #el-p2-div-87 #about-hero-video {
+html #about-hero-video-container .about-hero-media-frame > #el-p2-div-87 #about-hero-video {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -3567,23 +3456,7 @@ html:is([data-card-style="liquid-glass"], [data-card-style="dark-liquid-glass"],
 
 /* Level 1 Primary Floating Surface borders and elevation are unified via themes/*.css, elevation.css & surfaces.css */
 
-html[data-surface-depth="flat"] :is(
-  #app-header,
-  #app-footer,
-  .page-main-card,
-  [data-main-card="true"]:not(#pdf-page-container),
-  #home-main-card,
-  #home-main-card-1,
-  [id^="home-main-card-"],
-  [id$="-main-card"],
-  #about-intro-card-1,
-  #about-intro-card-2,
-  #contact-main-card,
-  #letter-card-1,
-  [id^="letter-card-"]
-) {
-  box-shadow: none !important;
-}
+/* Transparent layout wrappers stay flat; Level-1 floating shell keeps Header elevation parity */
 
 /* Ensure banner background media remains 100% crisp and clearly visible across all pages */
 
@@ -3785,38 +3658,7 @@ html[data-card-style] :is(
   border-radius: var(--radius-primary-surface, var(--radius-main, 14px)) !important;
 }
 
-html:root[data-surface-depth="flat"] :is(
-  #app-header,
-  #app-footer,
-  .page-main-card,
-  [data-main-card="true"],
-  [id$="-main-card"],
-  #home-main-card,
-  #home-main-card-1,
-  [id^="home-main-card-"],
-  #about-intro-card-1,
-  #about-intro-card-2,
-  #experience-main-card,
-  #contact-main-card,
-  #letter-main-card
-):not(#pdf-page-container),
-html[data-card-style][data-surface-depth="flat"] :is(
-  #app-header,
-  #app-footer,
-  .page-main-card,
-  [data-main-card="true"],
-  [id$="-main-card"],
-  #home-main-card,
-  #home-main-card-1,
-  [id^="home-main-card-"],
-  #about-intro-card-1,
-  #about-intro-card-2,
-  #experience-main-card,
-  #contact-main-card,
-  #letter-main-card
-):not(#pdf-page-container) {
-  box-shadow: none !important;
-}
+/* Level-1 floating shell elevation preserved across all themes */
 
 /* Keep static geometry & suppress hover lift/transform on Level 1 surfaces */
 html:root :is(
@@ -5009,8 +4851,7 @@ html:root[data-card-style] body :is(
       #wallpaper-hero-banner,
       #interface-hero-banner,
       #services-hero-banner,
-      #systems-hero-banner,
-      #horoscope-hero-banner
+      #systems-hero-banner
     ),
     html:root[data-card-style] body :is(
       #projects-hero-banner,
@@ -5020,8 +4861,7 @@ html:root[data-card-style] body :is(
       #wallpaper-hero-banner,
       #interface-hero-banner,
       #services-hero-banner,
-      #systems-hero-banner,
-      #horoscope-hero-banner
+      #systems-hero-banner
     ) {
       height: auto !important;
       min-height: 0 !important;
@@ -5032,6 +4872,20 @@ html:root[data-card-style] body :is(
       column-gap: 8px !important;
       justify-content: center !important;
     }
+
+    /* Trang Tử Vi ẩn hoàn toàn banner card khi thu gọn theo container */
+    html:root body #horoscope-page-container #horoscope-hero-banner,
+    html:root[data-card-style] body #horoscope-page-container #horoscope-hero-banner {
+      display: none !important;
+    }
+  }
+}
+
+/* Trang Tử Vi ẩn hoàn toàn banner card khi viewport thu gọn (<1200px hoặc chiều cao <= 700px) */
+@media (max-width: 1199px), (max-height: 700px) {
+  html:root body #horoscope-page-container #horoscope-hero-banner,
+  html:root[data-card-style] body #horoscope-page-container #horoscope-hero-banner {
+    display: none !important;
   }
 }
 
@@ -5171,9 +5025,9 @@ html[data-card-style="dark-flat-soft-ui"] {
 
 /* Frosted Mica Fluent */
 html[data-card-style="mica-fluent"] {
-  --elev-shell-header: none;
-  --elev-shell-footer: none;
-  --elev-main-card: none;
+  --elev-shell-header: var(--elevation-primary-surface);
+  --elev-shell-footer: var(--elevation-primary-surface);
+  --elev-main-card: var(--elevation-primary-surface);
   --elev-banner-card: 0 16px 36px -12px rgba(28, 7, 8, 0.14), 0 4px 12px -3px rgba(28, 7, 8, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.72);
   --elev-banner-card-hover: 0 22px 46px -12px rgba(232, 65, 24, 0.18), 0 6px 16px -4px rgba(28, 7, 8, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
   --elev-card-l2: 0 12px 28px -8px rgba(28, 7, 8, 0.10), 0 3px 10px -2px rgba(28, 7, 8, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.68);
@@ -5271,7 +5125,8 @@ html:not([data-surface-depth="flat"]):root[data-card-style] body :is(#footer-pre
 }
 
 /* 3 & 4. Unified Level-1 Floating Surface System: Header, Main Card & Footer */
-html:not([data-surface-depth="flat"]):root body :is(
+html:root body :is(
+  #app-header,
   #app-footer,
   .page-main-card,
   [data-main-card="true"]:not(#pdf-page-container),
@@ -5285,7 +5140,8 @@ html:not([data-surface-depth="flat"]):root body :is(
   #horoscope-cards-track .page-main-card,
   #horoscope-cards-track [data-main-card="true"]
 ),
-html:not([data-surface-depth="flat"]):root[data-card-style] body :is(
+html:root[data-card-style] body :is(
+  #app-header,
   #app-footer,
   .page-main-card,
   [data-main-card="true"]:not(#pdf-page-container),
@@ -5299,8 +5155,8 @@ html:not([data-surface-depth="flat"]):root[data-card-style] body :is(
   #horoscope-cards-track .page-main-card,
   #horoscope-cards-track [data-main-card="true"]
 ) {
-  box-shadow: var(--layer-l1-shadow, var(--elevation-primary-surface)) !important;
-  transition: var(--surface-primary-transition, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease, color 220ms ease) !important;
+  box-shadow: var(--layer-l1-shadow, var(--elevation-primary-surface, var(--shell-floating-rest))) !important;
+  transition: var(--surface-primary-transition, box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, background 220ms ease, color 220ms ease) !important;
 }
 
 /* 5A. Dedicated Soft Elevation for ALL Banner Cards across ALL Pages & Themes */
@@ -5310,7 +5166,6 @@ html:not([data-surface-depth="flat"]):root body :is(
   [id$="-hero-banner"],
   #project-detail-banner,
   #experience-banner-card,
-  #interview-questions-card,
   #experience-timeline-board .exp-fold-swatch
 ),
 html:not([data-surface-depth="flat"]):root[data-card-style] body :is(
@@ -5319,7 +5174,6 @@ html:not([data-surface-depth="flat"]):root[data-card-style] body :is(
   [id$="-hero-banner"],
   #project-detail-banner,
   #experience-banner-card,
-  #interview-questions-card,
   #experience-timeline-board .exp-fold-swatch
 ) {
   box-shadow: var(--elev-banner-card) !important;
@@ -5332,7 +5186,6 @@ html:not([data-surface-depth="flat"]):root body :is(
   [id$="-hero-banner"],
   #project-detail-banner,
   #experience-banner-card,
-  #interview-questions-card,
   #experience-timeline-board .exp-fold-swatch
 ):hover,
 html:not([data-surface-depth="flat"]):root[data-card-style] body :is(
@@ -5341,13 +5194,12 @@ html:not([data-surface-depth="flat"]):root[data-card-style] body :is(
   [id$="-hero-banner"],
   #project-detail-banner,
   #experience-banner-card,
-  #interview-questions-card,
   #experience-timeline-board .exp-fold-swatch
 ):hover {
   box-shadow: var(--elev-banner-card-hover) !important;
 }
 
-/* 5B. Card Hierarchy Tier 2 -> Tier 3 Hover: All Content, Hero Split, Bento, Service, Domain, Project, System, Education & Theme Cards */
+/* 5B. Card Hierarchy Tier 2 -> Tier 3 Hover: All Content, Hero Split, Bento, Service, Domain, Project, System, Education, Memory & Interview Video Cards */
 html:not([data-surface-depth="flat"]):root body :is(
   .card,
   .bento-card,
@@ -5367,7 +5219,9 @@ html:not([data-surface-depth="flat"]):root body :is(
   .theme-preset-card,
   .exp-bento-surface-card,
   .exp-detail-card,
+  #interview-questions-card,
   #interview-answers-card,
+  .pinterest-memory-card[data-memory-photo-card="true"],
   .theme-muted-surface,
   #horoscope-card-profile,
   #horoscope-card-6,
@@ -5377,7 +5231,7 @@ html:not([data-surface-depth="flat"]):root body :is(
   #horoscope-card-leadership-philosophy,
   #horoscope-card-work-synergy-check,
   [data-section-card="true"]
-):not(#app-header):not(#app-footer):not(.page-main-card):not([data-main-card="true"]):not(#pdf-page-container):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#footer-nav-capsule):not(.theme-capsule-btn):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#project-detail-banner):not(#experience-banner-card):not(#interview-questions-card):not(#experience-main-card):not(#letter-slide-2-grid article):not(#letter-slide-3-grid article):not([data-system-bento-studio="true"]):not([data-subcard="true"]:not(#horoscope-card-profile):not(#horoscope-card-6)):not(.sub-card:not(#horoscope-card-profile):not(#horoscope-card-6)),
+):not(#app-header):not(#app-footer):not(.page-main-card):not([data-main-card="true"]):not(#pdf-page-container):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#footer-nav-capsule):not(.theme-capsule-btn):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#project-detail-banner):not(#experience-banner-card):not(#experience-main-card):not(#letter-slide-2-grid article):not(#letter-slide-3-grid article):not([data-system-bento-studio="true"]):not([data-subcard="true"]:not(#horoscope-card-profile):not(#horoscope-card-6)):not(.sub-card:not(#horoscope-card-profile):not(#horoscope-card-6)),
 html:not([data-surface-depth="flat"]):root[data-card-style] body :is(
   .card,
   .bento-card,
@@ -5397,7 +5251,9 @@ html:not([data-surface-depth="flat"]):root[data-card-style] body :is(
   .theme-preset-card,
   .exp-bento-surface-card,
   .exp-detail-card,
+  #interview-questions-card,
   #interview-answers-card,
+  .pinterest-memory-card[data-memory-photo-card="true"],
   .theme-muted-surface,
   #horoscope-card-profile,
   #horoscope-card-6,
@@ -5407,7 +5263,7 @@ html:not([data-surface-depth="flat"]):root[data-card-style] body :is(
   #horoscope-card-leadership-philosophy,
   #horoscope-card-work-synergy-check,
   [data-section-card="true"]
-):not(#app-header):not(#app-footer):not(.page-main-card):not([data-main-card="true"]):not(#pdf-page-container):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#footer-nav-capsule):not(.theme-capsule-btn):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#project-detail-banner):not(#experience-banner-card):not(#interview-questions-card):not(#experience-main-card):not(#letter-slide-2-grid article):not(#letter-slide-3-grid article):not([data-system-bento-studio="true"]):not([data-subcard="true"]:not(#horoscope-card-profile):not(#horoscope-card-6)):not(.sub-card:not(#horoscope-card-profile):not(#horoscope-card-6)) {
+):not(#app-header):not(#app-footer):not(.page-main-card):not([data-main-card="true"]):not(#pdf-page-container):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#footer-nav-capsule):not(.theme-capsule-btn):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#project-detail-banner):not(#experience-banner-card):not(#experience-main-card):not(#letter-slide-2-grid article):not(#letter-slide-3-grid article):not([data-system-bento-studio="true"]):not([data-subcard="true"]:not(#horoscope-card-profile):not(#horoscope-card-6)):not(.sub-card:not(#horoscope-card-profile):not(#horoscope-card-6)) {
   box-shadow: var(--elev-card-l2) !important;
   transition: box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease !important;
 }
@@ -5431,7 +5287,9 @@ html:not([data-surface-depth="flat"]):root body :is(
   .theme-preset-card,
   .exp-bento-surface-card,
   .exp-detail-card,
+  #interview-questions-card,
   #interview-answers-card,
+  .pinterest-memory-card[data-memory-photo-card="true"],
   .theme-muted-surface,
   #horoscope-card-profile,
   #horoscope-card-6,
@@ -5441,7 +5299,7 @@ html:not([data-surface-depth="flat"]):root body :is(
   #horoscope-card-leadership-philosophy,
   #horoscope-card-work-synergy-check,
   [data-section-card="true"]
-):not(#app-header):not(#app-footer):not(.page-main-card):not([data-main-card="true"]):not(#pdf-page-container):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#footer-nav-capsule):not(.theme-capsule-btn):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#project-detail-banner):not(#experience-banner-card):not(#interview-questions-card):not(#experience-main-card):not(#letter-slide-2-grid article):not(#letter-slide-3-grid article):not([data-system-bento-studio="true"]):not([data-subcard="true"]:not(#horoscope-card-profile):not(#horoscope-card-6)):not(.sub-card:not(#horoscope-card-profile):not(#horoscope-card-6)):hover,
+):not(#app-header):not(#app-footer):not(.page-main-card):not([data-main-card="true"]):not(#pdf-page-container):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#footer-nav-capsule):not(.theme-capsule-btn):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#project-detail-banner):not(#experience-banner-card):not(#experience-main-card):not(#letter-slide-2-grid article):not(#letter-slide-3-grid article):not([data-system-bento-studio="true"]):not([data-subcard="true"]:not(#horoscope-card-profile):not(#horoscope-card-6)):not(.sub-card:not(#horoscope-card-profile):not(#horoscope-card-6)):hover,
 html:not([data-surface-depth="flat"]):root[data-card-style] body :is(
   .card,
   .bento-card,
@@ -5461,7 +5319,9 @@ html:not([data-surface-depth="flat"]):root[data-card-style] body :is(
   .theme-preset-card,
   .exp-bento-surface-card,
   .exp-detail-card,
+  #interview-questions-card,
   #interview-answers-card,
+  .pinterest-memory-card[data-memory-photo-card="true"],
   .theme-muted-surface,
   #horoscope-card-profile,
   #horoscope-card-6,
@@ -5471,7 +5331,7 @@ html:not([data-surface-depth="flat"]):root[data-card-style] body :is(
   #horoscope-card-leadership-philosophy,
   #horoscope-card-work-synergy-check,
   [data-section-card="true"]
-):not(#app-header):not(#app-footer):not(.page-main-card):not([data-main-card="true"]):not(#pdf-page-container):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#footer-nav-capsule):not(.theme-capsule-btn):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#project-detail-banner):not(#experience-banner-card):not(#interview-questions-card):not(#experience-main-card):not(#letter-slide-2-grid article):not(#letter-slide-3-grid article):not([data-system-bento-studio="true"]):not([data-subcard="true"]:not(#horoscope-card-profile):not(#horoscope-card-6)):not(.sub-card:not(#horoscope-card-profile):not(#horoscope-card-6)):hover {
+):not(#app-header):not(#app-footer):not(.page-main-card):not([data-main-card="true"]):not(#pdf-page-container):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#footer-nav-capsule):not(.theme-capsule-btn):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#project-detail-banner):not(#experience-banner-card):not(#experience-main-card):not(#letter-slide-2-grid article):not(#letter-slide-3-grid article):not([data-system-bento-studio="true"]):not([data-subcard="true"]:not(#horoscope-card-profile):not(#horoscope-card-6)):not(.sub-card:not(#horoscope-card-profile):not(#horoscope-card-6)):hover {
   box-shadow: var(--elev-card-l2-hover) !important;
 }
 
@@ -7419,8 +7279,12 @@ html:is([data-card-style="brushed-metal-light"], [data-card-style="brushed-metal
 
 #experience-main-card .exp-360-card-rotor {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   width: 100%;
   height: 100%;
+  overflow: visible;
   transform-style: preserve-3d;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
@@ -7432,6 +7296,23 @@ html:is([data-card-style="brushed-metal-light"], [data-card-style="brushed-metal
 
 #experience-main-card .exp-360-card-rotor.is-spinning-360 {
   transition: transform 0.92s cubic-bezier(0.34, 1.18, 0.28, 1);
+}
+
+#experience-main-card .exp-card-attached-logo {
+  position: relative;
+  transform: translateZ(4px);
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+#experience-main-card .exp-360-card-faces {
+  position: relative;
+  flex: 1 1 0%;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  transform-style: preserve-3d;
 }
 
 #experience-main-card .exp-360-face {
@@ -8945,47 +8826,49 @@ html.dark[data-card-style] body #services-page-container #services-expanded-card
 /* theo tên của từng giao diện trong 22 giao diện (không còn nút bật/tắt).   */
 /* ========================================================================= */
 
-/* 1. Kính Lỏng Mềm Sáng (Liquid Glass Light) — Quang học trong suốt + phản quang sáng đồng nhất 3 lớp */
+/* 1. Kính Lỏng Mềm Sáng (Liquid Glass Light) — Quang học trong suốt + bóng nổi đồng nhất 3 lớp như Header */
 html[data-card-style="liquid-glass"] {
-  --shell-surface-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.12),
-    0 1px 3px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --shell-surface-shadow: var(--layer-l1-shadow,
+    0 16px 38px -8px rgba(15, 23, 42, 0.16),
+    0 6px 16px -4px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65));
 }
 
-/* 2. Kính Lỏng Mềm Tối (Liquid Glass Dark) — Quang học đêm + viền phản quang đồng nhất 3 lớp */
+/* 2. Kính Lỏng Mềm Tối (Liquid Glass Dark) — Quang học đêm + bóng nổi đồng nhất 3 lớp như Header */
 html[data-card-style="dark-liquid-glass"] {
-  --shell-surface-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.28),
-    0 2px 6px rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shell-surface-shadow: var(--layer-l1-shadow,
+    0 20px 44px -8px rgba(0, 0, 0, 0.52),
+    0 8px 20px -4px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14));
 }
 
 /* 7. Da Bò Cổ Điển (Cowhide Leather) — Da nâu thủ công chỉ kem */
 html[data-card-style="cowhide-leather"],
 html[data-card-style="light-cowhide-leather"] {
-  --shell-surface-shadow:
-    0 6px 16px -4px rgba(20, 10, 4, 0.36),
-    inset 0 1px 2px rgba(255, 224, 184, 0.20),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.32);
+  --shell-surface-shadow: var(--layer-l1-shadow,
+    0 18px 40px -8px rgba(20, 10, 4, 0.44),
+    0 6px 16px -4px rgba(20, 10, 4, 0.28),
+    inset 0 1px 2px rgba(255, 224, 184, 0.22),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.32));
 }
 
 /* 9. Vân Gỗ Óc Chó (Walnut Wood) — Gỗ óc chó khảm đồng hổ phách */
 html[data-card-style="walnut-wood"],
 html[data-card-style="light-walnut-wood"] {
-  --shell-surface-shadow:
-    0 6px 18px -4px rgba(10, 5, 2, 0.42),
+  --shell-surface-shadow: var(--layer-l1-shadow,
+    0 18px 42px -8px rgba(10, 5, 2, 0.48),
+    0 6px 16px -4px rgba(10, 5, 2, 0.30),
     inset 0 1px 0 rgba(245, 196, 120, 0.22),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.42);
+    inset 0 -2px 4px rgba(0, 0, 0, 0.42));
 }
 
 /* 10. Đại Dương Sâu Thẳm (Deep Ocean) — Xanh biển sâu tỏa ánh sonar */
 html[data-card-style="deep-ocean"],
 html[data-card-style="light-deep-ocean"] {
-  --shell-surface-shadow:
-    0 6px 18px rgba(2, 8, 22, 0.34),
-    0 2px 6px rgba(56, 189, 248, 0.14),
-    inset 0 1px 0 rgba(125, 211, 252, 0.18);
+  --shell-surface-shadow: var(--layer-l1-shadow,
+    0 18px 42px -8px rgba(2, 8, 22, 0.44),
+    0 6px 18px rgba(56, 189, 248, 0.16),
+    inset 0 1px 0 rgba(125, 211, 252, 0.20));
 }
 
 /* 13b. Neumorphism Soft UI — Mặt lì #e0e5ec không viền, cặp bóng mềm kép */
@@ -9001,41 +8884,49 @@ html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorph
     8px 8px 16px rgba(10, 14, 22, 0.72);
 }
 
-/* 14. Giao Diện Phẳng Sáng (Flat Soft UI) — Phẳng tinh khiết, không blur, không shadow */
+/* 14. Giao Diện Phẳng Sáng (Flat Soft UI) — Mặt lì sắc nét + bóng nổi nhẹ đồng bộ Header / Thẻ chính / Footer */
 html[data-card-style="flat-soft-ui"] {
-  --shell-surface-shadow: none;
+  --shell-surface-shadow:
+    0 14px 34px -8px rgba(15, 23, 42, 0.14),
+    0 5px 14px -4px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-/* 15. Giao Diện Phẳng Tối & Phẳng Màu — Phẳng tuyệt đối, không blur, không shadow */
+/* 15. Giao Diện Phẳng Tối & Phẳng Màu — Mặt lì tối sâu + bóng nổi đồng bộ Header / Thẻ chính / Footer */
 html[data-card-style="dark-flat-soft-ui"],
 html[data-card-style="color-flat-soft-ui"] {
-  --shell-surface-shadow: none;
+  --shell-surface-shadow:
+    0 18px 42px -10px rgba(0, 0, 0, 0.68),
+    0 6px 18px -4px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 /* 16. Mica / Fluent Design — Lớp nền bán trong suốt Windows Fluent đồng nhất 3 lớp */
 html[data-card-style="mica-fluent"] {
   --shell-surface-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.12),
-    0 1px 3px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    0 12px 30px -6px rgba(15, 23, 42, 0.14),
+    0 4px 12px -2px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68);
 }
 
 html[data-card-style="dark-mica-fluent"] {
   --shell-surface-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.28),
-    0 2px 6px rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    0 16px 38px -8px rgba(0, 0, 0, 0.50),
+    0 5px 14px -3px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 /* ========================================================================= */
 /* HIGH-SPECIFICITY 3-WAY SHELL PARITY (HEADER = CENTER MAIN CARD = FOOTER)  */
 /* ========================================================================= */
 
-/* 1. Giao diện phẳng thuần (Flat Soft UI Sáng/Tối/Màu): đồng bộ phẳng sạch tuyệt đối */
+/* 1. Giao diện phẳng thuần (Flat Soft UI Sáng/Tối/Màu): không blur, đồng bộ nổi 3 lớp như Header */
 html:root:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"], [data-card-style="color-flat-soft-ui"]) body :is(
+  #app-header,
   #app-footer,
-  [data-main-card="true"]:not(#education-main-card),
-  [id$="-main-card"]:not(#education-main-card),
+  [data-main-card="true"]:not(#education-main-card):not(#pdf-page-container),
+  [id$="-main-card"]:not(#education-main-card):not(#pdf-page-container),
+  #education-main-card,
   #letter-main-card,
   #about-main-card,
   #about-intro-card-1,
@@ -9054,7 +8945,6 @@ html:root:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-
   #horoscope-card-1,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
-  #pdf-page-container,
   #contact-main-card,
   #ai-assistant-main-card,
   #wallpaper-main-card,
@@ -9062,9 +8952,11 @@ html:root:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-
   #memories-main-card
 ):is(*, :hover, :focus-within),
 html:root.dark:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"], [data-card-style="color-flat-soft-ui"]) body :is(
+  #app-header,
   #app-footer,
-  [data-main-card="true"]:not(#education-main-card),
-  [id$="-main-card"]:not(#education-main-card),
+  [data-main-card="true"]:not(#education-main-card):not(#pdf-page-container),
+  [id$="-main-card"]:not(#education-main-card):not(#pdf-page-container),
+  #education-main-card,
   #letter-main-card,
   #about-main-card,
   #about-intro-card-1,
@@ -9083,7 +8975,6 @@ html:root.dark:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-
   #horoscope-card-1,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
-  #pdf-page-container,
   #contact-main-card,
   #ai-assistant-main-card,
   #wallpaper-main-card,
@@ -9095,7 +8986,7 @@ html:root.dark:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-
   border: var(--card-border-width, 1px) solid var(--surface-primary-border, var(--border-color)) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  box-shadow: none !important;
+  box-shadow: var(--shell-surface-shadow, var(--layer-l1-shadow, var(--elevation-primary-surface))) !important;
   transform: none !important;
 }
 
@@ -9309,6 +9200,43 @@ html:root.dark[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-
   backdrop-filter: var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 18px))) saturate(var(--surface-primary-saturate, var(--glass-saturate, 140%)))) !important;
   -webkit-backdrop-filter: var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 18px))) saturate(var(--surface-primary-saturate, var(--glass-saturate, 140%)))) !important;
   box-shadow: var(--shell-surface-shadow, var(--surface-primary-shadow, var(--shadow-card, none))) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html:root[data-card-style]:not([data-card-style="neumorphism-soft-ui"]):not([data-card-style="dark-neumorphism-soft-ui"]) body :is(
+    .page-main-card,
+    [data-shell-surface="main"],
+    [data-main-card="true"],
+    [id$="-main-card"],
+    #education-main-card,
+    #letter-main-card,
+    [id^="letter-card-"],
+    #about-main-card,
+    #about-intro-card-1,
+    #about-intro-card-2,
+    #home-main-card,
+    #home-main-card-1,
+    [id^="home-main-card-"],
+    .home-screen-main-card,
+    #experience-main-card,
+    #skills-main-card,
+    #service-main-card,
+    #services-main-card,
+    #systems-main-card,
+    #projects-main-card,
+    #interview-main-card,
+    #horoscope-card-1,
+    #horoscope-cards-track > [data-main-card="true"],
+    #horoscope-cards-track > [id^="horoscope-card-"],
+    #contact-main-card,
+    #ai-assistant-main-card,
+    #wallpaper-main-card,
+    #interface-main-card,
+    #memories-main-card
+  ):not(#pdf-page-container):is(:hover, :focus-within) {
+    box-shadow: 0 20px 48px -10px rgba(15, 23, 42, 0.28), 0 0 0 1px color-mix(in srgb, var(--color-primary, #6366F1) 25%, transparent) !important;
+    transform: translateY(-3px) !important;
+  }
 }
 
 /* Đồng bộ viền chỉ khâu / viền trong cho TẤT CẢ thẻ chính của các trang và Footer trên giao diện Da Bò Thủ Công (Tối & Sáng) */
@@ -10877,21 +10805,8 @@ html:not(.dark) body #horoscope-page-shell [data-subcard="true"] {
   color: #0f172a !important;
 }
 
-/* ========================================================================= */
-/* FOCUS MODE: ĐỒNG BỘ NỀN TRANG DỰ ÁN, DỊCH VỤ & TRỢ LÝ AI GIỐNG THẺ CHÍNH */
-/* ========================================================================= */
-html:root body :is(#projects-grid, #projects-main-wrapper, #projects-main-scroll-viewport, #project-detail-layout, #project-detail-cards-col, #services-main-content, #services-main-scroll-viewport, #services-cards-wrapper, #ai-assistant-main-scroll-viewport, #ai-assistant-split-stage),
-html:root[data-card-style] body :is(#projects-grid, #projects-main-wrapper, #projects-main-scroll-viewport, #project-detail-layout, #project-detail-cards-col, #services-main-content, #services-main-scroll-viewport, #services-cards-wrapper, #ai-assistant-main-scroll-viewport, #ai-assistant-split-stage),
-html.dark:root[data-card-style] body :is(#projects-grid, #projects-main-wrapper, #projects-main-scroll-viewport, #project-detail-layout, #project-detail-cards-col, #services-main-content, #services-main-scroll-viewport, #services-cards-wrapper, #ai-assistant-main-scroll-viewport, #ai-assistant-split-stage) {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  box-shadow: none !important;
-  border: none !important;
-  outline: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
+/* (Neutralized prior transparent overrides to let views inherit theme card backgrounds) */
+
 
 /* ========================================================================= */
 /* EQUAL FLOATING ELEVATION & SHADOW: HEADER = MAIN CARD = FOOTER            */
@@ -11391,8 +11306,8 @@ html:root[data-card-style="light-cowhide-leather"] body #letter-page-container [
 }
 
 /* 2. TRANG DỊCH VỤ (SERVICES) — 6 THẺ & BENTO CHI TIẾT BUNG RỘNG */
-html:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"],
-html.dark:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"],
+html:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card,
+html.dark:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card,
 html:root[data-card-style="cowhide-leather"] body #services-page-container #services-expanded-card.service-card--expanded,
 html.dark:root[data-card-style="cowhide-leather"] body #services-page-container #services-expanded-card.service-card--expanded,
 html:root[data-card-style="cowhide-leather"] body #services-page-container #services-expanded-card .bento-item,
@@ -11412,8 +11327,8 @@ html.dark:root[data-card-style="cowhide-leather"] body #services-page-container 
     inset 0 -3px 6px rgba(0, 0, 0, 0.54) !important;
 }
 
-html:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card.u420-t[data-multicolor-bento="true"]:not([data-expanded-active="true"]):hover,
-html.dark:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card.u420-t[data-multicolor-bento="true"]:not([data-expanded-active="true"]):hover {
+html:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card.u420-t:not([data-expanded-active="true"]):hover,
+html.dark:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card.u420-t:not([data-expanded-active="true"]):hover {
   border-color: rgba(245, 222, 179, 0.65) !important;
   border-top: 2px solid rgba(245, 222, 179, 0.65) !important;
   outline-color: rgba(253, 230, 138, 0.80) !important;
@@ -11422,20 +11337,27 @@ html.dark:root[data-card-style="cowhide-leather"] body #services-page-container 
     inset 0 2px 4px rgba(255, 224, 184, 0.30) !important;
 }
 
-html:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"] :is(.service-title-text, .service-title-text > span),
-html.dark:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"] :is(.service-title-text, .service-title-text > span),
+html:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card :is(.service-title-text, .service-title-text > span),
+html.dark:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card :is(.service-title-text, .service-title-text > span),
 html:root[data-card-style="cowhide-leather"] body #services-page-container #services-expanded-card .service-bento-studio-card :is(h2, h3),
 html.dark:root[data-card-style="cowhide-leather"] body #services-page-container #services-expanded-card .service-bento-studio-card :is(h2, h3) {
   color: #FDE68A !important;
   -webkit-text-fill-color: #FDE68A !important;
 }
 
-html:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-desc-text,
-html.dark:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-desc-text {
-  color: #FFFFFF !important;
+html:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card .service-desc-text,
+html.dark:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card .service-desc-text {
+  color: #FFF7ED !important;
 }
 
-html:root[data-card-style="light-cowhide-leather"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"],
+html:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card .service-card-cta-pill,
+html.dark:root[data-card-style="cowhide-leather"] body #services-page-container .service-card.domain-card .service-card-cta-pill {
+  background: rgba(82, 46, 16, 0.72) !important;
+  border: 1px dashed rgba(245, 222, 179, 0.48) !important;
+  color: #FDE68A !important;
+}
+
+html:root[data-card-style="light-cowhide-leather"] body #services-page-container .service-card.domain-card,
 html:root[data-card-style="light-cowhide-leather"] body #services-page-container #services-expanded-card.service-card--expanded,
 html:root[data-card-style="light-cowhide-leather"] body #services-page-container #services-expanded-card .bento-item {
   background:
@@ -11453,7 +11375,7 @@ html:root[data-card-style="light-cowhide-leather"] body #services-page-container
     inset 0 -2px 5px rgba(139, 90, 43, 0.14) !important;
 }
 
-html:root[data-card-style="light-cowhide-leather"] body #services-page-container .service-card.domain-card.u420-t[data-multicolor-bento="true"]:not([data-expanded-active="true"]):hover {
+html:root[data-card-style="light-cowhide-leather"] body #services-page-container .service-card.domain-card.u420-t:not([data-expanded-active="true"]):hover {
   border-color: #92400E !important;
   border-top: 2px solid #92400E !important;
   outline-color: rgba(120, 53, 15, 0.56) !important;
@@ -11462,14 +11384,20 @@ html:root[data-card-style="light-cowhide-leather"] body #services-page-container
     inset 0 2px 3px rgba(255, 255, 255, 0.92) !important;
 }
 
-html:root[data-card-style="light-cowhide-leather"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"] :is(.service-title-text, .service-title-text > span),
+html:root[data-card-style="light-cowhide-leather"] body #services-page-container .service-card.domain-card :is(.service-title-text, .service-title-text > span),
 html:root[data-card-style="light-cowhide-leather"] body #services-page-container #services-expanded-card .service-bento-studio-card :is(h2, h3) {
   color: #78350F !important;
   -webkit-text-fill-color: #78350F !important;
 }
 
-html:root[data-card-style="light-cowhide-leather"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-desc-text {
+html:root[data-card-style="light-cowhide-leather"] body #services-page-container .service-card.domain-card .service-desc-text {
   color: #3D210B !important;
+}
+
+html:root[data-card-style="light-cowhide-leather"] body #services-page-container .service-card.domain-card .service-card-cta-pill {
+  background: rgba(255, 251, 245, 0.90) !important;
+  border: 1px dashed rgba(120, 62, 18, 0.40) !important;
+  color: #78350F !important;
 }
 
 /* 3. TRANG TỬ VI (HOROSCOPE) — THẺ BENTO & SUBCARD DA BÒ THỦ CÔNG */
@@ -11763,7 +11691,7 @@ html.dark:root[data-card-style="dark-mica-fluent"] body #letter-page-container :
 }
 
 /* 2. TRANG DỊCH VỤ (SERVICES) — KÍNH MỜ PHÂN LỚP (KHÔNG CÓ LINE MÀU TRÊN THẺ) */
-html:root[data-card-style="mica-fluent"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"],
+html:root[data-card-style="mica-fluent"] body #services-page-container .service-card.domain-card,
 html:root[data-card-style="mica-fluent"] body #services-page-container #services-expanded-card.service-card--expanded {
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.42) 100%) !important;
   background-color: rgba(255, 255, 255, 0.48) !important;
@@ -11778,7 +11706,7 @@ html:root[data-card-style="mica-fluent"] body #services-page-container #services
     inset 0 1px 0 rgba(255, 255, 255, 0.78) !important;
 }
 
-html:root[data-card-style="mica-fluent"] body #services-page-container .service-card.domain-card.u420-t[data-multicolor-bento="true"]:not([data-expanded-active="true"]):hover {
+html:root[data-card-style="mica-fluent"] body #services-page-container .service-card.domain-card.u420-t:not([data-expanded-active="true"]):hover {
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.54) 100%) !important;
   backdrop-filter: blur(22px) saturate(155%) !important;
   -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
@@ -11800,18 +11728,18 @@ html:root[data-card-style="mica-fluent"] body #services-page-container #services
     inset 0 1px 0 rgba(255, 255, 255, 0.78) !important;
 }
 
-html:root[data-card-style="mica-fluent"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"] :is(.service-title-text, .service-title-text > span),
+html:root[data-card-style="mica-fluent"] body #services-page-container .service-card.domain-card :is(.service-title-text, .service-title-text > span),
 html:root[data-card-style="mica-fluent"] body #services-page-container #services-expanded-card .service-bento-studio-card :is(h2, h3) {
-  color: #1C0708 !important;
-  -webkit-text-fill-color: #1C0708 !important;
+  color: var(--service-card-active-accent, #1C0708) !important;
+  -webkit-text-fill-color: var(--service-card-active-accent, #1C0708) !important;
 }
 
-html:root[data-card-style="mica-fluent"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-desc-text {
+html:root[data-card-style="mica-fluent"] body #services-page-container .service-card.domain-card .service-desc-text {
   color: #311618 !important;
 }
 
-html:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"],
-html.dark:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"],
+html:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card,
+html.dark:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card,
 html:root[data-card-style="dark-mica-fluent"] body #services-page-container #services-expanded-card.service-card--expanded,
 html.dark:root[data-card-style="dark-mica-fluent"] body #services-page-container #services-expanded-card.service-card--expanded {
   background: linear-gradient(145deg, rgba(30, 38, 62, 0.66) 0%, rgba(20, 26, 44, 0.58) 100%) !important;
@@ -11826,8 +11754,8 @@ html.dark:root[data-card-style="dark-mica-fluent"] body #services-page-container
     inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
 }
 
-html:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card.u420-t[data-multicolor-bento="true"]:not([data-expanded-active="true"]):hover,
-html.dark:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card.u420-t[data-multicolor-bento="true"]:not([data-expanded-active="true"]):hover {
+html:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card.u420-t:not([data-expanded-active="true"]):hover,
+html.dark:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card.u420-t:not([data-expanded-active="true"]):hover {
   background: linear-gradient(145deg, rgba(40, 48, 78, 0.76) 0%, rgba(28, 35, 58, 0.68) 100%) !important;
   backdrop-filter: blur(22px) saturate(155%) !important;
   -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
@@ -11850,16 +11778,16 @@ html.dark:root[data-card-style="dark-mica-fluent"] body #services-page-container
     inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
 
-html:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"] :is(.service-title-text, .service-title-text > span),
-html.dark:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"] :is(.service-title-text, .service-title-text > span),
+html:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card :is(.service-title-text, .service-title-text > span),
+html.dark:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card :is(.service-title-text, .service-title-text > span),
 html:root[data-card-style="dark-mica-fluent"] body #services-page-container #services-expanded-card .service-bento-studio-card :is(h2, h3),
 html.dark:root[data-card-style="dark-mica-fluent"] body #services-page-container #services-expanded-card .service-bento-studio-card :is(h2, h3) {
-  color: #F8FAFC !important;
-  -webkit-text-fill-color: #F8FAFC !important;
+  color: var(--service-card-icon-color, #F8FAFC) !important;
+  -webkit-text-fill-color: var(--service-card-icon-color, #F8FAFC) !important;
 }
 
-html:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-desc-text,
-html.dark:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-desc-text {
+html:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card .service-desc-text,
+html.dark:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card .service-desc-text {
   color: rgba(241, 245, 249, 0.92) !important;
 }
 
@@ -12425,7 +12353,8 @@ html:root[data-card-style] body :is(
   --shell-eq-bw: var(--unified-surface-border-width, var(--card-border-width, var(--glass-border-width, 1px)));
   --shell-eq-border: var(--unified-surface-border, var(--shell-surface-border, var(--surface-primary-border, var(--glass-border, var(--border-color)))));
   --shell-eq-backdrop: var(--unified-surface-backdrop, var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%)))));
-  --shell-eq-shadow: var(--unified-surface-shadow, var(--shell-surface-shadow, var(--layer-l1-shadow, var(--surface-primary-shadow, var(--elevation-primary-surface, var(--glass-shadow))))));
+  --shell-eq-shadow: var(--unified-surface-shadow, var(--shell-surface-shadow, var(--layer-l1-shadow, var(--surface-primary-shadow, var(--elevation-primary-surface, var(--shell-floating-rest, var(--glass-shadow)))))));
+  --shell-eq-shadow-hover: var(--unified-surface-shadow-hover, var(--surface-primary-shadow-hover, var(--elevation-primary-surface-hover, var(--shell-floating-hover, var(--shell-eq-shadow)))));
   background: var(--shell-eq-bg) !important;
   border: var(--shell-eq-bw) solid var(--shell-eq-border) !important;
   backdrop-filter: var(--shell-eq-backdrop) !important;
@@ -12433,32 +12362,10 @@ html:root[data-card-style] body :is(
   box-shadow: var(--shell-eq-shadow) !important;
   transform: none !important;
   color: var(--text-primary) !important;
-  transition: var(--unified-surface-transition, var(--surface-primary-transition, background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease, color 220ms ease)) !important;
+  transition: var(--unified-surface-transition, var(--surface-primary-transition, background-color 220ms ease, border-color 220ms ease, box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms ease)) !important;
 }
 
-/* Flat depth mode: identical border/bg plane with zero shadow across all 3 */
-html:root[data-surface-depth="flat"] body :is(
-  #app-header,
-  #app-footer,
-  [data-shell-surface="header"],
-  [data-shell-surface="main"],
-  [data-shell-surface="footer"],
-  [data-main-card="true"],
-  #education-main-card
-):not(#pdf-page-container),
-html:root[data-card-style][data-surface-depth="flat"] body :is(
-  #app-header,
-  #app-footer,
-  [data-shell-surface="header"],
-  [data-shell-surface="main"],
-  [data-shell-surface="footer"],
-  [data-main-card="true"],
-  #education-main-card
-):not(#pdf-page-container) {
-  box-shadow: none !important;
-}
-
-/* Static resting plane on hover / focus-within: zero lift, zero border/shadow shift */
+/* Hover / focus-within: đồng bộ hiệu ứng nổi (floating lift shadow) cho Header, Main Card & Footer */
 html:root body :is(
   #app-header,
   #app-footer,
@@ -12478,29 +12385,7 @@ html:root[data-card-style] body :is(
   #education-main-card
 ):not(#pdf-page-container):is(:hover, :focus-within) {
   border-color: var(--shell-eq-border) !important;
-  box-shadow: var(--shell-eq-shadow) !important;
-  transform: none !important;
-}
-
-html:root[data-surface-depth="flat"] body :is(
-  #app-header,
-  #app-footer,
-  [data-shell-surface="header"],
-  [data-shell-surface="main"],
-  [data-shell-surface="footer"],
-  [data-main-card="true"],
-  #education-main-card
-):not(#pdf-page-container):is(:hover, :focus-within),
-html:root[data-card-style][data-surface-depth="flat"] body :is(
-  #app-header,
-  #app-footer,
-  [data-shell-surface="header"],
-  [data-shell-surface="main"],
-  [data-shell-surface="footer"],
-  [data-main-card="true"],
-  #education-main-card
-):not(#pdf-page-container):is(:hover, :focus-within) {
-  box-shadow: none !important;
+  box-shadow: var(--shell-eq-shadow-hover, var(--shell-eq-shadow)) !important;
   transform: none !important;
 }
 
@@ -12735,10 +12620,37 @@ html[data-card-style] body table:not(#pdf-page-container *) tbody tr:nth-child(e
   background: color-mix(in srgb, var(--surface-tertiary-bg, transparent) 50%, transparent);
 }
 
-/* About Hero Video Card Outer Frame & Notification Stack Cards */
-html[data-card-style] body #about-hero-video-container {
-  border-color: var(--surface-secondary-border, var(--border-card));
-  box-shadow: var(--surface-secondary-shadow, var(--shadow-card));
+/* About Card Video, Interview Card Video & Memory Photo Card (L2 Framed Media Cards across all 24 themes) */
+html[data-card-style] body #about-hero-video-container[data-about-video-card="true"],
+html[data-card-style] body #interview-questions-card[data-interview-video-card="true"],
+html[data-card-style] body .pinterest-memory-card[data-memory-photo-card="true"] {
+  background: var(--surface-secondary-bg, var(--bg-card));
+  border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card, rgba(148, 163, 184, 0.28)));
+  box-shadow: var(--surface-secondary-shadow, var(--elev-card-l2, var(--shadow-card)));
+  border-radius: var(--radius-card, 14px);
+  color: var(--text-primary);
+}
+
+html[data-card-style] body :is(
+  #about-hero-video-container[data-about-video-card="true"],
+  #interview-questions-card[data-interview-video-card="true"],
+  .pinterest-memory-card[data-memory-photo-card="true"]
+):hover {
+  box-shadow: var(--surface-secondary-shadow-hover, var(--elev-card-l2-hover, var(--shadow-card-hover, var(--surface-secondary-shadow))));
+}
+
+html[data-card-style] body :is(
+  .about-hero-media-frame,
+  .interview-video-viewport,
+  .memory-card-media-frame
+) {
+  border-color: var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.24)));
+  border-radius: calc(var(--radius-card, 14px) - 2px);
+}
+
+html[data-card-style] body .memory-card-footer {
+  background: transparent;
+  color: var(--text-primary);
 }
 
 html[data-card-style] body .about-stack-card:not(#pdf-page-container *) {
@@ -12752,12 +12664,12 @@ html[data-card-style] body :is(.progress-track, .pillar-progress-track):not(#pdf
   background: var(--pillar-progress-track, var(--bg-subcard));
 }
 
-/* ServiceExpandedDetail (#services-expanded-card) Material & Flat/Neu Sync */
+/* ServiceExpandedDetail (#services-expanded-card) Material & Flat/Neu Sync (preserving flat-soft-ui studio canvas) */
 html:is(
   [data-surface-kind="crafted"],
   [data-surface-kind="matte-neu"],
   [data-surface-kind="flat"]
-) body #services-page-container #services-expanded-card {
+):not([data-card-style="flat-soft-ui"]) body #services-page-container #services-expanded-card {
   background: var(--surface-primary-bg, var(--bg-card)) !important;
   border-color: var(--surface-primary-border, var(--border-card)) !important;
   box-shadow: var(--surface-primary-shadow, var(--shadow-card)) !important;
@@ -12770,7 +12682,7 @@ html:is(
   [data-surface-kind="crafted"],
   [data-surface-kind="matte-neu"],
   [data-surface-kind="flat"]
-) body #services-page-container #services-expanded-card .bento-item:not(.company-logo-surface):not([data-media-card]) {
+):not([data-card-style="flat-soft-ui"]) body #services-page-container #services-expanded-card .bento-item:not(.company-logo-surface):not([data-media-card]) {
   background: var(--surface-secondary-bg, var(--bg-card)) !important;
   border-color: var(--surface-secondary-border, var(--border-card)) !important;
   box-shadow: var(--surface-secondary-shadow, var(--shadow-card)) !important;
@@ -12783,7 +12695,7 @@ html:is(
   [data-surface-kind="crafted"],
   [data-surface-kind="matte-neu"],
   [data-surface-kind="flat"]
-) body #services-page-container #services-expanded-card .service-bento-subtile:not(.company-logo-surface) {
+):not([data-card-style="flat-soft-ui"]) body #services-page-container #services-expanded-card .service-bento-subtile:not(.company-logo-surface) {
   background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
   border-color: var(--surface-tertiary-border, var(--border-subcard)) !important;
   box-shadow: var(--surface-tertiary-shadow, var(--shadow-subcard)) !important;
@@ -12796,7 +12708,7 @@ html:is(
   [data-surface-kind="crafted"],
   [data-surface-kind="matte-neu"],
   [data-surface-kind="flat"]
-) body #services-page-container #services-expanded-card :is(.bento-item, .service-bento-subtile) :is(h1, h2, h3, h4, h5, h6, strong) {
+):not([data-card-style="flat-soft-ui"]) body #services-page-container #services-expanded-card :is(.bento-item, .service-bento-subtile) :is(h1, h2, h3, h4, h5, h6, strong) {
   color: var(--text-heading, var(--text-primary));
 }
 
@@ -12804,8 +12716,349 @@ html:is(
   [data-surface-kind="crafted"],
   [data-surface-kind="matte-neu"],
   [data-surface-kind="flat"]
-) body #services-page-container #services-expanded-card :is(.bento-item, .service-bento-subtile) :is(p, li) {
+):not([data-card-style="flat-soft-ui"]) body #services-page-container #services-expanded-card :is(.bento-item, .service-bento-subtile) :is(p, li) {
   color: var(--text-secondary, var(--text-primary));
+}
+
+/* ========================================================================= */
+/* SERVICES DOMAIN CARDS & EXPANDED BENTO — AUTHENTIC 24-THEME BACKGROUND    */
+/* Syncs 6 service cards & 8 expanded Bento tiles with every active theme    */
+/* while keeping zero top-edge color strips and full WCAG AA+ contrast.      */
+/* ========================================================================= */
+html[data-card-style] body #services-page-container .service-card.domain-card.service-card-theme-adaptive {
+  background: var(--surface-secondary-bg, var(--bg-card));
+  border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card, rgba(148, 163, 184, 0.28)));
+  border-top-width: var(--card-border-width, 1px);
+  box-shadow: var(--surface-secondary-shadow, var(--shadow-card));
+  color: var(--text-primary);
+  border-radius: var(--radius-card, 14px);
+}
+
+html[data-card-style] body #services-page-container .service-card.domain-card.service-card-theme-adaptive .service-card-cta-pill {
+  background: var(--surface-interactive-bg, var(--bg-button-secondary, rgba(148, 163, 184, 0.16)));
+  border: 1px solid var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.28)));
+  color: var(--text-primary);
+  box-shadow: var(--surface-tertiary-shadow, none);
+}
+
+html[data-card-style] body #services-page-container .service-card.domain-card.service-card-theme-adaptive:hover .service-card-cta-pill {
+  background: var(--surface-interactive-hover, var(--surface-interactive-bg, rgba(148, 163, 184, 0.24)));
+  border-color: color-mix(in srgb, var(--service-card-icon-color, var(--color-primary, #6366f1)) 46%, var(--border-card, rgba(148, 163, 184, 0.35)));
+}
+
+/* Liquid Glass (Light & Dark) */
+html[data-card-style="liquid-glass"] body #services-page-container .service-card.domain-card.service-card-theme-adaptive,
+html[data-card-style="liquid-glass"] body #services-page-container #services-expanded-card.service-expanded-theme-sync .bento-item {
+  background: rgba(255, 255, 255, var(--card-alpha, 0.62)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(160%) !important;
+  box-shadow: var(--liquid-tier2-shadow, var(--surface-secondary-shadow)) !important;
+  color: #0F172A !important;
+}
+
+html[data-card-style="dark-liquid-glass"] body #services-page-container .service-card.domain-card.service-card-theme-adaptive,
+html.dark[data-card-style="dark-liquid-glass"] body #services-page-container .service-card.domain-card.service-card-theme-adaptive,
+html[data-card-style="dark-liquid-glass"] body #services-page-container #services-expanded-card.service-expanded-theme-sync .bento-item,
+html.dark[data-card-style="dark-liquid-glass"] body #services-page-container #services-expanded-card.service-expanded-theme-sync .bento-item {
+  background: rgba(26, 38, 62, var(--card-alpha, 0.66)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(160%) !important;
+  box-shadow: var(--liquid-tier2-shadow, var(--surface-secondary-shadow)) !important;
+  color: #F8FAFC !important;
+}
+
+/* Soft Elevated UI (Light 6-Color Pastel Glass & Dark Obsidian Glass) */
+html[data-card-style="soft-elevated-ui"] body #services-page-container #services-cards-grid > [data-service-slot]:nth-child(6n + 1) .service-card.domain-card.service-card-theme-adaptive,
+html[data-card-style="soft-elevated-ui"] body #services-page-container #services-expanded-card.service-expanded-theme-sync .bento-item:nth-child(6n + 1) {
+  background: var(--se-glass-card-1) !important;
+  border: 1px solid var(--se-glass-border-1) !important;
+}
+html[data-card-style="soft-elevated-ui"] body #services-page-container #services-cards-grid > [data-service-slot]:nth-child(6n + 2) .service-card.domain-card.service-card-theme-adaptive,
+html[data-card-style="soft-elevated-ui"] body #services-page-container #services-expanded-card.service-expanded-theme-sync .bento-item:nth-child(6n + 2) {
+  background: var(--se-glass-card-2) !important;
+  border: 1px solid var(--se-glass-border-2) !important;
+}
+html[data-card-style="soft-elevated-ui"] body #services-page-container #services-cards-grid > [data-service-slot]:nth-child(6n + 3) .service-card.domain-card.service-card-theme-adaptive,
+html[data-card-style="soft-elevated-ui"] body #services-page-container #services-expanded-card.service-expanded-theme-sync .bento-item:nth-child(6n + 3) {
+  background: var(--se-glass-card-3) !important;
+  border: 1px solid var(--se-glass-border-3) !important;
+}
+html[data-card-style="soft-elevated-ui"] body #services-page-container #services-cards-grid > [data-service-slot]:nth-child(6n + 4) .service-card.domain-card.service-card-theme-adaptive,
+html[data-card-style="soft-elevated-ui"] body #services-page-container #services-expanded-card.service-expanded-theme-sync .bento-item:nth-child(6n + 4) {
+  background: var(--se-glass-card-4) !important;
+  border: 1px solid var(--se-glass-border-4) !important;
+}
+html[data-card-style="soft-elevated-ui"] body #services-page-container #services-cards-grid > [data-service-slot]:nth-child(6n + 5) .service-card.domain-card.service-card-theme-adaptive,
+html[data-card-style="soft-elevated-ui"] body #services-page-container #services-expanded-card.service-expanded-theme-sync .bento-item:nth-child(6n + 5) {
+  background: var(--se-glass-card-5) !important;
+  border: 1px solid var(--se-glass-border-5) !important;
+}
+html[data-card-style="soft-elevated-ui"] body #services-page-container #services-cards-grid > [data-service-slot]:nth-child(6n + 6) .service-card.domain-card.service-card-theme-adaptive,
+html[data-card-style="soft-elevated-ui"] body #services-page-container #services-expanded-card.service-expanded-theme-sync .bento-item:nth-child(6n + 6) {
+  background: var(--se-glass-card-6) !important;
+  border: 1px solid var(--se-glass-border-6) !important;
+}
+
+html[data-card-style="soft-elevated-ui"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(160%) !important;
+  box-shadow: var(--se-glass-shadow) !important;
+  color: #0F172A !important;
+}
+
+html[data-card-style="dark-soft-elevated-ui"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item),
+html.dark[data-card-style="dark-soft-elevated-ui"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background: linear-gradient(145deg, rgba(26, 36, 56, 0.76) 0%, rgba(19, 27, 42, 0.68) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(160%) !important;
+  box-shadow: var(--shadow-card) !important;
+  color: #F8FAFC !important;
+}
+
+/* Dark Flat Soft UI & Color Flat Soft UI */
+html[data-card-style="dark-flat-soft-ui"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background: var(--surface-secondary-bg, #162032) !important;
+  border: 1px solid var(--surface-secondary-border, rgba(148, 163, 184, 0.18)) !important;
+  box-shadow: var(--surface-secondary-shadow, var(--shadow-card)) !important;
+  color: #F8FAFC !important;
+}
+
+html[data-card-style="color-flat-soft-ui"] body #services-page-container #services-cards-grid > [data-service-slot]:nth-child(6n + 1) .service-card.domain-card.service-card-theme-adaptive { --flat-mod-accent: #FFDF25; }
+html[data-card-style="color-flat-soft-ui"] body #services-page-container #services-cards-grid > [data-service-slot]:nth-child(6n + 2) .service-card.domain-card.service-card-theme-adaptive { --flat-mod-accent: #5DC3C8; }
+html[data-card-style="color-flat-soft-ui"] body #services-page-container #services-cards-grid > [data-service-slot]:nth-child(6n + 3) .service-card.domain-card.service-card-theme-adaptive { --flat-mod-accent: #E64C72; }
+html[data-card-style="color-flat-soft-ui"] body #services-page-container #services-cards-grid > [data-service-slot]:nth-child(6n + 4) .service-card.domain-card.service-card-theme-adaptive { --flat-mod-accent: #1480C0; }
+html[data-card-style="color-flat-soft-ui"] body #services-page-container #services-cards-grid > [data-service-slot]:nth-child(6n + 5) .service-card.domain-card.service-card-theme-adaptive { --flat-mod-accent: #F05A36; }
+html[data-card-style="color-flat-soft-ui"] body #services-page-container #services-cards-grid > [data-service-slot]:nth-child(6n + 6) .service-card.domain-card.service-card-theme-adaptive { --flat-mod-accent: #A3D43A; }
+
+html[data-card-style="color-flat-soft-ui"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background: color-mix(in srgb, var(--flat-mod-accent, var(--service-card-icon-color, #8B5CF6)) 13%, #111827) !important;
+  border: 1px solid color-mix(in srgb, var(--flat-mod-accent, var(--service-card-icon-color, #8B5CF6)) 44%, rgba(244, 247, 251, 0.14)) !important;
+  box-shadow: none !important;
+  color: #F4F7FB !important;
+}
+
+/* Deep Ocean (Dark & Light) */
+html[data-card-style="deep-ocean"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background: linear-gradient(145deg, rgba(14, 34, 68, 0.88) 0%, rgba(8, 24, 52, 0.92) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.34) !important;
+  box-shadow: 0 12px 28px rgba(3, 9, 20, 0.55), inset 0 1px 0 rgba(56, 189, 248, 0.18) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  color: #E2EEFA !important;
+}
+
+html[data-card-style="light-deep-ocean"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background: linear-gradient(145deg, rgba(203, 233, 253, 0.62) 0%, rgba(115, 191, 255, 0.44) 52%, rgba(55, 129, 252, 0.28) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.68) !important;
+  box-shadow: 0 10px 28px rgba(3, 25, 91, 0.14), inset 0 1px 2px rgba(255, 255, 255, 0.85), inset 0 -2px 8px rgba(25, 81, 252, 0.10) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  color: #03195B !important;
+}
+
+/* Walnut Wood (Dark & Light) */
+html[data-card-style="walnut-wood"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background: linear-gradient(145deg, rgba(58, 34, 20, 0.96) 0%, rgba(30, 18, 10, 0.98) 100%) !important;
+  border: 1.5px solid #4E2F1B !important;
+  outline: 1px solid rgba(245, 196, 120, 0.24) !important;
+  outline-offset: -5px !important;
+  box-shadow: var(--surface-secondary-shadow, var(--shadow-card)) !important;
+  color: #FFFBF4 !important;
+}
+
+html[data-card-style="light-walnut-wood"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background: linear-gradient(145deg, #FFFDF9 0%, #F5EBE0 54%, #EBDDD0 100%) !important;
+  border: 1.5px solid #C8A682 !important;
+  outline: 1px solid rgba(180, 83, 9, 0.20) !important;
+  outline-offset: -5px !important;
+  box-shadow: var(--shadow-card) !important;
+  color: #1E1108 !important;
+}
+
+/* Porcelain Ceramic (Light & Dark) */
+html[data-card-style="porcelain-ceramic-light"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background: var(--surface-secondary-bg) !important;
+  border: 1.5px solid #BED2F3 !important;
+  outline: 1px solid rgba(29, 78, 216, 0.14) !important;
+  outline-offset: -5px !important;
+  box-shadow: var(--surface-secondary-shadow) !important;
+  color: #102143 !important;
+}
+
+html[data-card-style="porcelain-ceramic-dark"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background: var(--surface-secondary-bg) !important;
+  border: 1.5px solid rgba(96, 165, 250, 0.30) !important;
+  outline: 1px solid rgba(226, 184, 107, 0.16) !important;
+  outline-offset: -5px !important;
+  box-shadow: var(--surface-secondary-shadow) !important;
+  color: #EFF5FF !important;
+}
+
+/* Marble Stone (Light & Dark) */
+html[data-card-style="marble-stone-light"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background: var(--surface-secondary-bg) !important;
+  border: 1.5px solid #DDD6CA !important;
+  outline: 1px solid rgba(154, 107, 47, 0.16) !important;
+  outline-offset: -5px !important;
+  box-shadow: var(--surface-secondary-shadow) !important;
+  color: #1F2328 !important;
+}
+
+html[data-card-style="marble-stone-dark"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background: var(--surface-secondary-bg) !important;
+  border: 1.5px solid rgba(214, 174, 102, 0.27) !important;
+  outline: 1px solid rgba(214, 174, 102, 0.16) !important;
+  outline-offset: -5px !important;
+  box-shadow: var(--surface-secondary-shadow) !important;
+  color: #F3F4F6 !important;
+}
+
+/* Brushed Metal (Light & Dark — CNC Milled Alloy Grain + Cover Lock) */
+html[data-card-style="brushed-metal-light"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background-color: #E7EBF1 !important;
+  background-image: var(--metal-card-bg) !important;
+  background-size: 100% 100%, 100% 100%, cover !important;
+  background-position: center, center, center 48% !important;
+  background-repeat: no-repeat !important;
+  border: 1.5px solid #B5BFCD !important;
+  outline: 1px solid rgba(255, 255, 255, 0.48) !important;
+  outline-offset: -3px !important;
+  box-shadow: var(--surface-secondary-shadow) !important;
+  color: #141920 !important;
+}
+
+html[data-card-style="brushed-metal-dark"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background-color: #1A1D23 !important;
+  background-image: var(--metal-card-bg) !important;
+  background-size: 100% 100%, 100% 100%, cover !important;
+  background-position: center, center, 34% 48% !important;
+  background-repeat: no-repeat !important;
+  border: 1.5px solid rgba(210, 218, 228, 0.24) !important;
+  outline: 1px solid rgba(255, 255, 255, 0.08) !important;
+  outline-offset: -3px !important;
+  box-shadow: var(--surface-secondary-shadow) !important;
+  color: #EFF3F8 !important;
+}
+
+/* Velvet Fabric (Light & Dark — Plush Velvet Weave + Cover Lock) */
+html[data-card-style="velvet-fabric-light"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background-color: #F3E4DC !important;
+  background-image: var(--velvet-card-bg) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, cover !important;
+  background-position: center, center, center, center 38% !important;
+  background-repeat: no-repeat !important;
+  border: 1.5px solid #CEB2A6 !important;
+  outline: 1px solid rgba(158, 59, 104, 0.18) !important;
+  outline-offset: -5px !important;
+  box-shadow: var(--surface-secondary-shadow) !important;
+  color: #26141C !important;
+}
+
+html[data-card-style="velvet-fabric-dark"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background-color: #301124 !important;
+  background-image: var(--velvet-card-bg) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, cover !important;
+  background-position: center, center, center, center 20% !important;
+  background-repeat: no-repeat !important;
+  border: 1.5px solid rgba(232, 166, 192, 0.34) !important;
+  outline: 1px solid rgba(243, 207, 168, 0.18) !important;
+  outline-offset: -5px !important;
+  box-shadow: var(--surface-secondary-shadow) !important;
+  color: #FAF0F4 !important;
+}
+
+/* Neumorphism Soft UI (Light & Dark) */
+html[data-card-style="neumorphism-soft-ui"] body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background: var(--neu-base, #e0e5ec) !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: var(--neu-raised-l2) !important;
+  color: #1e293b !important;
+}
+
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) body #services-page-container :is(.service-card.domain-card.service-card-theme-adaptive, #services-expanded-card.service-expanded-theme-sync .bento-item) {
+  background: #202633 !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: -6px -6px 12px rgba(55, 66, 85, 0.55), 6px 6px 12px rgba(10, 14, 22, 0.7) !important;
+  color: #E6ECF5 !important;
+}
+
+/* Expanded Bento Sub-tiles, Typography & Accent Parity across ALL non-flat-soft-ui themes */
+html[data-card-style]:not([data-card-style="flat-soft-ui"]) body #services-page-container #services-expanded-card.service-expanded-theme-sync .theme-modal-close {
+  background: var(--surface-interactive-bg, var(--bg-button-secondary)) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--surface-secondary-border, var(--border-card)) !important;
+  box-shadow: var(--surface-tertiary-shadow, 0 8px 18px -4px rgba(15, 23, 42, 0.16)) !important;
+}
+
+html[data-card-style]:not([data-card-style="flat-soft-ui"]) body #services-page-container #services-expanded-card.service-expanded-theme-sync .theme-modal-close:hover {
+  background: var(--color-primary, #4f46e5) !important;
+  color: var(--text-button-primary, #ffffff) !important;
+  border-color: transparent !important;
+}
+
+html[data-card-style]:not([data-card-style="flat-soft-ui"]) body #services-page-container #services-expanded-card.service-expanded-theme-sync .service-bento-subtile:not(.company-logo-surface) {
+  background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
+  border: 1px solid var(--surface-tertiary-border, var(--border-subcard)) !important;
+  box-shadow: var(--surface-tertiary-shadow, var(--shadow-subcard)) !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-card-style]:not([data-card-style="flat-soft-ui"]) body #services-page-container #services-expanded-card.service-expanded-theme-sync :is(h2, h3, .service-light-ink) {
+  color: var(--text-heading, var(--text-primary)) !important;
+}
+
+html[data-card-style]:not([data-card-style="flat-soft-ui"]) body #services-page-container #services-expanded-card.service-expanded-theme-sync .bento-item .gradient-text {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--text-heading, var(--text-primary)) !important;
+  -webkit-text-fill-color: var(--text-heading, var(--text-primary)) !important;
+}
+
+html[data-card-style]:not([data-card-style="flat-soft-ui"]) body #services-page-container #services-expanded-card.service-expanded-theme-sync :is(p, .service-light-muted) {
+  color: var(--text-secondary, var(--text-primary)) !important;
+}
+
+html:not(.dark)[data-card-style]:not([data-card-style="flat-soft-ui"]) body #services-page-container #services-expanded-card.service-expanded-theme-sync :is(.service-light-purple, .service-light-cyan, .service-light-rose, .service-light-emerald, .service-light-blue) {
+  color: var(--color-primary, #4f46e5) !important;
+}
+
+html.dark[data-card-style]:not([data-card-style="flat-soft-ui"]) body #services-page-container #services-expanded-card.service-expanded-theme-sync :is(.service-light-purple, .service-light-cyan, .service-light-rose, .service-light-emerald, .service-light-blue) {
+  color: var(--text-link, var(--color-primary, #7dd3fc)) !important;
+}
+
+html[data-card-style]:not([data-card-style="flat-soft-ui"]) body #services-page-container #services-expanded-card.service-expanded-theme-sync .service-light-track {
+  background: var(--pillar-progress-track, rgba(148, 163, 184, 0.24)) !important;
+}
+
+html[data-card-style]:not([data-card-style="flat-soft-ui"]) body #services-page-container #services-expanded-card.service-expanded-theme-sync :is(.service-light-icon-chip, .service-light-hero-chip) {
+  background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
+  border-color: var(--surface-tertiary-border, var(--border-subcard)) !important;
+  color: var(--text-link, var(--color-primary)) !important;
+}
+
+html[data-card-style]:not([data-card-style="flat-soft-ui"]) body #services-page-container #services-expanded-card.service-expanded-theme-sync .service-light-divider {
+  border-color: var(--border-subcard, rgba(148, 163, 184, 0.24)) !important;
+}
+
+/* Reduced motion & hover lift parity on theme-adaptive service cards */
+@media (hover: hover) and (pointer: fine) {
+  html[data-card-style] body #services-page-container .service-card.domain-card.service-card-theme-adaptive.u420-t:not([data-expanded-active="true"]):hover {
+    transform: translateY(-4px) scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-card-style] body #services-page-container .service-card.domain-card.service-card-theme-adaptive,
+  html[data-card-style] body #services-page-container #services-expanded-card.service-expanded-theme-sync .bento-item {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 /* ========================================================================= */

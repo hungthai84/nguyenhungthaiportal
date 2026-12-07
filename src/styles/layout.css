@@ -37,6 +37,7 @@
 }
 
 #app-header-container,
+#app-content-wrapper,
 #global-content-viewport,
 #el-p0-div-98 {
   width: 100% !important;
@@ -123,6 +124,8 @@
   }
 
   /* Thẻ viewport nội dung chính full 100% chiều cao, lấp đầy phần header và footer bị ẩn */
+  #app-content-wrapper,
+  #app-content-wrapper:not(:has(#pdf-page-container)),
   #global-content-viewport,
   #global-content-viewport:not(:has(#pdf-page-container)) {
     flex: 1 1 100% !important;
@@ -583,7 +586,7 @@ html[data-theme-appearance="dark"] {
   animation: none !important;
 }
 
-#global-content-viewport {
+:is(#app-content-wrapper, #global-content-viewport) {
   grid-row: 2 !important;
   width: 100% !important;
   max-width: 100% !important;
@@ -615,7 +618,7 @@ html[data-theme-appearance="dark"] {
 }
 
 @media screen {
-  #global-content-viewport:has(#horoscope-page-shell) {
+  :is(#app-content-wrapper, #global-content-viewport):has(#horoscope-page-shell) {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
@@ -623,7 +626,7 @@ html[data-theme-appearance="dark"] {
     overflow-y: visible !important;
   }
 
-  #global-content-viewport:has(#pdf-page-container) {
+  :is(#app-content-wrapper, #global-content-viewport):has(#pdf-page-container) {
     flex: 0 0 auto !important;
     height: auto !important;
     min-height: calc(100dvh - 30px) !important;
@@ -1169,8 +1172,8 @@ html[data-theme-appearance="dark"] {
   background-color: transparent !important;
 }
 
-:not([data-card-style]) #global-content-viewport,
-:not([data-card-style]) #global-content-viewport.glass-panel {
+:not([data-card-style]) :is(#app-content-wrapper, #global-content-viewport),
+:not([data-card-style]) :is(#app-content-wrapper, #global-content-viewport).glass-panel {
   background: transparent !important;
   background-color: transparent !important;
   box-shadow: none !important;
@@ -1388,7 +1391,7 @@ html[data-theme-appearance="dark"] {
 
 /* Ultra-wide (≥1920px & ≥2560px): giữ header, footer và main card đồng nhất 1200px căn giữa; PDF 1250px */
 @media screen and (min-width: 1920px) {
-  #global-content-viewport:has(#pdf-page-container) {
+  :is(#app-content-wrapper, #global-content-viewport):has(#pdf-page-container) {
     max-width: 100%;
     width: 100%;
     margin-left: auto;
@@ -1411,10 +1414,11 @@ html[data-theme-appearance="dark"] {
     margin-right: auto !important;
   }
 
-  #global-content-viewport:has(#horoscope-page-shell) {
+  :is(#app-content-wrapper, #global-content-viewport):has(#horoscope-page-shell) {
     max-width: 100% !important;
     width: 100% !important;
-    overflow: hidden !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
   }
 }
 
@@ -1746,6 +1750,12 @@ html[data-theme-appearance="dark"] {
     flex: 0 0 auto !important;
     margin-left: auto !important;
   }
+
+  /* Trang Tử Vi ẩn hoàn toàn banner card khi thu gọn */
+  html:root body #horoscope-page-container #horoscope-hero-banner,
+  html:root[data-card-style] body #horoscope-page-container #horoscope-hero-banner {
+    display: none !important;
+  }
 }
 
 @container main-card (max-width: 959px) {
@@ -1872,6 +1882,12 @@ html[data-theme-appearance="dark"] {
     flex: 0 0 auto !important;
     margin-left: auto !important;
   }
+
+  /* Trang Tử Vi ẩn hoàn toàn banner card khi thu gọn theo container */
+  html:root body #horoscope-page-container #horoscope-hero-banner,
+  html:root[data-card-style] body #horoscope-page-container #horoscope-hero-banner {
+    display: none !important;
+  }
 }
 
 /* Tablet & Mobile (<1024px) Interview Panel Rules */
@@ -1950,6 +1966,8 @@ html[data-theme-appearance="dark"] {
 #app-header:hover,
 #app-footer,
 #app-footer:hover,
+#app-content-wrapper,
+#app-content-wrapper:hover,
 #global-content-viewport,
 #global-content-viewport:hover,
 [id$="-page-container"]:not(#pdf-page-container),
@@ -2253,6 +2271,7 @@ html[data-theme-appearance="dark"] {
 
 @media (max-width: 639px) {
   #app-header-container,
+  #app-content-wrapper,
   #global-content-viewport,
   #el-p0-div-98 {
     width: 100% !important;
@@ -2273,7 +2292,7 @@ html[data-theme-appearance="dark"] {
     max-width: var(--home-main-card-w, calc(100vw - 16px)) !important;
   }
 
-  #global-content-viewport:not(:has(#pdf-page-container)) {
+  :is(#app-content-wrapper, #global-content-viewport):not(:has(#pdf-page-container)) {
     padding-top: 10px !important;
     padding-bottom: 10px !important;
     padding-left: 0px !important;

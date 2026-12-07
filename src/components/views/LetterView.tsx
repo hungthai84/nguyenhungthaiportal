@@ -670,7 +670,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           color: transparent;
         }
 
-        /* Timeline inside Letter (Card Thông Tin Nền Sáng Bento) */
+        /* Timeline inside Letter (Theme-Adaptive for non-flat-soft-ui, Studio Light/Dark for flat-soft-ui) */
         div#leftCol > div.nht-timeline-container,
         .nht-timeline-container {
           position: relative;
@@ -678,6 +678,14 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           min-height: 0;
           padding: 14px 14px 14px 44px;
           border-radius: var(--radius-subcard, 16px);
+          background: var(--surface-secondary-bg, var(--bg-card));
+          border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card));
+          box-shadow: var(--surface-secondary-shadow, var(--shadow-card));
+          color: var(--text-primary);
+        }
+
+        html[data-card-style="flat-soft-ui"]:not(.dark) div#leftCol > div.nht-timeline-container,
+        html[data-card-style="flat-soft-ui"]:not(.dark) .nht-timeline-container {
           background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.94) 55%, rgba(238, 242, 255, 0.90) 100%);
           border: 1px solid rgba(148, 163, 184, 0.28);
           box-shadow:
@@ -685,8 +693,8 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
             inset 0 1px 0 rgba(255, 255, 255, 0.96);
         }
 
-        html.dark div#leftCol > div.nht-timeline-container.flex-grow,
-        html.dark .nht-timeline-container {
+        html.dark[data-card-style="flat-soft-ui"] div#leftCol > div.nht-timeline-container.flex-grow,
+        html.dark[data-card-style="flat-soft-ui"] .nht-timeline-container {
           background: var(--surface-tertiary-bg, rgba(15, 23, 42, 0.72));
           border-color: var(--border-subcard, rgba(148, 163, 184, 0.22));
           box-shadow: var(--shadow-subcard, 0 10px 24px -8px rgba(0, 0, 0, 0.35));
@@ -719,27 +727,28 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           min-height: 0;
           margin-bottom: 0;
           padding: 9px 12px;
-          border-radius: 0.85rem;
-          background-color: rgba(255, 255, 255, 0.92);
-          border: 1px solid rgba(203, 213, 225, 0.75);
+          border-radius: var(--radius-subcard, 0.85rem);
+          background-color: var(--surface-tertiary-bg, var(--bg-subcard));
+          border: 1px solid var(--surface-tertiary-border, var(--border-subcard));
+          color: var(--text-primary);
           box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
           transition: all 0.2s ease;
         }
 
-        html.dark .nht-timeline-item {
+        html.dark[data-card-style="flat-soft-ui"] .nht-timeline-item {
           background-color: rgba(30, 41, 59, 0.72);
           border-color: rgba(148, 163, 184, 0.2);
           box-shadow: 0 4px 12px rgba(2, 6, 23, 0.25);
         }
 
         .nht-timeline-item:hover {
-          background-color: #ffffff;
-          border-color: #a5b4fc;
+          background-color: var(--surface-hover-bg, var(--surface-tertiary-bg));
+          border-color: var(--color-primary, #a5b4fc);
           box-shadow: 0 6px 14px rgba(99, 102, 241, 0.09);
           transform: translateX(3px);
         }
 
-        html.dark .nht-timeline-item:hover {
+        html.dark[data-card-style="flat-soft-ui"] .nht-timeline-item:hover {
           background-color: rgba(30, 41, 59, 0.95);
           border-color: rgba(167, 139, 250, 0.5);
         }
@@ -751,8 +760,8 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           width: 24px;
           height: 24px;
           border-radius: 50%;
-          background-color: #ffffff;
-          border: 1.5px solid #e2e8f0;
+          background-color: var(--surface-secondary-bg, var(--bg-card));
+          border: 1.5px solid var(--surface-secondary-border, var(--border-subcard));
           box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
           display: flex;
           align-items: center;
@@ -762,7 +771,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
-        html.dark .nht-timeline-icon-box {
+        html.dark[data-card-style="flat-soft-ui"] .nht-timeline-icon-box {
           background-color: #0f172a;
           border-color: rgba(148, 163, 184, 0.35);
         }
@@ -1083,39 +1092,39 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
         /* GIAO DIỆN PHẲNG SÁNG (flat-soft-ui) — TRANG THƯ NGỎ SÁNG TINH TẾ     */
         /* Biến toàn bộ Thư Ngỏ thành bảng màu sáng phẳng hiện đại, sắc nét      */
         /* ===================================================================== */
-        html:not(.dark) #letter-page-container .nht-envelope-back {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-envelope-back {
           background: linear-gradient(145deg, #e0e7ff 0%, #c7d2fe 100%) !important;
           box-shadow:
             0 20px 42px -12px rgba(79, 70, 229, 0.18),
             0 0 0 1px rgba(99, 102, 241, 0.24) inset !important;
         }
 
-        html:not(.dark) #letter-page-container .nht-envelope-gold-trim {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-envelope-gold-trim {
           border-color: rgba(99, 102, 241, 0.30) !important;
         }
 
-        html:not(.dark) #letter-page-container #pageContainer.nht-letter-sheet {
+        html:root #letter-page-container #pageContainer.nht-letter-sheet {
           background: transparent !important;
           color: var(--text-primary, #0f172a) !important;
           border: none !important;
           box-shadow: none !important;
         }
 
-        html:not(.dark) #letter-page-container .nht-timeline-item {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-timeline-item {
           background: #ffffff !important;
           border: 1px solid rgba(226, 232, 240, 0.90) !important;
           color: #334155 !important;
           box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03) !important;
         }
 
-        html:not(.dark) #letter-page-container .nht-timeline-icon-box {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-timeline-icon-box {
           background: #f8fafc !important;
           border: 1px solid rgba(203, 213, 225, 0.90) !important;
           box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05) !important;
         }
 
         /* Hero Profile Capability Card — Light Lavender-Indigo Pastel */
-        html:not(.dark) #letter-page-container #letter-profile-capability-card {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card {
           background: linear-gradient(145deg, #ffffff 0%, #f5f3ff 52%, #e0e7ff 100%) !important;
           border: 1px solid rgba(99, 102, 241, 0.26) !important;
           color: #0f172a !important;
@@ -1124,118 +1133,118 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
             inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
         }
 
-        html:not(.dark) #letter-page-container #letter-profile-capability-card .nht-gradient-text {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card .nht-gradient-text {
           background: linear-gradient(90deg, #4338ca 0%, #7c3aed 55%, #db2777 100%) !important;
           -webkit-background-clip: text !important;
           background-clip: text !important;
           color: transparent !important;
         }
 
-        html:not(.dark) #letter-page-container #letter-profile-capability-card [class*="border-white/"] {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card [class*="border-white/"] {
           border-color: rgba(99, 102, 241, 0.20) !important;
         }
 
-        html:not(.dark) #letter-page-container #letter-profile-capability-card [class*="bg-white/15"] {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card [class*="bg-white/15"] {
           background: rgba(255, 255, 255, 0.88) !important;
           border-color: rgba(99, 102, 241, 0.22) !important;
         }
 
-        html:not(.dark) #letter-page-container #letter-profile-capability-card :is(.text-white, strong) {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card :is(.text-white, strong) {
           color: #0f172a !important;
         }
 
-        html:not(.dark) #letter-page-container #letter-profile-capability-card .text-purple-100 {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card .text-purple-100 {
           color: #334155 !important;
         }
 
-        html:not(.dark) #letter-page-container #letter-profile-capability-card :is(.text-yellow-300, .text-amber-300) {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card :is(.text-yellow-300, .text-amber-300) {
           color: #4338ca !important;
         }
 
-        html:not(.dark) #letter-page-container #letter-profile-capability-card .text-pink-200 {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card .text-pink-200 {
           color: #be185d !important;
         }
 
         /* Philosophy Highlight Card — Light Sky-Blue Pastel */
-        html:not(.dark) #letter-page-container [data-letter-card="philosophy"] {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="philosophy"] {
           background: linear-gradient(145deg, #ffffff 0%, #eff6ff 54%, #dbeafe 100%) !important;
           border: 1px solid rgba(59, 130, 246, 0.24) !important;
           color: #1e293b !important;
           box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-card="philosophy"] p {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="philosophy"] p {
           color: #334155 !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-card="philosophy"] strong {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="philosophy"] strong {
           color: #1e3a8a !important;
         }
 
         /* 3 Core Principles Card & 3 Luminous Pastel Pillars */
-        html:not(.dark) #letter-page-container [data-letter-card="pillars"] {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="pillars"] {
           background: #ffffff !important;
           border: 1px solid rgba(203, 213, 225, 0.85) !important;
           color: #0f172a !important;
           box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.06) !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-pillar="1"] {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="1"] {
           background: linear-gradient(145deg, #ffffff 0%, #eff6ff 55%, #dbeafe 100%) !important;
           border: 1px solid rgba(59, 130, 246, 0.26) !important;
           box-shadow: 0 3px 10px -3px rgba(37, 99, 235, 0.10) !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-pillar="1"] span:first-of-type {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="1"] span:first-of-type {
           color: #1e3a8a !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-pillar="1"] span:last-of-type {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="1"] span:last-of-type {
           color: #3b82f6 !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-pillar="1"] svg {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="1"] svg {
           color: rgba(37, 99, 235, 0.10) !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-pillar="2"] {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="2"] {
           background: linear-gradient(145deg, #ffffff 0%, #fffbeb 55%, #fef3c7 100%) !important;
           border: 1px solid rgba(245, 158, 11, 0.30) !important;
           box-shadow: 0 3px 10px -3px rgba(217, 119, 6, 0.10) !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-pillar="2"] span:first-of-type {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="2"] span:first-of-type {
           color: #92400e !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-pillar="2"] span:last-of-type {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="2"] span:last-of-type {
           color: #b45309 !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-pillar="3"] {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="3"] {
           background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 55%, #d1fae5 100%) !important;
           border: 1px solid rgba(16, 185, 129, 0.28) !important;
           box-shadow: 0 3px 10px -3px rgba(5, 150, 105, 0.10) !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-pillar="3"] span:first-of-type {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="3"] span:first-of-type {
           color: #065f46 !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-pillar="3"] span:last-of-type {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="3"] span:last-of-type {
           color: #047857 !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-pillar="3"] svg {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="3"] svg {
           color: rgba(5, 150, 105, 0.10) !important;
         }
 
         /* Tech Focus Card — Light Emerald-Mint Pastel */
-        html:not(.dark) #letter-page-container [data-letter-card="tech"] {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="tech"] {
           background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 54%, #ccfbf1 100%) !important;
           border: 1px solid rgba(16, 185, 129, 0.26) !important;
           color: #0f172a !important;
           box-shadow: 0 4px 14px -4px rgba(13, 148, 136, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-card="tech"] svg {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="tech"] svg {
           color: #0d9488 !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-card="tech"] p {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="tech"] p {
           color: #334155 !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-card="tech"] strong {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="tech"] strong {
           color: #065f46 !important;
         }
 
         /* People & Training Card — Clean Bright White */
-        html:not(.dark) #letter-page-container [data-letter-card="people"] {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="people"] {
           background: linear-gradient(145deg, #ffffff 0%, #f8fafc 60%, #eef2ff 100%) !important;
           border: 1px solid rgba(199, 210, 254, 0.90) !important;
           color: #0f172a !important;
@@ -1243,29 +1252,29 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
         }
 
         /* Quote Card — Light Rose-Blush Pastel */
-        html:not(.dark) #letter-page-container [data-letter-card="quote"] {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="quote"] {
           background: linear-gradient(145deg, #ffffff 0%, #fff1f2 52%, #fce7f3 100%) !important;
           border: 1px solid rgba(244, 63, 94, 0.24) !important;
           color: #0f172a !important;
           box-shadow: 0 4px 14px -4px rgba(225, 29, 72, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-card="quote"] .bg-white\/15 {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="quote"] .bg-white\/15 {
           background: rgba(244, 63, 94, 0.10) !important;
           border-color: rgba(244, 63, 94, 0.24) !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-card="quote"] :is(.text-yellow-300, .text-yellow-200) {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="quote"] :is(.text-yellow-300, .text-yellow-200) {
           color: #be123c !important;
           fill: #e11d48 !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-card="quote"] .text-white {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="quote"] .text-white {
           color: #0f172a !important;
         }
-        html:not(.dark) #letter-page-container [data-letter-card="quote"] .text-white\/10 {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="quote"] .text-white\/10 {
           color: rgba(244, 63, 94, 0.09) !important;
         }
 
         /* Partnership Callout Card — Warm Amber-Cream Pastel */
-        html:not(.dark) #letter-page-container [data-letter-card="partnership"] {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="partnership"] {
           background: linear-gradient(145deg, #ffffff 0%, #fffbeb 54%, #fef3c7 100%) !important;
           border: 1px solid rgba(245, 158, 11, 0.28) !important;
           color: #0f172a !important;
@@ -1273,11 +1282,77 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
         }
 
         /* Closing Sign-Off Card — Pure Crisp White */
-        html:not(.dark) #letter-page-container [data-letter-card="signoff"] {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="signoff"] {
           background: #ffffff !important;
           border: 1px solid rgba(203, 213, 225, 0.88) !important;
           color: #0f172a !important;
           box-shadow: 0 3px 10px -3px rgba(15, 23, 42, 0.05) !important;
+        }
+
+        /* ===================================================================== */
+        /* ALL OTHER 22 THEMES — ĐỒNG BỘ HOÀN TOÀN VỚI THEME SYSTEM TOKENS        */
+        /* ===================================================================== */
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container .nht-bento-item:not(#bento-letter-video) {
+          background: var(--surface-secondary-bg, var(--bg-card)) !important;
+          background-image: none !important;
+          border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card)) !important;
+          box-shadow: var(--surface-secondary-shadow, var(--shadow-card)) !important;
+          color: var(--text-primary) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container [data-letter-pillar] {
+          background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
+          background-image: none !important;
+          border: 1px solid var(--surface-tertiary-border, var(--border-subcard)) !important;
+          box-shadow: var(--shadow-subcard, none) !important;
+          color: var(--text-primary) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container [data-letter-pillar] span:first-of-type {
+          color: var(--text-heading, var(--text-primary)) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container [data-letter-pillar] span:last-of-type {
+          color: var(--text-link, var(--color-primary)) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container .nht-bento-item:not(#bento-letter-video) :is(p, strong) {
+          color: var(--text-primary) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container .nht-bento-item:not(#bento-letter-video) .nht-gradient-text {
+          background: none !important;
+          -webkit-background-clip: border-box !important;
+          background-clip: border-box !important;
+          color: var(--text-link, var(--color-primary)) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container #letter-profile-capability-card [class*="border-white/"],
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container #letter-profile-capability-card [class*="bg-white/15"] {
+          background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
+          border-color: var(--border-subcard, var(--surface-tertiary-border)) !important;
+          color: var(--text-primary) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container #letter-profile-capability-card :is(span, svg) {
+          color: var(--text-primary);
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container .nht-timeline-item :is(p, strong) {
+          color: var(--text-primary) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container [data-letter-card="quote"] .bg-white\/15 {
+          background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
+          border-color: var(--border-subcard) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container [data-letter-card="quote"] :is(.text-yellow-300, .text-yellow-200) {
+          color: var(--text-link, var(--color-primary)) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container [data-letter-card="tech"] svg {
+          color: var(--text-link, var(--color-primary)) !important;
         }
       `}</style>
 

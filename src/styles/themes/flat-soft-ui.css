@@ -1124,7 +1124,7 @@ html[data-card-style="color-flat-soft-ui"] :is(
 ) {
   background: #111827 !important;
   border: 1px solid rgba(139, 92, 246, 0.28) !important;
-  box-shadow: none !important;
+  box-shadow: var(--shell-floating-rest-dark, 0 18px 42px -10px rgba(0, 0, 0, 0.68), 0 6px 18px -4px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.12)) !important;
   color: #F4F7FB !important;
 }
 

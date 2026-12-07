@@ -1,28 +1,28 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import {
-  Award,
-  Briefcase,
-  Target,
-  Radio,
-  Users,
-  Monitor,
-  Gamepad2,
-  ShoppingCart,
-  ShieldCheck,
-  Smartphone,
-  Wallet,
-  Settings,
-  TrendingUp,
-  Cpu,
-  Quote,
-  Heart,
-  Handshake,
-  Star,
-  MailOpen,
-  FastForward,
-} from 'lucide-react';
+import { createFaIcon } from '@/components/ui/WebIcon';
+
+const Award = createFaIcon('award');
+const Briefcase = createFaIcon('briefcase');
+const Target = createFaIcon('target');
+const Radio = createFaIcon('radio');
+const Users = createFaIcon('users');
+const Monitor = createFaIcon('monitor');
+const Gamepad2 = createFaIcon('gamepad-2');
+const ShoppingCart = createFaIcon('shopping-cart');
+const ShieldCheck = createFaIcon('shield-check');
+const Smartphone = createFaIcon('smartphone');
+const Wallet = createFaIcon('wallet');
+const Settings = createFaIcon('settings');
+const TrendingUp = createFaIcon('trending-up');
+const Cpu = createFaIcon('cpu');
+const Quote = createFaIcon('quote');
+const Heart = createFaIcon('heart');
+const Handshake = createFaIcon('handshake');
+const Star = createFaIcon('star');
+const MailOpen = createFaIcon('mail-open');
+const FastForward = createFaIcon('fast-forward');
 import { DualLayerVideoPlayer } from '@/components/ui/DualLayerVideoPlayer';
 import { BentoCard } from '@/components/ui/BentoCard';
 import { SoundEngine } from '@/components/ui/SoundEngine';

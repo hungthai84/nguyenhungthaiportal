@@ -433,6 +433,7 @@ html[data-card-style="porcelain-ceramic-light"] :is(
   #footer-lang-btn,
   #footer-appearance-btn,
   #footer-wallpaper-btn,
+  #footer-pdf-btn,
   #footer-ai-btn,
   #footer-theme-mode-btn,
   .radial-contact-pill,
@@ -451,6 +452,7 @@ html[data-card-style="porcelain-ceramic-dark"] :is(
   #footer-lang-btn,
   #footer-appearance-btn,
   #footer-wallpaper-btn,
+  #footer-pdf-btn,
   #footer-ai-btn,
   #footer-theme-mode-btn,
   .radial-contact-pill,
@@ -489,9 +491,13 @@ html[data-card-style="porcelain-ceramic-light"] :is(
   .theme-modal-card,
   .theme-popup,
   .banner-dropdown-menu,
+  .spring-dropdown-menu,
   [role="listbox"],
   #footer-theme-popup,
-  #footer-lang-popup
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  #ecosystem-diagram-modal
 ) {
   background: linear-gradient(145deg, #FFFFFF 0%, #F0F6FF 100%) !important;
   border: 1.5px solid #B6CCF0 !important;
@@ -506,9 +512,13 @@ html[data-card-style="porcelain-ceramic-dark"] :is(
   .theme-modal-card,
   .theme-popup,
   .banner-dropdown-menu,
+  .spring-dropdown-menu,
   [role="listbox"],
   #footer-theme-popup,
-  #footer-lang-popup
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  #ecosystem-diagram-modal
 ) {
   background: linear-gradient(145deg, #16294C 0%, #0D1930 100%) !important;
   border: 1.5px solid rgba(96, 165, 250, 0.36) !important;
@@ -517,3 +527,101 @@ html[data-card-style="porcelain-ceramic-dark"] :is(
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+
+/* Additional Porcelain UI Object Parity: Capsule, Weather, Pin, Circle Stage, Chips, Inputs, Horoscope */
+html[data-card-style="porcelain-ceramic-light"] :is(
+  #footer-nav-capsule,
+  #el-p0-div-16,
+  #header-pin-bars-btn,
+  #weather-widget-card,
+  .nav-arrow-btn,
+  .theme-prev-next-btn,
+  .theme-back-to-top-btn,
+  .project-card-btn-secondary
+) {
+  background: linear-gradient(145deg, #FFFFFF 0%, #EDF4FF 100%) !important;
+  border: 1.5px solid #B6CCF0 !important;
+  color: #102143 !important;
+  box-shadow: var(--surface-tertiary-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="porcelain-ceramic-dark"] :is(
+  #footer-nav-capsule,
+  #el-p0-div-16,
+  #header-pin-bars-btn,
+  #weather-widget-card,
+  .nav-arrow-btn,
+  .theme-prev-next-btn,
+  .theme-back-to-top-btn,
+  .project-card-btn-secondary
+) {
+  background: linear-gradient(145deg, #182C51 0%, #0F1D38 100%) !important;
+  border: 1px solid rgba(96, 165, 250, 0.34) !important;
+  color: #EFF5FF !important;
+  box-shadow: var(--surface-tertiary-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="porcelain-ceramic-light"] :is(.banner-primary-cta, .project-card-btn-primary, #home-hero-cta-primary) {
+  background: var(--bg-button-primary) !important;
+  border-color: #1E3A8A !important;
+  color: #FFFFFF !important;
+}
+html[data-card-style="porcelain-ceramic-dark"] :is(.banner-primary-cta, .project-card-btn-primary, #home-hero-cta-primary) {
+  background: var(--bg-button-primary) !important;
+  border-color: #93C5FD !important;
+  color: #061021 !important;
+}
+
+html[data-card-style="porcelain-ceramic-light"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select, .theme-input) {
+  background: #FFFFFF !important;
+  border: 1px solid #A8C1EC !important;
+  color: #102143 !important;
+}
+html[data-card-style="porcelain-ceramic-dark"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select, .theme-input) {
+  background: #0B162C !important;
+  border: 1px solid rgba(96, 165, 250, 0.34) !important;
+  color: #EFF5FF !important;
+}
+
+html[data-card-style="porcelain-ceramic-light"] :is(.project-detail-chip, .education-skill-chip, .project-card-tag, .banner-count-pill) {
+  background: #EAF2FE !important;
+  border: 1px solid #B6CCF0 !important;
+  color: #1E3A8A !important;
+}
+html[data-card-style="porcelain-ceramic-dark"] :is(.project-detail-chip, .education-skill-chip, .project-card-tag, .banner-count-pill) {
+  background: #172B50 !important;
+  border: 1px solid rgba(96, 165, 250, 0.32) !important;
+  color: #BFDBFE !important;
+}
+
+html[data-card-style="porcelain-ceramic-light"] #home-hero-circle-frame {
+  border-color: rgba(29, 78, 216, 0.36) !important;
+  box-shadow: 0 20px 44px -12px rgba(15, 38, 92, 0.24), inset 0 2px 6px rgba(255, 255, 255, 0.96) !important;
+}
+html[data-card-style="porcelain-ceramic-dark"] #home-hero-circle-frame {
+  border-color: rgba(226, 184, 107, 0.44) !important;
+  box-shadow: 0 22px 48px -12px rgba(2, 7, 18, 0.88), 0 0 28px -6px rgba(96, 165, 250, 0.24) !important;
+}
+
+html[data-card-style="porcelain-ceramic-light"] #horoscope-page-shell .horoscope-bento-studio-card {
+  background: var(--surface-secondary-bg) !important;
+  border: 1.5px solid #BED2F3 !important;
+  color: #102143 !important;
+}
+html[data-card-style="porcelain-ceramic-light"] #horoscope-page-shell .horoscope-bento-studio-card :is(
+  h1, h2, h3, h4, h5, h6, strong, p, li, span, div,
+  .text-white, .text-white\/90, .text-white\/85, .text-white\/80, .text-white\/75, .text-white\/70,
+  .text-slate-100, .text-slate-200, .text-slate-300
+):not(button[aria-pressed="true"]):not(button[aria-pressed="true"] *) {
+  color: #102143 !important;
+}
+html[data-card-style="porcelain-ceramic-dark"] #horoscope-page-shell .horoscope-bento-studio-card {
+  background: var(--surface-secondary-bg) !important;
+  border: 1.5px solid rgba(96, 165, 250, 0.30) !important;
+  color: #EFF5FF !important;
+}
+

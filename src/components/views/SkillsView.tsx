@@ -303,10 +303,10 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
       subEn: "Strategic Refinement Areas",
       descVi: "Những năng lực cần tiếp tục hoàn thiện để nâng tầm vai trò quản lý từ vận hành hiệu quả sang quản trị chiến lược và phát triển bền vững.",
       descEn: "Capabilities being refined to elevate leadership from operational efficiency to strategic governance and sustainable growth.",
-      titleColor: "#50B347",
-      innerColor: "#50B347",
+      titleColor: "#16A34A",
+      innerColor: "#16A34A",
       outerColor: "#D9F99D",
-      bulletColor: "#50B347",
+      bulletColor: "#16A34A",
       cornerPosition: "bottom-left",
       data: WEAKNESSES_DATA,
     },
@@ -320,10 +320,10 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
       subEn: "AI & Digital Leap Opportunities",
       descVi: "Những năng lực tạo đòn bẩy để nâng cao hiệu quả vận hành, tối ưu nguồn lực và chuyển đổi mô hình Dịch vụ Khách hàng trong thời đại số.",
       descEn: "Leveraged capabilities to boost operational efficiency, optimize resources, and transform Customer Service in the digital era.",
-      titleColor: "#EC7D21",
-      innerColor: "#EC7D21",
+      titleColor: "#EA580C",
+      innerColor: "#EA580C",
       outerColor: "#FEF08A",
-      bulletColor: "#EC7D21",
+      bulletColor: "#EA580C",
       cornerPosition: "top-right",
       data: OPPORTUNITIES_DATA,
     },
@@ -337,10 +337,10 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
       subEn: "External Pressure & Adaptation Risks",
       descVi: "Những yếu tố bên ngoài tác động trực tiếp đến chất lượng dịch vụ, nhân sự và hiệu quả vận hành, đòi hỏi khả năng thích ứng và quản trị chủ động.",
       descEn: "External factors impacting service quality, staffing, and operational efficiency that require proactive adaptation and risk governance.",
-      titleColor: "#E64C72",
-      innerColor: "#E64C72",
+      titleColor: "#E11D48",
+      innerColor: "#E11D48",
       outerColor: "#FBCFE8",
-      bulletColor: "#E64C72",
+      bulletColor: "#E11D48",
       cornerPosition: "top-left",
       data: THREATS_DATA,
     },
@@ -648,12 +648,19 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
                               : "justify-start text-left"
                           )}
                         >
-                          <div className="card-header-sync flex items-center gap-2" style={{ color: quad.titleColor }}>
-                            <WebIcon name={quad.icon} className="w-5 h-5 shrink-0" style={{ color: quad.titleColor }} />
+                          <div
+                            className="swot-quadrant-header-sync card-header-sync flex items-center gap-2"
+                            style={{ color: 'var(--swot-accent)' }}
+                          >
+                            <WebIcon
+                              name={quad.icon}
+                              className="swot-quadrant-icon w-5 h-5 shrink-0"
+                              style={{ color: 'var(--swot-accent)' }}
+                            />
                             <h2
                               id={`${quad.id}-title`}
                               className="swot-quadrant-title card-title-synced typo-h3 font-play tracking-tight"
-                              style={{ textTransform: "none", color: quad.titleColor }}
+                              style={{ textTransform: "none", color: 'var(--swot-accent)' }}
                             >
                               {quad.title}
                             </h2>
@@ -849,7 +856,7 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
             style={{ borderRadius: 'var(--radius-card, 24px)', padding: '15px', height: 'auto' }}
           >
             <div id="skills-languages-header" className="card-header-sync flex items-center gap-2 text-blue-600 dark:text-sky-400 border-b border-[var(--border-subcard)] pb-3">
-              <WebIcon name="languages" className="w-5 h-5 shrink-0" />
+              <WebIcon name="languages" className="skills-languages-icon w-5 h-5 shrink-0" />
               <h2 id="skills-languages-title" className="card-title-synced typo-h3 font-play">
                 {isVi ? "Ngôn ngữ giao tiếp" : "Communication Languages"}
               </h2>
@@ -893,8 +900,26 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
 
                       <div className="flex flex-col justify-center min-w-0 text-left flex-1 gap-0.5">
                         <div className="flex items-center justify-between gap-1.5 flex-wrap">
-                          <h3 className={cn("skills-lang-title typo-h4 subcard-header-sync subcard-title-synced font-play font-bold whitespace-normal break-words flex items-center gap-1.5", langItem.color)} data-subcard-title="true">
-                            <WebIcon name="globe" className="w-4 h-4 shrink-0" />
+                          <h3
+                            className={cn("skills-lang-title typo-h4 subcard-header-sync subcard-title-synced font-play font-bold whitespace-normal break-words flex items-center gap-1.5", langItem.color)}
+                            data-subcard-title="true"
+                            style={{
+                              '--lang-accent': langItem.color?.includes('emerald')
+                                ? '#059669'
+                                : langItem.color?.includes('blue') || langItem.color?.includes('sky')
+                                ? '#2563EB'
+                                : langItem.color?.includes('amber') || langItem.color?.includes('orange')
+                                ? '#D97706'
+                                : langItem.color?.includes('rose') || langItem.color?.includes('red')
+                                ? '#E11D48'
+                                : langItem.color?.includes('violet') || langItem.color?.includes('purple') || langItem.color?.includes('indigo')
+                                ? '#7C3AED'
+                                : langItem.color?.includes('cyan') || langItem.color?.includes('teal')
+                                ? '#0891B2'
+                                : undefined,
+                            } as React.CSSProperties}
+                          >
+                            <WebIcon name="globe" className="skills-lang-icon w-4 h-4 shrink-0" />
                             <span>{isVi ? langItem.nameVi : langItem.nameEn}</span>
                           </h3>
                           {(isVi ? langItem.levelVi : langItem.levelEn) ? (

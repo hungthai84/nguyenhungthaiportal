@@ -288,8 +288,8 @@ const HEADER_14_COLORS: Record<number, string> = {
   12: '#A33BC5', // Liên hệ
 };
 
-const HIDDEN_HEADER_PAGE_IDS = [13, 14, 15];
-const HEADER_ORDER_IDS = [0, 1, 2, 3, 6, 4, 5, 7, 8, 9, 10, 11, 16, 12];
+const HIDDEN_HEADER_PAGE_IDS = [13, 14, 15, 16];
+const HEADER_ORDER_IDS = [0, 1, 2, 3, 6, 4, 5, 7, 8, 9, 10, 11, 12];
 
 const NAV_KEY_BY_PAGE_ID: Record<number, string> = {
   0: 'home',
@@ -336,11 +336,8 @@ export const Header: React.FC<HeaderProps> = React.memo(({
   const { cardStyle, isDark } = useTheme();
   void currentTheme;
   const resolvedHeaderTheme = resolveTheme(cardStyle);
-  const isWalnutTheme = resolvedHeaderTheme.familyId === 'walnut-wood';
-  const isLeatherTheme = resolvedHeaderTheme.familyId === 'cowhide-leather';
-  const isOceanTheme = resolvedHeaderTheme.familyId === 'deep-ocean';
+  const headerFamilyId = resolvedHeaderTheme.familyId;
   const isLetter14PaletteTheme = resolvedHeaderTheme.paletteKind === 'letter-14';
-  const leatherGoldAccent = isDark ? '#E5B87E' : '#B45309';
   const activeLetter14Palette = isDark ? LETTER_14_DARK_HEXES : LETTER_14_LIGHT_HEXES;
 
   const headerRef = useRef<HTMLElement>(null);
@@ -371,11 +368,26 @@ export const Header: React.FC<HeaderProps> = React.memo(({
   }, []);
 
   const resolvePillAccent = (pageId: number, paletteIndex: number) => {
+    switch (headerFamilyId) {
+      case 'cowhide-leather':
+        return isDark ? '#E5B87E' : '#9A5B25';
+      case 'walnut-wood':
+        return isDark ? '#F5C478' : '#8B4E1D';
+      case 'deep-ocean':
+        return isDark ? '#38BDF8' : '#0B4DC8';
+      case 'porcelain-ceramic':
+        return isDark ? '#7DD3FC' : '#1D4ED8';
+      case 'brushed-metal':
+        return isDark ? '#CBD5E1' : '#3B526B';
+      case 'velvet-fabric':
+        return isDark ? '#F3CFA8' : '#9E3B68';
+      case 'marble-stone':
+        return isDark ? '#E5C687' : '#9A6B2F';
+      default:
+        break;
+    }
     if (HEADER_14_COLORS[pageId]) return HEADER_14_COLORS[pageId];
     const styleCfg = PAGE_FOOTER_STYLE_MAP[pageId] || PAGE_FOOTER_STYLE_MAP[0];
-    if (isWalnutTheme) return isDark ? '#F5C478' : '#9A5B25';
-    if (isLeatherTheme) return leatherGoldAccent;
-    if (isOceanTheme) return isDark ? '#38BDF8' : '#0284C7';
     if (isLetter14PaletteTheme) {
       return activeLetter14Palette[paletteIndex % activeLetter14Palette.length];
     }
@@ -723,7 +735,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
       data-card-elevation="floating"
       data-card-interaction="static"
       className={cn(
-        'floating-glass-surface floating-surface--header relative mx-auto flex h-full min-w-0 w-[var(--home-main-card-w,var(--header-synced-w,calc(100vw_-_16px)))] max-w-[var(--home-main-card-w,var(--header-synced-w,calc(100vw_-_16px)))] sm:w-[var(--home-main-card-w,var(--header-synced-w,min(calc(100vw_-_32px),var(--main-card-target-w,1200px))))] sm:max-w-[var(--home-main-card-w,var(--header-synced-w,var(--main-card-target-w,1200px)))] md:w-[var(--home-main-card-w,var(--header-synced-w,min(calc(100vw_-_116px),var(--main-card-target-w,1200px))))] md:max-w-[var(--home-main-card-w,var(--header-synced-w,var(--main-card-target-w,1200px)))] shrink-0 items-center px-2.5 py-[5px] sm:px-6 lg:px-[45px]',
+        'floating-glass-surface floating-surface--header relative mx-auto flex h-full min-w-0 w-[var(--home-main-card-w,var(--header-synced-w,calc(100vw_-_16px)))] max-w-[var(--home-main-card-w,var(--header-synced-w,calc(100vw_-_16px)))] sm:w-[var(--home-main-card-w,var(--header-synced-w,min(calc(100vw_-_32px),var(--main-card-target-w,1200px))))] sm:max-w-[var(--home-main-card-w,var(--header-synced-w,var(--main-card-target-w,1200px)))] md:w-[var(--home-main-card-w,var(--header-synced-w,min(calc(100vw_-_32px),var(--main-card-target-w,1200px))))] md:max-w-[var(--home-main-card-w,var(--header-synced-w,var(--main-card-target-w,1200px)))] shrink-0 items-center px-2.5 py-[5px] sm:px-6 lg:px-[45px]',
         isCompactMobile ? 'justify-start' : 'justify-center',
         isMobileMenuOpen ? 'z-[99999]' : 'z-40'
       )}
@@ -809,6 +821,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
         ) : (
           <ul
             data-btn-style="pill-flat"
+            data-theme-family={headerFamilyId}
             className="m-0 flex list-none flex-nowrap items-center p-0 shrink-0"
           >
             {headerPages.map((page: any, index: number) => {
@@ -866,6 +879,11 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                       onSelectPage(page.id);
                     }}
                     title={`${pageTitle}${pageSub ? ` · ${pageSub}` : ''}`}
+                    style={
+                      {
+                        '--nav-pill-accent': resolvePillAccent(page.id, index),
+                      } as React.CSSProperties
+                    }
                     className={cn('nav-item-btn', isSelected && 'is-active')}
                   >
                     <span className="nav-item-icon-wrap" aria-hidden="true">

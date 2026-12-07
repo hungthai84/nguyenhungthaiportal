@@ -191,13 +191,16 @@ export function applyResolvedThemeToDom(
     root.classList.add('dark');
     root.setAttribute('data-theme', id);
     root.setAttribute('data-theme-mode', 'dark');
+    root.style.colorScheme = 'dark';
   } else {
     root.classList.remove('dark');
     root.setAttribute('data-theme', id);
     root.setAttribute('data-theme-mode', 'light');
+    root.style.colorScheme = 'light';
   }
 
   root.setAttribute('data-theme-id', id);
+  root.setAttribute('data-theme-family', resolved.familyId);
   root.setAttribute('data-theme-appearance', mechanism);
   root.setAttribute('data-theme-mechanism', mechanism);
   root.setAttribute('data-card-style', id);
@@ -221,6 +224,7 @@ export function applyResolvedThemeToDom(
 
   if (body) {
     body.setAttribute('data-theme-id', id);
+    body.setAttribute('data-theme-family', resolved.familyId);
     body.setAttribute('data-theme-appearance', mechanism);
     body.setAttribute('data-card-style', id);
     body.setAttribute('data-theme-mechanism', mechanism);
@@ -251,6 +255,34 @@ export function applyResolvedThemeToDom(
       root.style.setProperty(prop, value);
     }
   }
+
+  // Always sync resolved --theme-* component preset variables (buttons, weather card, circle stage)
+  // so every UI object updates immediately across all 25 static themes without leaking runtime tokens.
+  const presets = resolved.componentPresets;
+  if (presets) {
+    root.style.setProperty('--theme-btn-primary-bg', presets.buttons.primaryBg);
+    root.style.setProperty('--theme-btn-primary-text', presets.buttons.primaryText);
+    root.style.setProperty('--theme-btn-primary-border', presets.buttons.primaryBorder);
+    root.style.setProperty('--theme-btn-primary-shadow', presets.buttons.primaryShadow);
+    root.style.setProperty('--theme-btn-secondary-bg', presets.buttons.secondaryBg);
+    root.style.setProperty('--theme-btn-secondary-text', presets.buttons.secondaryText);
+    root.style.setProperty('--theme-btn-secondary-border', presets.buttons.secondaryBorder);
+    root.style.setProperty('--theme-btn-secondary-shadow', presets.buttons.secondaryShadow);
+    root.style.setProperty('--theme-weather-bg', presets.weatherCard.cardBg);
+    root.style.setProperty('--theme-weather-border', presets.weatherCard.cardBorder);
+    root.style.setProperty('--theme-weather-shadow', presets.weatherCard.cardShadow);
+    root.style.setProperty('--theme-weather-divider', presets.weatherCard.dividerColor);
+    root.style.setProperty('--theme-circle-card-bg', presets.circleStage.floatingCardBg);
+    root.style.setProperty('--theme-circle-card-border', presets.circleStage.floatingCardBorder);
+    root.style.setProperty('--theme-circle-card-shadow', presets.circleStage.floatingCardShadow);
+    root.style.setProperty('--theme-circle-card-blur', presets.circleStage.floatingCardBlur);
+    root.style.setProperty('--theme-circle-ring-border', presets.circleStage.circleRingBorder);
+    root.style.setProperty('--theme-circle-ring-shadow', presets.circleStage.circleRingShadow);
+  }
+  root.style.setProperty(
+    '--theme-effective-blur',
+    resolved.capabilities.blur ? resolved.tokens.material.blur : '0px'
+  );
 
   // Apply dynamic runtime CSS variables for themes registered without dedicated static CSS files
   const dynamicEntries = Object.entries(resolved.runtimeCssVars);

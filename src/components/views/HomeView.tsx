@@ -22,13 +22,11 @@ export interface HomeViewProps {
   onShowNotification?: (msg: string) => void;
 }
 
-// Video 1 & Video 2 Trang chủ: Phong Thái Lãnh Đạo & Tầm Nhìn
+// Video 1 & Video 2 Trang chủ: Phong Thái Lãnh Đạo & Tầm Nhìn (YouTube)
 export const HOME_VIDEO_1_ID = '';
-export const HOME_VIDEO_1_SRC =
-  'https://cdn.scena.ai/project/10169/eae59f7007421658e611c298c206755ca060c878d07087694c06935208b9d8f9.mp4';
+export const HOME_VIDEO_1_SRC = 'https://youtu.be/uTt0v25Qo8U';
 export const HOME_VIDEO_2_ID = '';
-export const HOME_VIDEO_2_SRC =
-  'https://cdn.scena.ai/project/10169/0f6e39f01533134c70012f61be38d29126100c0300c9c0ea607adb305b5f7102.mp4';
+export const HOME_VIDEO_2_SRC = 'https://youtu.be/zZM9p27oUSs';
 
 export const HomeView: React.FC<HomeViewProps> = React.memo(({
   currentTheme = 'liquid-glass',

@@ -33,6 +33,7 @@ export interface ThemeFooterAccentSet {
   langPillAccent: string;
   appearancePillAccent: string;
   wallpaperPillAccent: string;
+  pdfPillAccent?: string;
   aiPillAccent: string;
   rightPillAccent: string;
 }
@@ -807,6 +808,7 @@ export function getThemeFooterAccents(
       langPillAccent: isDark ? '#34D399' : '#059669',
       appearancePillAccent: isDark ? '#C084FC' : '#7E22CE',
       wallpaperPillAccent: isDark ? '#F472B6' : '#DB2777',
+      pdfPillAccent: isDark ? '#60A5FA' : '#2563EB',
       aiPillAccent: isDark ? '#22D3EE' : '#0891B2',
     };
   }

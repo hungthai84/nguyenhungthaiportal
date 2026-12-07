@@ -148,11 +148,17 @@ html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorph
 html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
   #app-header,
   #app-footer,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
   .page-main-card,
   [data-main-card="true"],
   [id$="-main-card"],
   #home-main-card,
   #about-main-card,
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #letter-main-card,
   #experience-main-card,
   #education-main-card,
   #skills-main-card,
@@ -161,10 +167,13 @@ html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorph
   #projects-main-card,
   #interview-main-card,
   #memories-main-card,
+  #horoscope-card-1,
+  #wallpaper-main-card,
+  #interface-main-card,
   #ai-assistant-main-card,
   #contact-main-card,
   #systems-main-card
-) {
+):not(#pdf-page-container) {
   background: #202633 !important;
   border: none !important;
   box-shadow: -10px -10px 20px rgba(55, 66, 85, 0.6), 10px 10px 20px rgba(10, 14, 22, 0.75) !important;
@@ -177,31 +186,50 @@ html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorph
 html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
   .banner-card,
   .hero-banner,
+  .home-hero-card,
+  .glass-card,
+  .theme-preset-card,
   [data-section-card="true"],
   .bento-card,
   .service-card,
   .domain-card,
   .project-card,
   .experience-card,
+  .exp-bento-surface-card,
+  .education-course-card,
+  .swot-quadrant-card,
+  #horoscope-page-shell .horoscope-bento-studio-card,
   .modal-card
-) {
+):not(#pdf-page-container):not(#pdf-page-container *):not(#interview-main-content):not(.company-logo-surface):not(#contact-calendar-viewport) {
   background: #202633 !important;
   border: none !important;
   box-shadow: -6px -6px 12px rgba(55, 66, 85, 0.55), 6px 6px 12px rgba(10, 14, 22, 0.7) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  color: #E6ECF5 !important;
 }
 
 /* Level 3: Subcards & Minor Badges */
 html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
   .subcard,
+  .sub-card,
+  .nested-card,
   [data-subcard="true"],
+  .about-stack-card,
+  .skill-swot-subcard,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .education-subcard,
   .service-bento-subtile,
-  .project-detail-subcard
-) {
+  .project-detail-subcard,
+  #experience-job-detail-card
+):not(.interview-answer-flat-section):not(#pdf-page-container *):not(.company-logo-surface):not(#contact-calendar-viewport) {
   background: #202633 !important;
   border: none !important;
   box-shadow: -4px -4px 8px rgba(55, 66, 85, 0.45), 4px 4px 8px rgba(10, 14, 22, 0.6) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #E6ECF5 !important;
 }
 
 /* Level 4: Inset Elements (Inputs, Search, Progress Tracks, Depressed Areas) */
@@ -212,6 +240,7 @@ html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorph
   input[type="tel"],
   textarea,
   select,
+  .theme-input,
   .banner-search-input,
   .theme-search-input,
   .progress-track,
@@ -220,6 +249,8 @@ html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorph
   background: #202633 !important;
   border: none !important;
   box-shadow: inset -4px -4px 8px rgba(55, 66, 85, 0.4), inset 4px 4px 8px rgba(10, 14, 22, 0.65) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   color: #E6ECF5 !important;
 }
 
@@ -232,11 +263,25 @@ html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorph
   outline-offset: 1px !important;
 }
 
-/* Buttons: Soft Raised with Inset Active */
+/* Buttons, Header/Footer Capsules & Weather Card: Soft Raised with Inset Active */
 html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
-  button.nav-pill,
+  button.nav-pill:not([aria-current="page"]):not([data-active="true"]),
   button.nav-arrow-btn,
   button.banner-control-pill,
+  #header-pin-bars-btn,
+  #footer-nav-capsule,
+  #el-p0-div-16,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #footer-theme-mode-btn,
+  #weather-widget-card,
+  .theme-prev-next-btn,
+  .radial-contact-pill,
+  .theme-back-to-top-btn,
+  .project-card-btn-secondary,
   .theme-modal-close,
   .action-btn,
   .btn-raised
@@ -244,14 +289,27 @@ html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorph
   background: #202633 !important;
   border: none !important;
   box-shadow: -4px -4px 8px rgba(55, 66, 85, 0.55), 4px 4px 8px rgba(10, 14, 22, 0.7) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   color: #E6ECF5 !important;
   transition: transform 0.15s ease, box-shadow 0.15s ease !important;
 }
 
 html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
-  button.nav-pill,
+  button.nav-pill:not([aria-current="page"]):not([data-active="true"]),
   button.nav-arrow-btn,
   button.banner-control-pill,
+  #header-pin-bars-btn,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #footer-theme-mode-btn,
+  .theme-prev-next-btn,
+  .radial-contact-pill,
+  .theme-back-to-top-btn,
+  .project-card-btn-secondary,
   .theme-modal-close,
   .action-btn,
   .btn-raised
@@ -264,6 +322,17 @@ html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorph
   button.nav-pill,
   button.nav-arrow-btn,
   button.banner-control-pill,
+  #header-pin-bars-btn,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #footer-theme-mode-btn,
+  .theme-prev-next-btn,
+  .radial-contact-pill,
+  .theme-back-to-top-btn,
+  .project-card-btn-secondary,
   .theme-modal-close,
   .action-btn,
   .btn-raised
@@ -271,6 +340,40 @@ html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorph
 html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) [aria-selected="true"] {
   transform: translateY(0);
   box-shadow: inset -3px -3px 6px rgba(55, 66, 85, 0.4), inset 3px 3px 6px rgba(10, 14, 22, 0.65) !important;
+}
+
+/* Active Nav Pill & Primary CTAs */
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
+  .nav-pill:is([aria-current="page"], [data-active="true"]),
+  .banner-primary-cta,
+  .project-card-btn-primary,
+  #home-hero-cta-primary
+) {
+  background: linear-gradient(135deg, #7185FF 0%, #5267F5 100%) !important;
+  border: 1px solid rgba(165, 180, 252, 0.36) !important;
+  color: #FFFFFF !important;
+  box-shadow: -3px -3px 8px rgba(55, 66, 85, 0.45), 4px 6px 14px rgba(10, 14, 22, 0.72), 0 0 18px rgba(113, 133, 255, 0.30) !important;
+}
+
+/* Home Hero Circular Stage Ring */
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) #home-hero-circle-frame {
+  border-color: rgba(113, 133, 255, 0.32) !important;
+  box-shadow:
+    -12px -12px 24px rgba(55, 66, 85, 0.58),
+    12px 12px 26px rgba(10, 14, 22, 0.82),
+    inset 0 0 0 2px rgba(113, 133, 255, 0.24) !important;
+}
+
+/* Chips & Badges */
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
+  .theme-chip,
+  .theme-badge,
+  [data-chip="true"]
+) {
+  background: #202633 !important;
+  border: none !important;
+  box-shadow: -2px -2px 5px rgba(55, 66, 85, 0.45), 2px 2px 5px rgba(10, 14, 22, 0.62) !important;
+  color: #CBD5E1 !important;
 }
 
 /* Tabs: Soft Inset when Active */
@@ -294,14 +397,28 @@ html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorph
   background: linear-gradient(90deg, #7185FF, #36D4D7) !important;
 }
 
-/* Modals & Popups */
+/* Modals, Popups, Drawers & Dropdowns */
 html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
   .theme-modal,
+  .theme-modal-card,
+  .theme-popup,
+  .banner-dropdown-menu,
+  .spring-dropdown-menu,
   .dialog-content,
   .popup-card,
-  [role="dialog"]
-) {
+  [role="dialog"],
+  [role="listbox"],
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  #ecosystem-diagram-modal
+):not(#pdf-page-container) {
   background: #202633 !important;
-  border: none !important;
+  border: 1px solid rgba(113, 133, 255, 0.14) !important;
   box-shadow: -12px -12px 24px rgba(55, 66, 85, 0.7), 12px 12px 24px rgba(10, 14, 22, 0.85) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #E6ECF5 !important;
 }
+

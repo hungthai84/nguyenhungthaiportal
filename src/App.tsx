@@ -94,7 +94,7 @@ const PdfView = React.lazy(() =>
   import('./components/views/PdfView').then((m) => ({ default: m.PdfView }))
 );
 
-// Thứ tự trang theo đúng Menu Icon trên Header (0..11 -> Tải PDF 16 -> Liên hệ 12)
+// Thứ tự trang theo đúng Menu Icon trên Header (0..11 -> Liên hệ 12; Tải PDF 16 nằm ở nhóm nút Footer)
 const MENU_ICON_ORDER = MENU_ICON_PAGE_ORDER;
 const PAGE_SLIDE_COUNTS: Record<number, number> = {
   0: 1,
@@ -725,6 +725,7 @@ export default function App() {
     handleSelectTabWithSound(14);
     showNotification('Mở trang Hình Nền & Giao diện (Lưu trữ lâu dài)');
   }, [handleSelectTabWithSound, showNotification]);
+  const handleOpenPdf = useCallback(() => handleSelectTabWithSound(16), [handleSelectTabWithSound]);
   const handleOpenMilestoneModal = useCallback((item: ExperienceMilestone) => setSelectedMilestone(item), []);
   const handleOpenMapModal = useCallback((loc: MapLocation) => setMapLocation(loc), []);
   const handleOpenBentoFocusModal = useCallback((key: string) => setBentoFocusKey(key), []);
@@ -1341,6 +1342,7 @@ export default function App() {
               onShowNotification={showNotification}
               onOpenAiAssistant={handleOpenAiAssistant}
               onOpenWallpaper={handleOpenWallpaper}
+              onOpenPdf={handleOpenPdf}
             />
           </div>
         </div>

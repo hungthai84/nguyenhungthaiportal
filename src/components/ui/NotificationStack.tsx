@@ -6,7 +6,10 @@
  * Styled to match the project's Play typography, theme surface tokens, and 14px corner radius.
  */
 
-import { RotateCcw, X } from 'lucide-react';
+import { createFaIcon } from '@/components/ui/WebIcon';
+
+const RotateCcw = createFaIcon('rotate-ccw');
+const X = createFaIcon('x');
 import {
   type KeyboardEvent,
   type PointerEvent,

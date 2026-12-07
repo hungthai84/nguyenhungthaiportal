@@ -9,16 +9,17 @@ export const driveVideoUrl = (id: string): string =>
   `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
 
 export const DRIVE_BANNER_VIDEOS = {
-  contact: 'https://cdn.scena.ai/project/10223/f39da3fa3116c7ee0bd89e63de2dfc10ccefe36092e8aeac2e7791c56fed53f5.mp4', // Đặt lịch.mp4
+  contact: 'https://i.postimg.cc/KvmWrZq1/Dat-lich.gif', // Dat-lich.gif
   aiAssistant: 'https://cdn.scena.ai/project/10223/c81ba72750f77882cc06ff84414c9117c0705d99efc1e6e0ad519af88a4fc731.mp4', // AI hỗ trợ Trí Nhân
-  horoscope: driveVideoUrl('1G2ydHrMUchyBLjl3YR5xat8eF1MdPOQ4'), // Tử Vi.mp4
-  interface: driveVideoUrl('1Dtwp6LMU7uUZ2oE7DNDsXTCxr7y9Iwwx'), // Giao diện.mp4
-  education: driveVideoUrl('1SxwuMCwZEjqGXaBez6k2R1lUb1dfRKav'), // Học vấn.mp4
-  wallpaper: driveVideoUrl('1x-u8GDuR95rAAiFJo2Qc7eV4qtiKGfwB'), // Hình nền.mp4
-  memories: driveVideoUrl('1ruWiQjZF1D_sIiw0G6jY05qulslNMj7B'), // Kỷ niệm.mp4
-  experience: driveVideoUrl('1GLEn1qcwUCTdzcoCxy715IrvQe3l4QVn'), // Kinh nghiệm.mp4
-  systems: driveVideoUrl('1rbcqxl4WUeZvXg98OfQUIxOO1ja5_vIY'), // Hệ thống.mp4
-  services: driveVideoUrl('1e1yYVIngi93onbPdKdKL9TdiI_lIOfzP'), // Dịch Vụ.mp4
+  horoscope: 'https://i.postimg.cc/DfrDXWg7/Tu-Vi.gif', // Tu-Vi.gif
+  interface: 'https://i.postimg.cc/WzwHLK33/Giao-dien.gif', // Giao-dien.gif
+  education: 'https://i.postimg.cc/7P3c2CNR/Hoc-van.gif', // Hoc-van.gif
+  wallpaper: 'https://i.postimg.cc/gcV5ZwKt/Hinh-nen.gif', // Hinh-nen.gif
+  memories: 'https://i.postimg.cc/gcV5ZwDP/Ky-niem.gif', // Ky-niem.gif
+  experience: 'https://i.postimg.cc/WpGKkDnV/Kinh-nghiem.gif', // Kinh-nghiem.gif
+  systems: 'https://i.postimg.cc/VsqTCSF7/He-thong.gif', // He-thong.gif
+  services: 'https://i.postimg.cc/zvFcZMBv/Dich-Vu.gif', // Dich-Vu.gif
+  projects: 'https://i.postimg.cc/rsNPXbmy/Du-an.gif', // Du-an.gif
 } as const;
 
 export const DRIVE_SERVICE_IMAGES = {

@@ -469,6 +469,7 @@ html[data-card-style="mica-fluent"] :is(#systems-cards-grid, #projects-grid, #ed
 html[data-card-style="mica-fluent"] #footer-lang-btn { --nav-pill-accent: #3ABA8F; }
 html[data-card-style="mica-fluent"] #footer-appearance-btn { --nav-pill-accent: #5274FF; }
 html[data-card-style="mica-fluent"] #footer-wallpaper-btn { --nav-pill-accent: #EA1A7F; }
+html[data-card-style="mica-fluent"] #footer-pdf-btn { --nav-pill-accent: #2563EB; }
 html[data-card-style="mica-fluent"] #footer-ai-btn { --nav-pill-accent: #16D6FA; }
 
 /* ------------------------------------------------------------------------- */
@@ -511,6 +512,7 @@ html[data-card-style="mica-fluent"] :is(
   #footer-appearance-btn,
   #footer-theme-mode-btn,
   #footer-wallpaper-btn,
+  #footer-pdf-btn,
   #footer-ai-btn
 ):is(:hover, [aria-current="page"], [data-active="true"]) {
   background: var(--nav-pill-accent, #EA1A7F) !important;

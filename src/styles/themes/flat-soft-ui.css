@@ -493,6 +493,7 @@ html[data-card-style="dark-flat-soft-ui"] :is(
   background: var(--surface-primary-bg, #131B2A) !important;
   border: 1px solid var(--surface-primary-border, rgba(148, 163, 184, 0.16)) !important;
   box-shadow: var(--layer-l1-shadow, var(--elevation-primary-surface)) !important;
+  color: #F8FAFC !important;
 }
 
 /* Level 2: Section Cards, Bento Cards & Content Cards — Luminous Bright Pastel Horoscope Palette */
@@ -580,9 +581,8 @@ html[data-card-style="flat-soft-ui"] :is(
   [data-card-title="true"],
   [data-subcard-title="true"],
   .card-header-sync,
-  .card-title-synced,
-  .swot-quadrant-title
-):not(.banner-control-pill):not(.banner-control-pill *):not(.company-logo-surface *):not(#contact-calendar-viewport *):not([role="dialog"] *):not(.banner-dropdown-menu *):not(.project-card-group-badge):not(.project-card-group-badge *) {
+  .card-title-synced
+):not(.swot-quadrant-title):not(#skills-languages-title):not(.skills-lang-title):not(.u050-h):not(.banner-control-pill):not(.banner-control-pill *):not(.company-logo-surface *):not(#contact-calendar-viewport *):not([role="dialog"] *):not(.banner-dropdown-menu *):not(.project-card-group-badge):not(.project-card-group-badge *) {
   color: #0F172A !important;
 }
 
@@ -700,12 +700,18 @@ html[data-card-style="dark-flat-soft-ui"] :is(
   .bento-card,
   .banner-card,
   .hero-banner,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .swot-quadrant-card,
+  .education-course-card,
   .exp-bento-surface-card
-):not(.page-main-card):not([data-main-card="true"]):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]) {
+):not(.page-main-card):not([data-main-card="true"]):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not(#pdf-page-container *):not(#interview-main-content) {
   background: var(--surface-secondary-bg, #162032) !important;
   border: 1px solid var(--surface-secondary-border, rgba(148, 163, 184, 0.18)) !important;
   box-shadow: var(--surface-secondary-shadow, var(--shadow-card)) !important;
   border-radius: var(--radius-card, 14px) !important;
+  color: #F8FAFC !important;
 }
 
 /* Level 3: Nested Subcards & Detail Blocks — Crisp Luminous White Tiles */
@@ -818,15 +824,60 @@ html:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"])
   color: var(--text-input) !important;
 }
 
+/* Footer Utility Buttons, Capsules, Weather Card & Mobile Nav */
+html[data-card-style="flat-soft-ui"] :is(
+  #header-pin-bars-btn,
+  #footer-nav-capsule,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #weather-widget-card,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div
+) {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(203, 213, 225, 0.90) !important;
+  color: #0F172A !important;
+  box-shadow: var(--shadow-nav-pill) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="dark-flat-soft-ui"] :is(
+  #header-pin-bars-btn,
+  #footer-nav-capsule,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #weather-widget-card,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div
+) {
+  background: #162032 !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  color: #F8FAFC !important;
+  box-shadow: var(--shadow-nav-pill) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
 /* Modals, Popups & Dropdown Menus */
 html[data-card-style="flat-soft-ui"] :is(
   [role="dialog"],
   .theme-modal-card,
   .theme-popup,
   .banner-dropdown-menu,
+  .spring-dropdown-menu,
   [role="listbox"],
   #footer-theme-popup,
-  #footer-lang-popup
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  #ecosystem-diagram-modal
 ) {
   background: #FFFFFF !important;
   border: 1px solid rgba(203, 213, 225, 0.90) !important;
@@ -834,6 +885,7 @@ html[data-card-style="flat-soft-ui"] :is(
   border-radius: var(--radius-popup, 14px) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  color: #0F172A !important;
 }
 
 html[data-card-style="dark-flat-soft-ui"] :is(
@@ -841,9 +893,13 @@ html[data-card-style="dark-flat-soft-ui"] :is(
   .theme-modal-card,
   .theme-popup,
   .banner-dropdown-menu,
+  .spring-dropdown-menu,
   [role="listbox"],
   #footer-theme-popup,
-  #footer-lang-popup
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  #ecosystem-diagram-modal
 ) {
   background: #131B2A !important;
   border: 1px solid rgba(148, 163, 184, 0.24) !important;
@@ -851,6 +907,7 @@ html[data-card-style="dark-flat-soft-ui"] :is(
   border-radius: var(--radius-popup, 14px) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  color: #F8FAFC !important;
 }
 
 html:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"], [data-card-style="color-flat-soft-ui"]) .theme-modal-header {

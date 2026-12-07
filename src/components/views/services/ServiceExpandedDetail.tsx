@@ -3,8 +3,10 @@
 import React, { useRef, useState, useCallback, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'motion/react';
-import { CheckCircle, Copy } from 'lucide-react';
 import { createAnimatedIcon } from '@/components/ui/MotionIcons';
+
+const CheckCircle = createAnimatedIcon('check-circle');
+const Copy = createAnimatedIcon('copy');
 import { DomainData } from '@/types';
 import { ServiceAssignmentsMap } from '@/context/BannerVideoContext';
 import { ServiceDomainKey } from '@/utils/bannerVideoMatcher';

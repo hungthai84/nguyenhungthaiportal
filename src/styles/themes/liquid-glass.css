@@ -717,6 +717,8 @@ html:is([data-card-style="liquid-glass"], [data-card-style="dark-liquid-glass"],
 
 /* Subtle top specular edge on Tier 1 & Tier 2 surfaces */
 html:is([data-card-style="liquid-glass"], [data-card-style="dark-liquid-glass"], [data-theme="liquid-glass"], [data-theme="dark-liquid-glass"], :not([data-card-style])) :is(
+  #app-header,
+  #app-footer,
   .page-main-card,
   [data-main-card="true"]:not(#pdf-page-container),
   #about-intro-card-1,

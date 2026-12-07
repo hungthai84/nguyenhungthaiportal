@@ -335,107 +335,39 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                         id="contact-hero-banner-controls"
                         className="banner-desktop-controls relative z-30 flex flex-col gap-2 pt-2.5 border-t border-white/15 dark:border-white/10 w-full"
                       >
-                        <div className="grid grid-cols-1 gap-1.5 w-full">
-                          <div className="flex items-center gap-1 min-w-0">
-                            <a
-                              href={DIRECT_CONTACT.zaloUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() => SoundEngine.playTap()}
-                              className="banner-control-pill flex-1 min-w-0 min-h-9 inline-flex items-center justify-start gap-2 px-3 py-1.5 rounded-full transition-colors cursor-pointer typo-button font-semibold font-play whitespace-nowrap"
-                              title={isEn ? 'Chat via Zalo / Call' : 'Liên hệ qua Zalo / Hotline'}
-                            >
-                              <WebIcon name="phone" className="w-3.5 h-3.5 shrink-0" />
-                              <span className="truncate tabular-nums">
-                                {DIRECT_CONTACT.phoneDisplay}
-                              </span>
-                            </a>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleCopy(
-                                  'phone',
-                                  DIRECT_CONTACT.phoneRaw,
-                                  isEn ? 'phone number' : 'số điện thoại'
-                                )
-                              }
-                              aria-label={isEn ? 'Copy phone number' : 'Sao chép số điện thoại'}
-                              title={isEn ? 'Copy phone number' : 'Sao chép số điện thoại'}
-                              className="banner-control-pill w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer"
-                            >
-                              <WebIcon
-                                name={copiedField === 'phone' ? 'check' : 'copy'}
-                                className="w-3.5 h-3.5 shrink-0"
-                              />
-                            </button>
-                          </div>
-
-                          <div className="flex items-center gap-1 min-w-0">
-                            <a
-                              href={DIRECT_CONTACT.mailUrl}
-                              onClick={() => SoundEngine.playTap()}
-                              className="banner-control-pill flex-1 min-w-0 min-h-9 inline-flex items-center justify-start gap-2 px-3 py-1.5 rounded-full transition-colors cursor-pointer typo-button font-semibold font-play whitespace-nowrap"
-                              title={isEn ? 'Send email' : 'Gửi email trực tiếp'}
-                            >
-                              <WebIcon name="mail" className="w-3.5 h-3.5 shrink-0" />
-                              <span className="truncate">{DIRECT_CONTACT.email}</span>
-                            </a>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleCopy('email', DIRECT_CONTACT.email, 'Email')
-                              }
-                              aria-label={isEn ? 'Copy email address' : 'Sao chép địa chỉ email'}
-                              title={isEn ? 'Copy email address' : 'Sao chép địa chỉ email'}
-                              className="banner-control-pill w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer"
-                            >
-                              <WebIcon
-                                name={copiedField === 'email' ? 'check' : 'copy'}
-                                className="w-3.5 h-3.5 shrink-0"
-                              />
-                            </button>
-                          </div>
-                        </div>
-
-                        <div className="grid grid-cols-1 gap-1.5 w-full pt-0.5">
+                        <div className="flex items-center gap-1.5 w-full">
                           <button
                             type="button"
                             onClick={() =>
                               handleCopy(
-                                'booking',
-                                GOOGLE_CALENDAR_BOOKING_URL,
-                                isEn ? 'booking link' : 'liên kết đặt lịch'
+                                'phone',
+                                DIRECT_CONTACT.phoneRaw,
+                                isEn ? 'phone number' : 'số điện thoại'
                               )
                             }
-                            className="banner-control-pill w-full min-h-9 inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full transition-colors cursor-pointer typo-button font-semibold font-play whitespace-nowrap"
+                            aria-label={isEn ? 'Copy phone number' : 'Sao chép số điện thoại'}
+                            title={isEn ? 'Copy phone number' : 'Sao chép số điện thoại'}
+                            className="banner-control-pill w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer"
                           >
                             <WebIcon
-                              name={copiedField === 'booking' ? 'check' : 'copy'}
+                              name={copiedField === 'phone' ? 'check' : 'copy'}
                               className="w-3.5 h-3.5 shrink-0"
                             />
-                            <span className="truncate">
-                              {copiedField === 'booking'
-                                ? isEn
-                                  ? 'Link Copied'
-                                  : 'Đã sao chép link'
-                                : isEn
-                                ? 'Copy Booking Link'
-                                : 'Sao chép link đặt lịch'}
-                            </span>
                           </button>
-
-                          <a
-                            href={GOOGLE_CALENDAR_BOOKING_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => SoundEngine.playSelect()}
-                            className="banner-control-pill w-full min-h-9 inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full transition-colors cursor-pointer typo-button font-bold font-play whitespace-nowrap"
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleCopy('email', DIRECT_CONTACT.email, 'Email')
+                            }
+                            aria-label={isEn ? 'Copy email address' : 'Sao chép địa chỉ email'}
+                            title={isEn ? 'Copy email address' : 'Sao chép địa chỉ email'}
+                            className="banner-control-pill w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer"
                           >
-                            <WebIcon name="external-link" className="w-3.5 h-3.5 shrink-0" />
-                            <span className="truncate">
-                              {isEn ? 'Open Full Schedule' : 'Mở trang đặt lịch'}
-                            </span>
-                          </a>
+                            <WebIcon
+                              name={copiedField === 'email' ? 'check' : 'copy'}
+                              className="w-3.5 h-3.5 shrink-0"
+                            />
+                          </button>
                         </div>
                       </div>
                     </div>

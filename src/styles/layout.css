@@ -84,14 +84,12 @@
 }
 
 @media (max-width: 767px) {
-  #website-root {
-    display: flex !important;
-    flex-direction: column !important;
-    grid-template-rows: none !important;
-    justify-content: flex-start !important;
-    align-items: stretch !important;
+  :root {
+    --viewport-pt: 0px;
+    --viewport-pb: 0px;
   }
 
+  /* ẨN HOÀN TOÀN HEADER VÀ FOOTER Ở CHẾ ĐỘ MOBILE */
   #app-header-container,
   #el-p0-div-98,
   #app-header-wrapper,
@@ -107,6 +105,74 @@
     border: 0 !important;
     overflow: hidden !important;
     pointer-events: none !important;
+  }
+
+  /* Khung chứa toàn bộ trang web chiếm trọn 100dvh, flex-col */
+  #website-root {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-rows: none !important;
+    justify-content: stretch !important;
+    align-items: stretch !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Thẻ viewport nội dung chính full 100% chiều cao, lấp đầy phần header và footer bị ẩn */
+  #global-content-viewport,
+  #global-content-viewport:not(:has(#pdf-page-container)) {
+    flex: 1 1 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
+  }
+
+  /* Tab content host và các wrapper trang con full 100% chiều cao */
+  .tab-content-host,
+  #tab-content {
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Thẻ chính (.page-main-card / [data-main-card="true"]) full chiều cao lấp đầy 100% màn hình */
+  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer),
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
+  .main-card:not(#pdf-page-container),
+  [id$="-page-container"]:not(#pdf-page-container),
+  [id$="-cards-track"],
+  .page-cards-track {
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
+  }
+
+  /* Khoảng đệm đầu thẻ chính để nội dung cuộn bên dưới nút nổi Danh mục góc trên bên trái */
+  .page-main-card:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#horoscope-cards-track > *),
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#horoscope-cards-track > *),
+  #about-intro-card-1,
+  #about-intro-card-2 {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 54px) !important;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px) !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
   }
 }
 
@@ -187,7 +253,7 @@ html[data-theme-appearance="dark"] {
 @layer components {
   .floating-glass-surface {
     background: var(--shell-surface-bg, var(--surface-primary-bg, var(--glass-background, rgba(0, 0, 0, 0))));
-    border: var(--shell-surface-border-width, 1.5px) solid var(--shell-surface-border, rgb(61, 33, 11));
+    border: var(--shell-surface-border-width, var(--card-border-width, var(--glass-border-width, 1px))) solid var(--shell-surface-border, var(--surface-primary-border, var(--glass-border, var(--border-color, rgba(255, 255, 255, 0.25)))));
     color: var(--text-primary, rgb(255, 255, 255));
     backdrop-filter: blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%)));
     -webkit-backdrop-filter: blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%)));
@@ -200,7 +266,10 @@ html[data-theme-appearance="dark"] {
   }
 
   .floating-surface--header {
-    border-radius: 0 0 14px 14px;
+    border-top-left-radius: var(--radius-header-tl, 0px);
+    border-top-right-radius: var(--radius-header-tr, 0px);
+    border-bottom-left-radius: var(--radius-header-bl, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
+    border-bottom-right-radius: var(--radius-header-br, var(--radius-header, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))));
   }
 
   .floating-surface--main {
@@ -452,18 +521,18 @@ html[data-theme-appearance="dark"] {
     opacity: 1;
   }
 
-  /* CONTACT BUTTON: Always display title with color matching icon */
+  /* CONTACT BUTTON: Always display title with color matching themed icon */
   [data-btn-style="pill-flat"] .nav-item-slot[data-nav-key="contact"] .nav-pill-title,
   [data-btn-style="pill-flat"] .nav-item-btn[data-nav-key="contact"] .nav-pill-title {
     opacity: 1 !important;
     visibility: visible !important;
-    color: var(--btn-color, #A33BC5) !important;
-    -webkit-text-fill-color: var(--btn-color, #A33BC5) !important;
+    color: currentColor !important;
+    -webkit-text-fill-color: currentColor !important;
   }
 
   [data-btn-style="pill-flat"] .nav-item-btn[data-nav-key="contact"]:is(:hover, .is-active) .nav-pill-title {
-    color: var(--nav-icon-default, #ffffff) !important;
-    -webkit-text-fill-color: var(--nav-icon-default, #ffffff) !important;
+    color: currentColor !important;
+    -webkit-text-fill-color: currentColor !important;
   }
 
   [data-btn-style="pill-flat"] .nav-item-btn.is-active .nav-active-indicator {
@@ -1333,8 +1402,9 @@ html[data-theme-appearance="dark"] {
     margin-right: auto !important;
   }
 
+  #app-header,
   #app-footer,
-  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#education-main-card):not(#horoscope-cards-track > [data-main-card="true"]):not(#about-cards-track > [data-main-card="true"]) {
+  [data-main-card="true"]:not(#pdf-page-container):not(#horoscope-cards-track > [data-main-card="true"]):not(#about-cards-track > [data-main-card="true"]) {
     max-width: var(--home-main-card-w, var(--main-card-target-w, 1200px)) !important;
     width: var(--home-main-card-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px))) !important;
     margin-left: auto !important;
@@ -2192,9 +2262,10 @@ html[data-theme-appearance="dark"] {
     justify-self: center !important;
   }
 
+  #app-header,
   #app-footer,
   #el-p0-div-98 footer,
-  [data-main-card="true"]:not(#pdf-page-container):not(#education-main-card):not(#horoscope-cards-track > *):not(#about-cards-track > *),
+  [data-main-card="true"]:not(#pdf-page-container):not(#horoscope-cards-track > *):not(#about-cards-track > *),
   #home-main-card,
   [id^="home-main-card-"],
   .home-screen-main-card {

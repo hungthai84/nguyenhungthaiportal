@@ -526,9 +526,8 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(
   .card-title-synced,
   .service-title-text,
   .service-title-text > span,
-  .swot-quadrant-title,
   .bento-card-label
-):not([aria-current="page"] *):not([data-active="true"] *):not(button[type="submit"] *):not(.banner-primary-cta *):not(.project-card-btn-primary *):not([data-primary-action="true"] *) {
+):not(.swot-quadrant-title):not(#skills-languages-title):not(.skills-lang-title):not(.u050-h):not(.edu-room-pf-cover *):not([aria-current="page"] *):not([data-active="true"] *):not(button[type="submit"] *):not(.banner-primary-cta *):not(.project-card-btn-primary *):not([data-primary-action="true"] *) {
   color: #1e293b !important;
   -webkit-text-fill-color: #1e293b !important;
   background-image: none !important;
@@ -652,6 +651,7 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(
   #footer-appearance-btn,
   #footer-theme-mode-btn,
   #footer-wallpaper-btn,
+  #footer-pdf-btn,
   #footer-ai-btn,
   .radial-contact-pill,
   .theme-capsule-btn,
@@ -686,6 +686,7 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(
   #footer-appearance-btn,
   #footer-theme-mode-btn,
   #footer-wallpaper-btn,
+  #footer-pdf-btn,
   #footer-ai-btn,
   .radial-contact-pill
 ):not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge, .radial-contact-icon-badge) {
@@ -702,6 +703,7 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(
   #footer-appearance-btn,
   #footer-theme-mode-btn,
   #footer-wallpaper-btn,
+  #footer-pdf-btn,
   #footer-ai-btn,
   .radial-contact-pill
 ):not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg, .nav-pill-title) {
@@ -716,6 +718,7 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(
     #footer-appearance-btn,
     #footer-theme-mode-btn,
     #footer-wallpaper-btn,
+    #footer-pdf-btn,
     #footer-ai-btn,
     .radial-contact-pill,
     .theme-capsule-btn,
@@ -746,6 +749,7 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(
   #footer-appearance-btn,
   #footer-theme-mode-btn,
   #footer-wallpaper-btn,
+  #footer-pdf-btn,
   #footer-ai-btn,
   .radial-contact-pill,
   .theme-capsule-btn,

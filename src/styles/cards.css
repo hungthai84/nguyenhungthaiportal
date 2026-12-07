@@ -1391,6 +1391,7 @@ h3.card-title,
 #footer-appearance-btn:not([data-active="true"]):not([aria-current="page"]),
 #footer-theme-mode-btn:not([data-active="true"]):not([aria-current="page"]),
 #footer-wallpaper-btn:not([data-active="true"]):not([aria-current="page"]),
+#footer-pdf-btn:not([data-active="true"]):not([aria-current="page"]),
 #footer-ai-btn:not([data-active="true"]):not([aria-current="page"]),
 #footer-nav-capsule,
 .radial-contact-pill:not([data-active="true"]):not([aria-current="page"]) {
@@ -1411,6 +1412,7 @@ h3.card-title,
 #footer-lang-btn { --nav-pill-accent: #10B981; }
 #footer-appearance-btn { --nav-pill-accent: #6366F1; }
 #footer-wallpaper-btn { --nav-pill-accent: #F43F5E; }
+#footer-pdf-btn { --nav-pill-accent: #2563EB; }
 #footer-ai-btn { --nav-pill-accent: #0EA5E9; }
 
 #app-header nav button.nav-pill .nav-pill-sub,
@@ -1419,6 +1421,7 @@ h3.card-title,
 #footer-appearance-btn .nav-pill-sub,
 #footer-theme-mode-btn .nav-pill-sub,
 #footer-wallpaper-btn .nav-pill-sub,
+#footer-pdf-btn .nav-pill-sub,
 #footer-ai-btn .nav-pill-sub,
 .radial-contact-pill .radial-contact-sub {
   color: var(--text-secondary, var(--text-muted));
@@ -1430,6 +1433,7 @@ h3.card-title,
 #footer-appearance-btn .nav-pill-divider,
 #footer-theme-mode-btn .nav-pill-divider,
 #footer-wallpaper-btn .nav-pill-divider,
+#footer-pdf-btn .nav-pill-divider,
 #footer-ai-btn .nav-pill-divider,
 .radial-contact-pill .radial-contact-divider {
   background-color: var(--pill-divider, var(--divider-nav-pill, rgba(148, 163, 184, 0.55))) !important;
@@ -5425,7 +5429,7 @@ html:not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"
 /* THEME-AWARE TIER RADII ACROSS ALL THEMES (DEFAULT 14PX, CUSTOM RADIUS)    */
 /* ========================================================================= */
 .u420-unified-surface:not(#pdf-page-container),
-[data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
+[data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer),
 .page-cards-track,
 [id$="-cards-track"] {
   border-radius: var(--unified-surface-radius, var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))) !important;
@@ -5563,13 +5567,14 @@ html[data-card-style] #education-book-view .education-book-paper--right {
   box-sizing: border-box !important;
 }
 
+#app-header,
 #app-footer {
   max-width: var(--unified-shell-max-w, var(--main-card-target-w, 1200px));
   box-sizing: border-box;
 }
 
 .u420-unified-surface:not(#pdf-page-container):not(#app-header):not(#app-footer),
-[data-main-card="true"]:not(#pdf-page-container):not(#education-main-card),
+[data-main-card="true"]:not(#pdf-page-container),
 #main-card-container {
   max-width: var(--unified-shell-max-w, var(--main-card-target-w, 1200px)) !important;
   box-sizing: border-box !important;

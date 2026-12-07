@@ -2638,4 +2638,63 @@ html.dark #education-disc-bookshelf-view[data-glass-shelf="true"] .edu-wood-plan
   }
 }
 
+/* ========================================================================= */
+/* FORMAT THEO GIAO DIỆN: edu-shelf-board (el-p3-section-1 & el-p3-section-2) */
+/* Đồng bộ hoàn hảo với hệ thống biến giao diện chủ động (22 giao diện)     */
+/* ========================================================================= */
+html:not([data-card-style="walnut-wood"]) section#el-p3-section-1 > div.edu-wood-tier-header > div.edu-shelf-board.edu-shelf-board--wood,
+html:not([data-card-style="walnut-wood"]) section#el-p3-section-2 > div.edu-wood-tier-header > div.edu-shelf-board.edu-shelf-board--chalkboard,
+html:not([data-card-style="walnut-wood"]) .edu-shelf-board--wood,
+html:not([data-card-style="walnut-wood"]) .edu-shelf-board--chalkboard {
+  background: var(--surface-primary-bg, var(--bg-card, rgba(255, 255, 255, 0.88))) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--surface-primary-border, var(--border-card, rgba(148, 163, 184, 0.32))) !important;
+  box-shadow: var(--surface-primary-shadow, var(--shadow-card, 0 8px 24px -4px rgba(15, 23, 42, 0.12))) !important;
+  backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(150%) !important;
+  border-radius: var(--radius-subcard, 12px) !important;
+  outline: none !important;
+}
+
+html:not([data-card-style="walnut-wood"]) section#el-p3-section-1 > div.edu-wood-tier-header > div.edu-shelf-board.edu-shelf-board--wood::before,
+html:not([data-card-style="walnut-wood"]) section#el-p3-section-1 > div.edu-wood-tier-header > div.edu-shelf-board.edu-shelf-board--wood::after,
+html:not([data-card-style="walnut-wood"]) .edu-shelf-board--wood::before,
+html:not([data-card-style="walnut-wood"]) .edu-shelf-board--wood::after {
+  display: none !important;
+}
+
+html:not([data-card-style="walnut-wood"]) section#el-p3-section-1 > div.edu-wood-tier-header > div.edu-shelf-board .edu-shelf-board-title,
+html:not([data-card-style="walnut-wood"]) section#el-p3-section-2 > div.edu-wood-tier-header > div.edu-shelf-board .edu-shelf-board-title,
+html:not([data-card-style="walnut-wood"]) .edu-shelf-board-title,
+html:not([data-card-style="walnut-wood"]) .edu-shelf-board--chalkboard .edu-shelf-board-title {
+  color: var(--text-primary) !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+html:not([data-card-style="walnut-wood"]) section#el-p3-section-1 > div.edu-wood-tier-header > div.edu-shelf-board .edu-shelf-board-count,
+html:not([data-card-style="walnut-wood"]) section#el-p3-section-2 > div.edu-wood-tier-header > div.edu-shelf-board .edu-shelf-board-count,
+html:not([data-card-style="walnut-wood"]) .edu-shelf-board-count {
+  background: var(--bg-subcard, rgba(0, 0, 0, 0.06)) !important;
+  color: var(--text-secondary, var(--text-primary)) !important;
+  border: 1px solid var(--border-subcard, rgba(148, 163, 184, 0.22)) !important;
+}
+
+html[data-card-style="liquid-glass"] section#el-p3-section-1 > div.edu-wood-tier-header > div.edu-shelf-board,
+html[data-card-style="liquid-glass"] section#el-p3-section-2 > div.edu-wood-tier-header > div.edu-shelf-board,
+html[data-card-style="liquid-glass"] .edu-shelf-board {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 10px 28px -6px rgba(79, 70, 229, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+html[data-card-style="dark-liquid-glass"] section#el-p3-section-1 > div.edu-wood-tier-header > div.edu-shelf-board,
+html[data-card-style="dark-liquid-glass"] section#el-p3-section-2 > div.edu-wood-tier-header > div.edu-shelf-board,
+html[data-card-style="dark-liquid-glass"] .edu-shelf-board {
+  background: rgba(15, 23, 42, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+
 

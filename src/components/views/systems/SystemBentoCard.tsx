@@ -2,22 +2,22 @@
 
 import React, { useState, useRef, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import {
-  Globe,
-  DollarSign,
-  Users,
-  Briefcase,
-  FileText,
-  Target,
-  Gift,
-  GraduationCap,
-  Headphones,
-  TrendingUp,
-  Cpu,
-  ShoppingCart,
-  X,
-  ExternalLink,
-} from 'lucide-react';
+import { createFaIcon } from '@/components/ui/WebIcon';
+
+const Globe = createFaIcon('globe');
+const DollarSign = createFaIcon('dollar-sign');
+const Users = createFaIcon('users');
+const Briefcase = createFaIcon('briefcase');
+const FileText = createFaIcon('file-text');
+const Target = createFaIcon('target');
+const Gift = createFaIcon('gift');
+const GraduationCap = createFaIcon('graduation-cap');
+const Headphones = createFaIcon('headphones');
+const TrendingUp = createFaIcon('trending-up');
+const Cpu = createFaIcon('cpu');
+const ShoppingCart = createFaIcon('shopping-cart');
+const X = createFaIcon('x');
+const ExternalLink = createFaIcon('external-link');
 import { SystemData } from '@/types';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
 import { SoundEngine } from '@/components/ui/SoundEngine';

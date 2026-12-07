@@ -66,7 +66,6 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
   }, [roadmapCards, activeKey]);
 
   const totalCards = roadmapCards.length;
-  // Sắp xếp cố định từ trái qua phải theo thời gian từ năm thấp (2002) đến năm cao (2026+)
   const useLoopClones = false;
   const clonePad = 0;
 
@@ -79,6 +78,11 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
   const [isDraggingTrack, setIsDraggingTrack] = useState<boolean>(false);
   const [disableTrackTransition, setDisableTrackTransition] = useState<boolean>(false);
 
+  // 360° Effect state per slotKey: { [slotKey]: { spin: number, tiltX: number, tiltY: number, sheenX: number, sheenY: number } }
+  const [cardSpins, setCardSpins] = useState<Record<string, number>>({});
+  const [cardTilts, setCardTilts] = useState<Record<string, { rx: number; ry: number; sx: number; sy: number }>>({});
+  const [isAutoOrbit, setIsAutoOrbit] = useState<boolean>(false);
+
   const containerRef = useRef<HTMLDivElement>(null);
   const wrpRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
@@ -90,6 +94,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
   const wheelCooldownRef = useRef<number>(0);
   const wheelAccumRef = useRef<number>(0);
   const snapTimerRef = useRef<number | null>(null);
+  const autoOrbitTimerRef = useRef<number | null>(null);
 
   const extendedSlides = useMemo<ExtendedRoadmapSlide[]>(() => {
     return roadmapCards.map((item, idx) => ({
@@ -182,117 +187,74 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
     return () => ro.disconnect();
   }, [activeHighlightSlotIdx, syncItemBg]);
 
-  const scheduleLoopSnapIfNeeded = useCallback(
-    (targetTrackIdx: number) => {
-      if (!useLoopClones) return;
-      if (snapTimerRef.current !== null) {
-        window.clearTimeout(snapTimerRef.current);
-        snapTimerRef.current = null;
-      }
-      if (targetTrackIdx < clonePad || targetTrackIdx >= clonePad + totalCards) {
-        const canonicalTrackIdx =
-          targetTrackIdx < clonePad
-            ? targetTrackIdx + totalCards
-            : targetTrackIdx - totalCards;
-        snapTimerRef.current = window.setTimeout(() => {
-          setDisableTrackTransition(true);
-          setVisualTrackIdx(canonicalTrackIdx);
-          window.requestAnimationFrame(() => {
-            window.requestAnimationFrame(() => {
-              setDisableTrackTransition(false);
-            });
-          });
-        }, 430);
-      }
-    },
-    [useLoopClones, clonePad, totalCards]
-  );
-
+  // 360° Auto-orbit loop
   useEffect(() => {
+    if (!isAutoOrbit) {
+      if (autoOrbitTimerRef.current !== null) {
+        window.clearInterval(autoOrbitTimerRef.current);
+        autoOrbitTimerRef.current = null;
+      }
+      return;
+    }
+    autoOrbitTimerRef.current = window.setInterval(() => {
+      setActiveCarouselIdx((prev) => {
+        const next = (prev + 1) % totalCards;
+        setVisualTrackIdx(next);
+        return next;
+      });
+    }, 3200);
     return () => {
-      if (snapTimerRef.current !== null) {
-        window.clearTimeout(snapTimerRef.current);
+      if (autoOrbitTimerRef.current !== null) {
+        window.clearInterval(autoOrbitTimerRef.current);
+        autoOrbitTimerRef.current = null;
       }
     };
-  }, []);
+  }, [isAutoOrbit, totalCards]);
 
   const handlePrevCarousel = useCallback(() => {
     if (totalCards <= 1) return;
     SoundEngine.playTap?.();
     setHoveredSlotIdx(null);
     const currentOrig = Math.min(activeCarouselIdx, totalCards - 1);
-    const nextOrig = currentOrig > 0 ? currentOrig - 1 : 0;
+    const nextOrig = currentOrig > 0 ? currentOrig - 1 : totalCards - 1; // 360 wrap around
     setActiveCarouselIdx(nextOrig);
-
-    if (!useLoopClones) {
-      setVisualTrackIdx(nextOrig);
-      return;
-    }
-
-    const baseTrack =
-      visualTrackIdx < clonePad
-        ? visualTrackIdx + totalCards
-        : visualTrackIdx >= clonePad + totalCards
-          ? visualTrackIdx - totalCards
-          : visualTrackIdx;
-    const nextTrack = Math.max(0, baseTrack - 1);
-    if (baseTrack !== visualTrackIdx) {
-      setDisableTrackTransition(true);
-      setVisualTrackIdx(baseTrack);
-      window.requestAnimationFrame(() => {
-        setDisableTrackTransition(false);
-        setVisualTrackIdx(nextTrack);
-        scheduleLoopSnapIfNeeded(nextTrack);
-      });
-    } else {
-      setVisualTrackIdx(nextTrack);
-      scheduleLoopSnapIfNeeded(nextTrack);
-    }
-  }, [activeCarouselIdx, clonePad, scheduleLoopSnapIfNeeded, totalCards, useLoopClones, visualTrackIdx]);
+    setVisualTrackIdx(nextOrig);
+  }, [activeCarouselIdx, totalCards]);
 
   const handleNextCarousel = useCallback(() => {
     if (totalCards <= 1) return;
     SoundEngine.playTap?.();
     setHoveredSlotIdx(null);
     const currentOrig = Math.min(activeCarouselIdx, totalCards - 1);
-    const nextOrig = currentOrig < totalCards - 1 ? currentOrig + 1 : totalCards - 1;
+    const nextOrig = currentOrig < totalCards - 1 ? currentOrig + 1 : 0; // 360 wrap around
     setActiveCarouselIdx(nextOrig);
-
-    if (!useLoopClones) {
-      setVisualTrackIdx(nextOrig);
-      return;
-    }
-
-    const baseTrack =
-      visualTrackIdx < clonePad
-        ? visualTrackIdx + totalCards
-        : visualTrackIdx >= clonePad + totalCards
-          ? visualTrackIdx - totalCards
-          : visualTrackIdx;
-    const nextTrack = Math.min(extendedSlides.length - 1, baseTrack + 1);
-    if (baseTrack !== visualTrackIdx) {
-      setDisableTrackTransition(true);
-      setVisualTrackIdx(baseTrack);
-      window.requestAnimationFrame(() => {
-        setDisableTrackTransition(false);
-        setVisualTrackIdx(nextTrack);
-        scheduleLoopSnapIfNeeded(nextTrack);
-      });
-    } else {
-      setVisualTrackIdx(nextTrack);
-      scheduleLoopSnapIfNeeded(nextTrack);
-    }
-  }, [activeCarouselIdx, clonePad, extendedSlides.length, scheduleLoopSnapIfNeeded, totalCards, useLoopClones, visualTrackIdx]);
+    setVisualTrackIdx(nextOrig);
+  }, [activeCarouselIdx, totalCards]);
 
   const handleSelectBullet = useCallback(
     (origIdx: number) => {
       SoundEngine.playTap?.();
       setHoveredSlotIdx(null);
       setActiveCarouselIdx(origIdx);
-      setVisualTrackIdx(useLoopClones ? origIdx + clonePad : origIdx);
+      setVisualTrackIdx(origIdx);
     },
-    [clonePad, useLoopClones]
+    []
   );
+
+  const triggerCardSpin360 = useCallback((slotKey: string) => {
+    SoundEngine.playTap?.();
+    setCardSpins((prev) => ({
+      ...prev,
+      [slotKey]: (prev[slotKey] || 0) + 360,
+    }));
+  }, []);
+
+  const triggerActiveSpin360 = useCallback(() => {
+    const activeSlide = extendedSlides[visualTrackIdx];
+    if (activeSlide) {
+      triggerCardSpin360(activeSlide.slotKey);
+    }
+  }, [extendedSlides, visualTrackIdx, triggerCardSpin360]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -361,7 +323,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
   const handleSliderPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 || totalCards <= 1) return;
     const target = e.target as HTMLElement | null;
-    if (target?.closest('.news-slider-arrow, .news-slider-bullet')) return;
+    if (target?.closest('.news-slider-arrow, .news-slider-bullet, .exp-360-action-btn, button')) return;
     dragStartXRef.current = e.clientX;
     dragDeltaXRef.current = 0;
     didDragRef.current = false;
@@ -406,9 +368,9 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
 
   return (
     <div className="exp-slider-view-root w-full h-full min-h-0 flex-1 flex flex-col justify-start gap-0 overflow-hidden relative">
-      {/* Header: Title & Subtitle Row */}
-      <div className="w-full flex flex-col gap-1 px-[14px] sm:px-[24px] pt-[8px] pb-0 z-20 shrink-0">
-        <header className="w-full min-w-0 flex flex-col gap-1">
+      {/* Header: Title & Subtitle Row + 360° Interactive Action Controls */}
+      <div className="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-[14px] sm:px-[24px] pt-[8px] pb-0 z-20 shrink-0">
+        <header className="w-full min-w-0 flex flex-col gap-1 flex-1">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <Briefcase
               className="w-5 h-5 sm:w-[22px] sm:h-[22px] shrink-0"
@@ -420,7 +382,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                     ? '#E5B87E'
                     : isBrownLeather
                       ? '#FDE68A'
-                      : '#EC4899',
+                      : 'var(--color-primary, #EC4899)',
               }}
             />
             <h1
@@ -434,7 +396,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                       ? '#FDE68A'
                       : isDarkSurface
                         ? '#F8FAFC'
-                        : '#0F2557',
+                        : 'var(--text-heading, #0F2557)',
               }}
             >
               Thời gian công tác
@@ -460,16 +422,59 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                     ? 'rgba(255, 245, 232, 0.88)'
                     : isDarkSurface
                       ? 'rgba(226, 232, 240, 0.85)'
-                      : '#1E3A8A',
+                      : 'var(--text-secondary, #1E3A8A)',
               }}
             >
               Hành trình hơn 22 năm kinh nghiệm trong lĩnh vực CSKH &amp; Dịch vụ khách hàng
             </p>
           </div>
         </header>
+
+        {/* 360° Experience View Header Controls */}
+        <div className="flex items-center gap-2 shrink-0 self-start sm:self-center">
+          <button
+            type="button"
+            onClick={triggerActiveSpin360}
+            className="exp-360-action-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer shadow-sm hover:scale-105 active:scale-95"
+            style={{
+              background: 'var(--surface-secondary-bg, var(--bg-card, rgba(255,255,255,0.85)))',
+              border: '1.5px solid var(--border-strong, var(--border-card, rgba(14,165,233,0.35)))',
+              color: 'var(--text-primary, #0F172A)',
+            }}
+            title="Xoay tròn 360° thẻ hiện tại"
+          >
+            <WebIcon name="rotate-cw" className="w-3.5 h-3.5 text-[#0EA5E9] animate-spin-slow" />
+            <span>Xoay thẻ 360°</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              SoundEngine.playTap?.();
+              setIsAutoOrbit((prev) => !prev);
+            }}
+            className={cn(
+              'exp-360-action-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer shadow-sm hover:scale-105 active:scale-95',
+              isAutoOrbit ? 'bg-gradient-to-r from-[#0EA5E9] to-[#2563EB] text-white border-transparent shadow-md' : ''
+            )}
+            style={
+              isAutoOrbit
+                ? undefined
+                : {
+                    background: 'var(--surface-secondary-bg, var(--bg-card, rgba(255,255,255,0.85)))',
+                    border: '1.5px solid var(--border-strong, var(--border-card, rgba(14,165,233,0.35)))',
+                    color: 'var(--text-primary, #0F172A)',
+                  }
+            }
+            title={isAutoOrbit ? 'Tắt chế độ quay tự động' : 'Bật chế độ quay vòng 360° tự động'}
+          >
+            <WebIcon name={isAutoOrbit ? 'pause' : 'play'} className="w-3.5 h-3.5" />
+            <span>{isAutoOrbit ? 'Dừng quay' : 'Quay 360°'}</span>
+          </button>
+        </div>
       </div>
 
-      {/* News-Slider CodePen Architecture + Theme Integration */}
+      {/* News-Slider CodePen Architecture + 3D Curved Perspective Stage */}
       <div
         id="experience-slider-wrapper"
         className="news-slider-wrapper-container projects-themed-slider relative w-full h-full max-h-full flex-1 min-h-0 flex flex-col justify-start overflow-hidden"
@@ -496,11 +501,11 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
 
         <div ref={containerRef} className="news-slider-container">
           <div
-            className={cn('news-slider-stage', isDraggingTrack && 'is-dragging')}
+            className={cn('news-slider-stage exp-360-stage', isDraggingTrack && 'is-dragging')}
             onPointerDown={handleSliderPointerDown}
             onDragStart={(e) => e.preventDefault()}
           >
-            <div ref={bgRef} className="news-item-bg projects-themed-item-bg" aria-hidden="true" />
+            <div ref={bgRef} className="news-item-bg projects-themed-item-bg exp-360-hidden-bg" aria-hidden="true" />
 
             <div
               ref={wrpRef}
@@ -511,7 +516,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                     ? 'none'
                     : 'transform 0.43s cubic-bezier(0.22, 1, 0.36, 1)',
               }}
-              className="news-slider-wrp"
+              className="news-slider-wrp exp-360-track"
             >
               {extendedSlides.map((slideItem, slotIdx) => {
                 const { item, origIdx, slotKey } = slideItem;
@@ -529,11 +534,16 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                     ? item.logos
                     : [{ src: item.logo, alt: item.shortName }];
                 const logoSizeClass = 'w-9 h-9 sm:w-10 sm:h-10';
-                const railGradient = isWalnutWood
-                  ? 'linear-gradient(90deg, rgba(245, 196, 120, 0.45), rgba(245, 196, 120, 0.9), rgba(238, 42, 123, 0.7))'
-                  : isDarkLeather || isBrownLeather
-                    ? 'linear-gradient(90deg, rgba(229, 184, 126, 0.45), rgba(229, 184, 126, 0.9), rgba(238, 42, 123, 0.7))'
-                    : 'linear-gradient(90deg, rgba(56, 189, 248, 0.65) 0%, rgba(59, 130, 246, 0.85) 35%, rgba(236, 72, 153, 0.8) 70%, rgba(99, 102, 241, 0.75) 100%)';
+
+                // 3D Curved Perspective calculations relative to visualTrackIdx
+                const offset = slotIdx - visualTrackIdx;
+                const baseRotateY = Math.max(-42, Math.min(42, -offset * 18));
+                const baseTranslateZ = offset === 0 ? 32 : Math.max(-120, -Math.abs(offset) * 48);
+                const baseScale = offset === 0 ? 1.02 : Math.max(0.85, 1 - Math.abs(offset) * 0.06);
+
+                const spinDeg = cardSpins[slotKey] || 0;
+                const tiltState = cardTilts[slotKey] || { rx: 0, ry: 0, sx: 50, sy: 50 };
+                const isTilting = tiltState.rx !== 0 || tiltState.ry !== 0;
 
                 return (
                   <div
@@ -552,16 +562,15 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                       }
                     }}
                     className={cn(
-                      'news-slider-slide',
+                      'news-slider-slide exp-360-slide',
                       isActiveCenter && 'active-slide swiper-slide-active',
                       isPrevSlide && 'swiper-slide-prev',
                       isNextSlide && 'swiper-slide-next',
                       isPeekSlide && 'swiper-slide-peek'
                     )}
                   >
-                    {/* Merged Timeline Node Cap: Continuous Dashed Rail + Logo Halo + Year & Year Pill + Pointer directly attached to Milestone Card */}
+                    {/* Merged Timeline Node Cap: Continuous Dashed Rail + Logo Halo + Year & Year Pill */}
                     <div className="exp-merged-timeline-cap relative w-full flex flex-col items-center shrink-0 pt-2 pb-0.5 select-none">
-                      {/* Continuous horizontal dashed timeline rail connecting adjacent slides */}
                       {extendedSlides.length > 1 && (
                         <span
                           aria-hidden="true"
@@ -635,9 +644,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                               />
                             </>
                           )}
-                          <span
-                            className="relative z-10 w-full h-full rounded-full p-0 flex items-center justify-center overflow-hidden bg-transparent border-0 ring-0 shadow-none transition-transform duration-200"
-                          >
+                          <span className="relative z-10 w-full h-full rounded-full p-0 flex items-center justify-center overflow-hidden bg-transparent border-0 ring-0 shadow-none transition-transform duration-200">
                             <BlurUpImage
                               src={item.logo}
                               fallbackSrc={resolveCompanyLogo(item.shortName)}
@@ -680,9 +687,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                             />
                             <span>{item.period || shortYear}</span>
                             {isActiveCenter && (
-                              <span className="typo-badge font-semibold opacity-95">
-                                · Đang xem
-                              </span>
+                              <span className="typo-badge font-semibold opacity-95">· Đang xem</span>
                             )}
                           </span>
                           <span
@@ -696,164 +701,271 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
                       </button>
                     </div>
 
+                    {/* 3D Curved Perspective Shell & Interactive 360° Rotor Card */}
                     <div
                       ref={(el) => {
                         slotItemRefs.current[slotIdx] = el;
                       }}
                       id={isActiveCenter ? `milestone-card-${item.key}` : undefined}
                       data-milestone-key={item.key}
-                      role="button"
-                      tabIndex={0}
-                      onClick={() => {
-                        if (didDragRef.current) return;
-                        SoundEngine.playTap?.();
-                        setActiveCarouselIdx(origIdx);
-                        setVisualTrackIdx(slotIdx);
-                        onSelectMilestone(item.key, origIdx);
+                      className="exp-360-card-shell relative flex-1 min-h-0 flex flex-col justify-between overflow-visible"
+                      onPointerMove={(e) => {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        const rx = -((y / rect.height) * 16 - 8);
+                        const ry = (x / rect.width) * 16 - 8;
+                        const sx = (x / rect.width) * 100;
+                        const sy = (y / rect.height) * 100;
+                        setCardTilts((prev) => ({
+                          ...prev,
+                          [slotKey]: { rx, ry, sx, sy },
+                        }));
                       }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          SoundEngine.playTap?.();
-                          setActiveCarouselIdx(origIdx);
-                          setVisualTrackIdx(slotIdx);
-                          onSelectMilestone(item.key, origIdx);
-                        }
+                      onPointerLeave={() => {
+                        setCardTilts((prev) => ({
+                          ...prev,
+                          [slotKey]: { rx: 0, ry: 0, sx: 50, sy: 50 },
+                        }));
                       }}
-                      className={cn(
-                        'news-card-item relative flex-1 min-h-0 flex flex-col justify-between gap-2 overflow-visible',
-                        isHighlighted && 'active'
-                      )}
-                      style={{ padding: '14px' }}
                     >
-                      {/* Hàng trên cùng: Icon lịch + Năm + Thời gian + gạch gradient; kèm nhóm sub-logo khi công ty có nhiều thương hiệu */}
-                      <div className="exp-card-top-row w-full flex items-start justify-between gap-2.5 shrink-0 pt-0.5">
-                        <div className="news-card-date !mb-0 flex flex-col gap-1 min-w-0 flex-1">
-                          <span className="news-card-date-title !flex flex-row items-center gap-1.5 !mb-0 whitespace-nowrap">
-                            <WebIcon
-                              name="calendar"
-                              className={cn(
-                                'w-4 h-4 shrink-0',
-                                isActiveCenter ? 'text-[#EC4899]' : 'text-[#2563EB] dark:text-sky-400'
-                              )}
-                            />
-                            <span className="leading-none font-bold text-[#2563EB] dark:text-sky-400">
-                              {item.yearBadge}
-                            </span>
-                          </span>
-                          <span className="news-card-date-txt inline-flex items-center gap-1 typo-caption font-semibold opacity-90 truncate">
-                            <WebIcon name="calendar" className="w-3 h-3 shrink-0 opacity-75" />
-                            <span className="truncate">
-                              {item.period && item.tenure
-                                ? `${item.period} · ${item.tenure}`
-                                : item.period || item.tenure || item.yearBadge}
-                            </span>
-                          </span>
-                          <span
+                      <div
+                        className={cn(
+                          'exp-360-card-rotor',
+                          isTilting && 'is-tilting',
+                          spinDeg > 0 && 'is-spinning-360'
+                        )}
+                        style={{
+                          transform: `translateZ(${baseTranslateZ}px) rotateY(${baseRotateY + spinDeg + tiltState.ry}deg) rotateX(${tiltState.rx}deg) scale(${baseScale})`,
+                        }}
+                      >
+                        {/* FRONT FACE */}
+                        <div
+                          role="button"
+                          tabIndex={0}
+                          onClick={() => {
+                            if (didDragRef.current) return;
+                            SoundEngine.playTap?.();
+                            setActiveCarouselIdx(origIdx);
+                            setVisualTrackIdx(slotIdx);
+                            onSelectMilestone(item.key, origIdx);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              SoundEngine.playTap?.();
+                              setActiveCarouselIdx(origIdx);
+                              setVisualTrackIdx(slotIdx);
+                              onSelectMilestone(item.key, origIdx);
+                            }
+                          }}
+                          className={cn(
+                            'exp-360-face exp-360-face-front news-card-item relative w-full h-full flex flex-col justify-between gap-2 overflow-hidden cursor-pointer',
+                            isHighlighted && 'active'
+                          )}
+                          style={{ padding: '14px' }}
+                        >
+                          {/* Specular Sheen Highlight */}
+                          <div
                             aria-hidden="true"
-                            className="h-[2px] w-full max-w-[180px] rounded-full mt-0.5 opacity-80"
+                            className="absolute inset-0 pointer-events-none opacity-25 transition-opacity duration-300"
                             style={{
-                              background:
-                                'linear-gradient(90deg, #38BDF8 0%, #818CF8 45%, #F472B6 80%, #FBBF24 100%)',
+                              background: `radial-gradient(circle 260px at ${tiltState.sx}% ${tiltState.sy}%, rgba(255,255,255,0.38) 0%, transparent 70%)`,
                             }}
                           />
-                        </div>
 
-                        {/* Chỉ hiển thị cụm sub-logo phụ khi mốc có nhiều thương hiệu (logo chính đã gộp ở đỉnh thẻ) */}
-                        {cardLogos.length > 1 && (
-                          <div className="exp-card-logo-group flex items-center justify-end shrink-0 -space-x-2">
-                            {cardLogos.map((lg, lgIdx) => (
-                              <div
-                                key={`${item.key}-logo-${lgIdx}`}
-                                className={cn(
-                                  logoSizeClass,
-                                  'rounded-full bg-transparent border-0 ring-0 p-0 shadow-none overflow-hidden flex items-center justify-center shrink-0'
-                                )}
-                                title={lg.alt}
+                          {/* Hàng trên cùng: Icon lịch + Năm + Thời gian + Nút 360° trực tiếp trên thẻ */}
+                          <div className="exp-card-top-row w-full flex items-start justify-between gap-2.5 shrink-0 pt-0.5 relative z-10">
+                            <div className="news-card-date !mb-0 flex flex-col gap-1 min-w-0 flex-1">
+                              <span className="news-card-date-title !flex flex-row items-center gap-1.5 !mb-0 whitespace-nowrap">
+                                <WebIcon
+                                  name="calendar"
+                                  className={cn(
+                                    'w-4 h-4 shrink-0',
+                                    isActiveCenter ? 'text-[#EC4899]' : 'text-[#2563EB] dark:text-sky-400'
+                                  )}
+                                />
+                                <span className="leading-none font-bold text-[#2563EB] dark:text-sky-400">
+                                  {item.yearBadge}
+                                </span>
+                              </span>
+                              <span className="news-card-date-txt inline-flex items-center gap-1 typo-caption font-semibold opacity-90 truncate">
+                                <WebIcon name="calendar" className="w-3 h-3 shrink-0 opacity-75" />
+                                <span className="truncate">
+                                  {item.period && item.tenure
+                                    ? `${item.period} · ${item.tenure}`
+                                    : item.period || item.tenure || item.yearBadge}
+                                </span>
+                              </span>
+                              <span
+                                aria-hidden="true"
+                                className="h-[2px] w-full max-w-[180px] rounded-full mt-0.5 opacity-80"
+                                style={{
+                                  background:
+                                    'linear-gradient(90deg, #38BDF8 0%, #818CF8 45%, #F472B6 80%, #FBBF24 100%)',
+                                }}
+                              />
+                            </div>
+
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  triggerCardSpin360(slotKey);
+                                }}
+                                className="exp-card-360-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full typo-caption font-bold shadow-sm transition-transform hover:scale-110 active:scale-95 bg-gradient-to-r from-[#0EA5E9] to-[#2563EB] text-white border border-white/30 cursor-pointer"
+                                title="Xoay thẻ 360°"
                               >
+                                <WebIcon name="rotate-cw" className="w-3 h-3 text-amber-200 animate-spin-slow" />
+                                <span>360°</span>
+                              </button>
+
+                              {cardLogos.length > 1 && (
+                                <div className="exp-card-logo-group flex items-center justify-end shrink-0 -space-x-2">
+                                  {cardLogos.map((lg, lgIdx) => (
+                                    <div
+                                      key={`${item.key}-logo-${lgIdx}`}
+                                      className={cn(
+                                        logoSizeClass,
+                                        'rounded-full bg-transparent border-0 ring-0 p-0 shadow-none overflow-hidden flex items-center justify-center shrink-0'
+                                      )}
+                                      title={lg.alt}
+                                    >
+                                      <BlurUpImage
+                                        src={lg.src}
+                                        fallbackSrc={resolveCompanyLogo(lg.alt || item.shortName)}
+                                        alt={lg.alt}
+                                        variant="contain"
+                                        draggable={false}
+                                        className="w-full h-full object-contain rounded-full select-none pointer-events-none"
+                                      />
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* 4 Sub-row đồng bộ */}
+                          <div className="news-card-txt !mb-0 w-full !flex flex-col gap-1 typo-caption leading-snug shrink-0 relative z-10">
+                            <div
+                              className="exp-card-framed-box news-card-title !my-0 w-full rounded-[9px] border-0 px-2.5 py-1.5 flex flex-row items-center gap-2 shrink-0 min-w-0"
+                              title={item.shortName}
+                              style={{ border: 'none', outline: 'none' }}
+                            >
+                              <span className="w-5 h-5 rounded-full overflow-hidden flex items-center justify-center shrink-0 bg-transparent">
                                 <BlurUpImage
-                                  src={lg.src}
-                                  fallbackSrc={resolveCompanyLogo(lg.alt || item.shortName)}
-                                  alt={lg.alt}
+                                  src={item.logo}
+                                  fallbackSrc={resolveCompanyLogo(item.shortName)}
+                                  alt={`Logo ${item.shortName}`}
                                   variant="contain"
                                   draggable={false}
                                   className="w-full h-full object-contain rounded-full select-none pointer-events-none"
                                 />
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
+                              </span>
+                              <h3 className="truncate min-w-0 flex-1 typo-body-sm font-bold leading-snug m-0">
+                                {item.shortName}
+                              </h3>
+                            </div>
 
-                      {/* 4 Sub-row đồng bộ: Công ty, Chức vụ (#EE2A7B), Quản lý, Giới thiệu */}
-                      <div className="news-card-txt !mb-0 w-full !flex flex-col gap-1 typo-caption leading-snug shrink-0">
+                            <div
+                              className="exp-card-framed-box w-full rounded-[9px] border-0 px-2.5 py-1 flex items-center gap-2 min-w-0"
+                              style={{ border: 'none', outline: 'none' }}
+                            >
+                              <WebIcon name="user-check" className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
+                              <span className="min-w-0 truncate typo-caption">
+                                <strong className="font-bold">Chức vụ:</strong>{' '}
+                                <span className="font-bold text-[#EE2A7B]">
+                                  {item.roleTitle || item.roleSummary}
+                                </span>
+                              </span>
+                            </div>
+
+                            <div
+                              className="exp-card-framed-box w-full rounded-[9px] border-0 px-2.5 py-1 flex items-center gap-2 min-w-0"
+                              style={{ border: 'none', outline: 'none' }}
+                            >
+                              <WebIcon name="users" className="w-3.5 h-3.5 shrink-0 text-amber-500" />
+                              <span className="min-w-0 truncate typo-caption">
+                                <strong className="font-bold">Quản lý:</strong>{' '}
+                                <span>{item.headcountLabel}</span>
+                              </span>
+                            </div>
+
+                            <div
+                              className="exp-card-framed-box w-full rounded-[9px] border-0 px-2.5 py-1 flex items-start gap-2 min-w-0"
+                              title={item.description}
+                              style={{ border: 'none', outline: 'none' }}
+                            >
+                              <WebIcon
+                                name="info"
+                                className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#2563EB] dark:text-sky-400"
+                              />
+                              <span className="min-w-0 line-clamp-2 typo-caption">
+                                <strong className="font-bold">Giới thiệu:</strong>{' '}
+                                <span>{item.description}</span>
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Banner đáy thẻ sắc nét */}
+                          <div className="news-card-img !mt-auto flex-1 min-h-[108px] w-full overflow-hidden rounded-[12px] relative bg-slate-900/5 dark:bg-white/5 flex items-center justify-center z-10">
+                            <BlurUpImage
+                              src={item.bannerUrl || item.logo}
+                              fallbackSrc={item.logo || resolveCompanyLogo(item.shortName)}
+                              alt={`Banner công việc ${item.shortName}`}
+                              variant="cover"
+                              draggable={false}
+                              className="w-full h-full object-cover object-center select-none pointer-events-none"
+                            />
+                          </div>
+                        </div>
+
+                        {/* BACK FACE (3D Collector Reverse Side) */}
                         <div
-                          className="exp-card-framed-box news-card-title !my-0 w-full rounded-[9px] border-0 px-2.5 py-1.5 flex flex-row items-center gap-2 shrink-0 min-w-0"
-                          title={item.shortName}
-                          style={{ border: 'none', outline: 'none' }}
+                          role="button"
+                          tabIndex={0}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            triggerCardSpin360(slotKey);
+                          }}
+                          className="exp-360-face exp-360-face-back relative w-full h-full p-4 flex flex-col items-center justify-center gap-3 text-center cursor-pointer select-none"
                         >
-                          <span className="w-5 h-5 rounded-full overflow-hidden flex items-center justify-center shrink-0 bg-transparent">
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-0 rounded-[14px] opacity-15 pointer-events-none"
+                            style={{
+                              background:
+                                'radial-gradient(circle at 50% 30%, #38BDF8 0%, #8B5CF6 60%, transparent 100%)',
+                            }}
+                          />
+                          <div className="relative z-10 w-16 h-16 rounded-full p-2 bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg">
                             <BlurUpImage
                               src={item.logo}
                               fallbackSrc={resolveCompanyLogo(item.shortName)}
-                              alt={`Logo ${item.shortName}`}
+                              alt={item.shortName}
                               variant="contain"
                               draggable={false}
                               className="w-full h-full object-contain rounded-full select-none pointer-events-none"
                             />
-                          </span>
-                          <h3 className="truncate min-w-0 flex-1 typo-body-sm font-bold leading-snug m-0">
-                            {item.shortName}
-                          </h3>
-                        </div>
-
-                        <div
-                          className="exp-card-framed-box w-full rounded-[9px] border-0 px-2.5 py-1 flex items-center gap-2 min-w-0"
-                          style={{ border: 'none', outline: 'none' }}
-                        >
-                          <WebIcon name="user-check" className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
-                          <span className="min-w-0 truncate typo-caption">
-                            <strong className="font-bold">Chức vụ:</strong>{' '}
-                            <span className="font-bold text-[#EE2A7B]">
-                              {item.roleTitle || item.roleSummary}
+                          </div>
+                          <div className="relative z-10 flex flex-col gap-1">
+                            <span className="px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-xs font-bold text-sky-300">
+                              {item.yearBadge} · {item.period}
                             </span>
-                          </span>
+                            <h4 className="typo-h3 font-bold text-white tracking-wide m-0">
+                              {item.shortName}
+                            </h4>
+                            <p className="typo-caption text-slate-300 font-medium max-w-[280px] line-clamp-2">
+                              {item.roleTitle || item.roleSummary} ({item.headcountLabel})
+                            </p>
+                          </div>
+                          <div className="relative z-10 mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition-colors text-xs font-bold text-amber-300 border border-white/20">
+                            <WebIcon name="rotate-cw" className="w-3.5 h-3.5 animate-spin-slow" />
+                            <span>Nhấn để lật mặt trước</span>
+                          </div>
                         </div>
-
-                        <div
-                          className="exp-card-framed-box w-full rounded-[9px] border-0 px-2.5 py-1 flex items-center gap-2 min-w-0"
-                          style={{ border: 'none', outline: 'none' }}
-                        >
-                          <WebIcon name="users" className="w-3.5 h-3.5 shrink-0 text-amber-500" />
-                          <span className="min-w-0 truncate typo-caption">
-                            <strong className="font-bold">Quản lý:</strong>{' '}
-                            <span>{item.headcountLabel}</span>
-                          </span>
-                        </div>
-
-                        <div
-                          className="exp-card-framed-box w-full rounded-[9px] border-0 px-2.5 py-1 flex items-start gap-2 min-w-0"
-                          title={item.description}
-                          style={{ border: 'none', outline: 'none' }}
-                        >
-                          <WebIcon name="info" className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#2563EB] dark:text-sky-400" />
-                          <span className="min-w-0 line-clamp-2 typo-caption">
-                            <strong className="font-bold">Giới thiệu:</strong>{' '}
-                            <span>{item.description}</span>
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Banner đáy thẻ sắc nét bo góc 12px */}
-                      <div className="news-card-img !mt-auto flex-1 min-h-[108px] w-full overflow-hidden rounded-[12px] relative bg-slate-900/5 dark:bg-white/5 flex items-center justify-center">
-                        <BlurUpImage
-                          src={item.bannerUrl || item.logo}
-                          fallbackSrc={item.logo || resolveCompanyLogo(item.shortName)}
-                          alt={`Banner công việc ${item.shortName}`}
-                          variant="cover"
-                          draggable={false}
-                          className="w-full h-full object-cover object-center select-none pointer-events-none"
-                        />
                       </div>
                     </div>
                   </div>
@@ -865,7 +977,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
             <button
               type="button"
               onClick={handlePrevCarousel}
-              disabled={totalCards <= 1 || activeCarouselIdx <= 0}
+              disabled={totalCards <= 1}
               className="news-slider-arrow news-slider-prev absolute no-theme-btn"
               aria-label="Cột mốc trước"
             >
@@ -879,7 +991,7 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
             <button
               type="button"
               onClick={handleNextCarousel}
-              disabled={totalCards <= 1 || activeCarouselIdx >= totalCards - 1}
+              disabled={totalCards <= 1}
               className="news-slider-arrow news-slider-next absolute no-theme-btn"
               aria-label="Cột mốc tiếp theo"
             >
@@ -892,8 +1004,6 @@ export const ExperienceSliderView: React.FC<ExperienceSliderViewProps> = ({
           </div>
         </div>
       </div>
-
-
     </div>
   );
 };

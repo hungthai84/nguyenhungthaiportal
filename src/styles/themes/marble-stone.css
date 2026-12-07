@@ -234,42 +234,391 @@ html[data-theme="marble-stone-dark"],
   --surface-tertiary-blur: 0px;
 }
 
-/* Enforce Marble Stone Surface Geometry (Zero Glass Blur) */
-html[data-card-style="marble-stone-light"],
-html[data-card-style="marble-stone-dark"] {
-  & :is(
-    #app-header,
-    #app-footer,
-    [data-shell-surface="header"],
-    [data-shell-surface="main"]:not(#pdf-page-container),
-    [data-shell-surface="footer"],
-    .page-main-card:not(#pdf-page-container),
-    [data-main-card="true"]:not(#pdf-page-container)
-  ) {
-    background: var(--shell-surface-bg) !important;
-    border: 1px solid var(--shell-surface-border) !important;
-    box-shadow: var(--shell-surface-shadow) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-
-  & :is(
-    [data-section-card="true"],
-    .bento-card:not(.page-main-card):not([data-main-card="true"]),
-    .glass-card:not(.page-main-card):not([data-main-card="true"])
-  ) {
-    background: var(--surface-secondary-bg) !important;
-    border: 1px solid var(--surface-secondary-border) !important;
-    box-shadow: var(--surface-secondary-shadow) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-
-  & :is([data-subcard="true"], .exp-detail-subcard) {
-    background: var(--surface-tertiary-bg) !important;
-    border: 1px solid var(--surface-tertiary-border) !important;
-    box-shadow: var(--surface-tertiary-shadow) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
+/* ========================================================================= */
+/* MARBLE STONE FULL OBJECT PARITY (LIGHT & DARK, ZERO GLASS BLUR)           */
+/* ========================================================================= */
+html[data-card-style="marble-stone-light"] :is(
+  #app-header,
+  #app-footer,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  #home-main-card-1,
+  [id^="home-main-card-"],
+  #letter-main-card,
+  #about-main-card,
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #experience-main-card,
+  #education-main-card,
+  #skills-main-card,
+  #service-main-card,
+  #services-main-card,
+  #systems-main-card,
+  #projects-main-card,
+  #interview-main-card,
+  #horoscope-card-1,
+  #contact-main-card,
+  #ai-assistant-main-card,
+  #wallpaper-main-card,
+  #interface-main-card,
+  #memories-main-card
+):not(#pdf-page-container) {
+  background: var(--shell-surface-bg) !important;
+  border: 1.5px solid #DDD6CA !important;
+  color: #1F2328 !important;
+  box-shadow: var(--shell-surface-shadow) !important;
+  outline: 1px solid rgba(154, 107, 47, 0.22);
+  outline-offset: -5px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
+
+html[data-card-style="marble-stone-dark"] :is(
+  #app-header,
+  #app-footer,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  #home-main-card-1,
+  [id^="home-main-card-"],
+  #letter-main-card,
+  #about-main-card,
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #experience-main-card,
+  #education-main-card,
+  #skills-main-card,
+  #service-main-card,
+  #services-main-card,
+  #systems-main-card,
+  #projects-main-card,
+  #interview-main-card,
+  #horoscope-card-1,
+  #contact-main-card,
+  #ai-assistant-main-card,
+  #wallpaper-main-card,
+  #interface-main-card,
+  #memories-main-card
+):not(#pdf-page-container) {
+  background: var(--shell-surface-bg) !important;
+  border: 1.5px solid rgba(214, 174, 102, 0.30) !important;
+  color: #F3F4F6 !important;
+  box-shadow: var(--shell-surface-shadow) !important;
+  outline: 1px solid rgba(214, 174, 102, 0.20);
+  outline-offset: -5px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="marble-stone-light"] :is(
+  .home-hero-card,
+  #home-intro-card,
+  #home-stats-card,
+  #home-capabilities-card,
+  #home-achievements-card,
+  [data-section-card="true"],
+  [data-element-type="card"],
+  .bento-card,
+  .glass-card,
+  .theme-preset-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .project-detail-section-card,
+  .education-course-card,
+  .exp-bento-surface-card,
+  .swot-quadrant-card,
+  .banner-card,
+  .hero-banner,
+  #horoscope-page-shell .horoscope-bento-studio-card
+):not(#app-header):not(#app-footer):not(.page-main-card):not([data-main-card="true"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(#pdf-page-container):not(#pdf-page-container *):not([data-bento-styled="true"]):not(#interview-main-content) {
+  background: var(--surface-secondary-bg) !important;
+  border: 1.5px solid #DDD6CA !important;
+  box-shadow: var(--surface-secondary-shadow) !important;
+  color: #1F2328 !important;
+  outline: 1px solid rgba(154, 107, 47, 0.16);
+  outline-offset: -5px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="marble-stone-dark"] :is(
+  .home-hero-card,
+  #home-intro-card,
+  #home-stats-card,
+  #home-capabilities-card,
+  #home-achievements-card,
+  [data-section-card="true"],
+  [data-element-type="card"],
+  .bento-card,
+  .glass-card,
+  .theme-preset-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .project-detail-section-card,
+  .education-course-card,
+  .exp-bento-surface-card,
+  .swot-quadrant-card,
+  .banner-card,
+  .hero-banner,
+  #horoscope-page-shell .horoscope-bento-studio-card
+):not(#app-header):not(#app-footer):not(.page-main-card):not([data-main-card="true"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(#pdf-page-container):not(#pdf-page-container *):not([data-bento-styled="true"]):not(#interview-main-content) {
+  background: var(--surface-secondary-bg) !important;
+  border: 1.5px solid rgba(214, 174, 102, 0.27) !important;
+  box-shadow: var(--surface-secondary-shadow) !important;
+  color: #F3F4F6 !important;
+  outline: 1px solid rgba(214, 174, 102, 0.16);
+  outline-offset: -5px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="marble-stone-light"] :is(
+  [data-subcard="true"],
+  .sub-card,
+  .subcard,
+  .nested-card,
+  .about-stack-card,
+  .skill-swot-subcard,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .education-subcard,
+  .project-detail-subcard,
+  .letter-subcard,
+  .letter-header-subcard,
+  .letter-footer-subcard,
+  .service-bento-subtile,
+  #experience-job-detail-card
+):not(#pdf-page-container):not(#pdf-page-container *):not(.interview-answer-flat-section) {
+  background: var(--surface-tertiary-bg) !important;
+  border: 1px solid #E5DED3 !important;
+  box-shadow: var(--surface-tertiary-shadow) !important;
+  color: #1F2328 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="marble-stone-dark"] :is(
+  [data-subcard="true"],
+  .sub-card,
+  .subcard,
+  .nested-card,
+  .about-stack-card,
+  .skill-swot-subcard,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .education-subcard,
+  .project-detail-subcard,
+  .letter-subcard,
+  .letter-header-subcard,
+  .letter-footer-subcard,
+  .service-bento-subtile,
+  #experience-job-detail-card
+):not(#pdf-page-container):not(#pdf-page-container *):not(.interview-answer-flat-section) {
+  background: var(--surface-tertiary-bg) !important;
+  border: 1px solid rgba(214, 174, 102, 0.22) !important;
+  box-shadow: var(--surface-tertiary-shadow) !important;
+  color: #F3F4F6 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Horoscope card dark-ink contrast on Carrara Light Marble */
+html[data-card-style="marble-stone-light"] #horoscope-page-shell .horoscope-bento-studio-card :is(
+  h1, h2, h3, h4, h5, h6, strong, p, li, span, div,
+  .text-white, .text-white\/90, .text-white\/85, .text-white\/80, .text-white\/75, .text-white\/70,
+  .text-slate-100, .text-slate-200, .text-slate-300
+):not(button[aria-pressed="true"]):not(button[aria-pressed="true"] *) {
+  color: #1F2328 !important;
+}
+
+/* Banner scrims */
+html[data-card-style="marble-stone-light"] :is(.hero-banner, .banner-card, [id$="-hero-banner"]) .project-detail-banner-scrim {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(246, 244, 239, 0.58) 100%) !important;
+  opacity: 1 !important;
+}
+
+html[data-card-style="marble-stone-dark"] :is(.hero-banner, .banner-card, [id$="-hero-banner"]) .project-detail-banner-scrim {
+  background: linear-gradient(180deg, rgba(27, 30, 36, 0.80) 0%, rgba(17, 19, 23, 0.68) 100%) !important;
+  opacity: 1 !important;
+}
+
+/* Navigation Pills, Footer Deck Buttons (incl. #footer-pdf-btn) & Capsule */
+html[data-card-style="marble-stone-light"] :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill,
+  #header-pin-bars-btn,
+  button.nav-pill,
+  #footer-nav-capsule,
+  #el-p0-div-16,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #footer-theme-mode-btn,
+  #weather-widget-card,
+  .radial-contact-pill,
+  .banner-control-pill,
+  .nav-arrow-btn,
+  .theme-prev-next-btn,
+  .theme-back-to-top-btn,
+  .project-card-btn-secondary
+):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]) {
+  background: linear-gradient(145deg, #FFFFFF 0%, #EFECE5 100%) !important;
+  border: 1.5px solid #DDD6CA !important;
+  color: #1F2328 !important;
+  box-shadow: var(--surface-tertiary-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="marble-stone-dark"] :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill,
+  #header-pin-bars-btn,
+  button.nav-pill,
+  #footer-nav-capsule,
+  #el-p0-div-16,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #footer-theme-mode-btn,
+  #weather-widget-card,
+  .radial-contact-pill,
+  .banner-control-pill,
+  .nav-arrow-btn,
+  .theme-prev-next-btn,
+  .theme-back-to-top-btn,
+  .project-card-btn-secondary
+):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]) {
+  background: linear-gradient(145deg, #272C36 0%, #191C22 100%) !important;
+  border: 1px solid rgba(214, 174, 102, 0.30) !important;
+  color: #F3F4F6 !important;
+  box-shadow: var(--surface-tertiary-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="marble-stone-light"] :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill,
+  button.nav-pill,
+  .radial-contact-pill,
+  .banner-primary-cta,
+  .project-card-btn-primary,
+  #home-hero-cta-primary
+):is([aria-current="page"], [data-active="true"], .banner-primary-cta, .project-card-btn-primary, #home-hero-cta-primary) {
+  background: var(--bg-button-primary) !important;
+  border-color: #9A6B2F !important;
+  color: #FFFFFF !important;
+}
+
+html[data-card-style="marble-stone-dark"] :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill,
+  button.nav-pill,
+  .radial-contact-pill,
+  .banner-primary-cta,
+  .project-card-btn-primary,
+  #home-hero-cta-primary
+):is([aria-current="page"], [data-active="true"], .banner-primary-cta, .project-card-btn-primary, #home-hero-cta-primary) {
+  background: var(--bg-button-primary) !important;
+  border-color: #F0C987 !important;
+  color: #111317 !important;
+}
+
+/* Home Circle Stage & Chips */
+html[data-card-style="marble-stone-light"] #home-hero-circle-frame {
+  border-color: rgba(154, 107, 47, 0.42) !important;
+  box-shadow: 0 20px 44px -12px rgba(24, 24, 27, 0.22), inset 0 2px 6px rgba(255, 255, 255, 0.96) !important;
+}
+html[data-card-style="marble-stone-dark"] #home-hero-circle-frame {
+  border-color: rgba(214, 174, 102, 0.48) !important;
+  box-shadow: 0 22px 48px -12px rgba(2, 4, 8, 0.88), 0 0 28px -6px rgba(214, 174, 102, 0.24) !important;
+}
+
+html[data-card-style="marble-stone-light"] :is(.project-detail-chip, .education-skill-chip, .project-card-tag, .banner-count-pill) {
+  background: #EFECE5 !important;
+  border: 1px solid #DDD6CA !important;
+  color: #6B4A1E !important;
+}
+html[data-card-style="marble-stone-dark"] :is(.project-detail-chip, .education-skill-chip, .project-card-tag, .banner-count-pill) {
+  background: #272C36 !important;
+  border: 1px solid rgba(214, 174, 102, 0.30) !important;
+  color: #F0C987 !important;
+}
+
+/* Inputs, Selects & Textareas */
+html[data-card-style="marble-stone-light"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select, .theme-input) {
+  background: #FFFFFF !important;
+  border: 1px solid #D4CCB8 !important;
+  color: #1F2328 !important;
+}
+html[data-card-style="marble-stone-dark"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select, .theme-input) {
+  background: #171A20 !important;
+  border: 1px solid rgba(214, 174, 102, 0.30) !important;
+  color: #F3F4F6 !important;
+}
+
+/* Modals, Popups, Drawers & Dropdowns */
+html[data-card-style="marble-stone-light"] :is(
+  [role="dialog"],
+  .theme-modal-card,
+  .theme-popup,
+  .banner-dropdown-menu,
+  .spring-dropdown-menu,
+  [role="listbox"],
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  #ecosystem-diagram-modal
+) {
+  background: linear-gradient(145deg, #FFFFFF 0%, #F1EEE7 100%) !important;
+  border: 1.5px solid #DDD6CA !important;
+  box-shadow: var(--surface-primary-shadow) !important;
+  color: #1F2328 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="marble-stone-dark"] :is(
+  [role="dialog"],
+  .theme-modal-card,
+  .theme-popup,
+  .banner-dropdown-menu,
+  .spring-dropdown-menu,
+  [role="listbox"],
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  #ecosystem-diagram-modal
+) {
+  background: linear-gradient(145deg, #252A34 0%, #171A20 100%) !important;
+  border: 1.5px solid rgba(214, 174, 102, 0.34) !important;
+  box-shadow: var(--surface-primary-shadow) !important;
+  color: #F3F4F6 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+

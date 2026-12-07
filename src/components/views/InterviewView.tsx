@@ -464,7 +464,7 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
       {/* Main Content Row: Video + Answer Detail always on 1 row & equal height at all sizes */}
       <div
         id="interview-main-content"
-        className="w-full max-w-full min-w-0 flex-1 min-h-full h-full grid grid-cols-[minmax(0,7fr)_minmax(0,3fr)] grid-rows-[minmax(0,1fr)] items-stretch gap-[15px] overflow-hidden rounded-[var(--radius-card,14px)] transition-all duration-500 opacity-100 scale-100"
+        className="w-full max-w-full min-w-0 flex-1 min-h-full h-full grid grid-cols-[minmax(0,7fr)_minmax(0,3fr)] grid-rows-[minmax(0,1fr)] items-stretch gap-[15px] overflow-hidden bg-transparent border-0 shadow-none"
       >
         
         {/* 1. VIDEO BANNER SECTION (Equal height & same single row with Chi tiết trả lời at all sizes) */}
@@ -901,19 +901,17 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
             </span>
           </div>
 
-          {/* Nội dung câu hỏi, trả lời & trọng tâm đưa trực tiếp ra ngoài thẻ Chi tiết trả lời */}
+          {/* Nội dung câu hỏi, trả lời & trọng tâm — cùng nền thẻ Chi tiết trả lời, không hiệu ứng */}
           <div
+            id="interview-answers-body"
             data-scrollable="true"
             data-no-wheel-horizontal="true"
-            className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden glass-scrollbar flex flex-col gap-3"
+            className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden glass-scrollbar flex flex-col divide-y divide-[var(--border-subcard,var(--pillar-divider))] bg-transparent border-0 shadow-none"
           >
-            {/* Sub card 1: Thời gian câu hỏi */}
+            {/* Mục 1: Thời gian câu hỏi */}
             <div
               id="interview-time-card"
-              data-element-type="card"
-              data-subcard="true"
-              style={{ borderRadius: '14px' }}
-              className="exp-detail-subcard p-[15px] rounded-[14px] border flex items-center justify-between gap-2 flex-wrap shrink-0"
+              className="interview-answer-flat-section py-2.5 flex items-center justify-between gap-2 flex-wrap shrink-0 bg-transparent border-0 shadow-none"
             >
               <div className="interview-time-heading subcard-header-sync typo-h4 flex items-center gap-2 text-sky-600 dark:text-sky-400">
                 <WebIcon name="clock" className="w-4 h-4 shrink-0" />
@@ -933,13 +931,10 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
               </div>
             </div>
 
-            {/* Sub card 2: Câu hỏi */}
+            {/* Mục 2: Câu hỏi */}
             <div
               id="interview-asker-card"
-              data-element-type="card"
-              data-subcard="true"
-              style={{ borderRadius: '14px' }}
-              className="exp-detail-subcard p-[15px] rounded-[14px] border flex flex-col gap-2 shrink-0"
+              className="interview-answer-flat-section py-3 flex flex-col gap-1.5 shrink-0 bg-transparent border-0 shadow-none"
             >
               <div className="interview-asker-heading subcard-header-sync typo-h4 flex items-center gap-2 flex-wrap text-indigo-600 dark:text-indigo-400">
                 <WebIcon name="circle-help" className="w-4 h-4 shrink-0" />
@@ -955,13 +950,10 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
               </h3>
             </div>
 
-            {/* Sub card 3: Câu trả lời */}
+            {/* Mục 3: Câu trả lời */}
             <div
               id="interview-answerer-card"
-              data-element-type="card"
-              data-subcard="true"
-              style={{ borderRadius: '14px' }}
-              className="exp-detail-subcard p-[15px] rounded-[14px] border flex flex-col gap-2 shrink-0"
+              className="interview-answer-flat-section py-3 flex flex-col gap-1.5 shrink-0 bg-transparent border-0 shadow-none"
             >
               <div className="interview-answerer-heading subcard-header-sync typo-h4 flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
                 <WebIcon name="user-round" className="w-4 h-4 shrink-0" />
@@ -974,13 +966,10 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
               </p>
             </div>
 
-            {/* Takeaway */}
+            {/* Mục 4: Trọng tâm */}
             <div
               id="interview-insights-card"
-              data-element-type="card"
-              data-subcard="true"
-              style={{ borderRadius: '14px' }}
-              className="exp-detail-subcard p-[15px] rounded-[14px] border flex flex-col gap-2 shrink-0"
+              className="interview-answer-flat-section py-3 flex flex-col gap-1.5 shrink-0 bg-transparent border-0 shadow-none"
             >
               <div className="interview-insights-heading subcard-header-sync typo-h4 flex items-center gap-2 text-amber-700 dark:text-amber-400">
                 <WebIcon name="target" className="w-4 h-4 shrink-0" />

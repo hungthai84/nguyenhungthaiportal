@@ -1,0 +1,614 @@
+/* ========================================================================= */
+/* EDUCATION READING ROOM — 3D BOOKSHELF & KOKONUT UI PAGE-FLIP READER       */
+/* Scoped strictly under .edu-room-root so theme shell parity is preserved   */
+/* ========================================================================= */
+
+.edu-room-root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex: 1 1 0%;
+  overflow: hidden;
+  border-radius: inherit;
+  color: var(--text-primary);
+  font-family: 'Play', system-ui, sans-serif;
+}
+
+.edu-room-pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: oklch(35% 0.03 55 / 0.075);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22200%22%3E%3Cg%20transform%3D%22translate%2822%2026%29%20rotate%28-8%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3-10C0-10-.6-8.6-.6-6.4V-2.4C-.6-1.1-1.4-.2-3%200-1.4.2-.6%201.1-.6%202.4V6.4C-.6%208.6%200%2010%203%2010%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2840%2026%29%20rotate%28-8%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-3-10C0-10%20.6-8.6%20.6-6.4V-2.4C.6-1.1%201.4-.2%203%200%201.4.2.6%201.1.6%202.4V6.4C.6%208.6%200%2010-3%2010%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28104%2042%29%20rotate%2810%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-5%22%20r%3D%221.5%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3Cpath%20d%3D%22M.4%203.2C1%204.6.6%206.8-1.4%208.4%22/%3E%3Ccircle%20cx%3D%22.2%22%20cy%3D%223.4%22%20r%3D%221.5%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28168%2022%29%20rotate%286%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-2.5-8-4.5%208M3.5-8%201.5%208M-7-3H7M-8%203H6%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28214%2070%29%20rotate%280%29%20scale%280.8%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0-7V7M-6-3.5%206%203.5M-6%203.5%206-3.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2866%2092%29%20rotate%28-12%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-5-9C-9-4-9%204-5%209M5-9C9-4%209%204%205%209%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28136%20104%29%20rotate%280%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-4.5%22%20r%3D%221.5%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%224.5%22%20r%3D%221.5%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28196%20140%29%20rotate%28-6%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-4-6%204%200-4%206%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2824%20150%29%20rotate%288%29%20scale%280.85%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6-8-6%208%22/%3E%3Ccircle%20cx%3D%22-4.5%22%20cy%3D%22-5.5%22%20r%3D%222.4%22/%3E%3Ccircle%20cx%3D%224.5%22%20cy%3D%225.5%22%20r%3D%222.4%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28104%20168%29%20rotate%284%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-4-9H-7V9H-4M4-9H7V9H4%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28166%20186%29%20rotate%280%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4-9-4%209%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28226%20192%29%20rotate%280%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221.7%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28150%2060%29%20rotate%280%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221.7%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2854%20196%29%20rotate%2814%29%20scale%280.6%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0-7V7M-6-3.5%206%203.5M-6%203.5%206-3.5%22/%3E%3C/g%3E%3C/svg%3E")
+    0 0 / 240px 200px repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22200%22%3E%3Cg%20transform%3D%22translate%2822%2026%29%20rotate%28-8%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3-10C0-10-.6-8.6-.6-6.4V-2.4C-.6-1.1-1.4-.2-3%200-1.4.2-.6%201.1-.6%202.4V6.4C-.6%208.6%200%2010%203%2010%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2840%2026%29%20rotate%28-8%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-3-10C0-10%20.6-8.6%20.6-6.4V-2.4C.6-1.1%201.4-.2%203%200%201.4.2.6%201.1.6%202.4V6.4C.6%208.6%200%2010-3%2010%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28104%2042%29%20rotate%2810%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-5%22%20r%3D%221.5%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3Cpath%20d%3D%22M.4%203.2C1%204.6.6%206.8-1.4%208.4%22/%3E%3Ccircle%20cx%3D%22.2%22%20cy%3D%223.4%22%20r%3D%221.5%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28168%2022%29%20rotate%286%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-2.5-8-4.5%208M3.5-8%201.5%208M-7-3H7M-8%203H6%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28214%2070%29%20rotate%280%29%20scale%280.8%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0-7V7M-6-3.5%206%203.5M-6%203.5%206-3.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2866%2092%29%20rotate%28-12%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-5-9C-9-4-9%204-5%209M5-9C9-4%209%204%205%209%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28136%20104%29%20rotate%280%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-4.5%22%20r%3D%221.5%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%224.5%22%20r%3D%221.5%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28196%20140%29%20rotate%28-6%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-4-6%204%200-4%206%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2824%20150%29%20rotate%288%29%20scale%280.85%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6-8-6%208%22/%3E%3Ccircle%20cx%3D%22-4.5%22%20cy%3D%22-5.5%22%20r%3D%222.4%22/%3E%3Ccircle%20cx%3D%224.5%22%20cy%3D%225.5%22%20r%3D%222.4%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28104%20168%29%20rotate%284%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-4-9H-7V9H-4M4-9H7V9H4%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28166%20186%29%20rotate%280%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4-9-4%209%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28226%20192%29%20rotate%280%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221.7%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28150%2060%29%20rotate%280%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221.7%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2854%20196%29%20rotate%2814%29%20scale%280.6%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0-7V7M-6-3.5%206%203.5M-6%203.5%206-3.5%22/%3E%3C/g%3E%3C/svg%3E")
+    0 0 / 240px 200px repeat;
+}
+
+html.dark .edu-room-pattern::before,
+html[data-theme-appearance="dark"] .edu-room-pattern::before,
+html[data-theme-mode="dark"] .edu-room-pattern::before {
+  background: oklch(94% 0.02 80 / 0.07);
+}
+
+.edu-room-header-anim {
+  animation: edu-room-header-drop 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes edu-room-header-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+/* Explicit row-gap override against global `[data-main-card="true"] .grid { gap: 15px !important; }` */
+.edu-room-shelf {
+  display: grid !important;
+  gap: calc(var(--size, 140px) * 0.36) !important;
+  row-gap: calc(var(--size, 140px) * 0.36) !important;
+  column-gap: 0 !important;
+  width: min(100% - 24px, 1210px);
+  margin-inline: auto;
+  margin-block: auto;
+  padding-top: 8px;
+  padding-bottom: 18px;
+  transition: opacity 300ms ease, filter 300ms ease;
+}
+
+.edu-room-shelf--dimmed {
+  pointer-events: none;
+  opacity: 0.25;
+  filter: blur(3px) saturate(0.6);
+}
+
+.edu-room-shelf-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(10px, calc(var(--size, 140px) * 0.11), 22px);
+  padding: 0 calc(var(--size, 140px) * 0.12) calc(var(--size, 140px) * 0.085);
+}
+
+.edu-room-shelf-row::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(var(--size, 140px) * -0.04);
+  block-size: calc(var(--size, 140px) * 0.2);
+  background: linear-gradient(
+    oklch(82% 0.06 68),
+    oklch(74% 0.07 60) 70%,
+    oklch(63% 0.07 55) 70%
+  );
+  clip-path: polygon(2% 0, 98% 0, 100% 70%, 100% 100%, 0 100%, 0 70%);
+  filter: drop-shadow(0 12px 14px oklch(35% 0.05 55 / 0.22));
+  transform-origin: center bottom;
+  animation: edu-room-shelf-appear 520ms cubic-bezier(0.22, 1, 0.36, 1)
+    calc(100ms + var(--row-idx, 0) * 110ms) backwards;
+}
+
+html.dark .edu-room-shelf-row::before,
+html[data-theme-appearance="dark"] .edu-room-shelf-row::before,
+html[data-theme-mode="dark"] .edu-room-shelf-row::before {
+  background: linear-gradient(
+    oklch(48% 0.06 64),
+    oklch(38% 0.06 58) 70%,
+    oklch(28% 0.05 52) 70%
+  );
+  filter: drop-shadow(0 14px 18px oklch(0% 0 0 / 0.48));
+}
+
+@keyframes edu-room-shelf-appear {
+  from {
+    opacity: 0;
+    transform: scaleX(0.78) translateY(16px);
+  }
+}
+
+.edu-room-is-resized .edu-room-shelf-row::before,
+.edu-room-is-resized .edu-room-book {
+  animation: none !important;
+}
+
+.edu-room-book {
+  --done: 0;
+  --fav: 0;
+  position: relative;
+  z-index: 1;
+  flex: none;
+  inline-size: var(--size, 140px);
+  aspect-ratio: 5 / 7;
+  perspective: 700px;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  transition: opacity 220ms ease, filter 220ms ease;
+  -webkit-tap-highlight-color: transparent;
+  animation: edu-room-book-fly-in 640ms cubic-bezier(0.2, 0.9, 0.3, 1.03)
+    calc(420ms + var(--i, 0) * 60ms) backwards;
+}
+
+@keyframes edu-room-book-fly-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(180px, -110px, 180px) rotateY(-32deg) rotateZ(10deg) scale(1.16);
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(-4px, 2px, 0) rotateY(3deg) rotateZ(-1deg) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(0deg) rotateZ(0deg) scale(1);
+  }
+}
+
+.edu-room-book:hover {
+  --tilt: rotateY(calc((var(--mx, 0.5) - 0.5) * 22deg))
+    rotateX(calc((0.5 - var(--my, 0.5)) * 14deg));
+}
+
+.edu-room-book:is(:hover, :focus-visible) :is(.edu-room-cover, .edu-room-marks, .edu-room-under) {
+  translate: 0 -6%;
+}
+
+.edu-room-book:focus-visible {
+  outline: 2px solid var(--color-primary, #2563eb);
+  outline-offset: 4px;
+}
+
+.edu-room-stage-book {
+  --done: 0;
+  --fav: 0;
+  position: relative;
+  flex: none;
+  inline-size: var(--size, 150px);
+  aspect-ratio: 5 / 7;
+  perspective: 700px;
+  border-radius: 6px;
+}
+
+.edu-room-stage-book:hover {
+  --tilt: rotateY(calc((var(--mx, 0.5) - 0.5) * 22deg))
+    rotateX(calc((0.5 - var(--my, 0.5)) * 14deg));
+}
+
+.edu-room-stage-book:hover :is(.edu-room-cover, .edu-room-marks, .edu-room-under) {
+  translate: 0 -6%;
+}
+
+.edu-room-stage-book:hover .edu-room-cover {
+  box-shadow:
+    inset 0 0 0 1px oklch(0% 0 0 / 0.08),
+    0 26px 30px -14px oklch(30% 0.03 250 / 0.5),
+    0 2px 4px oklch(30% 0.03 250 / 0.2);
+}
+
+.edu-room-cover,
+.edu-room-marks,
+.edu-room-under {
+  transform: var(--tilt, none);
+}
+
+.edu-room-under {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  transition:
+    translate 260ms cubic-bezier(0.3, 1.4, 0.5, 1),
+    transform 140ms ease-out;
+}
+
+.edu-room-slab {
+  position: absolute;
+  inset: 0;
+  border-radius: 0 var(--r, 2.2px) var(--r, 2.2px) 0;
+  background: oklch(97% 0.006 85);
+}
+
+.edu-room-slab.s1 {
+  transform: translate(1px, 1px);
+}
+.edu-room-slab.s2 {
+  background: oklch(90% 0.01 80);
+  transform: translate(2.5px, 2px);
+}
+.edu-room-slab.s3 {
+  transform: translate(4px, 3px);
+}
+.edu-room-slab.s4 {
+  background: color-mix(in oklch, var(--accent, #2563EB) 65%, black 35%);
+  transform: translate(5.5px, 4px);
+}
+
+.edu-room-cover,
+.edu-room-pf-cover {
+  --acc: oklch(95% 0.04 90 / 0.32);
+  background:
+    linear-gradient(
+      90deg,
+      oklch(0% 0 0 / 0.26),
+      oklch(0% 0 0 / 0.06) 5%,
+      oklch(100% 0 0 / 0.16) 6.5%,
+      transparent 9%
+    ),
+    radial-gradient(
+      120% 80% at 30% 0%,
+      oklch(100% 0 0 / 0.18),
+      transparent 60%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E"),
+    color-mix(in oklch, var(--accent, #2563EB) 86%, black 14%) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.edu-room-pf-cover :is(h2, p, span) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.edu-room-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.3em;
+  padding: calc(var(--size, 140px) * 0.095) calc(var(--size, 140px) * 0.075)
+    calc(var(--size, 140px) * 0.08) calc(var(--size, 140px) * 0.125);
+  border-radius: 0 var(--r, 2.2px) var(--r, 2.2px) 0;
+  overflow: hidden;
+  font-size: calc(var(--size, 140px) * 0.1);
+  box-shadow:
+    inset 0 0 0 1px oklch(0% 0 0 / 0.08),
+    0 14px 22px -10px oklch(30% 0.03 250 / 0.45),
+    0 2px 4px oklch(30% 0.03 250 / 0.2);
+  transform-origin: 50% 100%;
+  transition:
+    translate 260ms cubic-bezier(0.3, 1.4, 0.5, 1),
+    transform 140ms ease-out,
+    box-shadow 260ms;
+}
+
+.edu-room-book:is(:hover, :focus-visible) .edu-room-cover {
+  box-shadow:
+    inset 0 0 0 1px oklch(0% 0 0 / 0.08),
+    0 26px 30px -14px oklch(30% 0.03 250 / 0.5),
+    0 2px 4px oklch(30% 0.03 250 / 0.2);
+}
+
+.edu-room-cover .edu-room-art,
+.edu-room-pf-cover .edu-room-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.edu-room-cover-top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.36em;
+  min-width: 0;
+}
+
+.edu-room-cover-year {
+  display: inline-block;
+  align-self: flex-start;
+  font-weight: 700;
+  font-size: 0.64em;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  padding: 0.26em 0.52em;
+  border-radius: 5px;
+  background: oklch(0% 0 0 / 0.28);
+  color: oklch(98% 0.01 90) !important;
+  -webkit-text-fill-color: oklch(98% 0.01 90) !important;
+}
+
+.edu-room-cover-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.28em;
+  min-width: 0;
+}
+
+.edu-room-cover-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15em;
+  height: 1.15em;
+  margin-top: 0.05em;
+  padding: 0.16em;
+  border-radius: 0.24em;
+  background: oklch(100% 0 0 / 0.2);
+  box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.22);
+  color: #ffffff !important;
+}
+
+.edu-room-cover b {
+  position: relative;
+  font-weight: 700;
+  font-size: 0.78em;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 2px oklch(0% 0 0 / 0.24);
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.edu-room-cover small {
+  position: relative;
+  font-weight: 700;
+  font-size: 0.45em;
+  line-height: 1.16;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.92;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 8 Geometric Book Cover Patterns */
+.edu-room-p-sun .edu-room-art {
+  background:
+    radial-gradient(circle at 50% 60%, var(--acc) 0 20%, transparent 20.5%),
+    linear-gradient(transparent 60%, oklch(0% 0 0 / 0.16) 60% 80%, transparent 80%);
+}
+.edu-room-p-stripes .edu-room-art {
+  inset: 38% 0 24%;
+  background: repeating-linear-gradient(-32deg, var(--acc) 0 7%, transparent 7% 16%);
+}
+.edu-room-p-rings .edu-room-art {
+  background: repeating-radial-gradient(circle at 100% 72%, transparent 0 5%, var(--acc) 5% 7%) 0 0 / 100% 100% no-repeat;
+  -webkit-mask: linear-gradient(transparent 30%, #000 38% 76%, transparent 82%);
+  mask: linear-gradient(transparent 30%, #000 38% 76%, transparent 82%);
+}
+.edu-room-p-dots .edu-room-art {
+  inset: 34% 12% 26% 16%;
+  background: radial-gradient(circle, var(--acc) 0 34%, transparent 36%) 0 0 / 20% 16%;
+}
+.edu-room-p-arch .edu-room-art {
+  background: radial-gradient(circle at 50% 78%, var(--acc) 0 26%, transparent 26.5% 33%, oklch(100% 0 0 / 0.2) 33% 35%, transparent 35.5%);
+  -webkit-mask: linear-gradient(transparent 24%, #000 26% 78%, transparent 78%);
+  mask: linear-gradient(transparent 24%, #000 26% 78%, transparent 78%);
+}
+.edu-room-p-split .edu-room-art {
+  inset: 34% 0 24%;
+  background: linear-gradient(118deg, transparent 0 46%, var(--acc) 46% 100%);
+}
+.edu-room-p-waves .edu-room-art {
+  inset: 36% 0 24%;
+  background: repeating-radial-gradient(circle at 50% 230%, transparent 0 7%, var(--acc) 7% 9%);
+  -webkit-mask: linear-gradient(#000 72%, transparent 96%);
+  mask: linear-gradient(#000 72%, transparent 96%);
+}
+.edu-room-p-grid .edu-room-art {
+  inset: 36% 10% 26% 14%;
+  background:
+    linear-gradient(var(--acc) 0 2px, transparent 2px) 0 0 / 100% 20%,
+    linear-gradient(90deg, var(--acc) 0 2px, transparent 2px) 0 0 / 20% 100%;
+}
+
+/* Status badges (done ✓ & fav ★) */
+.edu-room-marks {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  transition:
+    translate 260ms cubic-bezier(0.3, 1.4, 0.5, 1),
+    transform 140ms ease-out;
+}
+
+.edu-room-mark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  font-style: normal;
+  box-shadow: 0 3px 8px oklch(30% 0.03 250 / 0.3);
+  pointer-events: none;
+  scale: var(--n, 0);
+  transition: scale 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.edu-room-mark.done {
+  --n: var(--done);
+  inset: -7px -7px auto auto;
+  background: oklch(55% 0.14 150);
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.edu-room-mark.fav {
+  --n: var(--fav);
+  inset: -7px auto auto -7px;
+  background: oklch(85% 0.15 85);
+  color: oklch(35% 0.08 70) !important;
+  -webkit-text-fill-color: oklch(35% 0.08 70) !important;
+}
+
+/* Reading Progress Vertical Spines */
+.edu-room-spine {
+  --done: 0;
+  inline-size: 8px;
+  block-size: 22px;
+  border-radius: 1.5px;
+  background: color-mix(in oklch, var(--accent, #2563EB) calc(var(--done) * 100%), transparent);
+  box-shadow: inset 0 0 0 1.5px oklch(52% 0.03 60 / calc(0.42 - 0.3 * var(--done)));
+  translate: 0 calc(var(--done) * -3px);
+  transition: translate 0.3s, background-color 0.3s, box-shadow 0.3s;
+}
+
+html.dark .edu-room-spine,
+html[data-theme-appearance="dark"] .edu-room-spine,
+html[data-theme-mode="dark"] .edu-room-spine {
+  box-shadow: inset 0 0 0 1.5px oklch(85% 0.02 80 / calc(0.36 - 0.26 * var(--done)));
+}
+
+.edu-room-spine:nth-child(3n + 2) {
+  block-size: 18px;
+}
+.edu-room-spine:nth-child(4n + 3) {
+  block-size: 25px;
+}
+
+/* Theme-proof warm paper inside InteractivePageFlip & preview modal */
+.edu-room-preview-dialog {
+  background: linear-gradient(
+    135deg,
+    oklch(93% 0.04 75),
+    oklch(97.5% 0.02 82) 38%,
+    oklch(99.5% 0.005 85) 65%
+  ) !important;
+  color: #1c1917 !important;
+}
+
+.edu-room-preview-dialog :is(h2, h3, strong) {
+  color: var(--text-heading, var(--text-primary, #1c1917)) !important;
+  -webkit-text-fill-color: var(--text-heading, var(--text-primary, #1c1917)) !important;
+}
+
+html[data-card-style] #education-reading-room .edu-room-preview-dialog p {
+  color: var(--text-secondary, #44403c);
+}
+
+html.dark #education-reading-room .edu-room-preview-dialog :is(span, button)[class*="text-stone-"] {
+  color: var(--text-primary, #f8fafc);
+}
+
+html.dark #education-reading-room .edu-room-preview-dialog [class*="bg-black/6"] {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+html.dark #education-reading-room .edu-room-preview-dialog button[class*="bg-white"] {
+  background: var(--surface-tertiary-bg, rgba(255, 255, 255, 0.12));
+  border-color: var(--border-subcard, rgba(255, 255, 255, 0.2));
+  color: var(--text-primary, #f8fafc);
+}
+
+html.dark #education-reading-room .edu-room-preview-dialog button[class*="bg-stone-900"] {
+  background: var(--bg-button-primary, var(--color-primary, #4f46e5));
+  color: var(--text-button-primary, #ffffff);
+}
+
+html.dark #education-reading-room .edu-room-preview-dialog [class*="text-emerald-800"] {
+  color: #6ee7b7;
+}
+
+.edu-room-reader-dialog {
+  background: radial-gradient(
+    85% 75% at 50% 42%,
+    oklch(31% 0.03 55),
+    oklch(18% 0.02 50)
+  ) !important;
+  color: #f5f5f4 !important;
+}
+
+.edu-room-paper {
+  background: #fbfaf7 !important;
+  color: #1c1917 !important;
+  -webkit-text-fill-color: initial !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.edu-room-paper:has(.edu-room-pf-cover) {
+  background: transparent !important;
+  box-shadow: none !important;
+  --tw-ring-color: transparent !important;
+}
+
+.edu-room-paper:has(.edu-room-pf-cover) > span[aria-hidden="true"] {
+  display: none !important;
+}
+
+.edu-room-paper--back {
+  background: #f1efe9 !important;
+}
+
+.edu-room-paper :is(h3, strong) {
+  color: #1c1917 !important;
+  -webkit-text-fill-color: #1c1917 !important;
+}
+
+.edu-room-paper--left {
+  border-radius: 10px 0 0 10px !important;
+}
+
+.edu-room-paper--right {
+  border-radius: 0 10px 10px 0 !important;
+}
+
+.edu-room-modules-list {
+  display: grid !important;
+  gap: 8px !important;
+  row-gap: 8px !important;
+}
+
+/* Filter tab buttons adapted cleanly to both light and dark themes */
+.edu-room-tab {
+  border-color: var(--border-subcard, rgba(15, 23, 42, 0.14));
+  background: color-mix(in srgb, var(--surface-secondary-bg, rgba(255, 255, 255, 0.72)) 85%, transparent);
+  color: var(--text-secondary, #57534e);
+}
+
+.edu-room-tab:hover {
+  background: var(--surface-secondary-bg, #ffffff);
+  color: var(--text-primary, #1c1917);
+}
+
+.edu-room-tab--active {
+  border-color: var(--text-primary, #1c1917) !important;
+  background: var(--text-primary, #1c1917) !important;
+  color: var(--bg-main, #ffffff) !important;
+  -webkit-text-fill-color: var(--bg-main, #ffffff) !important;
+}
+
+html.dark .edu-room-tab--active,
+html[data-theme-appearance="dark"] .edu-room-tab--active,
+html[data-theme-mode="dark"] .edu-room-tab--active {
+  border-color: #f5f5f4 !important;
+  background: #f5f5f4 !important;
+  color: #1c1917 !important;
+  -webkit-text-fill-color: #1c1917 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-room-header-anim,
+  .edu-room-shelf-row::before,
+  .edu-room-book {
+    animation: none !important;
+  }
+}

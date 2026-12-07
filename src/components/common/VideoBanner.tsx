@@ -68,26 +68,37 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
     backgroundMode = true,
   }) => {
     const trimmedInput = videoId.trim();
+    const isAnimatedOrStaticImage =
+      /\.(gif|webp|png|jpe?g|avif)(\?|#|$)/i.test(trimmedInput) ||
+      trimmedInput.startsWith('data:image/');
     const isDirectHttpOrLocal =
       trimmedInput.startsWith('http://') ||
       trimmedInput.startsWith('https://') ||
       trimmedInput.startsWith('/');
-    const extractedDriveId = extractGoogleDriveFileId(trimmedInput);
+    const extractedDriveId = isAnimatedOrStaticImage ? '' : extractGoogleDriveFileId(trimmedInput);
     const isDriveHostedUrl =
+      !isAnimatedOrStaticImage &&
       Boolean(extractedDriveId) &&
       (trimmedInput.includes('drive.google.com') ||
         trimmedInput.includes('drive.usercontent.google.com'));
-    const normalizedDirectUrl = isDirectHttpOrLocal
-      ? normalizePlayableMp4Src(trimmedInput)
-      : '';
+    const normalizedDirectUrl = isAnimatedOrStaticImage
+      ? trimmedInput
+      : isDirectHttpOrLocal
+        ? normalizePlayableMp4Src(trimmedInput)
+        : '';
     const hasCustomDirectStream = isDirectHttpOrLocal && !isDriveHostedUrl;
-    const driveFallbackId = extractedDriveId || (!isDirectHttpOrLocal ? trimmedInput : '');
+    const driveFallbackId =
+      extractedDriveId || (!isDirectHttpOrLocal && !isAnimatedOrStaticImage ? trimmedInput : '');
 
     const supportsIO = typeof IntersectionObserver !== 'undefined';
     const containerRef = useRef<HTMLDivElement | null>(null);
     const videoElRef = useRef<HTMLVideoElement | null>(null);
-    const isInViewportRef = useRef<boolean>(!supportsIO || hasCustomDirectStream);
-    const [shouldLoad, setShouldLoad] = useState<boolean>(!supportsIO || hasCustomDirectStream);
+    const isInViewportRef = useRef<boolean>(
+      !supportsIO || hasCustomDirectStream || isAnimatedOrStaticImage
+    );
+    const [shouldLoad, setShouldLoad] = useState<boolean>(
+      !supportsIO || hasCustomDirectStream || isAnimatedOrStaticImage
+    );
     const initialStage: BannerStreamStage = hasCustomDirectStream ? 'custom' : 'proxy';
     const [stage, setStage] = useState<BannerStreamStage>(initialStage);
     const [isReady, setIsReady] = useState<boolean>(false);
@@ -123,11 +134,17 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
     useEffect(() => {
       setStage(hasCustomDirectStream ? 'custom' : 'proxy');
       setIsReady(false);
-      setShouldLoad(hasCustomDirectStream || isInViewportRef.current);
-    }, [videoId, hasCustomDirectStream]);
+      setShouldLoad(isAnimatedOrStaticImage || hasCustomDirectStream || isInViewportRef.current);
+    }, [videoId, hasCustomDirectStream, isAnimatedOrStaticImage]);
 
     // Lazy load khi banner sắp xuất hiện trong viewport + tạm dừng khi cuộn ra ngoài
     useEffect(() => {
+      if (isAnimatedOrStaticImage) {
+        isInViewportRef.current = true;
+        setShouldLoad(true);
+        return;
+      }
+
       const el = containerRef.current;
       if (!el || typeof IntersectionObserver === 'undefined') {
         isInViewportRef.current = true;
@@ -176,11 +193,11 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
       );
       observer.observe(el);
       return () => observer.disconnect();
-    }, [autoplay, lazyRootMargin, stage, tryAutoPlay]);
+    }, [autoplay, isAnimatedOrStaticImage, lazyRootMargin, stage, tryAutoPlay]);
 
     // Pause when tab hides, resume playback on tab return, focus, or user gesture
     useEffect(() => {
-      if (!shouldLoad || !autoplay || stage === 'iframe') return;
+      if (isAnimatedOrStaticImage || !shouldLoad || !autoplay || stage === 'iframe') return;
 
       const handleVisibilityOrResume = () => {
         const video = videoElRef.current;
@@ -210,7 +227,7 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
         window.removeEventListener('pointerdown', handleVisibilityOrResume);
         window.removeEventListener('touchstart', handleVisibilityOrResume);
       };
-    }, [autoplay, shouldLoad, stage, tryAutoPlay, videoId]);
+    }, [autoplay, isAnimatedOrStaticImage, shouldLoad, stage, tryAutoPlay, videoId]);
 
     useEffect(() => {
       return () => {
@@ -257,7 +274,7 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
         ref={containerRef}
         data-video-banner-id={videoId}
         data-video-lazy={shouldLoad ? 'loaded' : 'pending'}
-        data-video-stage={stage}
+        data-video-stage={isAnimatedOrStaticImage ? 'image' : stage}
         data-video-autoplay={autoplay ? 'true' : 'false'}
         data-video-loop={loop ? 'true' : 'false'}
         data-video-muted={muted ? 'true' : 'false'}
@@ -273,7 +290,37 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
           className
         )}
       >
-        {shouldLoad && stage !== 'iframe' && activeVideoSrc && (
+        {isAnimatedOrStaticImage && trimmedInput && (
+          <img
+            key={`banner-image-${videoId}`}
+            src={trimmedInput}
+            alt={backgroundMode ? '' : title}
+            aria-hidden={backgroundMode ? true : undefined}
+            referrerPolicy="no-referrer"
+            loading="eager"
+            decoding="async"
+            draggable={false}
+            onLoad={() => setIsReady(true)}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              minWidth: '100%',
+              minHeight: '100%',
+              objectFit: 'cover',
+              objectPosition,
+              transform: 'translateZ(0) scale(1.02)',
+              backfaceVisibility: 'hidden',
+            }}
+            className={cn(
+              'absolute inset-0 w-full h-full min-w-full min-h-full object-cover rounded-[inherit] pointer-events-none select-none banner-video-sharp transition-opacity duration-500',
+              isReady ? 'opacity-100' : 'opacity-95'
+            )}
+          />
+        )}
+
+        {!isAnimatedOrStaticImage && shouldLoad && stage !== 'iframe' && activeVideoSrc && (
           <video
             ref={attachVideoRef}
             key={`banner-video-${videoId}-${stage}`}
@@ -334,7 +381,7 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
           />
         )}
 
-        {shouldLoad && stage === 'iframe' && (
+        {!isAnimatedOrStaticImage && shouldLoad && stage === 'iframe' && (
           <iframe
             key={`banner-iframe-${videoId}`}
             src={previewSrc}

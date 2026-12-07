@@ -23,11 +23,6 @@ import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/context/LanguageContext';
 import { resolveTheme } from '@/config/ui/themeResolver';
 import { DualLayerVideoPlayer } from '@/components/ui/DualLayerVideoPlayer';
-import {
-  enforceBgVideoAttributes,
-  ensureBgVideoPlaying,
-  restartBgVideoLoop,
-} from '@/utils/videoPlayback';
 
 const Briefcase = createAnimatedIcon('briefcase');
 const Layers = createAnimatedIcon('layers');
@@ -45,9 +40,6 @@ const Clock = createAnimatedIcon('clock');
 const Compass = createAnimatedIcon('compass');
 const Folder = createAnimatedIcon('folder');
 const Shield = createAnimatedIcon('shield');
-
-const EXPERIENCE_MAIN_CARD_BG_VIDEO_URL =
-  'https://cdn.scena.ai/project/10223/a1534390c938a8803877e3c24ccef91f4995f09d6a1dcd305e7273eb406b6499.mp4';
 
 interface MilestoneCustomContent {
   bannerTitle: string;
@@ -244,42 +236,10 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
   const prefersReducedMotionHook = useReducedMotion();
 
   const experienceMainCardRef = useRef<HTMLDivElement | null>(null);
-  const bgVideoRef = useRef<HTMLVideoElement | null>(null);
   const milestoneRefs = useRef<Record<string, HTMLElement | null>>({});
   const [morphRect, setMorphRect] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
   const [animPhase, setAnimPhase] = useState<'idle' | 'entering' | 'open' | 'closing'>('idle');
   const [isBoardDimmed, setIsBoardDimmed] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-    const resumeBgVideo = () => {
-      const v = bgVideoRef.current;
-      if (!v) return;
-      if (document.hidden) {
-        if (!v.paused) {
-          try {
-            v.pause();
-          } catch {
-            // Ignore pause error
-          }
-        }
-        return;
-      }
-      ensureBgVideoPlaying(v, { muted: true, autoplay: true, loop: true });
-    };
-    document.addEventListener('visibilitychange', resumeBgVideo);
-    window.addEventListener('focus', resumeBgVideo);
-    window.addEventListener('pageshow', resumeBgVideo);
-    window.addEventListener('pointerdown', resumeBgVideo, { passive: true, once: true });
-    window.addEventListener('touchstart', resumeBgVideo, { passive: true, once: true });
-    return () => {
-      document.removeEventListener('visibilitychange', resumeBgVideo);
-      window.removeEventListener('focus', resumeBgVideo);
-      window.removeEventListener('pageshow', resumeBgVideo);
-      window.removeEventListener('pointerdown', resumeBgVideo);
-      window.removeEventListener('touchstart', resumeBgVideo);
-    };
-  }, []);
 
   const computeTargetBounds = useCallback(() => {
     const hostEl = experienceMainCardRef.current;
@@ -855,54 +815,6 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
             gap: showJobCard ? '15px' : '0px',
           }}
         >
-      {/* VIDEO NỀN THẺ CHÍNH TRANG KINH NGHIỆM */}
-      <div
-        id="experience-main-card-bg-video-layer"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit]"
-      >
-        <video
-          ref={(el) => {
-            bgVideoRef.current = el;
-            if (el) {
-              enforceBgVideoAttributes(el, { muted: true, autoplay: true, loop: true });
-            }
-          }}
-          src={EXPERIENCE_MAIN_CARD_BG_VIDEO_URL}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          controls={false}
-          disablePictureInPicture
-          controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-          aria-hidden="true"
-          tabIndex={-1}
-          onLoadedMetadata={(e) =>
-            ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true })
-          }
-          onLoadedData={(e) =>
-            ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true })
-          }
-          onCanPlay={(e) =>
-            ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true })
-          }
-          onPlaying={(e) =>
-            enforceBgVideoAttributes(e.currentTarget, { muted: true, autoplay: true, loop: true })
-          }
-          onPause={(e) => {
-            if (typeof document !== 'undefined' && document.hidden) return;
-            if (e.currentTarget.seeking) return;
-            ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
-          }}
-          onEnded={(e) =>
-            restartBgVideoLoop(e.currentTarget, { muted: true, autoplay: true, loop: true })
-          }
-          className="w-full h-full object-cover select-none pointer-events-none"
-        />
-      </div>
-
       {/* 3D ORIGAMI MULTI-PANEL STAGE (UNFOLDING / FOLDING BACK SEQUENCE) */}
       {(foldPhase === 'unfolding' || (foldPhase === 'folding' && !showJobCard)) && (() => {
         const stageCard = roadmapCards[origamiTargetIdx] || roadmapCards[0];

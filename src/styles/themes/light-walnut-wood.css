@@ -201,27 +201,52 @@ html[data-card-style="light-walnut-wood"],
   --ambient-depth-vignette: linear-gradient(180deg, rgba(255, 253, 249, 0.08) 0%, rgba(200, 166, 130, 0.18) 100%);
   --app-bg-depth-veil: var(--ambient-depth-vignette);
 
-  --surface-primary-bg: linear-gradient(145deg, rgba(255, 253, 249, 0.90) 0%, rgba(245, 235, 224, 0.86) 100%);
+  --surface-primary-bg:
+    repeating-linear-gradient(
+      92deg,
+      rgba(180, 83, 9, 0.024) 0px,
+      rgba(180, 83, 9, 0.024) 2px,
+      transparent 2px,
+      transparent 14px,
+      rgba(120, 62, 18, 0.030) 14px,
+      rgba(120, 62, 18, 0.030) 18px,
+      transparent 18px,
+      transparent 36px
+    ),
+    linear-gradient(145deg, #FFFDF9 0%, #F5EBE0 54%, #EBDDD0 100%);
   --surface-primary-border: #C8A682;
   --surface-primary-shadow: var(--shadow-main-card);
-  --surface-primary-blur: 10px;
-  --surface-primary-saturate: 108%;
-  --surface-secondary-bg: var(--bg-card);
+  --surface-primary-blur: 0px;
+  --surface-primary-saturate: 100%;
+  --surface-secondary-bg:
+    repeating-linear-gradient(
+      92deg,
+      rgba(180, 83, 9, 0.02) 0px,
+      rgba(180, 83, 9, 0.02) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    linear-gradient(145deg, #FFFDF9 0%, #F5EBE0 54%, #EBDDD0 100%);
   --surface-secondary-border: #C8A682;
   --surface-secondary-shadow: var(--shadow-card);
+  --surface-secondary-blur: 0px;
   --surface-tertiary-bg: var(--bg-subcard);
   --surface-tertiary-border: #C8A682;
   --surface-tertiary-shadow: var(--shadow-subcard);
+  --surface-tertiary-blur: 0px;
   --surface-interactive-bg: var(--bg-nav-pill);
   --surface-interactive-hover: #FFFFFF;
   --surface-interactive-active: linear-gradient(135deg, #B45309 0%, #78350F 100%);
   --surface-interactive-border: #C8A682;
   --surface-interactive-shadow: var(--shadow-nav-pill);
+  --surface-interactive-blur: 0px;
 }
 
 html[data-card-style="light-walnut-wood"] :is(
   #app-header,
   #app-footer,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
   .page-main-card,
   [data-main-card="true"],
   [id$="-main-card"],
@@ -254,6 +279,8 @@ html[data-card-style="light-walnut-wood"] :is(
   box-shadow: var(--shadow-main-card) !important;
   outline: 1px solid rgba(180, 83, 9, 0.22);
   outline-offset: -5px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 html[data-card-style="light-walnut-wood"] :is(
@@ -306,6 +333,7 @@ html[data-card-style="light-walnut-wood"] :is(
   #footer-lang-btn,
   #footer-appearance-btn,
   #footer-wallpaper-btn,
+  #footer-pdf-btn,
   #footer-ai-btn,
   #footer-theme-mode-btn,
   .radial-contact-pill,
@@ -333,12 +361,82 @@ html[data-card-style="light-walnut-wood"] :is(
   .theme-modal-card,
   .theme-popup,
   .banner-dropdown-menu,
+  .spring-dropdown-menu,
   [role="listbox"],
   #footer-theme-popup,
-  #footer-lang-popup
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  #ecosystem-diagram-modal
 ) {
-  background: linear-gradient(145deg, #FFFDF9 0%, #F5EBE0 100%) !important;
+  background: var(--surface-secondary-bg) !important;
   border: 1.5px solid #C8A682 !important;
+  outline: 1px solid rgba(180, 83, 9, 0.18);
+  outline-offset: -5px;
   box-shadow: var(--shadow-popup) !important;
   color: #1E1108 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
+
+/* Additional Light Walnut Wood Object Parity */
+html[data-card-style="light-walnut-wood"] :is(
+  #footer-nav-capsule,
+  #el-p0-div-16,
+  #header-pin-bars-btn,
+  #weather-widget-card,
+  .nav-arrow-btn,
+  .theme-prev-next-btn,
+  .theme-back-to-top-btn,
+  .project-card-btn-secondary
+) {
+  background: linear-gradient(145deg, #FFFDF9 0%, #F2E7D8 100%) !important;
+  border: 1.5px solid #C8A682 !important;
+  color: #1E1108 !important;
+  outline: 1px solid rgba(180, 83, 9, 0.18);
+  outline-offset: -3px;
+  box-shadow: var(--shadow-nav-pill) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="light-walnut-wood"] :is(.banner-primary-cta, .project-card-btn-primary, #home-hero-cta-primary) {
+  background: var(--bg-button-primary) !important;
+  border-color: #78350F !important;
+  color: #FFFBF4 !important;
+}
+
+html[data-card-style="light-walnut-wood"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select, .theme-input) {
+  background: #FFFDF9 !important;
+  border: 1px solid #C8A682 !important;
+  color: #1E1108 !important;
+}
+
+html[data-card-style="light-walnut-wood"] :is(.project-detail-chip, .education-skill-chip, .project-card-tag, .banner-count-pill) {
+  background: #F5EBE0 !important;
+  border: 1px solid #C8A682 !important;
+  color: #7C2D12 !important;
+}
+
+html[data-card-style="light-walnut-wood"] #home-hero-circle-frame {
+  border-color: rgba(180, 83, 9, 0.42) !important;
+  box-shadow: 0 20px 44px -12px rgba(62, 34, 16, 0.22), inset 0 2px 6px rgba(255, 253, 249, 0.92) !important;
+}
+
+html[data-card-style="light-walnut-wood"] #horoscope-page-shell .horoscope-bento-studio-card {
+  background: var(--surface-secondary-bg) !important;
+  border: 1.5px solid #C8A682 !important;
+  outline: 1px solid rgba(180, 83, 9, 0.18);
+  outline-offset: -5px;
+  color: #1E1108 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-card-style="light-walnut-wood"] #horoscope-page-shell .horoscope-bento-studio-card :is(
+  h1, h2, h3, h4, h5, h6, strong, p, li, span, div,
+  .text-white, .text-white\/90, .text-white\/85, .text-white\/80, .text-white\/75, .text-white\/70,
+  .text-slate-100, .text-slate-200, .text-slate-300
+):not(button[aria-pressed="true"]):not(button[aria-pressed="true"] *) {
+  color: #1E1108 !important;
+}
+

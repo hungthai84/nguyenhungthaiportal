@@ -10,7 +10,7 @@ import { resolveFamilySwatches, resolveTheme } from '@/config/ui/themeResolver';
 import { useLanguage, LanguagePreference } from '@/context/LanguageContext';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 
-const UNIFORM_RIGHT_PILL_WIDTH = 176;
+const UNIFORM_RIGHT_PILL_WIDTH = 164;
 
 interface FooterProps {
   currentTabIndex: number;
@@ -19,6 +19,7 @@ interface FooterProps {
   onShowNotification: (msg: string) => void;
   onOpenAiAssistant: () => void;
   onOpenWallpaper?: () => void;
+  onOpenPdf?: () => void;
 }
 
 const FooterComponent: React.FC<FooterProps> = ({
@@ -28,6 +29,7 @@ const FooterComponent: React.FC<FooterProps> = ({
   onShowNotification,
   onOpenAiAssistant,
   onOpenWallpaper,
+  onOpenPdf,
 }) => {
   const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
@@ -135,14 +137,31 @@ const FooterComponent: React.FC<FooterProps> = ({
     );
   };
 
+  const handleOpenPdfClick = () => {
+    setIsLangMenuOpen(false);
+    setIsThemeMenuOpen(false);
+    setHoveredRightBtn(null);
+    setFocusedRightBtn(null);
+    rightPillBtnRefs.current[3]?.blur();
+    if (onOpenPdf) {
+      onOpenPdf();
+    } else {
+      SoundEngine.playPageSpecificSound(16);
+      _onSelectTab(16);
+    }
+  };
+
   const { cardStyle, setCardStyle, isDark, colorSchemeMode, setColorSchemeMode } = useTheme();
+  const resolvedFooterTheme = resolveTheme(cardStyle);
   const {
     langPillAccent,
     appearancePillAccent,
     wallpaperPillAccent,
+    pdfPillAccent: resolvedPdfPillAccent,
     aiPillAccent,
     rightPillAccent,
-  } = resolveTheme(cardStyle).footerAccents;
+  } = resolvedFooterTheme.footerAccents;
+  const pdfPillAccent = resolvedPdfPillAccent || rightPillAccent;
   const activeThemeConfig = getCardStyleConfig(cardStyle);
 
   // Theo dõi chiều rộng viewport tối ưu bằng requestAnimationFrame (không gây layout thrashing khi đổi trang)
@@ -189,8 +208,8 @@ const FooterComponent: React.FC<FooterProps> = ({
     setHoveredRightBtn(index);
     if (index === 0) SoundEngine.playPageSpecificSound(12);
     else if (index === 1) SoundEngine.playPageSpecificSound(15);
-    else if (index === 2) SoundEngine.playPageSpecificSound(15);
-    else if (index === 3) SoundEngine.playPageSpecificSound(14);
+    else if (index === 2) SoundEngine.playPageSpecificSound(14);
+    else if (index === 3) SoundEngine.playPageSpecificSound(16);
     else if (index === 4) SoundEngine.playPageSpecificSound(13);
   };
 
@@ -671,7 +690,7 @@ const FooterComponent: React.FC<FooterProps> = ({
         </div>
       </div>
 
-      {/* Area 3: Utility Buttons (Ngôn ngữ + Giao diện + Hình Nền + AI Hỗ trợ) */}
+      {/* Area 3: Utility Buttons (Ngôn ngữ + Giao diện + Hình Nền + Tải PDF + AI Hỗ trợ) */}
       <div
         id="el-p0-div-112"
         data-theme-synced="true"
@@ -916,7 +935,7 @@ const FooterComponent: React.FC<FooterProps> = ({
             </div>
           </div>
 
-          {/* Button 3: AI Hỗ trợ */}
+          {/* Button 3: Tải PDF */}
           <div
             onPointerEnter={(e) => handleRightBtnPointerEnter(3, e)}
             style={getDeckItemStyle(3)}
@@ -930,12 +949,72 @@ const FooterComponent: React.FC<FooterProps> = ({
                 ref={(el) => {
                   rightPillBtnRefs.current[3] = el;
                 }}
+                id="footer-pdf-btn"
+                type="button"
+                aria-current={currentTabIndex === 16 ? 'page' : undefined}
+                data-active={currentTabIndex === 16 ? 'true' : 'false'}
+                aria-label={isEn ? 'Open & Download PDF CV' : 'Mở trang Tải PDF hồ sơ'}
+                onFocus={() => setFocusedRightBtn(3)}
+                onClick={(e) => {
+                  e.currentTarget.blur();
+                  handleOpenPdfClick();
+                }}
+                title={isEn ? 'Download PDF CV' : 'Tải PDF hồ sơ năng lực'}
+                className="nav-pill relative z-10 inline-flex items-center justify-center sm:justify-start rounded-[999px] gap-0 sm:gap-[8px] cursor-pointer border"
+                style={
+                  {
+                    '--nav-pill-accent': pdfPillAccent,
+                    width: `${pillWidthPx}px`,
+                    height: isSmallMobile ? '36px' : '50px',
+                    minHeight: isSmallMobile ? '36px' : '50px',
+                    paddingTop: isSmallMobile ? '1px' : '4px',
+                    paddingBottom: isSmallMobile ? '1px' : '4px',
+                    paddingLeft: isSmallMobile ? '1px' : '12px',
+                    paddingRight: isSmallMobile ? '1px' : '12px',
+                    fontWeight: 'normal',
+                  } as React.CSSProperties
+                }
+              >
+                <div className="nav-pill-icon-badge relative z-10 w-[30px] h-[30px] sm:w-[34px] sm:h-[34px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
+                  <WebIcon name="file-text" isActive={currentTabIndex === 16} isHovered={hoveredRightBtn === 3} className="nav-pill-icon-svg w-[17px] h-[17px] sm:w-[19px] sm:h-[19px] shrink-0" />
+                </div>
+                {!isSmallMobile && <div className="nav-pill-divider relative z-10 w-[1.5px] h-[22px] shrink-0 rounded-[999px]" />}
+                {!isSmallMobile && (
+                  <div className="relative z-10 flex flex-col text-left justify-center min-w-0 flex-1 h-full">
+                    <span
+                      style={{
+                        fontWeight: 'bold',
+                      }}
+                      className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate"
+                    >
+                      {isEn ? 'PDF CV' : 'Tải PDF'}
+                    </span>
+                  </div>
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Button 4: AI Hỗ trợ */}
+          <div
+            onPointerEnter={(e) => handleRightBtnPointerEnter(4, e)}
+            style={getDeckItemStyle(4)}
+            className="relative pointer-events-auto shrink-0 transition-[margin] duration-250 ease-out"
+          >
+            <div
+              className="nav-pill-wrapper group/menu-btn relative inline-flex items-center justify-between rounded-[999px] select-none w-max h-auto p-0"
+              style={{ width: `${pillWidthPx}px` }}
+            >
+              <button
+                ref={(el) => {
+                  rightPillBtnRefs.current[4] = el;
+                }}
                 id="footer-ai-btn"
                 type="button"
                 aria-current={currentTabIndex === 13 ? 'page' : undefined}
                 data-active={currentTabIndex === 13 ? 'true' : 'false'}
                 aria-label={isEn ? 'Open AI Tri Nhan (24/7 Support)' : 'Mở AI Trí Nhân (Hỗ trợ 24/7)'}
-                onFocus={() => setFocusedRightBtn(3)}
+                onFocus={() => setFocusedRightBtn(4)}
                 onClick={(e) => {
                   SoundEngine.playTap();
                   setIsLangMenuOpen(false);
@@ -962,7 +1041,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                 }
               >
                 <div className="nav-pill-icon-badge relative z-10 w-[30px] h-[30px] sm:w-[34px] sm:h-[34px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
-                  <WebIcon name="bot" isActive={currentTabIndex === 13} isHovered={hoveredRightBtn === 3} className="nav-pill-icon-svg w-[17px] h-[17px] sm:w-[19px] sm:h-[19px] shrink-0" />
+                  <WebIcon name="bot" isActive={currentTabIndex === 13} isHovered={hoveredRightBtn === 4} className="nav-pill-icon-svg w-[17px] h-[17px] sm:w-[19px] sm:h-[19px] shrink-0" />
                 </div>
                 {!isSmallMobile && <div className="nav-pill-divider relative z-10 w-[1.5px] h-[22px] shrink-0 rounded-[999px]" />}
                 {!isSmallMobile && (

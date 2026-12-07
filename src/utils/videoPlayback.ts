@@ -157,3 +157,85 @@ export function normalizePlayableMp4Src(rawSrc?: string | null): string {
   }
   return trimmed;
 }
+
+export function extractYouTubeVideoId(rawUrl?: string | null): string | null {
+  const value = (rawUrl || '').trim();
+  if (!value) return null;
+
+  const shortMatch = value.match(/(?:^|\/\/)(?:www\.)?youtu\.be\/([a-zA-Z0-9_-]{11})(?:[?&#/]|$)/i);
+  if (shortMatch?.[1]) return shortMatch[1];
+
+  const embedMatch = value.match(
+    /(?:youtube\.com|youtube-nocookie\.com)\/(?:embed|shorts|live|v)\/([a-zA-Z0-9_-]{11})(?:[?&#/]|$)/i
+  );
+  if (embedMatch?.[1]) return embedMatch[1];
+
+  const watchMatch = value.match(/youtube\.com\/watch\?[^\s#]*[?&]?v=([a-zA-Z0-9_-]{11})(?:[&#]|$)/i);
+  if (watchMatch?.[1]) return watchMatch[1];
+
+  return null;
+}
+
+export interface YouTubeEmbedOptions {
+  autoplay?: boolean;
+  mute?: boolean;
+  loop?: boolean;
+  controls?: boolean;
+}
+
+export function buildYouTubeEmbedUrl(
+  videoId: string,
+  options: YouTubeEmbedOptions = {}
+): string {
+  const autoplay = options.autoplay ?? true;
+  const mute = options.mute ?? true;
+  const loop = options.loop ?? true;
+  const controls = options.controls ?? false;
+  const origin =
+    typeof window !== 'undefined' && window.location?.origin && window.location.origin !== 'null'
+      ? window.location.origin
+      : '';
+
+  const params = new URLSearchParams({
+    autoplay: autoplay ? '1' : '0',
+    mute: mute ? '1' : '0',
+    loop: loop ? '1' : '0',
+    playlist: videoId,
+    controls: controls ? '1' : '0',
+    rel: '0',
+    modestbranding: '1',
+    playsinline: '1',
+    iv_load_policy: '3',
+    fs: controls ? '1' : '0',
+    disablekb: controls ? '0' : '1',
+    enablejsapi: '1',
+  });
+  if (origin) {
+    params.set('origin', origin);
+  }
+  return `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
+}
+
+export function getYouTubeThumbnailUrl(
+  videoId: string,
+  quality: 'maxresdefault' | 'sddefault' | 'hqdefault' = 'hqdefault'
+): string {
+  return `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/${quality}.jpg`;
+}
+
+export function sendYouTubeCommand(
+  iframe: HTMLIFrameElement | null,
+  func: 'playVideo' | 'pauseVideo' | 'stopVideo' | 'mute' | 'unMute' | 'seekTo',
+  args: unknown[] = []
+): void {
+  if (!iframe?.contentWindow) return;
+  try {
+    iframe.contentWindow.postMessage(
+      JSON.stringify({ event: 'command', func, args }),
+      '*'
+    );
+  } catch {
+    // Ignore cross-origin postMessage errors
+  }
+}
+

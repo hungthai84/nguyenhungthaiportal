@@ -386,6 +386,7 @@ html[data-card-style="dark-mica-fluent"] :is(#systems-cards-grid, #projects-grid
 html[data-card-style="dark-mica-fluent"] #footer-lang-btn { --nav-pill-accent: #34D399; }
 html[data-card-style="dark-mica-fluent"] #footer-appearance-btn { --nav-pill-accent: #60A5FA; }
 html[data-card-style="dark-mica-fluent"] #footer-wallpaper-btn { --nav-pill-accent: #F472B6; }
+html[data-card-style="dark-mica-fluent"] #footer-pdf-btn { --nav-pill-accent: #60A5FA; }
 html[data-card-style="dark-mica-fluent"] #footer-ai-btn { --nav-pill-accent: #22D3EE; }
 
 /* Nav Pills, Capsule & Controls */
@@ -413,6 +414,7 @@ html[data-card-style="dark-mica-fluent"] :is(
   #footer-appearance-btn,
   #footer-theme-mode-btn,
   #footer-wallpaper-btn,
+  #footer-pdf-btn,
   #footer-ai-btn
 ):is(:hover, [aria-current="page"], [data-active="true"]) {
   background: var(--nav-pill-accent, #F472B6) !important;

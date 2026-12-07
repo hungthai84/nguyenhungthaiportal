@@ -1265,16 +1265,24 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
                           title={`${orderNumber ? `${orderNumber} · ` : ''}${cleanedTitle}`}
                         >
                           {orderNumber && (
-                            <span className="font-mono font-bold mr-1.5 opacity-90 inline">
+                            <span
+                              className="project-card-order-num font-mono font-bold mr-1.5 inline"
+                              style={{ color: cardColor }}
+                            >
                               {orderNumber}
                             </span>
                           )}
                           <WebIcon
                             name={getProjectIconByTitle(proj)}
-                            className="w-4 h-4 inline align-[-2px] mr-1.5 shrink-0"
+                            className="project-card-title-icon w-4 h-4 inline align-[-2px] mr-1.5 shrink-0"
                             style={{ color: cardColor }}
                           />
-                          <span className="inline">{cleanedTitle}</span>
+                          <span
+                            className="project-card-title-text inline"
+                            style={{ color: cardColor }}
+                          >
+                            {cleanedTitle}
+                          </span>
                         </h3>
                       </div>
 

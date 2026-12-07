@@ -1,45 +1,44 @@
 import React, { useState, useRef, useEffect, useLayoutEffect, useCallback, useMemo, memo } from 'react';
 import { createPortal } from 'react-dom';
-import {
-  Sparkles,
-  Play,
-  MapPin,
-  Home,
-  Mail,
-  Phone,
-  Globe,
-  Volume2,
-  VolumeX,
-  X,
-  Target,
-  User,
-  BarChart3,
-  Heart,
-  Leaf,
-  Star,
-  Award,
-  Clock,
-  HeartHandshake,
-  Navigation,
-  Bot,
-  Calendar,
-  Building2,
-  ExternalLink,
-  Quote,
-  UserCheck,
-  CheckCircle,
-  Info,
-  Maximize2,
-  Volume1,
-  Copy,
-} from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/context/LanguageContext';
 import { BentoCard } from '@/components/ui/BentoCard';
-import { WebIcon } from '@/components/ui/WebIcon';
+import { WebIcon, createFaIcon } from '@/components/ui/WebIcon';
 import { SoundEngine } from '@/components/ui/SoundEngine';
+
+const Sparkles = createFaIcon('sparkles');
+const Play = createFaIcon('play');
+const MapPin = createFaIcon('map-pin');
+const Home = createFaIcon('home');
+const Mail = createFaIcon('mail');
+const Phone = createFaIcon('phone');
+const Globe = createFaIcon('globe');
+const Volume2 = createFaIcon('volume-2');
+const VolumeX = createFaIcon('volume-x');
+const X = createFaIcon('x');
+const Target = createFaIcon('target');
+const User = createFaIcon('user');
+const BarChart3 = createFaIcon('bar-chart-3');
+const Heart = createFaIcon('heart');
+const Leaf = createFaIcon('leaf');
+const Star = createFaIcon('star');
+const Award = createFaIcon('award');
+const Clock = createFaIcon('clock');
+const HeartHandshake = createFaIcon('heart-handshake');
+const Navigation = createFaIcon('navigation');
+const Bot = createFaIcon('bot');
+const Calendar = createFaIcon('calendar');
+const Building2 = createFaIcon('building-2');
+const ExternalLink = createFaIcon('external-link');
+const Quote = createFaIcon('quote');
+const UserCheck = createFaIcon('user-check');
+const CheckCircle = createFaIcon('check-circle');
+const Info = createFaIcon('info');
+const Maximize2 = createFaIcon('maximize-2');
+const Volume1 = createFaIcon('volume-1');
+const Copy = createFaIcon('copy');
 import { evaluateOverallLayoutTypography } from '@/config/typographyScale';
 import {
   enforceBgVideoAttributes,
@@ -349,6 +348,8 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
   const [isPlayingIntro, setIsPlayingIntro] = useState(false);
   const [isVideo2Ready, setIsVideo2Ready] = useState(false);
   const [isAudioOn, setIsAudioOn] = useState(false);
+  const [introProgress, setIntroProgress] = useState(0);
+  const [introTimeLabel, setIntroTimeLabel] = useState('00:00');
   const isPlayingIntroRef = useRef(false);
   const isAudioOnRef = useRef(false);
   const activeHeroMediaRef = useRef<'video' | 'map'>('video');
@@ -465,6 +466,8 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
     setIsPlayingIntro(false);
     setIsVideo2Ready(false);
     setIsAudioOn(false);
+    setIntroProgress(0);
+    setIntroTimeLabel('00:00');
 
     const v2 = video2Ref.current;
     if (v2) {
@@ -990,8 +993,12 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                 >
                   <div className="about-hero-media-frame relative w-full h-full flex-1 rounded-xl overflow-hidden min-h-[240px] flex items-center justify-center border border-white/15 bg-gray-950 shadow-inner">
                     {activeHeroMedia === 'video' ? (
-                      <div className="absolute inset-0 w-full h-full overflow-hidden">
-                        {/* VIDEO 1 — Hình nền mặc định (tự động phát, tắt âm thanh, phát vòng lặp) */}
+                      <div
+                        data-intro-video-card="true"
+                        data-playing={isPlayingIntro ? 'true' : 'false'}
+                        className="absolute inset-0 w-full h-full overflow-hidden group/intro-card bg-slate-950"
+                      >
+                        {/* VIDEO 1 — Hình nền chân dung mặc định (tự động phát, tắt âm thanh, phát vòng lặp) */}
                         <video
                           ref={(el) => {
                             video1Ref.current = el;
@@ -1068,12 +1075,14 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                               onMutedFallback: () => setIsAudioOn(false),
                             });
                           }}
-                          className={`absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none ${
-                            isPlayingIntro && isVideo2Ready ? 'opacity-0 z-[1]' : 'opacity-100 z-[1]'
+                          className={`absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-all duration-500 ${
+                            isPlayingIntro && isVideo2Ready
+                              ? 'opacity-0 scale-100 z-[1]'
+                              : 'opacity-100 group-hover/intro-card:scale-[1.02] z-[1]'
                           }`}
                         />
 
-                        {/* VIDEO 2 — Video giới thiệu khi bấm Phát Video */}
+                        {/* VIDEO 2 — Video giới thiệu chuyên gia khi bấm Phát Video */}
                         <video
                           ref={(el) => {
                             video2Ref.current = el;
@@ -1122,6 +1131,21 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                               onMutedFallback: () => setIsAudioOn(false),
                             });
                           }}
+                          onTimeUpdate={(e) => {
+                            if (!isPlayingIntroRef.current) return;
+                            const v = e.currentTarget;
+                            const dur = Number.isFinite(v.duration) && v.duration > 0 ? v.duration : 0;
+                            const cur = Math.max(0, v.currentTime || 0);
+                            if (dur > 0) {
+                              setIntroProgress(Math.min(100, (cur / dur) * 100));
+                              const fmt = (sec: number) => {
+                                const m = Math.floor(sec / 60);
+                                const s = Math.floor(sec % 60);
+                                return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+                              };
+                              setIntroTimeLabel(`${fmt(cur)} / ${fmt(dur)}`);
+                            }
+                          }}
                           onPlaying={(e) => {
                             if (isPlayingIntroRef.current) {
                               enforceBgVideoAttributes(e.currentTarget, {
@@ -1157,60 +1181,151 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({ onShowNotification } = {
                               onMutedFallback: () => setIsAudioOn(false),
                             });
                           }}
-                          className={`absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none ${
+                          className={`absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500 ${
                             isPlayingIntro && isVideo2Ready ? 'opacity-100 z-[2]' : 'opacity-0 z-[0]'
                           }`}
                         />
 
-                        {/* Nút phóng to toàn cảnh góc trên phải */}
-                        <button
-                          type="button"
-                          onClick={() => setFocusedBentoCard('hero')}
-                          className="absolute top-3 right-3 z-20 p-2 rounded-xl bg-black/65 hover:bg-black/85 backdrop-blur-md border border-white/20 text-white cursor-pointer shadow-lg"
-                          title="Phóng to chi tiết chân dung chuyên gia"
-                        >
-                          <Maximize2 className="w-4 h-4" />
-                        </button>
+                        {/* Lớp phủ chuyển sắc mềm để tiêu đề & nút điều khiển card video luôn sắc nét */}
+                        <div
+                          aria-hidden="true"
+                          className={`absolute inset-0 z-[5] pointer-events-none transition-opacity duration-300 ${
+                            isPlayingIntro
+                              ? 'bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/35'
+                              : 'bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-slate-950/40'
+                          }`}
+                        />
 
-                        {/* Action Capsule góc dưới phải: Loa + Phát Video / Hủy Video */}
-                        <div className="absolute bottom-3 right-3 z-30 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-950/80 hover:bg-gray-950/95 backdrop-blur-md border border-white/25 text-white shadow-xl">
+                        {/* Thanh tiêu đề trên cùng của Card Video Giới Thiệu */}
+                        <div className="absolute top-0 inset-x-0 z-20 p-3 sm:p-3.5 flex items-center justify-between gap-2">
+                          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-950/60 backdrop-blur-md border border-white/15 text-white">
+                            <WebIcon
+                              name="video"
+                              className={`w-3.5 h-3.5 shrink-0 ${
+                                isPlayingIntro ? 'text-emerald-400' : 'text-cyan-300'
+                              }`}
+                            />
+                            <span className="typo-caption font-bold tracking-wide whitespace-nowrap">
+                              {isPlayingIntro ? 'Đang phát video giới thiệu' : 'Video giới thiệu'}
+                            </span>
+                            {isPlayingIntro && (
+                              <span className="font-mono typo-label text-white/80 tabular-nums hidden sm:inline">
+                                · {introTimeLabel}
+                              </span>
+                            )}
+                          </div>
+
                           <button
                             type="button"
-                            onClick={toggleVideoMute}
-                            className={`w-7 h-7 rounded-full flex items-center justify-center cursor-pointer ${
-                              isAudioOn
-                                ? 'bg-emerald-500/25 text-emerald-300'
-                                : 'bg-rose-500/85 text-white'
-                            }`}
-                            title={isAudioOn ? 'Tắt âm thanh video' : 'Bật âm thanh video'}
+                            onClick={() => setFocusedBentoCard('hero')}
+                            className="w-8 h-8 rounded-lg bg-slate-950/60 hover:bg-slate-950/85 backdrop-blur-md border border-white/20 text-white inline-flex items-center justify-center cursor-pointer transition-colors shadow-lg"
+                            title="Mở rộng xem video giới thiệu"
+                            aria-label="Mở rộng xem video giới thiệu"
                           >
-                            {isAudioOn ? (
-                              <Volume2 className="w-3.5 h-3.5" />
-                            ) : (
-                              <VolumeX className="w-3.5 h-3.5" />
-                            )}
+                            <Maximize2 className="w-4 h-4" />
                           </button>
+                        </div>
 
-                          <div className="w-[1px] h-4 bg-white/25" />
+                        {/* Nút Play trung tâm khi card đang ở trạng thái chờ */}
+                        {!isPlayingIntro && (
+                          <button
+                            type="button"
+                            onClick={handlePlayIntro}
+                            aria-label="Phát video giới thiệu Nguyễn Hùng Thái"
+                            className="absolute inset-0 z-10 flex items-center justify-center cursor-pointer focus-visible:outline-none"
+                          >
+                            <span className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/20 hover:bg-white/30 group-hover/intro-card:scale-105 active:scale-95 backdrop-blur-md border border-white/45 text-white shadow-2xl inline-flex items-center justify-center transition-all duration-300">
+                              <Play className="w-6 h-6 sm:w-7 sm:h-7 translate-x-0.5 text-white" />
+                            </span>
+                          </button>
+                        )}
 
-                          {!isPlayingIntro ? (
-                            <button
-                              type="button"
-                              onClick={handlePlayIntro}
-                              className="inline-flex items-center gap-1.5 pr-1 py-0.5 text-xs font-bold tracking-wide cursor-pointer hover:text-cyan-300"
+                        {/* Chân Card Video Giới Thiệu: Tiêu đề + Mô tả + Bộ điều khiển phát & thanh tiến trình */}
+                        <div className="absolute bottom-0 inset-x-0 z-30 p-3 sm:p-4 flex flex-col gap-2.5">
+                          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+                            <div className="min-w-0 text-left">
+                              <h3 className="typo-h4 font-bold text-white leading-tight drop-shadow-sm truncate">
+                                Giới thiệu Nguyễn Hùng Thái
+                              </h3>
+                              <p className="typo-caption text-white/80 font-medium mt-0.5 truncate">
+                                Head of CS & CX Operations · 22+ năm kinh nghiệm thực chiến
+                              </p>
+                            </div>
+
+                            <div className="inline-flex items-center gap-2 shrink-0 self-start sm:self-end">
+                              <button
+                                type="button"
+                                onClick={toggleVideoMute}
+                                className={`w-9 h-9 rounded-lg flex items-center justify-center cursor-pointer backdrop-blur-md border transition-colors ${
+                                  isAudioOn
+                                    ? 'bg-emerald-500/25 border-emerald-400/40 text-emerald-200 hover:bg-emerald-500/35'
+                                    : 'bg-slate-950/70 border-white/20 text-white hover:bg-slate-950/90'
+                                }`}
+                                title={isAudioOn ? 'Tắt âm thanh video' : 'Bật âm thanh video'}
+                                aria-label={isAudioOn ? 'Tắt âm thanh video' : 'Bật âm thanh video'}
+                              >
+                                {isAudioOn ? (
+                                  <Volume2 className="w-4 h-4" />
+                                ) : (
+                                  <VolumeX className="w-4 h-4" />
+                                )}
+                              </button>
+
+                              {!isPlayingIntro ? (
+                                <button
+                                  type="button"
+                                  onClick={handlePlayIntro}
+                                  className="h-9 px-3.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold typo-caption inline-flex items-center gap-2 cursor-pointer transition-colors shadow-lg whitespace-nowrap"
+                                >
+                                  <Play className="w-3.5 h-3.5 shrink-0" />
+                                  <span>Phát video</span>
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={handleCancelIntro}
+                                  className="h-9 px-3.5 rounded-lg bg-slate-950/75 hover:bg-rose-600/90 border border-white/25 text-white font-bold typo-caption inline-flex items-center gap-2 cursor-pointer backdrop-blur-md transition-colors shadow-lg whitespace-nowrap"
+                                >
+                                  <X className="w-3.5 h-3.5 shrink-0" />
+                                  <span>Dừng video</span>
+                                </button>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Thanh tiến trình video tương tác (hiện khi đang phát video giới thiệu) */}
+                          {isPlayingIntro && (
+                            <div
+                              role="slider"
+                              tabIndex={0}
+                              aria-label="Tiến trình video giới thiệu"
+                              aria-valuemin={0}
+                              aria-valuemax={100}
+                              aria-valuenow={Math.round(introProgress)}
+                              onClick={(e) => {
+                                const v = video2Ref.current;
+                                if (!v || !Number.isFinite(v.duration) || v.duration <= 0) return;
+                                const rect = e.currentTarget.getBoundingClientRect();
+                                const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                                v.currentTime = ratio * v.duration;
+                                setIntroProgress(ratio * 100);
+                              }}
+                              onKeyDown={(e) => {
+                                const v = video2Ref.current;
+                                if (!v || !Number.isFinite(v.duration) || v.duration <= 0) return;
+                                if (e.key === 'ArrowRight') {
+                                  v.currentTime = Math.min(v.duration, v.currentTime + 5);
+                                } else if (e.key === 'ArrowLeft') {
+                                  v.currentTime = Math.max(0, v.currentTime - 5);
+                                }
+                              }}
+                              className="w-full h-1.5 rounded-full bg-white/25 overflow-hidden cursor-pointer hover:h-2 transition-all"
                             >
-                              <Play className="w-3.5 h-3.5 fill-current" />
-                              <span>Phát Video</span>
-                            </button>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={handleCancelIntro}
-                              className="inline-flex items-center gap-1.5 pr-1 py-0.5 text-xs font-bold tracking-wide text-rose-300 hover:text-rose-200 cursor-pointer"
-                            >
-                              <X className="w-3.5 h-3.5" />
-                              <span>Hủy Video</span>
-                            </button>
+                              <div
+                                className="h-full bg-cyan-400 rounded-full transition-[width] duration-150"
+                                style={{ width: `${introProgress}%` }}
+                              />
+                            </div>
                           )}
                         </div>
                       </div>

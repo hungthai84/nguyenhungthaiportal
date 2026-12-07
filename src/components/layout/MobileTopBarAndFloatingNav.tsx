@@ -477,15 +477,14 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
     showViewCvUtility || showDownloadPdfUtility || showPortfolioUtility || showCopyContactUtility;
 
   const glassSurfaceStyle: React.CSSProperties = {
-    background: isDark
-      ? 'color-mix(in srgb, var(--bg-popup, var(--bg-card, #141824)) 92%, #090d16)'
-      : 'color-mix(in srgb, var(--bg-popup, var(--bg-card, #ffffff)) 94%, #f8fafc)',
+    background:
+      'var(--shell-surface-bg, var(--surface-primary-bg, var(--bg-popup, var(--bg-card))))',
     borderColor: isOpen
       ? activeAccent
       : 'var(--surface-primary-border, var(--border-card, rgba(148,163,184,0.34)))',
     boxShadow: 'var(--surface-primary-shadow, 0 8px 22px rgba(15, 23, 42, 0.16))',
-    backdropFilter: 'blur(24px) saturate(175%)',
-    WebkitBackdropFilter: 'blur(24px) saturate(175%)',
+    backdropFilter: 'blur(var(--theme-effective-blur, var(--surface-primary-blur, 0px)))',
+    WebkitBackdropFilter: 'blur(var(--theme-effective-blur, var(--surface-primary-blur, 0px)))',
   };
 
   const pct = Math.round(scrollProgress * 100);
@@ -603,14 +602,16 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                   exit={{ opacity: 0, x: -22, y: -6, scale: 0.96 }}
                   transition={{ type: 'spring', stiffness: 360, damping: 30, mass: 0.8 }}
                   style={{
-                    background: isDark
-                      ? 'color-mix(in srgb, var(--bg-popup, var(--bg-card, #111827)) 94%, #090d16)'
-                      : 'color-mix(in srgb, var(--bg-popup, var(--bg-card, #ffffff)) 96%, #f8fafc)',
+                    background:
+                      'var(--bg-popup, var(--surface-primary-bg, var(--bg-card)))',
                     borderColor:
-                      'var(--surface-primary-border, var(--border-card, rgba(148,163,184,0.34)))',
-                    boxShadow: '0 24px 56px -12px rgba(15, 23, 42, 0.48)',
-                    backdropFilter: 'blur(26px) saturate(180%)',
-                    WebkitBackdropFilter: 'blur(26px) saturate(180%)',
+                      'var(--border-popup, var(--surface-primary-border, var(--border-card, rgba(148,163,184,0.34))))',
+                    boxShadow:
+                      'var(--shadow-popup, var(--surface-primary-shadow, 0 24px 56px -12px rgba(15, 23, 42, 0.48)))',
+                    backdropFilter:
+                      'blur(var(--theme-effective-blur, var(--surface-primary-blur, 0px)))',
+                    WebkitBackdropFilter:
+                      'blur(var(--theme-effective-blur, var(--surface-primary-blur, 0px)))',
                   }}
                   className="relative z-10 w-full max-w-[min(368px,calc(100vw-20px))] max-h-[calc(100dvh-24px-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))] rounded-[22px] border flex flex-col overflow-hidden font-play text-[var(--text-primary)] select-none"
                 >
@@ -1325,14 +1326,16 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
       >
         <div
           style={{
-            background: isDark
-              ? 'color-mix(in srgb, var(--bg-popup, var(--bg-card, #141824)) 92%, #090d16)'
-              : 'color-mix(in srgb, var(--bg-popup, var(--bg-card, #ffffff)) 94%, #f8fafc)',
+            background:
+              'var(--shell-surface-bg, var(--surface-primary-bg, var(--bg-popup, var(--bg-card))))',
             borderColor:
               'var(--surface-primary-border, var(--border-card, rgba(148,163,184,0.35)))',
-            boxShadow: '0 12px 28px -6px rgba(15, 23, 42, 0.36)',
-            backdropFilter: 'blur(22px) saturate(170%)',
-            WebkitBackdropFilter: 'blur(22px) saturate(170%)',
+            boxShadow:
+              'var(--surface-primary-shadow, 0 12px 28px -6px rgba(15, 23, 42, 0.36))',
+            backdropFilter:
+              'blur(var(--theme-effective-blur, var(--surface-primary-blur, 0px)))',
+            WebkitBackdropFilter:
+              'blur(var(--theme-effective-blur, var(--surface-primary-blur, 0px)))',
           }}
           className="p-1.5 rounded-full border flex flex-col items-center gap-1.5"
         >

@@ -13,6 +13,10 @@ import {
   ensureBgVideoPlaying,
   restartBgVideoLoop,
   normalizePlayableMp4Src,
+  extractYouTubeVideoId,
+  buildYouTubeEmbedUrl,
+  getYouTubeThumbnailUrl,
+  sendYouTubeCommand,
 } from '@/utils/videoPlayback';
 
 interface MagSpring1D {
@@ -84,17 +88,29 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
   const isEn = language === 'en';
   const video1Ref = useRef<HTMLVideoElement | null>(null);
   const video2Ref = useRef<HTMLVideoElement | null>(null);
+  const yt1IframeRef = useRef<HTMLIFrameElement | null>(null);
+  const yt2IframeRef = useRef<HTMLIFrameElement | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const isInViewportRef = useRef<boolean>(true);
   const magBtnRef = useRef<HTMLButtonElement | null>(null);
   const magLblRef = useRef<HTMLSpanElement | null>(null);
   const magCurRef = useRef<HTMLSpanElement | null>(null);
 
-  const resolvedVideo1Src = normalizeMediaSrc(video1Src);
-  const resolvedVideo2Src = normalizeMediaSrc(video2Src);
+  const yt1Id = extractYouTubeVideoId(video1Src);
+  const yt2Id = extractYouTubeVideoId(video2Src);
+  const resolvedVideo1Src = yt1Id ? undefined : normalizeMediaSrc(video1Src);
+  const resolvedVideo2Src = yt2Id ? undefined : normalizeMediaSrc(video2Src);
 
-  const initialVideo1Stage: StreamStage = resolvedVideo1Src ? 'custom' : 'proxy';
-  const initialVideo2Stage: StreamStage = resolvedVideo2Src ? 'custom' : 'proxy';
+  const initialVideo1Stage: StreamStage = yt1Id
+    ? 'iframe'
+    : resolvedVideo1Src
+      ? 'custom'
+      : 'proxy';
+  const initialVideo2Stage: StreamStage = yt2Id
+    ? 'iframe'
+    : resolvedVideo2Src
+      ? 'custom'
+      : 'proxy';
 
   const video1StageRef = useRef<StreamStage>(initialVideo1Stage);
   const video2StageRef = useRef<StreamStage>(initialVideo2Stage);
@@ -132,12 +148,22 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
         const v2 = video2Ref.current;
 
         if (isVisible) {
-          if (!isPlayingIntroRef.current && autoPlayVideo1Ref.current && v1 && v1.paused) {
-            tryStartVideo1Ref.current(v1, isAudioOnRef.current);
-          } else if (isPlayingIntroRef.current && v2 && v2.paused) {
-            tryStartVideo2Ref.current(v2, isAudioOnRef.current);
+          if (!isPlayingIntroRef.current && autoPlayVideo1Ref.current) {
+            if (yt1IframeRef.current) {
+              sendYouTubeCommand(yt1IframeRef.current, 'playVideo');
+            } else if (v1 && v1.paused) {
+              tryStartVideo1Ref.current(v1, isAudioOnRef.current);
+            }
+          } else if (isPlayingIntroRef.current) {
+            if (yt2IframeRef.current) {
+              sendYouTubeCommand(yt2IframeRef.current, 'playVideo');
+            } else if (v2 && v2.paused) {
+              tryStartVideo2Ref.current(v2, isAudioOnRef.current);
+            }
           }
         } else {
+          if (yt1IframeRef.current) sendYouTubeCommand(yt1IframeRef.current, 'pauseVideo');
+          if (yt2IframeRef.current) sendYouTubeCommand(yt2IframeRef.current, 'pauseVideo');
           if (v1 && !v1.paused) v1.pause();
           if (v2 && !v2.paused) v2.pause();
         }
@@ -292,8 +318,8 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
 
   useEffect(() => {
     setIsPosterError(false);
-    const startStage1: StreamStage = resolvedVideo1Src ? 'custom' : 'proxy';
-    const startStage2: StreamStage = resolvedVideo2Src ? 'custom' : 'proxy';
+    const startStage1: StreamStage = yt1Id ? 'iframe' : resolvedVideo1Src ? 'custom' : 'proxy';
+    const startStage2: StreamStage = yt2Id ? 'iframe' : resolvedVideo2Src ? 'custom' : 'proxy';
     video1StageRef.current = startStage1;
     video2StageRef.current = startStage2;
     setVideo1Stage(startStage1);
@@ -306,7 +332,7 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
 
     loadVideo1(startStage1);
     const v2 = video2Ref.current;
-    if (v2) {
+    if (v2 && !yt2Id) {
       if (isPlayingIntroRef.current) {
         v2.src = getVideo2StreamUrl(startStage2, video2Id);
         v2.preload = 'auto';
@@ -318,7 +344,7 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
         enforceVideoAttributes(v2, true, false, true);
       }
     }
-  }, [enforceVideoAttributes, getVideo2StreamUrl, loadVideo1, muteVideo1, tryStartVideo2, video1Id, resolvedVideo1Src, video2Id, resolvedVideo2Src]);
+  }, [enforceVideoAttributes, getVideo2StreamUrl, loadVideo1, muteVideo1, tryStartVideo2, video1Id, resolvedVideo1Src, video2Id, resolvedVideo2Src, yt1Id, yt2Id]);
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
@@ -392,8 +418,11 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
     setIsAudioOn(true);
     setIsVideo2Ready(false);
 
-    if (video2StageRef.current === 'iframe') {
+    if (video2StageRef.current === 'iframe' || yt2Id) {
       setIsVideo2Ready(true);
+      if (yt1IframeRef.current) {
+        sendYouTubeCommand(yt1IframeRef.current, 'pauseVideo');
+      }
       const v1 = video1Ref.current;
       if (v1 && !v1.paused) v1.pause();
       showToast('Đang phát Video 2 (mở âm thanh)');
@@ -416,7 +445,7 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
       tryStartVideo2(v2, true);
     }
     showToast('Đang phát Video 2 (mở âm thanh)');
-  }, [enforceVideoAttributes, getVideo2StreamUrl, showToast, tryStartVideo2, video2Id]);
+  }, [enforceVideoAttributes, getVideo2StreamUrl, showToast, tryStartVideo2, video2Id, yt2Id]);
 
   const handleCancelIntro = useCallback(() => {
     isPlayingIntroRef.current = false;
@@ -425,6 +454,10 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
     setIsPlayingIntro(false);
     setIsVideo2Ready(false);
     setIsAudioOn(restoredAudioOn);
+
+    if (yt2IframeRef.current) {
+      sendYouTubeCommand(yt2IframeRef.current, 'pauseVideo');
+    }
 
     const v2 = video2Ref.current;
     if (v2) {
@@ -439,15 +472,20 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
       }
     }
 
-    const v1 = video1Ref.current;
-    if (v1 && video1StageRef.current !== 'iframe') {
-      enforceVideoAttributes(v1, !restoredAudioOn, autoPlayVideo1, loopVideo1);
-      if (autoPlayVideo1) {
-        tryStartVideo1(v1, restoredAudioOn);
+    if (yt1Id && yt1IframeRef.current && autoPlayVideo1) {
+      sendYouTubeCommand(yt1IframeRef.current, restoredAudioOn ? 'unMute' : 'mute');
+      sendYouTubeCommand(yt1IframeRef.current, 'playVideo');
+    } else {
+      const v1 = video1Ref.current;
+      if (v1 && video1StageRef.current !== 'iframe') {
+        enforceVideoAttributes(v1, !restoredAudioOn, autoPlayVideo1, loopVideo1);
+        if (autoPlayVideo1) {
+          tryStartVideo1(v1, restoredAudioOn);
+        }
       }
     }
     showToast(restoredAudioOn ? 'Đã quay về Video 1' : 'Đã quay về Video 1 (tắt âm thanh)');
-  }, [autoPlayVideo1, enforceVideoAttributes, loopVideo1, muteVideo1, showToast, tryStartVideo1]);
+  }, [autoPlayVideo1, enforceVideoAttributes, loopVideo1, muteVideo1, showToast, tryStartVideo1, yt1Id]);
 
   const toggleVideoMute = useCallback(() => {
     if (!isPlayingIntroRef.current) {
@@ -459,13 +497,18 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
     isAudioOnRef.current = nextAudioOn;
     setIsAudioOn(nextAudioOn);
 
-    const v2 = video2Ref.current;
-    if (v2 && video2StageRef.current !== 'iframe') {
-      enforceVideoAttributes(v2, !nextAudioOn, true, true);
-      if (v2.paused) tryStartVideo2(v2, nextAudioOn);
+    if (yt2Id && yt2IframeRef.current) {
+      sendYouTubeCommand(yt2IframeRef.current, nextAudioOn ? 'unMute' : 'mute');
+      sendYouTubeCommand(yt2IframeRef.current, 'playVideo');
+    } else {
+      const v2 = video2Ref.current;
+      if (v2 && video2StageRef.current !== 'iframe') {
+        enforceVideoAttributes(v2, !nextAudioOn, true, true);
+        if (v2.paused) tryStartVideo2(v2, nextAudioOn);
+      }
     }
     showToast(nextAudioOn ? 'Đã bật âm thanh video' : 'Đã tắt âm thanh video');
-  }, [enforceVideoAttributes, handlePlayIntro, showToast, tryStartVideo2]);
+  }, [enforceVideoAttributes, handlePlayIntro, showToast, tryStartVideo2, yt2Id]);
 
   const isHomeCircle = capsuleVariant === 'home';
 
@@ -711,11 +754,15 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
         )}
       >
         {/* Ảnh nền tải trước giúp card không bị trống khi đệm luồng video */}
-        {video1Id && !isPosterError && (
+        {(yt1Id || video1Id) && !isPosterError && (
           <img
-            src={`https://drive.google.com/thumbnail?id=${video1Id}&sz=w1600`}
+            src={
+              yt1Id
+                ? getYouTubeThumbnailUrl(yt1Id, 'hqdefault')
+                : `https://drive.google.com/thumbnail?id=${video1Id}&sz=w1600`
+            }
             alt="Hình nền video"
-            loading="lazy"
+            loading={yt1Id ? 'eager' : 'lazy'}
             decoding="async"
             referrerPolicy="no-referrer"
             aria-hidden="true"
@@ -726,7 +773,41 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
         )}
 
         {/* VIDEO 1 */}
-        {video1Stage !== 'iframe' ? (
+        {yt1Id ? (
+          <iframe
+            ref={yt1IframeRef}
+            key={`yt-video-1-${yt1Id}`}
+            src={buildYouTubeEmbedUrl(yt1Id, {
+              autoplay: autoPlayVideo1,
+              mute: muteVideo1,
+              loop: loopVideo1,
+              controls: false,
+            })}
+            title="Video 1"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+            tabIndex={-1}
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              width: isHomeCircle ? 'max(100%, 178cqh)' : 'max(100%, 178cqh)',
+              height: isHomeCircle ? 'max(100%, 56.25cqw)' : 'max(100%, 56.25cqw)',
+              minWidth: '100%',
+              minHeight: '100%',
+              transform: isHomeCircle
+                ? 'translate(-50%, -50%) scale(1.18)'
+                : 'translate(-50%, -50%) scale(1.06)',
+              border: 0,
+              pointerEvents: 'none',
+            }}
+            className={cn(
+              'select-none transition-opacity duration-300',
+              isPlayingIntro && isVideo2Ready ? 'opacity-0 z-[1]' : 'opacity-100 z-[1]'
+            )}
+          />
+        ) : video1Stage !== 'iframe' ? (
           <video
             ref={video1Ref}
             poster={video1Id ? `https://drive.google.com/thumbnail?id=${video1Id}&sz=w1600` : undefined}
@@ -860,14 +941,54 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
           />
         ) : (
           isPlayingIntro && (
-            <iframe
-              src={`https://drive.google.com/file/d/${video2Id}/preview?autoplay=1&loop=1`}
-              title="Video 2"
-              allow="autoplay; fullscreen; picture-in-picture"
-              tabIndex={-1}
-              aria-hidden="true"
-              className="banner-drive-iframe-cover absolute top-1/2 left-1/2 border-0 pointer-events-none select-none z-[2]"
-            />
+            yt2Id ? (
+              <iframe
+                ref={yt2IframeRef}
+                key={`yt-video-2-${yt2Id}`}
+                src={buildYouTubeEmbedUrl(yt2Id, {
+                  autoplay: true,
+                  mute: false,
+                  loop: true,
+                  controls: false,
+                })}
+                title="Video 2"
+                allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                referrerPolicy="strict-origin-when-cross-origin"
+                tabIndex={-1}
+                aria-hidden="true"
+                onLoad={() => {
+                  setIsVideo2Ready(true);
+                  if (yt2IframeRef.current) {
+                    sendYouTubeCommand(yt2IframeRef.current, isAudioOnRef.current ? 'unMute' : 'mute');
+                    sendYouTubeCommand(yt2IframeRef.current, 'playVideo');
+                  }
+                }}
+                style={{
+                  position: 'absolute',
+                  top: '50%',
+                  left: '50%',
+                  width: 'max(100%, 178cqh)',
+                  height: 'max(100%, 56.25cqw)',
+                  minWidth: '100%',
+                  minHeight: '100%',
+                  transform: isHomeCircle
+                    ? 'translate(-50%, -50%) scale(1.18)'
+                    : 'translate(-50%, -50%) scale(1.06)',
+                  border: 0,
+                  pointerEvents: 'none',
+                }}
+                className="select-none z-[2] transition-opacity duration-300 opacity-100"
+              />
+            ) : (
+              <iframe
+                src={`https://drive.google.com/file/d/${video2Id}/preview?autoplay=1&loop=1`}
+                title="Video 2"
+                allow="autoplay; fullscreen; picture-in-picture"
+                tabIndex={-1}
+                aria-hidden="true"
+                className="banner-drive-iframe-cover absolute top-1/2 left-1/2 border-0 pointer-events-none select-none z-[2]"
+              />
+            )
           )
         )}
       </div>

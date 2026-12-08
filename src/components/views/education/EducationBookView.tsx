@@ -35,22 +35,6 @@ export interface EducationBookViewProps {
   autoFlipOnMount?: boolean;
 }
 
-function getDriveFallbackSrc(url?: string): string | undefined {
-  if (!url) return undefined;
-  const match = url.match(/lh3\.googleusercontent\.com\/d\/([^/?]+)/);
-  return match && match[1] ? `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1920` : undefined;
-}
-
-function handleDriveImageFallback(e: React.SyntheticEvent<HTMLImageElement>) {
-  const img = e.currentTarget;
-  const currentSrc = img.getAttribute('src') || '';
-  const match = currentSrc.match(/lh3\.googleusercontent\.com\/d\/([^/?]+)/);
-  if (match && match[1]) {
-    img.onerror = null;
-    img.src = `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1920`;
-  }
-}
-
 export const EducationBookView: React.FC<EducationBookViewProps> = ({
   course,
   courseColor,
@@ -225,7 +209,6 @@ export const EducationBookView: React.FC<EducationBookViewProps> = ({
         variant="book"
         showSpine={true}
         imageLoading="eager"
-        onImageError={handleDriveImageFallback}
       />
     );
 
@@ -504,8 +487,27 @@ export const EducationBookView: React.FC<EducationBookViewProps> = ({
                 <WebIcon name="image" className="w-[3cqw] h-[3cqw] shrink-0" />
                 <span>Hình ảnh khóa học</span>
               </span>
+              {(course.courseImg || course.image) && (
+                <button
+                  type="button"
+                  onClick={(e) =>
+                    onOpenLightbox(
+                      course.courseImg || course.image,
+                      `${isEn ? 'Course photo' : 'Hình ảnh khóa học'}: ${cleanTitle}`,
+                      e
+                    )
+                  }
+                  className="text-[2.9cqw] font-semibold inline-flex items-center gap-1 hover:underline cursor-pointer shrink-0"
+                >
+                  <WebIcon name="maximize" className="w-[2.8cqw] h-[2.8cqw]" />
+                  <span>Phóng to</span>
+                </button>
+              )}
+            </div>
+            {course.courseImg || course.image ? (
               <button
                 type="button"
+                data-rect-button="true"
                 onClick={(e) =>
                   onOpenLightbox(
                     course.courseImg || course.image,
@@ -513,37 +515,35 @@ export const EducationBookView: React.FC<EducationBookViewProps> = ({
                     e
                   )
                 }
-                className="text-[2.9cqw] font-semibold inline-flex items-center gap-1 hover:underline cursor-pointer shrink-0"
+                style={{ borderRadius: '10px' }}
+                className={cn(
+                  'education-book-media-rounded no-theme-btn relative flex-1 min-h-0 w-full rounded-[10px] overflow-hidden bg-zinc-950/90 border cursor-zoom-in block p-0',
+                  paperDivider
+                )}
+                title="Nhấn để phóng to hình ảnh khóa học"
               >
-                <WebIcon name="maximize" className="w-[2.8cqw] h-[2.8cqw]" />
-                <span>Phóng to</span>
+                <BlurUpImage
+                  src={course.courseImg || course.image}
+                  alt={`Hình khóa học ${cleanTitle}`}
+                  variant="cover"
+                  className="education-book-media-img w-full h-full object-cover object-top block"
+                />
               </button>
-            </div>
-            <button
-              type="button"
-              data-rect-button="true"
-              onClick={(e) =>
-                onOpenLightbox(
-                  course.courseImg || course.image,
-                  `${isEn ? 'Course photo' : 'Hình ảnh khóa học'}: ${cleanTitle}`,
-                  e
-                )
-              }
-              style={{ borderRadius: '10px' }}
-              className={cn(
-                'education-book-media-rounded no-theme-btn relative flex-1 min-h-0 w-full rounded-[10px] overflow-hidden bg-zinc-950/90 border cursor-zoom-in block p-0',
-                paperDivider
-              )}
-              title="Nhấn để phóng to hình ảnh khóa học"
-            >
-              <BlurUpImage
-                src={course.courseImg || course.image}
-                fallbackSrc={getDriveFallbackSrc(course.courseImg || course.image)}
-                alt={`Hình khóa học ${cleanTitle}`}
-                variant="cover"
-                className="education-book-media-img w-full h-full object-cover object-top block"
-              />
-            </button>
+            ) : (
+              <div
+                style={{ borderRadius: '10px' }}
+                className={cn(
+                  'relative flex-1 min-h-0 w-full rounded-[10px] overflow-hidden border flex flex-col items-center justify-center gap-1.5 p-3 text-center',
+                  paperDivider,
+                  inkMuted
+                )}
+              >
+                <WebIcon name="image" className="w-6 h-6 opacity-50" />
+                <span className="text-[2.6cqw] font-medium opacity-75">
+                  {isEn ? 'No course photo attached' : 'Chưa đính kèm hình khóa học'}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Hình bằng cấp */}
@@ -553,8 +553,27 @@ export const EducationBookView: React.FC<EducationBookViewProps> = ({
                 <WebIcon name="award" className="w-[3cqw] h-[3cqw] shrink-0" />
                 <span>Hình ảnh bằng cấp</span>
               </span>
+              {(course.certImg || course.image) && (
+                <button
+                  type="button"
+                  onClick={(e) =>
+                    onOpenLightbox(
+                      course.certImg || course.image,
+                      `${isEn ? 'Certificate' : 'Hình ảnh bằng cấp'}: ${cleanTitle}`,
+                      e
+                    )
+                  }
+                  className="text-[2.9cqw] font-semibold inline-flex items-center gap-1 hover:underline cursor-pointer shrink-0"
+                >
+                  <WebIcon name="maximize" className="w-[2.8cqw] h-[2.8cqw]" />
+                  <span>Xem bằng</span>
+                </button>
+              )}
+            </div>
+            {course.certImg || course.image ? (
               <button
                 type="button"
+                data-rect-button="true"
                 onClick={(e) =>
                   onOpenLightbox(
                     course.certImg || course.image,
@@ -562,37 +581,35 @@ export const EducationBookView: React.FC<EducationBookViewProps> = ({
                     e
                   )
                 }
-                className="text-[2.9cqw] font-semibold inline-flex items-center gap-1 hover:underline cursor-pointer shrink-0"
+                style={{ borderRadius: '10px' }}
+                className={cn(
+                  'education-book-media-rounded no-theme-btn relative flex-1 min-h-0 w-full rounded-[10px] overflow-hidden bg-zinc-950/90 border cursor-zoom-in block p-0',
+                  paperDivider
+                )}
+                title="Nhấn để phóng to hình ảnh bằng cấp"
               >
-                <WebIcon name="maximize" className="w-[2.8cqw] h-[2.8cqw]" />
-                <span>Xem bằng</span>
+                <BlurUpImage
+                  src={course.certImg || course.image}
+                  alt={`Hình bằng cấp ${cleanTitle}`}
+                  variant="cover"
+                  className="education-book-media-img w-full h-full object-cover object-center block"
+                />
               </button>
-            </div>
-            <button
-              type="button"
-              data-rect-button="true"
-              onClick={(e) =>
-                onOpenLightbox(
-                  course.certImg || course.image,
-                  `${isEn ? 'Certificate' : 'Hình ảnh bằng cấp'}: ${cleanTitle}`,
-                  e
-                )
-              }
-              style={{ borderRadius: '10px' }}
-              className={cn(
-                'education-book-media-rounded no-theme-btn relative flex-1 min-h-0 w-full rounded-[10px] overflow-hidden bg-zinc-950/90 border cursor-zoom-in block p-0',
-                paperDivider
-              )}
-              title="Nhấn để phóng to hình ảnh bằng cấp"
-            >
-              <BlurUpImage
-                src={course.certImg || course.image}
-                fallbackSrc={getDriveFallbackSrc(course.certImg || course.image)}
-                alt={`Hình bằng cấp ${cleanTitle}`}
-                variant="cover"
-                className="education-book-media-img w-full h-full object-cover object-center block"
-              />
-            </button>
+            ) : (
+              <div
+                style={{ borderRadius: '10px' }}
+                className={cn(
+                  'relative flex-1 min-h-0 w-full rounded-[10px] overflow-hidden border flex flex-col items-center justify-center gap-1.5 p-3 text-center',
+                  paperDivider,
+                  inkMuted
+                )}
+              >
+                <WebIcon name="award" className="w-6 h-6 opacity-50" />
+                <span className="text-[2.6cqw] font-medium opacity-75">
+                  {isEn ? 'No certificate photo attached' : 'Chưa đính kèm ảnh bằng cấp'}
+                </span>
+              </div>
+            )}
           </div>
         </div>
 

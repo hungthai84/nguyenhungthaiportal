@@ -15,81 +15,29 @@ import {
   ensureBgVideoPlaying,
   normalizePlayableMp4Src,
   restartBgVideoLoop,
+  tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
 
 const FALLBACK_GRADIENT =
   'linear-gradient(135deg, #0284c7 0%, #4f46e5 50%, #e11d48 100%)';
 
 const LazyWallpaperVideo: React.FC<{ src: string }> = React.memo(({ src }) => {
-  const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const isInViewRef = useRef<boolean>(false);
-  const [hasEnteredView, setHasEnteredView] = useState<boolean>(false);
-  const [isInView, setIsInView] = useState<boolean>(false);
   const [hasError, setHasError] = useState<boolean>(false);
   const playableSrc = normalizePlayableMp4Src(src);
+  const [currentPlaySrc, setCurrentPlaySrc] = useState<string>(playableSrc);
 
   useEffect(() => {
     setHasError(false);
+    setCurrentPlaySrc(playableSrc);
   }, [playableSrc]);
 
   useEffect(() => {
-    isInViewRef.current = isInView;
-  }, [isInView]);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      isInViewRef.current = true;
-      setHasEnteredView(true);
-      setIsInView(true);
-      return;
-    }
-
-    const rect = el.getBoundingClientRect();
-    const viewH = window.innerHeight || document.documentElement.clientHeight || 0;
-    if (rect.width > 0 && rect.height > 0 && rect.bottom >= -150 && rect.top <= viewH + 150) {
-      isInViewRef.current = true;
-      setHasEnteredView(true);
-      setIsInView(true);
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.some((entry) => entry.isIntersecting);
-        isInViewRef.current = visible;
-        if (visible) {
-          setHasEnteredView(true);
-        }
-        setIsInView(visible);
-        const video = videoRef.current;
-        if (!video) return;
-        if (visible) {
-          ensureBgVideoPlaying(video, { muted: true, autoplay: true, loop: true });
-        } else {
-          enforceBgVideoAttributes(video, { muted: true, autoplay: false, loop: true });
-          if (!video.paused) {
-            try {
-              video.pause();
-            } catch {
-              // Ignore pause exception
-            }
-          }
-        }
-      },
-      { rootMargin: '150px' }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!hasEnteredView || hasError || typeof document === 'undefined') return;
+    if (hasError || typeof document === 'undefined') return;
     const resume = () => {
       const video = videoRef.current;
       if (!video) return;
-      if (document.hidden || !isInViewRef.current) {
+      if (document.hidden) {
         if (!video.paused) {
           try {
             video.pause();
@@ -114,12 +62,11 @@ const LazyWallpaperVideo: React.FC<{ src: string }> = React.memo(({ src }) => {
       window.removeEventListener('pointerdown', resume);
       window.removeEventListener('touchstart', resume);
     };
-  }, [hasEnteredView, hasError]);
+  }, [hasError]);
 
   if (hasError) {
     return (
       <div
-        ref={containerRef}
         style={{ background: FALLBACK_GRADIENT }}
         className="w-full h-full rounded-[inherit] flex items-center justify-center"
       >
@@ -129,74 +76,70 @@ const LazyWallpaperVideo: React.FC<{ src: string }> = React.memo(({ src }) => {
   }
 
   return (
-    <div
-      ref={containerRef}
-      data-video-lazy={hasEnteredView ? 'loaded' : 'pending'}
-      style={!hasEnteredView ? { background: FALLBACK_GRADIENT } : undefined}
-      className="w-full h-full rounded-[inherit] overflow-hidden"
-    >
-      {hasEnteredView && (
-        <video
-          ref={(el) => {
-            videoRef.current = el;
-            if (el) {
-              enforceBgVideoAttributes(el, { muted: true, autoplay: isInViewRef.current, loop: true });
-            }
-          }}
-          src={playableSrc}
-          autoPlay={isInView}
-          loop
-          muted
-          playsInline
-          controls={false}
-          disablePictureInPicture
-          controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-          preload="auto"
-          aria-hidden="true"
-          tabIndex={-1}
-          onLoadedMetadata={(e) => {
-            const v = e.currentTarget;
-            if (isInViewRef.current) {
-              ensureBgVideoPlaying(v, { muted: true, autoplay: true, loop: true });
-            } else {
-              enforceBgVideoAttributes(v, { muted: true, autoplay: false, loop: true });
-            }
-          }}
-          onLoadedData={(e) => {
-            if (!isInViewRef.current) return;
-            ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
-          }}
-          onCanPlay={(e) => {
-            if (!isInViewRef.current) return;
-            ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
-          }}
-          onPlaying={(e) => {
-            enforceBgVideoAttributes(e.currentTarget, {
+    <div className="w-full h-full rounded-[inherit] overflow-hidden">
+      <video
+        ref={(el) => {
+          videoRef.current = el;
+          if (el) {
+            enforceBgVideoAttributes(el, { muted: true, autoplay: true, loop: true });
+          }
+        }}
+        src={currentPlaySrc}
+        autoPlay
+        loop
+        muted
+        playsInline
+        controls={false}
+        disablePictureInPicture
+        controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+        preload="auto"
+        aria-hidden="true"
+        tabIndex={-1}
+        onLoadedMetadata={(e) => {
+          ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
+        }}
+        onLoadedData={(e) => {
+          ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
+        }}
+        onCanPlay={(e) => {
+          ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
+        }}
+        onPlaying={(e) => {
+          enforceBgVideoAttributes(e.currentTarget, {
+            muted: true,
+            autoplay: true,
+            loop: true,
+          });
+        }}
+        onPause={(e) => {
+          if (typeof document !== 'undefined' && document.hidden) return;
+          const v = e.currentTarget;
+          if (v.seeking) return;
+          ensureBgVideoPlaying(v, { muted: true, autoplay: true, loop: true });
+        }}
+        onEnded={(e) => {
+          restartBgVideoLoop(e.currentTarget, { muted: true, autoplay: true, loop: true });
+        }}
+        onError={(e) => {
+          if (
+            tryRecoverMp4VideoError(e.currentTarget, src, {
               muted: true,
-              autoplay: isInViewRef.current,
+              autoplay: true,
               loop: true,
-            });
-          }}
-          onPause={(e) => {
-            if (!isInViewRef.current) return;
-            if (typeof document !== 'undefined' && document.hidden) return;
-            const v = e.currentTarget;
-            if (v.seeking) return;
-            ensureBgVideoPlaying(v, { muted: true, autoplay: true, loop: true });
-          }}
-          onEnded={(e) => {
-            if (!isInViewRef.current) return;
-            restartBgVideoLoop(e.currentTarget, { muted: true, autoplay: true, loop: true });
-          }}
-          onError={() => setHasError(true)}
-          style={{
-            objectFit: 'cover',
-            transform: 'translateZ(0) scale(1.005)',
-            backfaceVisibility: 'hidden',
-          }}
-          className="w-full h-full min-w-full min-h-full object-cover rounded-[inherit] block pointer-events-none select-none banner-video-sharp"
-        />
-      )}
+              onFallbackSrc: (nextSrc) => setCurrentPlaySrc(nextSrc),
+            })
+          ) {
+            return;
+          }
+          setHasError(true);
+        }}
+        style={{
+          objectFit: 'cover',
+          transform: 'translateZ(0) scale(1.005)',
+          backfaceVisibility: 'hidden',
+        }}
+        className="w-full h-full min-w-full min-h-full object-cover rounded-[inherit] block pointer-events-none select-none banner-video-sharp"
+      />
     </div>
   );
 });

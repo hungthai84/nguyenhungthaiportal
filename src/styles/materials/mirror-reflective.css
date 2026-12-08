@@ -1,0 +1,49 @@
+/* ========================================================================= */
+/* MATERIAL: MIRROR REFLECTIVE (GƯƠNG PHẢN CHIẾU — CHROME & SMOKED MIRROR)   */
+/* Reflective specular gradient & metallic bevel without distracting glare.  */
+/* ========================================================================= */
+
+html[data-ums="active"][data-material-id="mirror-reflective"] :is(
+  #app-header,
+  #app-footer,
+  [data-shell-surface="main"],
+  .page-main-card,
+  [data-main-card="true"]
+):not(#pdf-page-container) {
+  background-image:
+    var(--ums-sheen-gradient),
+    var(--ums-main-bg);
+}
+
+html[data-ums="active"][data-material-id="mirror-reflective"] :is(
+  [data-section-card="true"],
+  .bento-card,
+  .glass-card,
+  .theme-modal-card
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not(#card-main-letter-content) {
+  background-image:
+    var(--ums-sheen-gradient),
+    var(--ums-section-bg);
+  background-size: 160% 160%, 100% 100%;
+  background-position: 0% 0%, center;
+  transition:
+    background-position 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    box-shadow 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-ums="active"][data-material-id="mirror-reflective"] :is(
+    [data-section-card="true"],
+    .bento-card,
+    .glass-card
+  ):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not(#card-main-letter-content):hover {
+    background-position: 35% 25%, center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ums="active"][data-material-id="mirror-reflective"] * {
+    transition: none;
+  }
+}

@@ -14,6 +14,7 @@ const wpDarkFlatSoftUi = getThemeMediaUrl('dark-flat-soft-ui');
 const cowhideLeatherWallpaper = getThemeMediaUrl('cowhide-leather');
 const micaFluentWallpaper = getThemeMediaUrl('mica-fluent');
 const porcelainCeramicWallpaper = getThemeMediaUrl('porcelain-ceramic');
+const porcelainCeramicDarkWallpaper = getThemeMediaUrl('porcelain-ceramic-dark');
 const brushedMetalWallpaper = getThemeMediaUrl('brushed-metal');
 const velvetFabricWallpaper = getThemeMediaUrl('velvet-fabric');
 const marbleStoneWallpaper = getThemeMediaUrl('marble-stone');
@@ -377,14 +378,14 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
   },
   {
     id: 'theme-bg-light-cowhide-leather',
-    name: '💼 Nền Da Thuộc Saddle Sáng (Giao diện riêng)',
+    name: '👜 Nền Da Bò Kem Sáng (Giao diện riêng)',
     type: 'image',
     value: cowhideLeatherWallpaper,
     bg: `url('${cowhideLeatherWallpaper}') center/cover no-repeat`,
     previewStyle: {
       background:
-        'radial-gradient(circle at 18% 18%, rgba(196, 122, 58, 0.24) 0%, transparent 52%), linear-gradient(145deg, #F6EFE6 0%, #EDE2D3 52%, #E3D3BE 100%)',
-      backgroundImage: `linear-gradient(145deg, rgba(246, 239, 230, 0.72) 0%, rgba(235, 222, 206, 0.64) 100%), url('${cowhideLeatherWallpaper}')`,
+        'radial-gradient(circle at 18% 18%, rgba(182, 137, 91, 0.22) 0%, transparent 52%), linear-gradient(148deg, #FDF6EB 0%, #F2E2CC 52%, #E3C9A6 100%)',
+      backgroundImage: `linear-gradient(148deg, rgba(253, 246, 235, 0.72) 0%, rgba(227, 201, 166, 0.62) 100%), url('${cowhideLeatherWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
@@ -487,13 +488,13 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
   },
   {
     id: 'theme-bg-liquid-glass',
-    name: '✨ Nền Kính Lỏng Trong Suốt (Giao diện riêng)',
+    name: '✨ Nền Apple Liquid Glass Sáng (Giao diện riêng)',
     type: 'image',
     value: wpLiquidGlass,
     bg: `url('${wpLiquidGlass}') center/cover no-repeat`,
     previewStyle: {
       background:
-        'radial-gradient(at 14% 16%, rgba(165, 180, 252, 0.34) 0px, transparent 52%), linear-gradient(135deg, #f3f6fd 0%, #e9eefb 50%, #edf2fc 100%)',
+        'radial-gradient(at 14% 16%, rgba(125, 211, 252, 0.38) 0px, transparent 54%), linear-gradient(145deg, #f5f9fe 0%, #e8f1fc 50%, #f1f6fd 100%)',
       backgroundImage: `url('${wpLiquidGlass}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
@@ -503,13 +504,13 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
   },
   {
     id: 'theme-bg-dark-liquid-glass',
-    name: '🌙 Nền Kính Lỏng Bóng Đêm (Giao diện riêng)',
+    name: '🌙 Nền Apple Liquid Glass Tối (Giao diện riêng)',
     type: 'image',
     value: darkRainbowGlassWallpaper,
     bg: `url('${darkRainbowGlassWallpaper}') center/cover no-repeat`,
     previewStyle: {
       background:
-        'radial-gradient(at 14% 16%, rgba(99, 102, 241, 0.24) 0px, transparent 52%), linear-gradient(140deg, #0b1221 0%, #111b31 52%, #0e172a 100%)',
+        'radial-gradient(at 14% 16%, rgba(10, 132, 255, 0.28) 0px, transparent 54%), linear-gradient(145deg, #070b13 0%, #0d1628 52%, #09101e 100%)',
       backgroundImage: `url('${darkRainbowGlassWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
@@ -595,13 +596,13 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
   },
   {
     id: 'theme-bg-flat-soft-ui',
-    name: '🎨 Nền Phẳng Mềm Tinh Khiết (Giao diện riêng)',
+    name: '📄 Nền Giấy Trắng Phẳng (Giao diện riêng)',
     type: 'image',
     value: wpFlatSoftUi,
     bg: `url('${wpFlatSoftUi}') center/cover no-repeat`,
     previewStyle: {
       background:
-        'radial-gradient(circle at 14% 16%, rgba(226, 232, 240, 0.55) 0%, transparent 48%), radial-gradient(circle at 86% 84%, rgba(241, 245, 249, 0.70) 0%, transparent 52%), linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 50%, #E2E8F0 100%)',
+        'linear-gradient(180deg, #FAF9F6 0%, #F5F4F0 52%, #EFECE5 100%)',
       backgroundImage: `url('${wpFlatSoftUi}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
@@ -676,7 +677,7 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     bg: `url('${porcelainCeramicWallpaper}') center/cover no-repeat`,
     previewStyle: {
       background:
-        'radial-gradient(circle at 16% 18%, rgba(29, 78, 216, 0.16) 0%, transparent 52%), linear-gradient(145deg, #F4F8FF 0%, #EBF2FE 52%, #E1ECFC 100%)',
+        'radial-gradient(circle at 16% 18%, rgba(29, 78, 216, 0.14) 0%, transparent 52%), linear-gradient(145deg, #F4F8FF 0%, #EBF2FE 52%, #E1ECFC 100%)',
       backgroundImage: `url('${porcelainCeramicWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
@@ -688,12 +689,12 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     id: 'theme-bg-porcelain-ceramic-dark',
     name: '🏺 Nền Gốm Sứ Thanh Hoa Men Lam Đêm (Giao diện riêng)',
     type: 'image',
-    value: porcelainCeramicWallpaper,
-    bg: `url('${porcelainCeramicWallpaper}') center/cover no-repeat`,
+    value: porcelainCeramicDarkWallpaper,
+    bg: `url('${porcelainCeramicDarkWallpaper}') center/cover no-repeat`,
     previewStyle: {
       background:
         'radial-gradient(circle at 18% 18%, rgba(96, 165, 250, 0.22) 0%, transparent 52%), linear-gradient(145deg, #071022 0%, #0F1D38 52%, #050B18 100%)',
-      backgroundImage: `linear-gradient(145deg, rgba(7, 16, 34, 0.78) 0%, rgba(15, 29, 56, 0.84) 100%), url('${porcelainCeramicWallpaper}')`,
+      backgroundImage: `linear-gradient(145deg, rgba(7, 16, 34, 0.24) 0%, rgba(15, 29, 56, 0.18) 100%), url('${porcelainCeramicDarkWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
@@ -1198,8 +1199,8 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     id: 'custom-wp-1787362485474',
     name: 'Hình nền Video #4',
     type: 'video',
-    value: 'https://v1.pinimg.com/videos/iht/hevcMp4V3/cd/8f/44/cd8f44dd4a75d66aeeb1c4343084966a_720w.mp4',
-    bg: 'https://v1.pinimg.com/videos/iht/hevcMp4V3/cd/8f/44/cd8f44dd4a75d66aeeb1c4343084966a_720w.mp4',
+    value: 'https://v1.pinimg.com/videos/iht/expMp4/cd/8f/44/cd8f44dd4a75d66aeeb1c4343084966a_720w.mp4',
+    bg: 'https://v1.pinimg.com/videos/iht/expMp4/cd/8f/44/cd8f44dd4a75d66aeeb1c4343084966a_720w.mp4',
     previewStyle: {
       backgroundSize: 'cover',
       backgroundPosition: 'center',

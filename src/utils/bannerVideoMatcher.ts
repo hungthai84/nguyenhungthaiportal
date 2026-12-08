@@ -1,5 +1,5 @@
 import {
-  DRIVE_AVATARS,
+  DRIVE_BANNER_VIDEOS,
   DRIVE_EXPERIENCE_BANNERS,
   DRIVE_EDUCATION_BANNERS,
   DRIVE_MEMORIES,
@@ -77,7 +77,7 @@ export const BANNER_PAGES: BannerPageMeta[] = [
     labelEn: 'Home Page Banner',
     expectedFilename: 'Trang chủ.mp4',
     keywords: ['home', 'trang-chu', 'main'],
-    posterUrl: DRIVE_AVATARS.hungThai,
+    posterUrl: DRIVE_PROJECT_BANNERS['1.1'],
     previewTitleVi: 'Nguyễn Hùng Thái · Lãnh Đạo Vận Hành CX',
     previewTitleEn: 'Nguyen Hung Thai · CX Operations Leader',
     previewSubtitleVi:
@@ -96,7 +96,7 @@ export const BANNER_PAGES: BannerPageMeta[] = [
     labelEn: 'Wallpaper & Ambient Page Banner',
     expectedFilename: 'Hình nền.mp4',
     keywords: ['hinh-nen', 'wallpaper', 'wallpapers'],
-    posterUrl: DRIVE_AVATARS.hungThai,
+    posterUrl: DRIVE_BANNER_VIDEOS.wallpaper,
     previewTitleVi: 'Hình Nền Động & Không Gian Trực Quan Sáng Tạo',
     previewTitleEn: 'Dynamic Wallpapers & Creative Visual Space',
     previewSubtitleVi:
@@ -229,7 +229,7 @@ export const BANNER_PAGES: BannerPageMeta[] = [
     labelEn: 'Booking & Contact Banner',
     expectedFilename: 'Đặt lịch.mp4',
     keywords: ['dat-lich', 'lien-he', 'contact', 'booking'],
-    posterUrl: DRIVE_AVATARS.hungThai,
+    posterUrl: DRIVE_BANNER_VIDEOS.contact,
     previewTitleVi: 'Đặt Lịch Hẹn & Kết Nối Hợp Tác Chiến Lược',
     previewTitleEn: 'Schedule Consultation & Strategic Partnership',
     previewSubtitleVi:
@@ -248,7 +248,7 @@ export const BANNER_PAGES: BannerPageMeta[] = [
     labelEn: 'Horoscope & Utilities Banner',
     expectedFilename: 'Tử Vi.mp4',
     keywords: ['tu-vi', 'horoscope', 'tien-ich', 'utilities'],
-    posterUrl: DRIVE_AVATARS.hungThai,
+    posterUrl: DRIVE_BANNER_VIDEOS.horoscope,
     previewTitleVi: 'Bản Đồ Tử Vi, Ngũ Hành & Tiện Ích Lãnh Đạo',
     previewTitleEn: 'Horoscope, Five Elements & Executive Utilities',
     previewSubtitleVi:
@@ -267,7 +267,7 @@ export const BANNER_PAGES: BannerPageMeta[] = [
     labelEn: 'About Page Banner',
     expectedFilename: 'Giới thiệu.mp4',
     keywords: ['about', 'gioi-thieu', 'profile'],
-    posterUrl: DRIVE_AVATARS.hungThai,
+    posterUrl: DRIVE_PROJECT_BANNERS['1.3'],
     previewTitleVi: 'Chân Dung Chuyên Gia & Triết Lý Phụng Sự',
     previewTitleEn: 'Executive Profile & Service Philosophy',
     previewSubtitleVi:
@@ -823,14 +823,8 @@ export function generateFullWebsiteExportCode(params: {
     label: '${meta.shortLabelVi}',
     fileName: '${assigned?.fileName || meta.expectedFilename}',
     fileId: '${assigned?.fileId || 'UNASSIGNED'}',
-    directStreamUrl: '${
-      assigned?.directStreamUrl ||
-      `https://drive.google.com/uc?export=download&id=${assigned?.fileId || 'YOUR_FILE_ID'}`
-    }',
-    previewIframeUrl: '${
-      assigned?.previewIframeUrl ||
-      `https://drive.google.com/file/d/${assigned?.fileId || 'YOUR_FILE_ID'}/preview?autoplay=1&mute=1&loop=1`
-    }',
+    directStreamUrl: '${assigned?.directStreamUrl || ''}',
+    previewIframeUrl: '${assigned?.previewIframeUrl || ''}',
     posterUrl: '${meta.posterUrl}',
     title: '${meta.previewTitleVi}',
     subtitle: '${meta.previewSubtitleVi}',
@@ -840,11 +834,7 @@ export function generateFullWebsiteExportCode(params: {
 
   const serviceEntries = SERVICE_DOMAINS_META.map((svc) => {
     const assigned = params.serviceAssignments[svc.id];
-    const imgUrl =
-      assigned?.directImageUrl ||
-      (assigned?.fileId
-        ? `https://lh3.googleusercontent.com/d/${assigned.fileId}`
-        : svc.defaultImageUrl);
+    const imgUrl = assigned?.directImageUrl || svc.defaultImageUrl;
     return `  {
     id: '${svc.id}',
     title: '${svc.titleVi}',

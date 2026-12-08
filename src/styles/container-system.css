@@ -53,7 +53,7 @@ html #about-intro-grid-1 {
   box-sizing: border-box !important;
 }
 
-html #about-hero-video-container,
+html #intro-video-card,
 html #about-personal-info-card-right {
   height: auto !important;
   min-height: 0 !important;
@@ -768,7 +768,7 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   }
 
 
-  /* About Card 1 stacks cleanly to 1 column on mobile <600px so video & 2-tab contact card never squeeze or overflow */
+  /* About Card 1 stacks cleanly to 1 column on mobile <600px */
   html #about-intro-grid-1 {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 10px !important;
@@ -779,10 +779,10 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     flex: 0 0 auto !important;
   }
 
-  html #about-intro-grid-1 > #about-hero-video-container {
+  html #about-intro-grid-1 > #intro-video-card {
     grid-column: 1 / -1 !important;
-    min-height: 220px !important;
-    height: 220px !important;
+    min-height: 260px !important;
+    height: auto !important;
   }
 
   html #about-intro-grid-1 > #about-personal-info-card-right {
@@ -803,16 +803,6 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     grid-column: 1 / -1 !important;
     height: auto !important;
     min-height: 0 !important;
-  }
-
-  #about-bento-grid > #about-hero-video-container {
-    min-height: 250px !important;
-    height: clamp(250px, 58cqi, 310px) !important;
-  }
-
-  #about-bento-grid > #about-hero-video-container[data-hero-mode="map"] {
-    min-height: 310px !important;
-    height: clamp(310px, 68cqi, 360px) !important;
   }
 
   #about-bento-grid > #about-personal-info-card-right {
@@ -962,7 +952,7 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     flex: 1 0 auto !important;
   }
 
-  html #about-intro-grid-1 > #about-hero-video-container,
+  html #about-intro-grid-1 > #intro-video-card,
   html #about-intro-grid-1 > #about-personal-info-card-right {
     grid-column: span 1 / span 1 !important;
     min-height: clamp(260px, 38vh, 370px) !important;
@@ -1013,15 +1003,8 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     align-items: stretch !important;
   }
 
-  #about-bento-grid > #about-hero-video-container {
-    order: 1 !important;
-    grid-column: 1 / -1 !important;
-    min-height: 290px !important;
-    height: clamp(290px, 42cqi, 350px) !important;
-  }
-
   #about-bento-grid > #about-personal-info-card-right {
-    order: 2 !important;
+    order: 1 !important;
     grid-column: 1 / -1 !important;
     min-height: 0 !important;
     height: auto !important;

@@ -282,7 +282,6 @@ test('Phase 7 Component Contract: Zero unauthorized text-[...px] remain in refac
     'src/components/views/ServicesView.tsx',
     'src/components/views/AboutView.tsx',
     'src/components/views/services/ServiceExpandedDetail.tsx',
-    'src/components/views/experience/ExperienceSliderView.tsx',
     'src/components/views/interface/ThemePresetCard.tsx',
     'src/components/views/ExperienceView.tsx',
     'src/components/views/LetterView.tsx',

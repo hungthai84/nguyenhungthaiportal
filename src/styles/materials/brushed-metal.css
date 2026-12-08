@@ -1,0 +1,28 @@
+/* ========================================================================= */
+/* MATERIAL: BRUSHED METAL (KIM LOẠI PHAY XƯỚC)                              */
+/* Directional brushed metallic hairline with crisp linear sheen & precision */
+/* ========================================================================= */
+
+html[data-ums="active"][data-material-id="brushed-metal"] :is(
+  #app-header,
+  #app-footer,
+  [data-shell-surface="main"],
+  .page-main-card,
+  [data-main-card="true"]
+):not(#pdf-page-container) {
+  background-image:
+    var(--ums-sheen-gradient),
+    var(--ums-texture-pattern),
+    var(--ums-main-bg);
+}
+
+html[data-ums="active"][data-material-id="brushed-metal"] :is(
+  [data-section-card="true"],
+  .bento-card,
+  .glass-card
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not(#card-main-letter-content) {
+  background-image:
+    var(--ums-sheen-gradient),
+    var(--ums-texture-pattern),
+    var(--ums-section-bg);
+}

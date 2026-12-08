@@ -393,9 +393,16 @@ html[data-card-style="dark-mica-fluent"] #footer-ai-btn { --nav-pill-accent: #22
 html[data-card-style="dark-mica-fluent"] :is(
   #app-header button.nav-pill,
   #app-footer button.nav-pill,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
   button#header-btn-hungthai-avatar,
   #app-footer #footer-nav-capsule,
+  #footer-nav-capsule,
   #el-p0-div-16,
+  #footer-prev-btn,
+  #footer-next-btn,
+  #weather-widget-card,
   .banner-control-pill,
   .nav-arrow-btn,
   .theme-prev-next-btn,
@@ -406,6 +413,10 @@ html[data-card-style="dark-mica-fluent"] :is(
   box-shadow: var(--shadow-nav-pill), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
   backdrop-filter: blur(16px) saturate(140%) !important;
   -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  color: #f8fafc !important;
+}
+
+html[data-card-style="dark-mica-fluent"] :is(#footer-page-counter, #footer-page-icon) {
   color: #f8fafc !important;
 }
 
@@ -425,13 +436,16 @@ html[data-card-style="dark-mica-fluent"] :is(
 /* Popups, Modals & Dropdowns */
 html[data-card-style="dark-mica-fluent"] :is(
   .banner-dropdown-menu,
+  .spring-dropdown-menu,
   [role="listbox"],
   [role="dialog"] .glass-card,
   .theme-popup,
   .theme-modal-card,
   .theme-pip-player,
   #footer-theme-popup,
-  #footer-lang-popup
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel
 ) {
   background: rgba(15, 20, 36, 0.90) !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;

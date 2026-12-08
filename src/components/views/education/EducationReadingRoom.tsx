@@ -599,7 +599,7 @@ function InteractivePageFlip({
         className={`shrink-0 rounded-md ${
           single
             ? 'w-[200%] self-start'
-            : 'w-full transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]'
+            : 'w-[min(100%,672px)] max-lg:w-[min(100%,570px)] mx-auto transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]'
         }`}
         style={{ transform: `translateX(${single ? -50 : shift * 100}%)` }}
       >
@@ -610,7 +610,7 @@ function InteractivePageFlip({
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
           onPointerLeave={onPointerLeave}
-          className="relative aspect-[10/6.2] max-h-[455px] max-lg:max-h-[390px] max-sm:h-[370px] max-sm:max-h-[56dvh] w-full touch-none select-none cursor-grab active:cursor-grabbing"
+          className="relative aspect-[10/7] max-h-[470px] max-lg:max-h-[399px] max-sm:h-[370px] max-sm:max-h-[56dvh] w-full mx-auto touch-none select-none cursor-grab active:cursor-grabbing"
         >
           {left !== undefined && <Paper side="left">{left}</Paper>}
           {right !== undefined && <Paper side="right">{right}</Paper>}
@@ -896,7 +896,7 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
           {isEn ? `Year ${activeCourse.year}` : `Năm ${activeCourse.year}`} · {activeCourse.code}
         </span>
         <div className="relative my-auto flex flex-col gap-2.5">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 p-2 ring-1 ring-white/25">
+          <span className="inline-flex h-6 w-6 items-center justify-center text-white">
             <CourseIcon course={activeCourse} className="h-full w-full" />
           </span>
           <h2 className="text-base font-bold leading-snug drop-shadow-sm sm:text-lg">
@@ -957,27 +957,36 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={(e) => onOpenLightbox?.(imgSrc, activeCourse.title, e)}
-          aria-label={isEn ? 'Zoom credential image' : 'Phóng to hình ảnh'}
-          className="group relative mb-2.5 grid h-36 w-full shrink-0 cursor-zoom-in place-items-center overflow-hidden rounded-xl border border-black/10 bg-stone-200/70 sm:h-40"
-        >
-          <img
-            src={imgSrc}
-            alt={activeCourse.title}
-            referrerPolicy="no-referrer"
-            onError={(e) => {
-              e.currentTarget.onerror = null;
-              e.currentTarget.src = fallbackImg;
-            }}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-          />
-          <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">
-            <Maximize2 className="h-3 w-3" />
-            <span>{isEn ? 'Zoom' : 'Phóng to'}</span>
-          </span>
-        </button>
+        {imgSrc ? (
+          <button
+            type="button"
+            onClick={(e) => onOpenLightbox?.(imgSrc, activeCourse.title, e)}
+            aria-label={isEn ? 'Zoom credential image' : 'Phóng to hình ảnh'}
+            className="group relative mb-2.5 grid h-36 w-full shrink-0 cursor-zoom-in place-items-center overflow-hidden rounded-xl border border-black/10 bg-stone-200/70 sm:h-40"
+          >
+            <img
+              src={imgSrc}
+              alt={activeCourse.title}
+              referrerPolicy="no-referrer"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = fallbackImg;
+              }}
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+            <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">
+              <Maximize2 className="h-3 w-3" />
+              <span>{isEn ? 'Zoom' : 'Phóng to'}</span>
+            </span>
+          </button>
+        ) : (
+          <div className="mb-2.5 flex h-36 w-full shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl border border-black/10 bg-stone-200/60 text-stone-500 sm:h-40">
+            <GraduationCap className="h-7 w-7 opacity-60" />
+            <span className="text-xs font-semibold">
+              {isEn ? 'No credential image attached' : 'Chưa đính kèm hình ảnh văn bằng'}
+            </span>
+          </div>
+        )}
 
         <div className="flex flex-col gap-1.5 rounded-xl border border-black/8 bg-stone-100/90 p-3">
           <div className="flex items-center justify-between gap-2 border-b border-dashed border-black/12 pb-1.5">
@@ -1044,9 +1053,8 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
         </p>
         <h3 className="mb-3 flex items-start gap-2 border-b border-black/10 pb-2 text-base font-bold leading-snug text-stone-900 sm:text-lg">
           <span
-            className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md p-1"
+            className="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center"
             style={{
-              backgroundColor: `${activeAccent}20`,
               color: activeAccent,
             }}
           >
@@ -1277,7 +1285,7 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
   );
 
   return (
-    <div id="education-reading-room" className="edu-room-root edu-room-pattern">
+    <div id="education-reading-room" className="edu-room-root">
       {/* Main Scroll Area */}
       <div className="relative z-[1] flex flex-1 min-h-0 flex-col justify-between overflow-x-hidden overflow-y-auto no-scrollbar py-3 sm:py-4 pb-5">
         {/* Compact / Expandable Hero Banner Card */}
@@ -1595,7 +1603,7 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
             className={`absolute top-1/2 left-1/2 z-20 h-[min(575px,calc(100%-24px))] max-h-[calc(100%-20px)] w-[min(1180px,calc(100%-20px))] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[var(--radius-card,14px)] shadow-[0_40px_80px_-30px_rgba(30,41,59,0.55),0_0_0_1px_rgba(0,0,0,0.1)] transition-colors duration-300 max-sm:fixed max-sm:inset-x-2 max-sm:bottom-2 max-sm:top-auto max-sm:max-h-[88dvh] max-sm:w-auto max-sm:translate-x-0 max-sm:translate-y-0 ${
               readerOpen
                 ? 'edu-room-reader-dialog flex flex-col items-center justify-center p-3 sm:p-5 max-sm:h-[84dvh]'
-                : 'edu-room-preview-dialog grid grid-cols-[240px_1fr] items-center gap-7 overflow-y-auto p-7 pr-12 lg:grid-cols-[260px_1fr] lg:p-10 lg:pr-12 max-md:grid-cols-1 max-md:gap-4 max-md:p-5 max-md:text-center'
+                : 'edu-room-preview-dialog grid grid-cols-[260px_1fr] items-center gap-7 overflow-y-auto p-7 pr-12 lg:grid-cols-[285px_1fr] lg:p-10 lg:pr-12 max-md:grid-cols-1 max-md:gap-4 max-md:p-5 max-md:text-center'
             }`}
           >
             <button
@@ -1622,13 +1630,13 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
               </div>
             ) : (
               <>
-                {/* Left Column: 3D Book in Exact Shelf Format */}
+                {/* Left Column: 3D Book in Exact Shelf Format Scaled Up Slightly */}
                 <div
-                  className="relative grid h-full min-h-[215px] w-full place-items-center max-md:h-auto max-md:py-2"
+                  className="relative grid h-full min-h-[265px] w-full place-items-center max-md:h-auto max-md:py-2"
                   style={
                     {
-                      '--size': `${Math.max(136, bookSize)}px`,
-                      '--r': `${(Math.max(136, bookSize) * 0.015).toFixed(2)}px`,
+                      '--size': `${Math.round(Math.max(136, bookSize) * 1.28)}px`,
+                      '--r': `${(Math.round(Math.max(136, bookSize) * 1.28) * 0.015).toFixed(2)}px`,
                     } as React.CSSProperties
                   }
                 >
@@ -1701,16 +1709,15 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
 
                   <h2
                     id="edu-room-card-title"
-                    className="inline-flex items-start gap-3 text-[clamp(20px,2.5vw,28px)] font-bold leading-tight tracking-tight text-stone-900 max-md:justify-center"
+                    className="inline-flex items-start gap-2.5 text-[clamp(20px,2.5vw,28px)] font-bold leading-tight tracking-tight text-stone-900 max-md:justify-center"
                   >
                     <span
-                      className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                      className="mt-1.5 flex h-6 w-6 shrink-0 items-center justify-center"
                       style={{
-                        backgroundColor: `${activeAccent}20`,
                         color: activeAccent,
                       }}
                     >
-                      <CourseIcon course={activeCourse} className="h-5 w-5" />
+                      <CourseIcon course={activeCourse} className="h-6 w-6" />
                     </span>
                     <span>{activeCourse.title}</span>
                   </h2>

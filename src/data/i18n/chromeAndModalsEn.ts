@@ -207,9 +207,11 @@ export const CHROME_AND_MODALS_EN: Record<string, string> = {
     'Modern white frosted Glass UI cards paired with iridescent borders, soft prism shadows, and Cyan, Iris, and Blush accents.',
   'Giao diện Glass UI Neon Tối hiện đại: bề mặt kính mờ obsidian sâu thẳm kết hợp viền neon Cyan, Tím Violet và Magenta sắc nét.':
     'Modern Dark Neon Glass UI: deep obsidian frosted glass surfaces accented by crisp Cyan, Violet, and Magenta neon rims.',
-  'Flat Soft UI (Sáng)': 'Flat Soft',
+  'Giao diện giấy phẳng': 'Flat Paper',
+  'Giao Diện Giấy Phẳng': 'Flat Paper',
+  'Flat Soft UI (Sáng)': 'Flat Paper',
   'Flat Soft UI (Tối)': 'Dark Flat',
-  'Flat Soft UI Sáng': 'Flat Soft',
+  'Flat Soft UI Sáng': 'Flat Paper',
   'Flat Soft UI Tối': 'Dark Flat',
   'Bề mặt sứ mờ siêu phẳng và tinh khiết (#FFFFFF), viền hairline mềm mại và bóng đổ khuếch tán đa tầng tạo độ nổi khối dịu êm.':
     'Pure matte porcelain planes (#FFFFFF) with subtle hairline borders and multi-layered diffused shadows for calm elevation.',

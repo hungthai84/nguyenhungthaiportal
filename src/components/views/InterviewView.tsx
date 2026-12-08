@@ -12,16 +12,20 @@ import {
   INTERVIEW_VIDEO_2_STREAM_URL,
   INTERVIEW_VIDEO_2_URL,
 } from '@/data/interview';
+import { AudioWaveform, Play, Square, Volume2, VolumeX } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
-import { WebIcon } from '@/components/ui/WebIcon';
+import { WebIcon, createFaIcon } from '@/components/ui/WebIcon';
+import { SoundEngine } from '@/components/ui/SoundEngine';
 import { cn } from '@/lib/utils';
 import {
   enforceBgVideoAttributes,
+  normalizePlayableMp4Src,
   restartBgVideoLoop,
+  tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
 import { useLanguage } from '@/context/LanguageContext';
-import { useTheme } from '@/hooks/useTheme';
-import { resolveTheme } from '@/config/ui/themeResolver';
+
+const Sparkles = createFaIcon('sparkles');
 
 export interface InterviewViewProps {
   currentTheme?: string;
@@ -49,8 +53,6 @@ const INTERVIEW_VIDEO_SHARED_CLASS =
 export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'liquid-glass' }) => {
   const { showToast } = useToast();
   const { language } = useLanguage();
-  const { cardStyle } = useTheme();
-  const resolvedTheme = resolveTheme(cardStyle || currentTheme);
   const video1Ref = useRef<HTMLVideoElement | null>(null);
   const video2Ref = useRef<HTMLVideoElement | null>(null);
   const hasInitializedRef = useRef<boolean>(false);
@@ -72,11 +74,15 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
   const currentQ = INTERVIEW_QUESTIONS[currentQIdx] || INTERVIEW_QUESTIONS[0];
 
   const getVideo1StreamUrl = useCallback((stage: InterviewStreamStage): string => {
-    return stage === 'alt' ? INTERVIEW_VIDEO_1_ALT_STREAM_URL : INTERVIEW_VIDEO_1_STREAM_URL;
+    return normalizePlayableMp4Src(
+      stage === 'alt' ? INTERVIEW_VIDEO_1_ALT_STREAM_URL : INTERVIEW_VIDEO_1_STREAM_URL
+    );
   }, []);
 
   const getVideo2StreamUrl = useCallback((stage: InterviewStreamStage): string => {
-    return stage === 'alt' ? INTERVIEW_VIDEO_2_ALT_STREAM_URL : INTERVIEW_VIDEO_2_STREAM_URL;
+    return normalizePlayableMp4Src(
+      stage === 'alt' ? INTERVIEW_VIDEO_2_ALT_STREAM_URL : INTERVIEW_VIDEO_2_STREAM_URL
+    );
   }, []);
 
   const enforceVideoAttributes = useCallback((el: HTMLVideoElement | null, muted: boolean, autoplay: boolean) => {
@@ -404,7 +410,17 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
     return () => window.removeEventListener('keydown', handleInterviewShortcuts);
   }, [currentQIdx, selectQuestion, toggleAudio, togglePlayVideo]);
 
-  const handleVideo1Error = () => {
+  const handleVideo1Error = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    const audioOn = !isPlayingVideo2Ref.current && isAudioOnRef.current;
+    if (
+      tryRecoverMp4VideoError(e.currentTarget, INTERVIEW_VIDEO_1_STREAM_URL, {
+        muted: !audioOn,
+        autoplay: !isPlayingVideo2Ref.current,
+        loop: true,
+      })
+    ) {
+      return;
+    }
     if (!INTERVIEW_VIDEO_1_ID) return;
     if (video1StageRef.current === 'primary') {
       loadVideo1('alt');
@@ -414,7 +430,16 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
     }
   };
 
-  const handleVideo2Error = () => {
+  const handleVideo2Error = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    if (
+      tryRecoverMp4VideoError(e.currentTarget, INTERVIEW_VIDEO_2_STREAM_URL, {
+        muted: !isAudioOnRef.current,
+        autoplay: isPlayingVideo2Ref.current,
+        loop: true,
+      })
+    ) {
+      return;
+    }
     if (!INTERVIEW_VIDEO_2_ID) return;
     if (video2StageRef.current === 'primary') {
       loadVideo2('alt', isPlayingVideo2Ref.current);
@@ -471,62 +496,25 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
         className="w-full max-w-full min-w-0 flex-1 min-h-full h-full grid grid-cols-[minmax(0,7fr)_minmax(0,3fr)] grid-rows-[minmax(0,1fr)] items-stretch gap-[15px] overflow-hidden bg-transparent border-0 shadow-none"
       >
         
-        {/* 1. CARD VIDEO PHỎNG VẤN (Framed L2 Video Card matching Chi tiết trả lời) */}
+        {/* 1. CARD VIDEO PHỎNG VẤN (Đồng bộ giao diện Card Video Giới Thiệu) */}
         <section
           id="interview-questions-card"
-          data-element-name="Card Video Phỏng Vấn"
-          data-element-type="card"
-          data-interview-video-card="true"
           data-section-card="true"
+          data-media-card="video"
           data-card-level="2"
           data-card-type="media"
-          data-card-surface={resolvedTheme.effect.surfaceKind}
+          data-card-surface="glass"
           data-card-elevation="elevated"
-          data-card-interaction="static"
+          data-element-name="Card Video Phỏng Vấn"
+          data-element-type="card"
+          data-element-page="interview"
+          data-element-parent="interview-main-content"
           data-video-slot={activeVideoSlot}
           data-video-id={activeVideoId}
-          style={{
-            borderRadius: 'var(--radius-card, 14px)',
-          }}
-          className="bento-card glass-card w-full h-full min-h-0 max-h-full min-w-0 self-stretch rounded-[var(--radius-card,14px)] relative overflow-hidden text-[var(--text-primary)] z-30 flex flex-col justify-between gap-3 border p-[15px] group/video text-left transition-all duration-300"
+          className="bento-card glass-card relative flex flex-col w-full h-full min-h-0 max-h-full min-w-0 self-stretch rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 z-30 text-left overflow-hidden"
         >
-          {/* Thanh tiêu đề Card Video Phỏng Vấn (Đồng bộ với Card Chi tiết trả lời & 24 giao diện) */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border-subcard)] min-w-0 shrink-0">
-            <h1
-              id="interview-hero-banner-title"
-              className="card-title card-header-sync card-title-synced typo-h3 flex items-center gap-2 min-w-0 m-0 font-bold font-play"
-              data-card-title="true"
-              style={{
-                color: 'var(--text-link, var(--color-primary))',
-                textTransform: 'none',
-                fontStyle: 'normal',
-                transform: 'none',
-              }}
-            >
-              <WebIcon name="video" className="w-5 h-5 shrink-0" />
-              <span className="truncate">
-                {language === 'en' ? 'Interview Dialogue Video' : 'Card Video Phỏng Vấn'}
-              </span>
-            </h1>
-
-            <div className="flex items-center gap-1.5 min-w-0 shrink-0">
-              <span className="typo-caption font-semibold text-[var(--text-secondary)] whitespace-nowrap tabular-nums">
-                Video {activeVideoSlot}/2
-              </span>
-              <span aria-hidden="true" className="text-[var(--text-muted)] hidden sm:inline">
-                ·
-              </span>
-              <span className="typo-caption font-medium text-[var(--text-secondary)] truncate hidden sm:inline max-w-[260px]">
-                &quot;Giao lưu cởi mở để thấu hiểu và sẻ chia ♡&quot;
-              </span>
-            </div>
-          </div>
-
-          <div
-            data-media-card="video"
-            className="interview-video-viewport relative w-full flex-1 min-h-[220px] rounded-[calc(var(--radius-card,14px)-4px)] overflow-hidden border border-[var(--border-subcard,rgba(148,163,184,0.28))] flex flex-col justify-between bg-slate-950"
-          >
-            {/* Lớp nền Video Phỏng vấn: Video 1 (mặc định tắt tiếng, vòng lặp) & Video 2 (cùng định dạng Video 1, phát mở tiếng khi bấm Phát Video) */}
+          <div className="relative flex-1 w-full h-full min-h-[220px] rounded-[var(--radius-card,14px)] overflow-hidden bg-slate-950">
+            {/* Lớp nền Video Phỏng vấn: Video 1 (mặc định tắt tiếng, vòng lặp) & Video 2 (phát mở tiếng khi bấm Phát Video) */}
             <div
               id="interview-video-background-layer"
               style={{ containerType: 'size' }}
@@ -760,112 +748,148 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
             )}
             </div>
 
-            {/* Lớp phủ chuyển sắc dưới chân video giúp câu hỏi và nút điều khiển nổi rõ */}
+            {/* Lớp phủ nhẹ ở đáy để nổi bật tiêu đề và nút */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 z-[5] bg-gradient-to-t from-black/75 via-black/30 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-40 z-[5] bg-gradient-to-t from-black/85 via-black/35 to-transparent"
             />
 
-            {/* Hàng dưới trong khung video: Câu hỏi đang chọn (trái) + Nút Phát/Hủy Video & Loa (phải) */}
-            <div
-              id="interview-video-banner-controls"
-              className="relative z-20 mt-auto flex flex-wrap items-end justify-between gap-2 p-2.5 sm:p-3 w-full min-w-0 shrink-0 pointer-events-auto"
-            >
-              <div className="inline-flex items-center gap-2 min-w-0 max-w-full sm:max-w-[60%] px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-md border border-white/15 text-white">
-                <span className="font-mono typo-badge font-bold text-emerald-300 shrink-0 tabular-nums">
-                  Q{String(currentQ.stt).padStart(2, '0')} · {currentQ.timestamp}
-                </span>
-                <span className="typo-caption font-medium text-white/90 truncate">
-                  {currentQ.questionVi.replace(/^Câu hỏi\s*\d+:\s*/, '')}
-                </span>
-              </div>
-
-              {/* Nút Phát Video / Hủy Phát kèm nút bật tắt âm thanh */}
-              <div
-                id="interview-play-video-capsule"
-                style={{ borderRadius: '999px' }}
+            {/* Nhãn trạng thái góc trên trái */}
+            <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white text-xs font-medium z-20 pointer-events-none">
+              <span
+                id="interview-status-dot"
                 className={cn(
-                  'theme-video-capsule video-play-btn video-play-btn--interview ml-auto max-w-[calc(100%-16px)] inline-flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3 py-1 sm:py-1.5 !rounded-[999px] rounded-[999px] transition-all duration-300 cursor-pointer pointer-events-auto select-none shrink-0',
-                  isPlayingVideo2 ? 'is-playing' : ''
+                  'w-2 h-2 rounded-full animate-pulse',
+                  isPlayingVideo2 ? 'bg-amber-400' : 'bg-cyan-400'
                 )}
-              >
-              {/* Nút bật / tắt âm thanh */}
-              <button
-                type="button"
-                id="interview-btn-sound-toggle"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  toggleAudio();
-                }}
-                className={cn(
-                  'video-play-btn__sound w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 cursor-pointer',
-                  isAudioOn ? 'text-current shadow-xs' : 'is-muted text-white shadow-md'
-                )}
-                title={isAudioOn ? 'Tắt tiếng video' : 'Bật âm thanh video'}
-                aria-label={isAudioOn ? 'Tắt tiếng video' : 'Bật âm thanh video'}
-                aria-pressed={isAudioOn}
-              >
-                <span className="flex items-center justify-center">
-                  {isAudioOn ? (
-                    <WebIcon name="volume-2" className="w-3.5 h-3.5 text-current" />
-                  ) : (
-                    <WebIcon name="volume-x" className="w-3.5 h-3.5 text-white" />
-                  )}
-                </span>
-              </button>
+              />
+              <span id="interview-status-label">
+                {isPlayingVideo2
+                  ? isAudioOn
+                    ? 'Video 2 • Đang phỏng vấn'
+                    : 'Video 2 • Đang tắt âm'
+                  : isAudioOn
+                    ? 'Video 1 • Đang bật âm'
+                    : 'Video 1 • Chế độ chờ'}
+              </span>
+            </div>
 
-              {/* Đường ngăn cách dọc */}
-              <div className="w-[1px] h-4 bg-current opacity-25 shrink-0 mx-0.5" />
+            {/* TIÊU ĐỀ & CÂU HỎI HIỆN TẠI TRONG CARD */}
+            <div className="absolute bottom-20 inset-x-0 px-6 text-center pointer-events-none z-10">
+              <span className="inline-block px-2.5 py-0.5 mb-1.5 rounded-md bg-white/10 backdrop-blur-md border border-white/15 typo-badge font-semibold uppercase tracking-wider text-cyan-300">
+                {language === 'en' ? 'Interview Dialogue' : 'Phỏng Vấn Chuyên Gia'} • Câu{' '}
+                {String(currentQ.stt).padStart(2, '0')} · {currentQ.timestamp}
+              </span>
+              <h1
+                id="interview-hero-banner-title"
+                className="text-xl sm:text-2xl font-extrabold text-white tracking-tight drop-shadow-md m-0"
+              >
+                {language === 'en' ? 'Interview Dialogue Video' : 'Phỏng vấn Nguyễn Hùng Thái'}
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-200/90 mt-1 max-w-xl mx-auto drop-shadow m-0 line-clamp-2">
+                {currentQ.questionVi.replace(/^Câu hỏi\s*\d+:\s*/, '')}
+              </p>
+            </div>
 
-              {/* Nút chuyển Video 1 ↔ Video 2 */}
+            {/* CỤM NÚT ĐIỀU KHIỂN TRUNG TÂM Ở ĐÁY VIDEO */}
+            <div className="absolute bottom-5 inset-x-0 flex justify-center px-4 z-20">
               {!isPlayingVideo2 ? (
-                <button
-                  type="button"
-                  id="interview-btn-play-toggle"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handlePlayVideo2();
-                  }}
-                  style={{
-                    paddingLeft: '8px',
-                    paddingRight: '10px',
-                    borderRadius: '999px',
-                  }}
-                  className="inline-flex items-center justify-center gap-2 pr-2 py-1 !rounded-[999px] rounded-[999px] bg-transparent text-current typo-button tracking-wide transition-all duration-200 cursor-pointer font-play"
-                  title="Bấm để chuyển sang Video 2 phỏng vấn và mở âm thanh"
+                <div
+                  id="interview-play-video-capsule"
+                  className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(99,102,241,0.45)] hover:shadow-[0_0_38px_rgba(56,189,248,0.85)] hover:scale-105 transition-all duration-300"
                 >
-                  <span className="flex items-center justify-center">
-                    <WebIcon name="play" className="w-4 h-4 fill-current text-current shrink-0" style={{ height: '16px', width: '16px' }} />
-                  </span>
-                  <span className="typo-button text-current truncate font-play text-left">
-                    Phát Video
-                  </span>
-                </button>
+                  <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#38bdf8,#818cf8,#e879f9,#22d3ee,#38bdf8)]" />
+                  <div className="relative flex items-center bg-slate-950/90 backdrop-blur-xl rounded-full p-1 text-white">
+                    <button
+                      type="button"
+                      id="interview-btn-sound-toggle"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        SoundEngine.playTap();
+                        toggleAudio();
+                      }}
+                      title={isAudioOn ? 'Tắt âm thanh Video 1' : 'Bật âm thanh Video 1'}
+                      aria-label={isAudioOn ? 'Tắt âm thanh Video 1' : 'Bật âm thanh Video 1'}
+                      aria-pressed={isAudioOn}
+                      className="w-9 h-9 rounded-full bg-white/10 hover:bg-indigo-500/40 flex items-center justify-center text-cyan-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
+                    >
+                      {isAudioOn ? (
+                        <Volume2 className="w-4 h-4" />
+                      ) : (
+                        <VolumeX className="w-4 h-4" />
+                      )}
+                    </button>
+                    <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
+                    <button
+                      type="button"
+                      id="interview-btn-play-toggle"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        SoundEngine.playTap();
+                        handlePlayVideo2();
+                      }}
+                      title="Bấm để chuyển sang Video 2 phỏng vấn và mở âm thanh"
+                      className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
+                    >
+                      <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
+                        <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                      </span>
+                      <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-cyan-100 to-indigo-200 bg-clip-text text-transparent whitespace-nowrap">
+                        {language === 'en' ? 'Play Interview' : 'Phát Video'}
+                      </span>
+                      <Sparkles className="w-4 h-4 text-cyan-400 group-hover:rotate-12 transition-transform shrink-0" />
+                    </button>
+                  </div>
+                </div>
               ) : (
-                <button
-                  type="button"
-                  id="interview-btn-play-toggle"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleCancelVideo2();
-                  }}
-                  style={{
-                    paddingLeft: '8px',
-                    paddingRight: '10px',
-                    borderRadius: '999px',
-                  }}
-                  className="inline-flex items-center justify-center gap-2 pr-2 py-1 !rounded-[999px] rounded-[999px] bg-transparent text-current typo-button tracking-wide transition-all duration-200 cursor-pointer font-play"
-                  title="Bấm để hủy video và quay về Video 1"
+                <div
+                  id="interview-play-video-capsule"
+                  className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(244,63,94,0.5)] hover:shadow-[0_0_38px_rgba(251,146,60,0.9)] hover:scale-105 transition-all duration-300"
                 >
-                  <span className="flex items-center justify-center">
-                    <WebIcon name="cancel" className="w-4 h-4 stroke-[2.8] text-current shrink-0" style={{ height: '16px', width: '16px' }} />
-                  </span>
-                  <span className="typo-button text-current truncate font-play text-left">
-                    Hủy Video
-                  </span>
-                </button>
+                  <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#f43f5e,#f59e0b,#fb7185,#f97316,#f43f5e)]" />
+                  <div className="relative flex items-center bg-rose-950/90 backdrop-blur-xl rounded-full p-1 text-white">
+                    <button
+                      type="button"
+                      id="interview-btn-sound-toggle"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        SoundEngine.playTap();
+                        toggleAudio();
+                      }}
+                      title={isAudioOn ? 'Tắt âm thanh Video 2' : 'Bật âm thanh Video 2'}
+                      aria-label={isAudioOn ? 'Tắt âm thanh Video 2' : 'Bật âm thanh Video 2'}
+                      aria-pressed={isAudioOn}
+                      className="w-9 h-9 rounded-full bg-white/10 hover:bg-rose-500/40 flex items-center justify-center text-amber-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
+                    >
+                      {isAudioOn ? (
+                        <Volume2 className="w-4 h-4" />
+                      ) : (
+                        <VolumeX className="w-4 h-4" />
+                      )}
+                    </button>
+                    <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
+                    <button
+                      type="button"
+                      id="interview-btn-play-toggle"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        SoundEngine.playTap();
+                        handleCancelVideo2();
+                      }}
+                      title="Bấm để hủy video và quay về Video 1"
+                      className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
+                    >
+                      <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
+                        <Square className="w-3 h-3 fill-current" />
+                      </span>
+                      <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-amber-100 to-rose-200 bg-clip-text text-transparent whitespace-nowrap">
+                        {language === 'en' ? 'Stop Video' : 'Hủy Video'}
+                      </span>
+                      <AudioWaveform className="w-4 h-4 text-amber-400 animate-pulse shrink-0" />
+                    </button>
+                  </div>
+                </div>
               )}
-              </div>
             </div>
           </div>
         </section>

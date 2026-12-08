@@ -4,13 +4,12 @@ import { TABS_DATA, MENU_ICON_PAGE_ORDER } from '../../data/tabs';
 import { WeatherWidget } from '../common/WeatherWidget';
 import { WebIcon } from '../ui/WebIcon';
 import { SpringDropdownMenu, SpringTick, useSpringDropdownHighlight } from '../ui/SpringDropdown';
-import { useTheme } from '@/hooks/useTheme';
-import { CARD_STYLE_GROUPS, THEME_FOUR_WORD_NAMES, getCardStyleConfig } from '@/config/ui/cardStyles';
-import { resolveFamilySwatches, resolveTheme } from '@/config/ui/themeResolver';
+import { useTheme, useMaterial } from '@/hooks/useTheme';
+import type { MaterialId } from '@/config/ui/material.types';
+import { resolveTheme } from '@/config/ui/themeResolver';
 import { useLanguage, LanguagePreference } from '@/context/LanguageContext';
 import { SoundEngine } from '@/components/ui/SoundEngine';
-
-const UNIFORM_RIGHT_PILL_WIDTH = 164;
+import { cn } from '@/lib/utils';
 
 interface FooterProps {
   currentTabIndex: number;
@@ -149,7 +148,8 @@ const FooterComponent: React.FC<FooterProps> = ({
     }
   };
 
-  const { cardStyle, setCardStyle, isDark } = useTheme();
+  const { cardStyle, isDark, toggleLightDark } = useTheme();
+  const { materialId, activeMaterial, materials, setMaterial } = useMaterial();
   const resolvedFooterTheme = resolveTheme(cardStyle);
   const {
     langPillAccent,
@@ -160,7 +160,6 @@ const FooterComponent: React.FC<FooterProps> = ({
     rightPillAccent,
   } = resolvedFooterTheme.footerAccents;
   const pdfPillAccent = resolvedPdfPillAccent || rightPillAccent;
-  const activeThemeConfig = getCardStyleConfig(cardStyle);
 
   // Theo dõi chiều rộng viewport tối ưu bằng requestAnimationFrame (không gây layout thrashing khi đổi trang)
   useEffect(() => {
@@ -184,22 +183,13 @@ const FooterComponent: React.FC<FooterProps> = ({
 
   const isCompactMobile = viewportWidth < 768;
   const isSmallMobile = viewportWidth < 640;
-  const pillWidthPx = isSmallMobile ? 32 : UNIFORM_RIGHT_PILL_WIDTH;
-  const openUtilityIndex = isLangMenuOpen ? 0 : isThemeMenuOpen ? 1 : null;
-  const activeRightIndex =
-    hoveredRightBtn !== null
-      ? hoveredRightBtn
-      : focusedRightBtn !== null
-        ? focusedRightBtn
-        : openUtilityIndex;
-  // Chỉ tạm ẩn thanh trang ở giữa trên tablet/desktop hẹp (768px–1199px) khi cụm nút phải bung ra; desktop rộng >= 1200px luôn giữ hiển thị
+  const activeHoverOrFocusRightIndex =
+    hoveredRightBtn !== null ? hoveredRightBtn : focusedRightBtn;
+  // Chỉ tạm ẩn thanh trang ở giữa trên tablet/desktop hẹp (640px–1199px) khi hover/focus bung nút phải; desktop rộng >= 1200px luôn giữ hiển thị
   const hideCenterNavCapsule =
-    !isCompactMobile &&
+    !isSmallMobile &&
     viewportWidth < 1200 &&
-    (hoveredRightBtn !== null || focusedRightBtn !== null || openUtilityIndex !== null);
-
-  const exposedRightWidth = viewportWidth < 768 ? 40 : viewportWidth < 1024 ? 36 : 46;
-  const overlapRightPx = Math.max(0, pillWidthPx - exposedRightWidth);
+    (hoveredRightBtn !== null || focusedRightBtn !== null);
 
   const handleRightBtnPointerEnter = (index: number, e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return;
@@ -211,20 +201,24 @@ const FooterComponent: React.FC<FooterProps> = ({
     else if (index === 4) SoundEngine.playPageSpecificSound(13);
   };
 
-  const getDeckItemStyle = (index: number, isPopupOpen = false): React.CSSProperties => {
-    const isHighlighted = activeRightIndex === index;
-    if (isCompactMobile) {
-      return {
-        marginLeft: '0px',
-        zIndex: isPopupOpen ? 9999 : isHighlighted ? 150 : index + 10,
-      };
-    }
-    const isAfterActive = activeRightIndex !== null && index === activeRightIndex + 1;
-    return {
-      marginLeft: index === 0 ? '0px' : isAfterActive ? '-10px' : `-${overlapRightPx}px`,
-      zIndex: isPopupOpen ? 9999 : index + 10,
-    };
+  const handleRightBtnPointerLeave = (index: number, e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    setHoveredRightBtn((prev) => (prev === index ? null : prev));
   };
+
+  const getRightSlotClass = (index: number) => {
+    const isAfterHovered =
+      activeHoverOrFocusRightIndex !== null && index === activeHoverOrFocusRightIndex + 1;
+    return cn(
+      'nav-item-slot relative pointer-events-auto shrink-0',
+      isAfterHovered && 'is-after-hovered'
+    );
+  };
+
+  const getRightSlotStyle = (index: number): React.CSSProperties =>
+    ({
+      '--stack-z': index + 10,
+    }) as React.CSSProperties;
 
   const activeLangTitle = language === 'en' ? 'English' : 'Tiếng Việt';
   const activeLangSub = `${language === 'en' ? 'En' : 'Vi'} · ${isEn ? 'Active' : 'Đang dùng'}`;
@@ -240,11 +234,11 @@ const FooterComponent: React.FC<FooterProps> = ({
       data-placement={mobilePlacement ? 'mobile' : 'desktop'}
       ref={langPopupRef}
       style={{
-        background: 'color-mix(in srgb, var(--bg-popup, var(--bg-card, #ffffff)) 99%, var(--app-bg-base, var(--color-bg, #ffffff)))',
-        backdropFilter: 'blur(24px) saturate(165%)',
-        WebkitBackdropFilter: 'blur(24px) saturate(165%)',
+        background: 'var(--bg-popup, var(--bg-card, #ffffff))',
+        borderColor: 'var(--border-popup, var(--border-card, var(--border-color)))',
+        boxShadow: 'var(--shadow-popup, var(--shadow-card))',
       }}
-      className={`theme-popup absolute bottom-[calc(100%+10px)] ${
+      className={`theme-popup border absolute bottom-[calc(100%+10px)] ${
         mobilePlacement
           ? 'left-1/2 -translate-x-1/2 right-auto w-[min(288px,calc(100vw-24px))]'
           : 'left-auto right-0 w-72'
@@ -298,20 +292,33 @@ const FooterComponent: React.FC<FooterProps> = ({
   );
 
   const renderThemePopup = (mobilePlacement: boolean) => {
-    const applyThemeFromPopup = (mode: typeof cardStyle) => {
-      const targetName = isEn
-        ? THEME_FOUR_WORD_NAMES[mode]?.en || t(getCardStyleConfig(mode).name)
-        : THEME_FOUR_WORD_NAMES[mode]?.vi || getCardStyleConfig(mode).name;
+    const applyMaterialFromPopup = (nextId: MaterialId) => {
+      const targetPreset = materials.find((m) => m.id === nextId);
+      const targetName = targetPreset
+        ? isEn
+          ? targetPreset.nameEn
+          : targetPreset.nameVi
+        : nextId;
       SoundEngine.playGlassChime();
-      setCardStyle(mode);
+      setMaterial(nextId);
       setIsThemeMenuOpen(false);
       setHoveredRightBtn(null);
       setFocusedRightBtn(null);
       rightPillBtnRefs.current[1]?.blur();
       onShowNotification(
         isEn
-          ? `✓ Saved & applied: ${targetName}`
-          : `✓ Đã lưu & áp dụng: ${targetName}`
+          ? `✓ Applied material: ${targetName}`
+          : `✓ Đã áp dụng chất liệu: ${targetName}`
+      );
+    };
+
+    const applyAppearanceFromPopup = (wantDark: boolean) => {
+      SoundEngine.playGlassChime();
+      toggleLightDark(wantDark);
+      onShowNotification(
+        isEn
+          ? `✓ Switched appearance to ${wantDark ? 'Dark' : 'Light'} Mode`
+          : `✓ Đã chuyển sang chế độ ${wantDark ? 'Tối' : 'Sáng'}`
       );
     };
 
@@ -319,25 +326,23 @@ const FooterComponent: React.FC<FooterProps> = ({
       <SpringDropdownMenu
         id="footer-theme-popup"
         role="listbox"
-        aria-label={isEn ? 'Select Theme' : 'Chọn giao diện'}
+        aria-label={isEn ? 'Select Material & Appearance' : 'Chọn Chất Liệu & Chế Độ Sáng/Tối'}
         ref={themePopupRef}
         placement="up"
         origin={mobilePlacement ? '50% 100%' : '100% 100%'}
         itemSelector=".footer-theme-group-row"
         style={{
-          background: 'color-mix(in srgb, var(--bg-popup, var(--bg-card, #ffffff)) 99%, var(--app-bg-base, var(--color-bg, #ffffff)))',
-          borderColor: 'var(--surface-primary-border, var(--border-card, var(--border-color)))',
-          boxShadow: 'var(--surface-primary-shadow, var(--shadow-card))',
-          backdropFilter: 'blur(24px) saturate(165%)',
-          WebkitBackdropFilter: 'blur(24px) saturate(165%)',
+          background: 'var(--bg-popup, var(--bg-card, #ffffff))',
+          borderColor: 'var(--border-popup, var(--border-card, var(--border-color)))',
+          boxShadow: 'var(--shadow-popup, var(--shadow-card))',
         }}
         className={`theme-popup absolute bottom-[calc(100%+10px)] ${
           mobilePlacement
             ? 'left-1/2 -translate-x-1/2 right-auto w-[min(348px,calc(100vw-24px))] max-w-[calc(100vw-24px)]'
             : 'left-auto right-0 w-[348px] max-w-[calc(100vw-32px)]'
-        } rounded-[var(--radius-popup,16px)] border p-2 z-[9999] flex flex-col gap-1 font-play text-left pointer-events-auto`}
+        } rounded-[var(--radius-popup,16px)] border p-2 z-[9999] flex flex-col gap-1.5 font-play text-left pointer-events-auto`}
       >
-        <div className="relative z-10 mb-1">
+        <div className="relative z-10 flex flex-col gap-1.5">
           <button
             id="footer-open-interface-page-btn"
             type="button"
@@ -350,150 +355,146 @@ const FooterComponent: React.FC<FooterProps> = ({
             }}
           >
             <span className="flex items-center gap-2 min-w-0">
-              <WebIcon name="palette" className="w-4 h-4 shrink-0" />
+              <WebIcon name="layers" className="w-4 h-4 shrink-0" />
               <span className="typo-body-sm font-bold truncate">
-                {isEn ? 'Open Theme Studio' : 'Vào trang Giao diện'}
+                {isEn ? 'Open Material Studio' : 'Mở Material Studio'}
               </span>
             </span>
             <WebIcon name="arrow-right" className="w-4 h-4 shrink-0" />
           </button>
+
+          {/* Independent Light / Dark Mode Switch (orthogonal to Material) */}
+          <div
+            role="group"
+            aria-label={isEn ? 'Light / Dark Mode' : 'Chế độ Sáng / Tối'}
+            className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[12px] border"
+            style={{
+              background: 'var(--bg-subcard)',
+              borderColor: 'var(--border-subcard)',
+            }}
+          >
+            <span className="typo-badge font-bold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
+              {isEn ? 'Appearance' : 'Sáng / Tối'}
+            </span>
+            <div
+              className="inline-flex items-center gap-0.5 p-0.5 rounded-full border shrink-0"
+              style={{
+                background: 'var(--bg-card)',
+                borderColor: 'var(--border-subcard)',
+              }}
+            >
+              <button
+                type="button"
+                aria-pressed={!isDark}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  applyAppearanceFromPopup(false);
+                }}
+                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full typo-badge font-bold cursor-pointer whitespace-nowrap ${
+                  !isDark ? '' : 'opacity-75'
+                }`}
+                style={
+                  !isDark
+                    ? {
+                        background: 'var(--bg-button-primary)',
+                        color: 'var(--text-button-primary, #FFFFFF)',
+                      }
+                    : { color: 'var(--text-secondary)' }
+                }
+              >
+                <WebIcon name="sun" className="w-3 h-3 shrink-0" />
+                <span>{isEn ? 'Light' : 'Sáng'}</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={isDark}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  applyAppearanceFromPopup(true);
+                }}
+                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full typo-badge font-bold cursor-pointer whitespace-nowrap ${
+                  isDark ? '' : 'opacity-75'
+                }`}
+                style={
+                  isDark
+                    ? {
+                        background: 'var(--bg-button-primary)',
+                        color: 'var(--text-button-primary, #FFFFFF)',
+                      }
+                    : { color: 'var(--text-secondary)' }
+                }
+              >
+                <WebIcon name="moon" className="w-3 h-3 shrink-0" />
+                <span>{isEn ? 'Dark' : 'Tối'}</span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="relative z-10 max-h-[min(70vh,460px)] overflow-y-auto no-scrollbar flex flex-col gap-1">
-          {CARD_STYLE_GROUPS.map((group) => {
-            const lightMode = group.lightMode || group.defaultMode || group.presets[0]?.id;
-            const darkMode = group.darkMode;
-            const hasDualModes = Boolean(lightMode && darkMode && darkMode !== lightMode);
-            const isLightActive = Boolean(lightMode && cardStyle === lightMode);
-            const isDarkActive = Boolean(hasDualModes && darkMode && cardStyle === darkMode);
-            const isGroupActive = isLightActive || isDarkActive;
-            const groupTitle = isEn ? group.labelEn : group.label;
-            const itemColor = isGroupActive
+        <div className="relative z-10 max-h-[min(64vh,410px)] overflow-y-auto no-scrollbar flex flex-col gap-1">
+          {materials.map((preset) => {
+            const isSelected = materialId === preset.id;
+            const title = isEn ? preset.nameEn : preset.nameVi;
+            const shortTrait = isEn ? preset.shortLabelEn : preset.shortLabelVi;
+            const itemColor = isSelected
               ? 'var(--text-link, var(--color-primary))'
               : 'var(--text-primary)';
-            const swatches = resolveFamilySwatches(group.id);
+            const swatches = isDark ? preset.dark.previewSwatches : preset.light.previewSwatches;
 
             return (
-              <div
-                key={group.id}
-                data-selected={isGroupActive ? 'true' : undefined}
-                className="footer-theme-group-row w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[12px] border border-transparent bg-transparent shadow-none min-w-0"
+              <button
+                key={preset.id}
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                data-selected={isSelected ? 'true' : undefined}
+                onClick={() => applyMaterialFromPopup(preset.id)}
+                className="footer-theme-group-row w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[12px] border border-transparent bg-transparent shadow-none min-w-0 cursor-pointer text-left"
                 style={{
-                  background: 'transparent',
-                  borderColor: 'transparent',
+                  background: isSelected
+                    ? 'color-mix(in srgb, var(--color-primary) 10%, transparent)'
+                    : 'transparent',
+                  borderColor: isSelected
+                    ? 'color-mix(in srgb, var(--color-primary) 32%, transparent)'
+                    : 'transparent',
                   boxShadow: 'none',
                 }}
               >
-                <button
-                  type="button"
-                  onClick={() => {
-                    const preferred = hasDualModes && isDark && darkMode ? darkMode : lightMode;
-                    if (preferred) applyThemeFromPopup(preferred);
-                  }}
-                  className="footer-theme-group-title-btn flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer py-0.5 bg-transparent border-0 shadow-none"
-                  style={{
-                    color: itemColor,
-                    background: 'transparent',
-                    borderColor: 'transparent',
-                    boxShadow: 'none',
-                  }}
-                >
+                <div className="flex items-center gap-2 min-w-0 flex-1">
                   <WebIcon
-                    name={group.icon || 'layers'}
-                    className="w-4 h-4 shrink-0 bg-transparent border-0 shadow-none"
-                    style={{ color: itemColor, strokeWidth: 2.5, background: 'transparent' }}
+                    name={preset.icon || 'layers'}
+                    className="w-4 h-4 shrink-0"
+                    style={{ color: itemColor, strokeWidth: 2.3 }}
                   />
-                  <div className="flex flex-col min-w-0 flex-1 bg-transparent">
+                  <div className="flex flex-col min-w-0 flex-1">
                     <span
-                      className="typo-body-sm font-bold truncate min-w-0 bg-transparent"
-                      style={{ color: itemColor, fontWeight: 700, background: 'transparent' }}
+                      className="typo-body-sm font-bold truncate min-w-0"
+                      style={{ color: itemColor }}
                     >
-                      {groupTitle}
+                      {title}
                     </span>
-                    {swatches.length > 0 && (
-                      <span className="inline-flex items-center flex-wrap gap-1 mt-0.5" aria-hidden="true">
-                        {swatches.map((hex) => (
-                          <span
-                            key={hex}
-                            className="w-2.5 h-2.5 rounded-full border border-white/50 shadow-2xs shrink-0"
-                            style={{ backgroundColor: hex }}
-                          />
-                        ))}
-                      </span>
-                    )}
+                    <span
+                      className="typo-badge truncate opacity-80"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      {shortTrait}
+                    </span>
                   </div>
-                </button>
-
-                <div
-                  role="group"
-                  aria-label={`${groupTitle} ${isEn ? 'Theme Mode' : 'Chế độ giao diện'}`}
-                  className="inline-flex items-center gap-0.5 p-0.5 rounded-full border shrink-0"
-                  style={{
-                    background: 'var(--bg-card)',
-                    borderColor: 'var(--border-subcard)',
-                  }}
-                >
-                  {lightMode && (
-                    <button
-                      type="button"
-                      aria-pressed={isLightActive}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        applyThemeFromPopup(lightMode);
-                      }}
-                      title={
-                        isEn
-                          ? THEME_FOUR_WORD_NAMES[lightMode]?.en
-                          : THEME_FOUR_WORD_NAMES[lightMode]?.vi
-                      }
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full typo-badge font-bold cursor-pointer whitespace-nowrap ${
-                        isLightActive ? '' : 'opacity-75'
-                      }`}
-                      style={
-                        isLightActive
-                          ? {
-                              background: 'var(--bg-button-primary)',
-                              color: 'var(--text-button-primary, #FFFFFF)',
-                            }
-                          : { color: 'var(--text-secondary)' }
-                      }
-                    >
-                      <WebIcon name="sun" className="w-3 h-3 shrink-0" />
-                      <span>{isEn ? 'Light' : 'Sáng'}</span>
-                    </button>
-                  )}
-
-                  {hasDualModes && darkMode && (
-                    <button
-                      type="button"
-                      aria-pressed={isDarkActive}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        applyThemeFromPopup(darkMode);
-                      }}
-                      title={
-                        isEn
-                          ? THEME_FOUR_WORD_NAMES[darkMode]?.en
-                          : THEME_FOUR_WORD_NAMES[darkMode]?.vi
-                      }
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full typo-badge font-bold cursor-pointer whitespace-nowrap ${
-                        isDarkActive ? '' : 'opacity-75'
-                      }`}
-                      style={
-                        isDarkActive
-                          ? {
-                              background: 'var(--bg-button-primary)',
-                              color: 'var(--text-button-primary, #FFFFFF)',
-                            }
-                          : { color: 'var(--text-secondary)' }
-                      }
-                    >
-                      <WebIcon name="moon" className="w-3 h-3 shrink-0" />
-                      <span>{isEn ? 'Dark' : 'Tối'}</span>
-                    </button>
-                  )}
                 </div>
-              </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="inline-flex items-center gap-1" aria-hidden="true">
+                    {swatches.slice(0, 3).map((hex, idx) => (
+                      <span
+                        key={`${preset.id}-${idx}`}
+                        className="w-2.5 h-2.5 rounded-full border border-white/50 shadow-2xs shrink-0"
+                        style={{ backgroundColor: hex }}
+                      />
+                    ))}
+                  </span>
+                  {isSelected && <SpringTick active={isSelected} className="ml-0.5" />}
+                </div>
+              </button>
             );
           })}
         </div>
@@ -678,337 +679,289 @@ const FooterComponent: React.FC<FooterProps> = ({
       >
         <div
           id="el-p0-div-113"
+          data-btn-style="pill-flat"
+          data-theme-family={resolvedFooterTheme.familyId}
           className={`relative flex flex-nowrap items-center justify-end py-0 overflow-visible ${
-            isCompactMobile ? 'gap-[3px] sm:gap-1.5' : ''
+            isSmallMobile ? 'gap-[3px]' : ''
           }`}
         >
           {/* Button 0: Ngôn Ngữ */}
           <div
             ref={langMenuRef}
+            data-nav-key="footer-lang"
             onPointerEnter={(e) => handleRightBtnPointerEnter(0, e)}
-            style={getDeckItemStyle(0, isLangMenuOpen)}
-            className="relative pointer-events-auto shrink-0 transition-[margin] duration-250 ease-out"
+            onPointerLeave={(e) => handleRightBtnPointerLeave(0, e)}
+            style={getRightSlotStyle(0)}
+            className={getRightSlotClass(0)}
           >
-            <div
-              className="nav-pill-wrapper group/menu-btn relative inline-flex items-center justify-between rounded-[999px] select-none w-max h-auto p-0"
-              style={{ width: `${pillWidthPx}px` }}
+            <button
+              ref={(el) => {
+                rightPillBtnRefs.current[0] = el;
+              }}
+              id="footer-lang-btn"
+              type="button"
+              data-selectable="true"
+              data-nav-key="footer-lang"
+              data-active={isLangMenuOpen ? 'true' : 'false'}
+              aria-haspopup="listbox"
+              aria-controls="footer-lang-popup"
+              onFocus={() => setFocusedRightBtn(0)}
+              onClick={(e) => {
+                if (e.detail > 0) e.currentTarget.blur();
+                SoundEngine.playTap();
+                setIsThemeMenuOpen(false);
+                setIsLangMenuOpen((prev) => !prev);
+              }}
+              title={
+                isEn
+                  ? `Language: ${activeLangTitle} (${activeLangSub})`
+                  : `Ngôn ngữ: ${activeLangTitle} (${activeLangSub})`
+              }
+              aria-expanded={isLangMenuOpen}
+              style={
+                {
+                  '--nav-pill-accent': langPillAccent,
+                } as React.CSSProperties
+              }
+              className={cn('nav-item-btn', isLangMenuOpen && 'is-active')}
             >
-              <button
-                ref={(el) => {
-                  rightPillBtnRefs.current[0] = el;
-                }}
-                id="footer-lang-btn"
-                type="button"
-                data-active={isLangMenuOpen ? 'true' : 'false'}
-                aria-haspopup="listbox"
-                aria-controls="footer-lang-popup"
-                onFocus={() => setFocusedRightBtn(0)}
-                onClick={() => {
-                  SoundEngine.playTap();
-                  setIsThemeMenuOpen(false);
-                  setIsLangMenuOpen((prev) => !prev);
-                }}
-                title={
-                  isEn
-                    ? `Language: ${activeLangTitle} (${activeLangSub})`
-                    : `Ngôn ngữ: ${activeLangTitle} (${activeLangSub})`
-                }
-                aria-expanded={isLangMenuOpen}
-                className="nav-pill relative z-10 inline-flex items-center justify-center sm:justify-start rounded-[999px] gap-0 sm:gap-[8px] cursor-pointer border"
-                style={
-                  {
-                    '--nav-pill-accent': langPillAccent,
-                    width: `${pillWidthPx}px`,
-                    height: isSmallMobile ? '36px' : '50px',
-                    minHeight: isSmallMobile ? '36px' : '50px',
-                    paddingTop: isSmallMobile ? '1px' : '4px',
-                    paddingBottom: isSmallMobile ? '1px' : '4px',
-                    paddingLeft: isSmallMobile ? '1px' : '12px',
-                    paddingRight: isSmallMobile ? '1px' : '12px',
-                    fontWeight: 'normal',
-                  } as React.CSSProperties
-                }
-              >
-                <div className="nav-pill-icon-badge relative z-10 w-[30px] h-[30px] sm:w-[34px] sm:h-[34px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
-                  <WebIcon name="languages" isActive={isLangMenuOpen} isHovered={hoveredRightBtn === 0} className="nav-pill-icon-svg w-[17px] h-[17px] sm:w-[19px] sm:h-[19px] shrink-0" />
-                </div>
-                {!isSmallMobile && <div className="nav-pill-divider relative z-10 w-[1.5px] h-[22px] shrink-0 rounded-[999px]" />}
-                {!isSmallMobile && (
-                  <div className="relative z-10 flex flex-col text-left justify-center min-w-0 flex-1 h-full">
-                    <span
-                      data-no-translate="true"
-                      style={{
-                        fontWeight: 'bold',
-                      }}
-                      className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate"
-                    >
-                      {activeLangTitle}
-                    </span>
-                  </div>
-                )}
-              </button>
-            </div>
-
-            {/* Popup Danh sách Ngôn Ngữ (Desktop/Tablet >= 768px gắn trực tiếp vào nút) */}
-            {!isCompactMobile && renderLangPopup(false)}
+              <span className="nav-item-icon-wrap" aria-hidden="true">
+                <WebIcon
+                  name="languages"
+                  isActive={isLangMenuOpen}
+                  isHovered={hoveredRightBtn === 0}
+                  className="nav-pill-icon-svg w-[19px] h-[19px] shrink-0 block"
+                />
+              </span>
+              {!isSmallMobile && (
+                <span
+                  data-no-translate="true"
+                  className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate"
+                >
+                  {activeLangTitle}
+                </span>
+              )}
+              <span className="nav-active-indicator" aria-hidden="true" />
+            </button>
           </div>
 
           {/* Button 1: Giao diện */}
           <div
             ref={themeMenuRef}
+            data-nav-key="footer-theme"
             onPointerEnter={(e) => handleRightBtnPointerEnter(1, e)}
-            style={getDeckItemStyle(1, isThemeMenuOpen)}
-            className="relative pointer-events-auto shrink-0 transition-[margin] duration-250 ease-out"
+            onPointerLeave={(e) => handleRightBtnPointerLeave(1, e)}
+            style={getRightSlotStyle(1)}
+            className={getRightSlotClass(1)}
           >
-            <div
-              className="nav-pill-wrapper group/menu-btn relative inline-flex items-center justify-between rounded-[999px] select-none w-max h-auto p-0"
-              style={{ width: `${pillWidthPx}px` }}
+            <button
+              ref={(el) => {
+                rightPillBtnRefs.current[1] = el;
+              }}
+              id="footer-appearance-btn"
+              type="button"
+              data-selectable="true"
+              data-nav-key="footer-theme"
+              aria-haspopup="listbox"
+              aria-controls="footer-theme-popup"
+              aria-current={currentTabIndex === 15 ? 'page' : undefined}
+              data-active={currentTabIndex === 15 || isThemeMenuOpen ? 'true' : 'false'}
+              onFocus={() => setFocusedRightBtn(1)}
+              onClick={(e) => {
+                if (e.detail > 0) e.currentTarget.blur();
+                SoundEngine.playTap();
+                setIsLangMenuOpen(false);
+                setIsThemeMenuOpen((prev) => !prev);
+              }}
+              title={
+                isEn
+                  ? `Material: ${activeMaterial.preset.nameEn} (${isDark ? 'Dark' : 'Light'})`
+                  : `Chất liệu: ${activeMaterial.preset.nameVi} (${isDark ? 'Tối' : 'Sáng'})`
+              }
+              aria-expanded={isThemeMenuOpen}
+              style={
+                {
+                  '--nav-pill-accent': appearancePillAccent,
+                } as React.CSSProperties
+              }
+              className={cn(
+                'nav-item-btn',
+                (currentTabIndex === 15 || isThemeMenuOpen) && 'is-active'
+              )}
             >
-              <button
-                ref={(el) => {
-                  rightPillBtnRefs.current[1] = el;
-                }}
-                id="footer-appearance-btn"
-                type="button"
-                aria-haspopup="listbox"
-                aria-controls="footer-theme-popup"
-                    aria-current={currentTabIndex === 15 ? 'page' : undefined}
-                    data-active={currentTabIndex === 15 || isThemeMenuOpen ? 'true' : 'false'}
-                    onFocus={() => setFocusedRightBtn(1)}
-                    onClick={() => {
-                      SoundEngine.playTap();
-                      setIsLangMenuOpen(false);
-                      setIsThemeMenuOpen((prev) => !prev);
-                    }}
-                    title={
-                      isEn
-                        ? `Theme (${THEME_FOUR_WORD_NAMES[cardStyle]?.en || t(activeThemeConfig.shortBadge)})`
-                        : `Giao diện (${THEME_FOUR_WORD_NAMES[cardStyle]?.vi || activeThemeConfig.shortBadge})`
-                    }
-                    aria-expanded={isThemeMenuOpen}
-                    className="nav-pill relative z-10 inline-flex items-center justify-center sm:justify-start rounded-[999px] gap-0 sm:gap-[8px] cursor-pointer border"
-                    style={
-                      {
-                        '--nav-pill-accent': appearancePillAccent,
-                        width: `${pillWidthPx}px`,
-                        height: isSmallMobile ? '36px' : '50px',
-                        minHeight: isSmallMobile ? '36px' : '50px',
-                        paddingTop: isSmallMobile ? '1px' : '4px',
-                        paddingBottom: isSmallMobile ? '1px' : '4px',
-                        paddingLeft: isSmallMobile ? '1px' : '12px',
-                        paddingRight: isSmallMobile ? '1px' : '12px',
-                        fontWeight: 'normal',
-                      } as React.CSSProperties
-                    }
-                  >
-                    <div className="nav-pill-icon-badge relative z-10 w-[30px] h-[30px] sm:w-[34px] sm:h-[34px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
-                      <WebIcon name="layers" isActive={currentTabIndex === 15 || isThemeMenuOpen} isHovered={hoveredRightBtn === 1} className="nav-pill-icon-svg w-[17px] h-[17px] sm:w-[19px] sm:h-[19px] shrink-0" />
-                    </div>
-                    {!isSmallMobile && <div className="nav-pill-divider relative z-10 w-[1.5px] h-[22px] shrink-0 rounded-[999px]" />}
-                    {!isSmallMobile && (
-                      <div className="relative z-10 flex flex-col text-left justify-center min-w-0 flex-1 h-full">
-                        <span
-                          style={{
-                            fontWeight: 'bold',
-                          }}
-                          className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate"
-                        >
-                          {isEn ? 'Theme' : 'Giao Diện'}
-                        </span>
-                      </div>
-                    )}
-                  </button>
-                </div>
-
-                {/* Popup Menu Giao Diện (Desktop/Tablet >= 768px gắn trực tiếp vào nút) */}
-                <AnimatePresence>
-                  {!isCompactMobile && isThemeMenuOpen && renderThemePopup(false)}
-                </AnimatePresence>
-              </div>
+              <span className="nav-item-icon-wrap" aria-hidden="true">
+                <WebIcon
+                  name="layers"
+                  isActive={currentTabIndex === 15 || isThemeMenuOpen}
+                  isHovered={hoveredRightBtn === 1}
+                  className="nav-pill-icon-svg w-[19px] h-[19px] shrink-0 block"
+                />
+              </span>
+              {!isSmallMobile && (
+                <span className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate">
+                  {isEn ? 'Theme' : 'Giao Diện'}
+                </span>
+              )}
+              <span className="nav-active-indicator" aria-hidden="true" />
+            </button>
+          </div>
 
           {/* Button 2: Hình Nền */}
           <div
+            data-nav-key="footer-wallpaper"
             onPointerEnter={(e) => handleRightBtnPointerEnter(2, e)}
-            style={getDeckItemStyle(2)}
-            className="relative pointer-events-auto shrink-0 transition-[margin] duration-250 ease-out"
+            onPointerLeave={(e) => handleRightBtnPointerLeave(2, e)}
+            style={getRightSlotStyle(2)}
+            className={getRightSlotClass(2)}
           >
-            <div
-              className="nav-pill-wrapper group/menu-btn relative inline-flex items-center justify-between rounded-[999px] select-none w-max h-auto p-0"
-              style={{ width: `${pillWidthPx}px` }}
+            <button
+              ref={(el) => {
+                rightPillBtnRefs.current[2] = el;
+              }}
+              id="footer-wallpaper-btn"
+              type="button"
+              data-selectable="true"
+              data-nav-key="footer-wallpaper"
+              aria-current={currentTabIndex === 14 ? 'page' : undefined}
+              data-active={currentTabIndex === 14 ? 'true' : 'false'}
+              onFocus={() => setFocusedRightBtn(2)}
+              onClick={(e) => {
+                e.currentTarget.blur();
+                handleWallpaperClick();
+              }}
+              title={isEn ? 'Wallpaper (Customize)' : 'Hình Nền (Tùy chỉnh)'}
+              style={
+                {
+                  '--nav-pill-accent': wallpaperPillAccent,
+                } as React.CSSProperties
+              }
+              className={cn('nav-item-btn', currentTabIndex === 14 && 'is-active')}
             >
-              <button
-                ref={(el) => {
-                  rightPillBtnRefs.current[2] = el;
-                }}
-                id="footer-wallpaper-btn"
-                type="button"
-                aria-current={currentTabIndex === 14 ? 'page' : undefined}
-                data-active={currentTabIndex === 14 ? 'true' : 'false'}
-                onFocus={() => setFocusedRightBtn(2)}
-                onClick={(e) => {
-                  e.currentTarget.blur();
-                  handleWallpaperClick();
-                }}
-                title={isEn ? 'Wallpaper (Customize)' : 'Hình Nền (Tùy chỉnh)'}
-                className="nav-pill relative z-10 inline-flex items-center justify-center sm:justify-start rounded-[999px] gap-0 sm:gap-[8px] cursor-pointer border"
-                style={
-                  {
-                    '--nav-pill-accent': wallpaperPillAccent,
-                    width: `${pillWidthPx}px`,
-                    height: isSmallMobile ? '36px' : '50px',
-                    minHeight: isSmallMobile ? '36px' : '50px',
-                    paddingTop: isSmallMobile ? '1px' : '4px',
-                    paddingBottom: isSmallMobile ? '1px' : '4px',
-                    paddingLeft: isSmallMobile ? '1px' : '12px',
-                    paddingRight: isSmallMobile ? '1px' : '12px',
-                    fontWeight: 'normal',
-                  } as React.CSSProperties
-                }
-              >
-                <div className="nav-pill-icon-badge relative z-10 w-[30px] h-[30px] sm:w-[34px] sm:h-[34px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
-                  <WebIcon name="image" isActive={currentTabIndex === 14} isHovered={hoveredRightBtn === 2} className="nav-pill-icon-svg w-[17px] h-[17px] sm:w-[19px] sm:h-[19px] shrink-0" />
-                </div>
-                {!isSmallMobile && <div className="nav-pill-divider relative z-10 w-[1.5px] h-[22px] shrink-0 rounded-[999px]" />}
-                {!isSmallMobile && (
-                  <div className="relative z-10 flex flex-col text-left justify-center min-w-0 flex-1 h-full">
-                    <span
-                      style={{
-                        fontWeight: 'bold',
-                      }}
-                      className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate"
-                    >
-                      {isEn ? 'Wallpaper' : 'Hình Nền'}
-                    </span>
-                  </div>
-                )}
-              </button>
-            </div>
+              <span className="nav-item-icon-wrap" aria-hidden="true">
+                <WebIcon
+                  name="image"
+                  isActive={currentTabIndex === 14}
+                  isHovered={hoveredRightBtn === 2}
+                  className="nav-pill-icon-svg w-[19px] h-[19px] shrink-0 block"
+                />
+              </span>
+              {!isSmallMobile && (
+                <span className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate">
+                  {isEn ? 'Wallpaper' : 'Hình Nền'}
+                </span>
+              )}
+              <span className="nav-active-indicator" aria-hidden="true" />
+            </button>
           </div>
 
           {/* Button 3: Tải PDF */}
           <div
+            data-nav-key="footer-pdf"
             onPointerEnter={(e) => handleRightBtnPointerEnter(3, e)}
-            style={getDeckItemStyle(3)}
-            className="relative pointer-events-auto shrink-0 transition-[margin] duration-250 ease-out"
+            onPointerLeave={(e) => handleRightBtnPointerLeave(3, e)}
+            style={getRightSlotStyle(3)}
+            className={getRightSlotClass(3)}
           >
-            <div
-              className="nav-pill-wrapper group/menu-btn relative inline-flex items-center justify-between rounded-[999px] select-none w-max h-auto p-0"
-              style={{ width: `${pillWidthPx}px` }}
+            <button
+              ref={(el) => {
+                rightPillBtnRefs.current[3] = el;
+              }}
+              id="footer-pdf-btn"
+              type="button"
+              data-selectable="true"
+              data-nav-key="footer-pdf"
+              aria-current={currentTabIndex === 16 ? 'page' : undefined}
+              data-active={currentTabIndex === 16 ? 'true' : 'false'}
+              aria-label={isEn ? 'Open & Download PDF CV' : 'Mở trang Tải PDF hồ sơ'}
+              onFocus={() => setFocusedRightBtn(3)}
+              onClick={(e) => {
+                e.currentTarget.blur();
+                handleOpenPdfClick();
+              }}
+              title={isEn ? 'Download PDF CV' : 'Tải PDF hồ sơ năng lực'}
+              style={
+                {
+                  '--nav-pill-accent': pdfPillAccent,
+                } as React.CSSProperties
+              }
+              className={cn('nav-item-btn', currentTabIndex === 16 && 'is-active')}
             >
-              <button
-                ref={(el) => {
-                  rightPillBtnRefs.current[3] = el;
-                }}
-                id="footer-pdf-btn"
-                type="button"
-                aria-current={currentTabIndex === 16 ? 'page' : undefined}
-                data-active={currentTabIndex === 16 ? 'true' : 'false'}
-                aria-label={isEn ? 'Open & Download PDF CV' : 'Mở trang Tải PDF hồ sơ'}
-                onFocus={() => setFocusedRightBtn(3)}
-                onClick={(e) => {
-                  e.currentTarget.blur();
-                  handleOpenPdfClick();
-                }}
-                title={isEn ? 'Download PDF CV' : 'Tải PDF hồ sơ năng lực'}
-                className="nav-pill relative z-10 inline-flex items-center justify-center sm:justify-start rounded-[999px] gap-0 sm:gap-[8px] cursor-pointer border"
-                style={
-                  {
-                    '--nav-pill-accent': pdfPillAccent,
-                    width: `${pillWidthPx}px`,
-                    height: isSmallMobile ? '36px' : '50px',
-                    minHeight: isSmallMobile ? '36px' : '50px',
-                    paddingTop: isSmallMobile ? '1px' : '4px',
-                    paddingBottom: isSmallMobile ? '1px' : '4px',
-                    paddingLeft: isSmallMobile ? '1px' : '12px',
-                    paddingRight: isSmallMobile ? '1px' : '12px',
-                    fontWeight: 'normal',
-                  } as React.CSSProperties
-                }
-              >
-                <div className="nav-pill-icon-badge relative z-10 w-[30px] h-[30px] sm:w-[34px] sm:h-[34px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
-                  <WebIcon name="file-text" isActive={currentTabIndex === 16} isHovered={hoveredRightBtn === 3} className="nav-pill-icon-svg w-[17px] h-[17px] sm:w-[19px] sm:h-[19px] shrink-0" />
-                </div>
-                {!isSmallMobile && <div className="nav-pill-divider relative z-10 w-[1.5px] h-[22px] shrink-0 rounded-[999px]" />}
-                {!isSmallMobile && (
-                  <div className="relative z-10 flex flex-col text-left justify-center min-w-0 flex-1 h-full">
-                    <span
-                      style={{
-                        fontWeight: 'bold',
-                      }}
-                      className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate"
-                    >
-                      {isEn ? 'PDF CV' : 'Tải PDF'}
-                    </span>
-                  </div>
-                )}
-              </button>
-            </div>
+              <span className="nav-item-icon-wrap" aria-hidden="true">
+                <WebIcon
+                  name="file-text"
+                  isActive={currentTabIndex === 16}
+                  isHovered={hoveredRightBtn === 3}
+                  className="nav-pill-icon-svg w-[19px] h-[19px] shrink-0 block"
+                />
+              </span>
+              {!isSmallMobile && (
+                <span className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate">
+                  {isEn ? 'PDF CV' : 'Tải PDF'}
+                </span>
+              )}
+              <span className="nav-active-indicator" aria-hidden="true" />
+            </button>
           </div>
 
           {/* Button 4: AI Hỗ trợ */}
           <div
+            data-nav-key="footer-ai"
             onPointerEnter={(e) => handleRightBtnPointerEnter(4, e)}
-            style={getDeckItemStyle(4)}
-            className="relative pointer-events-auto shrink-0 transition-[margin] duration-250 ease-out"
+            onPointerLeave={(e) => handleRightBtnPointerLeave(4, e)}
+            style={getRightSlotStyle(4)}
+            className={getRightSlotClass(4)}
           >
-            <div
-              className="nav-pill-wrapper group/menu-btn relative inline-flex items-center justify-between rounded-[999px] select-none w-max h-auto p-0"
-              style={{ width: `${pillWidthPx}px` }}
+            <button
+              ref={(el) => {
+                rightPillBtnRefs.current[4] = el;
+              }}
+              id="footer-ai-btn"
+              type="button"
+              data-selectable="true"
+              data-nav-key="footer-ai"
+              aria-current={currentTabIndex === 13 ? 'page' : undefined}
+              data-active={currentTabIndex === 13 ? 'true' : 'false'}
+              aria-label={isEn ? 'Open AI Tri Nhan (24/7 Support)' : 'Mở AI Trí Nhân (Hỗ trợ 24/7)'}
+              onFocus={() => setFocusedRightBtn(4)}
+              onClick={(e) => {
+                SoundEngine.playTap();
+                setIsLangMenuOpen(false);
+                setIsThemeMenuOpen(false);
+                setHoveredRightBtn(null);
+                setFocusedRightBtn(null);
+                e.currentTarget.blur();
+                onOpenAiAssistant();
+              }}
+              title={isEn ? 'AI Tri Nhan (24/7 Support)' : 'AI Trí Nhân (Hỗ trợ 24/7)'}
+              style={
+                {
+                  '--nav-pill-accent': aiPillAccent,
+                } as React.CSSProperties
+              }
+              className={cn('nav-item-btn', currentTabIndex === 13 && 'is-active')}
             >
-              <button
-                ref={(el) => {
-                  rightPillBtnRefs.current[4] = el;
-                }}
-                id="footer-ai-btn"
-                type="button"
-                aria-current={currentTabIndex === 13 ? 'page' : undefined}
-                data-active={currentTabIndex === 13 ? 'true' : 'false'}
-                aria-label={isEn ? 'Open AI Tri Nhan (24/7 Support)' : 'Mở AI Trí Nhân (Hỗ trợ 24/7)'}
-                onFocus={() => setFocusedRightBtn(4)}
-                onClick={(e) => {
-                  SoundEngine.playTap();
-                  setIsLangMenuOpen(false);
-                  setIsThemeMenuOpen(false);
-                  setHoveredRightBtn(null);
-                  setFocusedRightBtn(null);
-                  e.currentTarget.blur();
-                  onOpenAiAssistant();
-                }}
-                title={isEn ? 'AI Tri Nhan (24/7 Support)' : 'AI Trí Nhân (Hỗ trợ 24/7)'}
-                className="nav-pill relative z-10 inline-flex items-center justify-center sm:justify-start rounded-[999px] gap-0 sm:gap-[8px] cursor-pointer border"
-                style={
-                  {
-                    '--nav-pill-accent': aiPillAccent,
-                    width: `${pillWidthPx}px`,
-                    height: isSmallMobile ? '36px' : '50px',
-                    minHeight: isSmallMobile ? '36px' : '50px',
-                    paddingTop: isSmallMobile ? '1px' : '4px',
-                    paddingBottom: isSmallMobile ? '1px' : '4px',
-                    paddingLeft: isSmallMobile ? '1px' : '12px',
-                    paddingRight: isSmallMobile ? '1px' : '12px',
-                    fontWeight: 'normal',
-                  } as React.CSSProperties
-                }
-              >
-                <div className="nav-pill-icon-badge relative z-10 w-[30px] h-[30px] sm:w-[34px] sm:h-[34px] rounded-full flex items-center justify-center shrink-0 leading-none p-0 overflow-hidden ring-1 ring-white/30">
-                  <WebIcon name="bot" isActive={currentTabIndex === 13} isHovered={hoveredRightBtn === 4} className="nav-pill-icon-svg w-[17px] h-[17px] sm:w-[19px] sm:h-[19px] shrink-0" />
-                </div>
-                {!isSmallMobile && <div className="nav-pill-divider relative z-10 w-[1.5px] h-[22px] shrink-0 rounded-[999px]" />}
-                {!isSmallMobile && (
-                  <div className="relative z-10 flex flex-col text-left justify-center min-w-0 flex-1 h-full">
-                    <span
-                      style={{
-                        fontWeight: 'bold',
-                      }}
-                      className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate"
-                    >
-                      {isEn ? 'AI Tri Nhan' : 'AI Trí Nhân'}
-                    </span>
-                  </div>
-                )}
-              </button>
-            </div>
+              <span className="nav-item-icon-wrap" aria-hidden="true">
+                <WebIcon
+                  name="bot"
+                  isActive={currentTabIndex === 13}
+                  isHovered={hoveredRightBtn === 4}
+                  className="nav-pill-icon-svg w-[19px] h-[19px] shrink-0 block"
+                />
+              </span>
+              {!isSmallMobile && (
+                <span className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate">
+                  {isEn ? 'AI Tri Nhan' : 'AI Trí Nhân'}
+                </span>
+              )}
+              <span className="nav-active-indicator" aria-hidden="true" />
+            </button>
           </div>
+
+          {/* Popups Desktop/Tablet (>= 768px) neo trực tiếp vào cụm nút phải để không đẩy z-index slot */}
+          {!isCompactMobile && renderLangPopup(false)}
+          <AnimatePresence>
+            {!isCompactMobile && isThemeMenuOpen && renderThemePopup(false)}
+          </AnimatePresence>
         </div>
       </div>
       </div>

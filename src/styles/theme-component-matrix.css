@@ -1,0 +1,2329 @@
+/* ========================================================================= */
+/* UNIFIED 25-THEME × FULL-COMPONENT MATERIAL HARMONIZATION MATRIX           */
+/* Synchronizes every website component (header pin, footer pagination,      */
+/* mobile floating nav, weather card, hero circle frame, services/education/ */
+/* systems/experience/projects/interface cards, buttons, inputs & modals)    */
+/* with the authentic material physics of all 25 active themes.              */
+/* Zero bare :root / body selectors.                                         */
+/* ========================================================================= */
+
+/* ------------------------------------------------------------------------- */
+/* 1. PER-THEME MATERIAL TOKENS (ALL 25 ACTIVE THEMES / 12 FAMILIES)         */
+/* ------------------------------------------------------------------------- */
+
+/* 1A. Apple Liquid Glass (Light) */
+html[data-card-style="liquid-glass"] {
+  --tc-backdrop: var(--lg-control-backdrop, blur(18px) saturate(215%) brightness(1.07));
+  --tc-card-backdrop: var(--lg-card-backdrop, blur(20px) saturate(205%) brightness(1.05));
+  --tc-capsule-bg: var(--lg-control-fill);
+  --tc-capsule-border: rgba(255, 255, 255, 0.90);
+  --tc-capsule-shadow: var(--lg-control-shadow);
+  --tc-btn-bg: var(--lg-control-fill);
+  --tc-btn-hover-bg: var(--lg-control-hover-fill);
+  --tc-btn-border: rgba(255, 255, 255, 0.86);
+  --tc-btn-hover-border: rgba(255, 255, 255, 0.98);
+  --tc-btn-shadow: var(--lg-control-shadow);
+  --tc-btn-hover-shadow: var(--lg-control-hover-shadow);
+  --tc-btn-text: #0F172A;
+  --tc-btn-hover-text: #007AFF;
+  --tc-cta-bg: var(--lg-primary-btn-fill);
+  --tc-cta-border: rgba(255, 255, 255, 0.50);
+  --tc-cta-shadow: var(--lg-primary-btn-shadow);
+  --tc-cta-text: #FFFFFF;
+  --tc-card-bg: var(--lg-card-fill);
+  --tc-card-border: rgba(255, 255, 255, 0.84);
+  --tc-card-shadow: var(--lg-card-shadow);
+  --tc-card-hover-shadow: var(--lg-card-hover-shadow);
+  --tc-card-text: #0F172A;
+  --tc-circle-bg: radial-gradient(120% 80% at 24% 8%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.18) 54%, rgba(219, 238, 255, 0.36) 100%);
+  --tc-circle-border: rgba(255, 255, 255, 0.90);
+  --tc-circle-shadow: inset 0 2px 2px rgba(255, 255, 255, 1), 0 20px 48px -14px rgba(0, 122, 255, 0.22);
+  --tc-modal-bg: var(--lg-modal-fill);
+  --tc-modal-border: rgba(255, 255, 255, 0.90);
+  --tc-modal-shadow: var(--lg-modal-shadow);
+  --tc-input-bg: rgba(255, 255, 255, 0.58);
+  --tc-input-border: rgba(255, 255, 255, 0.80);
+}
+
+/* 1B. Apple Liquid Glass (Dark) */
+html[data-card-style="dark-liquid-glass"] {
+  --tc-backdrop: var(--lg-control-backdrop, blur(18px) saturate(210%) brightness(1.10));
+  --tc-card-backdrop: var(--lg-card-backdrop, blur(20px) saturate(195%) brightness(1.07));
+  --tc-capsule-bg: var(--lg-control-fill);
+  --tc-capsule-border: rgba(255, 255, 255, 0.28);
+  --tc-capsule-shadow: var(--lg-control-shadow);
+  --tc-btn-bg: var(--lg-control-fill);
+  --tc-btn-hover-bg: var(--lg-control-hover-fill);
+  --tc-btn-border: rgba(255, 255, 255, 0.24);
+  --tc-btn-hover-border: rgba(255, 255, 255, 0.40);
+  --tc-btn-shadow: var(--lg-control-shadow);
+  --tc-btn-hover-shadow: var(--lg-control-hover-shadow);
+  --tc-btn-text: #F5F5F7;
+  --tc-btn-hover-text: #64D2FF;
+  --tc-cta-bg: var(--lg-primary-btn-fill);
+  --tc-cta-border: rgba(255, 255, 255, 0.42);
+  --tc-cta-shadow: var(--lg-primary-btn-shadow);
+  --tc-cta-text: #FFFFFF;
+  --tc-card-bg: var(--lg-card-fill);
+  --tc-card-border: rgba(255, 255, 255, 0.22);
+  --tc-card-shadow: var(--lg-card-shadow);
+  --tc-card-hover-shadow: var(--lg-card-hover-shadow);
+  --tc-card-text: #F5F5F7;
+  --tc-circle-bg: radial-gradient(120% 80% at 24% 8%, rgba(255, 255, 255, 0.22) 0%, rgba(20, 32, 54, 0.44) 56%, rgba(10, 132, 255, 0.20) 100%);
+  --tc-circle-border: rgba(255, 255, 255, 0.30);
+  --tc-circle-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.42), 0 24px 56px -14px rgba(0, 0, 0, 0.64);
+  --tc-modal-bg: var(--lg-modal-fill);
+  --tc-modal-border: rgba(255, 255, 255, 0.26);
+  --tc-modal-shadow: var(--lg-modal-shadow);
+  --tc-input-bg: rgba(16, 24, 40, 0.62);
+  --tc-input-border: rgba(255, 255, 255, 0.20);
+}
+
+/* 2A. Da Bò Cổ Điển Tối (Cowhide Leather Dark) */
+html[data-card-style="cowhide-leather"] {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --tc-capsule-bg: linear-gradient(160deg, #3A2418 0%, #27170F 100%);
+  --tc-capsule-border: rgba(212, 160, 74, 0.42);
+  --tc-capsule-shadow: inset 0 1px 0 rgba(255, 224, 178, 0.16), inset 0 0 0 1px rgba(212, 160, 74, 0.14), 0 8px 20px -4px rgba(10, 5, 2, 0.56);
+  --tc-btn-bg: linear-gradient(160deg, #432A1C 0%, #2C1A10 100%);
+  --tc-btn-hover-bg: linear-gradient(160deg, #563522 0%, #3A2215 100%);
+  --tc-btn-border: rgba(212, 160, 74, 0.46);
+  --tc-btn-hover-border: rgba(245, 200, 118, 0.72);
+  --tc-btn-shadow: inset 0 1px 0 rgba(255, 228, 184, 0.18), 0 5px 14px -3px rgba(10, 5, 2, 0.50);
+  --tc-btn-hover-shadow: inset 0 1px 0 rgba(255, 232, 194, 0.26), 0 10px 22px -5px rgba(212, 160, 74, 0.28);
+  --tc-btn-text: #F7E8D0;
+  --tc-btn-hover-text: #FCD38D;
+  --tc-cta-bg: linear-gradient(155deg, #D99B38 0%, #B46F1E 58%, #8F5212 100%);
+  --tc-cta-border: rgba(253, 230, 138, 0.45);
+  --tc-cta-shadow: inset 0 1px 0 rgba(255, 245, 214, 0.44), 0 10px 24px -6px rgba(180, 111, 30, 0.48);
+  --tc-cta-text: #1A0E07;
+  --tc-card-bg: var(--surface-secondary-bg, linear-gradient(155deg, #352116 0%, #24150D 100%));
+  --tc-card-border: rgba(212, 160, 74, 0.34);
+  --tc-card-shadow: inset 0 1px 0 rgba(255, 224, 178, 0.14), inset 0 0 0 1px rgba(212, 160, 74, 0.10), 0 14px 32px -10px rgba(8, 4, 2, 0.62);
+  --tc-card-hover-shadow: inset 0 1px 0 rgba(255, 232, 192, 0.22), 0 18px 40px -10px rgba(212, 160, 74, 0.26);
+  --tc-card-text: #F7E8D0;
+  --tc-circle-bg: radial-gradient(circle at 30% 20%, #442A1C 0%, #24150D 72%, #190D07 100%);
+  --tc-circle-border: rgba(212, 160, 74, 0.55);
+  --tc-circle-shadow: inset 0 2px 3px rgba(255, 228, 184, 0.18), 0 20px 48px -12px rgba(8, 4, 2, 0.72);
+  --tc-modal-bg: linear-gradient(155deg, #321E14 0%, #1F120B 100%);
+  --tc-modal-border: rgba(212, 160, 74, 0.44);
+  --tc-modal-shadow: 0 28px 64px -14px rgba(5, 2, 1, 0.78), inset 0 1px 0 rgba(255, 224, 178, 0.16);
+  --tc-input-bg: #1B100A;
+  --tc-input-border: rgba(212, 160, 74, 0.34);
+}
+
+/* 2B. Da Bò Kem Sáng (Light Cowhide Leather — Cream Full-Grain) */
+html[data-card-style="light-cowhide-leather"] {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --elev-pill-rest: inset 0 1px 0 rgba(255, 252, 245, 0.88), 0 4px 12px -3px rgba(92, 50, 16, 0.16);
+  --elev-pill-hover: inset 0 1px 0 rgba(255, 253, 248, 0.94), 0 8px 18px -4px rgba(139, 69, 19, 0.24);
+  --elev-pill-active: inset 0 1px 2px rgba(92, 50, 16, 0.20), 0 4px 12px -2px rgba(139, 69, 19, 0.24);
+  --elev-nav-capsule: inset 0 1px 0 rgba(255, 252, 245, 0.88), 0 6px 16px -4px rgba(92, 50, 16, 0.16);
+  --elev-nav-btn-rest: inset 0 1px 0 rgba(255, 252, 245, 0.88), 0 3px 10px -2px rgba(92, 50, 16, 0.14);
+  --elev-nav-btn-hover: inset 0 1px 0 rgba(255, 253, 248, 0.94), 0 7px 16px -3px rgba(139, 69, 19, 0.24);
+  --elev-nav-btn-active: inset 0 1px 2px rgba(92, 50, 16, 0.20), 0 3px 8px -2px rgba(139, 69, 19, 0.20);
+  --elev-banner-card: inset 0 1px 0 rgba(255, 252, 245, 0.88), 0 14px 32px -10px rgba(92, 50, 16, 0.18);
+  --elev-banner-card-hover: inset 0 1px 0 rgba(255, 253, 248, 0.94), 0 20px 42px -10px rgba(139, 69, 19, 0.24);
+  --elev-card-l2: inset 0 1px 0 rgba(255, 252, 245, 0.86), 0 10px 24px -8px rgba(92, 50, 16, 0.15);
+  --elev-card-l2-hover: inset 0 1px 0 rgba(255, 253, 248, 0.94), 0 16px 32px -8px rgba(139, 69, 19, 0.22);
+  --elev-subcard-l1: inset 0 1px 0 rgba(255, 252, 245, 0.84), 0 5px 14px -4px rgba(92, 50, 16, 0.12);
+  --elev-subcard-l1-hover: inset 0 1px 0 rgba(255, 253, 248, 0.92), 0 9px 20px -4px rgba(139, 69, 19, 0.18);
+  --tc-capsule-bg: var(--surface-interactive-bg, linear-gradient(160deg, #FDF6EB 0%, #E7D4BA 100%));
+  --tc-capsule-border: rgba(182, 137, 91, 0.56);
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: linear-gradient(160deg, #FFFDF8 0%, #F0DEC6 100%);
+  --tc-btn-hover-bg: linear-gradient(160deg, #FAECD9 0%, #E7CEAE 100%);
+  --tc-btn-border: rgba(182, 137, 91, 0.54);
+  --tc-btn-hover-border: rgba(139, 69, 19, 0.72);
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #4A2B13;
+  --tc-btn-hover-text: #8B4513;
+  --tc-cta-bg: linear-gradient(155deg, #A45724 0%, #8B4513 56%, #6B320B 100%);
+  --tc-cta-border: rgba(232, 202, 164, 0.64);
+  --tc-cta-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.42), 0 10px 22px -6px rgba(107, 50, 11, 0.36);
+  --tc-cta-text: #FFFDF8;
+  --tc-card-bg: var(--surface-secondary-bg, linear-gradient(155deg, #FDF6EB 0%, #E3C9A6 100%));
+  --tc-card-border: rgba(182, 137, 91, 0.52);
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #2A180C;
+  --tc-circle-bg: radial-gradient(circle at 30% 20%, #FDF6EB 0%, #F0DEC6 72%, #E3C9A6 100%);
+  --tc-circle-border: rgba(182, 137, 91, 0.60);
+  --tc-circle-shadow: inset 0 2px 3px rgba(255, 252, 245, 0.88), 0 18px 40px -12px rgba(92, 50, 16, 0.22);
+  --tc-modal-bg: linear-gradient(155deg, #FFFDF8 0%, #F2E2CC 100%);
+  --tc-modal-border: rgba(182, 137, 91, 0.54);
+  --tc-modal-shadow: 0 26px 56px -14px rgba(42, 24, 12, 0.24), inset 0 1px 0 rgba(255, 253, 248, 0.88);
+  --tc-input-bg: #FFFDF9;
+  --tc-input-border: rgba(182, 137, 91, 0.48);
+}
+
+/* 3A. Vân Gỗ Óc Chó Tối (Walnut Wood Dark — Zero Transparency) */
+html[data-card-style="walnut-wood"] {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --tc-capsule-bg: linear-gradient(160deg, #3B2518 0%, #26160D 100%);
+  --tc-capsule-border: rgba(217, 155, 78, 0.40);
+  --tc-capsule-shadow: inset 0 1px 0 rgba(248, 212, 160, 0.16), 0 8px 20px -4px rgba(8, 4, 2, 0.58);
+  --tc-btn-bg: linear-gradient(160deg, #442C1D 0%, #2C1B11 100%);
+  --tc-btn-hover-bg: linear-gradient(160deg, #563826 0%, #3A2417 100%);
+  --tc-btn-border: rgba(217, 155, 78, 0.42);
+  --tc-btn-hover-border: rgba(245, 196, 120, 0.70);
+  --tc-btn-shadow: inset 0 1px 0 rgba(248, 212, 160, 0.18), 0 5px 14px -3px rgba(8, 4, 2, 0.52);
+  --tc-btn-hover-shadow: inset 0 1px 0 rgba(248, 220, 174, 0.26), 0 10px 22px -5px rgba(217, 155, 78, 0.26);
+  --tc-btn-text: #F6E9D8;
+  --tc-btn-hover-text: #F5C478;
+  --tc-cta-bg: linear-gradient(155deg, #D99B4E 0%, #B07228 58%, #8B5418 100%);
+  --tc-cta-border: rgba(248, 220, 174, 0.42);
+  --tc-cta-shadow: inset 0 1px 0 rgba(255, 240, 212, 0.42), 0 10px 24px -6px rgba(176, 114, 40, 0.46);
+  --tc-cta-text: #1B0F08;
+  --tc-card-bg: var(--surface-secondary-bg, linear-gradient(155deg, #352116 0%, #22140C 100%));
+  --tc-card-border: rgba(217, 155, 78, 0.34);
+  --tc-card-shadow: inset 0 1px 0 rgba(248, 212, 160, 0.14), 0 14px 32px -10px rgba(6, 3, 1, 0.64);
+  --tc-card-hover-shadow: inset 0 1px 0 rgba(248, 220, 174, 0.22), 0 18px 40px -10px rgba(217, 155, 78, 0.24);
+  --tc-card-text: #F6E9D8;
+  --tc-circle-bg: radial-gradient(circle at 30% 20%, #442B1C 0%, #25160E 72%, #180E08 100%);
+  --tc-circle-border: rgba(217, 155, 78, 0.52);
+  --tc-circle-shadow: inset 0 2px 3px rgba(248, 212, 160, 0.18), 0 20px 48px -12px rgba(6, 3, 1, 0.72);
+  --tc-modal-bg: linear-gradient(155deg, #331F14 0%, #1F120B 100%);
+  --tc-modal-border: rgba(217, 155, 78, 0.42);
+  --tc-modal-shadow: 0 28px 64px -14px rgba(5, 2, 1, 0.78), inset 0 1px 0 rgba(248, 212, 160, 0.16);
+  --tc-input-bg: #1B100A;
+  --tc-input-border: rgba(217, 155, 78, 0.34);
+}
+
+/* 3B. Vân Gỗ Sồi Sáng (Light Walnut Wood — Zero Transparency) */
+html[data-card-style="light-walnut-wood"] {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --elev-pill-rest: inset 0 1px 0 rgba(255, 250, 242, 0.86), 0 4px 12px -3px rgba(102, 68, 36, 0.16);
+  --elev-pill-hover: inset 0 1px 0 rgba(255, 252, 246, 0.92), 0 8px 18px -4px rgba(124, 74, 30, 0.24);
+  --elev-pill-active: inset 0 1px 2px rgba(102, 68, 36, 0.20), 0 4px 12px -2px rgba(124, 74, 30, 0.22);
+  --elev-nav-capsule: inset 0 1px 0 rgba(255, 250, 242, 0.88), 0 6px 16px -4px rgba(102, 68, 36, 0.16);
+  --elev-nav-btn-rest: inset 0 1px 0 rgba(255, 250, 242, 0.88), 0 3px 10px -2px rgba(102, 68, 36, 0.14);
+  --elev-nav-btn-hover: inset 0 1px 0 rgba(255, 252, 246, 0.94), 0 7px 16px -3px rgba(124, 74, 30, 0.24);
+  --elev-nav-btn-active: inset 0 1px 2px rgba(102, 68, 36, 0.20), 0 3px 8px -2px rgba(124, 74, 30, 0.20);
+  --elev-banner-card: inset 0 1px 0 rgba(255, 250, 242, 0.88), 0 14px 30px -10px rgba(96, 62, 30, 0.18);
+  --elev-banner-card-hover: inset 0 1px 0 rgba(255, 252, 246, 0.94), 0 20px 40px -10px rgba(124, 74, 30, 0.24);
+  --elev-card-l2: inset 0 1px 0 rgba(255, 250, 242, 0.84), 0 10px 24px -8px rgba(96, 62, 30, 0.15);
+  --elev-card-l2-hover: inset 0 1px 0 rgba(255, 252, 246, 0.92), 0 16px 32px -8px rgba(124, 74, 30, 0.22);
+  --elev-subcard-l1: inset 0 1px 0 rgba(255, 250, 242, 0.80), 0 5px 14px -4px rgba(96, 62, 30, 0.12);
+  --elev-subcard-l1-hover: inset 0 1px 0 rgba(255, 252, 246, 0.88), 0 9px 20px -4px rgba(124, 74, 30, 0.18);
+  --tc-capsule-bg: linear-gradient(160deg, #F6EFE2 0%, #E9DAC4 100%);
+  --tc-capsule-border: rgba(154, 112, 68, 0.40);
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: linear-gradient(160deg, #F8F1E6 0%, #EBDEC9 100%);
+  --tc-btn-hover-bg: linear-gradient(160deg, #FCF7EE 0%, #F1E5D3 100%);
+  --tc-btn-border: rgba(154, 112, 68, 0.40);
+  --tc-btn-hover-border: rgba(124, 74, 30, 0.68);
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #3F2815;
+  --tc-btn-hover-text: #7C4A1E;
+  --tc-cta-bg: linear-gradient(155deg, #A96B33 0%, #864E1E 58%, #6B3C14 100%);
+  --tc-cta-border: rgba(246, 230, 204, 0.48);
+  --tc-cta-shadow: inset 0 1px 0 rgba(255, 242, 220, 0.38), 0 10px 22px -6px rgba(124, 74, 30, 0.38);
+  --tc-cta-text: #FFFBF5;
+  --tc-card-bg: var(--surface-secondary-bg, linear-gradient(155deg, #F5ECE0 0%, #E8D9C2 100%));
+  --tc-card-border: rgba(154, 112, 68, 0.36);
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #3B2412;
+  --tc-circle-bg: radial-gradient(circle at 30% 20%, #FBF5EB 0%, #ECDEC8 72%, #E2CFAF 100%);
+  --tc-circle-border: rgba(154, 112, 68, 0.52);
+  --tc-circle-shadow: inset 0 2px 3px rgba(255, 250, 242, 0.88), 0 18px 40px -12px rgba(96, 62, 30, 0.22);
+  --tc-modal-bg: linear-gradient(155deg, #FAF3E8 0%, #ECE0CC 100%);
+  --tc-modal-border: rgba(154, 112, 68, 0.44);
+  --tc-modal-shadow: 0 26px 56px -14px rgba(74, 46, 20, 0.24), inset 0 1px 0 rgba(255, 250, 242, 0.88);
+  --tc-input-bg: #FDF9F2;
+  --tc-input-border: rgba(154, 112, 68, 0.36);
+}
+
+/* 4A. Đại Dương Sâu Tối (Deep Ocean Dark — Abyssal Bioluminescent Glass) */
+html[data-card-style="deep-ocean"] {
+  --tc-backdrop: blur(18px) saturate(185%) brightness(1.04);
+  --tc-card-backdrop: blur(18px) saturate(180%);
+  --tc-capsule-bg: linear-gradient(160deg, rgba(16, 48, 84, 0.78) 0%, rgba(8, 26, 52, 0.86) 100%);
+  --tc-capsule-border: rgba(56, 189, 248, 0.34);
+  --tc-capsule-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.24), 0 10px 24px -6px rgba(2, 10, 26, 0.60);
+  --tc-btn-bg: linear-gradient(160deg, rgba(18, 56, 98, 0.76) 0%, rgba(10, 32, 62, 0.84) 100%);
+  --tc-btn-hover-bg: linear-gradient(160deg, rgba(24, 76, 128, 0.86) 0%, rgba(12, 46, 86, 0.90) 100%);
+  --tc-btn-border: rgba(56, 189, 248, 0.34);
+  --tc-btn-hover-border: rgba(125, 211, 252, 0.62);
+  --tc-btn-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.24), 0 6px 16px -4px rgba(2, 10, 26, 0.50);
+  --tc-btn-hover-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.34), 0 10px 24px -5px rgba(14, 165, 233, 0.34);
+  --tc-btn-text: #E0F2FE;
+  --tc-btn-hover-text: #7DD3FC;
+  --tc-cta-bg: linear-gradient(155deg, #22D3EE 0%, #0284C7 56%, #0369A1 100%);
+  --tc-cta-border: rgba(186, 230, 253, 0.46);
+  --tc-cta-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 26px -6px rgba(14, 165, 233, 0.50);
+  --tc-cta-text: #FFFFFF;
+  --tc-card-bg: var(--surface-secondary-bg, linear-gradient(155deg, rgba(14, 42, 76, 0.78) 0%, rgba(8, 24, 48, 0.86) 100%));
+  --tc-card-border: rgba(56, 189, 248, 0.26);
+  --tc-card-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.20), 0 16px 38px -10px rgba(2, 10, 26, 0.62);
+  --tc-card-hover-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.30), 0 22px 46px -10px rgba(14, 165, 233, 0.28);
+  --tc-card-text: #F0F9FF;
+  --tc-circle-bg: radial-gradient(circle at 28% 18%, rgba(56, 189, 248, 0.24) 0%, rgba(12, 38, 70, 0.72) 60%, rgba(6, 20, 42, 0.86) 100%);
+  --tc-circle-border: rgba(125, 211, 252, 0.40);
+  --tc-circle-shadow: inset 0 2px 2px rgba(186, 230, 253, 0.28), 0 22px 52px -12px rgba(2, 10, 26, 0.68);
+  --tc-modal-bg: linear-gradient(155deg, rgba(12, 38, 68, 0.90) 0%, rgba(7, 22, 44, 0.94) 100%);
+  --tc-modal-border: rgba(56, 189, 248, 0.36);
+  --tc-modal-shadow: 0 30px 68px -14px rgba(2, 8, 20, 0.76), inset 0 1px 0 rgba(186, 230, 253, 0.22);
+  --tc-input-bg: rgba(8, 26, 52, 0.72);
+  --tc-input-border: rgba(56, 189, 248, 0.32);
+}
+
+/* 4B. Đại Dương Xanh Sáng (Light Deep Ocean — Sunlit Coastal Crystal Glass) */
+html[data-card-style="light-deep-ocean"] {
+  --tc-backdrop: blur(18px) saturate(190%) brightness(1.05);
+  --tc-card-backdrop: blur(18px) saturate(185%) brightness(1.04);
+  --elev-pill-rest: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 5px 14px -4px rgba(3, 105, 161, 0.16);
+  --elev-pill-hover: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 10px 22px -5px rgba(2, 132, 199, 0.26);
+  --elev-pill-active: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 16px -4px rgba(2, 132, 199, 0.28);
+  --elev-nav-capsule: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 8px 20px -5px rgba(3, 105, 161, 0.18);
+  --elev-nav-btn-rest: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 4px 10px -2px rgba(3, 105, 161, 0.14);
+  --elev-nav-btn-hover: inset 0 1px 0 rgba(255, 255, 255, 1), 0 8px 18px -4px rgba(2, 132, 199, 0.24);
+  --elev-nav-btn-active: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 4px 12px -2px rgba(2, 132, 199, 0.22);
+  --elev-banner-card: inset 0 1.5px 0 rgba(255, 255, 255, 0.94), 0 16px 36px -10px rgba(3, 105, 161, 0.18);
+  --elev-banner-card-hover: inset 0 1.5px 0 rgba(255, 255, 255, 0.98), 0 22px 46px -10px rgba(2, 132, 199, 0.24);
+  --elev-card-l2: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 12px 28px -8px rgba(3, 105, 161, 0.14);
+  --elev-card-l2-hover: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 18px 38px -8px rgba(2, 132, 199, 0.22);
+  --elev-subcard-l1: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 6px 16px -5px rgba(3, 105, 161, 0.11);
+  --elev-subcard-l1-hover: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 10px 22px -5px rgba(2, 132, 199, 0.18);
+  --shell-elev-header: inset 0 1.5px 0 rgba(255, 255, 255, 0.94), 0 14px 32px -10px rgba(3, 105, 161, 0.18);
+  --shell-elev-main: inset 0 1.5px 0 rgba(255, 255, 255, 0.94), 0 16px 38px -10px rgba(3, 105, 161, 0.16);
+  --shell-elev-footer: inset 0 1.5px 0 rgba(255, 255, 255, 0.94), 0 -14px 32px -10px rgba(3, 105, 161, 0.18);
+  --tc-capsule-bg: linear-gradient(160deg, rgba(240, 250, 255, 0.84) 0%, rgba(214, 240, 253, 0.68) 100%);
+  --tc-capsule-border: rgba(125, 211, 252, 0.68);
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: linear-gradient(160deg, rgba(244, 252, 255, 0.86) 0%, rgba(218, 242, 254, 0.72) 100%);
+  --tc-btn-hover-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(186, 230, 253, 0.80) 100%);
+  --tc-btn-border: rgba(125, 211, 252, 0.68);
+  --tc-btn-hover-border: rgba(2, 132, 199, 0.64);
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #0C4A6E;
+  --tc-btn-hover-text: #0284C7;
+  --tc-cta-bg: linear-gradient(155deg, #0EA5E9 0%, #0284C7 56%, #0369A1 100%);
+  --tc-cta-border: rgba(255, 255, 255, 0.56);
+  --tc-cta-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52), 0 10px 24px -6px rgba(2, 132, 199, 0.42);
+  --tc-cta-text: #FFFFFF;
+  --tc-card-bg: linear-gradient(155deg, rgba(244, 251, 255, 0.82) 0%, rgba(224, 242, 254, 0.68) 100%);
+  --tc-card-border: rgba(125, 211, 252, 0.62);
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #0C4A6E;
+  --tc-circle-bg: radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.88) 0%, rgba(224, 242, 254, 0.72) 60%, rgba(186, 230, 253, 0.58) 100%);
+  --tc-circle-border: rgba(125, 211, 252, 0.78);
+  --tc-circle-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.96), 0 18px 42px -12px rgba(3, 105, 161, 0.22);
+  --tc-modal-bg: linear-gradient(155deg, rgba(248, 253, 255, 0.94) 0%, rgba(224, 242, 254, 0.88) 100%);
+  --tc-modal-border: rgba(125, 211, 252, 0.74);
+  --tc-modal-shadow: 0 26px 58px -14px rgba(3, 105, 161, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --tc-input-bg: rgba(255, 255, 255, 0.76);
+  --tc-input-border: rgba(125, 211, 252, 0.64);
+}
+
+/* 5A. Neumorphism Sáng (Soft Clay Light — Zero Transparency) */
+html[data-card-style="neumorphism-soft-ui"] {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --elev-pill-rest: -4px -4px 10px rgba(255, 255, 255, 0.88), 4px 4px 10px rgba(163, 177, 198, 0.58);
+  --elev-pill-hover: -6px -6px 14px rgba(255, 255, 255, 0.94), 6px 6px 14px rgba(163, 177, 198, 0.66);
+  --elev-pill-active: inset 3px 3px 7px rgba(163, 177, 198, 0.64), inset -3px -3px 7px rgba(255, 255, 255, 0.88);
+  --elev-nav-capsule: -5px -5px 12px rgba(255, 255, 255, 0.90), 5px 5px 12px rgba(163, 177, 198, 0.58);
+  --elev-nav-btn-rest: -3px -3px 8px rgba(255, 255, 255, 0.88), 3px 3px 8px rgba(163, 177, 198, 0.56);
+  --elev-nav-btn-hover: -5px -5px 12px rgba(255, 255, 255, 0.94), 5px 5px 12px rgba(163, 177, 198, 0.64);
+  --elev-nav-btn-active: inset 3px 3px 6px rgba(163, 177, 198, 0.62), inset -3px -3px 6px rgba(255, 255, 255, 0.86);
+  --elev-banner-card: -8px -8px 18px rgba(255, 255, 255, 0.90), 8px 8px 18px rgba(163, 177, 198, 0.60);
+  --elev-banner-card-hover: -10px -10px 22px rgba(255, 255, 255, 0.94), 10px 10px 22px rgba(163, 177, 198, 0.66);
+  --elev-card-l2: -6px -6px 14px rgba(255, 255, 255, 0.88), 6px 6px 14px rgba(163, 177, 198, 0.58);
+  --elev-card-l2-hover: -8px -8px 18px rgba(255, 255, 255, 0.94), 8px 8px 18px rgba(163, 177, 198, 0.66);
+  --elev-subcard-l1: inset 3px 3px 7px rgba(163, 177, 198, 0.52), inset -3px -3px 7px rgba(255, 255, 255, 0.84);
+  --elev-subcard-l1-hover: -4px -4px 10px rgba(255, 255, 255, 0.88), 4px 4px 10px rgba(163, 177, 198, 0.56);
+  --shell-elev-header: -7px -7px 16px rgba(255, 255, 255, 0.88), 7px 7px 16px rgba(163, 177, 198, 0.58);
+  --shell-elev-main: -8px -8px 18px rgba(255, 255, 255, 0.88), 8px 8px 18px rgba(163, 177, 198, 0.58);
+  --shell-elev-footer: -7px -7px 16px rgba(255, 255, 255, 0.88), 7px 7px 16px rgba(163, 177, 198, 0.58);
+  --tc-capsule-bg: #E0E5EC;
+  --tc-capsule-border: transparent;
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: #E0E5EC;
+  --tc-btn-hover-bg: #E6EBF2;
+  --tc-btn-border: transparent;
+  --tc-btn-hover-border: transparent;
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #1E293B;
+  --tc-btn-hover-text: #2563EB;
+  --tc-cta-bg: linear-gradient(145deg, #3B82F6 0%, #2563EB 100%);
+  --tc-cta-border: transparent;
+  --tc-cta-shadow: -4px -4px 10px rgba(255, 255, 255, 0.72), 4px 4px 12px rgba(37, 99, 235, 0.36);
+  --tc-cta-text: #FFFFFF;
+  --tc-card-bg: #E0E5EC;
+  --tc-card-border: transparent;
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #1E293B;
+  --tc-circle-bg: #E0E5EC;
+  --tc-circle-border: transparent;
+  --tc-circle-shadow: -10px -10px 22px rgba(255, 255, 255, 0.90), 10px 10px 22px rgba(163, 177, 198, 0.62);
+  --tc-modal-bg: #E0E5EC;
+  --tc-modal-border: rgba(255, 255, 255, 0.55);
+  --tc-modal-shadow: -12px -12px 26px rgba(255, 255, 255, 0.88), 12px 12px 26px rgba(163, 177, 198, 0.66);
+  --tc-input-bg: #E0E5EC;
+  --tc-input-border: transparent;
+}
+
+/* 5B. Neumorphism Tối (Soft Clay Dark — Zero Transparency) */
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --elev-pill-rest: -4px -4px 10px rgba(48, 58, 76, 0.54), 4px 4px 10px rgba(10, 14, 22, 0.74);
+  --elev-pill-hover: -6px -6px 14px rgba(56, 68, 90, 0.60), 6px 6px 14px rgba(8, 12, 18, 0.82);
+  --elev-pill-active: inset 3px 3px 7px rgba(10, 14, 22, 0.78), inset -3px -3px 7px rgba(50, 60, 80, 0.48);
+  --elev-nav-capsule: -5px -5px 12px rgba(48, 58, 76, 0.56), 5px 5px 12px rgba(10, 14, 22, 0.76);
+  --elev-nav-btn-rest: -3px -3px 8px rgba(48, 58, 76, 0.54), 3px 3px 8px rgba(10, 14, 22, 0.74);
+  --elev-nav-btn-hover: -5px -5px 12px rgba(56, 68, 90, 0.60), 5px 5px 12px rgba(8, 12, 18, 0.82);
+  --elev-nav-btn-active: inset 3px 3px 6px rgba(10, 14, 22, 0.76), inset -3px -3px 6px rgba(50, 60, 80, 0.46);
+  --elev-banner-card: -8px -8px 18px rgba(48, 58, 76, 0.54), 8px 8px 18px rgba(10, 14, 22, 0.78);
+  --elev-banner-card-hover: -10px -10px 22px rgba(56, 68, 90, 0.60), 10px 10px 22px rgba(8, 12, 18, 0.84);
+  --elev-card-l2: -6px -6px 14px rgba(48, 58, 76, 0.54), 6px 6px 14px rgba(10, 14, 22, 0.76);
+  --elev-card-l2-hover: -8px -8px 18px rgba(56, 68, 90, 0.60), 8px 8px 18px rgba(8, 12, 18, 0.84);
+  --elev-subcard-l1: inset 3px 3px 7px rgba(10, 14, 22, 0.72), inset -3px -3px 7px rgba(48, 58, 76, 0.44);
+  --elev-subcard-l1-hover: -4px -4px 10px rgba(48, 58, 76, 0.54), 4px 4px 10px rgba(10, 14, 22, 0.74);
+  --shell-elev-header: -7px -7px 16px rgba(48, 58, 76, 0.54), 7px 7px 16px rgba(10, 14, 22, 0.76);
+  --shell-elev-main: -8px -8px 18px rgba(48, 58, 76, 0.54), 8px 8px 18px rgba(10, 14, 22, 0.78);
+  --shell-elev-footer: -7px -7px 16px rgba(48, 58, 76, 0.54), 7px 7px 16px rgba(10, 14, 22, 0.76);
+  --tc-capsule-bg: #202633;
+  --tc-capsule-border: transparent;
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: #202633;
+  --tc-btn-hover-bg: #262E3E;
+  --tc-btn-border: transparent;
+  --tc-btn-hover-border: transparent;
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #E6ECF5;
+  --tc-btn-hover-text: #60A5FA;
+  --tc-cta-bg: linear-gradient(145deg, #3B82F6 0%, #2563EB 100%);
+  --tc-cta-border: transparent;
+  --tc-cta-shadow: -4px -4px 10px rgba(54, 66, 90, 0.44), 4px 4px 12px rgba(8, 12, 22, 0.76);
+  --tc-cta-text: #FFFFFF;
+  --tc-card-bg: #202633;
+  --tc-card-border: transparent;
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #E6ECF5;
+  --tc-circle-bg: #202633;
+  --tc-circle-border: transparent;
+  --tc-circle-shadow: -10px -10px 22px rgba(48, 58, 76, 0.56), 10px 10px 22px rgba(10, 14, 22, 0.80);
+  --tc-modal-bg: #202633;
+  --tc-modal-border: rgba(255, 255, 255, 0.06);
+  --tc-modal-shadow: -12px -12px 26px rgba(48, 58, 76, 0.56), 12px 12px 26px rgba(8, 12, 20, 0.86);
+  --tc-input-bg: #1B202C;
+  --tc-input-border: transparent;
+}
+
+/* 6A. Giao Diện Giấy Phẳng (Flat Paper Light — Zero Transparency) */
+html[data-card-style="flat-soft-ui"] {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --shell-elev-header: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shell-elev-main: 0 3px 10px rgba(15, 23, 42, 0.05);
+  --shell-elev-footer: 0 -2px 8px rgba(15, 23, 42, 0.05);
+  --tc-capsule-bg: #F8FAFC;
+  --tc-capsule-border: #CBD5E1;
+  --tc-capsule-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --tc-btn-bg: #FFFFFF;
+  --tc-btn-hover-bg: #F1F5F9;
+  --tc-btn-border: #CBD5E1;
+  --tc-btn-hover-border: #94A3B8;
+  --tc-btn-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --tc-btn-hover-shadow: 0 3px 8px rgba(15, 23, 42, 0.09);
+  --tc-btn-text: #0F172A;
+  --tc-btn-hover-text: #1D4ED8;
+  --tc-cta-bg: #1E293B;
+  --tc-cta-border: #0F172A;
+  --tc-cta-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+  --tc-cta-text: #FFFFFF;
+  --tc-card-bg: #FFFFFF;
+  --tc-card-border: #E2E8F0;
+  --tc-card-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --tc-card-hover-shadow: 0 6px 16px rgba(15, 23, 42, 0.09);
+  --tc-card-text: #0F172A;
+  --tc-circle-bg: #FFFFFF;
+  --tc-circle-border: #CBD5E1;
+  --tc-circle-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+  --tc-modal-bg: #FFFFFF;
+  --tc-modal-border: #CBD5E1;
+  --tc-modal-shadow: 0 20px 44px -12px rgba(15, 23, 42, 0.16);
+  --tc-input-bg: #F8FAFC;
+  --tc-input-border: #CBD5E1;
+}
+
+/* 6B. Giao Diện Phẳng Tối (Flat Soft Dark — Zero Transparency) */
+html[data-card-style="dark-flat-soft-ui"] {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --tc-capsule-bg: #182132;
+  --tc-capsule-border: rgba(148, 163, 184, 0.22);
+  --tc-capsule-shadow: 0 2px 8px rgba(2, 6, 23, 0.42);
+  --tc-btn-bg: #1E293B;
+  --tc-btn-hover-bg: #27354C;
+  --tc-btn-border: rgba(148, 163, 184, 0.24);
+  --tc-btn-hover-border: rgba(96, 165, 250, 0.56);
+  --tc-btn-shadow: 0 2px 6px rgba(2, 6, 23, 0.36);
+  --tc-btn-hover-shadow: 0 6px 14px rgba(2, 6, 23, 0.48);
+  --tc-btn-text: #F1F5F9;
+  --tc-btn-hover-text: #60A5FA;
+  --tc-cta-bg: #2563EB;
+  --tc-cta-border: rgba(147, 197, 253, 0.36);
+  --tc-cta-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.44);
+  --tc-cta-text: #FFFFFF;
+  --tc-card-bg: #161F30;
+  --tc-card-border: rgba(148, 163, 184, 0.18);
+  --tc-card-shadow: 0 4px 12px rgba(2, 6, 23, 0.40);
+  --tc-card-hover-shadow: 0 10px 24px rgba(2, 6, 23, 0.54);
+  --tc-card-text: #F1F5F9;
+  --tc-circle-bg: #161F30;
+  --tc-circle-border: rgba(148, 163, 184, 0.26);
+  --tc-circle-shadow: 0 12px 28px rgba(2, 6, 23, 0.52);
+  --tc-modal-bg: #141C2B;
+  --tc-modal-border: rgba(148, 163, 184, 0.24);
+  --tc-modal-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.68);
+  --tc-input-bg: #0F172A;
+  --tc-input-border: rgba(148, 163, 184, 0.24);
+}
+
+/* 6C. Giao Diện Phẳng Màu (Color Flat Soft — Zero Transparency) */
+html[data-card-style="color-flat-soft-ui"] {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --elev-pill-rest: 0 3px 10px -2px rgba(30, 27, 75, 0.36);
+  --elev-pill-hover: 0 7px 18px -4px rgba(99, 102, 241, 0.36);
+  --elev-pill-active: 0 4px 12px -2px rgba(99, 102, 241, 0.42);
+  --elev-nav-capsule: 0 4px 12px -2px rgba(15, 23, 42, 0.42);
+  --elev-nav-btn-rest: 0 2px 8px rgba(15, 23, 42, 0.38);
+  --elev-nav-btn-hover: 0 6px 16px -2px rgba(99, 102, 241, 0.38);
+  --elev-nav-btn-active: 0 2px 6px rgba(15, 23, 42, 0.42);
+  --elev-banner-card: 0 12px 28px -8px rgba(15, 23, 42, 0.44);
+  --elev-banner-card-hover: 0 16px 36px -8px rgba(99, 102, 241, 0.34);
+  --elev-card-l2: 0 8px 20px -6px rgba(15, 23, 42, 0.40);
+  --elev-card-l2-hover: 0 14px 28px -6px rgba(99, 102, 241, 0.32);
+  --elev-subcard-l1: 0 4px 12px -4px rgba(15, 23, 42, 0.34);
+  --elev-subcard-l1-hover: 0 8px 18px -4px rgba(99, 102, 241, 0.28);
+  --shell-elev-header: 0 8px 22px -6px rgba(15, 23, 42, 0.48);
+  --shell-elev-main: 0 10px 26px -6px rgba(15, 23, 42, 0.46);
+  --shell-elev-footer: 0 -8px 22px -6px rgba(15, 23, 42, 0.48);
+  --tc-capsule-bg: #23284A;
+  --tc-capsule-border: rgba(129, 140, 248, 0.36);
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: #293058;
+  --tc-btn-hover-bg: #353E6E;
+  --tc-btn-border: rgba(129, 140, 248, 0.38);
+  --tc-btn-hover-border: rgba(165, 180, 252, 0.72);
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #EEF2FF;
+  --tc-btn-hover-text: #A5B4FC;
+  --tc-cta-bg: linear-gradient(135deg, #6366F1 0%, #4F46E5 55%, #0EA5E9 100%);
+  --tc-cta-border: rgba(199, 210, 254, 0.42);
+  --tc-cta-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.46);
+  --tc-cta-text: #FFFFFF;
+  --tc-card-bg: #1F2544;
+  --tc-card-border: rgba(129, 140, 248, 0.30);
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #EEF2FF;
+  --tc-circle-bg: #23284A;
+  --tc-circle-border: rgba(129, 140, 248, 0.46);
+  --tc-circle-shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.56);
+  --tc-modal-bg: #1C213D;
+  --tc-modal-border: rgba(129, 140, 248, 0.38);
+  --tc-modal-shadow: 0 24px 56px -12px rgba(8, 10, 26, 0.74);
+  --tc-input-bg: #161A31;
+  --tc-input-border: rgba(129, 140, 248, 0.34);
+}
+
+/* 7A. Giao Diện Nổi Mềm Sáng (Soft Elevated Glass Light) */
+html[data-card-style="soft-elevated-ui"] {
+  --tc-backdrop: blur(18px) saturate(165%);
+  --tc-card-backdrop: blur(18px) saturate(165%);
+  --elev-pill-rest: 0 6px 16px -4px rgba(30, 41, 59, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --elev-pill-hover: 0 10px 24px -5px rgba(79, 70, 229, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  --elev-pill-active: 0 8px 20px -4px rgba(79, 70, 229, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --elev-nav-capsule: 0 8px 22px -5px rgba(30, 41, 59, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --elev-nav-btn-rest: 0 4px 10px -2px rgba(30, 41, 59, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --elev-nav-btn-hover: 0 8px 18px -4px rgba(79, 70, 229, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  --elev-nav-btn-active: 0 4px 10px -2px rgba(79, 70, 229, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --elev-banner-card: 0 18px 40px -12px rgba(30, 41, 59, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --elev-banner-card-hover: 0 24px 50px -12px rgba(79, 70, 229, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  --elev-card-l2: 0 12px 30px -10px rgba(30, 41, 59, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --elev-card-l2-hover: 0 18px 38px -10px rgba(79, 70, 229, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  --elev-subcard-l1: 0 6px 16px -6px rgba(30, 41, 59, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --elev-subcard-l1-hover: 0 10px 22px -6px rgba(79, 70, 229, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --shell-surface-shadow: 0 16px 38px -10px rgba(30, 41, 59, 0.13), 0 4px 12px -3px rgba(30, 41, 59, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shell-elev-header: 0 14px 32px -10px rgba(30, 41, 59, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shell-elev-main: 0 16px 38px -10px rgba(30, 41, 59, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shell-elev-footer: 0 -14px 32px -10px rgba(30, 41, 59, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --tc-capsule-bg: rgba(255, 255, 255, 0.78);
+  --tc-capsule-border: rgba(255, 255, 255, 0.88);
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: rgba(255, 255, 255, 0.82);
+  --tc-btn-hover-bg: rgba(255, 255, 255, 0.96);
+  --tc-btn-border: rgba(226, 232, 240, 0.90);
+  --tc-btn-hover-border: rgba(99, 102, 241, 0.42);
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #1E293B;
+  --tc-btn-hover-text: #4F46E5;
+  --tc-cta-bg: linear-gradient(145deg, #6366F1 0%, #4F46E5 100%);
+  --tc-cta-border: rgba(255, 255, 255, 0.44);
+  --tc-cta-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.40);
+  --tc-cta-text: #FFFFFF;
+  --tc-card-bg: rgba(255, 255, 255, 0.76);
+  --tc-card-border: rgba(255, 255, 255, 0.86);
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #1E293B;
+  --tc-circle-bg: rgba(255, 255, 255, 0.74);
+  --tc-circle-border: rgba(255, 255, 255, 0.90);
+  --tc-circle-shadow: 0 18px 42px -12px rgba(30, 41, 59, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+  --tc-modal-bg: rgba(255, 255, 255, 0.92);
+  --tc-modal-border: rgba(255, 255, 255, 0.94);
+  --tc-modal-shadow: 0 26px 58px -14px rgba(30, 41, 59, 0.18);
+  --tc-input-bg: rgba(255, 255, 255, 0.84);
+  --tc-input-border: rgba(203, 213, 225, 0.86);
+}
+
+/* 7B. Giao Diện Nổi Mềm Tối (Soft Elevated Glass Dark) */
+html[data-card-style="dark-soft-elevated-ui"] {
+  --tc-backdrop: blur(18px) saturate(165%);
+  --tc-card-backdrop: blur(18px) saturate(165%);
+  --elev-pill-rest: 0 8px 20px -5px rgba(2, 6, 23, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --elev-pill-hover: 0 12px 26px -5px rgba(99, 102, 241, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --elev-pill-active: 0 10px 24px -4px rgba(99, 102, 241, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  --elev-nav-capsule: 0 10px 26px -6px rgba(2, 6, 23, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --elev-nav-btn-rest: 0 4px 12px -2px rgba(2, 6, 23, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --elev-nav-btn-hover: 0 8px 18px -3px rgba(99, 102, 241, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --elev-nav-btn-active: 0 4px 12px -2px rgba(99, 102, 241, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --elev-banner-card: 0 20px 44px -12px rgba(2, 6, 23, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --elev-banner-card-hover: 0 26px 54px -12px rgba(99, 102, 241, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --elev-card-l2: 0 14px 34px -10px rgba(2, 6, 23, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --elev-card-l2-hover: 0 20px 44px -10px rgba(99, 102, 241, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  --elev-subcard-l1: 0 8px 20px -6px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --elev-subcard-l1-hover: 0 12px 26px -6px rgba(99, 102, 241, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shell-surface-shadow: 0 20px 46px -12px rgba(2, 6, 23, 0.62), 0 6px 16px -4px rgba(2, 6, 23, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --tc-capsule-bg: rgba(24, 32, 50, 0.80);
+  --tc-capsule-border: rgba(255, 255, 255, 0.14);
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: rgba(28, 38, 58, 0.82);
+  --tc-btn-hover-bg: rgba(38, 50, 78, 0.90);
+  --tc-btn-border: rgba(255, 255, 255, 0.14);
+  --tc-btn-hover-border: rgba(129, 140, 248, 0.48);
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #F1F5F9;
+  --tc-btn-hover-text: #A5B4FC;
+  --tc-cta-bg: linear-gradient(145deg, #818CF8 0%, #6366F1 55%, #4F46E5 100%);
+  --tc-cta-border: rgba(255, 255, 255, 0.28);
+  --tc-cta-shadow: 0 10px 26px -6px rgba(99, 102, 241, 0.46);
+  --tc-cta-text: #FFFFFF;
+  --tc-card-bg: rgba(22, 30, 46, 0.80);
+  --tc-card-border: rgba(255, 255, 255, 0.13);
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #F1F5F9;
+  --tc-circle-bg: rgba(24, 32, 50, 0.76);
+  --tc-circle-border: rgba(255, 255, 255, 0.18);
+  --tc-circle-shadow: 0 22px 50px -12px rgba(2, 6, 23, 0.66), inset 0 1.5px 0 rgba(255, 255, 255, 0.18);
+  --tc-modal-bg: rgba(18, 25, 40, 0.94);
+  --tc-modal-border: rgba(255, 255, 255, 0.16);
+  --tc-modal-shadow: 0 30px 68px -14px rgba(0, 0, 0, 0.74);
+  --tc-input-bg: rgba(15, 23, 42, 0.72);
+  --tc-input-border: rgba(255, 255, 255, 0.16);
+}
+
+/* 8A. Mica Fluent Sáng (Windows 11 Acrylic Light) */
+html[data-card-style="mica-fluent"] {
+  --tc-backdrop: blur(26px) saturate(150%);
+  --tc-card-backdrop: blur(24px) saturate(150%);
+  --elev-pill-rest: 0 2px 6px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --elev-pill-hover: 0 6px 14px -3px rgba(0, 103, 192, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --elev-pill-active: 0 3px 8px rgba(0, 103, 192, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --elev-nav-capsule: 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --elev-nav-btn-rest: 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --elev-nav-btn-hover: 0 6px 14px -2px rgba(0, 103, 192, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --elev-nav-btn-active: 0 2px 6px rgba(0, 103, 192, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --elev-banner-card: 0 12px 28px -8px rgba(15, 23, 42, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --elev-banner-card-hover: 0 16px 36px -8px rgba(0, 103, 192, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --elev-card-l2: 0 8px 20px -6px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --elev-card-l2-hover: 0 12px 28px -6px rgba(0, 103, 192, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --elev-subcard-l1: 0 4px 12px -4px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --elev-subcard-l1-hover: 0 8px 18px -4px rgba(0, 103, 192, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --shell-elev-header: 0 8px 22px -6px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --shell-elev-main: 0 10px 26px -6px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --shell-elev-footer: 0 -8px 22px -6px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --tc-capsule-bg: rgba(249, 250, 252, 0.82);
+  --tc-capsule-border: rgba(15, 23, 42, 0.10);
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: rgba(255, 255, 255, 0.82);
+  --tc-btn-hover-bg: rgba(255, 255, 255, 0.96);
+  --tc-btn-border: rgba(15, 23, 42, 0.10);
+  --tc-btn-hover-border: rgba(0, 103, 192, 0.42);
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #1B1B1F;
+  --tc-btn-hover-text: #0067C0;
+  --tc-cta-bg: linear-gradient(180deg, #0078D4 0%, #0067C0 100%);
+  --tc-cta-border: rgba(255, 255, 255, 0.24);
+  --tc-cta-shadow: 0 6px 16px -4px rgba(0, 103, 192, 0.40);
+  --tc-cta-text: #FFFFFF;
+  --tc-card-bg: rgba(251, 252, 254, 0.80);
+  --tc-card-border: rgba(15, 23, 42, 0.09);
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #1B1B1F;
+  --tc-circle-bg: rgba(251, 252, 254, 0.78);
+  --tc-circle-border: rgba(15, 23, 42, 0.12);
+  --tc-circle-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --tc-modal-bg: rgba(249, 250, 252, 0.94);
+  --tc-modal-border: rgba(15, 23, 42, 0.12);
+  --tc-modal-shadow: 0 24px 52px -12px rgba(15, 23, 42, 0.18);
+  --tc-input-bg: rgba(255, 255, 255, 0.86);
+  --tc-input-border: rgba(15, 23, 42, 0.14);
+}
+
+/* 8B. Mica Fluent Tối (Windows 11 Acrylic Dark) */
+html[data-card-style="dark-mica-fluent"] {
+  --tc-backdrop: blur(26px) saturate(150%);
+  --tc-card-backdrop: blur(24px) saturate(150%);
+  --elev-pill-rest: 0 4px 12px -2px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --elev-pill-hover: 0 8px 18px -3px rgba(96, 205, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --elev-pill-active: 0 6px 14px -2px rgba(96, 205, 255, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --elev-nav-capsule: 0 8px 20px -4px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --elev-nav-btn-rest: 0 3px 8px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --elev-nav-btn-hover: 0 6px 16px -2px rgba(96, 205, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  --elev-nav-btn-active: 0 3px 8px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --elev-banner-card: 0 16px 36px -10px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --elev-banner-card-hover: 0 22px 46px -10px rgba(96, 205, 255, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  --elev-card-l2: 0 12px 28px -8px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --elev-card-l2-hover: 0 18px 36px -8px rgba(96, 205, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --elev-subcard-l1: 0 6px 16px -4px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --elev-subcard-l1-hover: 0 10px 22px -4px rgba(96, 205, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --tc-capsule-bg: rgba(36, 36, 40, 0.84);
+  --tc-capsule-border: rgba(255, 255, 255, 0.11);
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: rgba(44, 44, 50, 0.84);
+  --tc-btn-hover-bg: rgba(56, 56, 64, 0.92);
+  --tc-btn-border: rgba(255, 255, 255, 0.11);
+  --tc-btn-hover-border: rgba(96, 205, 255, 0.48);
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #F3F4F6;
+  --tc-btn-hover-text: #60CDFF;
+  --tc-cta-bg: linear-gradient(180deg, #60CDFF 0%, #38BDF8 100%);
+  --tc-cta-border: rgba(255, 255, 255, 0.24);
+  --tc-cta-shadow: 0 8px 20px -4px rgba(96, 205, 255, 0.36);
+  --tc-cta-text: #0A141E;
+  --tc-card-bg: rgba(34, 34, 39, 0.82);
+  --tc-card-border: rgba(255, 255, 255, 0.10);
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #F3F4F6;
+  --tc-circle-bg: rgba(34, 34, 39, 0.80);
+  --tc-circle-border: rgba(255, 255, 255, 0.14);
+  --tc-circle-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --tc-modal-bg: rgba(30, 30, 35, 0.95);
+  --tc-modal-border: rgba(255, 255, 255, 0.12);
+  --tc-modal-shadow: 0 28px 64px -14px rgba(0, 0, 0, 0.74);
+  --tc-input-bg: rgba(24, 24, 28, 0.82);
+  --tc-input-border: rgba(255, 255, 255, 0.14);
+}
+
+/* 9A. Thanh Hoa Men Sáng (Porcelain Ceramic Light — Zero Transparency) */
+html[data-card-style="porcelain-ceramic-light"] {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --elev-pill-rest: inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 4px 12px -3px rgba(30, 58, 138, 0.12);
+  --elev-pill-hover: inset 0 1.5px 1px rgba(255, 255, 255, 1), 0 8px 20px -4px rgba(29, 78, 216, 0.22);
+  --elev-pill-active: inset 0 1px 2px rgba(30, 58, 138, 0.16), 0 4px 12px -2px rgba(29, 78, 216, 0.20);
+  --elev-nav-capsule: inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 6px 16px -4px rgba(30, 58, 138, 0.12);
+  --elev-nav-btn-rest: inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 3px 10px -2px rgba(30, 58, 138, 0.10);
+  --elev-nav-btn-hover: inset 0 1.5px 1px rgba(255, 255, 255, 1), 0 7px 16px -3px rgba(29, 78, 216, 0.20);
+  --elev-nav-btn-active: inset 0 1px 2px rgba(30, 58, 138, 0.16), 0 3px 8px -2px rgba(29, 78, 216, 0.18);
+  --elev-banner-card: inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 14px 32px -10px rgba(30, 58, 138, 0.14);
+  --elev-banner-card-hover: inset 0 1.5px 1px rgba(255, 255, 255, 1), 0 20px 42px -10px rgba(29, 78, 216, 0.20);
+  --elev-card-l2: inset 0 1.5px 1px rgba(255, 255, 255, 0.96), 0 10px 24px -8px rgba(30, 58, 138, 0.12);
+  --elev-card-l2-hover: inset 0 1.5px 1px rgba(255, 255, 255, 1), 0 16px 34px -8px rgba(29, 78, 216, 0.18);
+  --elev-subcard-l1: inset 0 1px 1px rgba(255, 255, 255, 0.94), 0 5px 14px -4px rgba(30, 58, 138, 0.09);
+  --elev-subcard-l1-hover: inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 9px 20px -4px rgba(29, 78, 216, 0.16);
+  --shell-surface-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 14px 34px -10px rgba(30, 58, 138, 0.14), 0 4px 10px -3px rgba(30, 58, 138, 0.07);
+  --shell-elev-header: inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 12px 28px -8px rgba(30, 58, 138, 0.14);
+  --shell-elev-main: inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 14px 34px -10px rgba(30, 58, 138, 0.14);
+  --shell-elev-footer: inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 -12px 28px -8px rgba(30, 58, 138, 0.14);
+  --tc-capsule-bg: linear-gradient(160deg, #FFFFFF 0%, #EEF4FB 100%);
+  --tc-capsule-border: rgba(37, 99, 235, 0.24);
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: linear-gradient(160deg, #FFFFFF 0%, #F0F5FC 100%);
+  --tc-btn-hover-bg: linear-gradient(160deg, #FFFFFF 0%, #E3EEFC 100%);
+  --tc-btn-border: rgba(37, 99, 235, 0.24);
+  --tc-btn-hover-border: rgba(29, 78, 216, 0.54);
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #1E3A5F;
+  --tc-btn-hover-text: #1D4ED8;
+  --tc-cta-bg: linear-gradient(155deg, #2563EB 0%, #1D4ED8 58%, #1E40AF 100%);
+  --tc-cta-border: rgba(219, 234, 254, 0.56);
+  --tc-cta-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.44), 0 10px 22px -6px rgba(29, 78, 216, 0.40);
+  --tc-cta-text: #FFFFFF;
+  --tc-card-bg: linear-gradient(155deg, #FFFFFF 0%, #F2F6FC 100%);
+  --tc-card-border: rgba(37, 99, 235, 0.20);
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #172554;
+  --tc-circle-bg: radial-gradient(circle at 28% 18%, #FFFFFF 0%, #F1F6FC 68%, #E4EEFA 100%);
+  --tc-circle-border: rgba(37, 99, 235, 0.30);
+  --tc-circle-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.98), 0 18px 40px -12px rgba(30, 58, 138, 0.16);
+  --tc-modal-bg: linear-gradient(155deg, #FFFFFF 0%, #F3F7FD 100%);
+  --tc-modal-border: rgba(37, 99, 235, 0.28);
+  --tc-modal-shadow: 0 26px 56px -14px rgba(30, 58, 138, 0.20);
+  --tc-input-bg: #F8FBFF;
+  --tc-input-border: rgba(37, 99, 235, 0.24);
+}
+
+/* 9B. Thanh Hoa Men Đêm (Porcelain Ceramic Dark — Zero Transparency) */
+html[data-card-style="porcelain-ceramic-dark"] {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --elev-pill-rest: inset 0 1px 0 rgba(191, 219, 254, 0.18), 0 5px 14px -3px rgba(4, 10, 26, 0.56);
+  --elev-pill-hover: inset 0 1px 0 rgba(191, 219, 254, 0.28), 0 10px 22px -4px rgba(59, 130, 246, 0.32);
+  --elev-pill-active: inset 0 1px 2px rgba(4, 10, 26, 0.42), 0 5px 14px -2px rgba(59, 130, 246, 0.28);
+  --elev-nav-capsule: inset 0 1px 0 rgba(191, 219, 254, 0.18), 0 8px 20px -4px rgba(4, 10, 26, 0.58);
+  --elev-nav-btn-rest: inset 0 1px 0 rgba(191, 219, 254, 0.18), 0 4px 10px -2px rgba(4, 10, 26, 0.52);
+  --elev-nav-btn-hover: inset 0 1px 0 rgba(191, 219, 254, 0.28), 0 8px 18px -3px rgba(59, 130, 246, 0.30);
+  --elev-nav-btn-active: inset 0 1px 2px rgba(4, 10, 26, 0.42), 0 4px 10px -2px rgba(59, 130, 246, 0.26);
+  --elev-banner-card: inset 0 1px 0 rgba(191, 219, 254, 0.18), 0 18px 40px -10px rgba(4, 10, 26, 0.64);
+  --elev-banner-card-hover: inset 0 1px 0 rgba(191, 219, 254, 0.26), 0 24px 50px -10px rgba(59, 130, 246, 0.26);
+  --elev-card-l2: inset 0 1px 0 rgba(191, 219, 254, 0.16), 0 14px 32px -10px rgba(4, 10, 26, 0.58);
+  --elev-card-l2-hover: inset 0 1px 0 rgba(191, 219, 254, 0.24), 0 20px 42px -10px rgba(59, 130, 246, 0.24);
+  --elev-subcard-l1: inset 0 1px 0 rgba(191, 219, 254, 0.12), 0 6px 16px -4px rgba(4, 10, 26, 0.46);
+  --elev-subcard-l1-hover: inset 0 1px 0 rgba(191, 219, 254, 0.20), 0 10px 22px -4px rgba(59, 130, 246, 0.22);
+  --shell-surface-shadow: inset 0 1px 0 rgba(191, 219, 254, 0.18), 0 18px 44px -10px rgba(4, 10, 26, 0.64);
+  --tc-capsule-bg: linear-gradient(160deg, #1A2B4C 0%, #101C34 100%);
+  --tc-capsule-border: rgba(147, 197, 253, 0.28);
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: linear-gradient(160deg, #1E3257 0%, #13213D 100%);
+  --tc-btn-hover-bg: linear-gradient(160deg, #27406E 0%, #1A2D52 100%);
+  --tc-btn-border: rgba(147, 197, 253, 0.30);
+  --tc-btn-hover-border: rgba(147, 197, 253, 0.58);
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #EFF6FF;
+  --tc-btn-hover-text: #93C5FD;
+  --tc-cta-bg: linear-gradient(155deg, #60A5FA 0%, #2563EB 58%, #1D4ED8 100%);
+  --tc-cta-border: rgba(191, 219, 254, 0.44);
+  --tc-cta-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 10px 24px -6px rgba(37, 99, 235, 0.48);
+  --tc-cta-text: #FFFFFF;
+  --tc-card-bg: linear-gradient(155deg, #182745 0%, #101B32 100%);
+  --tc-card-border: rgba(147, 197, 253, 0.24);
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #EFF6FF;
+  --tc-circle-bg: radial-gradient(circle at 28% 18%, #213761 0%, #12203A 68%, #0C1528 100%);
+  --tc-circle-border: rgba(147, 197, 253, 0.36);
+  --tc-circle-shadow: inset 0 2px 2px rgba(191, 219, 254, 0.22), 0 22px 50px -12px rgba(4, 10, 26, 0.72);
+  --tc-modal-bg: linear-gradient(155deg, #162440 0%, #0E182D 100%);
+  --tc-modal-border: rgba(147, 197, 253, 0.32);
+  --tc-modal-shadow: 0 28px 64px -14px rgba(2, 6, 18, 0.78);
+  --tc-input-bg: #0D1629;
+  --tc-input-border: rgba(147, 197, 253, 0.26);
+}
+
+/* 10A. Kim Loại Phay Sáng (Brushed Aluminum Light — Zero Transparency) */
+html[data-card-style="brushed-metal-light"] {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --elev-pill-rest: inset 0 1px 0 rgba(255, 255, 255, 0.90), inset 0 -1px 0 rgba(71, 85, 105, 0.20), 0 4px 10px -2px rgba(15, 23, 42, 0.14);
+  --elev-pill-hover: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(30, 64, 175, 0.24), 0 8px 18px -4px rgba(30, 64, 175, 0.20);
+  --elev-pill-active: inset 0 1px 3px rgba(51, 65, 85, 0.28), 0 2px 6px rgba(15, 23, 42, 0.12);
+  --elev-nav-capsule: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(71, 85, 105, 0.22), 0 6px 14px -3px rgba(15, 23, 42, 0.15);
+  --elev-nav-btn-rest: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(71, 85, 105, 0.20), 0 3px 8px -2px rgba(15, 23, 42, 0.13);
+  --elev-nav-btn-hover: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 7px 14px -3px rgba(30, 64, 175, 0.20);
+  --elev-nav-btn-active: inset 0 1px 2px rgba(51, 65, 85, 0.26), 0 2px 6px rgba(15, 23, 42, 0.12);
+  --elev-banner-card: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(71, 85, 105, 0.22), 0 14px 30px -10px rgba(15, 23, 42, 0.18);
+  --elev-banner-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 18px 38px -10px rgba(30, 64, 175, 0.20);
+  --elev-card-l2: inset 0 1px 0 rgba(255, 255, 255, 0.90), inset 0 -1px 0 rgba(71, 85, 105, 0.20), 0 10px 22px -8px rgba(15, 23, 42, 0.16);
+  --elev-card-l2-hover: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 15px 30px -8px rgba(30, 64, 175, 0.19);
+  --elev-subcard-l1: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 4px 12px -4px rgba(15, 23, 42, 0.12);
+  --elev-subcard-l1-hover: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 8px 18px -4px rgba(30, 64, 175, 0.16);
+  --shell-surface-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(71, 85, 105, 0.22), 0 14px 32px -10px rgba(15, 23, 42, 0.18);
+  --tc-capsule-bg: linear-gradient(160deg, #EEF1F6 0%, #D7DEE8 100%);
+  --tc-capsule-border: rgba(100, 116, 139, 0.36);
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: linear-gradient(165deg, #F1F4F8 0%, #D9E0EA 100%);
+  --tc-btn-hover-bg: linear-gradient(165deg, #F8FAFC 0%, #E2E8F0 100%);
+  --tc-btn-border: rgba(100, 116, 139, 0.36);
+  --tc-btn-hover-border: rgba(30, 64, 175, 0.48);
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #1E293B;
+  --tc-btn-hover-text: #1E40AF;
+  --tc-cta-bg: linear-gradient(155deg, #334155 0%, #1E293B 58%, #0F172A 100%);
+  --tc-cta-border: rgba(255, 255, 255, 0.34);
+  --tc-cta-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 10px 22px -6px rgba(15, 23, 42, 0.38);
+  --tc-cta-text: #F8FAFC;
+  --tc-card-bg: linear-gradient(155deg, #ECF0F5 0%, #D8E0EA 100%);
+  --tc-card-border: rgba(100, 116, 139, 0.32);
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #0F172A;
+  --tc-circle-bg: radial-gradient(circle at 28% 18%, #F6F8FB 0%, #DFE5EE 68%, #CFD8E4 100%);
+  --tc-circle-border: rgba(100, 116, 139, 0.42);
+  --tc-circle-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.94), 0 18px 40px -12px rgba(15, 23, 42, 0.22);
+  --tc-modal-bg: linear-gradient(155deg, #F1F4F8 0%, #DCE2EC 100%);
+  --tc-modal-border: rgba(100, 116, 139, 0.38);
+  --tc-modal-shadow: 0 26px 56px -14px rgba(15, 23, 42, 0.24);
+  --tc-input-bg: #F6F8FB;
+  --tc-input-border: rgba(100, 116, 139, 0.34);
+}
+
+/* 10B. Kim Loại Phay Tối (Anodized Titanium Dark — Zero Transparency) */
+html[data-card-style="brushed-metal-dark"] {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --elev-pill-rest: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.48), 0 5px 14px -3px rgba(0, 0, 0, 0.56);
+  --elev-pill-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 22px -4px rgba(148, 163, 184, 0.22);
+  --elev-pill-active: inset 0 1px 3px rgba(0, 0, 0, 0.62), 0 3px 8px rgba(0, 0, 0, 0.48);
+  --elev-nav-capsule: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.48), 0 8px 20px -4px rgba(0, 0, 0, 0.58);
+  --elev-nav-btn-rest: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 10px -2px rgba(0, 0, 0, 0.52);
+  --elev-nav-btn-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 18px -3px rgba(148, 163, 184, 0.24);
+  --elev-nav-btn-active: inset 0 1px 2px rgba(0, 0, 0, 0.58), 0 3px 8px rgba(0, 0, 0, 0.48);
+  --elev-banner-card: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.50), 0 18px 40px -10px rgba(0, 0, 0, 0.66);
+  --elev-banner-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 24px 50px -10px rgba(0, 0, 0, 0.72);
+  --elev-card-l2: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.46), 0 14px 32px -10px rgba(0, 0, 0, 0.60);
+  --elev-card-l2-hover: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 20px 42px -10px rgba(0, 0, 0, 0.68);
+  --elev-subcard-l1: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 16px -4px rgba(0, 0, 0, 0.48);
+  --elev-subcard-l1-hover: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 10px 22px -4px rgba(0, 0, 0, 0.56);
+  --shell-surface-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.50), 0 18px 44px -10px rgba(0, 0, 0, 0.66);
+  --tc-capsule-bg: linear-gradient(160deg, #2A303C 0%, #1A1E26 100%);
+  --tc-capsule-border: rgba(203, 213, 225, 0.22);
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: linear-gradient(165deg, #323947 0%, #1F242E 100%);
+  --tc-btn-hover-bg: linear-gradient(165deg, #3E4759 0%, #29303D 100%);
+  --tc-btn-border: rgba(203, 213, 225, 0.24);
+  --tc-btn-hover-border: rgba(148, 163, 184, 0.52);
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #F1F5F9;
+  --tc-btn-hover-text: #7DD3FC;
+  --tc-cta-bg: linear-gradient(155deg, #94A3B8 0%, #64748B 58%, #475569 100%);
+  --tc-cta-border: rgba(241, 245, 249, 0.34);
+  --tc-cta-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 10px 24px -6px rgba(0, 0, 0, 0.54);
+  --tc-cta-text: #FFFFFF;
+  --tc-card-bg: linear-gradient(155deg, #262B36 0%, #181C24 100%);
+  --tc-card-border: rgba(203, 213, 225, 0.20);
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #F1F5F9;
+  --tc-circle-bg: radial-gradient(circle at 28% 18%, #343C4A 0%, #1D222B 68%, #13171E 100%);
+  --tc-circle-border: rgba(203, 213, 225, 0.30);
+  --tc-circle-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.18), 0 22px 50px -12px rgba(0, 0, 0, 0.74);
+  --tc-modal-bg: linear-gradient(155deg, #242934 0%, #151920 100%);
+  --tc-modal-border: rgba(203, 213, 225, 0.26);
+  --tc-modal-shadow: 0 28px 64px -14px rgba(0, 0, 0, 0.80);
+  --tc-input-bg: #141820;
+  --tc-input-border: rgba(203, 213, 225, 0.22);
+}
+
+/* 11A. Vải Nhung Kem Sáng (Velvet Fabric Light — Zero Transparency) */
+html[data-card-style="velvet-fabric-light"] {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --elev-pill-rest: inset 0 1px 0 rgba(255, 250, 248, 0.88), 0 5px 14px -4px rgba(136, 19, 55, 0.14);
+  --elev-pill-hover: inset 0 1px 0 rgba(255, 252, 250, 0.94), 0 9px 20px -4px rgba(136, 19, 55, 0.22);
+  --elev-pill-active: inset 0 1px 2px rgba(136, 19, 55, 0.18), 0 4px 12px -2px rgba(136, 19, 55, 0.20);
+  --elev-nav-capsule: inset 0 1px 0 rgba(255, 250, 248, 0.90), 0 7px 18px -4px rgba(136, 19, 55, 0.14);
+  --elev-nav-btn-rest: inset 0 1px 0 rgba(255, 250, 248, 0.90), 0 4px 10px -2px rgba(136, 19, 55, 0.12);
+  --elev-nav-btn-hover: inset 0 1px 0 rgba(255, 252, 250, 0.96), 0 8px 18px -3px rgba(136, 19, 55, 0.22);
+  --elev-nav-btn-active: inset 0 1px 2px rgba(136, 19, 55, 0.18), 0 3px 8px -2px rgba(136, 19, 55, 0.18);
+  --elev-banner-card: inset 0 1px 0 rgba(255, 250, 248, 0.90), 0 16px 34px -10px rgba(136, 19, 55, 0.16);
+  --elev-banner-card-hover: inset 0 1px 0 rgba(255, 252, 250, 0.96), 0 22px 44px -10px rgba(136, 19, 55, 0.22);
+  --elev-card-l2: inset 0 1px 0 rgba(255, 250, 248, 0.88), 0 12px 26px -8px rgba(136, 19, 55, 0.14);
+  --elev-card-l2-hover: inset 0 1px 0 rgba(255, 252, 250, 0.94), 0 18px 36px -8px rgba(136, 19, 55, 0.20);
+  --elev-subcard-l1: inset 0 1px 0 rgba(255, 250, 248, 0.84), 0 5px 14px -4px rgba(136, 19, 55, 0.10);
+  --elev-subcard-l1-hover: inset 0 1px 0 rgba(255, 252, 250, 0.92), 0 9px 20px -4px rgba(136, 19, 55, 0.16);
+  --shell-surface-shadow: inset 0 1px 0 rgba(255, 250, 248, 0.90), 0 16px 36px -10px rgba(136, 19, 55, 0.16);
+  --tc-capsule-bg: linear-gradient(160deg, #FBF4F0 0%, #EFE0DA 100%);
+  --tc-capsule-border: rgba(159, 62, 92, 0.30);
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: linear-gradient(160deg, #FCF6F3 0%, #F1E3DD 100%);
+  --tc-btn-hover-bg: linear-gradient(160deg, #FFFFFF 0%, #F5E8E3 100%);
+  --tc-btn-border: rgba(159, 62, 92, 0.30);
+  --tc-btn-hover-border: rgba(136, 19, 55, 0.56);
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #2F1520;
+  --tc-btn-hover-text: #881337;
+  --tc-cta-bg: linear-gradient(155deg, #BE123C 0%, #9F1239 58%, #881337 100%);
+  --tc-cta-border: rgba(254, 226, 226, 0.44);
+  --tc-cta-shadow: inset 0 1px 0 rgba(255, 241, 242, 0.36), 0 10px 22px -6px rgba(136, 19, 55, 0.40);
+  --tc-cta-text: #FFF5F7;
+  --tc-card-bg: linear-gradient(155deg, #FAF2EE 0%, #EFE0DA 100%);
+  --tc-card-border: rgba(159, 62, 92, 0.26);
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #26141C;
+  --tc-circle-bg: radial-gradient(circle at 28% 18%, #FDF8F6 0%, #F2E3DD 68%, #E7D2CA 100%);
+  --tc-circle-border: rgba(159, 62, 92, 0.38);
+  --tc-circle-shadow: inset 0 2px 2px rgba(255, 250, 248, 0.92), 0 18px 40px -12px rgba(136, 19, 55, 0.18);
+  --tc-modal-bg: linear-gradient(155deg, #FCF6F3 0%, #F0E1DB 100%);
+  --tc-modal-border: rgba(159, 62, 92, 0.34);
+  --tc-modal-shadow: 0 26px 56px -14px rgba(102, 22, 48, 0.22);
+  --tc-input-bg: #FDF9F7;
+  --tc-input-border: rgba(159, 62, 92, 0.28);
+}
+
+/* 11B. Vải Nhung Đêm Tối (Royal Plum Velvet Dark — Zero Transparency) */
+html[data-card-style="velvet-fabric-dark"] {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --elev-pill-rest: inset 0 1px 0 rgba(243, 207, 168, 0.18), 0 5px 14px -3px rgba(16, 4, 12, 0.60);
+  --elev-pill-hover: inset 0 1px 0 rgba(243, 207, 168, 0.28), 0 10px 22px -4px rgba(232, 166, 192, 0.26);
+  --elev-pill-active: inset 0 1px 2px rgba(16, 4, 12, 0.50), 0 4px 12px -2px rgba(232, 166, 192, 0.24);
+  --elev-nav-capsule: inset 0 1px 0 rgba(243, 207, 168, 0.18), 0 8px 20px -4px rgba(16, 4, 12, 0.62);
+  --elev-nav-btn-rest: inset 0 1px 0 rgba(243, 207, 168, 0.18), 0 4px 10px -2px rgba(16, 4, 12, 0.54);
+  --elev-nav-btn-hover: inset 0 1px 0 rgba(243, 207, 168, 0.28), 0 8px 18px -3px rgba(232, 166, 192, 0.26);
+  --elev-nav-btn-active: inset 0 1px 2px rgba(16, 4, 12, 0.50), 0 3px 8px -2px rgba(232, 166, 192, 0.22);
+  --elev-banner-card: inset 0 1px 0 rgba(243, 207, 168, 0.18), 0 18px 40px -10px rgba(16, 4, 12, 0.68);
+  --elev-banner-card-hover: inset 0 1px 0 rgba(243, 207, 168, 0.26), 0 24px 50px -10px rgba(232, 166, 192, 0.24);
+  --elev-card-l2: inset 0 1px 0 rgba(243, 207, 168, 0.16), 0 14px 32px -10px rgba(16, 4, 12, 0.62);
+  --elev-card-l2-hover: inset 0 1px 0 rgba(243, 207, 168, 0.24), 0 20px 42px -10px rgba(232, 166, 192, 0.22);
+  --elev-subcard-l1: inset 0 1px 0 rgba(243, 207, 168, 0.12), 0 6px 16px -4px rgba(16, 4, 12, 0.50);
+  --elev-subcard-l1-hover: inset 0 1px 0 rgba(243, 207, 168, 0.20), 0 10px 22px -4px rgba(232, 166, 192, 0.20);
+  --shell-surface-shadow: inset 0 1px 0 rgba(243, 207, 168, 0.18), 0 18px 44px -10px rgba(16, 4, 12, 0.68);
+  --tc-capsule-bg: linear-gradient(160deg, #3D162E 0%, #260D1C 100%);
+  --tc-capsule-border: rgba(232, 166, 192, 0.34);
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: linear-gradient(160deg, #471B36 0%, #2C1021 100%);
+  --tc-btn-hover-bg: linear-gradient(160deg, #5A2345 0%, #3A152C 100%);
+  --tc-btn-border: rgba(232, 166, 192, 0.36);
+  --tc-btn-hover-border: rgba(243, 207, 168, 0.64);
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #FAF0F4;
+  --tc-btn-hover-text: #F3CFA8;
+  --tc-cta-bg: linear-gradient(155deg, #E8A6C0 0%, #C76E96 58%, #9D446E 100%);
+  --tc-cta-border: rgba(253, 242, 248, 0.40);
+  --tc-cta-shadow: inset 0 1px 0 rgba(255, 245, 250, 0.36), 0 10px 24px -6px rgba(199, 110, 150, 0.44);
+  --tc-cta-text: #220917;
+  --tc-card-bg: linear-gradient(155deg, #371329 0%, #220B19 100%);
+  --tc-card-border: rgba(232, 166, 192, 0.30);
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #FAF0F4;
+  --tc-circle-bg: radial-gradient(circle at 28% 18%, #4A1C38 0%, #2A0F20 68%, #1A0813 100%);
+  --tc-circle-border: rgba(232, 166, 192, 0.44);
+  --tc-circle-shadow: inset 0 2px 2px rgba(243, 207, 168, 0.20), 0 22px 50px -12px rgba(12, 3, 9, 0.76);
+  --tc-modal-bg: linear-gradient(155deg, #341227 0%, #1E0A16 100%);
+  --tc-modal-border: rgba(232, 166, 192, 0.38);
+  --tc-modal-shadow: 0 28px 64px -14px rgba(10, 2, 8, 0.82);
+  --tc-input-bg: #1B0914;
+  --tc-input-border: rgba(232, 166, 192, 0.32);
+}
+
+/* 12A. Cẩm Thạch Trắng Sáng (Carrara Marble Light — Zero Transparency) */
+html[data-card-style="marble-stone-light"] {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --elev-pill-rest: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 4px 12px -3px rgba(28, 25, 23, 0.11);
+  --elev-pill-hover: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 8px 20px -4px rgba(138, 107, 47, 0.22);
+  --elev-pill-active: inset 0 1px 2px rgba(28, 25, 23, 0.16), 0 4px 12px -2px rgba(138, 107, 47, 0.20);
+  --elev-nav-capsule: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 6px 16px -4px rgba(28, 25, 23, 0.11);
+  --elev-nav-btn-rest: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 3px 10px -2px rgba(28, 25, 23, 0.09);
+  --elev-nav-btn-hover: inset 0 1px 0 rgba(255, 255, 255, 1), 0 7px 16px -3px rgba(138, 107, 47, 0.20);
+  --elev-nav-btn-active: inset 0 1px 2px rgba(28, 25, 23, 0.16), 0 3px 8px -2px rgba(138, 107, 47, 0.18);
+  --elev-banner-card: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 14px 32px -10px rgba(28, 25, 23, 0.14);
+  --elev-banner-card-hover: inset 0 1px 0 rgba(255, 255, 255, 1), 0 20px 42px -10px rgba(138, 107, 47, 0.20);
+  --elev-card-l2: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 10px 24px -8px rgba(28, 25, 23, 0.12);
+  --elev-card-l2-hover: inset 0 1px 0 rgba(255, 255, 255, 1), 0 16px 34px -8px rgba(138, 107, 47, 0.18);
+  --elev-subcard-l1: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 5px 14px -4px rgba(28, 25, 23, 0.09);
+  --elev-subcard-l1-hover: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 9px 20px -4px rgba(138, 107, 47, 0.16);
+  --shell-surface-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 14px 34px -10px rgba(28, 25, 23, 0.14);
+  --shell-elev-header: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 12px 28px -8px rgba(28, 25, 23, 0.13);
+  --shell-elev-main: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 14px 34px -10px rgba(28, 25, 23, 0.14);
+  --shell-elev-footer: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 -12px 28px -8px rgba(28, 25, 23, 0.13);
+  --tc-capsule-bg: linear-gradient(160deg, #FDFCFA 0%, #EFECE6 100%);
+  --tc-capsule-border: rgba(138, 107, 47, 0.28);
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: linear-gradient(160deg, #FFFFFF 0%, #F1EFEA 100%);
+  --tc-btn-hover-bg: linear-gradient(160deg, #FFFFFF 0%, #E8E2D6 100%);
+  --tc-btn-border: rgba(138, 107, 47, 0.28);
+  --tc-btn-hover-border: rgba(138, 107, 47, 0.58);
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #1C1917;
+  --tc-btn-hover-text: #8A6B2F;
+  --tc-cta-bg: linear-gradient(155deg, #292524 0%, #1C1917 100%);
+  --tc-cta-border: rgba(212, 175, 55, 0.44);
+  --tc-cta-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 10px 22px -6px rgba(28, 25, 23, 0.36);
+  --tc-cta-text: #FAF8F5;
+  --tc-card-bg: linear-gradient(155deg, #FCFBF9 0%, #F0EDE7 100%);
+  --tc-card-border: rgba(138, 107, 47, 0.24);
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #1C1917;
+  --tc-circle-bg: radial-gradient(circle at 28% 18%, #FFFFFF 0%, #F3F0EA 68%, #E6E0D6 100%);
+  --tc-circle-border: rgba(138, 107, 47, 0.36);
+  --tc-circle-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.96), 0 18px 40px -12px rgba(28, 25, 23, 0.16);
+  --tc-modal-bg: linear-gradient(155deg, #FDFCFA 0%, #EFECE6 100%);
+  --tc-modal-border: rgba(138, 107, 47, 0.32);
+  --tc-modal-shadow: 0 26px 56px -14px rgba(28, 25, 23, 0.20);
+  --tc-input-bg: #FAF9F6;
+  --tc-input-border: rgba(138, 107, 47, 0.28);
+}
+
+/* 12B. Cẩm Thạch Đen Tối (Nero Marquina Marble Dark — Zero Transparency) */
+html[data-card-style="marble-stone-dark"] {
+  --tc-backdrop: none;
+  --tc-card-backdrop: none;
+  --elev-pill-rest: inset 0 1px 0 rgba(229, 199, 107, 0.18), 0 5px 14px -3px rgba(0, 0, 0, 0.62);
+  --elev-pill-hover: inset 0 1px 0 rgba(229, 199, 107, 0.28), 0 10px 22px -4px rgba(212, 175, 55, 0.24);
+  --elev-pill-active: inset 0 1px 2px rgba(0, 0, 0, 0.56), 0 4px 12px -2px rgba(212, 175, 55, 0.22);
+  --elev-nav-capsule: inset 0 1px 0 rgba(229, 199, 107, 0.18), 0 8px 20px -4px rgba(0, 0, 0, 0.64);
+  --elev-nav-btn-rest: inset 0 1px 0 rgba(229, 199, 107, 0.18), 0 4px 10px -2px rgba(0, 0, 0, 0.56);
+  --elev-nav-btn-hover: inset 0 1px 0 rgba(229, 199, 107, 0.28), 0 8px 18px -3px rgba(212, 175, 55, 0.24);
+  --elev-nav-btn-active: inset 0 1px 2px rgba(0, 0, 0, 0.54), 0 3px 8px -2px rgba(212, 175, 55, 0.20);
+  --elev-banner-card: inset 0 1px 0 rgba(229, 199, 107, 0.18), 0 18px 40px -10px rgba(0, 0, 0, 0.70);
+  --elev-banner-card-hover: inset 0 1px 0 rgba(229, 199, 107, 0.26), 0 24px 50px -10px rgba(212, 175, 55, 0.22);
+  --elev-card-l2: inset 0 1px 0 rgba(229, 199, 107, 0.16), 0 14px 32px -10px rgba(0, 0, 0, 0.64);
+  --elev-card-l2-hover: inset 0 1px 0 rgba(229, 199, 107, 0.24), 0 20px 42px -10px rgba(212, 175, 55, 0.20);
+  --elev-subcard-l1: inset 0 1px 0 rgba(229, 199, 107, 0.12), 0 6px 16px -4px rgba(0, 0, 0, 0.52);
+  --elev-subcard-l1-hover: inset 0 1px 0 rgba(229, 199, 107, 0.20), 0 10px 22px -4px rgba(212, 175, 55, 0.18);
+  --shell-surface-shadow: inset 0 1px 0 rgba(229, 199, 107, 0.18), 0 18px 44px -10px rgba(0, 0, 0, 0.70);
+  --tc-capsule-bg: linear-gradient(160deg, #222126 0%, #141317 100%);
+  --tc-capsule-border: rgba(212, 175, 55, 0.30);
+  --tc-capsule-shadow: var(--elev-nav-capsule);
+  --tc-btn-bg: linear-gradient(160deg, #29282E 0%, #18171C 100%);
+  --tc-btn-hover-bg: linear-gradient(160deg, #35333B 0%, #232128 100%);
+  --tc-btn-border: rgba(212, 175, 55, 0.32);
+  --tc-btn-hover-border: rgba(229, 199, 107, 0.62);
+  --tc-btn-shadow: var(--elev-pill-rest);
+  --tc-btn-hover-shadow: var(--elev-pill-hover);
+  --tc-btn-text: #F5F3EE;
+  --tc-btn-hover-text: #E5C76B;
+  --tc-cta-bg: linear-gradient(155deg, #E5C76B 0%, #C9A23F 58%, #A67E23 100%);
+  --tc-cta-border: rgba(254, 243, 199, 0.42);
+  --tc-cta-shadow: inset 0 1px 0 rgba(255, 250, 224, 0.44), 0 10px 24px -6px rgba(201, 162, 63, 0.42);
+  --tc-cta-text: #141317;
+  --tc-card-bg: linear-gradient(155deg, #1E1D22 0%, #121115 100%);
+  --tc-card-border: rgba(212, 175, 55, 0.26);
+  --tc-card-shadow: var(--elev-card-l2);
+  --tc-card-hover-shadow: var(--elev-card-l2-hover);
+  --tc-card-text: #F5F3EE;
+  --tc-circle-bg: radial-gradient(circle at 28% 18%, #2B2A30 0%, #17161B 68%, #0E0D11 100%);
+  --tc-circle-border: rgba(212, 175, 55, 0.42);
+  --tc-circle-shadow: inset 0 2px 2px rgba(229, 199, 107, 0.18), 0 22px 50px -12px rgba(0, 0, 0, 0.78);
+  --tc-modal-bg: linear-gradient(155deg, #1D1C21 0%, #111014 100%);
+  --tc-modal-border: rgba(212, 175, 55, 0.34);
+  --tc-modal-shadow: 0 28px 64px -14px rgba(0, 0, 0, 0.84);
+  --tc-input-bg: #111014;
+  --tc-input-border: rgba(212, 175, 55, 0.28);
+}
+
+/* ------------------------------------------------------------------------- */
+/* 2. FOOTER PAGINATION CAPSULE & MOBILE FLOATING NAV (21 MATRIX THEMES)     */
+/*    (Flagship Liquid Glass, Lac Hong Leather & Flat Paper use bespoke CSS) */
+/* ------------------------------------------------------------------------- */
+html[data-card-style]:not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="flat-soft-ui"]) body :is(
+  #footer-nav-capsule,
+  #el-p0-div-16,
+  #mobile-floating-page-nav > div
+) {
+  background: var(--tc-capsule-bg) !important;
+  backdrop-filter: var(--tc-backdrop, none) !important;
+  -webkit-backdrop-filter: var(--tc-backdrop, none) !important;
+  border: 1px solid var(--tc-capsule-border) !important;
+  box-shadow: var(--tc-capsule-shadow) !important;
+}
+
+html[data-card-style]:not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="flat-soft-ui"]) body :is(
+  #footer-prev-btn,
+  #footer-next-btn,
+  .nav-arrow-btn,
+  .theme-prev-next-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn
+) {
+  background: var(--tc-btn-bg) !important;
+  backdrop-filter: var(--tc-backdrop, none) !important;
+  -webkit-backdrop-filter: var(--tc-backdrop, none) !important;
+  border: 1px solid var(--tc-btn-border) !important;
+  box-shadow: var(--tc-btn-shadow) !important;
+  color: var(--tc-btn-text) !important;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease, box-shadow 200ms ease, border-color 200ms ease, color 200ms ease !important;
+}
+
+html[data-card-style]:not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="flat-soft-ui"]) body :is(
+  #footer-prev-btn,
+  #footer-next-btn,
+  .nav-arrow-btn,
+  .theme-prev-next-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn
+):hover:not(:disabled) {
+  background: var(--tc-btn-hover-bg) !important;
+  border-color: var(--tc-btn-hover-border) !important;
+  box-shadow: var(--tc-btn-hover-shadow) !important;
+  color: var(--tc-btn-hover-text) !important;
+  transform: none;
+}
+
+html[data-card-style]:not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="flat-soft-ui"]) body :is(#footer-page-counter, #footer-page-icon) {
+  color: var(--tc-btn-text) !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 3. WEATHER WIDGET & HOME HERO CIRCLE FRAME (21 MATRIX THEMES)             */
+/* ------------------------------------------------------------------------- */
+html[data-card-style]:not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="flat-soft-ui"]) body :is(#weather-widget-card, #weather-card, .weather-card) {
+  background: var(--tc-capsule-bg) !important;
+  backdrop-filter: var(--tc-backdrop, none) !important;
+  -webkit-backdrop-filter: var(--tc-backdrop, none) !important;
+  border: 1px solid var(--tc-capsule-border) !important;
+  box-shadow: var(--tc-capsule-shadow) !important;
+  color: var(--tc-btn-text) !important;
+}
+
+html[data-card-style]:not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="flat-soft-ui"]) body #home-hero-circle-frame {
+  background: var(--tc-circle-bg) !important;
+  backdrop-filter: var(--tc-card-backdrop, none) !important;
+  -webkit-backdrop-filter: var(--tc-card-backdrop, none) !important;
+  border: 1.5px solid var(--tc-circle-border) !important;
+  box-shadow: var(--tc-circle-shadow) !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 4. CROSS-PAGE CARDS: EDUCATION, SYSTEMS, EXPERIENCE, INTERFACE & SERVICES */
+/* ------------------------------------------------------------------------- */
+html[data-card-style] body :is(
+  .education-card,
+  .education-course-card,
+  .system-card-tile,
+  .theme-preset-card,
+  .exp-bento-surface-card,
+  .exp-detail-card,
+  .project-detail-section-card,
+  #experience-job-detail-card
+) {
+  background: var(--tc-card-bg);
+  backdrop-filter: var(--tc-card-backdrop, none);
+  -webkit-backdrop-filter: var(--tc-card-backdrop, none);
+  border-color: var(--tc-card-border);
+  box-shadow: var(--tc-card-shadow);
+  color: var(--tc-card-text);
+}
+
+/* Services Page Cards for previously uncovered 4 themes (Leather & Mica) */
+html:is(
+  [data-card-style="cowhide-leather"],
+  [data-card-style="light-cowhide-leather"],
+  [data-card-style="mica-fluent"],
+  [data-card-style="dark-mica-fluent"]
+) body #services-page-container :is(
+  .service-card.domain-card.service-card-theme-adaptive,
+  #services-expanded-card.service-expanded-theme-sync .bento-item
+) {
+  background: var(--tc-card-bg) !important;
+  backdrop-filter: var(--tc-card-backdrop, none) !important;
+  -webkit-backdrop-filter: var(--tc-card-backdrop, none) !important;
+  border: 1px solid var(--tc-card-border) !important;
+  box-shadow: var(--tc-card-shadow) !important;
+  color: var(--tc-card-text) !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 5. INTERACTIVE PILLS, SECONDARY BUTTONS & PRIMARY CTAs (21 MATRIX THEMES) */
+/* ------------------------------------------------------------------------- */
+html[data-card-style]:not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="flat-soft-ui"]) body :is(
+  button.nav-pill:not(.is-active):not([aria-pressed="true"]),
+  .radial-contact-pill,
+  .banner-control-pill:not(.is-active):not([aria-pressed="true"]),
+  .project-card-btn-secondary,
+  .theme-capsule-btn,
+  .swot-control-pill:not(.is-active),
+  .exp-bento-rect-btn,
+  #education-view-mode-switcher,
+  #education-filter-toggle-btn
+) {
+  background: var(--tc-btn-bg);
+  backdrop-filter: var(--tc-backdrop, none);
+  -webkit-backdrop-filter: var(--tc-backdrop, none);
+  border-color: var(--tc-btn-border);
+  box-shadow: var(--tc-btn-shadow);
+  color: var(--tc-btn-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-card-style]:not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="flat-soft-ui"]) body :is(
+    button.nav-pill,
+    .radial-contact-pill,
+    .banner-control-pill,
+    .project-card-btn-secondary,
+    .theme-capsule-btn,
+    .swot-control-pill,
+    .exp-bento-rect-btn,
+    #education-filter-toggle-btn
+  ):hover:not(:disabled) {
+    background: var(--tc-btn-hover-bg) !important;
+    border-color: var(--tc-btn-hover-border) !important;
+    box-shadow: var(--tc-btn-hover-shadow) !important;
+    color: var(--tc-btn-hover-text) !important;
+    transform: translate3d(0, -1px, 0);
+  }
+}
+
+html[data-card-style]:not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="flat-soft-ui"]) body :is(
+  .banner-primary-cta,
+  .project-card-btn-primary,
+  .video-play-btn
+) {
+  background: var(--tc-cta-bg) !important;
+  border: 1px solid var(--tc-cta-border) !important;
+  box-shadow: var(--tc-cta-shadow) !important;
+  color: var(--tc-cta-text) !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 6. MODALS, DROPDOWNS & ECOSYSTEM DIAGRAM MODAL (ALL 25 THEMES)            */
+/* ------------------------------------------------------------------------- */
+html[data-card-style] body :is(
+  .theme-modal-card,
+  .spring-dropdown-menu
+) {
+  background: var(--tc-modal-bg);
+  backdrop-filter: var(--tc-card-backdrop, none);
+  -webkit-backdrop-filter: var(--tc-card-backdrop, none);
+  border-color: var(--tc-modal-border);
+  box-shadow: var(--tc-modal-shadow);
+  color: var(--tc-card-text);
+}
+
+/* Harmonize Ecosystem Diagram Modal across ALL 25 themes (light, dark & crafted) */
+html[data-card-style] body #ecosystem-diagram-modal > div {
+  background: var(--tc-modal-bg) !important;
+  border-color: var(--tc-modal-border) !important;
+  box-shadow: var(--tc-modal-shadow) !important;
+  color: var(--tc-card-text) !important;
+}
+
+html:is(
+  [data-card-style="light-cowhide-leather"],
+  [data-card-style="light-walnut-wood"],
+  [data-card-style="velvet-fabric-light"],
+  [data-card-style="marble-stone-light"],
+  [data-card-style="porcelain-ceramic-light"],
+  [data-card-style="brushed-metal-light"],
+  [data-card-style="neumorphism-soft-ui"]
+) body #ecosystem-diagram-modal :is(.bg-white, .bg-slate-50) {
+  background-color: var(--tc-input-bg) !important;
+  border-color: var(--tc-card-border) !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 7. STRICT ZERO-TRANSPARENCY GUARD FOR ALL 17 SOLID / CRAFTED THEMES       */
+/* ------------------------------------------------------------------------- */
+html:is(
+  [data-card-style="cowhide-leather"],
+  [data-card-style="light-cowhide-leather"],
+  [data-card-style="walnut-wood"],
+  [data-card-style="light-walnut-wood"],
+  [data-card-style="neumorphism-soft-ui"],
+  [data-card-style="dark-neumorphism-soft-ui"],
+  [data-card-style="neumorphism-soft-ui-dark"],
+  [data-card-style="flat-soft-ui"],
+  [data-card-style="dark-flat-soft-ui"],
+  [data-card-style="color-flat-soft-ui"],
+  [data-card-style="porcelain-ceramic-light"],
+  [data-card-style="porcelain-ceramic-dark"],
+  [data-card-style="brushed-metal-light"],
+  [data-card-style="brushed-metal-dark"],
+  [data-card-style="velvet-fabric-light"],
+  [data-card-style="velvet-fabric-dark"],
+  [data-card-style="marble-stone-light"],
+  [data-card-style="marble-stone-dark"]
+) body :is(
+  #footer-nav-capsule,
+  #el-p0-div-16,
+  #footer-prev-btn,
+  #footer-next-btn,
+  #header-pin-bars-btn,
+  #weather-widget-card,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  #home-hero-circle-frame,
+  .education-card,
+  .education-course-card,
+  .system-card-tile,
+  .theme-preset-card,
+  .exp-bento-surface-card,
+  .service-card.domain-card
+) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 8. UNIFIED HEADER MENU & FOOTER BUTTON HOVER — IN-PLACE ICON MOTION       */
+/* Zero icon zoom/scale on hover; identical in-place motion across 25 themes */
+/* ------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  /* Keep buttons & icon wrappers strictly at 1:1 size (no scale/jump on hover) */
+  html:root body :is(
+    #app-header #header-center [data-btn-style="pill-flat"] .nav-item-btn,
+    #app-header #header-pin-bars-btn,
+    #app-header #mobile-menu-trigger-btn,
+    #mobile-nav-menu-popup .nav-pill,
+    #app-footer #el-p0-div-112 [data-btn-style="pill-flat"] .nav-item-btn,
+    #app-footer #footer-nav-capsule #footer-prev-btn,
+    #app-footer #footer-nav-capsule #footer-next-btn
+  ):hover:not(:active):not(:disabled) {
+    transform: none !important;
+  }
+
+  html:root body :is(
+    #app-header #header-center [data-btn-style="pill-flat"] .nav-item-btn,
+    #app-header #header-pin-bars-btn,
+    #app-header #mobile-menu-trigger-btn,
+    #mobile-nav-menu-popup .nav-pill,
+    #app-footer #el-p0-div-112 [data-btn-style="pill-flat"] .nav-item-btn
+  ):hover :is(.nav-item-icon-wrap, .nav-pill-icon-badge) {
+    transform: none !important;
+  }
+
+  /* Identical crisp in-place icon motion on hover for both Header menu & Footer buttons */
+  html:root body :is(
+    #app-header #header-center [data-btn-style="pill-flat"] .nav-item-btn,
+    #app-header #header-pin-bars-btn,
+    #app-header #mobile-menu-trigger-btn,
+    #mobile-nav-menu-popup .nav-pill,
+    #app-footer #el-p0-div-112 [data-btn-style="pill-flat"] .nav-item-btn,
+    #app-footer #footer-nav-capsule #footer-prev-btn,
+    #app-footer #footer-nav-capsule #footer-next-btn,
+    #app-footer #el-p0-div-109 #weather-widget-card
+  ):hover:not(:disabled) :is(.nav-pill-icon-svg, .web-icon, svg) {
+    animation: navIconHoverInPlace 0.95s cubic-bezier(0.37, 0, 0.63, 1) infinite !important;
+    transform-origin: center center !important;
+  }
+
+  /* Keep footer prev/next icon stroke synced with hovered button text color */
+  html:root body #app-footer #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn):hover:not(:disabled) :is(.web-icon, svg) {
+    color: currentColor !important;
+    stroke: currentColor !important;
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+/* 9. GLOBAL MAIN CARD FLEX EFFECT (ALL PAGES & ALL 25 THEMES)               */
+/* Elastic spring flex entrance, fluid resize/expand transitions, subtle     */
+/* pointer-reactive flex depth cushion, zero ::before/::after interference   */
+/* ------------------------------------------------------------------------- */
+@keyframes mainCardFlexEnter {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(0, 14px, 0) scale3d(0.972, 0.986, 1);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, -2.5px, 0) scale3d(1.006, 0.996, 1);
+  }
+  82% {
+    transform: translate3d(0, 0.8px, 0) scale3d(0.999, 1.002, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html:root body :is(
+  [data-main-card="true"],
+  .page-main-card,
+  #home-main-card,
+  [id^="home-main-card-"],
+  #about-intro-card-1,
+  #about-intro-card-2
+):not(#pdf-page-container):not(#app-header):not(#app-footer) {
+  animation: mainCardFlexEnter 540ms cubic-bezier(0.22, 1, 0.36, 1) backwards !important;
+  transform-origin: center center;
+  will-change: transform, box-shadow;
+  transition:
+    transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    background-color 300ms ease,
+    width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    max-width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    flex-grow 360ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Elastic flex cushion + subtle pointer-reactive depth on hover (guarded against fixed modals) */
+  html:root body :is(
+    [data-main-card="true"],
+    .page-main-card,
+    #home-main-card,
+    [id^="home-main-card-"],
+    #about-intro-card-1,
+    #about-intro-card-2
+  ):not(#pdf-page-container):not(#app-header):not(#app-footer):not(:has(.fixed)):hover {
+    transform:
+      perspective(1800px)
+      rotateX(var(--mc-flex-rx, 0deg))
+      rotateY(var(--mc-flex-ry, 0deg))
+      translate3d(0, -3px, 0)
+      scale3d(1.0035, 1.002, 1) !important;
+    border-color: color-mix(
+      in srgb,
+      var(--color-primary, #4973FF) 38%,
+      var(--surface-primary-border, var(--glass-border, rgba(148, 163, 184, 0.32)))
+    ) !important;
+    box-shadow:
+      0 24px 52px -14px rgba(15, 23, 42, 0.24),
+      0 10px 24px -8px color-mix(in srgb, var(--color-primary, #4973FF) 18%, rgba(15, 23, 42, 0.10)),
+      var(--shell-elev-main, var(--layer-l1-shadow, 0 8px 24px rgba(15, 23, 42, 0.12))) !important;
+  }
+
+  /* Guarantee full-viewport fixed lightboxes/modals inside any main card are never clipped */
+  html:root body :is(
+    [data-main-card="true"],
+    .page-main-card
+  ):has(.fixed),
+  html:root body :is(
+    [data-main-card="true"],
+    .page-main-card
+  ):has(.fixed):hover {
+    transform: none !important;
+    animation: none !important;
+  }
+
+  /* Smooth flex cushion when multiple main cards share a horizontal track */
+  html:root body :is(#about-cards-track, #horoscope-cards-track):hover > :is([data-main-card="true"], .page-main-card):not(:hover) {
+    transform: scale3d(0.992, 0.994, 1) !important;
+    opacity: 0.94;
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+/* 10. GLOBAL SHADOW DEPTH CARD EFFECT (ALL CARDS ACROSS ALL PAGES & THEMES) */
+/* Reference progression: 0 4px 10px rgba(0,0,0,.1) -> 0 20px 40px (.2)      */
+/* Smooth 0.3s ease shadow & lift; preserves FLIP transforms & 25 themes     */
+/* ------------------------------------------------------------------------- */
+.card-shadow {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.card-shadow:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+html:root body :is(
+  [data-section-card="true"],
+  [data-element-type="card"],
+  [data-ui="card"],
+  [data-subcard="true"],
+  .bento-card,
+  .glass-card,
+  .sub-card,
+  .service-card,
+  .project-card,
+  .education-card,
+  .education-course-card,
+  .system-card-tile,
+  .sys-bento-studio-card,
+  .drmario-v2-card,
+  .drmario-v2-spec-panel,
+  .memories-flip-article,
+  .theme-preset-card,
+  .exp-bento-surface-card,
+  .partner-card,
+  .motto-card,
+  .skill-swot-subcard,
+  .card-shadow
+):not([data-main-card="true"]):not(.page-main-card):not(#app-header):not(#app-footer):not(#pdf-page-container):not(#footer-nav-capsule) {
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.1),
+    var(--tc-card-inset, inset 0 1px 0 rgba(255, 255, 255, 0.35)) !important;
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease !important;
+}
+
+html.dark body :is(
+  [data-section-card="true"],
+  [data-element-type="card"],
+  [data-ui="card"],
+  [data-subcard="true"],
+  .bento-card,
+  .glass-card,
+  .sub-card,
+  .service-card,
+  .project-card,
+  .education-card,
+  .education-course-card,
+  .system-card-tile,
+  .sys-bento-studio-card,
+  .drmario-v2-card,
+  .drmario-v2-spec-panel,
+  .memories-flip-article,
+  .theme-preset-card,
+  .exp-bento-surface-card,
+  .partner-card,
+  .motto-card,
+  .skill-swot-subcard,
+  .card-shadow
+):not([data-main-card="true"]):not(.page-main-card):not(#app-header):not(#app-footer):not(#pdf-page-container):not(#footer-nav-capsule),
+html[data-theme-mode="dark"] body :is(
+  [data-section-card="true"],
+  [data-element-type="card"],
+  [data-ui="card"],
+  [data-subcard="true"],
+  .bento-card,
+  .glass-card,
+  .sub-card,
+  .service-card,
+  .project-card,
+  .education-card,
+  .education-course-card,
+  .system-card-tile,
+  .sys-bento-studio-card,
+  .drmario-v2-card,
+  .drmario-v2-spec-panel,
+  .memories-flip-article,
+  .theme-preset-card,
+  .exp-bento-surface-card,
+  .partner-card,
+  .motto-card,
+  .skill-swot-subcard,
+  .card-shadow
+):not([data-main-card="true"]):not(.page-main-card):not(#app-header):not(#app-footer):not(#pdf-page-container):not(#footer-nav-capsule) {
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Shadow Depth Hover Lift across all cards (Light) */
+  html:root body :is(
+    [data-section-card="true"],
+    [data-element-type="card"],
+    [data-ui="card"],
+    [data-subcard="true"],
+    .bento-card,
+    .glass-card,
+    .sub-card,
+    .service-card,
+    .project-card,
+    .education-card,
+    .education-course-card,
+    .system-card-tile,
+    .sys-bento-studio-card,
+    .drmario-v2-card,
+    .drmario-v2-spec-panel,
+    .memories-flip-article,
+    .theme-preset-card,
+    .exp-bento-surface-card,
+    .partner-card,
+    .motto-card,
+    .skill-swot-subcard,
+    .card-shadow
+  ):not([data-main-card="true"]):not(.page-main-card):not(#app-header):not(#app-footer):not(#pdf-page-container):not(#footer-nav-capsule):hover {
+    box-shadow:
+      0 20px 40px rgba(0, 0, 0, 0.2),
+      0 6px 14px rgba(0, 0, 0, 0.08),
+      var(--tc-card-inset, inset 0 1px 0 rgba(255, 255, 255, 0.5)) !important;
+  }
+
+  /* Shadow Depth Hover Lift across all cards (Dark) */
+  html.dark body :is(
+    [data-section-card="true"],
+    [data-element-type="card"],
+    [data-ui="card"],
+    [data-subcard="true"],
+    .bento-card,
+    .glass-card,
+    .sub-card,
+    .service-card,
+    .project-card,
+    .education-card,
+    .education-course-card,
+    .system-card-tile,
+    .sys-bento-studio-card,
+    .drmario-v2-card,
+    .drmario-v2-spec-panel,
+    .memories-flip-article,
+    .theme-preset-card,
+    .exp-bento-surface-card,
+    .partner-card,
+    .motto-card,
+    .skill-swot-subcard,
+    .card-shadow
+  ):not([data-main-card="true"]):not(.page-main-card):not(#app-header):not(#app-footer):not(#pdf-page-container):not(#footer-nav-capsule):hover,
+  html[data-theme-mode="dark"] body :is(
+    [data-section-card="true"],
+    [data-element-type="card"],
+    [data-ui="card"],
+    [data-subcard="true"],
+    .bento-card,
+    .glass-card,
+    .sub-card,
+    .service-card,
+    .project-card,
+    .education-card,
+    .education-course-card,
+    .system-card-tile,
+    .sys-bento-studio-card,
+    .drmario-v2-card,
+    .drmario-v2-spec-panel,
+    .memories-flip-article,
+    .theme-preset-card,
+    .exp-bento-surface-card,
+    .partner-card,
+    .motto-card,
+    .skill-swot-subcard,
+    .card-shadow
+  ):not([data-main-card="true"]):not(.page-main-card):not(#app-header):not(#app-footer):not(#pdf-page-container):not(#footer-nav-capsule):hover {
+    box-shadow:
+      0 24px 48px rgba(0, 0, 0, 0.52),
+      0 8px 18px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  }
+
+  /* Gentle vertical elevation lift matching cards across pages (including banner cards when dropdown is closed) */
+  html:root body :is(
+    [data-section-card="true"],
+    [data-element-type="card"],
+    [data-ui="card"],
+    [data-subcard="true"],
+    .bento-card,
+    .glass-card,
+    .sub-card,
+    .service-card,
+    .project-card,
+    .education-card,
+    .education-course-card,
+    .theme-preset-card,
+    .exp-bento-surface-card,
+    .partner-card,
+    .motto-card,
+    .skill-swot-subcard,
+    .banner-card,
+    .hero-banner,
+    [id$="-hero-banner"],
+    .card-shadow
+  ):not([data-main-card="true"]):not(.page-main-card):not(.memories-flip-article):not(.banner-dropdown-menu):not(.theme-modal-card):not(#app-header):not(#app-footer):not(#pdf-page-container):not(#footer-nav-capsule):not(:has(.fixed)):not(:has(.banner-dropdown-menu)):hover {
+    transform: translate3d(0, -3px, 0);
+    border-color: color-mix(in srgb, var(--color-primary, #4973FF) 30%, var(--tc-card-border, var(--surface-secondary-border, var(--border-color)))) !important;
+  }
+}
+
+/* Keep compact transparent banner strips shadow-free when resizing below desktop threshold */
+@media (max-width: 1199px), (max-height: 700px) {
+  html:root body :is(#systems-hero-banner, .banner-card[data-has-compact-menu="true"]:not(#education-hero-banner)),
+  html.dark body :is(#systems-hero-banner, .banner-card[data-has-compact-menu="true"]:not(#education-hero-banner)),
+  html[data-theme-mode="dark"] body :is(#systems-hero-banner, .banner-card[data-has-compact-menu="true"]:not(#education-hero-banner)),
+  html:root body :is(#systems-hero-banner, .banner-card[data-has-compact-menu="true"]:not(#education-hero-banner)):hover,
+  html.dark body :is(#systems-hero-banner, .banner-card[data-has-compact-menu="true"]:not(#education-hero-banner)):hover,
+  html[data-theme-mode="dark"] body :is(#systems-hero-banner, .banner-card[data-has-compact-menu="true"]:not(#education-hero-banner)):hover {
+    box-shadow: none !important;
+  }
+}
+
+@container main-card (max-width: 959px) {
+  html:root body :is(#systems-hero-banner, .banner-card[data-has-compact-menu="true"]:not(#education-hero-banner)),
+  html.dark body :is(#systems-hero-banner, .banner-card[data-has-compact-menu="true"]:not(#education-hero-banner)),
+  html[data-theme-mode="dark"] body :is(#systems-hero-banner, .banner-card[data-has-compact-menu="true"]:not(#education-hero-banner)),
+  html:root body :is(#systems-hero-banner, .banner-card[data-has-compact-menu="true"]:not(#education-hero-banner)):hover,
+  html.dark body :is(#systems-hero-banner, .banner-card[data-has-compact-menu="true"]:not(#education-hero-banner)):hover,
+  html[data-theme-mode="dark"] body :is(#systems-hero-banner, .banner-card[data-has-compact-menu="true"]:not(#education-hero-banner)):hover {
+    box-shadow: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+/* 10B. OPEN LETTER INTRO EFFECT: ENVELOPE & LETTER SHEET ONLY (ALL THEMES)  */
+/* During the 3D envelope intro across all 25 themes, keep the envelope and  */
+/* letter sheet crisp while making #letter-main-card and all other chrome    */
+/* (overlays, stage wrappers, skip button, pseudo-textures) transparent &    */
+/* borderless.                                                               */
+/* ------------------------------------------------------------------------- */
+html:root body #letter-main-card[data-letter-intro-active="true"],
+html:root[data-card-style] body #letter-main-card[data-letter-intro-active="true"],
+html.dark:root[data-card-style] body #letter-main-card[data-letter-intro-active="true"],
+html:root body #letter-main-card[data-letter-intro-active="true"]:hover,
+html:root[data-card-style] body #letter-main-card[data-letter-intro-active="true"]:hover,
+html.dark:root[data-card-style] body #letter-main-card[data-letter-intro-active="true"]:hover,
+html:root body #letter-main-card[data-letter-intro-active="true"]:focus-within,
+html:root[data-card-style] body #letter-main-card[data-letter-intro-active="true"]:focus-within {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-color: transparent !important;
+  border-width: 0 !important;
+  outline: none !important;
+  outline-width: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: none !important;
+  overflow: visible !important;
+}
+
+html:root body #letter-main-card[data-letter-intro-active="true"]::before,
+html:root body #letter-main-card[data-letter-intro-active="true"]::after,
+html:root[data-card-style] body #letter-main-card[data-letter-intro-active="true"]::before,
+html:root[data-card-style] body #letter-main-card[data-letter-intro-active="true"]::after,
+html.dark:root[data-card-style] body #letter-main-card[data-letter-intro-active="true"]::before,
+html.dark:root[data-card-style] body #letter-main-card[data-letter-intro-active="true"]::after {
+  display: none !important;
+  content: none !important;
+  opacity: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html:root body #letter-main-card[data-letter-intro-active="true"] #letter-main-scroll-viewport,
+html:root[data-card-style] body #letter-main-card[data-letter-intro-active="true"] #letter-main-scroll-viewport,
+html.dark:root[data-card-style] body #letter-main-card[data-letter-intro-active="true"] #letter-main-scroll-viewport,
+html:root body #letter-main-card #welcomeEnvelopeOverlay,
+html:root[data-card-style] body #letter-main-card #welcomeEnvelopeOverlay,
+html.dark:root[data-card-style] body #letter-main-card #welcomeEnvelopeOverlay,
+html:root body #letter-main-card #welcomeEnvelopeOverlay :is(#envelopeStage, .nht-envelope-3d-wrapper, .nht-envelope-cta-area, #skipIntroBtn),
+html:root[data-card-style] body #letter-main-card #welcomeEnvelopeOverlay :is(#envelopeStage, .nht-envelope-3d-wrapper, .nht-envelope-cta-area, #skipIntroBtn),
+html.dark:root[data-card-style] body #letter-main-card #welcomeEnvelopeOverlay :is(#envelopeStage, .nht-envelope-3d-wrapper, .nht-envelope-cta-area, #skipIntroBtn),
+html:root body #letter-main-card #welcomeEnvelopeOverlay #skipIntroBtn:hover,
+html:root[data-card-style] body #letter-main-card #welcomeEnvelopeOverlay #skipIntroBtn:hover,
+html.dark:root[data-card-style] body #letter-main-card #welcomeEnvelopeOverlay #skipIntroBtn:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 10C. SEAMLESS PARENT-CARD BACKGROUND FOR ALL SCROLL VIEWPORTS & INNER     */
+/* LAYOUT CONTAINERS INSIDE MAIN CARDS (ALL PAGES & ALL 25 THEMES)           */
+/* Matches #systems-main-scroll-viewport and all equivalent scroll-viewport  */
+/* / wrapper children so their surface is 100% continuous with their parent  */
+/* [data-main-card="true"] (zero double tint, border, outline, blur, seam).  */
+/* ------------------------------------------------------------------------- */
+html:root body [data-main-card="true"] :is(
+  .main-card-scroll-viewport,
+  [id$="-scroll-viewport"],
+  #systems-main-scroll-viewport,
+  #systems-cards-wrapper,
+  #systems-cards-grid,
+  #systems-pill-cards-wrapper,
+  #systems-pill-cards-grid,
+  #services-main-scroll-viewport,
+  #services-main-content,
+  #services-cards-wrapper,
+  #services-cards-grid,
+  #projects-main-scroll-viewport,
+  #projects-main-wrapper,
+  #projects-grid,
+  #skills-main-scroll-viewport,
+  #skills-swot-grid-wrapper,
+  #skills-swot-grid,
+  #skills-languages-grid,
+  #education-main-scroll-viewport,
+  #experience-main-scroll-viewport,
+  #experience-bento-grid,
+  #interview-main-content,
+  #memories-grid,
+  .memories-flip-grid,
+  #ai-assistant-main-scroll-viewport,
+  #ai-assistant-split-stage,
+  #contact-main-scroll-viewport,
+  #contact-main-content,
+  #letter-main-scroll-viewport,
+  #about-intro-card-2-scroll-viewport,
+  #about-intro-grid-1,
+  #about-intro-grid-2,
+  #about-main-scroll-viewport,
+  #about-bento-grid,
+  #horoscope-main-scroll-viewport,
+  #wallpaper-main-scroll-viewport,
+  #wallpaper-cards-grid,
+  #interface-themes-grid,
+  #home-hero-stage-1
+),
+html:root[data-card-style] body [data-main-card="true"] :is(
+  .main-card-scroll-viewport,
+  [id$="-scroll-viewport"],
+  #systems-main-scroll-viewport,
+  #systems-cards-wrapper,
+  #systems-cards-grid,
+  #systems-pill-cards-wrapper,
+  #systems-pill-cards-grid,
+  #services-main-scroll-viewport,
+  #services-main-content,
+  #services-cards-wrapper,
+  #services-cards-grid,
+  #projects-main-scroll-viewport,
+  #projects-main-wrapper,
+  #projects-grid,
+  #skills-main-scroll-viewport,
+  #skills-swot-grid-wrapper,
+  #skills-swot-grid,
+  #skills-languages-grid,
+  #education-main-scroll-viewport,
+  #experience-main-scroll-viewport,
+  #experience-bento-grid,
+  #interview-main-content,
+  #memories-grid,
+  .memories-flip-grid,
+  #ai-assistant-main-scroll-viewport,
+  #ai-assistant-split-stage,
+  #contact-main-scroll-viewport,
+  #contact-main-content,
+  #letter-main-scroll-viewport,
+  #about-intro-card-2-scroll-viewport,
+  #about-intro-grid-1,
+  #about-intro-grid-2,
+  #about-main-scroll-viewport,
+  #about-bento-grid,
+  #horoscope-main-scroll-viewport,
+  #wallpaper-main-scroll-viewport,
+  #wallpaper-cards-grid,
+  #interface-themes-grid,
+  #home-hero-stage-1
+),
+html.dark:root[data-card-style] body [data-main-card="true"] :is(
+  .main-card-scroll-viewport,
+  [id$="-scroll-viewport"],
+  #systems-main-scroll-viewport,
+  #systems-cards-wrapper,
+  #systems-cards-grid,
+  #systems-pill-cards-wrapper,
+  #systems-pill-cards-grid,
+  #services-main-scroll-viewport,
+  #services-main-content,
+  #services-cards-wrapper,
+  #services-cards-grid,
+  #projects-main-scroll-viewport,
+  #projects-main-wrapper,
+  #projects-grid,
+  #skills-main-scroll-viewport,
+  #skills-swot-grid-wrapper,
+  #skills-swot-grid,
+  #skills-languages-grid,
+  #education-main-scroll-viewport,
+  #experience-main-scroll-viewport,
+  #experience-bento-grid,
+  #interview-main-content,
+  #memories-grid,
+  .memories-flip-grid,
+  #ai-assistant-main-scroll-viewport,
+  #ai-assistant-split-stage,
+  #contact-main-scroll-viewport,
+  #contact-main-content,
+  #letter-main-scroll-viewport,
+  #about-intro-card-2-scroll-viewport,
+  #about-intro-grid-1,
+  #about-intro-grid-2,
+  #about-main-scroll-viewport,
+  #about-bento-grid,
+  #horoscope-main-scroll-viewport,
+  #wallpaper-main-scroll-viewport,
+  #wallpaper-cards-grid,
+  #interface-themes-grid,
+  #home-hero-stage-1
+),
+html:root body #letter-main-card #letter-main-scroll-viewport,
+html:root[data-card-style] body #letter-main-card #letter-main-scroll-viewport,
+html.dark:root[data-card-style] body #letter-main-card #letter-main-scroll-viewport,
+html:root body #about-intro-card-2 #about-intro-grid-2,
+html:root[data-card-style] body #about-intro-card-2 #about-intro-grid-2,
+html.dark:root[data-card-style] body #about-intro-card-2 #about-intro-grid-2,
+html:root body :is(#memories-main-card, #wallpaper-main-card, #interface-main-card) > div:not([data-section-card="true"]):not(.banner-card):not([role="dialog"]),
+html:root[data-card-style] body :is(#memories-main-card, #wallpaper-main-card, #interface-main-card) > div:not([data-section-card="true"]):not(.banner-card):not([role="dialog"]),
+html.dark:root[data-card-style] body :is(#memories-main-card, #wallpaper-main-card, #interface-main-card) > div:not([data-section-card="true"]):not(.banner-card):not([role="dialog"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:root body [data-main-card="true"] :is(
+  .main-card-scroll-viewport,
+  [id$="-scroll-viewport"],
+  #systems-main-scroll-viewport,
+  #letter-main-scroll-viewport,
+  #about-intro-card-2-scroll-viewport,
+  #about-intro-grid-2,
+  #systems-pill-cards-wrapper,
+  #systems-pill-cards-grid
+)::before,
+html:root body [data-main-card="true"] :is(
+  .main-card-scroll-viewport,
+  [id$="-scroll-viewport"],
+  #systems-main-scroll-viewport,
+  #letter-main-scroll-viewport,
+  #about-intro-card-2-scroll-viewport,
+  #about-intro-grid-2,
+  #systems-pill-cards-wrapper,
+  #systems-pill-cards-grid
+)::after,
+html:root[data-card-style] body #letter-main-card #letter-main-scroll-viewport::before,
+html:root[data-card-style] body #letter-main-card #letter-main-scroll-viewport::after {
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 10D. PERSONAL INFO & CONTACT SUB-CARDS SURFACE PARITY (ALL 25 THEMES)     */
+/* Sub-cards inside #about-personal-info-card-right inherit the exact L2     */
+/* background, texture, blur, border, outline, and text contrast format of   */
+/* their parent card "Thông tin Cá nhân & Liên hệ" while keeping compact     */
+/* chip layout and Shadow Depth hover elevation intact.                      */
+/* ------------------------------------------------------------------------- */
+html:root body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html:root[data-card-style] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: var(--surface-secondary-bg, var(--surface-card-glass, var(--bg-card))) !important;
+  border-width: var(--card-border-width, 1px) !important;
+  border-style: solid !important;
+  border-color: var(--surface-secondary-border, var(--border-card)) !important;
+  backdrop-filter: blur(var(--surface-secondary-blur, var(--card-blur, 18px))) saturate(var(--surface-secondary-saturate, var(--card-saturate, 160%))) !important;
+  -webkit-backdrop-filter: blur(var(--surface-secondary-blur, var(--card-blur, 18px))) saturate(var(--surface-secondary-saturate, var(--card-saturate, 160%))) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Liquid Glass (Light & Dark) */
+html:root[data-card-style="liquid-glass"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html:root[data-card-style="dark-liquid-glass"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="dark-liquid-glass"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: var(--lg-card-fill, var(--surface-secondary-bg)) !important;
+  backdrop-filter: var(--lg-card-backdrop, blur(20px) saturate(165%)) !important;
+  -webkit-backdrop-filter: var(--lg-card-backdrop, blur(20px) saturate(165%)) !important;
+  border: 1px solid var(--lg-rim-outer, var(--surface-secondary-border)) !important;
+}
+
+/* Cowhide Leather (Dark) */
+html:root[data-card-style="cowhide-leather"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="cowhide-leather"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: linear-gradient(145deg, #8b5a2b 0%, #653a17 50%, #7a4a20 100%) !important;
+  border: 2px solid #522E10 !important;
+  outline: 1.5px dashed rgba(245, 222, 179, 0.52) !important;
+  outline-offset: -5px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #FFFFFF !important;
+}
+
+/* Light Cowhide Leather (Da Bò Kem Sáng) */
+html:root[data-card-style="light-cowhide-leather"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background-color: #F2E2CC !important;
+  background-image:
+    var(--leather-cream-grain),
+    linear-gradient(148deg, #FDF6EB 0%, #F2E2CC 52%, #E3C9A6 100%) !important;
+  background-size: 120px 120px, 100% 100% !important;
+  background-position: center, center !important;
+  border: 2px solid #B6895B !important;
+  outline: 1.5px dashed rgba(139, 69, 19, 0.38) !important;
+  outline-offset: -5px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #2A180C !important;
+}
+
+/* Walnut Wood (Dark) */
+html:root[data-card-style="walnut-wood"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="walnut-wood"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background:
+    repeating-linear-gradient(
+      91deg,
+      rgba(245, 196, 120, 0.025) 0px,
+      rgba(245, 196, 120, 0.025) 1px,
+      transparent 1px,
+      transparent 14px,
+      rgba(12, 6, 3, 0.16) 14px,
+      rgba(12, 6, 3, 0.16) 17px,
+      transparent 17px,
+      transparent 34px
+    ),
+    linear-gradient(145deg, #3A2214 0%, #2A190F 52%, #1B1009 100%) !important;
+  border: 1.5px solid #4E2F1B !important;
+  outline: 1px solid rgba(245, 196, 120, 0.24) !important;
+  outline-offset: -4px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #FFFBF4 !important;
+}
+
+/* Light Walnut Wood */
+html:root[data-card-style="light-walnut-wood"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: linear-gradient(145deg, #FFFDF9 0%, #F5EBE0 54%, #EBDDD0 100%) !important;
+  border: 1.5px solid #C8A682 !important;
+  outline: 1px solid rgba(180, 83, 9, 0.20) !important;
+  outline-offset: -4px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #1E1108 !important;
+}
+
+/* Deep Ocean (Dark) */
+html:root[data-card-style="deep-ocean"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="deep-ocean"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: rgba(14, 30, 60, 0.78) !important;
+  backdrop-filter: blur(20px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.26) !important;
+}
+
+/* Light Deep Ocean */
+html:root[data-card-style="light-deep-ocean"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: linear-gradient(145deg, rgba(115, 191, 255, 0.42), rgba(55, 129, 252, 0.30), rgba(203, 233, 253, 0.32)) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  color: #03195B !important;
+}
+
+/* Neumorphism Soft UI (Light) */
+html:root[data-card-style="neumorphism-soft-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: var(--neu-base, #e0e5ec) !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #1e293b !important;
+}
+
+/* Neumorphism Soft UI (Dark) */
+html:root[data-card-style="dark-neumorphism-soft-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="dark-neumorphism-soft-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html:root[data-card-style="neumorphism-soft-ui-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="neumorphism-soft-ui-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: #202633 !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Flat Soft UI (Light) */
+html:root[data-card-style="flat-soft-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background-color: #FDFCFA !important;
+  background-image: radial-gradient(rgba(28, 25, 23, 0.015) 0.5px, transparent 0.5px) !important;
+  background-size: 8px 8px !important;
+  border: 1px solid #E2E0D8 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #1C1917 !important;
+}
+
+/* Dark Flat Soft UI (matches parent bg-gradient-to-br from-slate-800 via-gray-800 to-slate-900) */
+html:root[data-card-style="dark-flat-soft-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="dark-flat-soft-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: linear-gradient(135deg, #1e293b 0%, #1f2937 50%, #0f172a 100%) !important;
+  border: 1px solid var(--surface-secondary-border, rgba(148, 163, 184, 0.18)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #F8FAFC !important;
+}
+
+/* Color Flat Soft UI (inherits --flat-mod-accent from #about-personal-info-card-right) */
+html:root[data-card-style="color-flat-soft-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="color-flat-soft-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: color-mix(in srgb, var(--flat-mod-accent, #5DC3C8) 13%, #111827) !important;
+  border: 1px solid color-mix(in srgb, var(--flat-mod-accent, #5DC3C8) 44%, rgba(244, 247, 251, 0.14)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Soft Elevated UI (Light — parent is :nth-child(2) -> --se-glass-card-2) */
+html:root[data-card-style="soft-elevated-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: var(--se-glass-card-2, var(--surface-secondary-bg)) !important;
+  backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(160%) !important;
+  border: 1px solid var(--se-glass-border-2, var(--surface-secondary-border)) !important;
+  color: #0F172A !important;
+}
+
+/* Dark Soft Elevated UI */
+html:root[data-card-style="dark-soft-elevated-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="dark-soft-elevated-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: linear-gradient(145deg, rgba(26, 36, 56, 0.76) 0%, rgba(19, 27, 42, 0.68) 100%) !important;
+  backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(160%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  color: #F8FAFC !important;
+}
+
+/* Mica Fluent (Light & Dark) */
+html:root[data-card-style="mica-fluent"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: var(--surface-secondary-bg, rgba(255, 255, 255, 0.48)) !important;
+  backdrop-filter: blur(22px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
+  border: 1px solid var(--surface-secondary-border, rgba(148, 163, 184, 0.28)) !important;
+}
+
+html:root[data-card-style="dark-mica-fluent"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="dark-mica-fluent"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: var(--surface-secondary-bg, rgba(34, 42, 68, 0.72)) !important;
+  backdrop-filter: blur(22px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
+  border: 1px solid var(--surface-secondary-border, rgba(148, 163, 184, 0.22)) !important;
+}
+
+/* Porcelain Ceramic (Light & Dark) */
+html:root[data-card-style="porcelain-ceramic-light"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: var(--surface-secondary-bg) !important;
+  border: 1.5px solid #BED2F3 !important;
+  outline: 1px solid rgba(29, 78, 216, 0.14) !important;
+  outline-offset: -4px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:root[data-card-style="porcelain-ceramic-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="porcelain-ceramic-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: var(--surface-secondary-bg) !important;
+  border: 1.5px solid rgba(96, 165, 250, 0.30) !important;
+  outline: 1px solid rgba(226, 184, 107, 0.16) !important;
+  outline-offset: -4px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Brushed Metal (Light & Dark) */
+html:root[data-card-style="brushed-metal-light"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background-color: #E7EBF1 !important;
+  background-image: var(--metal-card-bg) !important;
+  background-size: 100% 100%, 100% 100%, cover !important;
+  border: 1.5px solid #B5BFCD !important;
+  outline: 1px solid rgba(255, 255, 255, 0.48) !important;
+  outline-offset: -3px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #141920 !important;
+}
+
+html:root[data-card-style="brushed-metal-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="brushed-metal-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background-color: #191C22 !important;
+  background-image: var(--metal-card-bg) !important;
+  background-size: 100% 100%, 100% 100%, cover !important;
+  border: 1.5px solid rgba(210, 218, 228, 0.22) !important;
+  outline: 1px solid rgba(255, 255, 255, 0.06) !important;
+  outline-offset: -3px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #EFF3F8 !important;
+}
+
+/* Velvet Fabric (Light & Dark) */
+html:root[data-card-style="velvet-fabric-light"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background-color: #F3E4DC !important;
+  background-image: var(--velvet-card-bg) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, cover !important;
+  border: 1.5px solid #CEB2A6 !important;
+  outline: 1px solid rgba(158, 59, 104, 0.18) !important;
+  outline-offset: -4px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #26141C !important;
+}
+
+html:root[data-card-style="velvet-fabric-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="velvet-fabric-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background-color: #301124 !important;
+  background-image: var(--velvet-card-bg) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, cover !important;
+  border: 1.5px solid rgba(232, 166, 192, 0.34) !important;
+  outline: 1px solid rgba(243, 207, 168, 0.18) !important;
+  outline-offset: -4px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #FAF0F4 !important;
+}
+
+/* Marble Stone (Light & Dark) */
+html:root[data-card-style="marble-stone-light"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html:root[data-card-style="marble-stone-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="marble-stone-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: var(--surface-secondary-bg) !important;
+  border: 1.5px solid var(--surface-secondary-border) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Keep chip value text crisp and inherited from the mirrored parent surface */
+html:root[data-card-style] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] .about-chip-value {
+  color: inherit;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 11. REDUCED MOTION ACCESSIBILITY                                          */
+/* ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-card-style] body :is(
+    #footer-prev-btn,
+    #footer-next-btn,
+    .nav-arrow-btn,
+    .theme-prev-next-btn,
+    #header-pin-bars-btn,
+    #mobile-menu-trigger-btn
+  ),
+  html:root body :is(
+    [data-main-card="true"],
+    [data-main-card="true"]:hover,
+    .page-main-card,
+    .page-main-card:hover,
+    #home-main-card,
+    #home-main-card:hover,
+    [id^="home-main-card-"],
+    [id^="home-main-card-"]:hover,
+    #about-intro-card-1,
+    #about-intro-card-1:hover,
+    #about-intro-card-2,
+    #about-intro-card-2:hover,
+    [data-section-card="true"]:hover,
+    [data-element-type="card"]:hover,
+    [data-subcard="true"]:hover,
+    .bento-card:hover,
+    .glass-card:hover,
+    .sub-card:hover,
+    .card-shadow:hover
+  ),
+  html:root body :is(
+    #app-header #header-center [data-btn-style="pill-flat"] .nav-item-btn,
+    #app-header #header-pin-bars-btn,
+    #app-header #mobile-menu-trigger-btn,
+    #mobile-nav-menu-popup .nav-pill,
+    #app-footer #el-p0-div-112 [data-btn-style="pill-flat"] .nav-item-btn,
+    #app-footer #footer-nav-capsule #footer-prev-btn,
+    #app-footer #footer-nav-capsule #footer-next-btn,
+    #app-footer #el-p0-div-109 #weather-widget-card
+  ):hover :is(.nav-pill-icon-svg, .web-icon, svg) {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

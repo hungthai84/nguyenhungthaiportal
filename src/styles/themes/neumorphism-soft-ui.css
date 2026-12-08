@@ -647,12 +647,20 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(
 html:root[data-card-style="neumorphism-soft-ui"] body :is(
   button.nav-pill,
   button#header-btn-hungthai-avatar,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  #footer-nav-capsule,
+  #el-p0-div-16,
+  #footer-prev-btn,
+  #footer-next-btn,
   #footer-lang-btn,
   #footer-appearance-btn,
   #footer-theme-mode-btn,
   #footer-wallpaper-btn,
   #footer-pdf-btn,
   #footer-ai-btn,
+  #weather-widget-card,
   .radial-contact-pill,
   .theme-capsule-btn,
   .theme-prev-next-btn,
@@ -676,6 +684,10 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(
   box-shadow: var(--neu-raised-l3) !important;
   color: #1e293b !important;
   transition: box-shadow 160ms ease, transform 160ms ease, color 160ms ease !important;
+}
+
+html:root[data-card-style="neumorphism-soft-ui"] body :is(#footer-page-counter, #footer-page-icon) {
+  color: #1e293b !important;
 }
 
 /* Unselected pill icon badges sit cleanly in uniform matte */
@@ -852,9 +864,13 @@ html:root[data-card-style="neumorphism-soft-ui"] body :is(
   .theme-modal-card,
   .theme-popup,
   .banner-dropdown-menu,
+  .spring-dropdown-menu,
   [role="listbox"],
   #footer-theme-popup,
-  #footer-lang-popup
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  #ecosystem-diagram-modal
 ) {
   background: var(--neu-base, #e0e5ec) !important;
   background-color: var(--neu-base, #e0e5ec) !important;

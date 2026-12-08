@@ -1,88 +1,108 @@
 /* ========================================================================= */
-/* THEME: DA BÒ SÁNG THỦ CÔNG (SUNLIT TAN & PARCHMENT COWHIDE LEATHER)       */
-/* Light counterpart to cowhide-leather with cream leather surfaces,         */
-/* hand-stitched chestnut/gold trim, and high-contrast espresso typography   */
+/* THEME: DA BÒ KEM SÁNG · FULL-GRAIN CREAM COWHIDE LEATHER                  */
+/* Authentic supple Light Cream / Biscotti Cowhide Leather with organic      */
+/* pebble grain SVG texture, saddle-stitched cognac trim, matte highlight,   */
+/* zero blur/glass haze, and crisp espresso ink contrast.                    */
 /* ========================================================================= */
 
 .card-light-cowhide-leather {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(145deg, #FDF7EE 0%, #F5E6CF 54%, #EDD6B4 100%) !important;
-  border: 2px solid #B67D43 !important;
+  background-color: #F2E2CC !important;
+  background-image:
+    var(--leather-cream-grain),
+    linear-gradient(148deg, #FDF6EB 0%, #F2E2CC 52%, #E3C9A6 100%) !important;
+  background-size: 160px 160px, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: repeat, no-repeat !important;
+  border: 2px solid #B6895B !important;
   border-radius: var(--radius-card, 14px) !important;
-  outline: 1.5px dashed rgba(120, 62, 18, 0.42);
+  outline: 1.5px dashed rgba(139, 69, 19, 0.44);
   outline-offset: -6px;
   box-shadow:
-    0 14px 30px rgba(92, 50, 16, 0.14),
-    inset 0 2px 3px rgba(255, 255, 255, 0.85),
-    inset 0 -2px 5px rgba(139, 90, 43, 0.16) !important;
-  color: #2B1709 !important;
+    0 14px 30px rgba(92, 50, 16, 0.16),
+    inset 0 2px 3px rgba(255, 252, 245, 0.90),
+    inset 0 -2px 5px rgba(139, 69, 19, 0.16) !important;
+  color: #2A180C !important;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease !important;
 }
 
 .card-light-cowhide-leather:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 20px 38px rgba(92, 50, 16, 0.20),
-    inset 0 2px 3px rgba(255, 255, 255, 0.92) !important;
+    0 20px 38px rgba(92, 50, 16, 0.22),
+    inset 0 2px 3px rgba(255, 252, 245, 0.96) !important;
 }
 
 html[data-card-style="light-cowhide-leather"],
 [data-theme="light-cowhide-leather"] {
   color-scheme: light;
 
-  --leather-light: #FDF7EE;
-  --leather-mid: #F5E6CF;
-  --leather-deep: #EBD2AE;
-  --leather-border: #B67D43;
-  --leather-darkest: #8B5A2B;
-  --leather-cream: #FFFBF5;
-  --leather-parchment: #3D210B;
-  --leather-stitch: rgba(120, 62, 18, 0.42);
-  --leather-amber: #B45309;
+  /* ===================================================================== */
+  /* NATURAL FULL-GRAIN PEBBLE & SADDLE-STITCH LEATHER SVG PATTERNS        */
+  /* ===================================================================== */
+  --leather-cream-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%238B4513' fill-opacity='0.045'%3E%3Ccircle cx='12' cy='14' r='1.1'/%3E%3Ccircle cx='34' cy='22' r='0.9'/%3E%3Ccircle cx='58' cy='10' r='1.0'/%3E%3Ccircle cx='86' cy='26' r='1.1'/%3E%3Ccircle cx='118' cy='16' r='0.9'/%3E%3Ccircle cx='144' cy='28' r='1.0'/%3E%3Ccircle cx='22' cy='52' r='1.0'/%3E%3Ccircle cx='48' cy='46' r='1.1'/%3E%3Ccircle cx='76' cy='60' r='0.9'/%3E%3Ccircle cx='104' cy='48' r='1.0'/%3E%3Ccircle cx='132' cy='62' r='1.1'/%3E%3Ccircle cx='152' cy='44' r='0.9'/%3E%3Ccircle cx='14' cy='88' r='1.1'/%3E%3Ccircle cx='40' cy='96' r='0.9'/%3E%3Ccircle cx='68' cy='84' r='1.0'/%3E%3Ccircle cx='96' cy='98' r='1.1'/%3E%3Ccircle cx='126' cy='86' r='0.9'/%3E%3Ccircle cx='148' cy='102' r='1.0'/%3E%3Ccircle cx='26' cy='128' r='1.0'/%3E%3Ccircle cx='56' cy='138' r='1.1'/%3E%3Ccircle cx='88' cy='124' r='0.9'/%3E%3Ccircle cx='116' cy='140' r='1.0'/%3E%3Ccircle cx='142' cy='132' r='1.1'/%3E%3C/g%3E%3Cg fill='%23FFFDF8' fill-opacity='0.28'%3E%3Ccircle cx='13' cy='15' r='0.8'/%3E%3Ccircle cx='59' cy='11' r='0.8'/%3E%3Ccircle cx='87' cy='27' r='0.8'/%3E%3Ccircle cx='49' cy='47' r='0.8'/%3E%3Ccircle cx='105' cy='49' r='0.8'/%3E%3Ccircle cx='15' cy='89' r='0.8'/%3E%3Ccircle cx='97' cy='99' r='0.8'/%3E%3Ccircle cx='57' cy='139' r='0.8'/%3E%3Ccircle cx='143' cy='133' r='0.8'/%3E%3C/g%3E%3Cg fill='none' stroke='%238B4513' stroke-opacity='0.04' stroke-width='0.75'%3E%3Cpath d='M0 24c28-6 54 6 82 0s50-6 78 2'/%3E%3Cpath d='M0 72c30 6 56-6 84 0s48 6 76-2'/%3E%3Cpath d='M0 120c26-5 52 5 80 0s52-5 80 2'/%3E%3C/g%3E%3C/svg%3E");
+
+  --leather-cream-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%238B4513' fill-opacity='0.038'%3E%3Ccircle cx='12' cy='14' r='0.8'/%3E%3Ccircle cx='36' cy='28' r='0.7'/%3E%3Ccircle cx='64' cy='12' r='0.8'/%3E%3Ccircle cx='84' cy='34' r='0.7'/%3E%3Ccircle cx='22' cy='58' r='0.8'/%3E%3Ccircle cx='52' cy='50' r='0.7'/%3E%3Ccircle cx='78' cy='68' r='0.8'/%3E%3Ccircle cx='14' cy='82' r='0.7'/%3E%3Ccircle cx='44' cy='86' r='0.8'/%3E%3Ccircle cx='72' cy='88' r='0.7'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* ===================================================================== */
+  /* CORE PALETTE: DA BÒ KEM SÁNG (CREAM FULL-GRAIN LEATHER)               */
+  /* ===================================================================== */
+  --leather-light: #FDF6EB;
+  --leather-mid: #F2E2CC;
+  --leather-deep: #E3C9A6;
+  --leather-border: #B6895B;
+  --leather-darkest: #6B320B;
+  --leather-cream: #FFFDF8;
+  --leather-parchment: #3D2312;
+  --leather-stitch: rgba(139, 69, 19, 0.44);
+  --leather-amber: #A45724;
+
+  --material-base: #F2E2CC;
+  --material-texture: var(--leather-cream-grain);
 
   --bg-blur: 0px;
   --glass-blur: 0px;
   --blur-modal: 0px;
 
-  --color-bg: #FBF4E8;
-  --color-bg-soft: #F5E6CF;
-  --color-bg-blue: #EED8B8;
-  --color-surface: #FDF7EE;
-  --color-surface-elevated: #FFFBF5;
-  --color-surface-indigo: #F5E6CF;
-  --color-surface-cyan: #F3E2C7;
-  --color-surface-green: #F1E5CC;
-  --color-surface-orange: #FCEBD2;
-  --color-surface-pink: #FAE5D3;
-  --color-surface-purple: #F6E2CE;
+  --color-bg: #F6EBDC;
+  --color-bg-soft: #EFE0CA;
+  --color-bg-blue: #E3C9A6;
+  --color-surface: #FDF6EB;
+  --color-surface-elevated: #FFFDF8;
+  --color-surface-indigo: #F2E2CC;
+  --color-surface-cyan: #F0E1CC;
+  --color-surface-green: #F1E3CE;
+  --color-surface-orange: #FCECD8;
+  --color-surface-pink: #F8E2D0;
+  --color-surface-purple: #F3E1CE;
 
-  --color-heading: #2B1709;
-  --color-text: #2B1709;
+  --color-heading: #2A180C;
+  --color-text: #2A180C;
   --color-text-secondary: #4A2B13;
-  --color-text-muted: #6E4726;
-  --color-text-inverse: #FFFBF5;
+  --color-text-muted: #6E4728;
+  --color-text-inverse: #FFFDF8;
 
-  --color-primary: #92400E;
-  --color-secondary: #B45309;
-  --color-tertiary: #D97706;
-  --color-indigo: #78350F;
-  --color-blue: #92400E;
-  --color-cyan: #9A3412;
-  --color-green: #78350F;
-  --color-amber: #B45309;
-  --color-pink: #9A3412;
-  --color-purple: #78350F;
-  --color-coral: #B45309;
+  --color-primary: #8B4513;
+  --color-secondary: #A45724;
+  --color-tertiary: #C69C72;
+  --color-indigo: #7A3B10;
+  --color-blue: #8B4513;
+  --color-cyan: #944416;
+  --color-green: #7A3B10;
+  --color-amber: #B4682A;
+  --color-pink: #923E1A;
+  --color-purple: #7A3B10;
+  --color-coral: #A45724;
 
-  --color-border: #B67D43;
-  --color-border-soft: rgba(139, 90, 43, 0.32);
-  --color-focus-ring: #92400E;
-  --border-color: #B67D43;
-  --glass-bg: linear-gradient(145deg, #FDF7EE 0%, #F5E6CF 54%, #EDD6B4 100%);
-  --glass-border: rgba(139, 90, 43, 0.45);
+  --color-border: #B6895B;
+  --color-border-soft: rgba(139, 69, 19, 0.30);
+  --color-focus-ring: #8B4513;
+  --border-color: #B6895B;
+  --glass-bg: linear-gradient(148deg, #FDF6EB 0%, #F2E2CC 52%, #E3C9A6 100%);
+  --glass-border: rgba(139, 69, 19, 0.44);
   --card-border-width: 2px;
-  --banner-transparent-bg: rgba(245, 230, 207, 0.36);
+  --banner-transparent-bg: rgba(242, 226, 204, 0.48);
 
   --radius-main: 14px;
   --radius-primary-surface: var(--radius-main, 14px);
@@ -96,155 +116,244 @@ html[data-card-style="light-cowhide-leather"],
   --radius-header: var(--radius-primary-surface);
   --radius-footer: var(--radius-primary-surface);
 
-  --bg-main: #FBF4E8;
-  --bg-header: linear-gradient(145deg, #FFFBF5 0%, #F5E6CF 60%, #EDD6B4 100%);
-  --bg-footer: linear-gradient(145deg, #FFFBF5 0%, #F5E6CF 60%, #EDD6B4 100%);
-  --bg-card: linear-gradient(145deg, #FDF7EE 0%, #F5E6CF 54%, #EDD6B4 100%);
-  --bg-subcard: linear-gradient(145deg, rgba(255, 251, 245, 0.96) 0%, rgba(245, 230, 207, 0.92) 100%);
-  --bg-subcard-hover: rgba(255, 251, 245, 0.98);
-  --bg-nested-card: rgba(245, 230, 207, 0.82);
-  --bg-button-primary: linear-gradient(135deg, #B45309 0%, #78350F 100%);
-  --text-button-primary: #FFFBF5;
-  --bg-button-secondary: rgba(255, 251, 245, 0.92);
-  --text-button-secondary: #2B1709;
-  --bg-popup: linear-gradient(145deg, #FFFBF5 0%, #F5E6CF 100%);
-  --bg-modal: linear-gradient(145deg, #FFFBF5 0%, #F5E6CF 100%);
-  --bg-modal-backdrop: rgba(43, 23, 9, 0.36);
-  --bg-modal-header: linear-gradient(145deg, #FDF7EE 0%, #F2DFC2 100%);
-  --bg-modal-footer: linear-gradient(145deg, #F5E6CF 0%, #EAD1AC 100%);
-  --border-modal: #B67D43;
-  --bg-dropdown: linear-gradient(145deg, #FFFBF5 0%, #F5E6CF 100%);
-  --bg-navigation: linear-gradient(145deg, #FDF7EE 0%, #F0DBB9 100%);
-  --bg-tab: rgba(245, 230, 207, 0.92);
-  --bg-input: rgba(255, 252, 247, 0.95);
-  --border-input: rgba(139, 90, 43, 0.45);
-  --border-input-focus: #92400E;
-  --text-input: #2B1709;
-  --text-placeholder: #7C5836;
-  --bg-table: rgba(255, 251, 245, 0.94);
-  --bg-table-head: rgba(235, 210, 174, 0.72);
-  --bg-table-row-alt: rgba(245, 230, 207, 0.48);
-  --border-table: rgba(139, 90, 43, 0.28);
-  --bg-nav-button-opaque: #F5E6CF;
+  --bg-main: #F6EBDC;
+  --bg-header:
+    var(--leather-cream-grain),
+    linear-gradient(148deg, #FEF8EE 0%, #F2E2CC 54%, #E3C9A6 100%);
+  --bg-footer:
+    var(--leather-cream-grain),
+    linear-gradient(148deg, #FEF8EE 0%, #F2E2CC 54%, #E3C9A6 100%);
+  --bg-card:
+    var(--leather-cream-grain),
+    linear-gradient(148deg, #FDF6EB 0%, #F2E2CC 52%, #E4CCA9 100%);
+  --bg-subcard:
+    var(--leather-cream-fine),
+    linear-gradient(148deg, #FFFDF8 0%, #F5E6D2 100%);
+  --bg-subcard-hover:
+    var(--leather-cream-fine),
+    linear-gradient(148deg, #FFFFFF 0%, #F8EBDA 100%);
+  --bg-nested-card: rgba(242, 226, 204, 0.90);
+  --bg-button-primary:
+    var(--leather-cream-fine),
+    linear-gradient(135deg, #A45724 0%, #8B4513 54%, #6B320B 100%);
+  --text-button-primary: #FFFDF8;
+  --bg-button-secondary:
+    var(--leather-cream-fine),
+    linear-gradient(145deg, #FFFDF8 0%, #F0DEC6 100%);
+  --text-button-secondary: #2A180C;
+  --bg-popup:
+    var(--leather-cream-grain),
+    linear-gradient(148deg, #FFFDF8 0%, #F2E2CC 100%);
+  --bg-modal:
+    var(--leather-cream-grain),
+    linear-gradient(148deg, #FFFDF8 0%, #F2E0C8 100%);
+  --bg-modal-backdrop: rgba(42, 24, 12, 0.40);
+  --bg-modal-header:
+    var(--leather-cream-fine),
+    linear-gradient(148deg, #FDF6EB 0%, #EEDAC0 100%);
+  --bg-modal-footer:
+    var(--leather-cream-fine),
+    linear-gradient(148deg, #F2E2CC 0%, #E3C9A6 100%);
+  --border-modal: #B6895B;
+  --bg-dropdown:
+    var(--leather-cream-fine),
+    linear-gradient(148deg, #FFFDF8 0%, #F2E0C8 100%);
+  --bg-navigation:
+    var(--leather-cream-fine),
+    linear-gradient(148deg, #FDF6EB 0%, #EDD8BD 100%);
+  --bg-tab: rgba(242, 224, 200, 0.94);
+  --bg-input: #FFFDF9;
+  --border-input: rgba(139, 69, 19, 0.44);
+  --border-input-focus: #8B4513;
+  --text-input: #2A180C;
+  --text-placeholder: #7D5434;
+  --bg-table: #FFFDF8;
+  --bg-table-head: rgba(227, 201, 166, 0.68);
+  --bg-table-row-alt: rgba(242, 226, 204, 0.50);
+  --border-table: rgba(139, 69, 19, 0.28);
+  --bg-nav-button-opaque: #F2E2CC;
 
-  --text-primary: #2B1709;
+  --text-primary: #2A180C;
   --text-secondary: #4A2B13;
-  --text-muted: #6E4726;
-  --text-link: #92400E;
-  --text-heading: #2B1709;
-  --icon-primary: #92400E;
+  --text-muted: #6E4728;
+  --text-link: #8B4513;
+  --text-heading: #2A180C;
+  --icon-primary: #8B4513;
   --icon-secondary: #4A2B13;
-  --icon-muted: #6E4726;
-  --border-default: #B67D43;
-  --border-muted: rgba(139, 90, 43, 0.28);
-  --border-strong: rgba(120, 53, 15, 0.56);
+  --icon-muted: #6E4728;
+  --border-default: #B6895B;
+  --border-muted: rgba(139, 69, 19, 0.28);
+  --border-strong: rgba(107, 50, 11, 0.58);
 
-  --shell-surface-shadow: 0 0 26px rgba(92, 50, 16, 0.14), 0 8px 18px -4px rgba(92, 50, 16, 0.10), 0 -8px 18px -4px rgba(92, 50, 16, 0.08);
+  --shell-surface-shadow:
+    0 14px 32px -6px rgba(92, 50, 16, 0.16),
+    0 5px 14px -4px rgba(139, 69, 19, 0.10),
+    inset 0 1.5px 2px rgba(255, 252, 245, 0.92),
+    inset 0 -2px 5px rgba(139, 69, 19, 0.14);
   --shell-surface-shadow-hover: var(--shell-surface-shadow);
   --shadow-header: var(--shell-surface-shadow);
   --shadow-main-card: var(--shell-surface-shadow);
   --shadow-footer: var(--shell-surface-shadow);
-  --shadow-card: 0 14px 28px rgba(92, 50, 16, 0.12),
-    inset 0 2px 3px rgba(255, 255, 255, 0.85),
-    inset 0 -2px 5px rgba(139, 90, 43, 0.14);
-  --shadow-popup: 0 22px 44px rgba(43, 23, 9, 0.22);
+  --shadow-card:
+    0 12px 26px rgba(92, 50, 16, 0.13),
+    inset 0 2px 3px rgba(255, 252, 245, 0.88),
+    inset 0 -2px 5px rgba(139, 69, 19, 0.14);
+  --shadow-popup: 0 22px 44px rgba(42, 24, 12, 0.22);
 
-  --bg-nav-pill: linear-gradient(145deg, #FFFBF5 0%, #F3E2C7 100%);
-  --bg-nav-arrow: linear-gradient(145deg, #FFFBF5 0%, #F3E2C7 100%);
-  --border-nav-arrow: #B67D43;
-  --text-nav-arrow: #2B1709;
-  --bg-banner-pill: linear-gradient(145deg, #FFFBF5 0%, #F3E2C7 100%);
-  --border-banner-pill: #B67D43;
-  --text-banner-pill: #2B1709;
-  --bg-banner-cta: linear-gradient(135deg, #B45309 0%, #78350F 100%);
-  --text-banner-cta: #FFFBF5;
-  --shadow-nav-pill: 0 6px 14px rgba(92, 50, 16, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --bg-nav-pill:
+    var(--leather-cream-fine),
+    linear-gradient(145deg, #FFFDF8 0%, #F0DEC6 100%);
+  --bg-nav-arrow:
+    var(--leather-cream-fine),
+    linear-gradient(145deg, #FDF5E8 0%, #E7CEAE 100%);
+  --border-nav-arrow: #B6895B;
+  --text-nav-arrow: #4A2B13;
+  --bg-banner-pill:
+    var(--leather-cream-fine),
+    linear-gradient(145deg, #FFFDF8 0%, #F0DEC6 100%);
+  --border-banner-pill: #B6895B;
+  --text-banner-pill: #2A180C;
+  --bg-banner-cta:
+    var(--leather-cream-fine),
+    linear-gradient(135deg, #A45724 0%, #8B4513 54%, #6B320B 100%);
+  --text-banner-cta: #FFFDF8;
+  --shadow-nav-pill:
+    0 6px 14px rgba(92, 50, 16, 0.14),
+    inset 0 1px 0 rgba(255, 252, 245, 0.90),
+    inset 0 -1.5px 3px rgba(139, 69, 19, 0.14);
   --blur-nav-pill: 0px;
-  --outline-nav-pill: 1px dashed rgba(120, 62, 18, 0.44);
+  --outline-nav-pill: 1px dashed rgba(139, 69, 19, 0.42);
   --outline-offset-nav-pill: -4px;
-  --divider-nav-pill: rgba(139, 90, 43, 0.32);
+  --divider-nav-pill: rgba(139, 69, 19, 0.30);
 
-  --border-subcard: #B67D43;
-  --shadow-subcard: 0 8px 18px rgba(92, 50, 16, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  --border-subcard: #C69C72;
+  --shadow-subcard:
+    0 8px 18px rgba(92, 50, 16, 0.10),
+    inset 0 1px 0 rgba(255, 252, 245, 0.88),
+    inset 0 -1.5px 3px rgba(139, 69, 19, 0.10);
   --blur-subcard: 0px;
-  --outline-subcard: 1px dashed rgba(120, 62, 18, 0.36);
+  --outline-subcard: 1px dashed rgba(139, 69, 19, 0.32);
   --outline-offset-subcard: -5px;
-  --bg-nested-badge: #F5E6CF;
-  --border-nested-badge: rgba(139, 90, 43, 0.38);
+  --bg-nested-badge: #F2E2CC;
+  --border-nested-badge: rgba(139, 69, 19, 0.40);
 
-  --pillar-heading: #2B1709;
-  --pillar-sub: #78350F;
+  --pillar-heading: #2A180C;
+  --pillar-sub: #7A3B10;
   --pillar-body: #4A2B13;
-  --pillar-badge-bg: rgba(245, 230, 207, 0.90);
-  --pillar-badge-text: #78350F;
-  --pillar-divider: rgba(139, 90, 43, 0.28);
-  --pillar-progress-track: rgba(139, 90, 43, 0.18);
-  --pillar-progress-fill: linear-gradient(90deg, #D97706, #92400E);
+  --pillar-badge-bg: rgba(242, 226, 204, 0.92);
+  --pillar-badge-text: #7A3B10;
+  --pillar-divider: rgba(139, 69, 19, 0.28);
+  --pillar-progress-track: rgba(139, 69, 19, 0.18);
+  --pillar-progress-fill: linear-gradient(90deg, #C69C72, #8B4513);
 
-  --app-bg-base: #FBF4E8;
+  --app-bg-base: #F6EBDC;
   --app-bg-gradient:
-    radial-gradient(ellipse 84% 64% at 16% 16%, rgba(245, 158, 11, 0.16) 0%, transparent 56%),
-    radial-gradient(ellipse 78% 60% at 84% 22%, rgba(217, 119, 6, 0.14) 0%, transparent 56%),
-    radial-gradient(ellipse 72% 58% at 72% 84%, rgba(180, 83, 9, 0.12) 0%, transparent 58%),
-    linear-gradient(145deg, #FDF8F0 0%, #F6E9D5 52%, #EEDAC0 100%);
+    var(--leather-cream-grain),
+    radial-gradient(ellipse 84% 64% at 16% 16%, rgba(198, 156, 114, 0.20) 0%, transparent 56%),
+    radial-gradient(ellipse 78% 60% at 84% 22%, rgba(164, 87, 36, 0.14) 0%, transparent 56%),
+    radial-gradient(ellipse 72% 58% at 72% 84%, rgba(182, 137, 91, 0.14) 0%, transparent 58%),
+    linear-gradient(148deg, #FDF6EB 0%, #F2E2CC 52%, #E3C9A6 100%);
   --ambient-base-bg: var(--app-bg-gradient);
-  --ambient-wallpaper-opacity: 0.92;
-  --ambient-depth-vignette: linear-gradient(180deg, rgba(255, 251, 245, 0.08) 0%, rgba(214, 180, 138, 0.22) 100%);
+  --ambient-wallpaper-opacity: 0.90;
+  --ambient-depth-vignette: linear-gradient(180deg, rgba(255, 253, 248, 0.10) 0%, rgba(182, 137, 91, 0.18) 100%);
   --app-bg-depth-veil: var(--ambient-depth-vignette);
 
   --lg-clear-backdrop: none;
   --surface-primary-bg:
-    radial-gradient(rgba(139, 90, 43, 0.04) 1px, transparent 1px),
-    linear-gradient(145deg, #FDF7EE 0%, #F5E6CF 54%, #EDD6B4 100%);
-  --surface-primary-border: #B67D43;
-  --surface-primary-border-hover: #92400E;
-  --surface-primary-outline-hover: rgba(120, 53, 15, 0.62);
+    var(--leather-cream-grain),
+    linear-gradient(148deg, #FDF6EB 0%, #F2E2CC 52%, #E3C9A6 100%);
+  --surface-primary-border: #B6895B;
+  --surface-primary-border-hover: #8B4513;
+  --surface-primary-outline-hover: rgba(107, 50, 11, 0.62);
   --surface-primary-shadow: var(--shadow-main-card);
   --surface-primary-blur: 0px;
   --surface-primary-saturate: 100%;
   --surface-secondary-bg: var(--bg-card);
-  --surface-secondary-border: #B67D43;
+  --surface-secondary-border: #B6895B;
   --surface-secondary-shadow: var(--shadow-card);
   --surface-secondary-blur: 0px;
   --surface-tertiary-bg: var(--bg-subcard);
-  --surface-tertiary-border: #C6925C;
+  --surface-tertiary-border: #C69C72;
   --surface-tertiary-shadow: var(--shadow-subcard);
   --surface-tertiary-blur: 0px;
   --surface-interactive-bg: var(--bg-nav-pill);
-  --surface-interactive-hover: rgba(255, 251, 245, 0.98);
-  --surface-interactive-active: linear-gradient(135deg, #B45309 0%, #78350F 100%);
-  --surface-interactive-border: #B67D43;
+  --surface-interactive-hover:
+    var(--leather-cream-fine),
+    linear-gradient(145deg, #FAECD9 0%, #E7CEAE 100%);
+  --surface-interactive-active: var(--bg-button-primary);
+  --surface-interactive-border: #B6895B;
   --surface-interactive-shadow: var(--shadow-nav-pill);
   --surface-interactive-blur: 0px;
-  --border-image-card: #B67D43;
+  --border-image-card: #B6895B;
   --shadow-image-card: var(--shadow-card);
-  --outline-image-card: 1.5px dashed rgba(120, 62, 18, 0.42);
+  --outline-image-card: 1.5px dashed rgba(139, 69, 19, 0.42);
   --outline-offset-image-card: -6px;
 
-  /* Monochromatic Warm Chestnut & Bronze Accents (No Cold Rainbow Leaks) */
-  --accent-blue: #92400E;
-  --accent-sky: #92400E;
-  --accent-cyan: #9A3412;
-  --accent-teal: #78350F;
-  --accent-emerald: #78350F;
-  --accent-green: #78350F;
-  --accent-indigo: #78350F;
-  --accent-violet: #92400E;
-  --accent-purple: #78350F;
-  --accent-fuchsia: #9A3412;
-  --accent-pink: #9A3412;
-  --accent-rose: #9A3412;
-  --accent-red: #B45309;
-  --accent-amber: #B45309;
-  --accent-yellow: #B45309;
-  --accent-orange: #C2410C;
+  --shell-surface-bg: var(--surface-primary-bg);
+  --shell-surface-border: var(--surface-primary-border);
+  --shell-surface-border-width: 2px;
+
+  /* Harmonized Cream Cowhide & Saddle Cognac Accents */
+  --accent-blue: #8B4513;
+  --accent-sky: #8B4513;
+  --accent-cyan: #944416;
+  --accent-teal: #7A3B10;
+  --accent-emerald: #7A3B10;
+  --accent-green: #7A3B10;
+  --accent-indigo: #7A3B10;
+  --accent-violet: #8B4513;
+  --accent-purple: #7A3B10;
+  --accent-fuchsia: #923E1A;
+  --accent-pink: #923E1A;
+  --accent-rose: #923E1A;
+  --accent-red: #9E3E18;
+  --accent-amber: #B4682A;
+  --accent-yellow: #C6833A;
+  --accent-orange: #A45724;
   --accent-slate: #4A2B13;
 }
 
-/* Header, Footer & Level-01 Main Cards: Solid Sunlit Saddle Leather + Chestnut Stitching */
+/* ========================================================================= */
+/* 1. HEADER & FOOTER — DA BÒ KEM SÁNG KHÂU CHỈ YÊN NGỰA                     */
+/* ========================================================================= */
+html[data-card-style="light-cowhide-leather"] #app-header {
+  background-color: #F2E2CC !important;
+  background-image:
+    var(--leather-cream-grain),
+    linear-gradient(148deg, #FEF8EE 0%, #F2E2CC 54%, #E3C9A6 100%) !important;
+  background-size: 160px 160px, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: repeat, no-repeat !important;
+  border: 2px solid #B6895B !important;
+  color: #2A180C !important;
+  box-shadow: var(--shadow-header) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  outline: 1.5px dashed rgba(139, 69, 19, 0.42) !important;
+  outline-offset: -6px !important;
+}
+
+html[data-card-style="light-cowhide-leather"] #app-footer {
+  background-color: #F2E2CC !important;
+  background-image:
+    var(--leather-cream-grain),
+    linear-gradient(148deg, #FEF8EE 0%, #F2E2CC 54%, #E3C9A6 100%) !important;
+  background-size: 160px 160px, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: repeat, no-repeat !important;
+  border: 2px solid #B6895B !important;
+  color: #2A180C !important;
+  box-shadow: var(--shadow-footer) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  outline: 1.5px dashed rgba(139, 69, 19, 0.42) !important;
+  outline-offset: -6px !important;
+}
+
+/* ========================================================================= */
+/* 2. LEVEL-01 MAIN CARDS ACROSS ALL PAGES — DA BÒ KEM SÁNG FULL-GRAIN       */
+/* ========================================================================= */
 html[data-card-style="light-cowhide-leather"] :is(
-  #app-header,
-  #app-footer,
   .page-main-card,
   [data-main-card="true"],
   [id$="-main-card"],
@@ -274,14 +383,19 @@ html[data-card-style="light-cowhide-leather"] :is(
   #interface-main-card,
   #memories-main-card
 ):not(#pdf-page-container) {
-  background: var(--surface-primary-bg) !important;
-  background-size: 6px 6px, 100% 100% !important;
-  border: 2px solid #B67D43 !important;
-  color: #2B1709 !important;
+  background-color: #F2E2CC !important;
+  background-image:
+    var(--leather-cream-grain),
+    linear-gradient(148deg, #FDF6EB 0%, #F2E2CC 52%, #E3C9A6 100%) !important;
+  background-size: 160px 160px, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: repeat, no-repeat !important;
+  border: 2px solid #B6895B !important;
+  color: #2A180C !important;
   box-shadow: var(--shadow-main-card) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  outline: 1.5px dashed rgba(120, 62, 18, 0.40) !important;
+  outline: 1.5px dashed rgba(139, 69, 19, 0.42) !important;
   outline-offset: -6px !important;
 }
 
@@ -298,40 +412,100 @@ html[data-card-style="light-cowhide-leather"] [id$="-page-root"] {
   outline: none !important;
 }
 
-/* Footer Navigation Capsule */
+/* ========================================================================= */
+/* 3. FOOTER PAGINATION CAPSULE & PREV/NEXT CONTROLS — DA BÒ KEM SÁNG        */
+/* ========================================================================= */
 html[data-card-style="light-cowhide-leather"] :is(#footer-nav-capsule, #el-p0-div-16) {
-  background: linear-gradient(145deg, #FFFBF5 0%, #F3E2C7 100%) !important;
-  border: 2px solid #B67D43 !important;
-  color: #2B1709 !important;
+  background-color: #F2E2CC !important;
+  background-image:
+    var(--leather-cream-fine),
+    linear-gradient(148deg, #FFFDF8 0%, #F1DFC6 52%, #E2C6A1 100%) !important;
+  background-size: 96px 96px, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: repeat, no-repeat !important;
+  border: 2px solid #B6895B !important;
+  color: #2A180C !important;
   box-shadow:
     0 8px 18px rgba(92, 50, 16, 0.14),
-    inset 0 1px 2px rgba(255, 255, 255, 0.88) !important;
-  outline: 1px dashed rgba(120, 62, 18, 0.44) !important;
+    inset 0 1.5px 2px rgba(255, 252, 245, 0.90),
+    inset 0 -1.5px 4px rgba(139, 69, 19, 0.14) !important;
+  outline: 1px dashed rgba(139, 69, 19, 0.44) !important;
   outline-offset: -4px !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-html[data-card-style="light-cowhide-leather"] :is(#footer-prev-btn, #footer-next-btn, #footer-page-counter, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn) {
-  background: #F5E6CF !important;
-  border: 1px dashed rgba(120, 62, 18, 0.48) !important;
-  color: #78350F !important;
+html[data-card-style="light-cowhide-leather"] :is(
+  #footer-prev-btn,
+  #footer-next-btn,
+  .nav-arrow-btn,
+  .theme-prev-next-btn,
+  #education-book-close-btn
+) {
+  background-color: #F6E9D6 !important;
+  background-image:
+    var(--leather-cream-fine),
+    linear-gradient(145deg, #FFFDF8 0%, #ECD6B8 100%) !important;
+  background-size: 96px 96px, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: repeat, no-repeat !important;
+  border: 1.5px solid #B6895B !important;
+  outline: 1px dashed rgba(139, 69, 19, 0.40) !important;
+  outline-offset: -3px !important;
+  color: #6B320B !important;
+  box-shadow:
+    0 3px 8px rgba(92, 50, 16, 0.12),
+    inset 0 1px 0 rgba(255, 252, 245, 0.90) !important;
 }
 
-html[data-card-style="light-cowhide-leather"] :is(#footer-prev-btn, #footer-next-btn, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn):hover {
-  background: #EDD6B4 !important;
-  border-color: #92400E !important;
-  color: #2B1709 !important;
+html[data-card-style="light-cowhide-leather"] :is(
+  #footer-prev-btn,
+  #footer-next-btn,
+  .nav-arrow-btn,
+  .theme-prev-next-btn,
+  #education-book-close-btn
+):hover {
+  background-color: #8B4513 !important;
+  background-image:
+    var(--leather-cream-fine),
+    linear-gradient(135deg, #A45724 0%, #8B4513 58%, #6B320B 100%) !important;
+  border-color: #E8CAA4 !important;
+  outline-color: rgba(255, 248, 232, 0.72) !important;
+  color: #FFFDF8 !important;
+  box-shadow:
+    0 6px 14px rgba(107, 50, 11, 0.26),
+    inset 0 1px 0 rgba(255, 248, 232, 0.45) !important;
 }
 
-html[data-card-style="light-cowhide-leather"] #app-footer #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn) svg,
+html[data-card-style="light-cowhide-leather"] :is(
+  #footer-prev-btn,
+  #footer-next-btn,
+  .nav-arrow-btn,
+  .theme-prev-next-btn,
+  #education-book-close-btn
+):hover svg {
+  color: #FFFDF8 !important;
+  stroke: #FFFDF8 !important;
+}
+
+html[data-card-style="light-cowhide-leather"] #footer-page-counter {
+  background-color: #FDF6EB !important;
+  background-image: linear-gradient(145deg, #FFFDF8 0%, #F4E4CE 100%) !important;
+  border: 1px dashed rgba(139, 69, 19, 0.48) !important;
+  color: #6B320B !important;
+  box-shadow: inset 0 1px 2px rgba(139, 69, 19, 0.12) !important;
+}
+
+html[data-card-style="light-cowhide-leather"] #app-footer #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn):not(:hover) svg,
 html[data-card-style="light-cowhide-leather"] #app-footer #footer-nav-capsule #footer-page-icon,
 html[data-card-style="light-cowhide-leather"] #app-footer #footer-nav-capsule #footer-page-counter {
-  color: #78350F !important;
-  stroke: #78350F !important;
+  color: #6B320B !important;
+  stroke: #6B320B !important;
 }
 
-/* Section Cards & Content Bento Cards */
+/* ========================================================================= */
+/* 4. SECTION CARDS & BENTO CARDS — DA BÒ KEM SÁNG VÂN HẠT MỊN               */
+/* ========================================================================= */
 html[data-card-style="light-cowhide-leather"] :is(
   [data-section-card="true"],
   [data-element-type="card"],
@@ -352,11 +526,17 @@ html[data-card-style="light-cowhide-leather"] :is(
   #horoscope-lookup-card,
   #bento-letter-video
 ):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(.page-main-card):not([data-main-card="true"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(#pdf-page-container):not(#pdf-page-container *):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check) {
-  background: linear-gradient(145deg, #FDF7EE 0%, #F5E6CF 54%, #EDD6B4 100%) !important;
-  border: 2px solid #B67D43 !important;
+  background-color: #F2E2CC !important;
+  background-image:
+    var(--leather-cream-grain),
+    linear-gradient(148deg, #FDF6EB 0%, #F2E2CC 52%, #E4CCA9 100%) !important;
+  background-size: 160px 160px, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: repeat, no-repeat !important;
+  border: 2px solid #B6895B !important;
   box-shadow: var(--shadow-card) !important;
-  color: #2B1709 !important;
-  outline: 1.5px dashed rgba(120, 62, 18, 0.36) !important;
+  color: #2A180C !important;
+  outline: 1.5px dashed rgba(139, 69, 19, 0.38) !important;
   outline-offset: -6px !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -375,22 +555,29 @@ html[data-card-style="light-cowhide-leather"] :is(
   #pdf-hero-banner,
   [id$="-hero-banner"]
 ) {
-  border: 2px solid #B67D43 !important;
+  border: 2px solid #B6895B !important;
   box-shadow: var(--shadow-card) !important;
-  outline: 1.5px dashed rgba(120, 62, 18, 0.42) !important;
+  outline: 1.5px dashed rgba(139, 69, 19, 0.44) !important;
   outline-offset: -6px !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
 html[data-card-style="light-cowhide-leather"] :is(.hero-banner, .banner-card, [id$="-hero-banner"]) .project-detail-banner-scrim {
-  background: linear-gradient(180deg, rgba(253, 247, 238, 0.54) 0%, rgba(245, 230, 207, 0.42) 100%) !important;
+  background-image:
+    var(--leather-cream-fine),
+    linear-gradient(180deg, rgba(253, 246, 235, 0.56) 0%, rgba(242, 226, 204, 0.44) 100%) !important;
+  background-size: 96px 96px, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: repeat, no-repeat !important;
   opacity: 1 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-/* Subcards */
+/* ========================================================================= */
+/* 5. LEVEL-03 SUBCARDS — DA BÒ KEM NHẠT ÊM                                  */
+/* ========================================================================= */
 html[data-card-style="light-cowhide-leather"] :is(
   [data-subcard="true"],
   .sub-card,
@@ -404,11 +591,17 @@ html[data-card-style="light-cowhide-leather"] :is(
   .letter-footer-subcard,
   #experience-job-detail-card
 ):not(#pdf-page-container):not(#pdf-page-container *) {
-  background: linear-gradient(145deg, #FFFBF5 0%, #F5E6CF 100%) !important;
-  border: 1.5px solid #C6925C !important;
+  background-color: #FAF1E4 !important;
+  background-image:
+    var(--leather-cream-fine),
+    linear-gradient(148deg, #FFFDF8 0%, #F5E6D2 100%) !important;
+  background-size: 96px 96px, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: repeat, no-repeat !important;
+  border: 1.5px solid #C69C72 !important;
   box-shadow: var(--shadow-subcard) !important;
-  color: #2B1709 !important;
-  outline: 1px dashed rgba(120, 62, 18, 0.30) !important;
+  color: #2A180C !important;
+  outline: 1px dashed rgba(139, 69, 19, 0.32) !important;
   outline-offset: -4px !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -422,12 +615,15 @@ html[data-card-style="light-cowhide-leather"] :is(
   .project-card-order-badge,
   .banner-count-pill
 ) {
-  background: #F5E6CF !important;
-  border: 1px dashed rgba(120, 62, 18, 0.44) !important;
-  color: #78350F !important;
+  background-color: #F4E4CE !important;
+  background-image: linear-gradient(145deg, #FFFDF8 0%, #EEDAC0 100%) !important;
+  border: 1px dashed rgba(139, 69, 19, 0.45) !important;
+  color: #6B320B !important;
 }
 
-/* Nav Pills & Controls */
+/* ========================================================================= */
+/* 6. NAV PILLS, HEADER/FOOTER BUTTONS & PRIMARY CTAs — DA BÒ KEM CHỈ KHÂU   */
+/* ========================================================================= */
 html[data-card-style="light-cowhide-leather"] :is(
   #app-header button.nav-pill,
   #app-footer button.nav-pill,
@@ -444,14 +640,43 @@ html[data-card-style="light-cowhide-leather"] :is(
   .theme-back-to-top-btn,
   .project-card-btn-secondary
 ):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]) {
-  background: linear-gradient(145deg, #FFFBF5 0%, #F3E2C7 100%) !important;
-  border: 1.5px solid #B67D43 !important;
-  color: #2B1709 !important;
+  background-color: #F8EBDA !important;
+  background-image:
+    var(--leather-cream-fine),
+    linear-gradient(145deg, #FFFDF8 0%, #F0DEC6 100%) !important;
+  background-size: 96px 96px, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: repeat, no-repeat !important;
+  border: 1.5px solid #B6895B !important;
+  color: #2A180C !important;
   box-shadow: var(--shadow-nav-pill) !important;
-  outline: 1px dashed rgba(120, 62, 18, 0.36) !important;
+  outline: 1px dashed rgba(139, 69, 19, 0.40) !important;
   outline-offset: -4px !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="light-cowhide-leather"] :is(
+  #app-header button.nav-pill,
+  #app-footer button.nav-pill,
+  button.nav-pill,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #footer-theme-mode-btn,
+  .radial-contact-pill,
+  .banner-control-pill,
+  .theme-back-to-top-btn,
+  .project-card-btn-secondary
+):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):hover {
+  background-color: #EED9BE !important;
+  background-image:
+    var(--leather-cream-fine),
+    linear-gradient(145deg, #FAECD9 0%, #E7CEAE 100%) !important;
+  border-color: #8B4513 !important;
+  color: #2A180C !important;
 }
 
 html[data-card-style="light-cowhide-leather"] :is(
@@ -463,45 +688,57 @@ html[data-card-style="light-cowhide-leather"] :is(
   .project-card-btn-primary,
   #home-hero-cta-primary
 ):is([aria-current="page"], [data-active="true"], .banner-primary-cta, .project-card-btn-primary, #home-hero-cta-primary) {
-  background: linear-gradient(135deg, #B45309 0%, #78350F 100%) !important;
-  border: 1.5px solid #78350F !important;
-  color: #FFFBF5 !important;
-  outline: 1px dashed rgba(255, 248, 220, 0.56) !important;
+  background-color: #8B4513 !important;
+  background-image:
+    var(--leather-cream-fine),
+    linear-gradient(135deg, #A45724 0%, #8B4513 54%, #6B320B 100%) !important;
+  background-size: 96px 96px, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: repeat, no-repeat !important;
+  border: 1.5px solid #E8CAA4 !important;
+  color: #FFFDF8 !important;
+  outline: 1px dashed rgba(255, 248, 232, 0.72) !important;
   outline-offset: -4px !important;
+  box-shadow:
+    0 8px 18px rgba(107, 50, 11, 0.28),
+    inset 0 1px 0 rgba(255, 248, 232, 0.42) !important;
 }
 
 html[data-card-style="light-cowhide-leather"] :is(#app-header, #app-footer) .nav-pill:not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-badge {
-  background: linear-gradient(145deg, #F5E6CF 0%, #E7CAA1 100%) !important;
-  border: 1px solid #B67D43 !important;
+  background: linear-gradient(145deg, #F5E6D2 0%, #E4C9A7 100%) !important;
+  border: 1px solid #B6895B !important;
 }
 
 html[data-card-style="light-cowhide-leather"] :is(#app-header, #app-footer) .nav-pill:not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
-  color: #78350F !important;
-  stroke: #78350F !important;
+  color: #7A3B10 !important;
+  stroke: #7A3B10 !important;
 }
 
 html[data-card-style="light-cowhide-leather"] :is(#app-header, #app-footer) .nav-pill:is([aria-current="page"], [data-active="true"]) .nav-pill-icon-badge {
-  background: linear-gradient(145deg, #92400E 0%, #653A17 100%) !important;
-  border: 1px dashed rgba(253, 230, 138, 0.75) !important;
+  background: linear-gradient(145deg, #A45724 0%, #6B320B 100%) !important;
+  border: 1px dashed rgba(255, 243, 214, 0.80) !important;
 }
 
 html[data-card-style="light-cowhide-leather"] :is(#app-header, #app-footer) .nav-pill:is([aria-current="page"], [data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
-  color: #FFFBF5 !important;
-  stroke: #FFFBF5 !important;
+  color: #FFFDF8 !important;
+  stroke: #FFFDF8 !important;
 }
 
-/* Inputs, Selects & Textareas */
+/* ========================================================================= */
+/* 7. INPUTS, SELECTS, TABLES, MODALS, POPUPS & WEBSITE WIDGETS              */
+/* ========================================================================= */
 html[data-card-style="light-cowhide-leather"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 html[data-card-style="light-cowhide-leather"] textarea,
 html[data-card-style="light-cowhide-leather"] select {
-  background-color: rgba(255, 252, 247, 0.96) !important;
-  border-color: #B67D43 !important;
-  color: #2B1709 !important;
+  background-color: #FFFDF9 !important;
+  border-color: #B6895B !important;
+  color: #2A180C !important;
+  box-shadow: inset 0 1px 3px rgba(139, 69, 19, 0.10) !important;
 }
 
 html[data-card-style="light-cowhide-leather"] input::placeholder,
 html[data-card-style="light-cowhide-leather"] textarea::placeholder {
-  color: #7C5836 !important;
+  color: #7D5434 !important;
 }
 
 /* Modals, Popups & Dropdowns */
@@ -518,56 +755,84 @@ html[data-card-style="light-cowhide-leather"] :is(
   #mobile-menu-drawer-panel,
   #ecosystem-diagram-modal
 ) {
-  background: linear-gradient(145deg, #FFFBF5 0%, #F5E6CF 100%) !important;
-  border: 2px solid #B67D43 !important;
-  outline: 1px dashed rgba(120, 62, 18, 0.36) !important;
+  background-color: #F6E9D6 !important;
+  background-image:
+    var(--leather-cream-grain),
+    linear-gradient(148deg, #FFFDF8 0%, #F2E2CC 100%) !important;
+  background-size: 160px 160px, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: repeat, no-repeat !important;
+  border: 2px solid #B6895B !important;
+  outline: 1px dashed rgba(139, 69, 19, 0.40) !important;
   outline-offset: -5px !important;
   box-shadow: var(--shadow-popup) !important;
-  color: #2B1709 !important;
+  color: #2A180C !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-/* Mobile Nav, Weather Card, Pin Btn & Circle Stage */
+/* Mobile Nav, Weather Card, Pin Btn & Home Circle Frame */
 html[data-card-style="light-cowhide-leather"] :is(
   #mobile-menu-trigger-btn,
   #mobile-floating-page-nav > div,
   #header-pin-bars-btn,
   #weather-widget-card
 ) {
-  background: linear-gradient(145deg, #FFFBF5 0%, #F3E2C7 100%) !important;
-  border: 2px solid #B67D43 !important;
-  outline: 1px dashed rgba(120, 62, 18, 0.38) !important;
+  background-color: #F6E9D6 !important;
+  background-image:
+    var(--leather-cream-fine),
+    linear-gradient(148deg, #FFFDF8 0%, #F0DEC6 100%) !important;
+  background-size: 96px 96px, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: repeat, no-repeat !important;
+  border: 2px solid #B6895B !important;
+  outline: 1px dashed rgba(139, 69, 19, 0.42) !important;
   outline-offset: -4px !important;
-  color: #2B1709 !important;
+  color: #2A180C !important;
   box-shadow: var(--shadow-nav-pill) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
 html[data-card-style="light-cowhide-leather"] #home-hero-circle-frame {
-  border-color: #B67D43 !important;
-  box-shadow: 0 20px 44px -12px rgba(92, 50, 16, 0.26), inset 0 2px 6px rgba(255, 251, 245, 0.90) !important;
+  border-color: #B6895B !important;
+  background-image:
+    var(--leather-cream-grain),
+    linear-gradient(148deg, #FDF6EB 0%, #EBD6B9 100%) !important;
+  background-size: 140px 140px, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: repeat, no-repeat !important;
+  box-shadow:
+    0 20px 44px -12px rgba(92, 50, 16, 0.24),
+    inset 0 2px 6px rgba(255, 252, 245, 0.92),
+    inset 0 0 0 4px rgba(182, 137, 91, 0.20) !important;
 }
 
 html[data-card-style="light-cowhide-leather"] #horoscope-page-shell .horoscope-bento-studio-card {
-  background: linear-gradient(145deg, #FDF7EE 0%, #F5E6CF 54%, #EDD6B4 100%) !important;
-  border: 2px solid #B67D43 !important;
-  outline: 1.5px dashed rgba(120, 62, 18, 0.36) !important;
+  background-color: #F2E2CC !important;
+  background-image:
+    var(--leather-cream-grain),
+    linear-gradient(148deg, #FDF6EB 0%, #F2E2CC 52%, #E4CCA9 100%) !important;
+  background-size: 160px 160px, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: repeat, no-repeat !important;
+  border: 2px solid #B6895B !important;
+  outline: 1.5px dashed rgba(139, 69, 19, 0.38) !important;
   outline-offset: -6px !important;
-  color: #2B1709 !important;
+  color: #2A180C !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+
 html[data-card-style="light-cowhide-leather"] #horoscope-page-shell .horoscope-bento-studio-card :is(
   h1, h2, h3, h4, h5, h6, strong, p, li, span, div,
   .text-white, .text-white\/90, .text-white\/85, .text-white\/80, .text-white\/75, .text-white\/70,
   .text-slate-100, .text-slate-200, .text-slate-300
 ):not(button[aria-pressed="true"]):not(button[aria-pressed="true"] *) {
-  color: #2B1709 !important;
+  color: #2A180C !important;
 }
 
-/* Warm Espresso Headings & Bronze Icons (preserving icon-synced Skill & Project titles) */
+/* Deep Espresso Headings & Cognac Icons */
 html[data-card-style="light-cowhide-leather"] :is(
   h1, h2, h3, h4, h5, h6,
   .card-title-synced,
@@ -579,8 +844,8 @@ html[data-card-style="light-cowhide-leather"] :is(
   .subcard-title,
   .service-title-text
 ):not(.banner-primary-cta):not([aria-current="page"]):not(.swot-quadrant-title):not(.skills-lang-title):not(.project-card-title-text) {
-  color: #2B1709 !important;
-  text-shadow: 0 1px 0 rgba(255, 251, 245, 0.72) !important;
+  color: #2A180C !important;
+  text-shadow: 0 1px 0 rgba(255, 253, 248, 0.78) !important;
 }
 
 html[data-card-style="light-cowhide-leather"] :is(
@@ -589,7 +854,6 @@ html[data-card-style="light-cowhide-leather"] :is(
   .service-card svg,
   .swot-skill-icon svg
 ) {
-  color: #92400E !important;
-  stroke: #92400E !important;
+  color: #8B4513 !important;
+  stroke: #8B4513 !important;
 }
-

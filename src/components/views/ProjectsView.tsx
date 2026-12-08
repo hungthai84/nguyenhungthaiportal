@@ -63,9 +63,19 @@ const PROJECTS_UX_308_050_CSS = `
   align-items: center;
   justify-content: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: 12px !important;
   font-weight: 700;
   transition: background 200ms, color 200ms;
+}
+.u308-v span {
+  font-size: 12px !important;
+}
+#projects-hero-banner #projects-search-input,
+#projects-hero-banner #projects-search-input::placeholder,
+#projects-hero-banner #projects-compact-search-input,
+#projects-hero-banner #projects-compact-search-input::placeholder {
+  font-size: 12px !important;
+  line-height: 1.35 !important;
 }
 .u308-v svg {
   width: 14px;
@@ -1112,7 +1122,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
                     onClick={() => handleSwitchViewLayout('grid')}
                   >
                     <WebIcon name="layout-grid" className="w-3.5 h-3.5 shrink-0" />
-                    <span className="hidden sm:inline">Lưới</span>
+                    <span className="hidden sm:inline">Dạng lưới</span>
                   </button>
                   <button
                     id="projects-view-list-btn"

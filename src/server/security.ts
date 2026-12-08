@@ -18,7 +18,7 @@ export const SECURITY_LIMITS = {
   AI_RATE_WINDOW_MS: 60_000,
   AI_RATE_MAX_REQUESTS: 30,
   MEDIA_RATE_WINDOW_MS: 60_000,
-  MEDIA_RATE_MAX_REQUESTS: 90,
+  MEDIA_RATE_MAX_REQUESTS: 600,
 } as const;
 
 export interface RateLimitRecord {
@@ -468,13 +468,27 @@ export function isAllowedExtractedStreamHost(hostname: string): boolean {
   return lower.endsWith('.googleusercontent.com') || lower.endsWith('.googlevideo.com');
 }
 
-export function isAllowedDriveVideoHost(hostname: string): boolean {
+const ALLOWED_MP4_EXACT_HOSTS = new Set([
+  'cdn.scena.ai',
+  'cdn.dribbble.com',
+  'v1.pinimg.com',
+]);
+
+const ALLOWED_MP4_HOST_SUFFIXES = [
+  '.cloudfront.net',
+  '.cdn.digitaloceanspaces.com',
+  '.googleusercontent.com',
+  '.googlevideo.com',
+  '.b-cdn.net',
+  '.amazonaws.com',
+];
+
+export function isAllowedMp4ProxyHost(hostname: string): boolean {
   const lower = hostname.toLowerCase();
-  return (
-    lower === 'drive.usercontent.google.com' ||
-    lower === 'drive.google.com' ||
-    lower.endsWith('.googleusercontent.com')
-  );
+  if (ALLOWED_MP4_EXACT_HOSTS.has(lower)) {
+    return true;
+  }
+  return ALLOWED_MP4_HOST_SUFFIXES.some((suffix) => lower.endsWith(suffix));
 }
 
 export function validateBatchTextsInput(

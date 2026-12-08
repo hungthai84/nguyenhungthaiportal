@@ -572,7 +572,6 @@ const RAW_PROJECTS_DATA: ProjectData[] = [
     role: "Trưởng nhóm Quản trị Đối tác Thuê ngoài (BPO)",
     hashtags: ["#BPO", "#QualityManagement", "#STAR_CaseStudy"],
     image: "https://i.postimg.cc/3RMhDGk0/2-5-Quan-ly-doi-tac-thue-ngoai-cham-soc-khach-hang.webp",
-    mindmap: "https://lh3.googleusercontent.com/d/1vpNzK6dzL6XbL_eqOPlkkgvPFP4-XIoI",
     quote: "Quản trị minh bạch, đối tác đồng hành, chất lượng vượt trội.",
     star: {
       situation: "Chất lượng dịch vụ của đối tác BPO không đồng nhất với đội ngũ nội bộ; thiếu cơ chế kiểm soát hiệu quả và quy trình phối hợp xử lý sự cố. Thách thức cốt lõi là xây dựng bộ tiêu chuẩn đánh giá chung và hệ thống báo cáo tích hợp để theo dõi hiệu suất đối tác thời gian thực.",

@@ -1,5 +1,6 @@
 import { Component, ErrorInfo, ReactNode } from 'react';
 import { WebIcon } from '@/components/ui/WebIcon';
+import { isDynamicImportError, triggerSafeChunkReload } from '@/utils/lazyWithRetry';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -8,6 +9,7 @@ interface ErrorBoundaryProps {
 interface ErrorBoundaryState {
   hasError: boolean;
   message: string;
+  isChunkError: boolean;
 }
 
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
@@ -16,6 +18,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     this.state = {
       hasError: false,
       message: '',
+      isChunkError: false,
     };
   }
 
@@ -32,15 +35,23 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     return {
       hasError: true,
       message: readable,
+      isChunkError: isDynamicImportError(error),
     };
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('Application ErrorBoundary caught an error:', error, errorInfo);
+    if (isDynamicImportError(error)) {
+      triggerSafeChunkReload();
+    }
   }
 
   handleReset = () => {
-    this.setState({ hasError: false, message: '' });
+    if (this.state.isChunkError) {
+      window.location.reload();
+      return;
+    }
+    this.setState({ hasError: false, message: '', isChunkError: false });
   };
 
   handleReload = () => {

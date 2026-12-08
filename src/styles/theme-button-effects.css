@@ -641,9 +641,9 @@ html[data-card-style="flat-soft-ui"] :where(
   [data-element-type="button"]
 ):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([disabled])::before {
   background: radial-gradient(
-    92px circle at var(--btn-mx, 50%) var(--btn-my, 50%),
-    rgba(79, 70, 229, 0.14) 0%,
-    rgba(59, 130, 246, 0.10) 48%,
+    84px circle at var(--btn-mx, 50%) var(--btn-my, 50%),
+    rgba(28, 25, 23, 0.045) 0%,
+    rgba(28, 25, 23, 0.02) 48%,
     transparent 78%
   );
 }
@@ -696,11 +696,9 @@ html:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"])
     .sys-bento-action-btn,
     [data-element-type="button"]
   ):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([disabled]):hover {
-    transform: translate3d(0, -1.5px, 0) !important;
-    border-color: rgba(79, 70, 229, 0.54) !important;
-    box-shadow:
-      0 8px 20px -4px rgba(79, 70, 229, 0.22),
-      inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+    transform: translate3d(0, -1px, 0) !important;
+    border-color: #C5C1B5 !important;
+    box-shadow: 0 3px 8px -2px rgba(28, 25, 23, 0.09) !important;
   }
 
   html[data-card-style="dark-flat-soft-ui"] :where(
@@ -790,6 +788,7 @@ html:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"])
   #app-header .nav-pill,
   #app-header #header-btn-hungthai-avatar,
   #app-header nav button.nav-pill,
+  #app-footer #el-p0-div-112 button.nav-item-btn,
   .nav-pill-wrapper button,
   button.nav-pill,
   .nav-pill
@@ -800,6 +799,7 @@ html:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"])
   #app-header .nav-pill,
   #app-header #header-btn-hungthai-avatar,
   #app-header nav button.nav-pill,
+  #app-footer #el-p0-div-112 button.nav-item-btn,
   .nav-pill-wrapper button,
   button.nav-pill,
   .nav-pill
@@ -821,6 +821,7 @@ html:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"])
     #app-header .nav-pill,
     #app-header #header-btn-hungthai-avatar,
     #app-header nav button.nav-pill,
+    #app-footer #el-p0-div-112 button.nav-item-btn,
     .nav-pill-wrapper button,
     button.nav-pill,
     .nav-pill
@@ -837,6 +838,7 @@ html:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"])
     #app-header .nav-pill,
     #app-header #header-btn-hungthai-avatar,
     #app-header nav button.nav-pill,
+    #app-footer #el-p0-div-112 button.nav-item-btn,
     .nav-pill-wrapper button,
     button.nav-pill,
     .nav-pill
@@ -847,6 +849,7 @@ html:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"])
     #app-header .nav-pill,
     #app-header #header-btn-hungthai-avatar,
     #app-header nav button.nav-pill,
+    #app-footer #el-p0-div-112 button.nav-item-btn,
     .nav-pill-wrapper button,
     button.nav-pill,
     .nav-pill
@@ -861,6 +864,7 @@ html:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"])
   :is(
     #app-header button,
     #app-header .nav-pill,
+    #app-footer #el-p0-div-112 button.nav-item-btn,
     .nav-pill-wrapper button,
     button.nav-pill,
     .nav-pill
@@ -873,6 +877,7 @@ html:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"])
   :is(
     #app-header button,
     #app-header .nav-pill,
+    #app-footer #el-p0-div-112 button.nav-item-btn,
     .nav-pill-wrapper button,
     button.nav-pill,
     .nav-pill
@@ -1271,3 +1276,95 @@ html:root:is(
     inset 4px 4px 8px rgba(10, 14, 22, 0.72) !important;
   color: var(--nav-pill-accent, #7185FF) !important;
 }
+
+/* ========================================================================= */
+/* 8. HEADER & FOOTER MENU BUTTONS: 0% TRANSPARENCY / 100% OPAQUE SOLID SURFACE */
+/* ========================================================================= */
+html:root body :is(
+  #app-header [data-btn-style="pill-flat"] .nav-item-btn,
+  #app-footer [data-btn-style="pill-flat"] .nav-item-btn,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #footer-nav-capsule,
+  #footer-prev-btn,
+  #footer-next-btn,
+  .radial-contact-pill
+) {
+  background: var(--ums-button-bg, var(--ums-navigation-bg, var(--bg-card))) !important;
+  background-color: var(--ums-button-bg, var(--ums-navigation-bg, var(--bg-card))) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+}
+
+html:root body :is(
+  #app-header [data-btn-style="pill-flat"] .nav-item-btn:hover,
+  #app-footer [data-btn-style="pill-flat"] .nav-item-btn:hover,
+  #footer-lang-btn:hover,
+  #footer-appearance-btn:hover,
+  #footer-wallpaper-btn:hover,
+  #footer-pdf-btn:hover,
+  #footer-ai-btn:hover,
+  #header-pin-bars-btn:hover,
+  #mobile-menu-trigger-btn:hover,
+  #footer-prev-btn:hover,
+  #footer-next-btn:hover,
+  .radial-contact-pill:hover
+) {
+  background: var(--ums-button-bg-hover, var(--ums-button-bg, var(--ums-navigation-bg))) !important;
+  background-color: var(--ums-button-bg-hover, var(--ums-button-bg, var(--ums-navigation-bg))) !important;
+  border-color: var(--nav-pill-accent, var(--btn-color)) !important;
+  color: var(--nav-pill-accent, var(--btn-color)) !important;
+  -webkit-text-fill-color: var(--nav-pill-accent, var(--btn-color)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+}
+
+html:root body :is(
+  [data-section-card="true"],
+  [data-element-type="card"],
+  [data-ui="card"],
+  .bento-card,
+  .glass-card,
+  [data-subcard="true"],
+  .sub-card,
+  .nested-card,
+  .service-card,
+  .project-card,
+  .system-card-tile,
+  .exp-bento-surface-card,
+  .exp-bento-item-card,
+  .bento-studio-card
+)::before,
+html:root body :is(
+  [data-section-card="true"],
+  [data-element-type="card"],
+  [data-ui="card"],
+  .bento-card,
+  .glass-card,
+  [data-subcard="true"],
+  .sub-card,
+  .nested-card,
+  .service-card,
+  .project-card,
+  .system-card-tile,
+  .exp-bento-surface-card,
+  .exp-bento-item-card,
+  .bento-studio-card
+)::after {
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+  animation: none !important;
+}
+
+
+

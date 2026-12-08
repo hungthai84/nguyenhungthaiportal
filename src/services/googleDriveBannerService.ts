@@ -141,16 +141,16 @@ export async function signInForGoogleDrive(): Promise<{
   }
 }
 
-export function buildDriveDirectStreamUrl(fileId: string): string {
-  return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}`;
+export function buildDriveDirectStreamUrl(_fileId: string): string {
+  return '';
 }
 
-export function buildDrivePreviewIframeUrl(fileId: string): string {
-  return `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview?autoplay=1&mute=1&loop=1`;
+export function buildDrivePreviewIframeUrl(_fileId: string): string {
+  return '';
 }
 
-export function buildDriveDirectImageUrl(fileId: string): string {
-  return `https://lh3.googleusercontent.com/d/${encodeURIComponent(fileId)}`;
+export function buildDriveDirectImageUrl(_fileId: string): string {
+  return '';
 }
 
 // Tải thư viện Google Picker client-side (https://apis.google.com/js/api.js)

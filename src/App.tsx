@@ -24,73 +24,75 @@ import {
   ensureBgVideoPlaying,
   normalizePlayableMp4Src,
   restartBgVideoLoop,
+  tryRecoverMp4VideoError,
 } from './utils/videoPlayback';
+import { lazyWithRetry } from './utils/lazyWithRetry';
 
-const AnimatedSceneWallpaper = React.lazy(() =>
+const AnimatedSceneWallpaper = lazyWithRetry(() =>
   import('./components/backgrounds/AnimatedSceneWallpaper').then((m) => ({
     default: m.AnimatedSceneWallpaper,
   }))
 );
 
-const MapModal = React.lazy(() =>
+const MapModal = lazyWithRetry(() =>
   import('./components/common/MapModal').then((m) => ({ default: m.MapModal }))
 );
-const BentoFocusModal = React.lazy(() =>
+const BentoFocusModal = lazyWithRetry(() =>
   import('./components/common/BentoFocusModal').then((m) => ({ default: m.BentoFocusModal }))
 );
-const MilestoneModal = React.lazy(() =>
+const MilestoneModal = lazyWithRetry(() =>
   import('./components/common/MilestoneModal').then((m) => ({ default: m.MilestoneModal }))
 );
-const XRayInspector = React.lazy(() =>
+const XRayInspector = lazyWithRetry(() =>
   import('./components/common/XRayInspector').then((m) => ({ default: m.XRayInspector }))
 );
 
-const LetterView = React.lazy(() =>
+const LetterView = lazyWithRetry(() =>
   import('./components/views/LetterView').then((m) => ({ default: m.LetterView }))
 );
-const AboutView = React.lazy(() =>
+const AboutView = lazyWithRetry(() =>
   import('./components/views/AboutView').then((m) => ({ default: m.AboutView }))
 );
-const EducationView = React.lazy(() =>
+const EducationView = lazyWithRetry(() =>
   import('./components/views/EducationView').then((m) => ({ default: m.EducationView }))
 );
-const ServicesView = React.lazy(() =>
+const ServicesView = lazyWithRetry(() =>
   import('./components/views/ServicesView').then((m) => ({ default: m.ServicesView }))
 );
-const ExperienceView = React.lazy(() =>
+const ExperienceView = lazyWithRetry(() =>
   import('./components/views/ExperienceView').then((m) => ({ default: m.ExperienceView }))
 );
-const SkillsView = React.lazy(() =>
+const SkillsView = lazyWithRetry(() =>
   import('./components/views/SkillsView').then((m) => ({ default: m.SkillsView }))
 );
-const ProjectsView = React.lazy(() =>
+const ProjectsView = lazyWithRetry(() =>
   import('./components/views/ProjectsView').then((m) => ({ default: m.ProjectsView }))
 );
-const SystemsView = React.lazy(() =>
+const SystemsView = lazyWithRetry(() =>
   import('./components/views/SystemsView').then((m) => ({ default: m.SystemsView }))
 );
-const InterviewView = React.lazy(() =>
+const InterviewView = lazyWithRetry(() =>
   import('./components/views/InterviewView').then((m) => ({ default: m.InterviewView }))
 );
-const HoroscopeView = React.lazy(() =>
+const HoroscopeView = lazyWithRetry(() =>
   import('./components/views/HoroscopeView').then((m) => ({ default: m.HoroscopeView }))
 );
-const MemoriesView = React.lazy(() =>
+const MemoriesView = lazyWithRetry(() =>
   import('./components/views/MemoriesView').then((m) => ({ default: m.MemoriesView }))
 );
-const AiAssistantView = React.lazy(() =>
+const AiAssistantView = lazyWithRetry(() =>
   import('./components/views/AiAssistantView').then((m) => ({ default: m.AiAssistantView }))
 );
-const WallpaperView = React.lazy(() =>
+const WallpaperView = lazyWithRetry(() =>
   import('./components/views/WallpaperView').then((m) => ({ default: m.WallpaperView }))
 );
-const ContactView = React.lazy(() =>
+const ContactView = lazyWithRetry(() =>
   import('./components/views/ContactView').then((m) => ({ default: m.ContactView }))
 );
-const InterfaceView = React.lazy(() =>
+const InterfaceView = lazyWithRetry(() =>
   import('./components/views/InterfaceView').then((m) => ({ default: m.InterfaceView }))
 );
-const PdfView = React.lazy(() =>
+const PdfView = lazyWithRetry(() =>
   import('./components/views/PdfView').then((m) => ({ default: m.PdfView }))
 );
 
@@ -206,6 +208,7 @@ export default function App() {
     activeWallpaper?.type === 'video'
       ? normalizePlayableMp4Src(activeWallpaper.value || activeWallpaper.bg || '')
       : '';
+  const [wallpaperVideoPlaySrc, setWallpaperVideoPlaySrc] = useState<string>(activeWallpaperVideoSrc);
   const isYoutubeWallpaperVideo =
     activeWallpaperVideoSrc.includes('youtube.com') || activeWallpaperVideoSrc.includes('youtu.be');
 
@@ -221,6 +224,7 @@ export default function App() {
 
   useEffect(() => {
     setWallpaperVideoError(false);
+    setWallpaperVideoPlaySrc(activeWallpaperVideoSrc);
   }, [activeWallpaper?.id, activeWallpaperVideoSrc]);
 
   const attachWallpaperVideoRef = useCallback((el: HTMLVideoElement | null) => {
@@ -362,19 +366,9 @@ export default function App() {
     }
   }, [currentTabIndex, pendingSlideTarget]);
 
-  // Read URL query parameter `?company=...` and sync document title & favicon
+  // Sync document title
   useEffect(() => {
     document.title = 'Nguyễn Hùng Thái';
-    const avatarUrl = 'https://lh3.googleusercontent.com/d/1QsrsSttLLg_AtUxWiWc4WOe0EWLZ-kPm';
-    let iconLink = document.querySelector("link[rel~='icon']") as HTMLLinkElement | null;
-    if (!iconLink) {
-      iconLink = document.createElement('link');
-      iconLink.rel = 'icon';
-      document.head.appendChild(iconLink);
-    }
-    iconLink.type = 'image/png';
-    iconLink.href = avatarUrl;
-
   }, []);
 
   const showNotification = useCallback((_msg: string) => {}, []);
@@ -480,6 +474,73 @@ export default function App() {
       ro?.disconnect();
     };
   }, [currentTabIndex, pageSlides, experienceShowJobCard, experienceActiveKey]);
+
+  // Hiệu ứng Flex đàn hồi theo vị trí con trỏ cho Main Card chính ở tất cả các trang (chỉ trên thiết bị có chuột & không giảm chuyển động)
+  useEffect(() => {
+    const viewportEl = mainViewportRef.current;
+    if (!viewportEl || typeof window === 'undefined') return;
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    ) {
+      return;
+    }
+
+    let rafId: number | null = null;
+    let activeCard: HTMLElement | null = null;
+
+    const resetCardFlex = (el: HTMLElement | null) => {
+      if (!el) return;
+      el.style.removeProperty('--mc-flex-rx');
+      el.style.removeProperty('--mc-flex-ry');
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      const card = target?.closest(
+        '[data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer), .page-main-card:not(#pdf-page-container)'
+      ) as HTMLElement | null;
+
+      if (activeCard && activeCard !== card) {
+        resetCardFlex(activeCard);
+      }
+      activeCard = card;
+      if (!card) return;
+
+      const clientX = e.clientX;
+      const clientY = e.clientY;
+
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        if (!activeCard) return;
+        const rect = activeCard.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        const nx = Math.max(-1, Math.min(1, ((clientX - rect.left) / rect.width - 0.5) * 2));
+        const ny = Math.max(-1, Math.min(1, ((clientY - rect.top) / rect.height - 0.5) * 2));
+        const maxDeg = 0.55;
+        activeCard.style.setProperty('--mc-flex-rx', `${(-ny * maxDeg).toFixed(3)}deg`);
+        activeCard.style.setProperty('--mc-flex-ry', `${(nx * maxDeg).toFixed(3)}deg`);
+      });
+    };
+
+    const handlePointerLeave = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      resetCardFlex(activeCard);
+      activeCard = null;
+    };
+
+    viewportEl.addEventListener('pointermove', handlePointerMove, { passive: true });
+    viewportEl.addEventListener('pointerleave', handlePointerLeave);
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      resetCardFlex(activeCard);
+      viewportEl.removeEventListener('pointermove', handlePointerMove);
+      viewportEl.removeEventListener('pointerleave', handlePointerLeave);
+    };
+  }, [currentTabIndex]);
 
   // Đồng bộ chính xác chiều cao và chiều ngang giữa Header (#app-header) và Footer (#app-footer) ở mọi kích thước
   useLayoutEffect(() => {
@@ -1082,7 +1143,7 @@ export default function App() {
                 <video
                   ref={attachWallpaperVideoRef}
                   key={activeWallpaper.id + '-' + activeWallpaperVideoSrc}
-                  src={activeWallpaperVideoSrc}
+                  src={wallpaperVideoPlaySrc}
                   autoPlay
                   loop
                   muted
@@ -1112,7 +1173,23 @@ export default function App() {
                     if (v.seeking) return;
                     ensureBgVideoPlaying(v, { muted: true, autoplay: true, loop: true });
                   }}
-                  onError={() => setWallpaperVideoError(true)}
+                  onError={(e) => {
+                    if (
+                      tryRecoverMp4VideoError(
+                        e.currentTarget,
+                        activeWallpaper.value || activeWallpaper.bg || activeWallpaperVideoSrc,
+                        {
+                          muted: true,
+                          autoplay: true,
+                          loop: true,
+                          onFallbackSrc: (nextSrc) => setWallpaperVideoPlaySrc(nextSrc),
+                        }
+                      )
+                    ) {
+                      return;
+                    }
+                    setWallpaperVideoError(true);
+                  }}
                   style={WALLPAPER_VIDEO_STYLE}
                   className="w-full h-full min-w-full min-h-full object-cover banner-video-sharp"
                 />

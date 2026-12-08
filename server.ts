@@ -17,9 +17,9 @@ import {
   assertSafePublicHttpsUrl,
   createCorsMiddleware,
   createRateLimiter,
-  isAllowedDriveVideoHost,
   isAllowedExtractedStreamHost,
   isAllowedGooglePhotosPageHost,
+  isAllowedMp4ProxyHost,
   isAllowedRequestOrigin,
   sanitizeChatHistory,
   validateBatchTextsInput,
@@ -153,45 +153,6 @@ function markModelQuotaCooldown(model: string, cooldownMs: number, reason: strin
   }
 }
 
-const ALLOWED_DRIVE_VIDEO_IDS = new Set<string>([
-  // Home Video 1
-  '1CtLHbBDYyACUJg2Xr0mtVAMG5Hdo8RDp',
-  // Interview Video 1 & 2
-  '1-XpJWJEyTq4PYh902i7FQbWYnpO17PvM',
-  '10oUM0icL2Q2SbDkS2phSskqqWm8DaIZf',
-  '2-10oUM0icL2Q2SbDkS2phSskqqWm8DaIZf',
-  // About Video 1 & 2
-  '1YBxLU_NyWM8T3WAjOvtjSz0iP_6m1aB5',
-  '12cdItjoc6LpIetmw6-1BiSt8kUaaNe7R',
-  // Letter Video 1 & 2 (Thư Ngỏ)
-  '156Uwr88AhLmybquXyrMsXqzxdAs5I6lw',
-  // 11 Banner Card Videos
-  '1jzOyu3bEDn3_4q1mBM_x_Fa3hwZjD3jP',
-  '1G2ydHrMUchyBLjl3YR5xat8eF1MdPOQ4',
-  '1Dtwp6LMU7uUZ2oE7DNDsXTCxr7y9Iwwx',
-  '1SxwuMCwZEjqGXaBez6k2R1lUb1dfRKav',
-  '1x-u8GDuR95rAAiFJo2Qc7eV4qtiKGfwB',
-  '1ruWiQjZF1D_sIiw0G6jY05qulslNMj7B',
-  '1GLEn1qcwUCTdzcoCxy715IrvQe3l4QVn',
-  '1rbcqxl4WUeZvXg98OfQUIxOO1ja5_vIY',
-  '1e1yYVIngi93onbPdKdKL9TdiI_lIOfzP',
-  '1Hj-mzRUy2Z_XX4pXEVfCMIwpHV9KYL2U',
-  // System Videos (13 Systems)
-  '179Ba81_6ykQAMjp1ogyaolfPIhyz32kk',
-  '1JmFAmjRUqwNdknEfy4oonMDPodj64TdW',
-  '1-e9vmijUSHcSPN-oNORtJNQw5lHICGGD',
-  '1dvllOsJN5SBN1SeR2r6QUunJFzkdLSuO',
-  '1k7n3D4HotTBkh-34wRQRU6MYad6IHbsH',
-  '1fcBeTT6Fao9y_Mzfkb3bU3w0tb_kacKf',
-  '1yxonN-6inK6xMiRRsJEiE-WgSCaWRssV',
-  '1NQ3i1GT3qB8_bQ-TUoCax6fs8m1noLqY',
-  '1eF17zSBBDouSURRjL57rUon_tvlycPsi',
-  '1VYVxFPSyVZlH8yRBpXFeWiBrkq_lDPdB',
-  '1Ma_e0nYubC0zWdwV3vuiFgKJlDi54BfJ',
-  '1u2LeXzU83AIf_qMsOM6sYVP7xjzQ9Yr9',
-  '1i3aEPWdyRSoOQCy3zIv5r7w4MjL2bpcH',
-]);
-
 const WEBP_CACHE_MAX_ENTRIES = 160;
 const WEBP_CACHE_MAX_TOTAL_BYTES = 40 * 1024 * 1024;
 const WEBP_MAX_UPSTREAM_BYTES = 12 * 1024 * 1024;
@@ -316,7 +277,6 @@ async function fetchWithSafeValidatedRedirects(
   throw new Error('Too many redirects');
 }
 
-const DRIVE_VIDEO_MAX_REDIRECTS = 4;
 const PHOTOS_HTML_MAX_BYTES = 2 * 1024 * 1024;
 
 async function startServer() {
@@ -459,15 +419,22 @@ async function startServer() {
     }
   });
 
-  // Same-origin inline MP4 range-streaming proxy for allowlisted Google Drive portfolio videos
-  app.get('/api/media/drive-video/:fileId', async (req, res) => {
-    const fileId = typeof req.params.fileId === 'string' ? req.params.fileId.trim() : '';
-    if (!ALLOWED_DRIVE_VIDEO_IDS.has(fileId)) {
-      res.status(403).json({ error: 'Video ID không thuộc danh sách được phép.' });
+  // Same-origin inline MP4 range-streaming fallback proxy for allowlisted CDN video URLs
+  app.get('/api/media/mp4', async (req, res) => {
+    const rawUrl = typeof req.query.url === 'string' ? req.query.url.trim() : '';
+    let parsed: URL;
+    try {
+      parsed = new URL(rawUrl);
+    } catch {
+      res.status(400).json({ error: 'URL video MP4 không hợp lệ.' });
       return;
     }
 
-    const upstreamUrl = `https://drive.usercontent.google.com/download?id=${encodeURIComponent(fileId)}&export=download&confirm=t`;
+    if (parsed.protocol !== 'https:' || !isAllowedMp4ProxyHost(parsed.hostname)) {
+      res.status(403).json({ error: 'Tên miền video không nằm trong danh sách cho phép.' });
+      return;
+    }
+
     const controller = new AbortController();
     res.on('close', () => {
       if (!res.writableEnded) {
@@ -478,17 +445,18 @@ async function startServer() {
     try {
       const upstreamHeaders: Record<string, string> = {
         'User-Agent': 'Mozilla/5.0 (compatible; PortfolioVideoStream/1.0)',
+        Accept: 'video/mp4,video/*;q=0.9,*/*;q=0.5',
       };
       if (typeof req.headers.range === 'string' && /^bytes=\d*-\d*(,\s*\d*-\d*)*$/.test(req.headers.range)) {
         upstreamHeaders.Range = req.headers.range;
       }
 
-      const { response: upstreamRes } = await fetchWithSafeValidatedRedirects(upstreamUrl, {
+      const { response: upstreamRes } = await fetchWithSafeValidatedRedirects(parsed.toString(), {
         method: req.method === 'HEAD' ? 'HEAD' : 'GET',
         headers: upstreamHeaders,
         signal: controller.signal,
-        validateHost: isAllowedDriveVideoHost,
-        maxHops: DRIVE_VIDEO_MAX_REDIRECTS,
+        validateHost: isAllowedMp4ProxyHost,
+        maxHops: 4,
       });
 
       if (!upstreamRes.ok && upstreamRes.status !== 206) {
@@ -496,17 +464,19 @@ async function startServer() {
         return;
       }
 
-      const upstreamType = upstreamRes.headers.get('content-type') || 'video/mp4';
-      if (!upstreamType.toLowerCase().includes('video') && !upstreamType.toLowerCase().includes('octet-stream')) {
-        res.status(502).json({ error: 'Nguồn video không trả về luồng MP4 hợp lệ.' });
+      const upstreamType = (upstreamRes.headers.get('content-type') || 'video/mp4').split(';')[0].trim().toLowerCase();
+      if (!upstreamType.startsWith('video/') && upstreamType !== 'application/octet-stream') {
+        res.status(415).json({ error: 'Nguồn URL không trả về luồng video hợp lệ.' });
         return;
       }
 
       res.status(upstreamRes.status);
-      res.setHeader('Content-Type', upstreamType.includes('video') ? upstreamType : 'video/mp4');
+      res.setHeader('Content-Type', upstreamType.startsWith('video/') ? upstreamType : 'video/mp4');
       res.setHeader('Content-Disposition', 'inline');
       res.setHeader('Accept-Ranges', upstreamRes.headers.get('accept-ranges') || 'bytes');
+      res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
       res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
 
       const contentLength = upstreamRes.headers.get('content-length');
       if (contentLength) res.setHeader('Content-Length', contentLength);
@@ -533,7 +503,7 @@ async function startServer() {
         return;
       }
       if (!res.headersSent) {
-        res.status(502).json({ error: 'Không thể truyền phát video lúc này.' });
+        res.status(502).json({ error: 'Không thể truyền phát video MP4 lúc này.' });
       } else {
         res.end();
       }

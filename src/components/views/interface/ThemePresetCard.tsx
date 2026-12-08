@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
 import { SoundEngine } from '@/components/ui/SoundEngine';
@@ -22,6 +22,7 @@ import {
   ensureBgVideoPlaying,
   normalizePlayableMp4Src,
   restartBgVideoLoop,
+  tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
 
 export interface ThemePresetCardProps {
@@ -89,7 +90,13 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
     const [isFlipped, setIsFlipped] = useState(false);
     const [isMediaHovered, setIsMediaHovered] = useState(false);
     const [localExpanded, setLocalExpanded] = useState(false);
+    const normalizedDemoVideoUrl = meta.demoVideoUrl ? normalizePlayableMp4Src(meta.demoVideoUrl) : '';
+    const [demoVideoPlaySrc, setDemoVideoPlaySrc] = useState<string>(normalizedDemoVideoUrl);
     const isCardExpanded = isExpanded !== undefined ? isExpanded : localExpanded;
+
+    useEffect(() => {
+      setDemoVideoPlaySrc(normalizedDemoVideoUrl);
+    }, [normalizedDemoVideoUrl]);
 
     const handleToggleExpand = () => {
       if (isFlipped) setIsFlipped(false);
@@ -886,7 +893,7 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                       ref={(el) =>
                         enforceBgVideoAttributes(el, { muted: true, autoplay: true, loop: true })
                       }
-                      src={normalizePlayableMp4Src(meta.demoVideoUrl)}
+                      src={demoVideoPlaySrc}
                       autoPlay
                       loop
                       muted
@@ -941,7 +948,19 @@ export const ThemePresetCard: React.FC<ThemePresetCardProps> = React.memo(
                           loop: true,
                         })
                       }
-                      onError={() => onVideoError(preset.id)}
+                      onError={(e) => {
+                        if (
+                          tryRecoverMp4VideoError(e.currentTarget, meta.demoVideoUrl, {
+                            muted: true,
+                            autoplay: true,
+                            loop: true,
+                            onFallbackSrc: (nextSrc) => setDemoVideoPlaySrc(nextSrc),
+                          })
+                        ) {
+                          return;
+                        }
+                        onVideoError(preset.id);
+                      }}
                       className="absolute inset-0 z-20 w-full h-full object-cover rounded-[inherit] pointer-events-none select-none banner-video-sharp"
                     />
                   ) : (

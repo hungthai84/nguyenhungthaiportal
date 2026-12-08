@@ -437,7 +437,7 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                         onClick={() => SoundEngine.playSelect()}
                         title={isEn ? 'Open in new tab' : 'Mở trong tab mới'}
                         aria-label={isEn ? 'Open in new tab' : 'Mở trong tab mới'}
-                        className="inline-flex items-center justify-center gap-1.5 h-8 px-2 sm:px-2.5 rounded-[var(--subcard-radius,10px)] border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-link,var(--color-primary))] hover:opacity-85 transition-opacity cursor-pointer typo-badge font-semibold whitespace-nowrap shrink-0"
+                        className="inline-flex items-center justify-center gap-1.5 h-8 px-2 sm:px-2.5 rounded-[var(--subcard-radius,14px)] border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-link,var(--color-primary))] hover:opacity-85 transition-opacity cursor-pointer typo-badge font-semibold whitespace-nowrap shrink-0"
                       >
                         <WebIcon name="external-link" className="w-3.5 h-3.5 shrink-0" />
                         <span className="hidden md:inline">
@@ -447,49 +447,49 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                     </div>
                   </div>
 
-                  {/* Khung hiển thị Google Calendar — position: relative + iframe absolute inset-0 để luôn vừa khít 100% */}
+                  {/* Khung hiển thị Google Calendar — ẩn thanh cuộn dọc và ẩn phần chân trang "Tạo trang đặt cuộc hẹn của riêng bạn. Tìm hiểu thêm." */}
                   <div
                     id="contact-calendar-viewport"
-                    className="relative z-10 flex-1 w-full h-full min-w-0 min-h-0 max-w-full max-h-full overflow-hidden rounded-[var(--subcard-radius,11px)] border border-[var(--border-subcard)] bg-white shadow-inner p-0 m-0 box-border"
+                    className="relative z-10 flex-1 w-full h-full min-w-0 min-h-0 max-w-full max-h-full overflow-hidden rounded-[var(--subcard-radius,14px)] border border-[var(--border-subcard)] bg-[var(--bg-card)] shadow-inner p-0 m-0 box-border"
                     style={{ padding: '0px', margin: '0px' }}
                   >
                     {/* Loading shimmer overlay — tự ẩn mượt khi iframe tải xong */}
                     {!isCalendarLoaded && (
                       <div
                         aria-live="polite"
-                        className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-5 bg-white text-slate-700 pointer-events-none select-none overflow-hidden"
+                        className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-5 bg-[var(--bg-card)] text-[var(--text-secondary)] pointer-events-none select-none overflow-hidden"
                       >
                         <div className="flex flex-col gap-3 sm:gap-4 animate-pulse min-h-0 overflow-hidden">
-                          <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-3">
+                          <div className="flex items-center justify-between gap-4 border-b border-[var(--border-subcard)] pb-3">
                             <div className="flex items-center gap-3">
-                              <div className="w-9 h-9 rounded-full bg-slate-200/80" />
+                              <div className="w-9 h-9 rounded-full bg-[var(--border-subcard)]" />
                               <div className="space-y-2">
-                                <div className="h-3.5 w-36 sm:w-44 rounded bg-slate-200/90" />
-                                <div className="h-2.5 w-24 sm:w-28 rounded bg-slate-200/70" />
+                                <div className="h-3.5 w-36 sm:w-44 rounded bg-[var(--border-subcard)]" />
+                                <div className="h-2.5 w-24 sm:w-28 rounded bg-[var(--border-subcard)] opacity-75" />
                               </div>
                             </div>
-                            <div className="h-7 w-20 rounded-md bg-slate-100" />
+                            <div className="h-7 w-20 rounded-md bg-[var(--border-subcard)] opacity-60" />
                           </div>
 
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
                             <div className="space-y-2.5">
-                              <div className="h-3 w-24 rounded bg-slate-200/80" />
+                              <div className="h-3 w-24 rounded bg-[var(--border-subcard)]" />
                               <div className="grid grid-cols-7 gap-1.5 pt-1">
                                 {Array.from({ length: 28 }).map((_, idx) => (
                                   <div
                                     key={idx}
-                                    className="h-6 rounded-full bg-slate-100"
+                                    className="h-6 rounded-full bg-[var(--border-subcard)] opacity-55"
                                   />
                                 ))}
                               </div>
                             </div>
                             <div className="md:col-span-2 space-y-2.5">
-                              <div className="h-3 w-36 rounded bg-slate-200/80" />
+                              <div className="h-3 w-36 rounded bg-[var(--border-subcard)]" />
                               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
                                 {Array.from({ length: 9 }).map((_, idx) => (
                                   <div
                                     key={idx}
-                                    className="h-9 rounded-lg border border-slate-200/80 bg-slate-50"
+                                    className="h-9 rounded-lg border border-[var(--border-subcard)] bg-[var(--bg-subcard)]"
                                   />
                                 ))}
                               </div>
@@ -497,7 +497,7 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                           </div>
                         </div>
 
-                        <div className="flex items-center justify-center gap-2 pt-2 text-xs font-medium text-slate-500 shrink-0">
+                        <div className="flex items-center justify-center gap-2 pt-2 text-xs font-medium text-[var(--text-muted)] shrink-0">
                           <WebIcon name="refresh-cw" className="w-3.5 h-3.5 animate-spin shrink-0" />
                           <span>
                             {isEn
@@ -514,42 +514,58 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                       src={GOOGLE_CALENDAR_BOOKING_URL}
                       onLoad={() => setIsCalendarLoaded(true)}
                       loading="eager"
+                      scrolling="no"
                       allow="clipboard-write"
                       referrerPolicy="no-referrer-when-downgrade"
                       style={{
                         position: 'absolute',
                         top: 0,
                         left: 0,
-                        right: 0,
-                        bottom: 'auto',
+                        right: '-24px',
+                        bottom: '-76px',
                         display: 'block',
                         border: 0,
-                        borderRadius: 'var(--subcard-radius, 11px)',
-                        width: '100%',
-                        height: '132%',
+                        borderRadius: 'var(--subcard-radius, 14px)',
+                        width: 'calc(100% + 24px)',
+                        height: 'calc(100% + 76px)',
                         minWidth: 0,
                         minHeight: 0,
                         padding: '0px',
                         margin: '0px',
+                        overflow: 'hidden',
                         backgroundColor: '#ffffff',
                       }}
                       width="100%"
-                      height="132%"
+                      height="100%"
                       title={
                         isEn
                           ? 'Google Calendar Appointment Schedule'
                           : 'Đặt lịch hẹn Google Calendar'
                       }
-                      className={`absolute top-0 left-0 right-0 w-full h-[132%] rounded-[var(--subcard-radius,11px)] p-0 m-0 block transition-opacity duration-300 ${
+                      className={`absolute top-0 left-0 rounded-[var(--subcard-radius,14px)] p-0 m-0 block overflow-hidden transition-opacity duration-300 ${
                         isCalendarLoaded ? 'opacity-100' : 'opacity-0'
                       }`}
+                    />
+                    {/* Lớp che phần chân trang Google Calendar ("Tạo trang đặt cuộc hẹn của riêng bạn. Tìm hiểu thêm.") */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none select-none"
+                      style={{
+                        position: 'absolute',
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        height: '52px',
+                        background: '#ffffff',
+                        zIndex: 15,
+                      }}
                     />
                   </div>
 
                   {/* Thanh tóm tắt quy trình đặt lịch gọn thay thế khoảng trắng thừa phía dưới khung lịch */}
                   <div
                     id="contact-calendar-footer-strip"
-                    className="relative z-10 hidden sm:flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-[var(--subcard-radius,10px)] border border-[var(--border-subcard)] bg-[var(--bg-subcard)] typo-badge text-[var(--text-secondary)] shrink-0"
+                    className="relative z-10 hidden sm:flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-[var(--subcard-radius,14px)] border border-[var(--border-subcard)] bg-[var(--bg-subcard)] typo-badge text-[var(--text-secondary)] shrink-0"
                   >
                     <div className="flex flex-wrap items-center gap-3 min-w-0">
                       <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">

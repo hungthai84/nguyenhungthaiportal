@@ -3,6 +3,23 @@
 /* Canonical Card Structural Tokens are owned solely by src/styles/tokens.css */
 /* ========================================================================= */
 
+:root,
+html,
+body {
+  --card-radius: 14px;
+  --subcard-radius: 14px;
+  --mini-card-radius: 14px;
+  --radius-card: 14px;
+  --radius-subcard: 14px;
+  --radius-mini-card: 14px;
+  --radius-video: 14px;
+  --radius-image: 14px;
+}
+
+:is(.hero-banner, .banner-card):not(:has(video)) :is(.project-detail-banner-scrim, .project-detail-banner-media) {
+  display: none !important;
+}
+
 .hero-banner,
 #contact-hero-banner,
 #contact-info-card,
@@ -33,15 +50,14 @@
   z-index: 999 !important;
 }
 
-[data-section-card="true"]:not(.home-hero-card):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container),
-[data-element-type="card"]:not(.home-hero-card):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container):not(#about-intro-card-1):not(#about-intro-card-2),
-[data-ui="card"]:not(.home-hero-card):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container),
-article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#contact-info-container),
-.glass-card:not(.home-hero-card):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container),
-.bento-card:not(.home-hero-card):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container),
+[data-section-card="true"]:not(.home-hero-card):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container),
+[data-element-type="card"]:not(.home-hero-card):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container):not(#about-intro-card-1):not(#about-intro-card-2),
+[data-ui="card"]:not(.home-hero-card):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container),
+article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.drmario-v2-card):not([id^="drmario-pill-"]):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#contact-info-container),
+.glass-card:not(.home-hero-card):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container),
+.bento-card:not(.home-hero-card):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container),
 .system-item:not(#app-header):not(#app-footer),
 #about-unified-bento-card,
-#about-hero-video-container,
 #about-personal-info-card-right,
 #about-career-goal-card,
 #about-operating-pillars-card,
@@ -53,7 +69,6 @@ article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multico
 #systems-tech-card,
 #projects-tech-card,
 #horoscope-lookup-card,
-#bento-letter-video,
 #wallpaper-grid-section,
 #contact-calendar-card,
 #contact-info-card,
@@ -75,43 +90,46 @@ article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multico
   transition: box-shadow 300ms ease-in-out, border-color 300ms ease-in-out, background 300ms ease-in-out, background-color 300ms ease-in-out, color 300ms ease-in-out !important;
 }
 
-#about-hero-video-container .about-hero-media-frame,
-#interview-questions-card .interview-video-viewport,
-#bento-letter-video,
 #experience-video-card-2026,
+#experience-2026-video-card,
+#home-video-card,
+#intro-video-card,
+#bento-letter-video,
+#interview-questions-card,
 [id^="home-main-content-"],
-[data-media-card="video"] {
-  padding: 0 !important;
+[data-media-card="video"]:not(#wallpaper-cards-grid *) {
+  padding: 5px !important;
   gap: 0 !important;
   row-gap: 0 !important;
   column-gap: 0 !important;
+  border-radius: 14px !important;
   overflow: hidden !important;
 }
 
-/* #about-hero-video-container styled as framed Bento card matching about-career-goal-card */
 .home-screen-media-stage,
 [id^="home-main-content-"],
 [id^="home-main-content-"][data-media-card="video"] {
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  padding: 0 !important;
+  padding: 5px !important;
 }
 
-#about-hero-video-container .about-hero-media-frame > div,
-#interview-questions-card .interview-video-viewport > div,
-#bento-letter-video > div,
 #experience-video-card-2026 > div,
+#experience-2026-video-card > div,
+#home-video-card > div,
+#intro-video-card > div,
+#bento-letter-video > div,
+#interview-questions-card > div,
 [id^="home-main-content-"] > div,
-[data-media-card="video"] > div {
+[data-media-card="video"]:not(#wallpaper-cards-grid *) > div {
   position: relative !important;
+  flex: 1 1 auto !important;
+  align-self: stretch !important;
   width: 100% !important;
   height: 100% !important;
   min-width: 100% !important;
   min-height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
-  border-radius: var(--radius-card, 14px) !important;
+  border-radius: 14px !important;
   overflow: hidden !important;
 }
 
@@ -124,7 +142,7 @@ article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multico
   min-width: 100% !important;
   min-height: 100% !important;
   object-fit: cover !important;
-  border-radius: var(--radius-card, 14px) !important;
+  border-radius: 14px !important;
   overflow: hidden !important;
 }
 
@@ -175,20 +193,20 @@ article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multico
   box-sizing: border-box !important;
 }
 
-[data-section-card="true"]:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container):hover,
-[data-element-type="card"]:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container):not(#about-intro-card-1):not(#about-intro-card-2):hover,
-[data-ui="card"]:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container):hover,
-article:not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#contact-info-container):hover,
-.glass-card:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container):hover,
-.bento-card:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container):hover,
+[data-section-card="true"]:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container):hover,
+[data-element-type="card"]:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container):not(#about-intro-card-1):not(#about-intro-card-2):hover,
+[data-ui="card"]:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container):hover,
+article:not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.drmario-v2-card):not([id^="drmario-pill-"]):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#contact-info-container):hover,
+.glass-card:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container):hover,
+.bento-card:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container):hover,
 .system-item:not(#app-header):not(#app-footer):hover,
 #about-unified-bento-card:hover,
-#about-hero-video-container:hover,
 #about-personal-info-card-right:hover,
 #about-career-goal-card:hover,
 #about-operating-pillars-card:hover,
 #about-core-values-card:hover,
 #about-philosophy-card:hover,
+#skills-languages-section:hover,
 #systems-admin-card:hover,
 #systems-workflow-card:hover,
 #systems-tech-card:hover,
@@ -198,19 +216,19 @@ article:not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):no
 #contact-calendar-card:hover,
 #contact-info-card:hover,
 #contact-form-card:hover,
-.banner-card:hover,
-.hero-banner:hover,
-[id$="-hero-banner"]:hover {
-  transform: translateY(-2px) !important;
-  box-shadow: var(--shadow-card-hover, var(--shadow-card)) !important;
-  border-color: color-mix(in srgb, var(--color-primary, #4973FF) 28%, var(--surface-secondary-border, var(--border-color))) !important;
+.banner-card:not(:has(.banner-dropdown-menu)):hover,
+.hero-banner:not(:has(.banner-dropdown-menu)):hover,
+[id$="-hero-banner"]:not(:has(.banner-dropdown-menu)):hover {
+  transform: translate3d(0, -3px, 0) !important;
+  box-shadow: var(--elev-banner-card-hover, var(--shadow-card-hover, var(--shadow-card))) !important;
+  border-color: color-mix(in srgb, var(--color-primary, #4973FF) 32%, var(--surface-secondary-border, var(--border-color))) !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  [data-section-card="true"]:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):hover,
-  [data-element-type="card"]:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):hover,
-  .glass-card:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):hover,
-  .bento-card:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):hover {
+  [data-section-card="true"]:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):hover,
+  [data-element-type="card"]:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):hover,
+  .glass-card:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):hover,
+  .bento-card:not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):hover {
     transform: translateY(-2px);
   }
 }
@@ -220,16 +238,16 @@ article:not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):no
   transition-duration: 100ms !important;
 }
 
-/* MEMORIES & IMAGE CARDS: 5PX OUTER PADDING FRAME ON MEMORIES WITH CONCENTRIC CUSTOM RADIUS */
+/* MEMORIES & IMAGE CARDS: 2PX OUTER PADDING FRAME ON MEMORIES WITH CONCENTRIC CUSTOM RADIUS */
 #memories-page-container [id^="memory-card-"],
 .memory-photo-item {
-  padding: 5px !important;
+  padding: 2px !important;
   border-radius: var(--radius-image, var(--radius-card, var(--radius-global, 14px))) !important;
   overflow: hidden !important;
 }
 
 .memory-photo-item .memory-card-media-frame {
-  border-radius: max(0px, calc(var(--radius-image, var(--radius-card, var(--radius-global, 14px))) - 5px)) !important;
+  border-radius: max(0px, calc(var(--radius-image, var(--radius-card, var(--radius-global, 14px))) - 2px)) !important;
   overflow: hidden !important;
 }
 
@@ -3774,7 +3792,7 @@ html[data-card-style="walnut-wood"] :is([id^="services-detail-panel-"], #service
 html[data-card-style="walnut-wood"] :is([id^="services-detail-panel-"], #services-expanded-card, #systems-expanded-card, [id^="system-expanded-card-"], [id^="system-detail-modal-"]) [data-subcard="true"]:not([data-multicolor-bento="true"]):not([data-bento-styled="true"]),
 html[data-card-style="walnut-wood"] #skills-languages-section [id^="skills-language-card-"],
 html[data-card-style="walnut-wood"] #el-p3-div-90 {
-  background: linear-gradient(145deg, rgba(46, 28, 17, 0.96) 0%, rgba(24, 14, 8, 0.98) 100%) !important;
+  background: linear-gradient(145deg, #2E1C11 0%, #180E08 100%) !important;
   border: 1.5px solid #4E2F1B !important;
   outline: 1px solid rgba(245, 196, 120, 0.22);
   outline-offset: -4px;
@@ -6057,33 +6075,25 @@ html body #projects-grid :is(.project-card, article.project-card, [id^="project-
     box-shadow: 0 0 0 1px rgba(var(--color-primary-rgb, 109, 40, 217), 0.45), 0 12px 28px -6px rgba(var(--color-primary-rgb, 109, 40, 217), 0.34) !important;
   }
 
-  html[data-card-effect="shine"] :is(.bento-card, .bento-view-card, .glass-card, .sub-card, .theme-preset-card):not(.hero-banner):not(.banner-card):not(.no-card-hover) {
-    position: relative;
-  }
-
-  html[data-card-effect="shine"] :is(.bento-card, .bento-view-card, .glass-card, .sub-card):not(.hero-banner):not(.banner-card):not(.no-card-hover):not(.theme-preset-card-perspective) {
-    overflow: hidden;
-  }
-
-  html[data-card-effect="shine"] :is(.bento-card, .bento-view-card, .glass-card, .sub-card, .theme-preset-card):not(.hero-banner):not(.banner-card):not(.no-card-hover)::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(120deg, transparent 22%, rgba(255, 255, 255, 0.32) 50%, transparent 78%);
-    transform: translate3d(-120%, 0, 0);
-    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 2;
-  }
-
+  html[data-card-effect="shine"] :is(.bento-card, .bento-view-card, .glass-card, .sub-card, .theme-preset-card):not(.hero-banner):not(.banner-card):not(.no-card-hover)::after,
   html[data-card-effect="shine"] :is(.bento-card, .bento-view-card, .glass-card, .sub-card, .theme-preset-card):not(.hero-banner):not(.banner-card):not(.no-card-hover):hover::after {
-    transform: translate3d(120%, 0, 0);
+    content: none !important;
+    display: none !important;
+    opacity: 0 !important;
+    background: none !important;
   }
 
   html[data-card-effect="tilt"] :is(.bento-card, .bento-view-card, .glass-card, .sub-card, .theme-preset-card):not(.hero-banner):not(.banner-card):not(.no-card-hover):hover {
     transform: perspective(900px) rotateX(1.6deg) rotateY(-1.6deg) translate3d(0, -3px, 0) scale(1.01) !important;
     box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.20) !important;
   }
+}
+
+html[data-card-effect="shine"] :is(.bento-card, .bento-view-card, .glass-card, .sub-card, .theme-preset-card)::after {
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  background: none !important;
 }
 
 html[data-card-effect="static"] :is(.bento-card, .bento-view-card, .glass-card, .sub-card, .theme-preset-card):hover {
@@ -6791,6 +6801,35 @@ html[data-card-effect="static"] :is(.bento-card, .bento-view-card, .glass-card, 
   will-change: top, left, width, height, border-radius;
 }
 
+#experience-page-container #experience-main-card[data-story-overview="true"] {
+  padding: 0px !important;
+  gap: 0px !important;
+  overflow: hidden !important;
+}
+
+#experience-page-container #experience-main-card[data-story-overview="true"] > div:not(.origami-stage-overlay),
+#experience-page-container #experience-main-card[data-story-overview="true"] [data-expand-motion="true"],
+#experience-page-container #experience-main-card[data-story-overview="true"] [data-expand-motion="true"] > div,
+#experience-page-container #experience-main-card[data-story-overview="true"] #experience-story-gallery-stage,
+#experience-main-card #experience-story-gallery-stage {
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding-top: 0 !important;
+  border-radius: inherit !important;
+  box-sizing: border-box !important;
+}
+
 #experience-page-container #experience-main-card.is-open {
   border: var(--card-border-width, 1px) solid var(--surface-primary-border, var(--border-color)) !important;
   box-shadow: var(--layer-l1-shadow, var(--elevation-primary-surface)) !important;
@@ -6825,53 +6864,42 @@ html.dark[data-card-style="flat-soft-ui"] #experience-main-card #experience-bent
   color: #ffffff !important;
 }
 
-/* Flat Soft UI (Light): Keep luminous pastel studio counters */
+/* Flat White Paper (Giao diện giấy phẳng): Crisp flat white paper sheets */
 html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell {
-  background: linear-gradient(135deg, #F8FAFC 0%, #EEF2FF 52%, #FFF1F2 100%) !important;
-  border: 1px solid #CBD5E1 !important;
-  box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.18) !important;
-  color: #0F172A !important;
+  background: #FFFFFF !important;
+  background-image: radial-gradient(rgba(28, 25, 23, 0.015) 0.5px, transparent 0.5px) !important;
+  background-size: 8px 8px !important;
+  border: 1px solid #E2E0D8 !important;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05) !important;
+  color: #1C1917 !important;
 }
 
-html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--rose {
-  background: linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 55%, #FFFBEB 100%) !important;
-  border-color: #FDA4AF !important;
-}
-
-html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--purple {
-  background: linear-gradient(135deg, #F5F3FF 0%, #EEF2FF 55%, #F8FAFC 100%) !important;
-  border-color: #C4B5FD !important;
-}
-
-html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--media {
-  background: linear-gradient(135deg, #FFF1F2 0%, #F8FAFC 50%, #EEF2FF 100%) !important;
-  border-color: #FDA4AF !important;
-}
-
-html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--dark {
-  background: rgba(255, 255, 255, 0.92) !important;
-  border-color: #CBD5E1 !important;
-}
-
-html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--kpi {
-  background: linear-gradient(90deg, #EEF2FF 0%, #F5F3FF 50%, #FFF1F2 100%) !important;
-  border-color: #C7D2FE !important;
-}
-
-html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card--emerald {
-  background: linear-gradient(135deg, #ECFDF5 0%, #F0FDFA 55%, #F8FAFC 100%) !important;
-  border-color: #6EE7B7 !important;
+html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell :is(
+  .exp-section-card--hero,
+  .exp-section-card--rose,
+  .exp-section-card--purple,
+  .exp-section-card--media,
+  .exp-section-card--dark,
+  .exp-section-card--kpi,
+  .exp-section-card--emerald
+) {
+  background: #FDFCFA !important;
+  background-image: none !important;
+  border-color: #E2E0D8 !important;
+  color: #1C1917 !important;
 }
 
 html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-inner-tile {
-  background: rgba(255, 255, 255, 0.92) !important;
-  border-color: rgba(148, 163, 184, 0.35) !important;
-  color: #0F172A !important;
+  background: #F8F7F3 !important;
+  border-color: #E6E4DC !important;
+  color: #1C1917 !important;
 }
 
 html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-quote-box {
-  background: linear-gradient(90deg, #FEF3C7 0%, #FFE4E6 50%, #F3E8FF 100%) !important;
-  border-color: #F59E0B !important;
+  background: #F8F7F3 !important;
+  background-image: none !important;
+  border-color: #DCD9D0 !important;
+  color: #1C1917 !important;
 }
 
 /* ALL OTHER 22 THEMES (Light + Dark): Sync L1 Shell, L2 Masonry Cards, & L3 Inner Tiles */
@@ -6913,19 +6941,19 @@ html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-ben
 }
 
 html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-task-item {
-  background: #F8FAFC !important;
-  border-color: #E2E8F0 !important;
-  color: #1E293B !important;
+  background: #F8F7F3 !important;
+  border-color: #E6E4DC !important;
+  color: #1C1917 !important;
 }
 
 html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-task-item:hover {
-  background: #F1F5F9 !important;
+  background: #F1EFE8 !important;
 }
 
 html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-search-input {
   background: #FFFFFF !important;
-  border-color: #CBD5E1 !important;
-  color: #0F172A !important;
+  border-color: #D6D3C9 !important;
+  color: #1C1917 !important;
 }
 
 /* Shared Light-Mode Readability across Light Crafted Materials, Glass, Mica, Flat & Matte Neu */
@@ -7062,13 +7090,10 @@ html:is([data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"], [
 }
 
 .bento-card-ripple {
-  position: absolute;
-  border-radius: 9999px;
-  pointer-events: none;
-  z-index: 25;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.24) 0%, rgba(56, 189, 248, 0.12) 55%, transparent 75%);
-  transform: translate(-50%, -50%) scale(0);
-  animation: bentoCardRippleAnim 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  animation: none !important;
 }
 
 @keyframes bentoCardRippleAnim {
@@ -7094,7 +7119,63 @@ html:is([data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"], [
   }
 }
 
+/* Sub-cards inside "Thông tin Cá nhân & Liên hệ" mirror parent L2 card surface */
+#about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+  background: var(--surface-secondary-bg, var(--surface-card-glass, var(--bg-card)));
+  border-color: var(--surface-secondary-border, var(--border-card));
+  backdrop-filter: blur(var(--surface-secondary-blur, var(--card-blur, 18px))) saturate(var(--surface-secondary-saturate, var(--card-saturate, 160%)));
+  -webkit-backdrop-filter: blur(var(--surface-secondary-blur, var(--card-blur, 18px))) saturate(var(--surface-secondary-saturate, var(--card-saturate, 160%)));
+  color: var(--text-primary);
+}
 
+#about-personal-info-card-right .about-info-chip[data-subcard="true"]:hover {
+  border-color: var(--border-card-hover, var(--surface-secondary-border, var(--border-card)));
+}
 
+/* Interactive Intro Video Card Pill Animations (.animate-border-spin & .animate-float-btn) */
+@keyframes aboutIntroBorderSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
 
+@keyframes aboutIntroFloatBtn {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+#intro-video-card .animate-border-spin,
+#home-video-card .animate-border-spin,
+#bento-letter-video .animate-border-spin,
+.intro-pill-btn .animate-border-spin {
+  animation: aboutIntroBorderSpin 3.6s linear infinite;
+}
+
+#intro-video-card .animate-float-btn,
+#home-video-card .animate-float-btn,
+#bento-letter-video .animate-float-btn,
+.intro-pill-btn.animate-float-btn {
+  animation: aboutIntroFloatBtn 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #intro-video-card .animate-border-spin,
+  #intro-video-card .animate-float-btn,
+  #home-video-card .animate-border-spin,
+  #home-video-card .animate-float-btn,
+  #bento-letter-video .animate-border-spin,
+  #bento-letter-video .animate-float-btn,
+  .intro-pill-btn .animate-border-spin,
+  .intro-pill-btn.animate-float-btn {
+    animation: none !important;
+  }
+}
 

@@ -301,12 +301,13 @@ html:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-
   border-radius: 14px !important;
   position: relative !important;
   overflow: hidden !important;
-  background: var(--sys-bento-bg) !important;
-  background-image: var(--sys-bento-bg) !important;
-  background-color: transparent !important;
-  color: #0f172a !important;
-  border: 1px solid var(--sys-bento-border, rgba(148, 163, 184, 0.24)) !important;
-  border-top: 1px solid var(--sys-bento-border, rgba(148, 163, 184, 0.24)) !important;
+  background: #FFFFFF !important;
+  background-image: radial-gradient(rgba(28, 25, 23, 0.015) 0.5px, transparent 0.5px) !important;
+  background-size: 8px 8px !important;
+  background-color: #FFFFFF !important;
+  color: #1C1917 !important;
+  border: 1px solid #E2E0D8 !important;
+  border-top: 1px solid #E2E0D8 !important;
   outline: none !important;
   outline-offset: 0 !important;
   backdrop-filter: none !important;
@@ -317,14 +318,11 @@ html:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-
   min-height: 156px !important;
   justify-content: space-between !important;
   align-self: stretch !important;
-  box-shadow:
-    0 10px 24px -8px rgba(15, 23, 42, 0.09),
-    0 4px 10px -4px rgba(15, 23, 42, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
   animation: none !important;
   transition:
-    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.32s ease !important;
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease !important;
 }
 
 html.dark:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"] {
@@ -413,9 +411,9 @@ html.dark:root[data-card-style="flat-soft-ui"] body #systems-page-container #sys
 
 html:root body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-category-pill,
 html:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-category-pill {
-  background: rgba(255, 255, 255, 0.90) !important;
-  color: #334155 !important;
-  border-color: rgba(148, 163, 184, 0.30) !important;
+  background: #F8F7F3 !important;
+  color: #44403C !important;
+  border-color: #E2E0D8 !important;
 }
 
 html.dark:root[data-card-style="flat-soft-ui"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-multicolor-bento="true"]:not([data-thumb-hover="true"]) .sys-category-pill {

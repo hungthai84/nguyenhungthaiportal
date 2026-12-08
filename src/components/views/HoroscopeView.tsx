@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { BentoCard } from '@/components/ui/BentoCard';
 import { ViewState } from '@/components/common/ViewState';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -25,7 +26,7 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
           id="horoscope-cards-track"
           className="page-cards-track w-full h-full flex flex-col justify-start items-center p-0 m-0 overflow-hidden box-border"
         >
-          <div
+          <BentoCard
             id="horoscope-card-1"
             data-main-card="true"
             data-shell-surface="main"
@@ -35,6 +36,11 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
             data-card-surface="glass"
             data-card-elevation="floating"
             data-card-interaction="static"
+            level={1}
+            cardType="hero"
+            surface="glass"
+            elevation="floating"
+            interaction="static"
             className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-center items-center p-[20px] rounded-[var(--radius-global,var(--radius-main,14px))] overflow-hidden font-play select-none text-center box-border w-full h-full"
           >
             <ViewState
@@ -47,7 +53,7 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
                   : 'Toàn bộ nội dung trang Tử vi và các file mã nguồn liên quan đã được xóa sạch.'
               }
             />
-          </div>
+          </BentoCard>
         </div>
       </div>
     </div>

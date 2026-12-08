@@ -1,8 +1,10 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { AudioWaveform, Play, Square, Volume2, VolumeX } from 'lucide-react';
 import { createFaIcon } from '@/components/ui/WebIcon';
 
+const Sparkles = createFaIcon('sparkles');
 const Award = createFaIcon('award');
 const Briefcase = createFaIcon('briefcase');
 const Target = createFaIcon('target');
@@ -23,12 +25,19 @@ const Handshake = createFaIcon('handshake');
 const Star = createFaIcon('star');
 const MailOpen = createFaIcon('mail-open');
 const FastForward = createFaIcon('fast-forward');
-import { DualLayerVideoPlayer } from '@/components/ui/DualLayerVideoPlayer';
 import { BentoCard } from '@/components/ui/BentoCard';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
+import { cn } from '@/lib/utils';
 import { useTheme } from '@/hooks/useTheme';
 import { resolveTheme } from '@/config/ui/themeResolver';
+import {
+  enforceBgVideoAttributes,
+  ensureBgVideoPlaying,
+  normalizePlayableMp4Src,
+  restartBgVideoLoop,
+  tryRecoverMp4VideoError,
+} from '@/utils/videoPlayback';
 
 export const getThemeLetterContent = (cardStyle: string) => {
   const { familyId } = resolveTheme(cardStyle);
@@ -73,12 +82,14 @@ export const getThemeLetterContent = (cardStyle: string) => {
 };
 
 // Video thuyết minh Thư Ngỏ được giữ lại và đưa trực tiếp vào trong thư
-export const LETTER_VIDEO_1_ID = '156Uwr88AhLmybquXyrMsXqzxdAs5I6lw';
-export const LETTER_VIDEO_2_ID = '12cdItjoc6LpIetmw6-1BiSt8kUaaNe7R';
+export const LETTER_VIDEO_1_ID = '';
+export const LETTER_VIDEO_2_ID = '';
 export const LETTER_SLIDE_1_VIDEO_URL =
   'https://cdn.scena.ai/project/10223/73bc236e3e9c7f6be95f2e882e26e6ff67b5f2a108d180fba8b33518146ff2b7.mp4';
 export const LETTER_SLIDE_2_VIDEO_URL =
   'https://cdn.scena.ai/project/8606/87d892c1c37f70cfae99aa55e5888f93ea6b7015050fe44e5d1f54418f0b06b9.mp4';
+const LETTER_SLIDE_1_PLAYABLE_URL = normalizePlayableMp4Src(LETTER_SLIDE_1_VIDEO_URL);
+const LETTER_SLIDE_2_PLAYABLE_URL = normalizePlayableMp4Src(LETTER_SLIDE_2_VIDEO_URL);
 
 const WELCOME_SESSION_KEY = 'nht_welcome_letter_seen_v1';
 
@@ -228,11 +239,16 @@ const WelcomeEnvelopeIntro: React.FC<WelcomeEnvelopeIntroProps> = ({
         id="skipIntroBtn"
         type="button"
         onClick={handleSkipIntro}
-        className="no-theme-btn absolute top-3 right-3 sm:top-4 sm:right-4 z-30 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm backdrop-blur-md transition-all duration-200 cursor-pointer hover:opacity-90"
+        className="no-theme-btn absolute top-3 right-3 sm:top-4 sm:right-4 z-30 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-opacity duration-200 cursor-pointer hover:opacity-75"
         style={{
-          background: 'var(--bg-card, var(--surface-secondary-bg))',
+          background: 'transparent',
+          backgroundColor: 'transparent',
           color: 'var(--text-primary)',
-          border: '1px solid var(--border-subcard, var(--border-color))',
+          border: 'none',
+          boxShadow: 'none',
+          outline: 'none',
+          backdropFilter: 'none',
+          WebkitBackdropFilter: 'none',
         }}
       >
         <span>Bỏ qua</span>
@@ -443,6 +459,144 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
   const letterScrollViewportRef = useRef<HTMLDivElement>(null);
   const profileCardRef = useRef<HTMLDivElement>(null);
 
+  // Card Video Thư Ngỏ 2 lớp (Video 1: Chế độ chờ tự động phát, lặp · Video 2: Thuyết minh Thư Ngỏ có tiếng)
+  const letterVideo1Ref = useRef<HTMLVideoElement | null>(null);
+  const letterVideo2Ref = useRef<HTMLVideoElement | null>(null);
+  const [letterVid1PlaySrc, setLetterVid1PlaySrc] = useState<string>(LETTER_SLIDE_1_PLAYABLE_URL);
+  const [letterVid2PlaySrc, setLetterVid2PlaySrc] = useState<string>(LETTER_SLIDE_2_PLAYABLE_URL);
+  const [isLetterVideo2Active, setIsLetterVideo2Active] = useState<boolean>(false);
+  const [isLetterVid1Muted, setIsLetterVid1Muted] = useState<boolean>(true);
+  const [isLetterVid2Muted, setIsLetterVid2Muted] = useState<boolean>(false);
+  const isLetterVideo2ActiveRef = useRef<boolean>(false);
+  isLetterVideo2ActiveRef.current = isLetterVideo2Active;
+  const isLetterVid1MutedRef = useRef<boolean>(true);
+  isLetterVid1MutedRef.current = isLetterVid1Muted;
+  const isLetterVid2MutedRef = useRef<boolean>(false);
+  isLetterVid2MutedRef.current = isLetterVid2Muted;
+
+  const attachLetterVideo1Ref = useCallback((el: HTMLVideoElement | null) => {
+    letterVideo1Ref.current = el;
+    if (!el || isLetterVideo2ActiveRef.current) return;
+    enforceBgVideoAttributes(el, { muted: isLetterVid1MutedRef.current, autoplay: true, loop: true });
+    ensureBgVideoPlaying(el, { muted: isLetterVid1MutedRef.current, autoplay: true, loop: true });
+  }, []);
+
+  const toggleLetterVid1Mute = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    SoundEngine.playTap();
+    setIsLetterVid1Muted((prev) => {
+      const nextMuted = !prev;
+      isLetterVid1MutedRef.current = nextMuted;
+      const v1 = letterVideo1Ref.current;
+      if (v1) {
+        v1.muted = nextMuted;
+        if (!nextMuted && v1.paused) {
+          v1.play().catch(() => {});
+        }
+      }
+      return nextMuted;
+    });
+  }, []);
+
+  const toggleLetterVid2Mute = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    SoundEngine.playTap();
+    setIsLetterVid2Muted((prev) => {
+      const nextMuted = !prev;
+      isLetterVid2MutedRef.current = nextMuted;
+      const v2 = letterVideo2Ref.current;
+      if (v2) {
+        v2.muted = nextMuted;
+        if (!nextMuted && v2.paused) {
+          v2.play().catch(() => {});
+        }
+      }
+      return nextMuted;
+    });
+  }, []);
+
+  const switchToLetterVideo2 = useCallback(() => {
+    SoundEngine.playTap();
+    const v1 = letterVideo1Ref.current;
+    const v2 = letterVideo2Ref.current;
+    if (v1 && !v1.paused) {
+      v1.pause();
+    }
+    isLetterVideo2ActiveRef.current = true;
+    setIsLetterVideo2Active(true);
+    if (v2) {
+      try {
+        v2.currentTime = 0;
+      } catch {
+        // Ignore seek errors before metadata
+      }
+      v2.muted = isLetterVid2MutedRef.current;
+      v2.play().catch(() => {
+        v2.muted = true;
+        isLetterVid2MutedRef.current = true;
+        setIsLetterVid2Muted(true);
+        v2.play().catch(() => {});
+      });
+    }
+  }, []);
+
+  const stopAndReturnToLetterVideo1 = useCallback(() => {
+    SoundEngine.playTap();
+    const v1 = letterVideo1Ref.current;
+    const v2 = letterVideo2Ref.current;
+    if (v2 && !v2.paused) {
+      v2.pause();
+    }
+    isLetterVideo2ActiveRef.current = false;
+    setIsLetterVideo2Active(false);
+    if (v1) {
+      v1.muted = isLetterVid1MutedRef.current;
+      ensureBgVideoPlaying(v1, {
+        muted: isLetterVid1MutedRef.current,
+        autoplay: true,
+        loop: true,
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const resumeActiveLetterVideo = () => {
+      if (document.hidden) return;
+      if (isLetterVideo2ActiveRef.current) {
+        const v2 = letterVideo2Ref.current;
+        if (v2 && v2.paused) {
+          v2.muted = isLetterVid2MutedRef.current;
+          v2.play().catch(() => {});
+        }
+        return;
+      }
+      const v1 = letterVideo1Ref.current;
+      if (v1 && v1.paused) {
+        ensureBgVideoPlaying(v1, {
+          muted: isLetterVid1MutedRef.current,
+          autoplay: true,
+          loop: true,
+        });
+      }
+    };
+    if (introState === 'revealed') {
+      resumeActiveLetterVideo();
+    }
+    document.addEventListener('visibilitychange', resumeActiveLetterVideo);
+    window.addEventListener('focus', resumeActiveLetterVideo);
+    window.addEventListener('pageshow', resumeActiveLetterVideo);
+    window.addEventListener('pointerdown', resumeActiveLetterVideo, { passive: true, once: true });
+    window.addEventListener('touchstart', resumeActiveLetterVideo, { passive: true, once: true });
+    return () => {
+      document.removeEventListener('visibilitychange', resumeActiveLetterVideo);
+      window.removeEventListener('focus', resumeActiveLetterVideo);
+      window.removeEventListener('pageshow', resumeActiveLetterVideo);
+      window.removeEventListener('pointerdown', resumeActiveLetterVideo);
+      window.removeEventListener('touchstart', resumeActiveLetterVideo);
+    };
+  }, [introState]);
+
   useEffect(() => {
     const syncVideoHeightToHero = () => {
       const heroEl = profileCardRef.current;
@@ -453,7 +607,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
       }
       const measured = Math.round(heroEl.getBoundingClientRect().height);
       if (measured > 100) {
-        const clamped = Math.max(185, Math.min(280, measured));
+        const clamped = Math.max(255, Math.min(340, measured));
         setHeroCardHeight((prev) => (prev === clamped ? prev : clamped));
       }
     };
@@ -827,12 +981,17 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           display: inline-block;
         }
 
-        /* Welcome Envelope Intro Scoped Inside #letter-main-card — Hiển thị trực tiếp nền Card chính của giao diện đang chọn */
+        /* Welcome Envelope Intro: Chỉ hiển thị bao thư & lá thư; toàn bộ khung/nền/viền khác trong suốt không viền */
         .nht-welcome-overlay {
           position: absolute;
           inset: 0;
           z-index: 40;
           background: transparent !important;
+          background-color: transparent !important;
+          background-image: none !important;
+          border: none !important;
+          outline: none !important;
+          box-shadow: none !important;
           backdrop-filter: none !important;
           -webkit-backdrop-filter: none !important;
           color: var(--text-primary);
@@ -841,11 +1000,11 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           align-items: center;
           justify-content: center;
           padding: 1rem;
-          border-radius: inherit;
+          border-radius: 0 !important;
           transition:
             opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
             visibility 0.75s ease;
-          overflow: hidden;
+          overflow: visible;
         }
 
         .nht-welcome-overlay.is-closing {
@@ -1111,182 +1270,172 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
         }
 
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-timeline-item {
-          background: #ffffff !important;
-          border: 1px solid rgba(226, 232, 240, 0.90) !important;
-          color: #334155 !important;
-          box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03) !important;
+          background: #FFFFFF !important;
+          border: 1px solid #E4E2DA !important;
+          color: #44403C !important;
+          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
         }
 
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-timeline-icon-box {
-          background: #f8fafc !important;
-          border: 1px solid rgba(203, 213, 225, 0.90) !important;
-          box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05) !important;
+          background: #F8F7F3 !important;
+          border: 1px solid #E2E0D8 !important;
+          box-shadow: none !important;
         }
 
-        /* Hero Profile Capability Card — Light Lavender-Indigo Pastel */
+        /* Hero Profile Capability Card — Flat White Paper */
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card {
-          background: linear-gradient(145deg, #ffffff 0%, #f5f3ff 52%, #e0e7ff 100%) !important;
-          border: 1px solid rgba(99, 102, 241, 0.26) !important;
-          color: #0f172a !important;
-          box-shadow:
-            0 4px 16px -4px rgba(79, 70, 229, 0.10),
-            inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+          background: #FFFFFF !important;
+          border: 1px solid #E2E0D8 !important;
+          color: #1C1917 !important;
+          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05) !important;
         }
 
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card .nht-gradient-text {
-          background: linear-gradient(90deg, #4338ca 0%, #7c3aed 55%, #db2777 100%) !important;
+          background: linear-gradient(90deg, #1C1917 0%, #4338CA 100%) !important;
           -webkit-background-clip: text !important;
           background-clip: text !important;
           color: transparent !important;
         }
 
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card [class*="border-white/"] {
-          border-color: rgba(99, 102, 241, 0.20) !important;
+          border-color: #E5E2DA !important;
         }
 
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card [class*="bg-white/15"] {
-          background: rgba(255, 255, 255, 0.88) !important;
-          border-color: rgba(99, 102, 241, 0.22) !important;
+          background: #F8F7F3 !important;
+          border-color: #E2E0D8 !important;
         }
 
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card :is(.text-white, strong) {
-          color: #0f172a !important;
+          color: #1C1917 !important;
         }
 
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card .text-purple-100 {
-          color: #334155 !important;
+          color: #44403C !important;
         }
 
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card :is(.text-yellow-300, .text-amber-300) {
-          color: #4338ca !important;
+          color: #4338CA !important;
         }
 
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card .text-pink-200 {
-          color: #be185d !important;
+          color: #6B665F !important;
         }
 
-        /* Philosophy Highlight Card — Light Sky-Blue Pastel */
+        /* Philosophy Highlight Card — Flat White Paper */
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="philosophy"] {
-          background: linear-gradient(145deg, #ffffff 0%, #eff6ff 54%, #dbeafe 100%) !important;
-          border: 1px solid rgba(59, 130, 246, 0.24) !important;
-          color: #1e293b !important;
-          box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+          background: #FDFCFA !important;
+          border: 1px solid #E2E0D8 !important;
+          color: #1C1917 !important;
+          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="philosophy"] p {
-          color: #334155 !important;
+          color: #44403C !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="philosophy"] strong {
-          color: #1e3a8a !important;
+          color: #1C1917 !important;
         }
 
-        /* 3 Core Principles Card & 3 Luminous Pastel Pillars */
+        /* 3 Core Principles Card & 3 Flat Paper Pillars */
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="pillars"] {
-          background: #ffffff !important;
-          border: 1px solid rgba(203, 213, 225, 0.85) !important;
-          color: #0f172a !important;
-          box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.06) !important;
+          background: #FFFFFF !important;
+          border: 1px solid #E2E0D8 !important;
+          color: #1C1917 !important;
+          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
         }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="1"] {
-          background: linear-gradient(145deg, #ffffff 0%, #eff6ff 55%, #dbeafe 100%) !important;
-          border: 1px solid rgba(59, 130, 246, 0.26) !important;
-          box-shadow: 0 3px 10px -3px rgba(37, 99, 235, 0.10) !important;
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="1"],
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="2"],
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="3"] {
+          background: #F8F7F3 !important;
+          border: 1px solid #E6E4DC !important;
+          box-shadow: none !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="1"] span:first-of-type {
-          color: #1e3a8a !important;
+          color: #1C1917 !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="1"] span:last-of-type {
-          color: #3b82f6 !important;
+          color: #44403C !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="1"] svg {
-          color: rgba(37, 99, 235, 0.10) !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="2"] {
-          background: linear-gradient(145deg, #ffffff 0%, #fffbeb 55%, #fef3c7 100%) !important;
-          border: 1px solid rgba(245, 158, 11, 0.30) !important;
-          box-shadow: 0 3px 10px -3px rgba(217, 119, 6, 0.10) !important;
+          color: rgba(28, 25, 23, 0.08) !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="2"] span:first-of-type {
-          color: #92400e !important;
+          color: #1C1917 !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="2"] span:last-of-type {
-          color: #b45309 !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="3"] {
-          background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 55%, #d1fae5 100%) !important;
-          border: 1px solid rgba(16, 185, 129, 0.28) !important;
-          box-shadow: 0 3px 10px -3px rgba(5, 150, 105, 0.10) !important;
+          color: #44403C !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="3"] span:first-of-type {
-          color: #065f46 !important;
+          color: #1C1917 !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="3"] span:last-of-type {
-          color: #047857 !important;
+          color: #44403C !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="3"] svg {
-          color: rgba(5, 150, 105, 0.10) !important;
+          color: rgba(28, 25, 23, 0.08) !important;
         }
 
-        /* Tech Focus Card — Light Emerald-Mint Pastel */
+        /* Tech Focus Card — Flat White Paper */
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="tech"] {
-          background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 54%, #ccfbf1 100%) !important;
-          border: 1px solid rgba(16, 185, 129, 0.26) !important;
-          color: #0f172a !important;
-          box-shadow: 0 4px 14px -4px rgba(13, 148, 136, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+          background: #FDFCFA !important;
+          border: 1px solid #E2E0D8 !important;
+          color: #1C1917 !important;
+          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="tech"] svg {
-          color: #0d9488 !important;
+          color: #0D9488 !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="tech"] p {
-          color: #334155 !important;
+          color: #44403C !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="tech"] strong {
-          color: #065f46 !important;
+          color: #1C1917 !important;
         }
 
-        /* People & Training Card — Clean Bright White */
+        /* People & Training Card — Flat White Paper */
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="people"] {
-          background: linear-gradient(145deg, #ffffff 0%, #f8fafc 60%, #eef2ff 100%) !important;
-          border: 1px solid rgba(199, 210, 254, 0.90) !important;
-          color: #0f172a !important;
-          box-shadow: 0 3px 10px -3px rgba(15, 23, 42, 0.05) !important;
+          background: #FFFFFF !important;
+          border: 1px solid #E2E0D8 !important;
+          color: #1C1917 !important;
+          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
         }
 
-        /* Quote Card — Light Rose-Blush Pastel */
+        /* Quote Card — Flat Cotton Paper */
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="quote"] {
-          background: linear-gradient(145deg, #ffffff 0%, #fff1f2 52%, #fce7f3 100%) !important;
-          border: 1px solid rgba(244, 63, 94, 0.24) !important;
-          color: #0f172a !important;
-          box-shadow: 0 4px 14px -4px rgba(225, 29, 72, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+          background: #FDFCFA !important;
+          border: 1px solid #E2E0D8 !important;
+          color: #1C1917 !important;
+          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="quote"] .bg-white\/15 {
-          background: rgba(244, 63, 94, 0.10) !important;
-          border-color: rgba(244, 63, 94, 0.24) !important;
+          background: #F6F5F0 !important;
+          border-color: #E2E0D8 !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="quote"] :is(.text-yellow-300, .text-yellow-200) {
-          color: #be123c !important;
-          fill: #e11d48 !important;
+          color: #1C1917 !important;
+          fill: #1C1917 !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="quote"] .text-white {
-          color: #0f172a !important;
+          color: #1C1917 !important;
         }
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="quote"] .text-white\/10 {
-          color: rgba(244, 63, 94, 0.09) !important;
+          color: rgba(28, 25, 23, 0.07) !important;
         }
 
-        /* Partnership Callout Card — Warm Amber-Cream Pastel */
+        /* Partnership Callout Card — Flat White Paper */
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="partnership"] {
-          background: linear-gradient(145deg, #ffffff 0%, #fffbeb 54%, #fef3c7 100%) !important;
-          border: 1px solid rgba(245, 158, 11, 0.28) !important;
-          color: #0f172a !important;
-          box-shadow: 0 4px 14px -4px rgba(217, 119, 6, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+          background: #FDFCFA !important;
+          border: 1px solid #E2E0D8 !important;
+          color: #1C1917 !important;
+          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
         }
 
-        /* Closing Sign-Off Card — Pure Crisp White */
+        /* Closing Sign-Off Card — Pure Flat White Paper */
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="signoff"] {
-          background: #ffffff !important;
-          border: 1px solid rgba(203, 213, 225, 0.88) !important;
-          color: #0f172a !important;
-          box-shadow: 0 3px 10px -3px rgba(15, 23, 42, 0.05) !important;
+          background: #FFFFFF !important;
+          border: 1px solid #E2E0D8 !important;
+          color: #1C1917 !important;
+          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
         }
 
         /* ===================================================================== */
@@ -1363,6 +1512,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
         data-element-page="letter"
         data-element-parent="global-content-viewport"
         data-no-wheel-horizontal="true"
+        data-letter-intro-active={introState === 'active' ? 'true' : 'false'}
         className="main-card relative w-full max-w-full min-w-0 h-full mx-0 flex-1 flex flex-col items-center justify-start p-0 font-play text-left text-[var(--text-primary)] rounded-none overflow-visible z-10 select-none box-border bg-transparent"
       >
         <div
@@ -1388,6 +1538,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
             data-card-interaction="static"
             data-element-page="letter"
             data-element-parent="letter-cards-track"
+            data-letter-intro-active={introState === 'active' ? 'true' : 'false'}
             style={{
               padding: 'var(--main-card-padding, 15px)',
               borderRadius:
@@ -1410,7 +1561,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
               data-element-parent="letter-main-card"
               data-no-wheel-horizontal="true"
               className={`main-card-scroll-viewport block w-full max-w-full min-w-0 h-full flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y glass-scrollbar box-border rounded-[var(--radius-card,14px)] transition-opacity duration-500 ${
-                introState === 'active' ? 'opacity-0 pointer-events-none' : 'opacity-100'
+                introState === 'active' ? 'opacity-0 invisible pointer-events-none' : 'opacity-100 visible'
               }`}
             >
               {/* LÁ THƯ CHÍNH (NỘI DUNG THEO CODE ĐÍNH KÈM + CARD VIDEO ĐƯA VÀO TRONG THƯ) */}
@@ -1753,53 +1904,267 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                       id="rightCol"
                       className="lg:col-span-6 flex flex-col justify-start items-stretch h-fit min-h-0 self-start gap-3"
                     >
-                      {/* 0. CARD VIDEO THƯ NGỎ ĐƯỢC ĐƯA TRỰC TIẾP VÀO TRONG THƯ */}
-                      <BentoCard
-                        as="article"
+                      {/* 0. CARD VIDEO THƯ NGỎ ĐỒNG BỘ VỚI CARD VIDEO GIỚI THIỆU */}
+                      <div
                         id="bento-letter-video"
-                        variant="info"
-                        fxMode="minimal"
-                        disableTilt={true}
-                        hasRipple={false}
-                        isDarkText={false}
+                        data-section-card="true"
+                        data-media-card="video"
+                        data-card-level="2"
+                        data-card-type="media"
+                        data-card-surface="glass"
+                        data-card-elevation="elevated"
                         data-element-name="Video card Thư ngỏ"
                         data-element-type="card"
-                        data-media-card="video"
-                        data-section-card="true"
                         data-element-page="letter"
                         data-element-parent="letter-main-card"
-                        style={{
-                          padding: '0px',
-                          borderRadius: 'var(--radius-subcard, 16px)',
-                          ...(heroCardHeight
+                        style={
+                          heroCardHeight
                             ? {
                                 height: `${heroCardHeight}px`,
                                 minHeight: `${heroCardHeight}px`,
                                 maxHeight: `${heroCardHeight}px`,
-                                aspectRatio: 'auto',
                                 flex: '0 0 auto',
                               }
-                            : {}),
-                        }}
-                        className={`nht-bento-item relative w-full ${
-                          heroCardHeight
-                            ? ''
-                            : 'aspect-video min-h-[195px] sm:min-h-[220px]'
-                        } rounded-[var(--radius-subcard,16px)] overflow-hidden shadow-md border border-slate-200/80 dark:border-slate-700/70 !bg-slate-900`}
+                            : undefined
+                        }
+                        className={cn(
+                          'bento-card glass-card relative flex flex-col w-full rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 min-w-0 overflow-hidden',
+                          !heroCardHeight && 'aspect-video min-h-[260px] sm:min-h-[300px]'
+                        )}
                       >
-                        <DualLayerVideoPlayer
-                          video1Id={LETTER_VIDEO_1_ID}
-                          video1Src={LETTER_SLIDE_1_VIDEO_URL}
-                          video2Id={LETTER_VIDEO_2_ID}
-                          video2Src={LETTER_SLIDE_2_VIDEO_URL}
-                          autoPlayVideo1={true}
-                          muteVideo1={true}
-                          loopVideo1={true}
-                          hideSpeaker={true}
-                          resumeSignal={introState === 'revealed'}
-                          className="absolute inset-0 z-0 pointer-events-auto"
-                        />
-                      </BentoCard>
+                        <div className="relative flex-1 w-full h-full rounded-[var(--radius-card,14px)] overflow-hidden bg-slate-950">
+                          {/* VIDEO 1 (Mặc định: Autoplay, Muted, Loop) */}
+                          <video
+                            id="letter-vid-1"
+                            ref={attachLetterVideo1Ref}
+                            src={letterVid1PlaySrc}
+                            autoPlay
+                            muted={isLetterVid1Muted}
+                            loop
+                            playsInline
+                            preload="auto"
+                            controls={false}
+                            disablePictureInPicture
+                            controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                            aria-hidden="true"
+                            tabIndex={-1}
+                            onLoadedMetadata={(e) => {
+                              if (isLetterVideo2ActiveRef.current) return;
+                              ensureBgVideoPlaying(e.currentTarget, {
+                                muted: isLetterVid1MutedRef.current,
+                                autoplay: true,
+                                loop: true,
+                              });
+                            }}
+                            onLoadedData={(e) => {
+                              if (isLetterVideo2ActiveRef.current) return;
+                              ensureBgVideoPlaying(e.currentTarget, {
+                                muted: isLetterVid1MutedRef.current,
+                                autoplay: true,
+                                loop: true,
+                              });
+                            }}
+                            onCanPlay={(e) => {
+                              if (isLetterVideo2ActiveRef.current) return;
+                              ensureBgVideoPlaying(e.currentTarget, {
+                                muted: isLetterVid1MutedRef.current,
+                                autoplay: true,
+                                loop: true,
+                              });
+                            }}
+                            onPlaying={(e) => {
+                              enforceBgVideoAttributes(e.currentTarget, {
+                                muted: isLetterVid1MutedRef.current,
+                                autoplay: true,
+                                loop: true,
+                              });
+                            }}
+                            onPause={(e) => {
+                              if (isLetterVideo2ActiveRef.current) return;
+                              if (typeof document !== 'undefined' && document.hidden) return;
+                              if (e.currentTarget.seeking) return;
+                              ensureBgVideoPlaying(e.currentTarget, {
+                                muted: isLetterVid1MutedRef.current,
+                                autoplay: true,
+                                loop: true,
+                              });
+                            }}
+                            onEnded={(e) => {
+                              if (isLetterVideo2ActiveRef.current) return;
+                              restartBgVideoLoop(e.currentTarget, {
+                                muted: isLetterVid1MutedRef.current,
+                                autoplay: true,
+                                loop: true,
+                              });
+                            }}
+                            onError={(e) => {
+                              tryRecoverMp4VideoError(e.currentTarget, LETTER_SLIDE_1_VIDEO_URL, {
+                                muted: isLetterVid1MutedRef.current,
+                                autoplay: true,
+                                loop: true,
+                                onFallbackSrc: (nextSrc) => setLetterVid1PlaySrc(nextSrc),
+                              });
+                            }}
+                            className={cn(
+                              'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
+                              isLetterVideo2Active ? 'opacity-0 pointer-events-none z-[1]' : 'opacity-100 z-[2]'
+                            )}
+                          />
+
+                          {/* VIDEO 2 (Phát nền lặp vô tận khi bấm Nghe thư ngỏ) */}
+                          <video
+                            id="letter-vid-2"
+                            ref={letterVideo2Ref}
+                            src={letterVid2PlaySrc}
+                            autoPlay={isLetterVideo2Active}
+                            loop
+                            muted={isLetterVid2Muted}
+                            playsInline
+                            preload="metadata"
+                            controls={false}
+                            disablePictureInPicture
+                            controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                            aria-hidden="true"
+                            tabIndex={-1}
+                            onEnded={(e) => {
+                              if (!isLetterVideo2ActiveRef.current) return;
+                              restartBgVideoLoop(e.currentTarget, {
+                                muted: isLetterVid2MutedRef.current,
+                                autoplay: true,
+                                loop: true,
+                              });
+                            }}
+                            onError={(e) => {
+                              tryRecoverMp4VideoError(e.currentTarget, LETTER_SLIDE_2_VIDEO_URL, {
+                                muted: isLetterVid2MutedRef.current,
+                                autoplay: isLetterVideo2ActiveRef.current,
+                                loop: true,
+                                onFallbackSrc: (nextSrc) => setLetterVid2PlaySrc(nextSrc),
+                              });
+                            }}
+                            className={cn(
+                              'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
+                              isLetterVideo2Active ? 'opacity-100 z-[3]' : 'opacity-0 pointer-events-none z-[1]'
+                            )}
+                          />
+
+                          {/* Lớp phủ nhẹ ở đáy để nổi bật nút */}
+                          <div
+                            aria-hidden="true"
+                            className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none z-[5]"
+                          />
+
+                          {/* Nhãn trạng thái góc trên trái */}
+                          <div className="absolute top-3 left-3 sm:top-4 sm:left-4 flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white text-xs font-medium z-20 pointer-events-none">
+                            <span
+                              id="letter-status-dot"
+                              className={cn(
+                                'w-2 h-2 rounded-full animate-pulse',
+                                isLetterVideo2Active ? 'bg-amber-400' : 'bg-cyan-400'
+                              )}
+                            />
+                            <span id="letter-status-label">
+                              {isLetterVideo2Active
+                                ? isLetterVid2Muted
+                                  ? 'Video 2 • Đang tắt âm'
+                                  : 'Video 2 • Đang đọc thư'
+                                : isLetterVid1Muted
+                                  ? 'Video 1 • Chế độ chờ'
+                                  : 'Video 1 • Đang bật âm'}
+                            </span>
+                          </div>
+
+                          {/* TIÊU ĐỀ & MÔ TẢ TRONG CARD */}
+                          <div className="absolute bottom-16 sm:bottom-20 inset-x-0 px-5 text-center pointer-events-none z-10">
+                            <span className="inline-block px-2.5 py-0.5 mb-1 sm:mb-1.5 rounded-md bg-white/10 backdrop-blur-md border border-white/15 typo-badge font-semibold uppercase tracking-wider text-cyan-300">
+                              Thư Ngỏ • Interactive Letter
+                            </span>
+                            <h3 className="text-lg sm:text-2xl font-extrabold text-white tracking-tight drop-shadow-md m-0">
+                              Thư Ngỏ Nguyễn Hùng Thái
+                            </h3>
+                            <p className="text-xs sm:text-sm text-slate-200/90 mt-0.5 sm:mt-1 max-w-lg mx-auto drop-shadow m-0">
+                              Hành trình 22+ năm xây dựng hệ thống CS &amp; CX bền vững
+                            </p>
+                          </div>
+
+                          {/* CỤM NÚT ĐIỀU KHIỂN TRUNG TÂM Ở ĐÁY VIDEO */}
+                          <div className="absolute bottom-3.5 sm:bottom-5 inset-x-0 flex justify-center px-4 z-20">
+                            {!isLetterVideo2Active ? (
+                              <div
+                                id="letter-btn-group-video-1"
+                                className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(99,102,241,0.45)] hover:shadow-[0_0_38px_rgba(56,189,248,0.85)] hover:scale-105 transition-all duration-300"
+                              >
+                                <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#38bdf8,#818cf8,#e879f9,#22d3ee,#38bdf8)]" />
+                                <div className="relative flex items-center bg-slate-950/90 backdrop-blur-xl rounded-full p-1 text-white">
+                                  <button
+                                    type="button"
+                                    onClick={toggleLetterVid1Mute}
+                                    title={isLetterVid1Muted ? 'Bật âm thanh Video 1' : 'Tắt âm thanh Video 1'}
+                                    aria-label={isLetterVid1Muted ? 'Bật âm thanh Video 1' : 'Tắt âm thanh Video 1'}
+                                    className="w-9 h-9 rounded-full bg-white/10 hover:bg-indigo-500/40 flex items-center justify-center text-cyan-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
+                                  >
+                                    {isLetterVid1Muted ? (
+                                      <VolumeX className="w-4 h-4" />
+                                    ) : (
+                                      <Volume2 className="w-4 h-4" />
+                                    )}
+                                  </button>
+                                  <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
+                                  <button
+                                    type="button"
+                                    onClick={switchToLetterVideo2}
+                                    className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
+                                  >
+                                    <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
+                                      <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                                    </span>
+                                    <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-cyan-100 to-indigo-200 bg-clip-text text-transparent whitespace-nowrap">
+                                      Nghe thư ngỏ
+                                    </span>
+                                    <Sparkles className="w-4 h-4 text-cyan-400 group-hover:rotate-12 transition-transform shrink-0" />
+                                  </button>
+                                </div>
+                              </div>
+                            ) : (
+                              <div
+                                id="letter-btn-group-video-2"
+                                className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(244,63,94,0.5)] hover:shadow-[0_0_38px_rgba(251,146,60,0.9)] hover:scale-105 transition-all duration-300"
+                              >
+                                <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#f43f5e,#f59e0b,#fb7185,#f97316,#f43f5e)]" />
+                                <div className="relative flex items-center bg-rose-950/90 backdrop-blur-xl rounded-full p-1 text-white">
+                                  <button
+                                    type="button"
+                                    onClick={toggleLetterVid2Mute}
+                                    title={isLetterVid2Muted ? 'Bật âm thanh Video 2' : 'Tắt âm thanh Video 2'}
+                                    aria-label={isLetterVid2Muted ? 'Bật âm thanh Video 2' : 'Tắt âm thanh Video 2'}
+                                    className="w-9 h-9 rounded-full bg-white/10 hover:bg-rose-500/40 flex items-center justify-center text-amber-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
+                                  >
+                                    {isLetterVid2Muted ? (
+                                      <VolumeX className="w-4 h-4" />
+                                    ) : (
+                                      <Volume2 className="w-4 h-4" />
+                                    )}
+                                  </button>
+                                  <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
+                                  <button
+                                    type="button"
+                                    onClick={stopAndReturnToLetterVideo1}
+                                    className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
+                                  >
+                                    <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
+                                      <Square className="w-3 h-3 fill-current" />
+                                    </span>
+                                    <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-amber-100 to-rose-200 bg-clip-text text-transparent whitespace-nowrap">
+                                      Dừng nghe
+                                    </span>
+                                    <AudioWaveform className="w-4 h-4 text-amber-400 animate-pulse shrink-0" />
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
 
                       {/* 1. Philosophy Highlight Bento Card (Mẫu Thẻ 52: Triết Lý Tối Giản) */}
                       <BentoCard
@@ -1835,9 +2200,6 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                               Tôi luôn làm việc với ba nguyên tắc cốt lõi:
                             </p>
                           </div>
-                          <span className="typo-badge font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200/80 text-indigo-700 dark:bg-white/10 dark:border-white/10 dark:text-slate-300">
-                            Core Pillars
-                          </span>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center">

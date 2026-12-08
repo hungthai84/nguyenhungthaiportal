@@ -851,6 +851,9 @@ html:is([data-card-style="soft-elevated-ui"], [data-card-style="dark-soft-elevat
 html[data-card-style="soft-elevated-ui"] :is(
   #header-pin-bars-btn,
   #footer-nav-capsule,
+  #el-p0-div-16,
+  #footer-prev-btn,
+  #footer-next-btn,
   #footer-lang-btn,
   #footer-appearance-btn,
   #footer-wallpaper-btn,
@@ -868,9 +871,16 @@ html[data-card-style="soft-elevated-ui"] :is(
   box-shadow: var(--shadow-nav-pill) !important;
 }
 
+html[data-card-style="soft-elevated-ui"] :is(#footer-page-counter, #footer-page-icon) {
+  color: #0F172A !important;
+}
+
 html[data-card-style="dark-soft-elevated-ui"] :is(
   #header-pin-bars-btn,
   #footer-nav-capsule,
+  #el-p0-div-16,
+  #footer-prev-btn,
+  #footer-next-btn,
   #footer-lang-btn,
   #footer-appearance-btn,
   #footer-wallpaper-btn,
@@ -886,6 +896,10 @@ html[data-card-style="dark-soft-elevated-ui"] :is(
   border: 1px solid rgba(148, 163, 184, 0.26) !important;
   color: #F8FAFC !important;
   box-shadow: var(--shadow-nav-pill) !important;
+}
+
+html[data-card-style="dark-soft-elevated-ui"] :is(#footer-page-counter, #footer-page-icon) {
+  color: #F8FAFC !important;
 }
 
 /* Modals, Popups & Dropdown Menus — Elevated Frosted Glass */

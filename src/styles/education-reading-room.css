@@ -17,26 +17,6 @@
   font-family: 'Play', system-ui, sans-serif;
 }
 
-.edu-room-pattern::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background: oklch(35% 0.03 55 / 0.075);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22200%22%3E%3Cg%20transform%3D%22translate%2822%2026%29%20rotate%28-8%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3-10C0-10-.6-8.6-.6-6.4V-2.4C-.6-1.1-1.4-.2-3%200-1.4.2-.6%201.1-.6%202.4V6.4C-.6%208.6%200%2010%203%2010%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2840%2026%29%20rotate%28-8%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-3-10C0-10%20.6-8.6%20.6-6.4V-2.4C.6-1.1%201.4-.2%203%200%201.4.2.6%201.1.6%202.4V6.4C.6%208.6%200%2010-3%2010%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28104%2042%29%20rotate%2810%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-5%22%20r%3D%221.5%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3Cpath%20d%3D%22M.4%203.2C1%204.6.6%206.8-1.4%208.4%22/%3E%3Ccircle%20cx%3D%22.2%22%20cy%3D%223.4%22%20r%3D%221.5%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28168%2022%29%20rotate%286%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-2.5-8-4.5%208M3.5-8%201.5%208M-7-3H7M-8%203H6%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28214%2070%29%20rotate%280%29%20scale%280.8%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0-7V7M-6-3.5%206%203.5M-6%203.5%206-3.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2866%2092%29%20rotate%28-12%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-5-9C-9-4-9%204-5%209M5-9C9-4%209%204%205%209%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28136%20104%29%20rotate%280%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-4.5%22%20r%3D%221.5%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%224.5%22%20r%3D%221.5%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28196%20140%29%20rotate%28-6%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-4-6%204%200-4%206%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2824%20150%29%20rotate%288%29%20scale%280.85%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6-8-6%208%22/%3E%3Ccircle%20cx%3D%22-4.5%22%20cy%3D%22-5.5%22%20r%3D%222.4%22/%3E%3Ccircle%20cx%3D%224.5%22%20cy%3D%225.5%22%20r%3D%222.4%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28104%20168%29%20rotate%284%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-4-9H-7V9H-4M4-9H7V9H4%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28166%20186%29%20rotate%280%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4-9-4%209%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28226%20192%29%20rotate%280%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221.7%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28150%2060%29%20rotate%280%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221.7%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2854%20196%29%20rotate%2814%29%20scale%280.6%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0-7V7M-6-3.5%206%203.5M-6%203.5%206-3.5%22/%3E%3C/g%3E%3C/svg%3E")
-    0 0 / 240px 200px repeat;
-  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22200%22%3E%3Cg%20transform%3D%22translate%2822%2026%29%20rotate%28-8%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3-10C0-10-.6-8.6-.6-6.4V-2.4C-.6-1.1-1.4-.2-3%200-1.4.2-.6%201.1-.6%202.4V6.4C-.6%208.6%200%2010%203%2010%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2840%2026%29%20rotate%28-8%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-3-10C0-10%20.6-8.6%20.6-6.4V-2.4C.6-1.1%201.4-.2%203%200%201.4.2.6%201.1.6%202.4V6.4C.6%208.6%200%2010-3%2010%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28104%2042%29%20rotate%2810%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-5%22%20r%3D%221.5%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3Cpath%20d%3D%22M.4%203.2C1%204.6.6%206.8-1.4%208.4%22/%3E%3Ccircle%20cx%3D%22.2%22%20cy%3D%223.4%22%20r%3D%221.5%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28168%2022%29%20rotate%286%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-2.5-8-4.5%208M3.5-8%201.5%208M-7-3H7M-8%203H6%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28214%2070%29%20rotate%280%29%20scale%280.8%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0-7V7M-6-3.5%206%203.5M-6%203.5%206-3.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2866%2092%29%20rotate%28-12%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-5-9C-9-4-9%204-5%209M5-9C9-4%209%204%205%209%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28136%20104%29%20rotate%280%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-4.5%22%20r%3D%221.5%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%224.5%22%20r%3D%221.5%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28196%20140%29%20rotate%28-6%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-4-6%204%200-4%206%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2824%20150%29%20rotate%288%29%20scale%280.85%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6-8-6%208%22/%3E%3Ccircle%20cx%3D%22-4.5%22%20cy%3D%22-5.5%22%20r%3D%222.4%22/%3E%3Ccircle%20cx%3D%224.5%22%20cy%3D%225.5%22%20r%3D%222.4%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28104%20168%29%20rotate%284%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-4-9H-7V9H-4M4-9H7V9H4%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28166%20186%29%20rotate%280%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4-9-4%209%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28226%20192%29%20rotate%280%29%20scale%281%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221.7%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28150%2060%29%20rotate%280%29%20scale%280.9%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221.7%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2854%20196%29%20rotate%2814%29%20scale%280.6%29%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0-7V7M-6-3.5%206%203.5M-6%203.5%206-3.5%22/%3E%3C/g%3E%3C/svg%3E")
-    0 0 / 240px 200px repeat;
-}
-
-html.dark .edu-room-pattern::before,
-html[data-theme-appearance="dark"] .edu-room-pattern::before,
-html[data-theme-mode="dark"] .edu-room-pattern::before {
-  background: oklch(94% 0.02 80 / 0.07);
-}
-
 .edu-room-header-anim {
   animation: edu-room-header-drop 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
@@ -330,13 +310,14 @@ html[data-theme-mode="dark"] .edu-room-shelf-row::before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.15em;
-  height: 1.15em;
-  margin-top: 0.05em;
-  padding: 0.16em;
-  border-radius: 0.24em;
-  background: oklch(100% 0 0 / 0.2);
-  box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.22);
+  width: 1.05em;
+  height: 1.05em;
+  margin-top: 0.08em;
+  padding: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
   color: #ffffff !important;
 }
 
@@ -484,43 +465,67 @@ html[data-theme-mode="dark"] .edu-room-spine {
   block-size: 25px;
 }
 
-/* Theme-proof warm paper inside InteractivePageFlip & preview modal */
+/* Theme-adaptive preview modal (all 25 themes) while inner flip-book pages stay warm paper */
 .edu-room-preview-dialog {
-  background: linear-gradient(
-    135deg,
-    oklch(93% 0.04 75),
-    oklch(97.5% 0.02 82) 38%,
-    oklch(99.5% 0.005 85) 65%
+  background: var(
+    --tc-modal-bg,
+    linear-gradient(
+      135deg,
+      oklch(93% 0.04 75),
+      oklch(97.5% 0.02 82) 38%,
+      oklch(99.5% 0.005 85) 65%
+    )
   ) !important;
-  color: #1c1917 !important;
+  backdrop-filter: var(--tc-card-backdrop, none) !important;
+  -webkit-backdrop-filter: var(--tc-card-backdrop, none) !important;
+  border: 1px solid var(--tc-modal-border, rgba(0, 0, 0, 0.1)) !important;
+  box-shadow: var(--tc-modal-shadow, 0 40px 80px -30px rgba(30, 41, 59, 0.55)) !important;
+  color: var(--tc-card-text, var(--text-primary, #1c1917)) !important;
 }
 
 .edu-room-preview-dialog :is(h2, h3, strong) {
-  color: var(--text-heading, var(--text-primary, #1c1917)) !important;
-  -webkit-text-fill-color: var(--text-heading, var(--text-primary, #1c1917)) !important;
+  color: var(--text-heading, var(--tc-card-text, var(--text-primary, #1c1917))) !important;
+  -webkit-text-fill-color: var(--text-heading, var(--tc-card-text, var(--text-primary, #1c1917))) !important;
 }
 
 html[data-card-style] #education-reading-room .edu-room-preview-dialog p {
-  color: var(--text-secondary, #44403c);
+  color: var(--text-secondary, var(--tc-card-text, #44403c));
+}
+
+html[data-card-style] #education-reading-room .edu-room-preview-dialog [class*="bg-black/6"] {
+  background: var(--tc-btn-bg, rgba(0, 0, 0, 0.06)) !important;
+  border: 1px solid var(--tc-btn-border, transparent);
+  color: var(--tc-btn-text, var(--text-primary, #1c1917)) !important;
+}
+
+html[data-card-style] #education-reading-room .edu-room-preview-dialog button[class*="bg-white"] {
+  background: var(--tc-btn-bg, #ffffff) !important;
+  border-color: var(--tc-btn-border, rgba(0, 0, 0, 0.12)) !important;
+  box-shadow: var(--tc-btn-shadow, none);
+  color: var(--tc-btn-text, var(--text-primary, #1c1917)) !important;
+}
+
+html[data-card-style] #education-reading-room .edu-room-preview-dialog button[class*="bg-white"]:hover {
+  background: var(--tc-btn-hover-bg, #f8fafc) !important;
+  border-color: var(--tc-btn-hover-border, rgba(0, 0, 0, 0.22)) !important;
+  color: var(--tc-btn-hover-text, var(--text-primary, #1c1917)) !important;
+}
+
+html[data-card-style] #education-reading-room .edu-room-preview-dialog button[class*="bg-stone-900"] {
+  background: var(--tc-cta-bg, var(--bg-button-primary, #1c1917)) !important;
+  border: 1px solid var(--tc-cta-border, transparent) !important;
+  box-shadow: var(--tc-cta-shadow, none) !important;
+  color: var(--tc-cta-text, #ffffff) !important;
+}
+
+html[data-card-style] #education-reading-room .edu-room-preview-dialog button[class*="bg-stone-200"] {
+  background: var(--tc-btn-bg, rgba(0, 0, 0, 0.08)) !important;
+  border: 1px solid var(--tc-btn-border, transparent);
+  color: var(--tc-btn-text, var(--text-secondary, #57534e)) !important;
 }
 
 html.dark #education-reading-room .edu-room-preview-dialog :is(span, button)[class*="text-stone-"] {
   color: var(--text-primary, #f8fafc);
-}
-
-html.dark #education-reading-room .edu-room-preview-dialog [class*="bg-black/6"] {
-  background-color: rgba(255, 255, 255, 0.12);
-}
-
-html.dark #education-reading-room .edu-room-preview-dialog button[class*="bg-white"] {
-  background: var(--surface-tertiary-bg, rgba(255, 255, 255, 0.12));
-  border-color: var(--border-subcard, rgba(255, 255, 255, 0.2));
-  color: var(--text-primary, #f8fafc);
-}
-
-html.dark #education-reading-room .edu-room-preview-dialog button[class*="bg-stone-900"] {
-  background: var(--bg-button-primary, var(--color-primary, #4f46e5));
-  color: var(--text-button-primary, #ffffff);
 }
 
 html.dark #education-reading-room .edu-room-preview-dialog [class*="text-emerald-800"] {
@@ -577,32 +582,27 @@ html.dark #education-reading-room .edu-room-preview-dialog [class*="text-emerald
   row-gap: 8px !important;
 }
 
-/* Filter tab buttons adapted cleanly to both light and dark themes */
+/* Filter tab buttons adapted cleanly across all 25 themes */
 .edu-room-tab {
-  border-color: var(--border-subcard, rgba(15, 23, 42, 0.14));
-  background: color-mix(in srgb, var(--surface-secondary-bg, rgba(255, 255, 255, 0.72)) 85%, transparent);
-  color: var(--text-secondary, #57534e);
+  border-color: var(--tc-btn-border, var(--border-subcard, rgba(15, 23, 42, 0.14)));
+  background: var(--tc-btn-bg, var(--surface-secondary-bg, rgba(255, 255, 255, 0.72)));
+  box-shadow: var(--tc-btn-shadow, none);
+  color: var(--tc-btn-text, var(--text-secondary, #57534e));
 }
 
 .edu-room-tab:hover {
-  background: var(--surface-secondary-bg, #ffffff);
-  color: var(--text-primary, #1c1917);
+  background: var(--tc-btn-hover-bg, var(--surface-secondary-bg, #ffffff));
+  border-color: var(--tc-btn-hover-border, var(--border-subcard, rgba(15, 23, 42, 0.24)));
+  box-shadow: var(--tc-btn-hover-shadow, none);
+  color: var(--tc-btn-hover-text, var(--text-primary, #1c1917));
 }
 
 .edu-room-tab--active {
-  border-color: var(--text-primary, #1c1917) !important;
-  background: var(--text-primary, #1c1917) !important;
-  color: var(--bg-main, #ffffff) !important;
-  -webkit-text-fill-color: var(--bg-main, #ffffff) !important;
-}
-
-html.dark .edu-room-tab--active,
-html[data-theme-appearance="dark"] .edu-room-tab--active,
-html[data-theme-mode="dark"] .edu-room-tab--active {
-  border-color: #f5f5f4 !important;
-  background: #f5f5f4 !important;
-  color: #1c1917 !important;
-  -webkit-text-fill-color: #1c1917 !important;
+  border-color: var(--tc-cta-border, var(--text-primary, #1c1917)) !important;
+  background: var(--tc-cta-bg, var(--text-primary, #1c1917)) !important;
+  box-shadow: var(--tc-cta-shadow, none) !important;
+  color: var(--tc-cta-text, var(--bg-main, #ffffff)) !important;
+  -webkit-text-fill-color: var(--tc-cta-text, var(--bg-main, #ffffff)) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

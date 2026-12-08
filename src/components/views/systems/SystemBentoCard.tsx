@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { createFaIcon } from '@/components/ui/WebIcon';
 
@@ -27,7 +27,9 @@ import { getCardSettleTransition } from '@/components/ui/ExpandCardMotion';
 import {
   enforceBgVideoAttributes,
   ensureBgVideoPlaying,
+  normalizePlayableMp4Src,
   restartBgVideoLoop,
+  tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
 
 export interface SystemBentoStyleConfig {
@@ -242,10 +244,18 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
   const thumbImgRef = useRef<HTMLImageElement>(null);
   const inlineVideoRef = useRef<HTMLVideoElement>(null);
   const fullVideoRef = useRef<HTMLVideoElement>(null);
+  const normalizedSystemVideoUrl = sys.videoUrl ? normalizePlayableMp4Src(sys.videoUrl) : '';
+  const [fullVideoPlaySrc, setFullVideoPlaySrc] = useState<string>(normalizedSystemVideoUrl);
+  const [inlineVideoPlaySrc, setInlineVideoPlaySrc] = useState<string>(normalizedSystemVideoUrl);
   const isThumbHoveredRef = useRef(false);
   const isVideoFullRef = useRef(false);
   isThumbHoveredRef.current = isThumbHovered;
   isVideoFullRef.current = isVideoFull;
+
+  useEffect(() => {
+    setFullVideoPlaySrc(normalizedSystemVideoUrl);
+    setInlineVideoPlaySrc(normalizedSystemVideoUrl);
+  }, [normalizedSystemVideoUrl]);
 
   const displayName = isEn ? sys.nameEn || sys.name : sys.nameVi || sys.name;
   const displayDesc = isEn
@@ -450,7 +460,7 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
                   });
                 }
               }}
-              src={sys.videoUrl}
+              src={fullVideoPlaySrc}
               muted
               loop
               playsInline
@@ -480,6 +490,14 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
               onEnded={(e) => {
                 if (!isVideoFullRef.current) return;
                 restartBgVideoLoop(e.currentTarget, { muted: true, autoplay: true, loop: true });
+              }}
+              onError={(e) => {
+                tryRecoverMp4VideoError(e.currentTarget, sys.videoUrl, {
+                  muted: true,
+                  autoplay: isVideoFullRef.current,
+                  loop: true,
+                  onFallbackSrc: (nextSrc) => setFullVideoPlaySrc(nextSrc),
+                });
               }}
               className="w-full h-full object-cover origin-center pointer-events-none select-none"
             />
@@ -627,7 +645,7 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
                   });
                 }
               }}
-              src={sys.videoUrl}
+              src={inlineVideoPlaySrc}
               muted
               loop
               playsInline
@@ -658,6 +676,14 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
               onEnded={(e) => {
                 if (!isThumbHoveredRef.current) return;
                 restartBgVideoLoop(e.currentTarget, { muted: true, autoplay: true, loop: true });
+              }}
+              onError={(e) => {
+                tryRecoverMp4VideoError(e.currentTarget, sys.videoUrl, {
+                  muted: true,
+                  autoplay: isThumbHoveredRef.current,
+                  loop: true,
+                  onFallbackSrc: (nextSrc) => setInlineVideoPlaySrc(nextSrc),
+                });
               }}
               style={{
                 ...inlineVideoStyle,

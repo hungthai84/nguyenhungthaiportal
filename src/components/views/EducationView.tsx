@@ -349,19 +349,21 @@ export const EducationView: React.FC<EducationViewProps> = () => {
                   <WebIcon name="external-link" className="w-3.5 h-3.5" />
                 </a>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    const img = verifyingCourse.image;
-                    const title = verifyingCourse.title;
-                    setVerifyingCourse(null);
-                    handleOpenLightbox(img, title);
-                  }}
-                  className="theme-modal-close py-2 px-3 rounded-full typo-button font-play transition cursor-pointer flex items-center gap-1"
-                >
-                  <WebIcon name="maximize" className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'View Original' : 'Xem bản gốc'}</span>
-                </button>
+                {verifyingCourse.image && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const img = verifyingCourse.image;
+                      const title = verifyingCourse.title;
+                      setVerifyingCourse(null);
+                      handleOpenLightbox(img, title);
+                    }}
+                    className="theme-modal-close py-2 px-3 rounded-full typo-button font-play transition cursor-pointer flex items-center gap-1"
+                  >
+                    <WebIcon name="maximize" className="w-3.5 h-3.5" />
+                    <span>{isEn ? 'View Original' : 'Xem bản gốc'}</span>
+                  </button>
+                )}
               </div>
             </div>
           </div>

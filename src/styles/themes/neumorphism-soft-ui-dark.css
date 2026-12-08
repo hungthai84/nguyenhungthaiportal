@@ -269,8 +269,12 @@ html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorph
   button.nav-arrow-btn,
   button.banner-control-pill,
   #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
   #footer-nav-capsule,
   #el-p0-div-16,
+  #footer-prev-btn,
+  #footer-next-btn,
   #footer-lang-btn,
   #footer-appearance-btn,
   #footer-wallpaper-btn,
@@ -295,11 +299,18 @@ html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorph
   transition: transform 0.15s ease, box-shadow 0.15s ease !important;
 }
 
+html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(#footer-page-counter, #footer-page-icon) {
+  color: #E6ECF5 !important;
+}
+
 html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorphism-soft-ui-dark"]) :is(
   button.nav-pill:not([aria-current="page"]):not([data-active="true"]),
   button.nav-arrow-btn,
   button.banner-control-pill,
   #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #footer-prev-btn,
+  #footer-next-btn,
   #footer-lang-btn,
   #footer-appearance-btn,
   #footer-wallpaper-btn,
@@ -323,6 +334,9 @@ html:is([data-card-style="dark-neumorphism-soft-ui"], [data-card-style="neumorph
   button.nav-arrow-btn,
   button.banner-control-pill,
   #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #footer-prev-btn,
+  #footer-next-btn,
   #footer-lang-btn,
   #footer-appearance-btn,
   #footer-wallpaper-btn,

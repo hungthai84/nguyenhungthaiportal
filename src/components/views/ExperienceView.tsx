@@ -4,11 +4,10 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { createAnimatedIcon } from '@/components/ui/MotionIcons';
 import { OrigamiUnfoldStage } from './experience/OrigamiUnfoldStage';
-import { ExperienceSliderView } from './experience/ExperienceSliderView';
+import { ExperienceStoryGalleryView } from './experience/ExperienceStoryGalleryView';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
 import { COMPANY_LOGOS } from '@/utils/companyBrandAssets';
 import {
-  getExpandCardLayoutTransition,
   getCardSettleTransition,
   getExpandDetailRevealTransition,
 } from '@/components/ui/ExpandCardMotion';
@@ -22,7 +21,6 @@ import { SoundEngine } from '@/components/ui/SoundEngine';
 import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/context/LanguageContext';
 import { resolveTheme } from '@/config/ui/themeResolver';
-import { DualLayerVideoPlayer } from '@/components/ui/DualLayerVideoPlayer';
 
 const Briefcase = createAnimatedIcon('briefcase');
 const Layers = createAnimatedIcon('layers');
@@ -33,13 +31,19 @@ const MapPin = createAnimatedIcon('map-pin');
 const ArrowUpRight = createAnimatedIcon('arrow-up-right');
 const TrendingUp = createAnimatedIcon('trending-up');
 const CheckCircle2 = createAnimatedIcon('check-circle');
-const ChevronUp = createAnimatedIcon('chevron-up');
-const X = createAnimatedIcon('x');
 const Award = createAnimatedIcon('award');
 const Clock = createAnimatedIcon('clock');
 const Compass = createAnimatedIcon('compass');
 const Folder = createAnimatedIcon('folder');
 const Shield = createAnimatedIcon('shield');
+const Play = createAnimatedIcon('play');
+const Square = createAnimatedIcon('square');
+const Volume2 = createAnimatedIcon('volume-2');
+const VolumeX = createAnimatedIcon('volume-x');
+const Sparkles = createAnimatedIcon('sparkles');
+const AudioWaveform = createAnimatedIcon('activity');
+const ChevronLeft = createAnimatedIcon('chevron-left');
+const ChevronRight = createAnimatedIcon('chevron-right');
 
 interface MilestoneCustomContent {
   bannerTitle: string;
@@ -208,9 +212,13 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
   const [internalActiveKey, setInternalActiveKey] = useState<string>(activeKeyProp || '2002');
   const [internalShowJobCard, setInternalShowJobCard] = useState<boolean>(Boolean(showJobCardProp));
   const [taskFilterQuery, setTaskFilterQuery] = useState<string>('');
+  const [isStorySpatialExpanded, setIsStorySpatialExpanded] = useState<boolean>(false);
+
+  const isEn = language === 'en';
 
   const activeKey = activeKeyProp !== undefined ? activeKeyProp : internalActiveKey;
   const showJobCard = showJobCardProp !== undefined ? showJobCardProp : internalShowJobCard;
+  const isStoryOverviewMode = !showJobCard;
 
   const setActiveKey = (next: string) => {
     setInternalActiveKey(next);
@@ -232,6 +240,95 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
 
   const [carouselSlideIdx, setCarouselSlideIdx] = useState<number>(0);
   const [isPhotoLightboxOpen, setIsPhotoLightboxOpen] = useState<boolean>(false);
+
+  // Dual-video interactive state for 2026 ("Sẵn sàng Cho thử thách mới") intro-style video card
+  const [isExpVideo2Active, setIsExpVideo2Active] = useState<boolean>(false);
+  const [isExpVid1Muted, setIsExpVid1Muted] = useState<boolean>(true);
+  const [isExpVid2Muted, setIsExpVid2Muted] = useState<boolean>(false);
+  const expVideo1Ref = useRef<HTMLVideoElement | null>(null);
+  const expVideo2Ref = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    setIsExpVideo2Active(false);
+    setIsExpVid1Muted(true);
+    setIsExpVid2Muted(false);
+    if (expVideo2Ref.current) {
+      expVideo2Ref.current.pause();
+      try {
+        expVideo2Ref.current.currentTime = 0;
+      } catch {
+        // Ignore seek errors on unmounted/unloaded media
+      }
+    }
+  }, [activeKey, showJobCard]);
+
+  const switchToExpVideo2 = () => {
+    SoundEngine.playTap();
+    setIsExpVideo2Active(true);
+    setIsExpVid2Muted(false);
+    if (expVideo1Ref.current && !expVideo1Ref.current.paused) {
+      expVideo1Ref.current.pause();
+    }
+    const v2 = expVideo2Ref.current;
+    if (v2) {
+      v2.muted = false;
+      try {
+        v2.currentTime = 0;
+      } catch {
+        // Ignore seek errors
+      }
+      v2.play().catch(() => {
+        v2.muted = true;
+        setIsExpVid2Muted(true);
+        v2.play().catch(() => {});
+      });
+    }
+  };
+
+  const stopAndReturnToExpVideo1 = () => {
+    SoundEngine.playTap();
+    setIsExpVideo2Active(false);
+    const v2 = expVideo2Ref.current;
+    if (v2) {
+      v2.pause();
+      try {
+        v2.currentTime = 0;
+      } catch {
+        // Ignore seek errors
+      }
+    }
+    const v1 = expVideo1Ref.current;
+    if (v1) {
+      v1.muted = isExpVid1Muted;
+      v1.play().catch(() => {});
+    }
+  };
+
+  const toggleExpVid1Mute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    SoundEngine.playTap();
+    const nextMuted = !isExpVid1Muted;
+    setIsExpVid1Muted(nextMuted);
+    if (expVideo1Ref.current) {
+      expVideo1Ref.current.muted = nextMuted;
+      if (expVideo1Ref.current.paused) {
+        expVideo1Ref.current.play().catch(() => {});
+      }
+    }
+  };
+
+  const toggleExpVid2Mute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    SoundEngine.playTap();
+    const nextMuted = !isExpVid2Muted;
+    setIsExpVid2Muted(nextMuted);
+    if (expVideo2Ref.current) {
+      expVideo2Ref.current.muted = nextMuted;
+      if (expVideo2Ref.current.paused) {
+        expVideo2Ref.current.play().catch(() => {});
+      }
+    }
+  };
 
   const prefersReducedMotionHook = useReducedMotion();
 
@@ -699,35 +796,6 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
     });
   }, [showJobCard, isMobileFoldView, roadmapCards.length]);
 
-  const maxFoldIdx = roadmapCards.length - 1;
-  const currentNavIdx = selectedFoldIdx !== null ? selectedFoldIdx : mobileSlideIdx;
-
-  const selectPartialMilestone = (nextIdx: number) => {
-    if (isFoldLocked) return;
-    const clamped = Math.max(0, Math.min(maxFoldIdx, nextIdx));
-    setSelectedFoldIdx(clamped);
-    setMobileSlideIdx(clamped);
-    setFoldPhase('partial');
-    const card = roadmapCards[clamped];
-    if (card) setActiveKey(card.key);
-  };
-
-  useEffect(() => {
-    if (showJobCard || isFoldLocked) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
-      if (e.key === 'ArrowLeft') {
-        selectPartialMilestone(Math.max(0, currentNavIdx - 1));
-      }
-      if (e.key === 'ArrowRight') {
-        selectPartialMilestone(Math.min(maxFoldIdx, currentNavIdx + 1));
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [showJobCard, isFoldLocked, currentNavIdx, maxFoldIdx]);
-
   const getMilestoneDerivedServices = (
     milestone: (typeof EXPERIENCE_MILESTONES)[string],
     matchedRoadmapCard?: (typeof roadmapCards)[number]
@@ -801,18 +869,19 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
           data-card-elevation="floating"
           data-card-interaction="static"
           data-detail-open={showJobCard ? 'true' : 'false'}
+          data-story-overview={isStoryOverviewMode ? 'true' : 'false'}
           data-element-name="Thẻ chính Trang Hành trình sự nghiệp"
           data-element-type="card"
           data-element-page="experience"
           data-element-parent="experience-cards-track"
           className={cn(
             'page-main-card floating-glass-surface floating-surface--main relative flex flex-col items-stretch justify-start select-none text-[var(--text-primary)] glass-scrollbar font-play text-left box-border rounded-[var(--radius-global,var(--radius-main,14px))] w-full h-full',
-            showJobCard ? 'overflow-y-auto overflow-x-hidden p-[15px] gap-[15px]' : 'overflow-hidden p-0 gap-0'
+            isStoryOverviewMode ? 'overflow-hidden p-0 gap-0' : 'overflow-y-auto overflow-x-hidden p-[15px] gap-[15px]'
           )}
           style={{
-            padding: showJobCard ? '15px' : '0px',
+            padding: isStoryOverviewMode ? '0px' : '15px',
             borderRadius: 'var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px)))',
-            gap: showJobCard ? '15px' : '0px',
+            gap: isStoryOverviewMode ? '0px' : '15px',
           }}
         >
       {/* 3D ORIGAMI MULTI-PANEL STAGE (UNFOLDING / FOLDING BACK SEQUENCE) */}
@@ -844,17 +913,21 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
         );
       })()}
 
-      {/* KHUNG TIMELINE SLIDER CARD — lùi mượt theo cơ chế Expand Card khi mở chi tiết */}
+      {/* KHUNG BANNER + TIMELINE SLIDER CARD — lùi mượt theo cơ chế Expand Card khi mở chi tiết */}
       <div
         aria-hidden={showJobCard}
         className={cn(
-          'w-full h-full min-h-0 transition-all duration-500 opacity-100 scale-100',
-          showJobCard ? 'absolute inset-0 pointer-events-none z-0' : 'relative z-10'
+          'w-full h-full flex-1 min-h-0 flex flex-col transition-all duration-500 opacity-100 scale-100',
+          isStoryOverviewMode ? 'gap-0 rounded-[inherit]' : 'gap-[15px]',
+          showJobCard ? 'absolute inset-[15px] pointer-events-none z-0' : 'relative z-10'
         )}
       >
         <motion.div
           data-expand-motion="true"
-          className="w-full h-full min-h-0"
+          className={cn(
+            'w-full h-full flex-1 min-h-0 flex flex-col',
+            isStoryOverviewMode ? 'gap-0 rounded-[inherit]' : 'gap-[15px]'
+          )}
           animate={
             isBoardDimmed || showJobCard
               ? {
@@ -866,8 +939,9 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
           }
           transition={getCardSettleTransition(isReducedMotionActive())}
         >
-          <div className="relative w-full h-full">
-            <ExperienceSliderView
+          {/* VÙNG HIỂN THỊ HÀNH TRÌNH SỰ NGHIỆP (THẺ STORY 360°) */}
+          <div className="relative w-full flex-1 flex flex-col min-h-0 h-full rounded-[inherit]">
+            <ExperienceStoryGalleryView
               roadmapCards={roadmapCards.map((card) => {
                 const milestone = EXPERIENCE_MILESTONES[card.key];
                 return {
@@ -876,12 +950,23 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                   tenure: milestone?.tenure,
                   roleTitle: milestone?.roleTitle || card.roleSummary,
                   bannerUrl: milestone?.bannerUrl || card.logo,
+                  memoryImg: milestone?.memoryImg,
+                  cardYearLabel: milestone?.cardYearLabel,
+                  tag: milestone?.tag,
+                  location: milestone?.location,
+                  industry: milestone?.industry,
+                  highlightText: milestone?.highlightText,
+                  kpis: milestone?.kpis,
                 };
               })}
               activeKey={activeKey}
+              onActiveKeyChange={setActiveKey}
               onSelectMilestone={(key, idx) => {
                 handleOpenJobCard(key, idx);
               }}
+              isExpandedExternal={isStorySpatialExpanded}
+              onExpandedChange={setIsStorySpatialExpanded}
+              isEn={isEn}
               isDarkSurface={isDarkSurface}
               isWalnutWood={isWalnutWood}
               isDarkLeather={isDarkLeather}
@@ -904,15 +989,9 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
         const reducedMotion = isReducedMotionActive();
         const hostEl = experienceMainCardRef.current;
         const hostW = hostEl?.clientWidth || 960;
-        const hostH = hostEl?.clientHeight || 560;
-        const originCenterX = morphRect ? morphRect.left + morphRect.width / 2 : hostW / 2;
-        const originCenterY = morphRect ? morphRect.top + morphRect.height / 2 : hostH / 2;
-        const originOffsetX = morphRect ? Math.max(-180, Math.min(180, originCenterX - hostW / 2)) : 0;
-        const originOffsetY = morphRect ? Math.max(-90, Math.min(90, originCenterY - hostH / 2)) : 24;
         const originScale = morphRect
           ? Math.max(0.76, Math.min(0.94, morphRect.width / Math.max(1, hostW)))
           : 0.92;
-        const expandSpring = getExpandCardLayoutTransition(reducedMotion);
         const contentKey =
           activeKey === '2014' ||
           activeKey === '2015' ||
@@ -1205,154 +1284,146 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
             ? 'Vận hành 130 nhân sự • 50.000 ticket/ngày • Garena & TMĐT'
             : `Vận hành ${activeMilestone.headcount} nhân sự • ${activeMilestone.roleTitle} • ${activeMilestone.tag}`;
 
+        const currentMilestoneIdx = Math.max(
+          0,
+          roadmapCards.findIndex((c) => c.key === activeKey || (activeKey === '2014' && c.key === '2013'))
+        );
+
+        const handleStepMilestone = (delta: -1 | 1) => {
+          if (roadmapCards.length <= 1) return;
+          SoundEngine.playTap();
+          const nextIdx = (currentMilestoneIdx + delta + roadmapCards.length) % roadmapCards.length;
+          const nextCard = roadmapCards[nextIdx];
+          if (!nextCard) return;
+          setSelectedFoldIdx(nextIdx);
+          setMobileSlideIdx(nextIdx);
+          setActiveKey(nextCard.key);
+        };
+
         return (
-          <React.Fragment key={`experience-job-detail-${activeKey}`}>
-            {/* THANH ĐIỀU HƯỚNG CHI TIẾT TĨNH: Thu gọn + Nút đóng (44x44px touch target trên Mobile) */}
-            <motion.div
-              id="experience-job-detail-toolbar"
-              data-expand-motion="true"
-              initial={
-                reducedMotion
-                  ? false
-                  : { opacity: 0, x: originOffsetX * 0.45, y: originOffsetY * 0.45 + 16, scale: originScale }
-              }
-              animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-              exit={
-                reducedMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, x: originOffsetX * 0.35, y: originOffsetY * 0.35 + 18, scale: Math.max(0.88, originScale) }
-              }
-              transition={expandSpring}
-              className="relative z-20 w-full flex flex-wrap items-center justify-between gap-2 shrink-0"
-            >
-              <button
-                type="button"
-                onClick={handleCloseJobCard}
-                title="Bấm để thu gọn về thẻ công ty / slider"
-                style={{
-                  background: 'var(--bg-nav-pill, var(--surface-interactive-bg))',
-                  color: 'var(--text-primary)',
-                  borderColor: 'var(--border-subcard, var(--border-default))',
-                  boxShadow: 'var(--shadow-nav-pill)',
-                }}
-                className="typo-button min-h-[44px] sm:min-h-0 px-3.5 py-2 sm:px-3 sm:py-1.5 rounded-full flex items-center gap-1.5 text-xs font-semibold font-play cursor-pointer border backdrop-blur-md"
-              >
-                <ChevronUp className="w-3.5 h-3.5 shrink-0" />
-                <span>Thu gọn thẻ</span>
-              </button>
-
-              <div className="flex items-center gap-2 ml-auto">
-                {/* Nút X Close gấp giấy 3D Origami trở lại Timeline */}
-                <button
-                  id="experience-job-detail-close-btn"
-                  type="button"
-                  onClick={handleCloseJobCard}
-                  title="Đóng chi tiết công việc và xếp giấy trở lại (hoặc nhấn phím Esc)"
-                  aria-label="Đóng chi tiết công việc"
-                  style={{
-                    background: isWalnutWood
-                      ? '#2A190F'
-                      : isDarkLeather
-                        ? '#1C1613'
-                        : isBrownLeather
-                          ? '#522E10'
-                          : 'var(--bg-nav-pill, var(--surface-interactive-bg))',
-                    borderColor: isWalnutWood
-                      ? 'rgba(245, 196, 120, 0.6)'
-                      : isDarkLeather || isBrownLeather
-                        ? 'rgba(245, 222, 179, 0.6)'
-                        : 'var(--border-subcard, var(--border-default))',
-                    color: isWalnutWood || isDarkLeather || isBrownLeather ? '#FFF8EE' : 'var(--text-primary)',
-                    boxShadow: 'var(--shadow-nav-pill)',
-                  }}
-                  className="theme-modal-close w-11 h-11 sm:w-9 sm:h-9 rounded-full flex items-center justify-center cursor-pointer border backdrop-blur-md shrink-0"
-                >
-                  <X className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
-                </button>
-              </div>
-            </motion.div>
-
-            {/* BỐ CỤC BENTO CHI TIẾT CÔNG VIỆC THEO MẪU BENTOCARDITEM */}
-            <motion.div
-              id="experience-bento-grid"
-              data-expand-motion="true"
-              data-layout-mode="bento-detail-card"
-              data-card-layout="bento-detail-card"
-              initial={reducedMotion ? false : { opacity: 0, y: 10, scale: originScale }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, transition: { duration: 0.12 } }}
-              transition={getExpandDetailRevealTransition(reducedMotion, false)}
-              className="bento-card exp-bento-detail-shell rounded-xl p-4 relative overflow-hidden md:col-span-3 bg-gradient-to-br from-slate-950 via-indigo-950/90 to-rose-950/90 border border-white/15 flex flex-col justify-between space-y-6 w-full min-w-0 z-20"
-            >
-              {/* HEADER ĐỊNH DANH DOANH NGHIỆP */}
-              <div
-                id="experience-company-name-card"
-                className="exp-bento-header-row relative z-10 flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10 pr-4 sm:pr-24"
-              >
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <img
-                    src={heroDisplayLogo.src}
-                    onError={(e) => {
-                      const target = e.currentTarget;
-                      if (heroDisplayLogo.fallback && target.src !== heroDisplayLogo.fallback) {
-                        target.src = heroDisplayLogo.fallback;
-                      }
-                    }}
-                    alt={heroDisplayLogo.alt || `Logo ${companyFullName}`}
-                    className="w-14 h-14 rounded-2xl object-contain bg-transparent p-0 border-0 ring-0 shadow-none shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <span className="exp-badge-rose typo-badge font-bold uppercase tracking-wider text-rose-200 bg-rose-500/20 border border-rose-400/30 px-2.5 py-0.5 rounded-full">
-                        {activeMilestone.period} ({activeMilestone.tenure.toLowerCase()}) • {shortBrandBadge}
-                      </span>
-                      <span className="exp-badge-amber typo-badge font-bold text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2.5 py-0.5 rounded-full">
-                        {activeMilestone.roleTitle} ({activeMilestone.tenure.toLowerCase()})
-                      </span>
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight break-words m-0">
-                      {companyFullName}
-                    </h3>
-                  </div>
-                </div>
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="exp-pill-tag px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 font-bold text-gray-100">
-                    {activeMilestone.tag}
-                  </span>
-                  {activeMilestone.location && (
-                    <span className="exp-pill-location px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 font-bold text-emerald-300">
-                      {activeMilestone.location}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {/* MASONRY / WATERFALL RESPONSIVE LAYOUT CHO CHI TIẾT CÔNG VIỆC BUNG RỘNG */}
+          <motion.div
+            key={`experience-job-detail-${activeKey}`}
+            id="experience-bento-grid"
+            data-expand-motion="true"
+            data-layout-mode="bento-detail-card"
+            data-card-layout="bento-detail-card"
+            initial={reducedMotion ? false : { opacity: 0, y: 10, scale: originScale }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, transition: { duration: 0.12 } }}
+            transition={getExpandDetailRevealTransition(reducedMotion, false)}
+            className="bento-card exp-bento-detail-shell rounded-xl p-3 sm:p-4 relative overflow-hidden md:col-span-3 bg-gradient-to-br from-slate-950 via-indigo-950/90 to-rose-950/90 border border-white/15 flex flex-col justify-between w-full min-w-0 z-20"
+          >
+              {/* BENTO CARD RESPONSIVE GRID CHO THẺ CHI TIẾT CÔNG VIỆC */}
               <div
                 id="experience-bento-3col-grid"
-                data-layout="masonry"
-                className="experience-masonry-grid masonry-waterfall-grid relative z-10 columns-1 md:columns-2 xl:columns-3 gap-4"
+                data-layout="bento-grid"
+                data-element-name="Bố cục Bento Grid Kinh nghiệm"
+                data-element-type="container"
+                data-element-page="experience"
+                className="experience-bento-responsive-grid relative z-10 grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 grid-flow-row-dense items-stretch gap-3.5 sm:gap-4 w-full min-w-0"
               >
+                {/* 0. HERO BENTO CARD ĐỊNH DANH DOANH NGHIỆP & ĐIỀU HƯỚNG CỘT MỐC */}
+                <div
+                  id="experience-company-name-card"
+                  className="exp-bento-card exp-section-card exp-section-card--hero exp-bento-header-row md:col-span-6 lg:col-span-12 relative z-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-slate-900/80 via-indigo-950/70 to-slate-900/80 border border-white/15"
+                >
+                  <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
+                    <img
+                      src={heroDisplayLogo.src}
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        if (heroDisplayLogo.fallback && target.src !== heroDisplayLogo.fallback) {
+                          target.src = heroDisplayLogo.fallback;
+                        }
+                      }}
+                      alt={heroDisplayLogo.alt || `Logo ${companyFullName}`}
+                      className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-contain bg-transparent p-0 border-0 ring-0 shadow-none shrink-0"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold text-rose-200 mb-1">
+                        <span>{activeMilestone.period}</span>
+                        <span aria-hidden="true" className="opacity-50">·</span>
+                        <span className="text-amber-300">{activeMilestone.tenure}</span>
+                        <span aria-hidden="true" className="opacity-50">·</span>
+                        <span>{shortBrandBadge}</span>
+                      </div>
+                      <h3 className="text-xl sm:text-3xl font-bold text-white leading-tight break-words text-balance m-0">
+                        {companyFullName}
+                      </h3>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-300 mt-1.5">
+                        <span className="font-semibold text-amber-200">{activeMilestone.roleTitle}</span>
+                        <span aria-hidden="true" className="opacity-50">·</span>
+                        <span className="tabular-nums">{activeMilestone.headcount} {isEn ? 'staff' : 'nhân sự'}</span>
+                        <span aria-hidden="true" className="opacity-50">·</span>
+                        <span>{activeMilestone.tag}</span>
+                        {activeMilestone.location && (
+                          <>
+                            <span aria-hidden="true" className="opacity-50">·</span>
+                            <span className="text-emerald-300 font-medium">{activeMilestone.location}</span>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0 ml-auto">
+                    <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-black/25 border border-white/10">
+                      <button
+                        type="button"
+                        onClick={() => handleStepMilestone(-1)}
+                        aria-label={isEn ? 'Previous milestone' : 'Cột mốc trước'}
+                        title={isEn ? 'Previous milestone' : 'Cột mốc trước'}
+                        className="w-9 h-9 rounded-lg flex items-center justify-center text-gray-200 hover:bg-white/10 transition-colors cursor-pointer"
+                      >
+                        <WebIcon name="chevron-left" className="w-4 h-4" />
+                      </button>
+                      <span className="px-2 text-xs font-mono font-bold tabular-nums text-gray-200 whitespace-nowrap">
+                        {currentMilestoneIdx + 1}/{roadmapCards.length}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleStepMilestone(1)}
+                        aria-label={isEn ? 'Next milestone' : 'Cột mốc tiếp theo'}
+                        title={isEn ? 'Next milestone' : 'Cột mốc tiếp theo'}
+                        className="w-9 h-9 rounded-lg flex items-center justify-center text-gray-200 hover:bg-white/10 transition-colors cursor-pointer"
+                      >
+                        <WebIcon name="chevron-right" className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleCloseJobCard}
+                      aria-label={isEn ? 'Close milestone details' : 'Đóng chi tiết công việc'}
+                      title={isEn ? 'Back to timeline' : 'Quay lại hành trình sự nghiệp'}
+                      className="h-10 px-3.5 rounded-xl inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    >
+                      <WebIcon name="cancel" className="w-4 h-4 shrink-0" />
+                      <span>{isEn ? 'Close' : 'Đóng'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* 1. THÔNG TIN DOANH NGHIỆP */}
                 <div
                   id="experience-general-info-card"
-                  className="masonry-card-item exp-section-card exp-section-card--rose mb-4 bg-gradient-to-br from-rose-900/50 via-red-950/50 to-slate-900/70 border border-rose-500/25 rounded-2xl p-4 space-y-3.5"
+                  className="exp-bento-card exp-section-card exp-section-card--rose md:col-span-3 lg:col-span-4 h-full min-w-0 flex flex-col justify-between gap-3.5 bg-gradient-to-br from-rose-900/50 via-red-950/50 to-slate-900/70 border border-rose-500/25 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <div className="flex items-center gap-2">
                         <Briefcase className="w-4 h-4 text-amber-300 shrink-0" />
-                        <span className="text-xs font-bold uppercase tracking-wider text-rose-200">
-                          1. Thông tin doanh nghiệp
+                        <span className="text-xs font-bold tracking-wide text-rose-200">
+                          01. Thông tin doanh nghiệp
                         </span>
                       </div>
-                      <span className="exp-badge-tenure typo-badge font-bold bg-white/15 px-2.5 py-0.5 rounded-full text-amber-200">
-                        {activeMilestone.tenure.toLowerCase()} • {activeMilestone.headcount} nhân sự
+                      <span className="typo-caption font-semibold text-amber-200 tabular-nums">
+                        {activeMilestone.tenure} · {activeMilestone.headcount} nhân sự
                       </span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                       <div
                         id="experience-company-services"
-                        className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5"
+                        className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5 border border-white/10"
                       >
                         <Layers className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
                         <div className="min-w-0">
@@ -1364,7 +1435,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                           </span>
                         </div>
                       </div>
-                      <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5">
+                      <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5 border border-white/10">
                         <MapPin className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
                         <div className="min-w-0">
                           <span className="text-rose-200/80 block typo-label">
@@ -1375,25 +1446,25 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                           </span>
                         </div>
                       </div>
-                      <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5">
+                      <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5 border border-white/10">
                         <Clock className="w-4 h-4 text-sky-300 shrink-0 mt-0.5" />
                         <div className="min-w-0">
                           <span className="text-rose-200/80 block typo-label">
                             Thời gian
                           </span>
-                          <span className="font-bold text-white break-words">
-                            {activeMilestone.period} ({activeMilestone.tenure.toLowerCase()})
+                          <span className="font-bold text-white break-words tabular-nums">
+                            {activeMilestone.period}
                           </span>
                         </div>
                       </div>
-                      <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5">
+                      <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5 border border-white/10">
                         <Award className="w-4 h-4 text-yellow-300 shrink-0 mt-0.5" />
                         <div className="min-w-0">
                           <span className="text-rose-200/80 block typo-label">
                             Chức danh
                           </span>
                           <span className="font-bold text-amber-300 break-words">
-                            {activeMilestone.roleTitle} ({activeMilestone.tenure.toLowerCase()})
+                            {activeMilestone.roleTitle}
                           </span>
                         </div>
                       </div>
@@ -1401,7 +1472,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                   </div>
                   <div className="pt-2.5 border-t border-white/10">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <span className="typo-overline font-bold uppercase tracking-wider text-rose-200/90 block">
+                      <span className="typo-caption font-bold text-rose-200/90 block">
                         Hệ sinh thái thương hiệu
                       </span>
                       {derivedServicesList.length > 0 && (
@@ -1411,43 +1482,379 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                           className="inline-flex items-center gap-1 typo-caption font-bold text-amber-300 hover:underline cursor-pointer"
                           title="Xem chi tiết Lĩnh vực & Dịch vụ"
                         >
-                          <span>{derivedServicesList.length} dịch vụ</span>
+                          <span className="tabular-nums">{derivedServicesList.length} dịch vụ</span>
                           <ArrowUpRight className="w-3 h-3 shrink-0" />
                         </button>
                       )}
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {brandEcosystemList.map((brand) => (
-                        <span
+                        <button
                           key={brand}
+                          type="button"
                           onClick={navigateToServices}
                           className="exp-brand-chip text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/30 text-rose-100 cursor-pointer hover:bg-rose-500/30 transition-colors"
                         >
                           {brand}
-                        </span>
+                        </button>
                       ))}
                     </div>
                   </div>
                 </div>
 
+                {contentKey === '2026' && activeMilestone.videoCard ? (
+                  /* CARD VIDEO THỬ THÁCH MỚI 2026 (TƯƠNG TỰ CARD VIDEO GIỚI THIỆU) */
+                  <div
+                    id="experience-2026-video-card"
+                    data-section-card="true"
+                    data-media-card="video"
+                    data-card-level="2"
+                    data-card-type="media"
+                    data-card-surface="glass"
+                    data-card-elevation="elevated"
+                    className="bento-card glass-card exp-bento-card md:col-span-3 lg:col-span-8 relative flex flex-col rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 min-h-[280px] sm:min-h-[340px] h-full min-w-0 overflow-hidden"
+                  >
+                    <div className="relative flex-1 w-full h-full aspect-video min-h-[270px] sm:min-h-[330px] rounded-[var(--radius-card,14px)] overflow-hidden bg-slate-950">
+                      {/* VIDEO 1 (Mặc định: Autoplay, Muted, Loop) */}
+                      <video
+                        id="exp-2026-vid-1"
+                        ref={expVideo1Ref}
+                        src={activeMilestone.videoCard.idleUrl}
+                        autoPlay
+                        muted={isExpVid1Muted}
+                        loop
+                        playsInline
+                        preload="auto"
+                        controls={false}
+                        disablePictureInPicture
+                        controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                        aria-hidden="true"
+                        tabIndex={-1}
+                        className={cn(
+                          'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
+                          isExpVideo2Active
+                            ? 'opacity-0 pointer-events-none z-[1]'
+                            : 'opacity-100 z-[2]'
+                        )}
+                      />
+
+                      {/* VIDEO 2 (Phát nền lặp vô tận khi bấm vào nút Nghe giới thiệu) */}
+                      <video
+                        id="exp-2026-vid-2"
+                        ref={expVideo2Ref}
+                        src={activeMilestone.videoCard.playUrl}
+                        autoPlay={isExpVideo2Active}
+                        loop
+                        muted={isExpVid2Muted}
+                        playsInline
+                        preload="metadata"
+                        controls={false}
+                        disablePictureInPicture
+                        controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                        aria-hidden="true"
+                        tabIndex={-1}
+                        className={cn(
+                          'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
+                          isExpVideo2Active
+                            ? 'opacity-100 z-[3]'
+                            : 'opacity-0 pointer-events-none z-[1]'
+                        )}
+                      />
+
+                      {/* Lớp phủ nhẹ ở đáy để nổi bật nút */}
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none z-[5]"
+                      />
+
+                      {/* Nhãn trạng thái góc trên trái */}
+                      <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-white text-xs font-medium z-20 pointer-events-none">
+                        <span
+                          className={cn(
+                            'w-2 h-2 rounded-full animate-pulse',
+                            isExpVideo2Active ? 'bg-amber-400' : 'bg-cyan-400'
+                          )}
+                        />
+                        <span>
+                          {isExpVideo2Active
+                            ? isExpVid2Muted
+                              ? 'Video 2 • Đang tắt âm'
+                              : 'Video 2 • Đang giới thiệu'
+                            : isExpVid1Muted
+                              ? 'Video 1 • Chế độ chờ'
+                              : 'Video 1 • Đang bật âm'}
+                        </span>
+                      </div>
+
+                      {/* TIÊU ĐỀ & MÔ TẢ TRONG CARD */}
+                      <div className="absolute bottom-20 inset-x-0 px-6 text-center pointer-events-none z-10">
+                        <span className="inline-block px-2.5 py-0.5 mb-1.5 rounded-md bg-white/10 backdrop-blur-md border border-white/15 typo-badge font-semibold uppercase tracking-wider text-cyan-300">
+                          Sẵn Sàng Cho Thử Thách Mới • 2026+
+                        </span>
+                        <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight drop-shadow-md m-0">
+                          Giới thiệu Nguyễn Hùng Thái
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-200/90 mt-1 max-w-lg mx-auto drop-shadow m-0">
+                          {activeMilestone.roleTitle} · Chiến lược CX &amp; AI CRM 2026+
+                        </p>
+                      </div>
+
+                      {/* CỤM NÚT ĐIỀU KHIỂN TRUNG TÂM Ở ĐÁY VIDEO */}
+                      <div className="absolute bottom-5 inset-x-0 flex justify-center px-4 z-20">
+                        {!isExpVideo2Active ? (
+                          <div className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(99,102,241,0.45)] hover:shadow-[0_0_38px_rgba(56,189,248,0.85)] hover:scale-105 transition-all duration-300">
+                            <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#38bdf8,#818cf8,#e879f9,#22d3ee,#38bdf8)]" />
+                            <div className="relative flex items-center bg-slate-950/90 backdrop-blur-xl rounded-full p-1 text-white">
+                              <button
+                                type="button"
+                                onClick={toggleExpVid1Mute}
+                                title={isExpVid1Muted ? 'Bật âm thanh Video 1' : 'Tắt âm thanh Video 1'}
+                                aria-label={isExpVid1Muted ? 'Bật âm thanh Video 1' : 'Tắt âm thanh Video 1'}
+                                className="w-9 h-9 rounded-full bg-white/10 hover:bg-indigo-500/40 flex items-center justify-center text-cyan-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
+                              >
+                                {isExpVid1Muted ? (
+                                  <VolumeX className="w-4 h-4" />
+                                ) : (
+                                  <Volume2 className="w-4 h-4" />
+                                )}
+                              </button>
+                              <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
+                              <button
+                                type="button"
+                                onClick={switchToExpVideo2}
+                                className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
+                              >
+                                <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
+                                  <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                                </span>
+                                <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-cyan-100 to-indigo-200 bg-clip-text text-transparent whitespace-nowrap">
+                                  Nghe giới thiệu
+                                </span>
+                                <Sparkles className="w-4 h-4 text-cyan-400 group-hover:rotate-12 transition-transform shrink-0" />
+                              </button>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(244,63,94,0.5)] hover:shadow-[0_0_38px_rgba(251,146,60,0.9)] hover:scale-105 transition-all duration-300">
+                            <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#f43f5e,#f59e0b,#fb7185,#f97316,#f43f5e)]" />
+                            <div className="relative flex items-center bg-rose-950/90 backdrop-blur-xl rounded-full p-1 text-white">
+                              <button
+                                type="button"
+                                onClick={toggleExpVid2Mute}
+                                title={isExpVid2Muted ? 'Bật âm thanh Video 2' : 'Tắt âm thanh Video 2'}
+                                aria-label={isExpVid2Muted ? 'Bật âm thanh Video 2' : 'Tắt âm thanh Video 2'}
+                                className="w-9 h-9 rounded-full bg-white/10 hover:bg-rose-500/40 flex items-center justify-center text-amber-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
+                              >
+                                {isExpVid2Muted ? (
+                                  <VolumeX className="w-4 h-4" />
+                                ) : (
+                                  <Volume2 className="w-4 h-4" />
+                                )}
+                              </button>
+                              <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
+                              <button
+                                type="button"
+                                onClick={stopAndReturnToExpVideo1}
+                                className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
+                              >
+                                <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
+                                  <Square className="w-3 h-3 fill-current" />
+                                </span>
+                                <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-amber-100 to-rose-200 bg-clip-text text-transparent whitespace-nowrap">
+                                  Dừng nghe
+                                </span>
+                                <AudioWaveform className="w-4 h-4 text-amber-400 animate-pulse shrink-0" />
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    {/* HÌNH ẢNH VẬN HÀNH & CSKH */}
+                    <div
+                      id="experience-info-card"
+                      className="exp-bento-card exp-section-card exp-section-card--media md:col-span-3 lg:col-span-4 h-full min-w-0 flex flex-col justify-between gap-3 bg-gradient-to-br from-rose-950/65 via-slate-900/80 to-indigo-950/75 border border-rose-400/30 rounded-2xl p-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                    >
+                      <div className="flex items-center justify-between gap-2 shrink-0">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <Camera className="w-4 h-4 text-rose-300 shrink-0" />
+                          <span className="text-xs font-bold tracking-wide text-rose-200 truncate">
+                            Hình ảnh vận hành {contentKey === '2013' ? 'eSport & CSKH' : '& CSKH'}
+                          </span>
+                        </div>
+                        <span className="typo-caption font-semibold text-rose-200 shrink-0 truncate max-w-[42%]">
+                          {operationBadgeLabel}
+                        </span>
+                      </div>
+                      <div className="relative w-full flex-1 aspect-[16/10] min-h-[210px] rounded-xl overflow-hidden border border-white/15 bg-black/40 shadow-lg">
+                        <img
+                          src={operationImageSrc}
+                          onError={() => setBannerImgError(true)}
+                          alt={`Hình ảnh vận hành ${companyFullName}`}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-[1.03]"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent pointer-events-none" />
+                        <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-xs font-bold text-white drop-shadow pointer-events-none">
+                          <span className="truncate">{operationCaptionText}</span>
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/65 border border-white/20 text-xs text-rose-200 shrink-0">
+                            <span>Vận hành</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* CARD HÌNH ẢNH KỶ NIỆM RIÊNG (STANDALONE BENTO CARD) */}
+                    <div
+                      id="experience-memories-card"
+                      className="exp-bento-card exp-section-card exp-section-card--media md:col-span-6 lg:col-span-4 h-full min-w-0 flex flex-col justify-between gap-3 bg-gradient-to-br from-amber-950/60 via-slate-900/80 to-purple-950/75 border border-amber-400/30 rounded-2xl p-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                    >
+                      <div className="flex items-center justify-between gap-2 shrink-0">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <Camera className="w-4 h-4 text-amber-300 shrink-0" />
+                          <span className="text-xs font-bold tracking-wide text-amber-200 truncate">
+                            Hình ảnh kỷ niệm công tác
+                          </span>
+                        </div>
+                        <span className="typo-caption font-semibold text-amber-200 shrink-0 tabular-nums">
+                          {photosList.length > 0
+                            ? `${Math.min(carouselSlideIdx + 1, photosList.length)}/${photosList.length} ảnh`
+                            : 'Tư liệu kỷ niệm'}
+                        </span>
+                      </div>
+
+                      {(() => {
+                        const activeMemoryPhoto =
+                          photosList[Math.min(carouselSlideIdx, Math.max(0, photosList.length - 1))] ||
+                          photosList[0];
+                        return (
+                          <div className="flex flex-col flex-1 gap-2.5 min-h-0">
+                            <div
+                              onClick={() => {
+                                if (photosList.length > 0) {
+                                  SoundEngine.playTap();
+                                  setIsPhotoLightboxOpen(true);
+                                }
+                              }}
+                              className={cn(
+                                'relative w-full flex-1 aspect-[16/10] min-h-[175px] rounded-xl overflow-hidden border border-white/15 bg-black/40 shadow-lg',
+                                photosList.length > 0 && 'cursor-pointer group'
+                              )}
+                            >
+                              <img
+                                src={activeMemoryPhoto ? activeMemoryPhoto.src : operationImageSrc}
+                                alt={
+                                  activeMemoryPhoto?.title ||
+                                  `Hình ảnh kỷ niệm ${companyFullName}`
+                                }
+                                referrerPolicy="no-referrer"
+                                className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none" />
+                              {photosList.length > 1 && (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      SoundEngine.playTap();
+                                      setCarouselSlideIdx((prev) =>
+                                        prev <= 0 ? photosList.length - 1 : prev - 1
+                                      );
+                                    }}
+                                    aria-label="Ảnh kỷ niệm trước"
+                                    className="absolute left-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/65 hover:bg-black/85 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer z-10"
+                                  >
+                                    <ChevronLeft className="w-3.5 h-3.5" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      SoundEngine.playTap();
+                                      setCarouselSlideIdx((prev) =>
+                                        prev >= photosList.length - 1 ? 0 : prev + 1
+                                      );
+                                    }}
+                                    aria-label="Ảnh kỷ niệm tiếp theo"
+                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/65 hover:bg-black/85 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer z-10"
+                                  >
+                                    <ChevronRight className="w-3.5 h-3.5" />
+                                  </button>
+                                </>
+                              )}
+                              <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-xs font-bold text-white drop-shadow pointer-events-none">
+                                <span className="truncate">
+                                  {activeMemoryPhoto?.title || operationCaptionText}
+                                </span>
+                                {photosList.length > 0 && (
+                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/65 border border-white/20 text-xs text-amber-200 shrink-0 tabular-nums">
+                                    <ZoomIn className="w-3.5 h-3.5" />
+                                    <span>Phóng lớn</span>
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+
+                            {photosList.length > 1 && (
+                              <div className="grid grid-cols-4 gap-1.5 shrink-0">
+                                {photosList.slice(0, 4).map((photo, pIdx) => {
+                                  const isCurrentThumb = pIdx === carouselSlideIdx;
+                                  return (
+                                    <button
+                                      key={photo.src + pIdx}
+                                      type="button"
+                                      onClick={() => {
+                                        SoundEngine.playTap();
+                                        setCarouselSlideIdx(pIdx);
+                                      }}
+                                      className={cn(
+                                        'relative h-10 rounded-lg overflow-hidden border transition-all cursor-pointer',
+                                        isCurrentThumb
+                                          ? 'border-amber-400 ring-1 ring-amber-400/60 opacity-100'
+                                          : 'border-white/15 opacity-70 hover:opacity-100'
+                                      )}
+                                    >
+                                      <img
+                                        src={photo.src}
+                                        alt={photo.title || `Ảnh kỷ niệm ${pIdx + 1}`}
+                                        referrerPolicy="no-referrer"
+                                        className="w-full h-full object-cover"
+                                      />
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })()}
+                    </div>
+                  </>
+                )}
+
+                {/* 2. GIỚI THIỆU HÀNH TRÌNH */}
                 <div
                   id="experience-banner-card"
-                  className="masonry-card-item exp-section-card exp-section-card--purple mb-4 bg-gradient-to-br from-purple-950/60 via-indigo-950/60 to-slate-900/70 border border-purple-500/25 rounded-2xl p-4 space-y-3.5"
+                  className="exp-bento-card exp-section-card exp-section-card--purple md:col-span-3 lg:col-span-6 h-full min-w-0 flex flex-col justify-between gap-3.5 bg-gradient-to-br from-purple-950/60 via-indigo-950/60 to-slate-900/70 border border-purple-500/25 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-2.5">
                       <Compass className="w-4 h-4 text-purple-300 shrink-0" />
-                      <span className="text-xs font-bold uppercase tracking-wider text-purple-200">
-                        2. Giới thiệu hành trình
+                      <span className="text-xs font-bold tracking-wide text-purple-200">
+                        02. Giới thiệu hành trình
                       </span>
                     </div>
                     {(activeMilestone.highlightText || activeMilestone.cardDescription) && (
-                      <p className="exp-inner-tile text-sm text-purple-100/95 leading-relaxed mb-3 bg-black/35 border border-white/10 rounded-xl p-3.5">
+                      <p className="exp-inner-tile text-xs sm:text-sm text-purple-100/95 leading-relaxed mb-3 bg-black/35 border border-white/10 rounded-xl p-3.5">
                         {activeMilestone.highlightText || activeMilestone.cardDescription}
                       </p>
                     )}
                     {introBlocks.length > 0 && (
-                      <div className="grid grid-cols-1 gap-2.5">
+                      <div className="grid grid-cols-1 gap-2">
                         {introBlocks.map((item, idx) => (
                           <div
                             key={idx}
@@ -1474,11 +1881,11 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                     className="exp-quote-box bg-gradient-to-r from-amber-500/15 via-rose-500/15 to-purple-500/15 border border-amber-400/30 rounded-xl p-3.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                      <span className="typo-overline font-bold uppercase tracking-wider text-amber-300">
-                        Trích dẫn cam kết
+                      <span className="typo-caption font-bold text-amber-300">
+                        Triết lý vận hành
                       </span>
                       <span className="typo-caption text-gray-300">
-                        {companyFullName} • {activeMilestone.roleTitle} · {activeMilestone.period}
+                        {activeMilestone.roleTitle} · {activeMilestone.cardYearLabel}
                       </span>
                     </div>
                     <blockquote className="text-xs sm:text-sm italic font-bold text-white leading-relaxed m-0">
@@ -1487,185 +1894,195 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                   </div>
                 </div>
 
+                {/* 3. CAM KẾT CHẤT LƯỢNG */}
                 <div
-                  id="experience-info-card"
-                  className="masonry-card-item exp-section-card exp-section-card--media mb-4 bg-gradient-to-br from-rose-950/65 via-slate-900/80 to-indigo-950/75 border border-rose-400/30 rounded-2xl p-4 overflow-hidden"
+                  id="experience-commitments-card"
+                  className="exp-bento-card exp-section-card exp-section-card--emerald md:col-span-3 lg:col-span-6 h-full min-w-0 flex flex-col justify-between gap-3 bg-gradient-to-br from-emerald-950/65 via-teal-950/60 to-slate-900/70 border border-emerald-500/30 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                 >
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <Camera className="w-4 h-4 text-rose-300 shrink-0" />
-                      <span className="text-xs font-bold uppercase tracking-wider text-rose-200 truncate">
-                        Hình ảnh vận hành {contentKey === '2013' ? 'eSport & CSKH' : '& CSKH'}
-                      </span>
-                    </div>
-                    <span className="exp-badge-rose typo-badge font-bold bg-rose-500/20 border border-rose-400/35 text-rose-200 px-2.5 py-0.5 rounded-full shrink-0">
-                      {operationBadgeLabel}
-                    </span>
-                  </div>
-                  <div
-                    id="experience-memories-card"
-                    onClick={() => {
-                      if (photosList.length > 0) {
-                        SoundEngine.playTap();
-                        setCarouselSlideIdx(0);
-                        setIsPhotoLightboxOpen(true);
-                      }
-                    }}
-                    className={cn(
-                      'relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-white/15 bg-black/40 shadow-lg',
-                      photosList.length > 0 && 'cursor-pointer group'
-                    )}
-                  >
-                    {activeMilestone.videoCard ? (
-                      <DualLayerVideoPlayer
-                        video1Id=""
-                        video2Id=""
-                        video1Src={activeMilestone.videoCard.idleUrl}
-                        video2Src={activeMilestone.videoCard.playUrl}
-                        autoPlayVideo1={true}
-                        muteVideo1={true}
-                        loopVideo1={true}
-                        capsuleVariant="about"
-                        className="w-full h-full z-0 pointer-events-auto"
-                      />
-                    ) : (
-                      <img
-                        src={operationImageSrc}
-                        onError={() => setBannerImgError(true)}
-                        alt={`Hình ảnh vận hành ${companyFullName}`}
-                        className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none" />
-                    <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-xs font-bold text-white drop-shadow pointer-events-none">
-                      <span className="truncate">{operationCaptionText}</span>
-                      {photosList.length > 0 && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/60 border border-white/20 typo-badge text-amber-200 shrink-0">
-                          <ZoomIn className="w-3 h-3" />
-                          <span>{photosList.length} ảnh</span>
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                <div
-                  id="experience-responsibility-card"
-                  className="masonry-card-item exp-section-card exp-section-card--dark mb-4 bg-black/35 border border-white/15 rounded-2xl p-4 space-y-3"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-amber-300 shrink-0" />
-                        <span className="text-xs font-bold uppercase tracking-wider text-amber-200">
-                          4. Danh sách công việc
+                        <ShieldCheck className="w-4 h-4 text-emerald-300 shrink-0" />
+                        <span className="text-xs font-bold tracking-wide text-emerald-200">
+                          03. Cam kết chất lượng
                         </span>
                       </div>
-                      <span className="exp-badge-amber typo-badge font-bold bg-amber-500/20 border border-amber-400/35 text-amber-200 px-2.5 py-0.5 rounded-full">
-                        {tasksList.length} Hạng mục
+                      <span className="typo-caption font-semibold text-emerald-200 tabular-nums">
+                        {commitmentsList.length} tiêu chuẩn
                       </span>
                     </div>
-                    <div className="mb-3">
-                      <input
-                        type="text"
-                        value={taskFilterQuery}
-                        onChange={(e) => setTaskFilterQuery(e.target.value)}
-                        onClick={(e) => e.stopPropagation()}
-                        placeholder="Rà chuột hoặc nhập từ khóa tìm hạng mục..."
-                        className="exp-search-input w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-amber-400/60"
-                      />
+                    <div className="grid grid-cols-1 gap-2.5">
+                      {commitmentsList.map((cmtText, cIdx) => {
+                        const { heading, body } = getCommitmentMeta(cmtText, cIdx);
+                        return (
+                          <div
+                            key={cIdx}
+                            className="exp-inner-tile bg-black/35 border border-emerald-400/20 rounded-xl p-3.5 space-y-1"
+                          >
+                            <div
+                              className={cn(
+                                'text-xs font-bold',
+                                cIdx % 2 === 0 ? 'text-amber-300' : 'text-cyan-300'
+                              )}
+                            >
+                              {heading}
+                            </div>
+                            <p className="text-xs text-gray-200 leading-relaxed m-0">
+                              {body}
+                            </p>
+                          </div>
+                        );
+                      })}
                     </div>
-                    <div className="space-y-2 text-xs">
-                      {filteredTasksWithIndex.map((taskItem) => (
-                        <div
-                          key={taskItem.number}
-                          className="exp-task-item bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3 py-2 text-gray-100 leading-relaxed transition-colors"
-                        >
-                          {taskItem.text}
-                        </div>
-                      ))}
-                    </div>
+                  </div>
+                  <div className="pt-2.5 border-t border-white/10 flex items-center gap-2 text-xs font-bold text-emerald-300">
+                    <Shield className="w-4 h-4 shrink-0" />
+                    <span>Bảo chứng cam kết SLA &amp; Bảo mật</span>
                   </div>
                 </div>
 
+                {/* 4. DANH SÁCH CÔNG VIỆC (BENTO SUB-CARDS) */}
+                <div
+                  id="experience-responsibility-card"
+                  className="exp-bento-card exp-section-card exp-section-card--dark md:col-span-6 lg:col-span-12 h-full min-w-0 flex flex-col justify-start gap-3 bg-black/35 border border-white/15 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-amber-300 shrink-0" />
+                      <span className="text-xs font-bold tracking-wide text-amber-200">
+                        04. Danh sách công việc
+                      </span>
+                    </div>
+                    <span className="typo-caption font-semibold text-amber-200 tabular-nums">
+                      {filteredTasksWithIndex.length}/{tasksList.length} hạng mục
+                    </span>
+                  </div>
+                  <div className="relative">
+                    <input
+                      type="text"
+                      value={taskFilterQuery}
+                      onChange={(e) => setTaskFilterQuery(e.target.value)}
+                      onClick={(e) => e.stopPropagation()}
+                      placeholder="Nhập từ khóa tìm hạng mục công việc..."
+                      className="exp-search-input w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 pr-9 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-amber-400/60"
+                    />
+                    {taskFilterQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setTaskFilterQuery('')}
+                        aria-label="Xóa từ khóa tìm kiếm"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md flex items-center justify-center text-gray-300 hover:bg-white/10 cursor-pointer"
+                      >
+                        <WebIcon name="cancel" className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                  {filteredTasksWithIndex.length > 0 ? (
+                    <div
+                      className={cn(
+                        'grid gap-2.5 text-xs',
+                        filteredTasksWithIndex.length >= 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
+                      )}
+                    >
+                      {filteredTasksWithIndex.map((taskItem) => {
+                        const cleanTaskText = taskItem.text
+                          .replace(/^\d+\.\s*/, '')
+                          .replace(/[;.]+$/, '')
+                          .trim();
+                        return (
+                          <div
+                            key={taskItem.number}
+                            className="exp-task-item exp-inner-tile bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-3 flex items-start gap-2.5 text-gray-100 leading-relaxed transition-colors"
+                          >
+                            <span className="font-mono font-bold tabular-nums text-xs text-amber-300 shrink-0 mt-0.5">
+                              {String(taskItem.number).padStart(2, '0')}
+                            </span>
+                            <span className="min-w-0 break-words">{cleanTaskText}</span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="exp-inner-tile rounded-xl p-4 text-center text-xs text-gray-300 border border-white/10">
+                      Không tìm thấy hạng mục công việc phù hợp với “{taskFilterQuery}”.
+                    </div>
+                  )}
+                </div>
+
+                {/* 5. DANH SÁCH DỰ ÁN (BENTO CARDS) */}
                 <div
                   id="experience-achievement-card"
-                  className="masonry-card-item exp-section-card exp-section-card--dark mb-4 bg-black/35 border border-white/15 rounded-2xl p-4 space-y-3"
+                  className={cn(
+                    'exp-bento-card exp-section-card exp-section-card--dark md:col-span-6 h-full min-w-0 flex flex-col justify-between gap-3 bg-black/35 border border-white/15 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl',
+                    kpisList.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'
+                  )}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <Folder className="w-4 h-4 text-cyan-300 shrink-0" />
-                        <span className="text-xs font-bold uppercase tracking-wider text-cyan-200">
-                          5. Danh sách dự án
+                        <span className="text-xs font-bold tracking-wide text-cyan-200">
+                          05. Danh sách dự án
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => navigateToProjects()}
-                        className="exp-btn-cyan inline-flex items-center gap-1 typo-badge font-bold bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/35 text-cyan-200 px-2.5 py-1 rounded-full cursor-pointer"
+                        className="exp-btn-cyan inline-flex items-center gap-1 typo-caption font-bold bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/35 text-cyan-200 px-3 py-1 rounded-lg cursor-pointer transition-colors"
                       >
                         <span>Tất cả dự án</span>
-                        <ArrowUpRight className="w-3 h-3" />
+                        <ArrowUpRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-left border-collapse text-xs">
-                        <thead>
-                          <tr className="border-b border-white/15 text-gray-400 typo-overline uppercase">
-                            <th className="py-2 pr-2 font-bold">Mã</th>
-                            <th className="py-2 px-2 font-bold">Tên dự án</th>
-                            <th className="py-2 pl-2 text-right font-bold">Thao tác</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-white/10">
-                          {projectsList.map((proj, pIdx) => (
-                            <tr key={pIdx} className="hover:bg-white/5 transition-colors">
-                              <td className="py-2 pr-2 font-bold text-amber-300 whitespace-nowrap">
-                                {proj.code}
-                              </td>
-                              <td className="py-2 px-2 text-gray-100 font-bold">
-                                {proj.title}
-                              </td>
-                              <td className="py-2 pl-2 text-right whitespace-nowrap">
-                                <button
-                                  type="button"
-                                  onClick={() => navigateToProjects(proj.projectId)}
-                                  className="inline-flex items-center gap-1 typo-caption font-bold text-cyan-300 hover:text-cyan-200 cursor-pointer"
-                                >
-                                  <span>Mở link</span>
-                                  <ArrowUpRight className="w-3 h-3" />
-                                </button>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {projectsList.map((proj, pIdx) => (
+                        <button
+                          key={pIdx}
+                          type="button"
+                          onClick={() => navigateToProjects(proj.projectId)}
+                          className="exp-inner-tile group text-left bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-3.5 flex flex-col justify-between gap-2 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                        >
+                          <div className="flex items-center justify-between gap-2 w-full">
+                            <span className="font-mono text-xs font-bold tabular-nums text-amber-300">
+                              {proj.code}
+                            </span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-cyan-300 opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                          </div>
+                          <span className="text-xs sm:text-sm font-bold text-gray-100 leading-snug break-words">
+                            {proj.title}
+                          </span>
+                        </button>
+                      ))}
                     </div>
                   </div>
                 </div>
 
+                {/* 6. KẾT QUẢ ĐẠT ĐƯỢC (KPI BENTO TILES) */}
                 {kpisList.length > 0 && (
                   <div
                     id="experience-results-card"
-                    className="masonry-card-item exp-section-card exp-section-card--kpi mb-4 bg-gradient-to-r from-indigo-950/75 via-purple-950/75 to-rose-950/75 border border-white/15 rounded-2xl p-4 space-y-3.5"
+                    className="exp-bento-card exp-section-card exp-section-card--kpi md:col-span-6 lg:col-span-5 h-full min-w-0 flex flex-col justify-between gap-3.5 bg-gradient-to-r from-indigo-950/75 via-purple-950/75 to-rose-950/75 border border-white/15 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                   >
-                    <div className="space-y-3.5">
+                    <div className="flex flex-col flex-1 justify-between space-y-3.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <TrendingUp className="w-4 h-4 text-emerald-300 shrink-0" />
-                          <span className="text-xs font-bold uppercase tracking-wider text-emerald-200">
-                            6. Kết quả đạt được
+                          <span className="text-xs font-bold tracking-wide text-emerald-200">
+                            06. Kết quả đạt được
                           </span>
                         </div>
-                        <span className="exp-badge-emerald typo-badge font-bold bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 px-2.5 py-0.5 rounded-full">
-                          {kpisList.length} Chỉ số • KPI
+                        <span className="typo-caption font-semibold text-emerald-200 tabular-nums">
+                          {kpisList.length} chỉ số KPI
                         </span>
                       </div>
                       <div
                         className={cn(
-                          'grid gap-2.5',
-                          kpisList.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
+                          'grid gap-2.5 flex-1',
+                          kpisList.length === 1
+                            ? 'grid-cols-1'
+                            : kpisList.length >= 3
+                              ? 'grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-2'
+                              : 'grid-cols-1 sm:grid-cols-2'
                         )}
                       >
                         {kpisList.map((kpi, kIdx) => {
@@ -1674,24 +2091,30 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                           return (
                             <div
                               key={`${kpi.label}-${kIdx}`}
-                              className="exp-inner-tile bg-black/35 border border-white/10 rounded-xl p-3 flex flex-col justify-between"
+                              className="exp-inner-tile bg-black/35 border border-white/10 rounded-xl p-3.5 flex flex-col justify-between gap-2"
                             >
                               <div>
-                                <div className={cn('text-xl sm:text-2xl font-bold', styleMeta.valueClass)}>
+                                <div className={cn('text-xl sm:text-2xl font-bold tabular-nums', styleMeta.valueClass)}>
                                   {cleanValue}
                                 </div>
                                 <div className="typo-caption font-bold text-white mt-1 leading-snug">
                                   {kpi.label}
                                 </div>
                               </div>
-                              <span
-                                className={cn(
-                                  'exp-kpi-subbadge inline-block self-start mt-1.5 typo-badge font-bold px-2 py-0.5 rounded-full',
-                                  styleMeta.badgeClass
-                                )}
-                              >
-                                {getKpiBadgeLabel(kpi.label, kIdx)}
-                              </span>
+                              <div className="space-y-1.5">
+                                <div className="w-full h-1 rounded-full bg-white/10 overflow-hidden">
+                                  <div
+                                    className="h-full rounded-full bg-current opacity-80"
+                                    style={{
+                                      width: `${Math.max(8, Math.min(100, Number(kpi.percent) || 100))}%`,
+                                      color: 'var(--color-primary, #38bdf8)',
+                                    }}
+                                  />
+                                </div>
+                                <span className="block typo-caption font-semibold text-gray-300">
+                                  {getKpiBadgeLabel(kpi.label, kIdx)}
+                                </span>
+                              </div>
                             </div>
                           );
                         })}
@@ -1699,53 +2122,8 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                     </div>
                   </div>
                 )}
-
-                <div
-                  id="experience-commitments-card"
-                  className="masonry-card-item exp-section-card exp-section-card--emerald mb-4 bg-gradient-to-br from-emerald-950/65 via-teal-950/60 to-slate-900/70 border border-emerald-500/30 rounded-2xl p-4 space-y-3"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <ShieldCheck className="w-4 h-4 text-emerald-300 shrink-0" />
-                        <span className="text-xs font-bold uppercase tracking-wider text-emerald-200">
-                          3. Cam kết chất lượng
-                        </span>
-                      </div>
-                      <span className="exp-badge-emerald typo-badge font-bold bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 px-2.5 py-0.5 rounded-full">
-                        {commitmentsList.length} Tiêu chuẩn
-                      </span>
-                    </div>
-                    {commitmentsList.map((cmtText, cIdx) => {
-                      const { heading, body } = getCommitmentMeta(cmtText, cIdx);
-                      return (
-                        <div
-                          key={cIdx}
-                          className="exp-inner-tile bg-black/35 border border-emerald-400/20 rounded-xl p-3.5 space-y-1"
-                        >
-                          <div
-                            className={cn(
-                              'text-xs font-bold',
-                              cIdx % 2 === 0 ? 'text-amber-300' : 'text-cyan-300'
-                            )}
-                          >
-                            {heading}
-                          </div>
-                          <p className="text-xs text-gray-200 leading-relaxed m-0">
-                            {body}
-                          </p>
-                        </div>
-                      );
-                    })}
-                  </div>
-                  <div className="pt-2.5 border-t border-white/10 flex items-center gap-2 text-xs font-bold text-emerald-300">
-                    <Shield className="w-4 h-4 shrink-0" />
-                    <span>Bảo chứng cam kết SLA & Bảo mật</span>
-                  </div>
-                </div>
               </div>
             </motion.div>
-          </React.Fragment>
         );
       })()}
       </AnimatePresence>

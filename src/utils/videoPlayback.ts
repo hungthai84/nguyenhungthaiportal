@@ -1,6 +1,6 @@
 /**
  * Shared HTML5 <video> helpers for reliable background MP4 autoplay, infinite loop,
- * mute enforcement, visibility/gesture recovery, and Drive/Photos stream normalization.
+ * mute enforcement, visibility/gesture recovery, and MP4/Photos stream normalization.
  */
 
 export interface BgVideoOptions {
@@ -14,47 +14,56 @@ export interface PlayBgVideoOptions extends BgVideoOptions {
   onMutedFallback?: () => void;
 }
 
+export interface RecoverMp4Options extends PlayBgVideoOptions {
+  onFallbackSrc?: (nextSrc: string) => void;
+}
+
 export function enforceBgVideoAttributes(
   el: HTMLVideoElement | null,
   options: BgVideoOptions = {}
 ): void {
   if (!el) return;
+  const src = (el.src || el.getAttribute('src') || '').toLowerCase();
+  const isScena = src.includes('cdn.scena.ai');
   const muted = options.muted ?? true;
-  const autoplay = options.autoplay ?? true;
-  const loop = options.loop ?? true;
+  const autoplay = isScena ? true : (options.autoplay ?? true);
+  const loop = isScena ? true : (options.loop ?? true);
 
-  el.defaultMuted = muted;
-  el.muted = muted;
-  el.volume = 1;
-  el.loop = loop;
-  el.autoplay = autoplay;
-  el.playsInline = true;
-  el.controls = false;
-  el.disablePictureInPicture = true;
-  (el as HTMLVideoElement & { disableRemotePlayback?: boolean }).disableRemotePlayback = true;
+  if (el.defaultMuted !== muted) el.defaultMuted = muted;
+  if (el.muted !== muted) el.muted = muted;
+  if (el.volume !== 1) el.volume = 1;
+  if (el.loop !== loop) el.loop = loop;
+  if (el.autoplay !== autoplay) el.autoplay = autoplay;
+  if (!el.playsInline) el.playsInline = true;
+  if (el.controls) el.controls = false;
+  if (!el.disablePictureInPicture) el.disablePictureInPicture = true;
+  const remoteEl = el as HTMLVideoElement & { disableRemotePlayback?: boolean };
+  if (remoteEl.disableRemotePlayback !== true) remoteEl.disableRemotePlayback = true;
 
   if (muted) {
-    el.setAttribute('muted', '');
-  } else {
+    if (!el.hasAttribute('muted')) el.setAttribute('muted', '');
+  } else if (el.hasAttribute('muted')) {
     el.removeAttribute('muted');
   }
 
   if (autoplay) {
-    el.setAttribute('autoplay', '');
-  } else {
+    if (!el.hasAttribute('autoplay')) el.setAttribute('autoplay', '');
+  } else if (el.hasAttribute('autoplay')) {
     el.removeAttribute('autoplay');
   }
 
   if (loop) {
-    el.setAttribute('loop', '');
-  } else {
+    if (!el.hasAttribute('loop')) el.setAttribute('loop', '');
+  } else if (el.hasAttribute('loop')) {
     el.removeAttribute('loop');
   }
 
-  el.setAttribute('playsinline', '');
-  el.setAttribute('webkit-playsinline', '');
-  el.setAttribute('controlsList', 'nodownload nofullscreen noremoteplayback noplaybackrate');
-  el.removeAttribute('controls');
+  if (!el.hasAttribute('playsinline')) el.setAttribute('playsinline', '');
+  if (!el.hasAttribute('webkit-playsinline')) el.setAttribute('webkit-playsinline', '');
+  if (el.getAttribute('controlsList') !== 'nodownload nofullscreen noremoteplayback noplaybackrate') {
+    el.setAttribute('controlsList', 'nodownload nofullscreen noremoteplayback noplaybackrate');
+  }
+  if (el.hasAttribute('controls')) el.removeAttribute('controls');
 }
 
 export function ensureBgVideoPlaying(
@@ -62,8 +71,10 @@ export function ensureBgVideoPlaying(
   options: PlayBgVideoOptions = {}
 ): void {
   if (!el) return;
-  const autoplay = options.autoplay ?? true;
-  const loop = options.loop ?? true;
+  const src = (el.src || el.getAttribute('src') || '').toLowerCase();
+  const isScena = src.includes('cdn.scena.ai');
+  const autoplay = isScena ? true : (options.autoplay ?? true);
+  const loop = isScena ? true : (options.loop ?? true);
   const muted = options.muted ?? true;
 
   enforceBgVideoAttributes(el, { muted, autoplay, loop });
@@ -75,7 +86,23 @@ export function ensureBgVideoPlaying(
   try {
     const playPromise = el.play();
     if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
+      playPromise.catch((err: unknown) => {
+        const errName =
+          err && typeof err === 'object' && 'name' in err
+            ? String((err as { name?: unknown }).name ?? '')
+            : '';
+
+        // AbortError occurs when src/load() interrupts a pending play(); resume once data is ready
+        if (errName === 'AbortError') {
+          if (el.readyState >= 2 && el.paused && !document.hidden) {
+            window.setTimeout(() => {
+              if (!el.isConnected || !el.paused || document.hidden) return;
+              el.play()?.catch(() => {});
+            }, 80);
+          }
+          return;
+        }
+
         if (options.allowMutedFallback === false) return;
         const wasUnmuted = !muted || !el.muted;
         el.defaultMuted = true;
@@ -101,11 +128,13 @@ export function restartBgVideoLoop(
   options: PlayBgVideoOptions = {}
 ): void {
   if (!el) return;
-  const loop = options.loop ?? true;
+  const src = (el.src || el.getAttribute('src') || '').toLowerCase();
+  const isScena = src.includes('cdn.scena.ai');
+  const loop = isScena ? true : (options.loop ?? true);
   if (!loop) return;
   enforceBgVideoAttributes(el, {
     muted: options.muted ?? true,
-    autoplay: options.autoplay ?? true,
+    autoplay: isScena ? true : (options.autoplay ?? true),
     loop: true,
   });
   try {
@@ -126,36 +155,141 @@ export function restartBgVideoLoop(
   });
 }
 
-export function extractGoogleDriveFileId(rawValue?: string | null): string | null {
-  const value = (rawValue || '').trim();
-  if (!value) return null;
+const MP4_PROXY_ELIGIBLE_EXACT_HOSTS = new Set([
+  'cdn.scena.ai',
+  'cdn.dribbble.com',
+  'v1.pinimg.com',
+]);
 
-  if (/^[a-zA-Z0-9_-]{20,}$/.test(value)) {
-    return value;
+const MP4_PROXY_ELIGIBLE_SUFFIXES = [
+  '.cloudfront.net',
+  '.cdn.digitaloceanspaces.com',
+  '.googleusercontent.com',
+  '.googlevideo.com',
+  '.b-cdn.net',
+  '.amazonaws.com',
+];
+
+export function canUseSameOriginMp4Proxy(rawSrc?: string | null): boolean {
+  const trimmed = (rawSrc || '').trim();
+  if (!trimmed.startsWith('https://')) return false;
+  try {
+    const parsed = new URL(trimmed);
+    const host = parsed.hostname.toLowerCase();
+    return (
+      MP4_PROXY_ELIGIBLE_EXACT_HOSTS.has(host) ||
+      MP4_PROXY_ELIGIBLE_SUFFIXES.some((suffix) => host.endsWith(suffix))
+    );
+  } catch {
+    return false;
   }
+}
 
-  const filePathMatch = value.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]{20,})/i);
-  if (filePathMatch?.[1]) {
-    return filePathMatch[1];
-  }
-
-  const queryIdMatch = value.match(
-    /(?:drive\.google\.com|drive\.usercontent\.google\.com)\/[^\s]*[?&]id=([a-zA-Z0-9_-]{20,})/i
-  );
-  if (queryIdMatch?.[1]) {
-    return queryIdMatch[1];
-  }
-
-  return null;
+export function buildMp4ProxyUrl(rawSrc?: string | null): string | null {
+  const normalized = normalizePlayableMp4Src(rawSrc);
+  if (!normalized || normalized.startsWith('/api/media/')) return null;
+  if (!canUseSameOriginMp4Proxy(normalized)) return null;
+  return `/api/media/mp4?url=${encodeURIComponent(normalized)}`;
 }
 
 export function normalizePlayableMp4Src(rawSrc?: string | null): string {
   const trimmed = (rawSrc || '').trim();
   if (!trimmed) return '';
+
+  // Upgrade Pinterest HEVC (hvc1) MP4 links to universal H.264 (avc1) variant so Chrome/Firefox play reliably
+  if (/^https:\/\/v1\.pinimg\.com\/videos\/iht\/hevcMp4V3\//i.test(trimmed)) {
+    return trimmed.replace(/\/videos\/iht\/hevcMp4V3\//i, '/videos/iht/expMp4/');
+  }
+
   if (/^https:\/\/(photos\.app\.goo\.gl\/|photos\.google\.com\/share\/)/i.test(trimmed)) {
     return `/api/media/photos-video?url=${encodeURIComponent(trimmed)}`;
   }
+
   return trimmed;
+}
+
+export function resetMp4FallbackState(el: HTMLVideoElement | null): void {
+  if (!el) return;
+  delete el.dataset.mp4FallbackStage;
+  delete el.dataset.mp4BaseSrc;
+}
+
+/**
+ * Automatically recovers a failing HTML5 <video> element by falling back from
+ * direct CDN URL -> same-origin /api/media/mp4 range proxy -> one cache-busted retry.
+ * Pass `onFallbackSrc` when the `<video>` binds React `src={state}` so re-renders
+ * preserve the fallback URL instead of reverting to the failing CDN URL.
+ */
+export function tryRecoverMp4VideoError(
+  el: HTMLVideoElement | null,
+  rawSrc?: string | null,
+  playOptions: RecoverMp4Options = { muted: true, autoplay: true, loop: true }
+): boolean {
+  if (!el) return false;
+  const sourceCandidate = (rawSrc || el.getAttribute('src') || el.currentSrc || '').trim();
+  if (!sourceCandidate) return false;
+
+  // Reset fallback stage automatically whenever the underlying source URL changes
+  if (el.dataset.mp4BaseSrc && el.dataset.mp4BaseSrc !== sourceCandidate) {
+    delete el.dataset.mp4FallbackStage;
+  }
+  el.dataset.mp4BaseSrc = sourceCandidate;
+
+  const currentStage = el.dataset.mp4FallbackStage || 'direct';
+
+  const applyFallbackSrc = (nextSrc: string, nextStage: 'proxy' | 'reloaded') => {
+    el.dataset.mp4FallbackStage = nextStage;
+    if (playOptions.onFallbackSrc) {
+      playOptions.onFallbackSrc(nextSrc);
+    }
+    if (el.getAttribute('src') !== nextSrc) {
+      el.src = nextSrc;
+    }
+    try {
+      el.load();
+    } catch {
+      // Ignore load exception
+    }
+    if (playOptions.autoplay !== false) {
+      ensureBgVideoPlaying(el, playOptions);
+    }
+  };
+
+  // Stage 1 -> Stage 2: switch direct external CDN URL to same-origin inline MP4 proxy
+  if (currentStage === 'direct') {
+    const proxyUrl = buildMp4ProxyUrl(sourceCandidate);
+    if (proxyUrl && el.getAttribute('src') !== proxyUrl) {
+      applyFallbackSrc(proxyUrl, 'proxy');
+      return true;
+    }
+  }
+
+  // Stage 2 -> Stage 3: one clean cache-busted reload attempt on transient network/range drop
+  if (currentStage !== 'reloaded') {
+    const currentAttr = (el.getAttribute('src') || sourceCandidate).trim();
+    if (currentAttr && !currentAttr.startsWith('blob:') && !currentAttr.startsWith('data:')) {
+      const cleanBase = currentAttr.replace(/([?&])_r=\d+(&|$)/, (_, sep, trail) =>
+        trail === '&' ? sep : ''
+      );
+      const sep = cleanBase.includes('?') ? '&' : '?';
+      applyFallbackSrc(`${cleanBase}${sep}_r=1`, 'reloaded');
+      return true;
+    }
+  }
+
+  return false;
+}
+
+export function isLikelyVideoUrl(rawUrl?: string | null): boolean {
+  const link = (rawUrl || '').trim();
+  if (!link) return false;
+  if (/\.(mp4|m4v|webm|ogg|mov)([?#].*)?$/i.test(link)) return true;
+  if (/youtube\.com|youtu\.be|youtube-nocookie\.com/i.test(link)) return true;
+  if (/^https:\/\/(photos\.app\.goo\.gl\/|photos\.google\.com\/share\/)/i.test(link)) return true;
+  if (/^\/api\/media\/(?:mp4|photos-video)/i.test(link)) {
+    return true;
+  }
+  return false;
 }
 
 export function extractYouTubeVideoId(rawUrl?: string | null): string | null {

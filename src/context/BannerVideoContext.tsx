@@ -25,11 +25,33 @@ import { DEFAULT_DRIVE_BANNER_ASSIGNMENTS, type DriveBannerDefaultEntry } from '
 
 const DRIVE_PICKED_VIDEOS_STORAGE_KEY = 'hungthai_drive_banner_videos_v1';
 const DRIVE_BANNER_MAP_STORAGE_KEY = 'hungthai_drive_banner_map_v1';
-const DRIVE_BANNER_SEED_VERSION_KEY = 'hungthai_drive_banner_links_v4_gif';
+const DRIVE_BANNER_SEED_VERSION_KEY = 'hungthai_drive_banner_links_v5_nodrive';
 const DRIVE_SERVICE_MAP_STORAGE_KEY = 'hungthai_drive_service_map_v1';
 const DRIVE_SCAN_FOLDERS_STORAGE_KEY = 'hungthai_drive_scan_folders_v1';
 const DRIVE_SCAN_ASSETS_STORAGE_KEY = 'hungthai_drive_scan_assets_v1';
 const DRIVE_LAST_SYNC_STORAGE_KEY = 'hungthai_drive_last_sync_v1';
+
+const isGoogleDriveMediaUrl = (url?: string | null): boolean => {
+  if (!url) return false;
+  return /drive\.google\.com|drive\.usercontent\.google\.com|lh3\.googleusercontent\.com\/d\/|\/api\/media\/drive-video/i.test(
+    url
+  );
+};
+
+const hasGoogleDriveMedia = (item?: {
+  fileId?: string;
+  directStreamUrl?: string;
+  previewIframeUrl?: string;
+  directImageUrl?: string;
+}): boolean => {
+  if (!item) return false;
+  return (
+    isGoogleDriveMediaUrl(item.fileId) ||
+    isGoogleDriveMediaUrl(item.directStreamUrl) ||
+    isGoogleDriveMediaUrl(item.previewIframeUrl) ||
+    isGoogleDriveMediaUrl(item.directImageUrl)
+  );
+};
 
 export interface DriveBannerItem extends PickedDriveVideo {
   assignedPage: BannerPageKey | null;
@@ -106,14 +128,45 @@ function readJsonStorage<T>(key: string, fallback: T): T {
   }
 }
 
+const isGifMediaUrl = (url?: string | null): boolean => {
+  if (!url) return false;
+  return /\.gif(\?|#|$)/i.test(url.trim());
+};
+
+const hasInvalidOrGifBannerMedia = (item?: {
+  fileId?: string;
+  fileName?: string;
+  mimeType?: string;
+  directStreamUrl?: string;
+  previewIframeUrl?: string;
+  directImageUrl?: string;
+}): boolean => {
+  if (!item) return true;
+  if (hasGoogleDriveMedia(item)) return true;
+  return (
+    item.mimeType === 'image/gif' ||
+    isGifMediaUrl(item.fileName) ||
+    isGifMediaUrl(item.fileId) ||
+    isGifMediaUrl(item.directStreamUrl) ||
+    isGifMediaUrl(item.previewIframeUrl) ||
+    isGifMediaUrl(item.directImageUrl)
+  );
+};
+
 function getInitialBannerAssignments(): BannerAssignmentsMap {
   const defaults: BannerAssignmentsMap = { ...DEFAULT_DRIVE_BANNER_ASSIGNMENTS };
   if (typeof window === 'undefined') return defaults;
 
-  const stored = readJsonStorage<BannerAssignmentsMap>(DRIVE_BANNER_MAP_STORAGE_KEY, {});
+  const rawStored = readJsonStorage<BannerAssignmentsMap>(DRIVE_BANNER_MAP_STORAGE_KEY, {});
+  const stored: BannerAssignmentsMap = {};
+  (Object.keys(rawStored) as BannerPageKey[]).forEach((key) => {
+    const item = rawStored[key];
+    if (item && !hasInvalidOrGifBannerMedia(item)) {
+      stored[key] = item;
+    }
+  });
   const seededFlag = localStorage.getItem(DRIVE_BANNER_SEED_VERSION_KEY);
 
-  // Nạp mặc định 9 liên kết Google Drive [Video Banner] khi chưa từng đồng bộ bản mới
   if (!seededFlag) {
     try {
       localStorage.setItem(DRIVE_BANNER_SEED_VERSION_KEY, 'applied');
@@ -121,23 +174,25 @@ function getInitialBannerAssignments(): BannerAssignmentsMap {
       // ignore storage errors
     }
     const merged: BannerAssignmentsMap = { ...stored, ...defaults };
-    // Gỡ liên kết Hình nền.mp4 cũ trên 'home' nếu từng tự khớp nhầm trước đây
     if (merged.home?.fileName === 'Hình nền.mp4') {
       delete merged.home;
     }
     return merged;
   }
 
-  return Object.keys(stored).length > 0 ? stored : defaults;
+  return Object.keys(stored).length > 0 ? { ...defaults, ...stored } : defaults;
 }
 
 export const BannerVideoProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [pickedVideos, setPickedVideos] = useState<DriveBannerItem[]>(() => {
-    const data = readJsonStorage<DriveBannerItem[]>(DRIVE_PICKED_VIDEOS_STORAGE_KEY, []);
+    const rawData = readJsonStorage<DriveBannerItem[]>(DRIVE_PICKED_VIDEOS_STORAGE_KEY, []);
+    const data = Array.isArray(rawData)
+      ? rawData.filter((item) => !hasInvalidOrGifBannerMedia(item))
+      : [];
     const defaultsList = Object.values(DEFAULT_DRIVE_BANNER_ASSIGNMENTS).filter(
-      (item): item is DriveBannerDefaultEntry => Boolean(item)
+      (item): item is DriveBannerDefaultEntry => Boolean(item) && !hasInvalidOrGifBannerMedia(item)
     );
-    if (Array.isArray(data) && data.length > 0) {
+    if (data.length > 0) {
       const existingPages = new Set(data.map((d) => d.assignedPage).filter(Boolean));
       const missingDefaults = defaultsList.filter((d) => !existingPages.has(d.assignedPage));
       return missingDefaults.length > 0 ? [...data, ...missingDefaults] : data;
@@ -150,7 +205,7 @@ export const BannerVideoProvider: React.FC<{ children: ReactNode }> = ({ childre
   });
   const [scannedAssets, setScannedAssets] = useState<DriveScannedAssetItem[]>(() => {
     const data = readJsonStorage<DriveScannedAssetItem[]>(DRIVE_SCAN_ASSETS_STORAGE_KEY, []);
-    return Array.isArray(data) ? data : [];
+    return Array.isArray(data) ? data.filter((item) => !hasInvalidOrGifBannerMedia(item)) : [];
   });
   const [bannerAssignments, setBannerAssignments] = useState<BannerAssignmentsMap>(() =>
     getInitialBannerAssignments()
@@ -169,7 +224,11 @@ export const BannerVideoProvider: React.FC<{ children: ReactNode }> = ({ childre
     const cleaned: ServiceAssignmentsMap = {};
     (Object.keys(rawMap) as ServiceDomainKey[]).forEach((key) => {
       const item = rawMap[key];
-      if (item && (!item.directImageUrl || !legacyUrls.has(item.directImageUrl))) {
+      if (
+        item &&
+        !hasGoogleDriveMedia(item) &&
+        (!item.directImageUrl || !legacyUrls.has(item.directImageUrl))
+      ) {
         cleaned[key] = item;
       }
     });

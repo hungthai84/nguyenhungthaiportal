@@ -65,7 +65,7 @@ html.dark[data-card-style="walnut-wood"] {
   --glass-bg: linear-gradient(145deg, #3A2214 0%, #2A190F 52%, #1B1009 100%);
   --glass-border: rgba(245, 196, 120, 0.34);
   --card-border-width: 1.5px;
-  --banner-transparent-bg: rgba(27, 16, 9, 0.22);
+  --banner-transparent-bg: #1B1009;
 
   --radius-main: 14px;
   --radius-primary-surface: var(--radius-main, 14px);
@@ -83,12 +83,12 @@ html.dark[data-card-style="walnut-wood"] {
   --bg-header: linear-gradient(145deg, #3A2214 0%, #2A190F 55%, #1B1009 100%);
   --bg-footer: linear-gradient(145deg, #3A2214 0%, #2A190F 55%, #1B1009 100%);
   --bg-card: linear-gradient(145deg, #3A2214 0%, #2A190F 52%, #1B1009 100%);
-  --bg-subcard: linear-gradient(145deg, rgba(46, 28, 17, 0.96) 0%, rgba(27, 16, 9, 0.98) 100%);
-  --bg-subcard-hover: rgba(58, 34, 20, 0.92);
-  --bg-nested-card: rgba(24, 14, 8, 0.94);
+  --bg-subcard: linear-gradient(145deg, #2E1C11 0%, #1B1009 100%);
+  --bg-subcard-hover: #3A2214;
+  --bg-nested-card: #180E08;
   --bg-button-primary: linear-gradient(135deg, #F5C478 0%, #D99B4E 100%);
   --text-button-primary: #1B1009;
-  --bg-button-secondary: rgba(34, 20, 12, 0.94);
+  --bg-button-secondary: #22140C;
   --text-button-secondary: #FFFBF4;
   --bg-popup: linear-gradient(145deg, #351F12 0%, #1B1009 100%);
   --bg-modal: linear-gradient(145deg, #351F12 0%, #1B1009 100%);
@@ -98,15 +98,15 @@ html.dark[data-card-style="walnut-wood"] {
   --border-modal: #4E2F1B;
   --bg-dropdown: linear-gradient(145deg, #351F12 0%, #1B1009 100%);
   --bg-navigation: linear-gradient(145deg, #2F1C10 0%, #190F08 100%);
-  --bg-tab: rgba(36, 21, 13, 0.94);
-  --bg-input: rgba(22, 13, 8, 0.92);
+  --bg-tab: #24150D;
+  --bg-input: #160D08;
   --border-input: rgba(245, 196, 120, 0.42);
   --border-input-focus: #F5C478;
   --text-input: #FFFBF4;
   --text-placeholder: rgba(245, 233, 214, 0.68);
-  --bg-table: rgba(32, 19, 11, 0.94);
-  --bg-table-head: rgba(21, 12, 7, 0.98);
-  --bg-table-row-alt: rgba(46, 28, 17, 0.58);
+  --bg-table: #20130B;
+  --bg-table-head: #150C07;
+  --bg-table-row-alt: #2B1A10;
   --border-table: rgba(245, 196, 120, 0.24);
   --bg-nav-button-opaque: #24150C;
 
@@ -166,10 +166,10 @@ html.dark[data-card-style="walnut-wood"] {
   --pillar-heading: #FFFBF4;
   --pillar-sub: #F5E9D6;
   --pillar-body: #F5E9D6;
-  --pillar-badge-bg: rgba(24, 14, 8, 0.88);
+  --pillar-badge-bg: #180E08;
   --pillar-badge-text: #F5C478;
   --pillar-divider: rgba(245, 196, 120, 0.28);
-  --pillar-progress-track: rgba(24, 14, 8, 0.88);
+  --pillar-progress-track: #180E08;
   --pillar-progress-fill: linear-gradient(90deg, #D99B4E, #F5C478);
   --page-header-divider: rgba(245, 196, 120, 0.28);
   --page-header-overlay-bg: linear-gradient(145deg, #3A2214 0%, #24150C 55%, #2F1C10 100%);
@@ -225,8 +225,20 @@ html.dark[data-card-style="walnut-wood"] {
   --ambient-main-glow: 0 0 64px -12px rgba(245, 196, 120, 0.14), 0 0 112px -18px rgba(10, 5, 2, 0.50);
   --ambient-edge-border: rgba(245, 196, 120, 0.36);
 
-  /* 4-Tier Surface Tokens (Walnut Wood Grain & Solid Brass Hairline Inlay) */
-  --surface-primary-bg: linear-gradient(145deg, rgba(58, 34, 20, 0.84) 0%, rgba(42, 25, 15, 0.82) 55%, rgba(27, 16, 9, 0.86) 100%);
+  /* 4-Tier Surface Tokens (100% Opaque Walnut Wood Grain & Solid Brass Hairline Inlay) */
+  --surface-primary-bg:
+    repeating-linear-gradient(
+      91deg,
+      rgba(245, 196, 120, 0.025) 0px,
+      rgba(245, 196, 120, 0.025) 1px,
+      transparent 1px,
+      transparent 14px,
+      rgba(12, 6, 3, 0.16) 14px,
+      rgba(12, 6, 3, 0.16) 17px,
+      transparent 17px,
+      transparent 34px
+    ),
+    linear-gradient(145deg, #3A2214 0%, #2A190F 55%, #1B1009 100%);
   --surface-primary-border: #4E2F1B;
   --surface-primary-border-hover: rgba(245, 196, 120, 0.54);
   --surface-primary-outline-hover: rgba(245, 196, 120, 0.72);
@@ -236,8 +248,8 @@ html.dark[data-card-style="walnut-wood"] {
   --surface-header-shadow-hover: var(--elevation-primary-surface-hover);
   --surface-footer-shadow: var(--elevation-primary-surface);
   --surface-footer-shadow-hover: var(--elevation-primary-surface-hover);
-  --surface-primary-blur: 10px;
-  --surface-primary-saturate: 106%;
+  --surface-primary-blur: 0px;
+  --surface-primary-saturate: 100%;
   --surface-secondary-bg: var(--bg-card);
   --surface-secondary-border: #4E2F1B;
   --surface-secondary-shadow: var(--shadow-card);
@@ -247,7 +259,7 @@ html.dark[data-card-style="walnut-wood"] {
   --surface-tertiary-shadow: var(--shadow-subcard);
   --surface-tertiary-blur: 0px;
   --surface-interactive-bg: var(--bg-nav-pill);
-  --surface-interactive-hover: rgba(68, 40, 24, 0.96);
+  --surface-interactive-hover: #442818;
   --surface-interactive-active: linear-gradient(135deg, #56331D 0%, #3A2214 55%, #482A18 100%);
   --surface-interactive-border: #4E2F1B;
   --surface-interactive-shadow: var(--shadow-nav-pill);
@@ -313,11 +325,12 @@ html[data-card-style="walnut-wood"] :is(
   [id^="letter-card-"]
 ) {
   background: var(--surface-primary-bg) !important;
+  background-color: #2A190F !important;
   border: 1.5px solid #4E2F1B !important;
   color: #FFFBF4 !important;
   box-shadow: var(--layer-l1-shadow, var(--elevation-primary-surface)) !important;
-  backdrop-filter: blur(var(--surface-primary-blur, 10px)) saturate(var(--surface-primary-saturate, 106%)) !important;
-  -webkit-backdrop-filter: blur(var(--surface-primary-blur, 10px)) saturate(var(--surface-primary-saturate, 106%)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   outline: 1px solid rgba(245, 196, 120, 0.24);
   outline-offset: -5px;
 }
@@ -372,7 +385,7 @@ html[data-card-style="walnut-wood"] [id$="-page-root"] {
 html[data-card-style="walnut-wood"] [data-section-card="true"]:not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(#horoscope-card-profile):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#horoscope-destiny-card):not(#horoscope-pillars-container):not(#horoscope-slide-3):not(#horoscope-lookup-card):not(#el-p10-div-114):not(#el-p10-div-170):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]),
 html[data-card-style="walnut-wood"] [data-element-type="card"]:not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(#horoscope-card-profile):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#horoscope-destiny-card):not(#horoscope-pillars-container):not(#horoscope-slide-3):not(#horoscope-lookup-card):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#about-intro-card-1):not(#about-intro-card-2):not(#about-intro-grid-2),
 html[data-card-style="walnut-wood"] [data-ui="card"]:not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]),
-html[data-card-style="walnut-wood"] article:not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]),
+html[data-card-style="walnut-wood"] article:not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.drmario-v2-card):not([id^="drmario-pill-"]):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]),
 html[data-card-style="walnut-wood"] .glass-card:not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(#horoscope-card-profile):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#horoscope-destiny-card):not(#horoscope-pillars-container):not(#horoscope-slide-3):not(#horoscope-lookup-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]),
 html[data-card-style="walnut-wood"] .bento-card:not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(#horoscope-card-profile):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#horoscope-destiny-card):not(#horoscope-pillars-container):not(#horoscope-slide-3):not(#horoscope-lookup-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]),
 html[data-card-style="walnut-wood"] .system-item:not(#app-header):not(#app-footer),
@@ -443,43 +456,45 @@ html[data-card-style="walnut-wood"] #app-footer .nav-pill-wrapper {
   box-shadow: none !important;
 }
 
-html[data-card-style="walnut-wood"] #app-header nav button.nav-pill,
+html[data-card-style="walnut-wood"] #app-header nav button.nav-pill:not(.nav-item-btn),
 html[data-card-style="walnut-wood"] #header-btn-hungthai-avatar,
-html[data-card-style="walnut-wood"] #footer-lang-btn,
-html[data-card-style="walnut-wood"] #footer-appearance-btn,
-html[data-card-style="walnut-wood"] #footer-theme-mode-btn,
-html[data-card-style="walnut-wood"] #footer-wallpaper-btn,
-html[data-card-style="walnut-wood"] #footer-pdf-btn,
-html[data-card-style="walnut-wood"] #footer-ai-btn {
+html[data-card-style="walnut-wood"] #footer-lang-btn:not(.nav-item-btn),
+html[data-card-style="walnut-wood"] #footer-appearance-btn:not(.nav-item-btn),
+html[data-card-style="walnut-wood"] #footer-theme-mode-btn:not(.nav-item-btn),
+html[data-card-style="walnut-wood"] #footer-wallpaper-btn:not(.nav-item-btn),
+html[data-card-style="walnut-wood"] #footer-pdf-btn:not(.nav-item-btn),
+html[data-card-style="walnut-wood"] #footer-ai-btn:not(.nav-item-btn) {
   background: linear-gradient(145deg, #3A2214 0%, #24150C 52%, #2F1C10 100%) !important;
   border-color: #4E2F1B !important;
   box-shadow: 0 6px 14px rgba(10, 5, 2, 0.54), inset 0 1px 2px rgba(245, 196, 120, 0.14), inset 0 -2px 4px rgba(10, 5, 2, 0.68) !important;
   outline: 1px solid rgba(245, 196, 120, 0.24);
   outline-offset: -3px;
   color: #FFFBF4 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-html[data-card-style="walnut-wood"] #app-header nav button.nav-pill:hover,
+html[data-card-style="walnut-wood"] #app-header nav button.nav-pill:not(.nav-item-btn):hover,
 html[data-card-style="walnut-wood"] #header-btn-hungthai-avatar:hover,
-html[data-card-style="walnut-wood"] #footer-lang-btn:hover,
-html[data-card-style="walnut-wood"] #footer-appearance-btn:hover,
-html[data-card-style="walnut-wood"] #footer-theme-mode-btn:hover,
-html[data-card-style="walnut-wood"] #footer-wallpaper-btn:hover,
-html[data-card-style="walnut-wood"] #footer-pdf-btn:hover,
-html[data-card-style="walnut-wood"] #footer-ai-btn:hover {
+html[data-card-style="walnut-wood"] #footer-lang-btn:not(.nav-item-btn):hover,
+html[data-card-style="walnut-wood"] #footer-appearance-btn:not(.nav-item-btn):hover,
+html[data-card-style="walnut-wood"] #footer-theme-mode-btn:not(.nav-item-btn):hover,
+html[data-card-style="walnut-wood"] #footer-wallpaper-btn:not(.nav-item-btn):hover,
+html[data-card-style="walnut-wood"] #footer-pdf-btn:not(.nav-item-btn):hover,
+html[data-card-style="walnut-wood"] #footer-ai-btn:not(.nav-item-btn):hover {
   border-color: rgba(245, 196, 120, 0.58) !important;
   outline-color: rgba(245, 196, 120, 0.48) !important;
 }
 
 html[data-card-style="walnut-wood"] :is(
-  #app-header nav button.nav-pill,
+  #app-header nav button.nav-pill:not(.nav-item-btn),
   #header-btn-hungthai-avatar,
-  #footer-lang-btn,
-  #footer-appearance-btn,
-  #footer-theme-mode-btn,
-  #footer-wallpaper-btn,
-  #footer-pdf-btn,
-  #footer-ai-btn
+  #footer-lang-btn:not(.nav-item-btn),
+  #footer-appearance-btn:not(.nav-item-btn),
+  #footer-theme-mode-btn:not(.nav-item-btn),
+  #footer-wallpaper-btn:not(.nav-item-btn),
+  #footer-pdf-btn:not(.nav-item-btn),
+  #footer-ai-btn:not(.nav-item-btn)
 ):is([aria-current="page"], [data-active="true"]) {
   background: linear-gradient(145deg, #56331D 0%, #3A2214 52%, #482A18 100%) !important;
   border-color: #F5C478 !important;
@@ -491,14 +506,14 @@ html[data-card-style="walnut-wood"] :is(
 
 /* Circular Menu Icon Medallion Inside Header & Footer Nav Pills */
 html[data-card-style="walnut-wood"] :is(
-  #app-header nav button.nav-pill,
+  #app-header nav button.nav-pill:not(.nav-item-btn),
   button#header-btn-hungthai-avatar,
-  #footer-lang-btn,
-  #footer-appearance-btn,
-  #footer-theme-mode-btn,
-  #footer-wallpaper-btn,
-  #footer-pdf-btn,
-  #footer-ai-btn
+  #footer-lang-btn:not(.nav-item-btn),
+  #footer-appearance-btn:not(.nav-item-btn),
+  #footer-theme-mode-btn:not(.nav-item-btn),
+  #footer-wallpaper-btn:not(.nav-item-btn),
+  #footer-pdf-btn:not(.nav-item-btn),
+  #footer-ai-btn:not(.nav-item-btn)
 ):not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-badge {
   background: #F5C478 !important;
   background-color: #F5C478 !important;
@@ -508,18 +523,18 @@ html[data-card-style="walnut-wood"] :is(
 }
 
 html[data-card-style="walnut-wood"] :is(
-  #app-header nav button.nav-pill,
+  #app-header nav button.nav-pill:not(.nav-item-btn),
   #header-btn-hungthai-avatar,
-  #footer-lang-btn,
-  #footer-appearance-btn,
-  #footer-theme-mode-btn,
-  #footer-wallpaper-btn,
-  #footer-pdf-btn,
-  #footer-ai-btn
+  #footer-lang-btn:not(.nav-item-btn),
+  #footer-appearance-btn:not(.nav-item-btn),
+  #footer-theme-mode-btn:not(.nav-item-btn),
+  #footer-wallpaper-btn:not(.nav-item-btn),
+  #footer-pdf-btn:not(.nav-item-btn),
+  #footer-ai-btn:not(.nav-item-btn)
 ):is([aria-current="page"], [data-active="true"]) .nav-pill-icon-badge {
   background: linear-gradient(145deg, #3A2214 0%, #1B1009 100%) !important;
   border: 1px solid #F5C478 !important;
-  --tw-ring-color: rgba(27, 16, 9, 0.94) !important;
+  --tw-ring-color: #1B1009 !important;
   box-shadow: none !important;
 }
 
@@ -586,7 +601,7 @@ html[data-card-style="walnut-wood"] #footer-theme-popup button {
 
 html[data-card-style="walnut-wood"] #footer-lang-popup button:hover,
 html[data-card-style="walnut-wood"] #footer-theme-popup button:not(.theme-switch-btn):hover {
-  background: rgba(68, 40, 24, 0.85) !important;
+  background: #442818 !important;
 }
 
 html[data-card-style="walnut-wood"] #footer-lang-popup button.bg-emerald-600 {
@@ -605,7 +620,7 @@ html[data-card-style="walnut-wood"] #footer-lang-popup button > div > div:first-
 
 html[data-card-style="walnut-wood"] #footer-nav-capsule #footer-prev-btn,
 html[data-card-style="walnut-wood"] #footer-nav-capsule #footer-next-btn {
-  background: rgba(255, 255, 255, 0.92) !important;
+  background: #FFFBF4 !important;
   border: 1px solid rgba(245, 222, 179, 0.55) !important;
   color: #3A1F0A !important;
 }
@@ -637,7 +652,7 @@ html[data-card-style="walnut-wood"] #experience-results-card,
 html[data-card-style="walnut-wood"] #experience-commitments-card,
 html[data-card-style="walnut-wood"] #experience-products-card,
 html[data-card-style="walnut-wood"] #experience-memories-card {
-  background: linear-gradient(145deg, rgba(50, 30, 18, 0.95) 0%, rgba(27, 16, 9, 0.98) 100%) !important;
+  background: linear-gradient(145deg, #321E12 0%, #1B1009 100%) !important;
   border: 1.5px solid #4E2F1B !important;
   outline: 1px solid rgba(245, 196, 120, 0.22);
   outline-offset: -4px;
@@ -652,7 +667,7 @@ html[data-card-style="walnut-wood"] .experience-milestone-card [data-subcard="tr
 html[data-card-style="walnut-wood"] #experience-banner-card .exp-detail-subcard,
 html[data-card-style="walnut-wood"] .exp-detail-card .exp-detail-subcard,
 html[data-card-style="walnut-wood"] #skills-languages-section .exp-detail-subcard {
-  background: linear-gradient(145deg, rgba(40, 24, 14, 0.96) 0%, rgba(21, 12, 7, 0.98) 100%) !important;
+  background: linear-gradient(145deg, #28180E 0%, #150C07 100%) !important;
   border: 1px solid rgba(245, 196, 120, 0.26) !important;
   outline: 1px solid rgba(245, 196, 120, 0.18);
   outline-offset: -3px;
@@ -714,7 +729,7 @@ html[data-card-style="walnut-wood"] .skill-swot-subcard .swot-skill-name {
 }
 
 html[data-card-style="walnut-wood"] .skill-swot-subcard .swot-skill-track {
-  background: rgba(19, 11, 6, 0.90) !important;
+  background: #130B06 !important;
   border: 1px solid rgba(245, 196, 120, 0.26);
 }
 
@@ -796,35 +811,41 @@ html[data-card-style="walnut-wood"] .service-card .service-divider {
   border-color: rgba(245, 196, 120, 0.24) !important;
 }
 
-/* Bento Tones Harmonized into Walnut Wood Panels */
+/* Bento Tones Harmonized into Opaque Walnut Wood Panels */
 html[data-card-style="walnut-wood"] .bento-tone-indigo,
 html[data-card-style="walnut-wood"] .bento-tone-blue,
 html[data-card-style="walnut-wood"] .bento-tone-sky {
-  background: linear-gradient(145deg, rgba(58, 34, 20, 0.96) 0%, rgba(30, 18, 10, 0.98) 100%) !important;
+  background: linear-gradient(145deg, #3A2214 0%, #1E120A 100%) !important;
   border: 1.5px solid #4E2F1B !important;
   outline: 1px solid rgba(245, 196, 120, 0.24);
   outline-offset: -4px;
   color: #FFFBF4 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 html[data-card-style="walnut-wood"] .bento-tone-cyan,
 html[data-card-style="walnut-wood"] .bento-tone-teal,
 html[data-card-style="walnut-wood"] .bento-tone-emerald {
-  background: linear-gradient(145deg, rgba(52, 31, 18, 0.96) 0%, rgba(27, 16, 9, 0.98) 100%) !important;
+  background: linear-gradient(145deg, #341F12 0%, #1B1009 100%) !important;
   border: 1.5px solid #4E2F1B !important;
   outline: 1px solid rgba(245, 196, 120, 0.24);
   outline-offset: -4px;
   color: #FFFBF4 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 html[data-card-style="walnut-wood"] .bento-tone-purple,
 html[data-card-style="walnut-wood"] .bento-tone-pink,
 html[data-card-style="walnut-wood"] .bento-tone-amber {
-  background: linear-gradient(145deg, rgba(62, 36, 20, 0.96) 0%, rgba(32, 19, 11, 0.98) 100%) !important;
+  background: linear-gradient(145deg, #3E2414 0%, #20130B 100%) !important;
   border: 1.5px solid #4E2F1B !important;
   outline: 1px solid rgba(245, 196, 120, 0.24);
   outline-offset: -4px;
   color: #FFFBF4 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 /* Popups, Dropdowns & Modals */
@@ -857,7 +878,7 @@ html[data-card-style="walnut-wood"] .theme-modal-footer {
 }
 
 html[data-card-style="walnut-wood"] .theme-modal-subcard {
-  background: linear-gradient(145deg, rgba(46, 28, 17, 0.96) 0%, rgba(24, 14, 8, 0.98) 100%) !important;
+  background: linear-gradient(145deg, #2E1C11 0%, #180E08 100%) !important;
   border: 1.5px solid #4E2F1B !important;
   outline: 1px solid rgba(245, 196, 120, 0.20);
   outline-offset: -3px;
@@ -907,7 +928,7 @@ html[data-card-style="walnut-wood"] .bento-card:not(.hero-banner):not(.banner-ca
 }
 
 html[data-card-style="walnut-wood"] #interview-answers-card .exp-detail-subcard {
-  background: linear-gradient(145deg, rgba(44, 26, 15, 0.96) 0%, rgba(22, 13, 8, 0.98) 100%) !important;
+  background: linear-gradient(145deg, #2C1A0F 0%, #160D08 100%) !important;
   border: 1px solid rgba(245, 196, 120, 0.28) !important;
   outline: 1px solid rgba(245, 196, 120, 0.18);
   outline-offset: -3px;
@@ -943,9 +964,11 @@ html[data-card-style="walnut-wood"] [role="button"]:focus-visible {
 html[data-card-style="walnut-wood"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 html[data-card-style="walnut-wood"] textarea,
 html[data-card-style="walnut-wood"] select {
-  background-color: rgba(22, 13, 8, 0.92) !important;
+  background-color: #160D08 !important;
   border-color: rgba(245, 196, 120, 0.42) !important;
   color: #FFFBF4 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 html[data-card-style="walnut-wood"] input::placeholder,
@@ -1054,7 +1077,7 @@ html[data-card-style="walnut-wood"] .hero-banner input[type="text"],
 html[data-card-style="walnut-wood"] .hero-banner input[type="search"],
 html[data-card-style="walnut-wood"] .banner-card input[type="text"],
 html[data-card-style="walnut-wood"] .banner-card input[type="search"] {
-  background: rgba(20, 12, 7, 0.92) !important;
+  background: #140C07 !important;
   border: 1.5px solid rgba(245, 196, 120, 0.38) !important;
   color: #FFFBF4 !important;
   box-shadow: inset 0 2px 5px rgba(10, 5, 2, 0.58) !important;
@@ -1069,7 +1092,7 @@ html[data-card-style="walnut-wood"] .hero-banner div:has(> input[type="text"]),
 html[data-card-style="walnut-wood"] .hero-banner div:has(> input[type="search"]),
 html[data-card-style="walnut-wood"] .banner-card div:has(> input[type="text"]),
 html[data-card-style="walnut-wood"] .banner-card div:has(> input[type="search"]) {
-  background: rgba(20, 12, 7, 0.92) !important;
+  background: #140C07 !important;
   border-color: rgba(245, 196, 120, 0.42) !important;
 }
 
@@ -1100,7 +1123,7 @@ html[data-card-style="walnut-wood"] .banner-card [role="option"] {
 
 html[data-card-style="walnut-wood"] .hero-banner [role="option"]:hover,
 html[data-card-style="walnut-wood"] .banner-card [role="option"]:hover {
-  background: rgba(68, 40, 24, 0.85) !important;
+  background: #442818 !important;
   border-color: rgba(245, 196, 120, 0.42) !important;
 }
 
@@ -1127,7 +1150,7 @@ html[data-card-style="walnut-wood"] #ai-assistant-hero-banner,
 html[data-card-style="walnut-wood"] #interview-questions-card,
 html[data-card-style="walnut-wood"] #pdf-hero-banner,
 html[data-card-style="walnut-wood"] [id$="-hero-banner"] {
-  background: var(--banner-transparent-bg, rgba(27, 16, 9, 0.22)) !important;
+  background: #1B1009 !important;
   border: 1.5px solid #4E2F1B !important;
   box-shadow: var(--shadow-card) !important;
   color: #FFFBF4 !important;
@@ -1194,12 +1217,14 @@ html[data-card-style="walnut-wood"] .education-subcard,
 html[data-card-style="walnut-wood"] .letter-subcard,
 html[data-card-style="walnut-wood"] .letter-header-subcard,
 html[data-card-style="walnut-wood"] .letter-footer-subcard {
-  background: linear-gradient(145deg, rgba(46, 28, 17, 0.96) 0%, rgba(24, 14, 8, 0.98) 100%) !important;
+  background: linear-gradient(145deg, #2E1C11 0%, #180E08 100%) !important;
   border: 1.5px solid #4E2F1B !important;
   outline: 1px solid rgba(245, 196, 120, 0.22);
   outline-offset: -4px;
   box-shadow: var(--shadow-subcard) !important;
   color: #FFFBF4 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 html[data-card-style="walnut-wood"] .project-detail-subcard *:not(.subcard-title-synced):not(.card-title-synced):not([data-subcard-title]):not([data-card-title]):not(.subcard-header-sync):not(.subcard-header-sync *):not(.card-header-sync):not(.card-header-sync *):not(svg):not(.web-icon),
@@ -1230,7 +1255,7 @@ html[data-card-style="walnut-wood"] .project-card-btn-primary {
 }
 
 html[data-card-style="walnut-wood"] .project-detail-toc-btn[data-active="false"] {
-  background: rgba(27, 16, 9, 0.90) !important;
+  background: #1B1009 !important;
   border: 1px solid rgba(245, 196, 120, 0.28) !important;
   color: #FFFBF4 !important;
   backdrop-filter: none !important;
@@ -1238,7 +1263,7 @@ html[data-card-style="walnut-wood"] .project-detail-toc-btn[data-active="false"]
 }
 
 html[data-card-style="walnut-wood"] .project-detail-toc-btn[data-active="false"]:hover {
-  background: rgba(58, 34, 20, 0.96) !important;
+  background: #3A2214 !important;
   border-color: #F5C478 !important;
 }
 
@@ -1306,14 +1331,14 @@ html[data-card-style="walnut-wood"] .theme-pip-footer {
 }
 
 html[data-card-style="walnut-wood"] .theme-table {
-  background: rgba(32, 19, 11, 0.94) !important;
+  background: #20130B !important;
   border-color: rgba(245, 196, 120, 0.24) !important;
   color: #FFFBF4 !important;
 }
 
 html[data-card-style="walnut-wood"] .theme-table thead,
 html[data-card-style="walnut-wood"] .theme-table th {
-  background: rgba(21, 12, 7, 0.98) !important;
+  background: #150C07 !important;
   color: #F5C478 !important;
   border-color: rgba(245, 196, 120, 0.24) !important;
 }
@@ -1327,7 +1352,7 @@ html[data-card-style="walnut-wood"] #horoscope-filter-listbox button:not([data-s
 html[data-card-style="walnut-wood"] #systems-filter-listbox button:hover,
 html[data-card-style="walnut-wood"] #memories-filter-listbox button:hover,
 html[data-card-style="walnut-wood"] #horoscope-filter-listbox button:hover {
-  background: rgba(68, 40, 24, 0.85) !important;
+  background: #442818 !important;
   color: #FFFBF4 !important;
 }
 
@@ -1503,7 +1528,40 @@ html:is([data-card-style="walnut-wood"], [data-theme="walnut-wood"]) :is(
 }
 
 /* 6. ĐỒNG BỘ NÚT HEADER & FOOTER ĐẢM BẢO 100% TÔNG MÀU GỖ ÓC CHÓ */
-html:is([data-card-style="walnut-wood"], [data-theme="walnut-wood"]) :is(#app-header, #app-footer) .nav-pill .nav-pill-title {
+html:is([data-card-style="walnut-wood"], [data-theme="walnut-wood"]) :is(
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  #weather-widget-card,
+  #footer-nav-capsule,
+  #el-p0-div-16
+) {
+  background: linear-gradient(145deg, #442818 0%, #2A190F 100%) !important;
+  border: 1px solid rgba(245, 196, 120, 0.45) !important;
+  color: #F5C478 !important;
+  box-shadow: 0 8px 20px rgba(20, 10, 4, 0.45), inset 0 1px 0 rgba(245, 196, 120, 0.14) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:is([data-card-style="walnut-wood"], [data-theme="walnut-wood"]) :is(
+  #mobile-nav-menu-popup,
+  #footer-theme-popup,
+  #footer-lang-popup,
+  .theme-popup,
+  .banner-dropdown-menu,
+  .spring-dropdown-menu,
+  [role="listbox"]
+) {
+  background: linear-gradient(148deg, #3A2214 0%, #24150C 100%) !important;
+  border: 1.5px solid rgba(245, 196, 120, 0.48) !important;
+  color: #FFFBF4 !important;
+  box-shadow: 0 20px 44px rgba(15, 8, 4, 0.72) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:is([data-card-style="walnut-wood"], [data-theme="walnut-wood"]) :is(#app-header, #app-footer, #header-pin-btn-wrapper) .nav-pill .nav-pill-title {
   color: #F5C478 !important;
 }
 
@@ -1518,7 +1576,7 @@ html:is([data-card-style="walnut-wood"], [data-theme="walnut-wood"]) :is(#app-he
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35) !important;
 }
 
-html:is([data-card-style="walnut-wood"], [data-theme="walnut-wood"]) :is(#app-header, #app-footer) .nav-pill:not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
+html:is([data-card-style="walnut-wood"], [data-theme="walnut-wood"]) :is(#app-header, #app-footer, #header-pin-btn-wrapper) .nav-pill:not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
   color: #2A190F !important;
   stroke: #2A190F !important;
 }
@@ -1566,9 +1624,14 @@ html[data-card-style="walnut-wood"] button#home-hero-video-mute-btn svg {
 }
 
 /* 8. NÚT ĐIỀU HƯỚNG TRANG & NÚT TRANG CHỦ THEME GỖ ÓC CHÓ */
-html[data-card-style="walnut-wood"] :is(#footer-prev-btn, #footer-next-btn, #footer-page-counter, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn) {
+html[data-card-style="walnut-wood"] :is(#footer-prev-btn, #footer-next-btn, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn) {
   background: #2A190F !important;
   border: 1px solid rgba(245, 196, 120, 0.35) !important;
+  color: #F5C478 !important;
+}
+html[data-card-style="walnut-wood"] :is(#footer-page-counter, #footer-page-icon) {
+  background: transparent !important;
+  border: none !important;
   color: #F5C478 !important;
 }
 html[data-card-style="walnut-wood"] :is(#footer-prev-btn, #footer-next-btn, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn):hover {
@@ -1587,7 +1650,7 @@ html[data-card-style="walnut-wood"] #home-hero-cta-primary svg {
   stroke-width: 2.55 !important;
 }
 html[data-card-style="walnut-wood"] #home-hero-cta-secondary {
-  background: rgba(42, 25, 15, 0.85) !important;
+  background: #2A190F !important;
   border: 1px solid rgba(245, 196, 120, 0.45) !important;
   color: #F5C478 !important;
 }

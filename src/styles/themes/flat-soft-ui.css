@@ -10,24 +10,19 @@
    -------------------------------------------------------------------------- */
 .card-flat-soft-ui {
   background: #FFFFFF !important;
-  border: 1px solid rgba(226, 232, 240, 0.90) !important;
+  border: 1px solid #DFDDD6 !important;
   border-radius: var(--radius-card, 14px) !important;
-  box-shadow:
-    0 1px 3px rgba(15, 23, 42, 0.04),
-    0 6px 18px -2px rgba(15, 23, 42, 0.05),
-    0 16px 32px -8px rgba(15, 23, 42, 0.04) !important;
-  color: #0F172A !important;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05) !important;
+  color: #1C1917 !important;
   transition: transform var(--motion-normal, 220ms) cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow var(--motion-normal, 220ms) ease,
               border-color var(--motion-normal, 220ms) ease !important;
 }
 
 .card-flat-soft-ui:hover {
-  transform: translateY(-2px);
-  border-color: rgba(203, 213, 225, 1) !important;
-  box-shadow:
-    0 4px 6px -1px rgba(15, 23, 42, 0.06),
-    0 12px 24px -4px rgba(15, 23, 42, 0.08) !important;
+  transform: translateY(-1px);
+  border-color: #C8C4B8 !important;
+  box-shadow: 0 4px 10px -2px rgba(28, 25, 23, 0.08) !important;
 }
 
 .card-dark-flat-soft-ui {
@@ -54,43 +49,59 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. FLAT SOFT UI · LIGHT MODE (SÁNG)
+   2. GIAO DIỆN GIẤY PHẲNG · FLAT WHITE PAPER (SÁNG)
+   Pure opaque flat white paper sheets, subtle matte cotton fiber grain,
+   crisp hairline paper-edge borders, zero glass blur, ink-sharp typography.
    -------------------------------------------------------------------------- */
 [data-theme="flat-soft-ui"],
 html[data-card-style="flat-soft-ui"] {
   color-scheme: light;
-  --ambient-wallpaper-opacity: 0.95;
+  --ambient-wallpaper-opacity: 0.96;
+
+  /* Fine Matte White Paper Fiber Grain & Sheet Palette */
+  --paper-sheet-pure: #FFFFFF;
+  --paper-sheet-warm: #FDFCFA;
+  --paper-sheet-soft: #F8F7F3;
+  --paper-sheet-muted: #F2F0EA;
+  --paper-sheet-hover: #F5F4EE;
+  --paper-edge: #E2E0D8;
+  --paper-edge-strong: #D0CDC2;
+  --paper-edge-soft: #EBE9E2;
+  --paper-ink: #1C1917;
+  --paper-ink-secondary: #44403C;
+  --paper-ink-muted: #6B665F;
+  --paper-grain-image: radial-gradient(rgba(28, 25, 23, 0.022) 0.5px, transparent 0.5px);
 
   /* Master Prompt & Palette Tokens */
-  --liquid-page-bg: #F8FAFC;
-  --liquid-page-bg-secondary: #F1F5F9;
-  --liquid-glass-surface: rgba(255, 255, 255, 0.94);
+  --liquid-page-bg: #F5F4F0;
+  --liquid-page-bg-secondary: #EFECE5;
+  --liquid-glass-surface: #FFFFFF;
   --liquid-glass-surface-strong: #FFFFFF;
-  --liquid-glass-border: rgba(226, 232, 240, 0.90);
-  --liquid-text-primary: #0F172A;
-  --liquid-text-secondary: #475569;
+  --liquid-glass-border: #E2E0D8;
+  --liquid-text-primary: #1C1917;
+  --liquid-text-secondary: #44403C;
   --liquid-primary: #4F46E5;
   --liquid-secondary: #0D9488;
-  --liquid-accent-pink: #F43F5E;
+  --liquid-accent-pink: #E11D48;
   --liquid-accent-cyan: #0284C7;
 
   /* Core Color Tokens */
-  --color-bg: #F8FAFC;
-  --color-bg-soft: #F1F5F9;
-  --color-bg-blue: #EFF6FF;
+  --color-bg: #F5F4F0;
+  --color-bg-soft: #EFECE5;
+  --color-bg-blue: #F8F7F3;
   --color-surface: #FFFFFF;
-  --color-surface-elevated: #FFFFFF;
-  --color-surface-indigo: #EEF2FF;
-  --color-surface-cyan: #ECFEFF;
-  --color-surface-green: #F0FDF4;
-  --color-surface-orange: #FFF7ED;
-  --color-surface-pink: #FFF1F2;
-  --color-surface-purple: #FAF5FF;
+  --color-surface-elevated: #FDFCFA;
+  --color-surface-indigo: #F8F7F3;
+  --color-surface-cyan: #F8F7F3;
+  --color-surface-green: #F8F7F3;
+  --color-surface-orange: #F8F7F3;
+  --color-surface-pink: #F8F7F3;
+  --color-surface-purple: #F8F7F3;
 
-  --color-heading: #0F172A;
-  --color-text: #0F172A;
-  --color-text-secondary: #475569;
-  --color-text-muted: #64748B;
+  --color-heading: #1C1917;
+  --color-text: #1C1917;
+  --color-text-secondary: #44403C;
+  --color-text-muted: #6B665F;
   --color-text-inverse: #FFFFFF;
 
   --color-primary: #4F46E5;
@@ -101,119 +112,130 @@ html[data-card-style="flat-soft-ui"] {
   --color-blue: #3B82F6;
   --color-cyan: #06B6D4;
   --color-green: #10B981;
-  --color-amber: #F59E0B;
-  --color-pink: #EC4899;
-  --color-purple: #8B5CF6;
+  --color-amber: #D97706;
+  --color-pink: #E11D48;
+  --color-purple: #7C3AED;
 
   /* Semantic Typography Tokens */
-  --text-primary: #0F172A;
-  --text-heading: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
-  --text-link: #4F46E5;
-  --text-accent: #4F46E5;
-  --text-input: #0F172A;
-  --text-placeholder: #94A3B8;
+  --text-primary: #1C1917;
+  --text-heading: #1C1917;
+  --text-secondary: #44403C;
+  --text-muted: #6B665F;
+  --text-link: #4338CA;
+  --text-accent: #4338CA;
+  --text-input: #1C1917;
+  --text-placeholder: #8A847C;
   --text-on-dark: #FFFFFF;
   --text-button-primary: #FFFFFF;
-  --text-button-secondary: #0F172A;
-  --text-badge: #4338CA;
-  --text-highlight: #4F46E5;
+  --text-button-secondary: #1C1917;
+  --text-badge: #1C1917;
+  --text-highlight: #4338CA;
 
-  /* Semantic Background Tokens */
-  --bg-primary: #F8FAFC;
-  --bg-secondary: #F1F5F9;
-  --bg-app: #F8FAFC;
+  /* Semantic Background Tokens (100% Opaque Flat White Paper) */
+  --bg-primary: #F5F4F0;
+  --bg-secondary: #EFECE5;
+  --bg-app: #F5F4F0;
   --bg-page: transparent;
-  --bg-main: rgba(255, 255, 255, 0.92);
-  --bg-header: rgba(255, 255, 255, 0.95);
-  --bg-footer: rgba(255, 255, 255, 0.95);
+  --bg-main: #FFFFFF;
+  --bg-header: #FFFFFF;
+  --bg-footer: #FFFFFF;
   --bg-card: #FFFFFF;
-  --bg-card-hover: #FFFFFF;
-  --bg-subcard: #F8FAFC;
-  --bg-subcard-hover: #F1F5F9;
-  --bg-nested: #F8FAFC;
-  --bg-nested-card: #F8FAFC;
+  --bg-card-hover: #FDFCFA;
+  --bg-subcard: #F8F7F3;
+  --bg-subcard-hover: #F2F0EA;
+  --bg-nested: #F8F7F3;
+  --bg-nested-card: #F8F7F3;
   --bg-modal: #FFFFFF;
   --bg-popup: #FFFFFF;
   --bg-dropdown: #FFFFFF;
-  --bg-tooltip: #0F172A;
+  --bg-tooltip: #1C1917;
   --bg-input: #FFFFFF;
   --bg-table: #FFFFFF;
-  --bg-table-head: #F8FAFC;
+  --bg-table-head: #F8F7F3;
+  --bg-table-row-alt: #FAF9F6;
   --bg-banner: #FFFFFF;
+  --bg-tab: #F8F7F3;
 
   --bg-nav-button-opaque: #FFFFFF;
   --bg-nav-pill: #FFFFFF;
-  --bg-nav-pill-hover: #F8FAFC;
-  --bg-nav-arrow: #FFFFFF;
-  --border-nav-arrow: rgba(203, 213, 225, 0.90);
-  --text-nav-arrow: #0F172A;
-  --bg-button-primary: linear-gradient(135deg, #4F46E5 0%, #3B82F6 100%);
-  --bg-button-secondary: #F1F5F9;
-  --bg-button-hover: #E2E8F0;
-  --bg-badge: #EEF2FF;
-  --bg-highlight: rgba(79, 70, 229, 0.08);
+  --bg-nav-pill-hover: #F6F5F0;
+  --bg-nav-arrow: #F8F7F3;
+  --border-nav-arrow: #DFDDD6;
+  --text-nav-arrow: #1C1917;
+  --bg-button-primary: #1C1917;
+  --bg-button-secondary: #FFFFFF;
+  --bg-button-hover: #F5F4EE;
+  --bg-badge: #F6F5F0;
+  --bg-highlight: #F3F1EC;
   --bg-banner-pill: #FFFFFF;
-  --border-banner-pill: rgba(203, 213, 225, 0.90);
-  --text-banner-pill: #0F172A;
-  --bg-banner-cta: linear-gradient(135deg, #4F46E5 0%, #3B82F6 100%);
+  --border-banner-pill: #DFDDD6;
+  --text-banner-pill: #1C1917;
+  --bg-banner-cta: #1C1917;
   --text-banner-cta: #FFFFFF;
+  --pillar-badge-bg: #F6F5F0;
+  --pillar-progress-track: #EAE8E1;
 
-  /* Borders & Shadows */
-  --color-border: rgba(226, 232, 240, 0.90);
-  --color-border-soft: rgba(226, 232, 240, 0.65);
-  --border-color: rgba(226, 232, 240, 0.90);
-  --border-card: rgba(226, 232, 240, 0.90);
-  --border-subcard: rgba(226, 232, 240, 0.80);
-  --border-modal: rgba(203, 213, 225, 0.90);
-  --border-input: rgba(203, 213, 225, 0.90);
-  --border-popup: rgba(226, 232, 240, 0.90);
+  /* Crisp Paper Borders & Flat Sheet Hairline Shadows */
+  --color-border: #E2E0D8;
+  --color-border-soft: #EBE9E2;
+  --border-color: #E2E0D8;
+  --border-card: #E2E0D8;
+  --border-subcard: #E8E6DF;
+  --border-modal: #D6D3C9;
+  --border-input: #D6D3C9;
+  --border-popup: #DFDDD6;
   --color-focus-ring: #4F46E5;
 
-  --shadow-card:
-    0 1px 3px rgba(15, 23, 42, 0.04),
-    0 6px 18px -2px rgba(15, 23, 42, 0.05),
-    0 16px 32px -8px rgba(15, 23, 42, 0.04);
-  --shadow-card-hover:
-    0 4px 6px -1px rgba(15, 23, 42, 0.06),
-    0 12px 24px -4px rgba(15, 23, 42, 0.08);
-  --shadow-subcard: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-subcard-hover: 0 4px 12px rgba(15, 23, 42, 0.06);
-  --shadow-nav-pill: 0 1px 3px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --shadow-button: 0 4px 14px rgba(79, 70, 229, 0.30);
-  --shadow-popup: 0 10px 30px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+  --elevation-primary-surface:
+    0 1px 2px rgba(28, 25, 23, 0.05),
+    0 4px 12px -4px rgba(28, 25, 23, 0.06);
+  --layer-l1-shadow:
+    0 1px 2px rgba(28, 25, 23, 0.05),
+    0 4px 12px -4px rgba(28, 25, 23, 0.06);
+  --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-card-hover: 0 4px 10px -2px rgba(28, 25, 23, 0.08);
+  --shadow-subcard: none;
+  --shadow-subcard-hover: 0 2px 6px rgba(28, 25, 23, 0.06);
+  --shadow-nav-pill: 0 1px 2px rgba(28, 25, 23, 0.05);
+  --shadow-button: 0 1px 2px rgba(28, 25, 23, 0.08);
+  --shadow-popup: 0 10px 24px -6px rgba(28, 25, 23, 0.12), 0 2px 6px -1px rgba(28, 25, 23, 0.06);
 
-  /* Surface System Integration */
+  /* Surface System Integration (Pure Flat White Paper) */
+  --shell-surface-bg: #FFFFFF;
+  --shell-surface-border: #E2E0D8;
+  --shell-surface-shadow: 0 1px 2px rgba(28, 25, 23, 0.05), 0 4px 12px -4px rgba(28, 25, 23, 0.06);
   --surface-primary-bg: #FFFFFF;
-  --surface-primary-border: rgba(226, 232, 240, 0.90);
-  --surface-primary-shadow: var(--elevation-primary-surface);
-  --surface-header-shadow: var(--elevation-primary-surface);
-  --surface-footer-shadow: var(--elevation-primary-surface);
-  --shadow-header: var(--elevation-primary-surface);
-  --shadow-main-card: var(--elevation-primary-surface);
-  --shadow-footer: var(--elevation-primary-surface);
+  --surface-primary-border: #E2E0D8;
+  --surface-primary-shadow: 0 1px 2px rgba(28, 25, 23, 0.05), 0 4px 12px -4px rgba(28, 25, 23, 0.06);
+  --surface-header-shadow: 0 1px 2px rgba(28, 25, 23, 0.05), 0 4px 12px -4px rgba(28, 25, 23, 0.06);
+  --surface-footer-shadow: 0 1px 2px rgba(28, 25, 23, 0.05), 0 4px 12px -4px rgba(28, 25, 23, 0.06);
+  --shadow-header: 0 1px 2px rgba(28, 25, 23, 0.05), 0 4px 12px -4px rgba(28, 25, 23, 0.06);
+  --shadow-main-card: 0 1px 2px rgba(28, 25, 23, 0.05), 0 4px 12px -4px rgba(28, 25, 23, 0.06);
+  --shadow-footer: 0 1px 2px rgba(28, 25, 23, 0.05), 0 4px 12px -4px rgba(28, 25, 23, 0.06);
   --surface-primary-blur: 0px;
+  --surface-primary-saturate: 100%;
 
-  --surface-secondary-bg: #F8FAFC;
-  --surface-secondary-border: rgba(226, 232, 240, 0.80);
-  --surface-secondary-shadow: var(--shadow-subcard);
+  --surface-secondary-bg: #FDFCFA;
+  --surface-secondary-border: #E4E2DA;
+  --surface-secondary-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
   --surface-secondary-blur: 0px;
+  --surface-secondary-saturate: 100%;
 
-  --surface-tertiary-bg: #F1F5F9;
-  --surface-tertiary-border: rgba(226, 232, 240, 0.80);
+  --surface-tertiary-bg: #F8F7F3;
+  --surface-tertiary-border: #E8E6DF;
   --surface-tertiary-shadow: none;
   --surface-tertiary-blur: 0px;
+  --surface-tertiary-saturate: 100%;
 
-  --surface-nested-bg: #FFFFFF;
-  --surface-nested-border: rgba(226, 232, 240, 0.80);
-  --surface-nested-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  --surface-nested-bg: #F8F7F3;
+  --surface-nested-border: #E8E6DF;
+  --surface-nested-shadow: none;
   --surface-nested-blur: 0px;
 
   --surface-interactive-bg: #FFFFFF;
-  --surface-interactive-hover: #F8FAFC;
-  --surface-interactive-active: var(--bg-button-primary);
-  --surface-interactive-border: rgba(226, 232, 240, 0.90);
+  --surface-interactive-hover: #F6F5F0;
+  --surface-interactive-active: #1C1917;
+  --surface-interactive-border: #DFDDD6;
 
   /* Radii & Layout */
   --radius-main: 14px;
@@ -221,7 +243,7 @@ html[data-card-style="flat-soft-ui"] {
   --radius-header: var(--radius-primary-surface);
   --radius-footer: var(--radius-primary-surface);
   --radius-card: 14px;
-  --radius-subcard: 14px;
+  --radius-subcard: 12px;
   --radius-banner: 14px;
   --radius-media: 14px;
   --radius-video: 14px;
@@ -229,30 +251,24 @@ html[data-card-style="flat-soft-ui"] {
   --radius-pill: 9999px;
   --card-border-width: 1px;
 
-  /* Horoscope (Tử Vi) 6-Color Luminous Light Pastel Palette for Giao Diện Phẳng Sáng */
-  --tuvi-card-1: linear-gradient(145deg, #FFFFFF 0%, #F0F9FF 54%, #E0F2FE 100%);
-  --tuvi-card-2: linear-gradient(145deg, #FFFFFF 0%, #F0FDFA 54%, #CCFBF1 100%);
-  --tuvi-card-3: linear-gradient(145deg, #FFFFFF 0%, #ECFDF5 54%, #D1FAE5 100%);
-  --tuvi-card-4: linear-gradient(145deg, #FFFFFF 0%, #FFF1F2 54%, #FFE4E6 100%);
-  --tuvi-card-5: linear-gradient(145deg, #FFFFFF 0%, #FFFBEB 54%, #FEF3C7 100%);
-  --tuvi-card-6: linear-gradient(145deg, #FFFFFF 0%, #FAF5FF 54%, #F3E8FF 100%);
-  --tuvi-card-border-1: rgba(14, 165, 233, 0.24);
-  --tuvi-card-border-2: rgba(20, 184, 166, 0.24);
-  --tuvi-card-border-3: rgba(16, 185, 129, 0.24);
-  --tuvi-card-border-4: rgba(244, 63, 94, 0.22);
-  --tuvi-card-border-5: rgba(245, 158, 11, 0.28);
-  --tuvi-card-border-6: rgba(168, 85, 247, 0.24);
-  --tuvi-card-border: rgba(203, 213, 225, 0.85);
-  --tuvi-card-shadow:
-    0 2px 6px rgba(15, 23, 42, 0.04),
-    0 10px 24px -6px rgba(15, 23, 42, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
-  --tuvi-card-shadow-hover:
-    0 14px 32px -8px rgba(15, 23, 42, 0.11),
-    0 6px 14px -4px rgba(15, 23, 42, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.98);
-  --tuvi-subtile-bg: rgba(255, 255, 255, 0.90);
-  --tuvi-subtile-border: rgba(203, 213, 225, 0.78);
+  /* Flat White Paper Card Surface Tokens (Zero Pastel Gradients) */
+  --tuvi-card-1: #FFFFFF;
+  --tuvi-card-2: #FDFCFA;
+  --tuvi-card-3: #FFFFFF;
+  --tuvi-card-4: #FDFCFA;
+  --tuvi-card-5: #FFFFFF;
+  --tuvi-card-6: #FDFCFA;
+  --tuvi-card-border-1: #E2E0D8;
+  --tuvi-card-border-2: #E2E0D8;
+  --tuvi-card-border-3: #E2E0D8;
+  --tuvi-card-border-4: #E2E0D8;
+  --tuvi-card-border-5: #E2E0D8;
+  --tuvi-card-border-6: #E2E0D8;
+  --tuvi-card-border: #E2E0D8;
+  --tuvi-card-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --tuvi-card-shadow-hover: 0 4px 10px -2px rgba(28, 25, 23, 0.08);
+  --tuvi-subtile-bg: #F8F7F3;
+  --tuvi-subtile-border: #E8E6DF;
 }
 
 /* --------------------------------------------------------------------------
@@ -457,10 +473,14 @@ html:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"])
   -webkit-backdrop-filter: none !important;
 }
 
-/* Level 1: Unified Primary Floating Surface (Header · Active Main Cards · Footer) */
+/* Level 1: Unified Flat White Paper Shell (Header · Main Cards on all pages · Footer) */
 html[data-card-style="flat-soft-ui"] :is(
   #app-header,
   #app-footer,
+  .floating-glass-surface,
+  .floating-surface--header,
+  .floating-surface--main,
+  .floating-surface--footer,
   .page-main-card,
   [data-main-card="true"]:not(#pdf-page-container),
   #home-main-card,
@@ -471,10 +491,16 @@ html[data-card-style="flat-soft-ui"] :is(
   #contact-main-card,
   [id^="letter-card-"]
 ):not([data-bento-canvas="true"]) {
-  background: var(--surface-primary-bg, #FFFFFF) !important;
-  border: 1px solid var(--surface-primary-border, rgba(226, 232, 240, 0.90)) !important;
-  box-shadow: var(--layer-l1-shadow, var(--elevation-primary-surface)) !important;
-  color: #0F172A !important;
+  background-color: #FFFFFF !important;
+  background-image: radial-gradient(rgba(28, 25, 23, 0.018) 0.5px, transparent 0.5px) !important;
+  background-size: 8px 8px !important;
+  border: 1px solid #E2E0D8 !important;
+  box-shadow:
+    0 1px 2px rgba(28, 25, 23, 0.05),
+    0 4px 12px -4px rgba(28, 25, 23, 0.06) !important;
+  color: #1C1917 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 html[data-card-style="dark-flat-soft-ui"] :is(
@@ -496,150 +522,87 @@ html[data-card-style="dark-flat-soft-ui"] :is(
   color: #F8FAFC !important;
 }
 
-/* Level 2: Section Cards, Bento Cards & Content Cards — Luminous Bright Pastel Horoscope Palette */
+/* Level 2: Section Cards, Bento Cards & Content Cards — Crisp Flat White Paper */
 html[data-card-style="flat-soft-ui"] :is(
   [data-section-card="true"],
   .bento-card,
   .exp-bento-surface-card,
   .project-card,
+  .service-card,
+  .domain-card,
+  .education-course-card,
   .swot-quadrant-card
-):not(.page-main-card):not([data-main-card="true"]):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not([data-horoscope-bento="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(.theme-modal-card):not(.theme-popup):not(#footer-theme-popup):not(#footer-lang-popup):not([data-media-card]):not(.education-book-paper):not(.company-logo-surface):not(#letter-page-container *):not(#services-page-container *):not(#pdf-page-container *) {
-  --text-primary: #0F172A;
-  --text-heading: #0F172A;
-  --text-secondary: #334155;
-  --text-muted: #475569;
-  --color-heading: #0F172A;
-  --color-text: #0F172A;
-  --color-text-secondary: #334155;
-  --border-subcard: rgba(203, 213, 225, 0.80);
-  --pillar-progress-track: rgba(15, 23, 42, 0.10);
-  background: var(--tuvi-card-1) !important;
-  border: 1px solid var(--tuvi-card-border-1, rgba(14, 165, 233, 0.24)) !important;
-  box-shadow: var(--tuvi-card-shadow) !important;
+):not(.page-main-card):not([data-main-card="true"]):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not([data-horoscope-bento="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(.theme-modal-card):not(.theme-popup):not(#footer-theme-popup):not(#footer-lang-popup):not([data-media-card]):not(.education-book-paper):not(.company-logo-surface):not(#pdf-page-container *) {
+  --text-primary: #1C1917;
+  --text-heading: #1C1917;
+  --text-secondary: #44403C;
+  --text-muted: #6B665F;
+  --color-heading: #1C1917;
+  --color-text: #1C1917;
+  --color-text-secondary: #44403C;
+  --border-subcard: #E6E4DC;
+  --pillar-progress-track: #EAE8E1;
+  background-color: #FDFCFA !important;
+  background-image: radial-gradient(rgba(28, 25, 23, 0.015) 0.5px, transparent 0.5px) !important;
+  background-size: 8px 8px !important;
+  border: 1px solid #E2E0D8 !important;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
   border-radius: 12px !important;
-  color: #0F172A !important;
+  color: #1C1917 !important;
 }
 
-/* 6-Color Luminous Pastel Horoscope Cycle across sibling cards */
-html[data-card-style="flat-soft-ui"] :is([data-section-card="true"], .bento-card, .project-card, .swot-quadrant-card):not(.page-main-card):not([data-main-card="true"]):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not([data-horoscope-bento="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(.theme-modal-card):not(.theme-popup):not(#footer-theme-popup):not(#footer-lang-popup):not([data-media-card]):not(#letter-page-container *):not(#services-page-container *):not(#pdf-page-container *):nth-child(6n + 1) {
-  background: var(--tuvi-card-1) !important;
-  border-color: var(--tuvi-card-border-1) !important;
-}
-html[data-card-style="flat-soft-ui"] :is([data-section-card="true"], .bento-card, .project-card, .swot-quadrant-card):not(.page-main-card):not([data-main-card="true"]):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not([data-horoscope-bento="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(.theme-modal-card):not(.theme-popup):not(#footer-theme-popup):not(#footer-lang-popup):not([data-media-card]):not(#letter-page-container *):not(#services-page-container *):not(#pdf-page-container *):nth-child(6n + 2) {
-  background: var(--tuvi-card-2) !important;
-  border-color: var(--tuvi-card-border-2) !important;
-}
-html[data-card-style="flat-soft-ui"] :is([data-section-card="true"], .bento-card, .project-card, .swot-quadrant-card):not(.page-main-card):not([data-main-card="true"]):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not([data-horoscope-bento="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(.theme-modal-card):not(.theme-popup):not(#footer-theme-popup):not(#footer-lang-popup):not([data-media-card]):not(#letter-page-container *):not(#services-page-container *):not(#pdf-page-container *):nth-child(6n + 3) {
-  background: var(--tuvi-card-3) !important;
-  border-color: var(--tuvi-card-border-3) !important;
-}
-html[data-card-style="flat-soft-ui"] :is([data-section-card="true"], .bento-card, .project-card, .swot-quadrant-card):not(.page-main-card):not([data-main-card="true"]):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not([data-horoscope-bento="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(.theme-modal-card):not(.theme-popup):not(#footer-theme-popup):not(#footer-lang-popup):not([data-media-card]):not(#letter-page-container *):not(#services-page-container *):not(#pdf-page-container *):nth-child(6n + 4) {
-  background: var(--tuvi-card-4) !important;
-  border-color: var(--tuvi-card-border-4) !important;
-}
-html[data-card-style="flat-soft-ui"] :is([data-section-card="true"], .bento-card, .project-card, .swot-quadrant-card):not(.page-main-card):not([data-main-card="true"]):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not([data-horoscope-bento="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(.theme-modal-card):not(.theme-popup):not(#footer-theme-popup):not(#footer-lang-popup):not([data-media-card]):not(#letter-page-container *):not(#services-page-container *):not(#pdf-page-container *):nth-child(6n + 5) {
-  background: var(--tuvi-card-5) !important;
-  border-color: var(--tuvi-card-border-5) !important;
-}
-html[data-card-style="flat-soft-ui"] :is([data-section-card="true"], .bento-card, .project-card, .swot-quadrant-card):not(.page-main-card):not([data-main-card="true"]):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not([data-horoscope-bento="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(.theme-modal-card):not(.theme-popup):not(#footer-theme-popup):not(#footer-lang-popup):not([data-media-card]):not(#letter-page-container *):not(#services-page-container *):not(#pdf-page-container *):nth-child(6n + 6) {
-  background: var(--tuvi-card-6) !important;
-  border-color: var(--tuvi-card-border-6) !important;
-}
-
-/* Explicit Semantic Pastel Horoscope Mapping for SWOT Quadrants */
-html[data-card-style="flat-soft-ui"] .swot-quadrant-card[data-swot="S"] {
-  background: var(--tuvi-card-3) !important;
-  border-color: var(--tuvi-card-border-3) !important;
-}
-html[data-card-style="flat-soft-ui"] .swot-quadrant-card[data-swot="W"] {
-  background: var(--tuvi-card-4) !important;
-  border-color: var(--tuvi-card-border-4) !important;
-}
-html[data-card-style="flat-soft-ui"] .swot-quadrant-card[data-swot="O"] {
-  background: var(--tuvi-card-1) !important;
-  border-color: var(--tuvi-card-border-1) !important;
-}
-html[data-card-style="flat-soft-ui"] .swot-quadrant-card[data-swot="T"] {
-  background: var(--tuvi-card-6) !important;
-  border-color: var(--tuvi-card-border-6) !important;
-}
-
-/* Hero Banners remain clean neutral / media surface */
+/* Hero Banners remain clean paper-framed surface */
 html[data-card-style="flat-soft-ui"] :is(.banner-card, .hero-banner):not(.page-main-card):not([data-main-card="true"]):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]) {
   border-radius: var(--radius-card, 14px) !important;
+  border: 1px solid #E2E0D8 !important;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05) !important;
 }
 
-/* High-Contrast Dark Ink Typography on Luminous Pastel Cards */
+/* High-Contrast Ink Typography on Flat White Paper Cards */
 html[data-card-style="flat-soft-ui"] :is(
   [data-section-card="true"],
   .bento-card,
   .exp-bento-surface-card,
   .project-card,
+  .service-card,
+  .domain-card,
   .swot-quadrant-card
-):not(.page-main-card):not([data-main-card="true"]):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not([data-horoscope-bento="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(.theme-modal-card):not(.theme-popup):not(#footer-theme-popup):not(#footer-lang-popup):not([data-media-card]):not(#letter-page-container *):not(#services-page-container *):not(#pdf-page-container *) :is(
+):not(.page-main-card):not([data-main-card="true"]):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not([data-horoscope-bento="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(.theme-modal-card):not(.theme-popup):not(#footer-theme-popup):not(#footer-lang-popup):not([data-media-card]):not(#pdf-page-container *) :is(
   h1, h2, h3, h4, h5, h6,
   [data-card-title="true"],
   [data-subcard-title="true"],
   .card-header-sync,
   .card-title-synced
-):not(.swot-quadrant-title):not(#skills-languages-title):not(.skills-lang-title):not(.u050-h):not(.banner-control-pill):not(.banner-control-pill *):not(.company-logo-surface *):not(#contact-calendar-viewport *):not([role="dialog"] *):not(.banner-dropdown-menu *):not(.project-card-group-badge):not(.project-card-group-badge *) {
-  color: #0F172A !important;
+):not(.swot-quadrant-title):not(#skills-languages-title):not(.skills-lang-title):not(.u050-h):not(.banner-control-pill):not(.banner-control-pill *):not(.company-logo-surface *):not(#contact-calendar-viewport *):not([role="dialog"] *):not(.banner-dropdown-menu *):not(.project-card-group-badge):not(.project-card-group-badge *):not(#about-page-container *) {
+  color: #1C1917 !important;
 }
 
 /* Preserve bright white viewport for embedded Google Calendar & logo badges */
 html[data-card-style="flat-soft-ui"] #contact-calendar-viewport,
 html[data-card-style="flat-soft-ui"] .company-logo-surface {
   background: #FFFFFF !important;
-  color: #0F172A !important;
+  color: #1C1917 !important;
 }
 
 /* ==========================================================================
-   HOROSCOPE VIEW (TRANG TỬ VI) — BRIGHT LUMINOUS LIGHT EDITION IN FLAT-SOFT-UI
-   Converts heavy dark jewel cards into airy, high-contrast pastel cards
+   HOROSCOPE VIEW (TRANG TỬ VI) — FLAT WHITE PAPER EDITION
    ========================================================================== */
 html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-studio-card {
-  color: #0F172A !important;
-  border: 1px solid rgba(148, 163, 184, 0.28) !important;
-  box-shadow:
-    0 2px 6px rgba(15, 23, 42, 0.04),
-    0 12px 26px -8px rgba(15, 23, 42, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+  background: #FFFFFF !important;
+  background-image: radial-gradient(rgba(28, 25, 23, 0.015) 0.5px, transparent 0.5px) !important;
+  background-size: 8px 8px !important;
+  color: #1C1917 !important;
+  border: 1px solid #E2E0D8 !important;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05) !important;
 }
 
 html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-studio-card:hover {
-  box-shadow:
-    0 18px 36px -10px rgba(15, 23, 42, 0.13),
-    0 6px 14px -4px rgba(15, 23, 42, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
-}
-
-html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-studio-card:nth-child(6n + 1) {
-  background: var(--tuvi-card-1) !important;
-  border-color: var(--tuvi-card-border-1) !important;
-}
-html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-studio-card:nth-child(6n + 2) {
-  background: var(--tuvi-card-2) !important;
-  border-color: var(--tuvi-card-border-2) !important;
-}
-html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-studio-card:nth-child(6n + 3) {
-  background: var(--tuvi-card-3) !important;
-  border-color: var(--tuvi-card-border-3) !important;
-}
-html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-studio-card:nth-child(6n + 4) {
-  background: var(--tuvi-card-4) !important;
-  border-color: var(--tuvi-card-border-4) !important;
-}
-html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-studio-card:nth-child(6n + 5) {
-  background: var(--tuvi-card-5) !important;
-  border-color: var(--tuvi-card-border-5) !important;
-}
-html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-studio-card:nth-child(6n + 6) {
-  background: var(--tuvi-card-6) !important;
-  border-color: var(--tuvi-card-border-6) !important;
+  border-color: #CCC8BC !important;
+  box-shadow: 0 4px 10px -2px rgba(28, 25, 23, 0.08) !important;
 }
 
 html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-studio-card :is(h1, h2, h3, h4, h5, h6, strong) {
-  color: #0F172A !important;
+  color: #1C1917 !important;
 }
 
 html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-studio-card :is(
@@ -650,7 +613,7 @@ html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-stud
   .text-rose-50, .text-rose-100, .text-amber-50, .text-amber-100, .text-purple-50, .text-purple-100,
   .text-indigo-50, .text-indigo-100, .text-fuchsia-50, .text-fuchsia-100, .text-cyan-50, .text-cyan-100
 ):not(button[aria-pressed="true"]):not(button[aria-pressed="true"] *) {
-  color: #1E293B !important;
+  color: #292524 !important;
 }
 
 html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-studio-card :is(.text-sky-200, .text-sky-300, .text-cyan-200, .text-cyan-300) {
@@ -666,7 +629,7 @@ html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-stud
   color: #B45309 !important;
 }
 html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-studio-card :is(.text-purple-200, .text-purple-300, .text-fuchsia-200, .text-fuchsia-300, .text-violet-200, .text-violet-300, .text-indigo-200, .text-indigo-300) {
-  color: #6D28D9 !important;
+  color: #5B21B6 !important;
 }
 
 html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-studio-card :is(
@@ -675,24 +638,24 @@ html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-stud
   [class*="bg-slate-900"],
   [class*="bg-slate-950"]
 ):not([class*="bg-gradient-to-"]) {
-  background-color: rgba(255, 255, 255, 0.86) !important;
-  border-color: rgba(148, 163, 184, 0.28) !important;
+  background-color: #F8F7F3 !important;
+  border-color: #E5E2DA !important;
 }
 
 html[data-card-style="flat-soft-ui"] #horoscope-page-shell .horoscope-bento-studio-card [class*="border-white/"] {
-  border-color: rgba(148, 163, 184, 0.28) !important;
+  border-color: #E5E2DA !important;
 }
 
 /* ==========================================================================
-   AI ASSISTANT VIEW — LIGHT SURFACE FOR D-ID HOST IN FLAT-SOFT-UI
+   AI ASSISTANT VIEW — FLAT WHITE PAPER SURFACE FOR D-ID HOST
    ========================================================================== */
 html[data-card-style="flat-soft-ui"] #ai-assistant-page-container [class*="bg-slate-950"] {
-  background-color: #F8FAFC !important;
-  border-color: rgba(203, 213, 225, 0.90) !important;
-  color: #0F172A !important;
+  background-color: #F8F7F3 !important;
+  border-color: #E2E0D8 !important;
+  color: #1C1917 !important;
 }
 html[data-card-style="flat-soft-ui"] #ai-assistant-page-container [class*="bg-slate-950"] :is(p, span, h1, h2, h3, h4) {
-  color: #0F172A !important;
+  color: #1C1917 !important;
 }
 
 html[data-card-style="dark-flat-soft-ui"] :is(
@@ -714,53 +677,28 @@ html[data-card-style="dark-flat-soft-ui"] :is(
   color: #F8FAFC !important;
 }
 
-/* Level 3: Nested Subcards & Detail Blocks — Crisp Luminous White Tiles */
+/* Level 3: Nested Subcards & Detail Blocks — Crisp Flat Cotton White Paper */
 html[data-card-style="flat-soft-ui"] :is(
   [data-subcard="true"],
   .sub-card,
+  .subcard,
   .skill-swot-subcard,
   .exp-bento-item-card,
   .exp-detail-subcard,
   .education-subcard,
   .project-detail-subcard,
   #experience-job-detail-card
-):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not(#letter-page-container *):not(#services-page-container *):not(#pdf-page-container *):not(#contact-calendar-viewport):not(.company-logo-surface):not(.education-book-paper):not([role="dialog"] *):not(.banner-dropdown-menu *) {
-  --text-primary: #0F172A;
-  --text-heading: #0F172A;
-  --text-secondary: #334155;
-  --text-muted: #475569;
-  background: var(--tuvi-subtile-bg, rgba(255, 255, 255, 0.90)) !important;
-  border: 1px solid var(--tuvi-subtile-border, rgba(203, 213, 225, 0.78)) !important;
-  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not(#pdf-page-container *):not(#contact-calendar-viewport):not(.company-logo-surface):not(.education-book-paper):not([role="dialog"] *):not(.banner-dropdown-menu *) {
+  --text-primary: #1C1917;
+  --text-heading: #1C1917;
+  --text-secondary: #44403C;
+  --text-muted: #6B665F;
+  background-color: #F8F7F3 !important;
+  background-image: none !important;
+  border: 1px solid #E6E4DC !important;
+  box-shadow: none !important;
   border-radius: 12px !important;
-  color: #0F172A !important;
-}
-
-/* Standalone Level 3 subcards placed directly on white Level 1 main cards use soft pastel tints */
-html[data-card-style="flat-soft-ui"] .page-main-card > * > :is([data-subcard="true"], .sub-card):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not(#letter-page-container *):not(#services-page-container *):not(#pdf-page-container *):not(#contact-calendar-viewport):not(.company-logo-surface):not(.education-book-paper) {
-  background: var(--tuvi-card-1) !important;
-  border: 1px solid var(--tuvi-card-border-1) !important;
-  box-shadow: var(--tuvi-card-shadow) !important;
-}
-html[data-card-style="flat-soft-ui"] .page-main-card > * > :is([data-subcard="true"], .sub-card):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not(#letter-page-container *):not(#services-page-container *):not(#pdf-page-container *):nth-child(6n + 2) {
-  background: var(--tuvi-card-2) !important;
-  border-color: var(--tuvi-card-border-2) !important;
-}
-html[data-card-style="flat-soft-ui"] .page-main-card > * > :is([data-subcard="true"], .sub-card):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not(#letter-page-container *):not(#services-page-container *):not(#pdf-page-container *):nth-child(6n + 3) {
-  background: var(--tuvi-card-3) !important;
-  border-color: var(--tuvi-card-border-3) !important;
-}
-html[data-card-style="flat-soft-ui"] .page-main-card > * > :is([data-subcard="true"], .sub-card):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not(#letter-page-container *):not(#services-page-container *):not(#pdf-page-container *):nth-child(6n + 4) {
-  background: var(--tuvi-card-4) !important;
-  border-color: var(--tuvi-card-border-4) !important;
-}
-html[data-card-style="flat-soft-ui"] .page-main-card > * > :is([data-subcard="true"], .sub-card):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not(#letter-page-container *):not(#services-page-container *):not(#pdf-page-container *):nth-child(6n + 5) {
-  background: var(--tuvi-card-5) !important;
-  border-color: var(--tuvi-card-border-5) !important;
-}
-html[data-card-style="flat-soft-ui"] .page-main-card > * > :is([data-subcard="true"], .sub-card):not([data-bento-styled="true"]):not([data-multicolor-bento="true"]):not(#letter-page-container *):not(#services-page-container *):not(#pdf-page-container *):nth-child(6n + 6) {
-  background: var(--tuvi-card-6) !important;
-  border-color: var(--tuvi-card-border-6) !important;
+  color: #1C1917 !important;
 }
 
 html[data-card-style="dark-flat-soft-ui"] :is(
@@ -778,18 +716,20 @@ html[data-card-style="dark-flat-soft-ui"] :is(
   border-radius: var(--radius-subcard, 14px) !important;
 }
 
-
-/* Nav Pills — Inactive Guard + Explicit Active State */
+/* Nav Pills & Controls — Flat White Paper */
 html[data-card-style="flat-soft-ui"] .nav-pill:not([aria-current="page"]):not([data-active="true"]) {
   background: #FFFFFF !important;
-  border: 1px solid rgba(226, 232, 240, 0.90) !important;
-  color: #0F172A !important;
-  box-shadow: var(--shadow-nav-pill) !important;
+  background-image: none !important;
+  border: 1px solid #DCD9D0 !important;
+  color: #1C1917 !important;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05) !important;
   border-radius: 9999px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 html[data-card-style="flat-soft-ui"] .nav-pill:not([aria-current="page"]):not([data-active="true"]):hover {
-  background: #F8FAFC !important;
-  border-color: rgba(203, 213, 225, 1) !important;
+  background: #F6F5F0 !important;
+  border-color: #C5C1B5 !important;
 }
 
 html[data-card-style="dark-flat-soft-ui"] .nav-pill:not([aria-current="page"]):not([data-active="true"]) {
@@ -804,7 +744,16 @@ html[data-card-style="dark-flat-soft-ui"] .nav-pill:not([aria-current="page"]):n
   border-color: rgba(148, 163, 184, 0.30) !important;
 }
 
-html:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"]) .nav-pill:is([aria-current="page"], [data-active="true"]) {
+html[data-card-style="flat-soft-ui"] .nav-pill:is([aria-current="page"], [data-active="true"]) {
+  background: #1C1917 !important;
+  background-image: none !important;
+  border: 1px solid #1C1917 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.14) !important;
+  border-radius: 9999px !important;
+}
+
+html[data-card-style="dark-flat-soft-ui"] .nav-pill:is([aria-current="page"], [data-active="true"]) {
   background: var(--bg-button-primary) !important;
   border-color: transparent !important;
   color: var(--text-button-primary, #FFFFFF) !important;
@@ -812,7 +761,7 @@ html:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"])
   border-radius: 9999px !important;
 }
 
-/* Form Controls */
+/* Form Controls & Tables — Flat White Paper */
 html:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"]) :is(
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   textarea,
@@ -824,23 +773,68 @@ html:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"])
   color: var(--text-input) !important;
 }
 
-/* Footer Utility Buttons, Capsules, Weather Card & Mobile Nav */
+html[data-card-style="flat-soft-ui"] :is(table, .theme-table) {
+  background: #FFFFFF !important;
+  border-color: #E2E0D8 !important;
+}
+html[data-card-style="flat-soft-ui"] :is(thead, th) {
+  background: #F8F7F3 !important;
+  border-color: #E2E0D8 !important;
+  color: #1C1917 !important;
+}
+
+/* Footer Page Nav Capsule, Prev/Next Buttons, Weather Widget & Mobile Nav — Flat White Paper */
 html[data-card-style="flat-soft-ui"] :is(
   #header-pin-bars-btn,
   #footer-nav-capsule,
-  #footer-lang-btn,
-  #footer-appearance-btn,
-  #footer-wallpaper-btn,
-  #footer-pdf-btn,
-  #footer-ai-btn,
+  #footer-lang-btn:not(.nav-item-btn),
+  #footer-appearance-btn:not(.nav-item-btn),
+  #footer-wallpaper-btn:not(.nav-item-btn),
+  #footer-pdf-btn:not(.nav-item-btn),
+  #footer-ai-btn:not(.nav-item-btn),
   #weather-widget-card,
   #mobile-menu-trigger-btn,
-  #mobile-floating-page-nav > div
-) {
+  #mobile-floating-page-nav > div,
+  .banner-control-pill,
+  .theme-capsule-btn,
+  .radial-contact-pill,
+  .education-skill-chip,
+  .edu-bento-action-btn,
+  .sys-bento-action-btn
+):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]) {
   background: #FFFFFF !important;
-  border: 1px solid rgba(203, 213, 225, 0.90) !important;
-  color: #0F172A !important;
-  box-shadow: var(--shadow-nav-pill) !important;
+  background-image: none !important;
+  border: 1px solid #DCD9D0 !important;
+  color: #1C1917 !important;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="flat-soft-ui"] :is(#footer-prev-btn, #footer-next-btn) {
+  background: #F6F5F0 !important;
+  background-image: none !important;
+  border: 1px solid #E2E0D8 !important;
+  color: #1C1917 !important;
+  box-shadow: none !important;
+}
+
+html[data-card-style="flat-soft-ui"] :is(#footer-prev-btn, #footer-next-btn):hover {
+  background: #ECEAE2 !important;
+  border-color: #C8C4B8 !important;
+  color: #1C1917 !important;
+}
+
+html[data-card-style="flat-soft-ui"] #footer-nav-capsule :is(#footer-page-icon, #footer-page-counter) {
+  color: #1C1917 !important;
+}
+
+html[data-card-style="flat-soft-ui"] :is(#footer-nav-capsule, #el-p0-div-16, #header-pin-bars-btn, #mobile-menu-trigger-btn, #mobile-floating-page-nav > div, #weather-widget-card) {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #DCD9D0 !important;
+  color: #1C1917 !important;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
@@ -848,11 +842,14 @@ html[data-card-style="flat-soft-ui"] :is(
 html[data-card-style="dark-flat-soft-ui"] :is(
   #header-pin-bars-btn,
   #footer-nav-capsule,
-  #footer-lang-btn,
-  #footer-appearance-btn,
-  #footer-wallpaper-btn,
-  #footer-pdf-btn,
-  #footer-ai-btn,
+  #el-p0-div-16,
+  #footer-prev-btn,
+  #footer-next-btn,
+  #footer-lang-btn:not(.nav-item-btn),
+  #footer-appearance-btn:not(.nav-item-btn),
+  #footer-wallpaper-btn:not(.nav-item-btn),
+  #footer-pdf-btn:not(.nav-item-btn),
+  #footer-ai-btn:not(.nav-item-btn),
   #weather-widget-card,
   #mobile-menu-trigger-btn,
   #mobile-floating-page-nav > div
@@ -865,7 +862,11 @@ html[data-card-style="dark-flat-soft-ui"] :is(
   -webkit-backdrop-filter: none !important;
 }
 
-/* Modals, Popups & Dropdown Menus */
+html[data-card-style="dark-flat-soft-ui"] :is(#footer-page-icon, #footer-page-counter) {
+  color: #F8FAFC !important;
+}
+
+/* Modals, Popups & Dropdown Menus — Crisp Flat White Paper */
 html[data-card-style="flat-soft-ui"] :is(
   [role="dialog"],
   .theme-modal-card,
@@ -880,12 +881,13 @@ html[data-card-style="flat-soft-ui"] :is(
   #ecosystem-diagram-modal
 ) {
   background: #FFFFFF !important;
-  border: 1px solid rgba(203, 213, 225, 0.90) !important;
+  background-image: none !important;
+  border: 1px solid #DFDDD6 !important;
   box-shadow: var(--shadow-popup) !important;
   border-radius: var(--radius-popup, 14px) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  color: #0F172A !important;
+  color: #1C1917 !important;
 }
 
 html[data-card-style="dark-flat-soft-ui"] :is(
@@ -1179,12 +1181,29 @@ html[data-card-style="color-flat-soft-ui"] :is(
 }
 
 /* Nav Pills, Controls, Inputs & Popups */
-html[data-card-style="color-flat-soft-ui"] .nav-pill:not([aria-current="page"]):not([data-active="true"]) {
+html[data-card-style="color-flat-soft-ui"] :is(
+  .nav-pill:not([aria-current="page"]):not([data-active="true"]),
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  #footer-nav-capsule,
+  #el-p0-div-16,
+  #footer-prev-btn,
+  #footer-next-btn,
+  #weather-widget-card,
+  .theme-prev-next-btn,
+  .nav-arrow-btn,
+  .banner-control-pill
+) {
   background: rgba(0, 0, 0, 0.30) !important;
   border: 1px solid rgba(139, 92, 246, 0.30) !important;
   color: #F4F7FB !important;
   box-shadow: none !important;
   border-radius: 9999px !important;
+}
+
+html[data-card-style="color-flat-soft-ui"] :is(#footer-page-icon, #footer-page-counter) {
+  color: #F4F7FB !important;
 }
 
 html[data-card-style="color-flat-soft-ui"] .nav-pill:not([aria-current="page"]):not([data-active="true"]):hover {
@@ -1216,9 +1235,13 @@ html[data-card-style="color-flat-soft-ui"] :is(
   .theme-modal-card,
   .theme-popup,
   .banner-dropdown-menu,
+  .spring-dropdown-menu,
   [role="listbox"],
   #footer-theme-popup,
-  #footer-lang-popup
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  #ecosystem-diagram-modal
 ) {
   background: #111827 !important;
   border: 1px solid rgba(139, 92, 246, 0.36) !important;

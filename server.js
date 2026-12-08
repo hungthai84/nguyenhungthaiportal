@@ -5287,7 +5287,6 @@ var RAW_PROJECTS_DATA = [
     role: "Tr\u01B0\u1EDFng nh\xF3m Qu\u1EA3n tr\u1ECB \u0110\u1ED1i t\xE1c Thu\xEA ngo\xE0i (BPO)",
     hashtags: ["#BPO", "#QualityManagement", "#STAR_CaseStudy"],
     image: "https://i.postimg.cc/3RMhDGk0/2-5-Quan-ly-doi-tac-thue-ngoai-cham-soc-khach-hang.webp",
-    mindmap: "https://lh3.googleusercontent.com/d/1vpNzK6dzL6XbL_eqOPlkkgvPFP4-XIoI",
     quote: "Qu\u1EA3n tr\u1ECB minh b\u1EA1ch, \u0111\u1ED1i t\xE1c \u0111\u1ED3ng h\xE0nh, ch\u1EA5t l\u01B0\u1EE3ng v\u01B0\u1EE3t tr\u1ED9i.",
     star: {
       situation: "Ch\u1EA5t l\u01B0\u1EE3ng d\u1ECBch v\u1EE5 c\u1EE7a \u0111\u1ED1i t\xE1c BPO kh\xF4ng \u0111\u1ED3ng nh\u1EA5t v\u1EDBi \u0111\u1ED9i ng\u0169 n\u1ED9i b\u1ED9; thi\u1EBFu c\u01A1 ch\u1EBF ki\u1EC3m so\xE1t hi\u1EC7u qu\u1EA3 v\xE0 quy tr\xECnh ph\u1ED1i h\u1EE3p x\u1EED l\xFD s\u1EF1 c\u1ED1. Th\xE1ch th\u1EE9c c\u1ED1t l\xF5i l\xE0 x\xE2y d\u1EF1ng b\u1ED9 ti\xEAu chu\u1EA9n \u0111\xE1nh gi\xE1 chung v\xE0 h\u1EC7 th\u1ED1ng b\xE1o c\xE1o t\xEDch h\u1EE3p \u0111\u1EC3 theo d\xF5i hi\u1EC7u su\u1EA5t \u0111\u1ED1i t\xE1c th\u1EDDi gian th\u1EF1c.",
@@ -5905,7 +5904,7 @@ var SECURITY_LIMITS = {
   AI_RATE_WINDOW_MS: 6e4,
   AI_RATE_MAX_REQUESTS: 30,
   MEDIA_RATE_WINDOW_MS: 6e4,
-  MEDIA_RATE_MAX_REQUESTS: 90
+  MEDIA_RATE_MAX_REQUESTS: 600
 };
 function createMemoryRateLimitStore(maxEntries = 5e3) {
   const map = /* @__PURE__ */ new Map();
@@ -6234,9 +6233,25 @@ function isAllowedExtractedStreamHost(hostname) {
   const lower = hostname.toLowerCase();
   return lower.endsWith(".googleusercontent.com") || lower.endsWith(".googlevideo.com");
 }
-function isAllowedDriveVideoHost(hostname) {
+var ALLOWED_MP4_EXACT_HOSTS = /* @__PURE__ */ new Set([
+  "cdn.scena.ai",
+  "cdn.dribbble.com",
+  "v1.pinimg.com"
+]);
+var ALLOWED_MP4_HOST_SUFFIXES = [
+  ".cloudfront.net",
+  ".cdn.digitaloceanspaces.com",
+  ".googleusercontent.com",
+  ".googlevideo.com",
+  ".b-cdn.net",
+  ".amazonaws.com"
+];
+function isAllowedMp4ProxyHost(hostname) {
   const lower = hostname.toLowerCase();
-  return lower === "drive.usercontent.google.com" || lower === "drive.google.com" || lower.endsWith(".googleusercontent.com");
+  if (ALLOWED_MP4_EXACT_HOSTS.has(lower)) {
+    return true;
+  }
+  return ALLOWED_MP4_HOST_SUFFIXES.some((suffix) => lower.endsWith(suffix));
 }
 function validateBatchTextsInput(rawTexts, limits = {
   maxItems: SECURITY_LIMITS.TRANSLATE_BATCH_MAX_ITEMS,
@@ -6407,44 +6422,6 @@ function markModelQuotaCooldown(model, cooldownMs, reason) {
     );
   }
 }
-var ALLOWED_DRIVE_VIDEO_IDS = /* @__PURE__ */ new Set([
-  // Home Video 1
-  "1CtLHbBDYyACUJg2Xr0mtVAMG5Hdo8RDp",
-  // Interview Video 1 & 2
-  "1-XpJWJEyTq4PYh902i7FQbWYnpO17PvM",
-  "10oUM0icL2Q2SbDkS2phSskqqWm8DaIZf",
-  "2-10oUM0icL2Q2SbDkS2phSskqqWm8DaIZf",
-  // About Video 1 & 2
-  "1YBxLU_NyWM8T3WAjOvtjSz0iP_6m1aB5",
-  "12cdItjoc6LpIetmw6-1BiSt8kUaaNe7R",
-  // Letter Video 1 & 2 (Thư Ngỏ)
-  "156Uwr88AhLmybquXyrMsXqzxdAs5I6lw",
-  // 11 Banner Card Videos
-  "1jzOyu3bEDn3_4q1mBM_x_Fa3hwZjD3jP",
-  "1G2ydHrMUchyBLjl3YR5xat8eF1MdPOQ4",
-  "1Dtwp6LMU7uUZ2oE7DNDsXTCxr7y9Iwwx",
-  "1SxwuMCwZEjqGXaBez6k2R1lUb1dfRKav",
-  "1x-u8GDuR95rAAiFJo2Qc7eV4qtiKGfwB",
-  "1ruWiQjZF1D_sIiw0G6jY05qulslNMj7B",
-  "1GLEn1qcwUCTdzcoCxy715IrvQe3l4QVn",
-  "1rbcqxl4WUeZvXg98OfQUIxOO1ja5_vIY",
-  "1e1yYVIngi93onbPdKdKL9TdiI_lIOfzP",
-  "1Hj-mzRUy2Z_XX4pXEVfCMIwpHV9KYL2U",
-  // System Videos (13 Systems)
-  "179Ba81_6ykQAMjp1ogyaolfPIhyz32kk",
-  "1JmFAmjRUqwNdknEfy4oonMDPodj64TdW",
-  "1-e9vmijUSHcSPN-oNORtJNQw5lHICGGD",
-  "1dvllOsJN5SBN1SeR2r6QUunJFzkdLSuO",
-  "1k7n3D4HotTBkh-34wRQRU6MYad6IHbsH",
-  "1fcBeTT6Fao9y_Mzfkb3bU3w0tb_kacKf",
-  "1yxonN-6inK6xMiRRsJEiE-WgSCaWRssV",
-  "1NQ3i1GT3qB8_bQ-TUoCax6fs8m1noLqY",
-  "1eF17zSBBDouSURRjL57rUon_tvlycPsi",
-  "1VYVxFPSyVZlH8yRBpXFeWiBrkq_lDPdB",
-  "1Ma_e0nYubC0zWdwV3vuiFgKJlDi54BfJ",
-  "1u2LeXzU83AIf_qMsOM6sYVP7xjzQ9Yr9",
-  "1i3aEPWdyRSoOQCy3zIv5r7w4MjL2bpcH"
-]);
 var WEBP_CACHE_MAX_ENTRIES = 160;
 var WEBP_CACHE_MAX_TOTAL_BYTES = 40 * 1024 * 1024;
 var WEBP_MAX_UPSTREAM_BYTES = 12 * 1024 * 1024;
@@ -6550,7 +6527,6 @@ async function fetchWithSafeValidatedRedirects(initialUrl, options) {
   }
   throw new Error("Too many redirects");
 }
-var DRIVE_VIDEO_MAX_REDIRECTS = 4;
 var PHOTOS_HTML_MAX_BYTES = 2 * 1024 * 1024;
 async function startServer() {
   const app = express();
@@ -6666,13 +6642,19 @@ async function startServer() {
       }
     }
   });
-  app.get("/api/media/drive-video/:fileId", async (req, res) => {
-    const fileId = typeof req.params.fileId === "string" ? req.params.fileId.trim() : "";
-    if (!ALLOWED_DRIVE_VIDEO_IDS.has(fileId)) {
-      res.status(403).json({ error: "Video ID kh\xF4ng thu\u1ED9c danh s\xE1ch \u0111\u01B0\u1EE3c ph\xE9p." });
+  app.get("/api/media/mp4", async (req, res) => {
+    const rawUrl = typeof req.query.url === "string" ? req.query.url.trim() : "";
+    let parsed;
+    try {
+      parsed = new URL(rawUrl);
+    } catch {
+      res.status(400).json({ error: "URL video MP4 kh\xF4ng h\u1EE3p l\u1EC7." });
       return;
     }
-    const upstreamUrl = `https://drive.usercontent.google.com/download?id=${encodeURIComponent(fileId)}&export=download&confirm=t`;
+    if (parsed.protocol !== "https:" || !isAllowedMp4ProxyHost(parsed.hostname)) {
+      res.status(403).json({ error: "T\xEAn mi\u1EC1n video kh\xF4ng n\u1EB1m trong danh s\xE1ch cho ph\xE9p." });
+      return;
+    }
     const controller = new AbortController();
     res.on("close", () => {
       if (!res.writableEnded) {
@@ -6681,32 +6663,35 @@ async function startServer() {
     });
     try {
       const upstreamHeaders = {
-        "User-Agent": "Mozilla/5.0 (compatible; PortfolioVideoStream/1.0)"
+        "User-Agent": "Mozilla/5.0 (compatible; PortfolioVideoStream/1.0)",
+        Accept: "video/mp4,video/*;q=0.9,*/*;q=0.5"
       };
       if (typeof req.headers.range === "string" && /^bytes=\d*-\d*(,\s*\d*-\d*)*$/.test(req.headers.range)) {
         upstreamHeaders.Range = req.headers.range;
       }
-      const { response: upstreamRes } = await fetchWithSafeValidatedRedirects(upstreamUrl, {
+      const { response: upstreamRes } = await fetchWithSafeValidatedRedirects(parsed.toString(), {
         method: req.method === "HEAD" ? "HEAD" : "GET",
         headers: upstreamHeaders,
         signal: controller.signal,
-        validateHost: isAllowedDriveVideoHost,
-        maxHops: DRIVE_VIDEO_MAX_REDIRECTS
+        validateHost: isAllowedMp4ProxyHost,
+        maxHops: 4
       });
       if (!upstreamRes.ok && upstreamRes.status !== 206) {
         res.status(upstreamRes.status).end();
         return;
       }
-      const upstreamType = upstreamRes.headers.get("content-type") || "video/mp4";
-      if (!upstreamType.toLowerCase().includes("video") && !upstreamType.toLowerCase().includes("octet-stream")) {
-        res.status(502).json({ error: "Ngu\u1ED3n video kh\xF4ng tr\u1EA3 v\u1EC1 lu\u1ED3ng MP4 h\u1EE3p l\u1EC7." });
+      const upstreamType = (upstreamRes.headers.get("content-type") || "video/mp4").split(";")[0].trim().toLowerCase();
+      if (!upstreamType.startsWith("video/") && upstreamType !== "application/octet-stream") {
+        res.status(415).json({ error: "Ngu\u1ED3n URL kh\xF4ng tr\u1EA3 v\u1EC1 lu\u1ED3ng video h\u1EE3p l\u1EC7." });
         return;
       }
       res.status(upstreamRes.status);
-      res.setHeader("Content-Type", upstreamType.includes("video") ? upstreamType : "video/mp4");
+      res.setHeader("Content-Type", upstreamType.startsWith("video/") ? upstreamType : "video/mp4");
       res.setHeader("Content-Disposition", "inline");
       res.setHeader("Accept-Ranges", upstreamRes.headers.get("accept-ranges") || "bytes");
+      res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
       res.setHeader("Cache-Control", "public, max-age=3600");
+      res.setHeader("X-Content-Type-Options", "nosniff");
       const contentLength = upstreamRes.headers.get("content-length");
       if (contentLength) res.setHeader("Content-Length", contentLength);
       const contentRange = upstreamRes.headers.get("content-range");
@@ -6729,7 +6714,7 @@ async function startServer() {
         return;
       }
       if (!res.headersSent) {
-        res.status(502).json({ error: "Kh\xF4ng th\u1EC3 truy\u1EC1n ph\xE1t video l\xFAc n\xE0y." });
+        res.status(502).json({ error: "Kh\xF4ng th\u1EC3 truy\u1EC1n ph\xE1t video MP4 l\xFAc n\xE0y." });
       } else {
         res.end();
       }

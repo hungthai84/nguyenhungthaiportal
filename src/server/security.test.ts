@@ -9,9 +9,9 @@ import {
   createMemoryRateLimitStore,
   createRateLimiter,
   extractClientIp,
-  isAllowedDriveVideoHost,
   isAllowedExtractedStreamHost,
   isAllowedGooglePhotosPageHost,
+  isAllowedMp4ProxyHost,
   isAllowedRequestOrigin,
   isPrivateOrReservedIp,
   sanitizeChatHistory,
@@ -89,6 +89,15 @@ test('Google Photos host and extracted stream host allowlists strictly permit on
   assert.equal(isAllowedExtractedStreamHost('rr1---sn-abc.googlevideo.com'), true);
   assert.equal(isAllowedExtractedStreamHost('169.254.169.254'), false);
   assert.equal(isAllowedExtractedStreamHost('attacker.com'), false);
+
+  assert.equal(isAllowedMp4ProxyHost('cdn.scena.ai'), true);
+  assert.equal(isAllowedMp4ProxyHost('v1.pinimg.com'), true);
+  assert.equal(isAllowedMp4ProxyHost('cdn.dribbble.com'), true);
+  assert.equal(isAllowedMp4ProxyHost('d8j0ntlcm91z4.cloudfront.net'), true);
+  assert.equal(isAllowedMp4ProxyHost('strvid.nyc3.cdn.digitaloceanspaces.com'), true);
+  assert.equal(isAllowedMp4ProxyHost('cdn.scena.ai.attacker.tld'), false);
+  assert.equal(isAllowedMp4ProxyHost('169.254.169.254'), false);
+  assert.equal(isAllowedMp4ProxyHost('localhost'), false);
 });
 
 test('validateBatchTextsInput enforces max item chars, total chars, and max item count', () => {
@@ -178,9 +187,9 @@ test('extractClientIp ignores client-spoofable X-Forwarded-For and enforces orig
   } as unknown as express.Request;
   assert.equal(extractClientIp(spoofedReq), '198.51.100.10');
 
-  assert.equal(isAllowedDriveVideoHost('drive.usercontent.google.com'), true);
-  assert.equal(isAllowedDriveVideoHost('lh3.googleusercontent.com'), true);
-  assert.equal(isAllowedDriveVideoHost('evil.example.com'), false);
+  assert.equal(isAllowedMp4ProxyHost('drive.usercontent.google.com'), false);
+  assert.equal(isAllowedMp4ProxyHost('drive.google.com'), false);
+  assert.equal(isAllowedMp4ProxyHost('evil.example.com'), false);
 
   const sameOriginReq = {
     headers: { origin: 'https://portal.example.com', host: 'portal.example.com' },

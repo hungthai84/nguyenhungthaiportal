@@ -174,15 +174,9 @@ export async function compressImageFileToWebP(
   }
 }
 
-const KNOWN_ANIMATED_DRIVE_IDS = new Set([
-  '1QsrsSttLLg_AtUxWiWc4WOe0EWLZ-kPm', // Avata Hùng Thái.gif
-  '1gY_ln5UNMGbqeLu5Sh6AQF-7Ymu7tIxJ', // Avata AI hỗ trợ.gif
-]);
-
 /**
  * Chuẩn hóa URL hình ảnh sang WebP tự động để tăng tốc độ tải trang:
  * - Giữ nguyên DataURL WebP/SVG/GIF, blob:, .svg, .gif, .webp
- * - Google Drive / lh3.googleusercontent.com -> dùng chuẩn =w{width}-rw (WebP native CDN)
  * - Unsplash -> ép fm=webp&auto=format&q={quality}&w={width}
  * - URL ngoài khác (.png/.jpg/.jpeg/.bmp) -> chuyển qua /api/media/webp để server nén WebP & cache
  */
@@ -223,29 +217,6 @@ export function toOptimizedWebPUrl(rawUrl: string, options: WebPUrlOptions = {})
   }
 
   if (parsed.protocol !== 'https:') {
-    return trimmed;
-  }
-
-  // Google Drive thumbnail URL -> lh3 WebP CDN
-  if (parsed.hostname === 'drive.google.com' && parsed.pathname.includes('/thumbnail')) {
-    const fileId = parsed.searchParams.get('id');
-    if (fileId) {
-      if (KNOWN_ANIMATED_DRIVE_IDS.has(fileId)) return trimmed;
-      const safeW = Math.min(2048, Math.max(160, Math.round(width)));
-      return `https://lh3.googleusercontent.com/d/${encodeURIComponent(fileId)}=w${safeW}-rw`;
-    }
-  }
-
-  // Googleusercontent CDN (non-GIF) -> ép định dạng WebP native (-rw)
-  if (parsed.hostname === 'lh3.googleusercontent.com' && parsed.pathname.startsWith('/d/')) {
-    const seg = parsed.pathname.slice(3).split('=')[0];
-    if (KNOWN_ANIMATED_DRIVE_IDS.has(seg)) {
-      return trimmed;
-    }
-    const safeW = Math.min(2048, Math.max(160, Math.round(width)));
-    if (!parsed.pathname.includes('=')) {
-      return `https://lh3.googleusercontent.com/d/${seg}=w${safeW}-rw`;
-    }
     return trimmed;
   }
 

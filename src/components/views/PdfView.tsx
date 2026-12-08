@@ -17,7 +17,6 @@ import {
 } from '@/data/skills';
 import { PROJECTS_DATA } from '@/data/projects';
 import { ENTERPRISE_SYSTEMS_LIST } from '@/data/systems';
-import { DRIVE_AVATARS } from '@/config/driveMediaLinks';
 import { CompactBannerMenu } from '@/components/ui/CompactBannerMenu';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
 import { useLanguage } from '@/context/LanguageContext';
@@ -500,16 +499,15 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
             <div className="lg:col-span-4 flex flex-col items-center justify-center text-center">
               <div
                 style={{ borderRadius: 'var(--radius-card, 14px)' }}
-                className="relative w-44 h-44 sm:w-48 sm:h-48 overflow-hidden ring-4 ring-[var(--border-subcard)] shadow-xl"
+                className="relative w-44 h-44 sm:w-48 sm:h-48 overflow-hidden ring-4 ring-[var(--border-subcard)] shadow-xl bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-800 flex flex-col items-center justify-center text-white select-none"
+                aria-label="Nguyễn Hùng Thái - Chuyên Gia Vận Hành CSKH"
               >
-              <BlurUpImage
-                src={DRIVE_AVATARS.hungThai}
-                alt="Nguyễn Hùng Thái - Chuyên Gia Vận Hành CSKH"
-                priority="eager"
-                variant="cover"
-                className="w-full h-full object-cover object-top rounded-[inherit]"
-              />
-            </div>
+                <WebIcon name="user-round" className="w-14 h-14 text-white/90 mb-2" />
+                <span className="font-play font-bold text-3xl tracking-wider text-white">NHT</span>
+                <span className="text-[11px] font-semibold tracking-widest uppercase text-sky-100/90 mt-1">
+                  CX Operations
+                </span>
+              </div>
             <div className="mt-3">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full typo-badge font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
                 <WebIcon name="check-circle" className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />

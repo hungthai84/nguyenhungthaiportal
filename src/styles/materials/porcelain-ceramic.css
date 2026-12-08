@@ -1,0 +1,132 @@
+/* ========================================================================= */
+/* MATERIAL: PORCELAIN CERAMIC (GỐM SỨ THANH HOA)                            */
+/* Authentic Qinghua lotus scrollwork, corner medallions, and glazed rim     */
+/* ========================================================================= */
+
+html[data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="light"] {
+  --qinghua-ums-veil: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(244, 248, 255, 0.68) 100%
+  );
+  --qinghua-ums-corner-lotus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%231D4ED8' stroke-opacity='0.15' stroke-width='1.05'%3E%3Ccircle cx='104' cy='36' r='28'/%3E%3Ccircle cx='104' cy='36' r='20' stroke-dasharray='2.5 2.5'/%3E%3Cellipse cx='104' cy='18' rx='5.2' ry='11'/%3E%3Cellipse cx='104' cy='54' rx='5.2' ry='11'/%3E%3Cellipse cx='86' cy='36' rx='11' ry='5.2'/%3E%3Cellipse cx='122' cy='36' rx='11' ry='5.2'/%3E%3Cellipse cx='91' cy='23' rx='4.8' ry='10' transform='rotate(-45 91 23)'/%3E%3Cellipse cx='117' cy='23' rx='4.8' ry='10' transform='rotate(45 117 23)'/%3E%3Cellipse cx='91' cy='49' rx='4.8' ry='10' transform='rotate(45 91 49)'/%3E%3Cellipse cx='117' cy='49' rx='4.8' ry='10' transform='rotate(-45 117 49)'/%3E%3Cpath d='M78 44 C56 48 44 64 36 88 C30 104 20 112 10 116'/%3E%3Cpath d='M92 62 C82 82 68 96 46 106'/%3E%3Cpath d='M62 24 C44 18 28 24 16 38'/%3E%3C/g%3E%3Ccircle cx='104' cy='36' r='4.2' fill='%23C59B4E' fill-opacity='0.24'/%3E%3C/svg%3E");
+  --qinghua-ums-rim-outline: 1px solid rgba(29, 78, 216, 0.14);
+}
+
+html[data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"] {
+  --qinghua-ums-veil: linear-gradient(
+    145deg,
+    rgba(18, 35, 68, 0.72) 0%,
+    rgba(11, 22, 44, 0.76) 100%
+  );
+  --qinghua-ums-corner-lotus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%2360A5FA' stroke-opacity='0.18' stroke-width='1.05'%3E%3Ccircle cx='104' cy='36' r='28'/%3E%3Ccircle cx='104' cy='36' r='20' stroke-dasharray='2.5 2.5'/%3E%3Cellipse cx='104' cy='18' rx='5.2' ry='11'/%3E%3Cellipse cx='104' cy='54' rx='5.2' ry='11'/%3E%3Cellipse cx='86' cy='36' rx='11' ry='5.2'/%3E%3Cellipse cx='122' cy='36' rx='11' ry='5.2'/%3E%3Cellipse cx='91' cy='23' rx='4.8' ry='10' transform='rotate(-45 91 23)'/%3E%3Cellipse cx='117' cy='23' rx='4.8' ry='10' transform='rotate(45 117 23)'/%3E%3Cellipse cx='91' cy='49' rx='4.8' ry='10' transform='rotate(45 91 49)'/%3E%3Cellipse cx='117' cy='49' rx='4.8' ry='10' transform='rotate(-45 117 49)'/%3E%3Cpath d='M78 44 C56 48 44 64 36 88 C30 104 20 112 10 116'/%3E%3Cpath d='M92 62 C82 82 68 96 46 106'/%3E%3Cpath d='M62 24 C44 18 28 24 16 38'/%3E%3C/g%3E%3Ccircle cx='104' cy='36' r='4.2' fill='%23E2B86B' fill-opacity='0.28'/%3E%3C/svg%3E");
+  --qinghua-ums-rim-outline: 1px solid rgba(226, 184, 107, 0.18);
+}
+
+/* Primary Shells: Header, Footer, Page Main Cards */
+html[data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance] :is(
+  #app-header,
+  #app-footer,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"]
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background-image:
+    var(--ums-sheen-gradient),
+    var(--qinghua-ums-veil),
+    var(--qinghua-ums-corner-lotus),
+    var(--ums-texture-pattern),
+    var(--ums-main-bg);
+  background-size:
+    100% 100%,
+    100% 100%,
+    140px 140px,
+    160px 160px,
+    100% 100%;
+  background-position:
+    center,
+    center,
+    top 6px right 8px,
+    center,
+    center;
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    repeat,
+    no-repeat;
+  outline: var(--qinghua-ums-rim-outline);
+  outline-offset: -5px;
+}
+
+/* Level 2 Section / Bento / Domain Cards */
+html[data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance] :is(
+  [data-section-card="true"],
+  .bento-card,
+  .glass-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .education-course-card,
+  .exp-bento-surface-card
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not(#card-main-letter-content):not([data-multicolor-bento="true"]):not([data-media-card="video"]):not(#home-video-card):not(#intro-video-card):not(#bento-letter-video) {
+  background-image:
+    var(--ums-sheen-gradient),
+    var(--qinghua-ums-veil),
+    var(--qinghua-ums-corner-lotus),
+    var(--ums-texture-pattern),
+    var(--ums-section-bg);
+  background-size:
+    100% 100%,
+    100% 100%,
+    118px 118px,
+    160px 160px,
+    100% 100%;
+  background-position:
+    center,
+    center,
+    top 4px right 6px,
+    center,
+    center;
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    repeat,
+    no-repeat;
+  outline: var(--qinghua-ums-rim-outline);
+  outline-offset: -4px;
+}
+
+/* Level 3 Subcards keep gentle pattern whisper for crisp dense text contrast */
+html[data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance] :is(
+  [data-subcard="true"],
+  .sub-card,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .education-subcard,
+  .project-detail-subcard
+):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
+  background-image:
+    var(--ums-sheen-gradient),
+    var(--qinghua-ums-veil),
+    var(--ums-texture-pattern),
+    var(--ums-subcard-bg);
+  background-size:
+    100% 100%,
+    100% 100%,
+    160px 160px,
+    100% 100%;
+  background-position: center;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+}
+
+/* Porcelain glaze rim accent on interactive buttons while keeping brand fill */
+html[data-ums="active"][data-material-id="porcelain-ceramic"] :is(
+  button,
+  .banner-control-pill
+) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), var(--ums-button-shadow, none);
+}

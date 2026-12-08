@@ -69,6 +69,7 @@ export const RadialContactMenu: React.FC<RadialContactMenuProps> = ({
       if (anchorRef?.current) {
         const targetEl =
           (anchorRef.current.querySelector('#header-btn-hungthai-avatar') as HTMLElement | null) ||
+          (anchorRef.current.querySelector('#nav-item-12') as HTMLElement | null) ||
           anchorRef.current;
         const rect = targetEl.getBoundingClientRect();
         const viewportWidth = window.innerWidth;
@@ -77,9 +78,9 @@ export const RadialContactMenu: React.FC<RadialContactMenuProps> = ({
         const measuredH = Math.round(rect.height);
         const menuWidth =
           measuredW > 40
-            ? Math.min(measuredW, viewportWidth - 16)
-            : Math.min(153, viewportWidth - 16);
-        const pillHeight = measuredH > 24 ? measuredH : 40;
+            ? Math.min(Math.max(156, measuredW), viewportWidth - 16)
+            : Math.min(156, viewportWidth - 16);
+        const pillHeight = measuredH > 24 ? Math.max(38, measuredH) : 40;
         const safeRight = Math.max(8, Math.min(viewportWidth - rect.right, viewportWidth - menuWidth - 8));
         const safeLeft = Math.max(8, Math.min(rect.left, viewportWidth - menuWidth - 8));
 

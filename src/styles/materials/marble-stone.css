@@ -1,0 +1,103 @@
+/* ========================================================================= */
+/* MATERIAL: MARBLE STONE (ĐÁ CẨM THẠCH TỰ NHIÊN)                            */
+/* Polished Carrara / Nero Marquina stone with delicate mineral veins.       */
+/* ========================================================================= */
+
+html[data-ums="active"][data-material-id="marble-stone"] :is(
+  #app-header,
+  #app-footer,
+  #mobile-menu-trigger-btn,
+  #header-pin-bars-btn,
+  #footer-nav-capsule,
+  #weather-widget-card,
+  [data-shell-surface="main"],
+  .page-main-card,
+  [data-main-card="true"]
+):not(#pdf-page-container) {
+  background-image:
+    var(--ums-sheen-gradient),
+    var(--ums-texture-pattern),
+    var(--ums-main-bg);
+  background-size: auto, 360px 240px, auto;
+  border-color: var(--ums-shell-border);
+  box-shadow: var(--ums-shell-shadow);
+}
+
+html[data-ums="active"][data-material-id="marble-stone"] :is(
+  [data-section-card="true"],
+  .bento-card,
+  .glass-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .theme-preset-card,
+  .banner-card,
+  .hero-banner
+):not(.page-main-card):not([data-main-card="true"]):not(#card-main-letter-content) {
+  background-image:
+    var(--ums-texture-pattern),
+    var(--ums-section-bg);
+  background-size: 360px 240px, auto;
+  border-color: var(--ums-section-border);
+  box-shadow: var(--ums-section-shadow);
+}
+
+html[data-ums="active"][data-material-id="marble-stone"] :is(
+  [data-subcard="true"],
+  .sub-card,
+  .subcard,
+  .nested-card,
+  .exp-detail-subcard,
+  .education-subcard,
+  .project-detail-subcard,
+  .service-bento-subtile
+):not(#pdf-page-container):not(#pdf-page-container *) {
+  background-image:
+    var(--ums-texture-pattern),
+    var(--ums-subcard-bg);
+  background-size: 320px 210px, auto;
+  border-color: var(--ums-subcard-border);
+  box-shadow: var(--ums-subcard-shadow);
+}
+
+html[data-ums="active"][data-material-id="marble-stone"] :is(
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  .banner-dropdown-menu,
+  [role="dialog"],
+  .theme-modal-card
+) {
+  background-image:
+    var(--ums-sheen-gradient),
+    var(--ums-texture-pattern),
+    var(--ums-popup-bg);
+  background-size: auto, 360px 240px, auto;
+  border-color: var(--ums-popup-border);
+  box-shadow: var(--ums-popup-shadow);
+}
+
+html[data-ums="active"][data-material-id="marble-stone"] :is(
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #footer-prev-btn,
+  #footer-next-btn,
+  button.nav-pill:not(.nav-item-btn):not([aria-current="page"]):not([data-active="true"])
+) {
+  background-image: var(--ums-button-bg);
+  border-color: var(--ums-button-border);
+}
+
+html[data-ums="active"][data-material-id="marble-stone"] :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select,
+  .theme-input
+) {
+  background: var(--ums-input-bg);
+  border-color: var(--ums-input-border);
+}
+

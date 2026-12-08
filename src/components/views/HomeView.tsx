@@ -1,17 +1,26 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
+import React, { useState, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { WebIcon } from '@/components/ui/WebIcon';
+import { AudioWaveform, Loader2, Play, RotateCcw, Square, Volume2, VolumeX } from 'lucide-react';
+import { WebIcon, createFaIcon } from '@/components/ui/WebIcon';
 import { SiteTheme } from '@/types';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/context/LanguageContext';
 import { evaluateOverallLayoutTypography } from '@/config/typographyScale';
-import { DualLayerVideoPlayer } from '@/components/ui/DualLayerVideoPlayer';
-import { getCardStyleConfig, normalizeCardStyle } from '@/config/ui/cardStyles';
 import { resolveTheme } from '@/config/ui/themeResolver';
-import { HomeCursorParallaxFloatingHero } from '@/components/views/home/HomeCursorParallaxFloatingHero';
+import { cn } from '@/lib/utils';
+import {
+  enforceBgVideoAttributes,
+  ensureBgVideoPlaying,
+  normalizePlayableMp4Src,
+  resetMp4FallbackState,
+  restartBgVideoLoop,
+  tryRecoverMp4VideoError,
+} from '@/utils/videoPlayback';
+
+const Sparkles = createFaIcon('sparkles');
 
 export interface HomeViewProps {
   slideIndex?: number;
@@ -22,11 +31,14 @@ export interface HomeViewProps {
   onShowNotification?: (msg: string) => void;
 }
 
-// Video 1 & Video 2 Trang chủ: Phong Thái Lãnh Đạo & Tầm Nhìn (YouTube)
-export const HOME_VIDEO_1_ID = '';
-export const HOME_VIDEO_1_SRC = 'https://youtu.be/uTt0v25Qo8U';
-export const HOME_VIDEO_2_ID = '';
-export const HOME_VIDEO_2_SRC = 'https://youtu.be/zZM9p27oUSs';
+// Video 1 & Video 2 Trang chủ: Phong Thái Lãnh Đạo & Tầm Nhìn (MP4)
+export const HOME_VIDEO_1_SRC =
+  'https://cdn.scena.ai/project/10169/eae59f7007421658e611c298c206755ca060c878d07087694c06935208b9d8f9.mp4';
+export const HOME_VIDEO_2_SRC =
+  'https://cdn.scena.ai/project/10169/0f6e39f01533134c70012f61be38d29126100c0300c9c0ea607adb305b5f7102.mp4';
+
+const HOME_VIDEO_1_PLAYABLE_URL = normalizePlayableMp4Src(HOME_VIDEO_1_SRC);
+const HOME_VIDEO_2_PLAYABLE_URL = normalizePlayableMp4Src(HOME_VIDEO_2_SRC);
 
 export const HomeView: React.FC<HomeViewProps> = React.memo(({
   currentTheme = 'liquid-glass',
@@ -36,7 +48,7 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
 }) => {
   const { language } = useLanguage();
   const isEn = language === 'en';
-  const { isDark: themeIsDark, cardStyle } = useTheme();
+  const { cardStyle } = useTheme();
   const prefersReducedMotion = useReducedMotion();
 
   const effectiveCardStyle = cardStyle || currentTheme;
@@ -45,7 +57,314 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
   const { socialIconVariants } = circleStage;
 
   const homeContainerRef = useRef<HTMLDivElement | null>(null);
-  const isDark = themeIsDark || getCardStyleConfig(normalizeCardStyle(effectiveCardStyle)).isDark;
+
+  // Card Video Trang Chủ 2 lớp (Video 1: Nền tự động phát, lặp vô tận · Video 2: Giới thiệu tự động phát, lặp vô tận)
+  const homeVideo1Ref = useRef<HTMLVideoElement | null>(null);
+  const homeVideo2Ref = useRef<HTMLVideoElement | null>(null);
+  const [homeVideo1PlaySrc, setHomeVideo1PlaySrc] = useState<string>(HOME_VIDEO_1_PLAYABLE_URL);
+  const [homeVideo2PlaySrc, setHomeVideo2PlaySrc] = useState<string>(HOME_VIDEO_2_PLAYABLE_URL);
+  const [isHomeVideo2Active, setIsHomeVideo2Active] = useState<boolean>(false);
+  const [isHomeVid1Ready, setIsHomeVid1Ready] = useState<boolean>(false);
+  const [isHomeVid2Ready, setIsHomeVid2Ready] = useState<boolean>(false);
+  const [homeVid1Error, setHomeVid1Error] = useState<boolean>(false);
+  const [homeVid2Error, setHomeVid2Error] = useState<boolean>(false);
+  const [isHomeVid1Muted, setIsHomeVid1Muted] = useState<boolean>(true);
+  const [isHomeVid2Muted, setIsHomeVid2Muted] = useState<boolean>(false);
+  const isHomeVideo2ActiveRef = useRef<boolean>(false);
+  isHomeVideo2ActiveRef.current = isHomeVideo2Active;
+  const isHomeVid1MutedRef = useRef<boolean>(true);
+  isHomeVid1MutedRef.current = isHomeVid1Muted;
+  const isHomeVid2MutedRef = useRef<boolean>(false);
+  isHomeVid2MutedRef.current = isHomeVid2Muted;
+
+  const recoverHomeVideo1 = useCallback((el: HTMLVideoElement | null): boolean => {
+    if (!el) return false;
+    const recovered = tryRecoverMp4VideoError(el, HOME_VIDEO_1_SRC, {
+      muted: isHomeVid1MutedRef.current,
+      autoplay: !isHomeVideo2ActiveRef.current,
+      loop: true,
+      onFallbackSrc: (nextSrc) => setHomeVideo1PlaySrc(nextSrc),
+    });
+    if (!recovered) {
+      setHomeVid1Error(true);
+    }
+    return recovered;
+  }, []);
+
+  const recoverHomeVideo2 = useCallback(
+    (el: HTMLVideoElement | null): boolean => {
+      if (!el) return false;
+      const recovered = tryRecoverMp4VideoError(el, HOME_VIDEO_2_SRC, {
+        muted: isHomeVid2MutedRef.current,
+        autoplay: isHomeVideo2ActiveRef.current,
+        loop: true,
+        onFallbackSrc: (nextSrc) => setHomeVideo2PlaySrc(nextSrc),
+      });
+      if (!recovered) {
+        setHomeVid2Error(true);
+        if (isHomeVideo2ActiveRef.current) {
+          isHomeVideo2ActiveRef.current = false;
+          setIsHomeVideo2Active(false);
+          onShowNotification?.(
+            isEn
+              ? 'Unable to play Video 2 right now. Returned to Video 1.'
+              : 'Không thể phát Video 2 lúc này — đã quay lại Video 1.'
+          );
+          const v1 = homeVideo1Ref.current;
+          if (v1) {
+            ensureBgVideoPlaying(v1, {
+              muted: isHomeVid1MutedRef.current,
+              autoplay: true,
+              loop: true,
+            });
+          }
+        }
+      }
+      return recovered;
+    },
+    [isEn, onShowNotification]
+  );
+
+  const tryStartHomeVideo2 = useCallback(
+    (el: HTMLVideoElement | null, muted: boolean) => {
+      if (!el || !isHomeVideo2ActiveRef.current) return;
+      el.preload = 'auto';
+      enforceBgVideoAttributes(el, { muted, autoplay: true, loop: true });
+      if (typeof document !== 'undefined' && document.hidden) return;
+      if (el.readyState === 0) {
+        try {
+          el.load();
+        } catch {
+          // Ignore load error; onError handles proxy fallback
+        }
+        return;
+      }
+      const playPromise = el.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch((err: unknown) => {
+          if (!isHomeVideo2ActiveRef.current) return;
+          const errName =
+            err && typeof err === 'object' && 'name' in err
+              ? String((err as { name?: unknown }).name ?? '')
+              : '';
+          if (errName === 'AbortError') {
+            if (el.readyState >= 2 && el.paused && !document.hidden) {
+              window.setTimeout(() => {
+                if (!el.isConnected || !el.paused || document.hidden || !isHomeVideo2ActiveRef.current) return;
+                el.play().catch(() => {});
+              }, 90);
+            }
+            return;
+          }
+          if (errName === 'NotAllowedError' && !muted) {
+            isHomeVid2MutedRef.current = true;
+            setIsHomeVid2Muted(true);
+            enforceBgVideoAttributes(el, { muted: true, autoplay: true, loop: false });
+            el.play().catch(() => {});
+            onShowNotification?.(
+              isEn
+                ? 'Browser blocked unmuted playback — tap the speaker icon to unmute.'
+                : 'Trình duyệt tạm chặn âm thanh tự động — bấm biểu tượng loa để bật tiếng.'
+            );
+            return;
+          }
+          if (errName === 'NotSupportedError') {
+            recoverHomeVideo2(el);
+          }
+        });
+      }
+    },
+    [isEn, onShowNotification, recoverHomeVideo2]
+  );
+
+  const attachHomeVideo1Ref = useCallback((el: HTMLVideoElement | null) => {
+    homeVideo1Ref.current = el;
+    if (!el) return;
+    if (isHomeVideo2ActiveRef.current) return;
+    enforceBgVideoAttributes(el, { muted: isHomeVid1MutedRef.current, autoplay: true, loop: true });
+    ensureBgVideoPlaying(el, { muted: isHomeVid1MutedRef.current, autoplay: true, loop: true });
+  }, []);
+
+  const warmUpHomeVideo2 = useCallback(() => {
+    const v2 = homeVideo2Ref.current;
+    if (!v2) return;
+    if (v2.preload !== 'auto') {
+      v2.preload = 'auto';
+    }
+    if (v2.readyState === 0 && (v2.networkState === 0 || v2.networkState === 3)) {
+      try {
+        v2.load();
+      } catch {
+        // Ignore preload errors
+      }
+    }
+  }, []);
+
+  const retryHomeVideo1 = useCallback(() => {
+    SoundEngine.playTap();
+    const v1 = homeVideo1Ref.current;
+    setHomeVid1Error(false);
+    setIsHomeVid1Ready(false);
+    setHomeVideo1PlaySrc(HOME_VIDEO_1_PLAYABLE_URL);
+    if (v1) {
+      resetMp4FallbackState(v1);
+      v1.src = HOME_VIDEO_1_PLAYABLE_URL;
+      try {
+        v1.load();
+      } catch {
+        // Ignore reload exception
+      }
+      ensureBgVideoPlaying(v1, {
+        muted: isHomeVid1MutedRef.current,
+        autoplay: !isHomeVideo2ActiveRef.current,
+        loop: true,
+      });
+    }
+  }, []);
+
+  const toggleHomeVid1Mute = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    SoundEngine.playTap();
+    setIsHomeVid1Muted((prev) => {
+      const nextMuted = !prev;
+      isHomeVid1MutedRef.current = nextMuted;
+      const v1 = homeVideo1Ref.current;
+      if (v1) {
+        v1.muted = nextMuted;
+        if (!nextMuted && v1.paused) {
+          v1.play().catch(() => {});
+        }
+      }
+      return nextMuted;
+    });
+  }, []);
+
+  const toggleHomeVid2Mute = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    SoundEngine.playTap();
+    setIsHomeVid2Muted((prev) => {
+      const nextMuted = !prev;
+      isHomeVid2MutedRef.current = nextMuted;
+      const v2 = homeVideo2Ref.current;
+      if (v2) {
+        v2.muted = nextMuted;
+        if (!nextMuted && v2.paused) {
+          v2.play().catch(() => {});
+        }
+      }
+      return nextMuted;
+    });
+  }, []);
+
+  const switchToHomeVideo2 = useCallback(() => {
+    SoundEngine.playTap();
+    const v1 = homeVideo1Ref.current;
+    const v2 = homeVideo2Ref.current;
+    setHomeVid2Error(false);
+    isHomeVideo2ActiveRef.current = true;
+    setIsHomeVideo2Active(true);
+    if (v2) {
+      if (v2.error || v2.networkState === 3) {
+        resetMp4FallbackState(v2);
+        setIsHomeVid2Ready(false);
+        setHomeVideo2PlaySrc(HOME_VIDEO_2_PLAYABLE_URL);
+        v2.src = HOME_VIDEO_2_PLAYABLE_URL;
+      } else if (v2.readyState >= 2) {
+        setIsHomeVid2Ready(true);
+      }
+      v2.preload = 'auto';
+      if (v2.readyState >= 2 && v1 && !v1.paused) {
+        v1.pause();
+      }
+      if (v2.readyState >= 1 && v2.currentTime > 0.25) {
+        try {
+          v2.currentTime = 0;
+        } catch {
+          // Ignore seek errors
+        }
+      }
+      tryStartHomeVideo2(v2, isHomeVid2MutedRef.current);
+    }
+  }, [tryStartHomeVideo2]);
+
+  const stopAndReturnToHomeVideo1 = useCallback(() => {
+    SoundEngine.playTap();
+    const v1 = homeVideo1Ref.current;
+    const v2 = homeVideo2Ref.current;
+    if (v2 && !v2.paused) {
+      v2.pause();
+    }
+    isHomeVideo2ActiveRef.current = false;
+    setIsHomeVideo2Active(false);
+    if (v1) {
+      v1.muted = isHomeVid1MutedRef.current;
+      ensureBgVideoPlaying(v1, {
+        muted: isHomeVid1MutedRef.current,
+        autoplay: true,
+        loop: true,
+      });
+    }
+  }, []);
+
+  // Watchdog: if direct CDN stalls before first frame arrives, fall back to same-origin /api/media/mp4 range proxy
+  useEffect(() => {
+    if (isHomeVid1Ready || homeVid1Error) return;
+    const timer = window.setTimeout(() => {
+      const v1 = homeVideo1Ref.current;
+      if (!v1 || v1.readyState >= 2) return;
+      if (v1.dataset.mp4FallbackStage !== 'reloaded') {
+        recoverHomeVideo1(v1);
+      }
+    }, 4500);
+    return () => window.clearTimeout(timer);
+  }, [homeVid1Error, homeVideo1PlaySrc, isHomeVid1Ready, recoverHomeVideo1]);
+
+  useEffect(() => {
+    if (!isHomeVideo2Active || isHomeVid2Ready || homeVid2Error) return;
+    const timer = window.setTimeout(() => {
+      const v2 = homeVideo2Ref.current;
+      if (!v2 || v2.readyState >= 2 || !isHomeVideo2ActiveRef.current) return;
+      if (v2.dataset.mp4FallbackStage !== 'reloaded') {
+        recoverHomeVideo2(v2);
+      }
+    }, 5500);
+    return () => window.clearTimeout(timer);
+  }, [homeVid2Error, homeVideo2PlaySrc, isHomeVid2Ready, isHomeVideo2Active, recoverHomeVideo2]);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const resumeActiveVideo = () => {
+      if (document.hidden) return;
+      if (isHomeVideo2ActiveRef.current) {
+        const v2 = homeVideo2Ref.current;
+        if (v2 && v2.paused) {
+          tryStartHomeVideo2(v2, isHomeVid2MutedRef.current);
+        }
+        return;
+      }
+      const v1 = homeVideo1Ref.current;
+      if (v1 && v1.paused) {
+        ensureBgVideoPlaying(v1, {
+          muted: isHomeVid1MutedRef.current,
+          autoplay: true,
+          loop: true,
+        });
+      }
+    };
+    resumeActiveVideo();
+    document.addEventListener('visibilitychange', resumeActiveVideo);
+    window.addEventListener('focus', resumeActiveVideo);
+    window.addEventListener('pageshow', resumeActiveVideo);
+    window.addEventListener('pointerdown', resumeActiveVideo, { passive: true, once: true });
+    window.addEventListener('touchstart', resumeActiveVideo, { passive: true, once: true });
+    return () => {
+      document.removeEventListener('visibilitychange', resumeActiveVideo);
+      window.removeEventListener('focus', resumeActiveVideo);
+      window.removeEventListener('pageshow', resumeActiveVideo);
+      window.removeEventListener('pointerdown', resumeActiveVideo);
+      window.removeEventListener('touchstart', resumeActiveVideo);
+    };
+  }, [tryStartHomeVideo2]);
 
   // Broadcast active slide state (single screen on Home)
   useEffect(() => {
@@ -393,45 +712,386 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                 </div>
               </div>
 
-              {/* Cột Phải: Khung hình tròn Video 1 & Video 2 đồng tâm & 6 huy hiệu màu nổi cỡ lớn */}
+              {/* Cột Phải: Card Video Trang Chủ tương tác 2 lớp (#home-video-card) */}
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full min-w-0 md:col-span-6 flex items-center justify-center order-1 md:order-2 py-0 sm:py-2"
+                className="w-full min-w-0 md:col-span-6 flex items-stretch justify-center order-1 md:order-2 py-0 sm:py-2"
               >
                 <div
-                  id="el-p0-div-96"
-                  style={{ aspectRatio: '1 / 1' }}
-                  className="relative flex items-center justify-center w-full max-w-[min(268px,72vw)] sm:max-w-[min(370px,72vw)] md:max-w-[min(390px,40vw,58vh)] lg:max-w-[min(450px,41vw,64vh)] xl:max-w-[min(480px,42vw,68vh)] aspect-square shrink-0 mx-auto"
+                  id="home-video-card"
+                  data-section-card="true"
+                  data-media-card="video"
+                  data-card-level="2"
+                  data-card-type="media"
+                  data-card-surface="glass"
+                  data-card-elevation="elevated"
+                  data-element-name="Card Video Trang Chủ"
+                  data-element-type="card"
+                  data-element-page="home"
+                  data-element-parent="home-hero-stage-1"
+                  className="bento-card glass-card relative flex flex-col items-stretch justify-center w-full aspect-video min-h-[260px] sm:min-h-[320px] lg:min-h-[350px] mx-auto rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 overflow-hidden"
                 >
-                  <HomeCursorParallaxFloatingHero isEn={isEn} isDark={isDark}>
-                    <div
-                      id="home-hero-circle-frame"
-                      className="relative w-[88%] h-[88%] aspect-square m-auto rounded-full overflow-visible flex items-center justify-center bg-transparent border-0 shadow-none"
-                      style={{
-                        aspectRatio: '1 / 1',
-                        borderRadius: '50%',
-                        background: 'transparent',
-                        backgroundColor: 'transparent',
-                        border: 'none',
-                        outline: 'none',
-                        boxShadow: 'none',
+                  <div className="relative flex-1 w-full h-full min-h-[250px] sm:min-h-[310px] lg:min-h-[340px] rounded-[var(--radius-card,14px)] overflow-hidden bg-slate-950">
+                    {/* VIDEO 1 (Nền video mặc định: Autoplay, Muted, Loop vô tận) */}
+                    <video
+                      id="home-vid-1"
+                      ref={attachHomeVideo1Ref}
+                      src={homeVideo1PlaySrc}
+                      autoPlay
+                      muted={isHomeVid1Muted}
+                      loop
+                      playsInline
+                      preload="auto"
+                      controls={false}
+                      disablePictureInPicture
+                      controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                      aria-hidden="true"
+                      tabIndex={-1}
+                      onLoadedMetadata={(e) => {
+                        setHomeVid1Error(false);
+                        if (isHomeVideo2ActiveRef.current && isHomeVid2Ready) return;
+                        ensureBgVideoPlaying(e.currentTarget, {
+                          muted: isHomeVid1MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
                       }}
-                    >
-                      <DualLayerVideoPlayer
-                        video1Id={HOME_VIDEO_1_ID}
-                        video1Src={HOME_VIDEO_1_SRC}
-                        video2Id={HOME_VIDEO_2_ID}
-                        video2Src={HOME_VIDEO_2_SRC}
-                        autoPlayVideo1={true}
-                        muteVideo1={true}
-                        loopVideo1={true}
-                        capsuleVariant="home"
-                        className="absolute inset-0 z-0 w-full h-full aspect-square pointer-events-auto rounded-full"
-                      />
+                      onLoadedData={(e) => {
+                        setIsHomeVid1Ready(true);
+                        setHomeVid1Error(false);
+                        if (isHomeVideo2ActiveRef.current && isHomeVid2Ready) return;
+                        ensureBgVideoPlaying(e.currentTarget, {
+                          muted: isHomeVid1MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }}
+                      onCanPlay={(e) => {
+                        setIsHomeVid1Ready(true);
+                        setHomeVid1Error(false);
+                        if (isHomeVideo2ActiveRef.current && isHomeVid2Ready) return;
+                        ensureBgVideoPlaying(e.currentTarget, {
+                          muted: isHomeVid1MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }}
+                      onPlaying={(e) => {
+                        setIsHomeVid1Ready(true);
+                        setHomeVid1Error(false);
+                        enforceBgVideoAttributes(e.currentTarget, {
+                          muted: isHomeVid1MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }}
+                      onPause={(e) => {
+                        if (isHomeVideo2ActiveRef.current) return;
+                        if (typeof document !== 'undefined' && document.hidden) return;
+                        if (e.currentTarget.seeking) return;
+                        ensureBgVideoPlaying(e.currentTarget, {
+                          muted: isHomeVid1MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }}
+                      onStalled={(e) => {
+                        if (e.currentTarget.readyState < 2) {
+                          recoverHomeVideo1(e.currentTarget);
+                        }
+                      }}
+                      onEnded={(e) => {
+                        if (isHomeVideo2ActiveRef.current) return;
+                        restartBgVideoLoop(e.currentTarget, {
+                          muted: isHomeVid1MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }}
+                      onError={(e) => {
+                        recoverHomeVideo1(e.currentTarget);
+                      }}
+                      className={cn(
+                        'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
+                        isHomeVideo2Active && isHomeVid2Ready
+                          ? 'opacity-0 pointer-events-none z-[1]'
+                          : 'opacity-100 z-[2]'
+                      )}
+                    />
+
+                    {/* VIDEO 2 (Nền video giới thiệu: Autoplay, Loop vô tận khi kích hoạt) */}
+                    <video
+                      id="home-vid-2"
+                      ref={homeVideo2Ref}
+                      src={homeVideo2PlaySrc}
+                      autoPlay={isHomeVideo2Active}
+                      loop
+                      muted={isHomeVid2Muted}
+                      playsInline
+                      preload="metadata"
+                      controls={false}
+                      disablePictureInPicture
+                      controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                      aria-hidden="true"
+                      tabIndex={-1}
+                      onLoadedMetadata={(e) => {
+                        setHomeVid2Error(false);
+                        if (isHomeVideo2ActiveRef.current && e.currentTarget.readyState >= 2) {
+                          setIsHomeVid2Ready(true);
+                          tryStartHomeVideo2(e.currentTarget, isHomeVid2MutedRef.current);
+                        }
+                      }}
+                      onLoadedData={(e) => {
+                        setIsHomeVid2Ready(true);
+                        setHomeVid2Error(false);
+                        if (isHomeVideo2ActiveRef.current && e.currentTarget.paused) {
+                          tryStartHomeVideo2(e.currentTarget, isHomeVid2MutedRef.current);
+                        }
+                      }}
+                      onCanPlay={(e) => {
+                        setIsHomeVid2Ready(true);
+                        setHomeVid2Error(false);
+                        if (isHomeVideo2ActiveRef.current && e.currentTarget.paused) {
+                          tryStartHomeVideo2(e.currentTarget, isHomeVid2MutedRef.current);
+                        }
+                      }}
+                      onPlaying={(e) => {
+                        setIsHomeVid2Ready(true);
+                        setHomeVid2Error(false);
+                        const v1 = homeVideo1Ref.current;
+                        if (v1 && !v1.paused) {
+                          v1.pause();
+                        }
+                        enforceBgVideoAttributes(e.currentTarget, {
+                          muted: isHomeVid2MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }}
+                      onStalled={(e) => {
+                        if (isHomeVideo2ActiveRef.current && e.currentTarget.readyState < 2) {
+                          recoverHomeVideo2(e.currentTarget);
+                        }
+                      }}
+                      onEnded={(e) => {
+                        if (!isHomeVideo2ActiveRef.current) return;
+                        restartBgVideoLoop(e.currentTarget, {
+                          muted: isHomeVid2MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }}
+                      onError={(e) => {
+                        recoverHomeVideo2(e.currentTarget);
+                      }}
+                      className={cn(
+                        'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
+                        isHomeVideo2Active && isHomeVid2Ready
+                          ? 'opacity-100 z-[3]'
+                          : 'opacity-0 pointer-events-none z-[1]'
+                      )}
+                    />
+
+                    {/* Trạng thái tải / lỗi dự phòng nếu video chưa sẵn sàng */}
+                    {homeVid1Error && !isHomeVideo2Active && (
+                      <div className="absolute inset-0 z-[15] flex flex-col items-center justify-center gap-3 bg-slate-950/85 backdrop-blur-sm px-6 text-center">
+                        <p className="text-xs sm:text-sm text-slate-200 m-0">
+                          {isEn
+                            ? 'Video stream was interrupted. Tap below to reload.'
+                            : 'Luồng video tạm thời bị gián đoạn. Bấm bên dưới để tải lại.'}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={retryHomeVideo1}
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold transition-colors cursor-pointer"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" />
+                          <span>{isEn ? 'Retry Video' : 'Thử tải lại video'}</span>
+                        </button>
+                      </div>
+                    )}
+
+                    {/* Lớp phủ nhẹ ở đáy để nổi bật nút */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none z-[5]"
+                    />
+
+                    {/* Nhãn trạng thái căn giữa đỉnh hình tròn */}
+                    <div className="absolute top-4 sm:top-5 inset-x-0 flex justify-center z-20 pointer-events-none">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white text-[11px] sm:text-xs font-medium">
+                        <span
+                          id="home-status-dot"
+                          className={cn(
+                            'w-2 h-2 rounded-full animate-pulse',
+                            isHomeVideo2Active ? 'bg-amber-400' : 'bg-cyan-400'
+                          )}
+                        />
+                        <span id="home-status-label">
+                          {isHomeVideo2Active
+                            ? !isHomeVid2Ready
+                              ? isEn
+                                ? 'Video 2 • Loading...'
+                                : 'Video 2 • Đang tải...'
+                              : isHomeVid2Muted
+                                ? isEn
+                                  ? 'Video 2 • Muted'
+                                  : 'Video 2 • Đang tắt âm'
+                                : isEn
+                                  ? 'Video 2 • Playing Intro'
+                                  : 'Video 2 • Đang giới thiệu'
+                            : isHomeVid1Muted
+                              ? isEn
+                                ? 'Video 1 • Standby'
+                                : 'Video 1 • Chế độ chờ'
+                              : isEn
+                                ? 'Video 1 • Sound On'
+                                : 'Video 1 • Đang bật âm'}
+                        </span>
+                      </div>
                     </div>
-                  </HomeCursorParallaxFloatingHero>
+
+                    {/* TIÊU ĐỀ & MÔ TẢ TRONG CARD TRÒN */}
+                    <div className="absolute bottom-[68px] sm:bottom-[76px] inset-x-0 px-8 sm:px-10 text-center pointer-events-none z-10">
+                      <span className="inline-block px-2.5 py-0.5 mb-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 typo-badge font-semibold uppercase tracking-wider text-cyan-300">
+                        {isEn ? 'Leadership Profile • Interactive Video' : 'Hồ Sơ Lãnh Đạo • Interactive Profile'}
+                      </span>
+                      <h3 className="text-lg sm:text-xl font-extrabold text-white tracking-tight drop-shadow-md m-0">
+                        {isEn ? 'Nguyen Hung Thai' : 'Nguyễn Hùng Thái'}
+                      </h3>
+                      <p className="text-[11px] sm:text-xs text-slate-200/90 mt-0.5 max-w-[240px] sm:max-w-[270px] mx-auto drop-shadow m-0 line-clamp-2">
+                        {isEn
+                          ? 'Leadership Presence · CX & Contact Center Operations'
+                          : 'Phong Thái Lãnh Đạo · Vận Hành CSKH & Trải Nghiệm Khách Hàng'}
+                      </p>
+                    </div>
+
+                    {/* CỤM NÚT ĐIỀU KHIỂN TRUNG TÂM Ở ĐÁY VIDEO */}
+                    <div className="absolute bottom-5 sm:bottom-6 inset-x-0 flex justify-center px-6 z-20">
+                      {!isHomeVideo2Active ? (
+                        /* NÚT TRẠNG THÁI 1: NGHE GIỚI THIỆU (Dành cho Video 1) */
+                        <div
+                          id="home-btn-group-video-1"
+                          onMouseEnter={warmUpHomeVideo2}
+                          onFocus={warmUpHomeVideo2}
+                          onTouchStart={warmUpHomeVideo2}
+                          className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(99,102,241,0.45)] hover:shadow-[0_0_38px_rgba(56,189,248,0.85)] hover:scale-105 transition-all duration-300"
+                        >
+                          <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#38bdf8,#818cf8,#e879f9,#22d3ee,#38bdf8)]" />
+                          <div className="relative flex items-center bg-slate-950/90 backdrop-blur-xl rounded-full p-1 text-white">
+                            <button
+                              type="button"
+                              onClick={toggleHomeVid1Mute}
+                              title={
+                                isHomeVid1Muted
+                                  ? isEn
+                                    ? 'Unmute Video 1'
+                                    : 'Bật âm thanh Video 1'
+                                  : isEn
+                                    ? 'Mute Video 1'
+                                    : 'Tắt âm thanh Video 1'
+                              }
+                              aria-label={
+                                isHomeVid1Muted
+                                  ? isEn
+                                    ? 'Unmute Video 1'
+                                    : 'Bật âm thanh Video 1'
+                                  : isEn
+                                    ? 'Mute Video 1'
+                                    : 'Tắt âm thanh Video 1'
+                              }
+                              className="w-9 h-9 rounded-full bg-white/10 hover:bg-indigo-500/40 flex items-center justify-center text-cyan-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
+                            >
+                              {isHomeVid1Muted ? (
+                                <VolumeX className="w-4 h-4" />
+                              ) : (
+                                <Volume2 className="w-4 h-4" />
+                              )}
+                            </button>
+                            <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
+                            <button
+                              type="button"
+                              onClick={switchToHomeVideo2}
+                              className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
+                            >
+                              <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
+                                <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                              </span>
+                              <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-cyan-100 to-indigo-200 bg-clip-text text-transparent whitespace-nowrap">
+                                {isEn ? 'Listen Intro' : 'Nghe giới thiệu'}
+                              </span>
+                              <Sparkles className="w-4 h-4 text-cyan-400 group-hover:rotate-12 transition-transform shrink-0" />
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        /* NÚT TRẠNG THÁI 2: DỪNG NGHE (Dành cho Video 2 - Tông Hổ Phách / Đỏ Cam) */
+                        <div
+                          id="home-btn-group-video-2"
+                          className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(244,63,94,0.5)] hover:shadow-[0_0_38px_rgba(251,146,60,0.9)] hover:scale-105 transition-all duration-300"
+                        >
+                          <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#f43f5e,#f59e0b,#fb7185,#f97316,#f43f5e)]" />
+                          <div className="relative flex items-center bg-rose-950/90 backdrop-blur-xl rounded-full p-1 text-white">
+                            <button
+                              type="button"
+                              onClick={toggleHomeVid2Mute}
+                              title={
+                                isHomeVid2Muted
+                                  ? isEn
+                                    ? 'Unmute Video 2'
+                                    : 'Bật âm thanh Video 2'
+                                  : isEn
+                                    ? 'Mute Video 2'
+                                    : 'Tắt âm thanh Video 2'
+                              }
+                              aria-label={
+                                isHomeVid2Muted
+                                  ? isEn
+                                    ? 'Unmute Video 2'
+                                    : 'Bật âm thanh Video 2'
+                                  : isEn
+                                    ? 'Mute Video 2'
+                                    : 'Tắt âm thanh Video 2'
+                              }
+                              className="w-9 h-9 rounded-full bg-white/10 hover:bg-rose-500/40 flex items-center justify-center text-amber-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
+                            >
+                              {isHomeVid2Muted ? (
+                                <VolumeX className="w-4 h-4" />
+                              ) : (
+                                <Volume2 className="w-4 h-4" />
+                              )}
+                            </button>
+                            <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
+                            <button
+                              type="button"
+                              onClick={stopAndReturnToHomeVideo1}
+                              className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
+                            >
+                              <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
+                                {!isHomeVid2Ready ? (
+                                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                ) : (
+                                  <Square className="w-3 h-3 fill-current" />
+                                )}
+                              </span>
+                              <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-amber-100 to-rose-200 bg-clip-text text-transparent whitespace-nowrap">
+                                {!isHomeVid2Ready
+                                  ? isEn
+                                    ? 'Loading...'
+                                    : 'Đang tải...'
+                                  : isEn
+                                    ? 'Stop Listening'
+                                    : 'Dừng nghe'}
+                              </span>
+                              <AudioWaveform className="w-4 h-4 text-amber-400 animate-pulse shrink-0" />
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </motion.div>
             </div>

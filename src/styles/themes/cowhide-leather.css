@@ -358,7 +358,7 @@ html[data-card-style="cowhide-leather"] [id$="-page-root"] {
 html[data-card-style="cowhide-leather"] [data-section-card="true"]:not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(#horoscope-card-profile):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#horoscope-destiny-card):not(#horoscope-pillars-container):not(#horoscope-slide-3):not(#horoscope-lookup-card):not(#el-p10-div-114):not(#el-p10-div-170):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]),
 html[data-card-style="cowhide-leather"] [data-element-type="card"]:not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(#horoscope-card-profile):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#horoscope-destiny-card):not(#horoscope-pillars-container):not(#horoscope-slide-3):not(#horoscope-lookup-card):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#about-intro-card-1):not(#about-intro-card-2):not(#about-intro-grid-2),
 html[data-card-style="cowhide-leather"] [data-ui="card"]:not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]),
-html[data-card-style="cowhide-leather"] article:not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]),
+html[data-card-style="cowhide-leather"] article:not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.drmario-v2-card):not([id^="drmario-pill-"]):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]),
 html[data-card-style="cowhide-leather"] .glass-card:not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(#horoscope-card-profile):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#horoscope-destiny-card):not(#horoscope-pillars-container):not(#horoscope-slide-3):not(#horoscope-lookup-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]),
 html[data-card-style="cowhide-leather"] .bento-card:not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(#interview-questions-card):not(.pillar-gradient-card):not(.value-gradient-card):not(#horoscope-card-profile):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#horoscope-destiny-card):not(#horoscope-pillars-container):not(#horoscope-slide-3):not(#horoscope-lookup-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]),
 html[data-card-style="cowhide-leather"] .system-item:not(#app-header):not(#app-footer),
@@ -1542,7 +1542,40 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is
 }
 
 /* 6. ĐỒNG BỘ NÚT HEADER & FOOTER ĐẢM BẢO 100% TÔNG MÀU DA BÒ CỔ ĐIỂN */
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#app-header, #app-footer) .nav-pill .nav-pill-title {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  #weather-widget-card,
+  #footer-nav-capsule,
+  #el-p0-div-16
+) {
+  background: linear-gradient(145deg, #6E3E16 0%, #4E2B10 100%) !important;
+  border: 1px dashed rgba(245, 222, 179, 0.60) !important;
+  color: #FDE68A !important;
+  box-shadow: 0 8px 20px rgba(32, 14, 4, 0.45), inset 0 1px 0 rgba(253, 230, 138, 0.16) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
+  #mobile-nav-menu-popup,
+  #footer-theme-popup,
+  #footer-lang-popup,
+  .theme-popup,
+  .banner-dropdown-menu,
+  .spring-dropdown-menu,
+  [role="listbox"]
+) {
+  background: linear-gradient(148deg, #522E10 0%, #3A1F0A 100%) !important;
+  border: 1.5px dashed rgba(245, 222, 179, 0.65) !important;
+  color: #FDE68A !important;
+  box-shadow: 0 20px 44px rgba(20, 8, 2, 0.68) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#app-header, #app-footer, #header-pin-btn-wrapper) .nav-pill .nav-pill-title {
   color: #FDE68A !important;
 }
 
@@ -1557,7 +1590,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35) !important;
 }
 
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#app-header, #app-footer) .nav-pill:not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#app-header, #app-footer, #header-pin-btn-wrapper) .nav-pill:not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
   color: #3A1F0A !important;
   stroke: #3A1F0A !important;
   fill: none !important;
@@ -1586,9 +1619,14 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is
 }
 
 /* 7. NÚT ĐIỀU HƯỚNG TRANG & NÚT TRANG CHỦ THEME DA BÒ CỔ ĐIỂN */
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#footer-prev-btn, #footer-next-btn, #footer-page-counter, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn) {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#footer-prev-btn, #footer-next-btn, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn) {
   background: #522E10 !important;
   border: 1px dashed rgba(245, 222, 179, 0.55) !important;
+  color: #FDE68A !important;
+}
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#footer-page-counter, #footer-page-icon) {
+  background: transparent !important;
+  border: none !important;
   color: #FDE68A !important;
 }
 html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#footer-prev-btn, #footer-next-btn, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn):hover {

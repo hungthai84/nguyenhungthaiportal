@@ -16,7 +16,8 @@ import { SiteTheme } from '@/types';
 import { useToast } from '@/components/ui/Toast';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { cn } from '@/lib/utils';
-const EcosystemDiagramModal = React.lazy(() =>
+import { lazyWithRetry } from '@/utils/lazyWithRetry';
+const EcosystemDiagramModal = lazyWithRetry(() =>
   import('@/components/common/EcosystemDiagramModal').then((m) => ({
     default: m.EcosystemDiagramModal,
   }))
@@ -30,11 +31,14 @@ import { getDefaultBannerVideoConfig } from '@/data/driveBannerDefaults';
 import { CompactBannerMenu } from '@/components/ui/CompactBannerMenu';
 import { SpringDropdownMenu, SpringTick } from '@/components/ui/SpringDropdown';
 import { SystemBentoCard } from './systems/SystemBentoCard';
+import { SystemDrMarioPillView } from './systems/SystemDrMarioPillView';
 import { SYSTEM_TECH_SPECS_MAP, SYSTEM_DESIGN_MAP } from './systems/systemsMeta';
 import {
   enforceBgVideoAttributes,
   ensureBgVideoPlaying,
+  normalizePlayableMp4Src,
   restartBgVideoLoop,
+  tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
 
 export interface SystemsViewProps {
@@ -64,7 +68,7 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
 
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [viewMode, setViewMode] = useState<'grid' | 'matrix'>('grid');
+  const [viewMode, setViewMode] = useState<'grid' | 'pill' | 'matrix'>('pill');
   const [isFilterDropdownOpen, setIsFilterDropdownOpen] = useState<boolean>(false);
   const [isEcosystemDiagramOpen, setIsEcosystemDiagramOpen] = useState<boolean>(false);
   const systemsBannerVideo = getDefaultBannerVideoConfig('systems');
@@ -164,7 +168,7 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
   const selectAndScrollSystem = useCallback((id: string) => {
     SoundEngine.playTap();
     setIsCircleVideoPlaying(false);
-    setViewMode('grid');
+    setViewMode((prev) => (prev === 'matrix' ? 'grid' : prev));
     window.setTimeout(() => {
       const targetEl = cardRefs.current[id];
       targetEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -173,6 +177,9 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
 
   const isIntroStageMutedRef = useRef<boolean>(false);
   isIntroStageMutedRef.current = isIntroStageMuted;
+  const [introStageVideoPlaySrc, setIntroStageVideoPlaySrc] = useState<string>(() =>
+    normalizePlayableMp4Src(SYSTEM_FLOATING_INTRO_VIDEO_URL)
+  );
 
   useEffect(() => {
     if (!isCircleVideoPlaying) return;
@@ -361,7 +368,7 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="banner-card hero-banner group w-full max-w-full min-h-[156px] h-auto xl:h-[200px] xl:min-h-[200px] xl:max-h-[200px] mx-0 rounded-[var(--radius-banner,14px)] overflow-visible relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 p-[15px] z-40 transition-all duration-300 box-border"
+            className="banner-card hero-banner group w-full max-w-full min-h-[156px] h-auto lg:h-[200px] lg:min-h-[200px] lg:max-h-[200px] mx-0 rounded-[var(--radius-banner,14px)] overflow-visible relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 p-[15px] z-40 transition-all duration-300 box-border"
             style={{
               width: '100%',
               maxWidth: '100%',
@@ -380,9 +387,9 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
             <div className="project-detail-banner-scrim absolute inset-0 pointer-events-none rounded-[inherit] z-0" />
 
             {/* Vùng Tiêu Đề Banner */}
-            <div className="banner-header-row relative z-10 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4 w-full min-w-0">
+            <div className="banner-header-row relative z-10 flex flex-nowrap items-center justify-between gap-2 sm:gap-4 w-full min-w-0">
               <div
-                className="card-header-sync flex items-center gap-2 min-w-0"
+                className="card-header-sync flex items-center gap-2 min-w-0 shrink-0"
                 style={{ color: 'var(--text-link, var(--color-primary))' }}
               >
                 <WebIcon name="cpu" className="banner-header-icon w-[22px] h-[22px] shrink-0" />
@@ -395,7 +402,7 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
                 </h1>
               </div>
               <p
-                className="banner-quote typo-h3 font-handwriting font-quote not-italic font-semibold select-none text-left sm:text-right sm:ml-auto whitespace-normal break-words overflow-visible max-w-full sm:max-w-[58%]"
+                className="banner-quote typo-h3 font-handwriting font-quote not-italic font-semibold select-none text-right ml-auto whitespace-normal break-words overflow-hidden line-clamp-2 max-w-[54%] xl:max-w-[58%]"
                 style={{
                   color: 'var(--text-secondary)',
                   fontFamily: "var(--font-quote, 'Dancing Script', cursive)",
@@ -464,12 +471,37 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
                               : undefined
                           }
                           className={cn(
-                            'flex-1 px-2.5 py-1 rounded-full typo-button font-play flex items-center justify-center gap-1 transition-all cursor-pointer',
+                            'flex-1 px-2 py-1 rounded-full typo-button font-play flex items-center justify-center gap-1 transition-all cursor-pointer',
                             viewMode === 'grid' ? 'shadow-xs' : 'text-[var(--text-secondary)]'
                           )}
                         >
                           <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
-                          <span>{isEn ? 'Grid' : 'Dạng lưới'}</span>
+                          <span>{isEn ? 'Grid' : 'Lưới'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            SoundEngine.playTap();
+                            setIsCircleVideoPlaying(false);
+                            setViewMode('pill');
+                            closeMenu();
+                          }}
+                          style={
+                            viewMode === 'pill'
+                              ? { background: 'var(--bg-button-primary)', color: 'var(--text-button-primary, #FFFFFF)' }
+                              : undefined
+                          }
+                          className={cn(
+                            'flex-1 px-2 py-1 rounded-full typo-button font-play flex items-center justify-center gap-1 transition-all cursor-pointer',
+                            viewMode === 'pill' ? 'shadow-xs' : 'text-[var(--text-secondary)]'
+                          )}
+                          title="Dr. Mario Pill Cards (v2)"
+                        >
+                          <svg viewBox="0 0 20 12" className="w-4 h-2.5 shrink-0" aria-hidden="true">
+                            <rect x="0.75" y="0.75" width="18.5" height="10.5" rx="5.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                            <path d="M6 0.75H10V11.25H6C3.1 11.25 0.75 8.9 0.75 6C0.75 3.1 3.1 0.75 6 0.75Z" fill="currentColor" opacity="0.88" />
+                          </svg>
+                          <span>Pill v2</span>
                         </button>
                         <button
                           type="button"
@@ -485,7 +517,7 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
                               : undefined
                           }
                           className={cn(
-                            'flex-1 px-2.5 py-1 rounded-full typo-button font-play flex items-center justify-center gap-1 transition-all cursor-pointer',
+                            'flex-1 px-2 py-1 rounded-full typo-button font-play flex items-center justify-center gap-1 transition-all cursor-pointer',
                             viewMode === 'matrix' ? 'shadow-xs' : 'text-[var(--text-secondary)]'
                           )}
                         >
@@ -566,12 +598,12 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
             {/* Bộ điều khiển dưới banner */}
             <div
               id="systems-hero-banner-controls"
-              className="banner-desktop-controls relative z-30 flex flex-wrap items-center justify-between gap-2 mt-auto w-full"
+              className="banner-desktop-controls relative z-30 flex flex-nowrap items-center justify-between gap-2 mt-auto w-full min-w-0"
               ref={filterDropdownRef}
             >
-              <div className="flex flex-wrap items-center gap-2 min-w-0">
+              <div className="systems-banner-left-group flex flex-nowrap items-center gap-1.5 xl:gap-2 min-w-0 shrink">
                 {/* Bộ lọc phân hệ */}
-                <div className="relative inline-block text-left">
+                <div className="relative inline-block text-left shrink-0">
                   <button
                     id="systems-filter-toggle-btn"
                     type="button"
@@ -579,7 +611,7 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
                       SoundEngine.playTap();
                       setIsFilterDropdownOpen((prev) => !prev);
                     }}
-                    className="banner-control-pill h-9 inline-flex items-center gap-2 px-3.5 py-0 rounded-full transition-colors cursor-pointer typo-button font-bold font-play group"
+                    className="banner-control-pill h-9 inline-flex items-center gap-1.5 xl:gap-2 px-2.5 xl:px-3.5 py-0 rounded-full transition-colors cursor-pointer typo-button font-bold font-play group whitespace-nowrap shrink-0"
                     title={isEn ? 'System Filter' : 'Bộ lọc phân hệ'}
                     aria-label={isEn ? 'System Filter' : 'Bộ lọc phân hệ'}
                     aria-expanded={isFilterDropdownOpen}
@@ -588,7 +620,7 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
                     <WebIcon name="sliders" className="w-4 h-4 text-[var(--color-primary)] shrink-0" />
                     <span>{isEn ? 'System Filter' : 'Bộ lọc phân hệ'}</span>
                     {activeCategory !== 'all' && (
-                      <span className="banner-count-pill px-1.5 py-0.5 rounded-full typo-badge font-mono">
+                      <span className="banner-count-pill px-1.5 py-0.5 rounded-full typo-badge font-mono max-w-[92px] xl:max-w-[124px] truncate">
                         {ecosystemSegments.find((s) => s.id === activeCategory)?.label}
                       </span>
                     )}
@@ -643,54 +675,103 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
 
                   {/* Sơ đồ hệ thống */}
                   <button
+                    id="systems-architecture-btn"
                     type="button"
                     onClick={() => {
                       SoundEngine.playTechChimeExpand();
                       setIsEcosystemDiagramOpen(true);
                     }}
-                    className="banner-primary-cta h-9 inline-flex items-center gap-1.5 px-3.5 py-0 rounded-full transition-all cursor-pointer typo-button font-play"
+                    className="banner-primary-cta h-9 inline-flex items-center gap-1.5 px-2.5 xl:px-3.5 py-0 rounded-full transition-all cursor-pointer typo-button font-play whitespace-nowrap shrink-0"
                     title={isEn ? 'System Architecture Diagram' : 'Mở Sơ đồ liên kết hệ thống'}
                   >
                     <WebIcon name="git-merge" className="w-3.5 h-3.5 text-current shrink-0" />
                     <span>{isEn ? 'Architecture' : 'Sơ đồ hệ thống'}</span>
                   </button>
 
-                  {/* Chuyển chế độ Lưới / Bảng ma trận */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      SoundEngine.playTap();
-                      setIsCircleVideoPlaying(false);
-                      setViewMode((prev) => (prev === 'grid' ? 'matrix' : 'grid'));
-                    }}
-                    className="banner-control-pill h-9 inline-flex items-center gap-1.5 px-3 py-0 rounded-full transition-colors cursor-pointer typo-button font-play"
-                    title={
-                      viewMode === 'grid'
-                        ? isEn
-                          ? 'Switch to Matrix Table'
-                          : 'Xem bảng ma trận kỹ thuật 12 hệ thống'
-                        : isEn
-                          ? 'Switch to Card Grid'
-                          : 'Quay về lưới 12 thẻ hệ thống'
-                    }
+                  {/* Chuyển chế độ Lưới / Dr. Mario Pill Cards (v2) / Bảng ma trận */}
+                  <div
+                    id="systems-view-mode-switcher"
+                    role="group"
+                    aria-label={isEn ? 'Systems view mode' : 'Chế độ hiển thị hệ thống'}
+                    className="banner-control-pill h-9 inline-flex items-center gap-0.5 p-0.5 rounded-full shrink-0"
                   >
-                    {viewMode === 'grid' ? (
-                      <>
-                        <Table className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
-                        <span className="hidden sm:inline">{isEn ? 'Matrix' : 'Ma trận'}</span>
-                      </>
-                    ) : (
-                      <>
-                        <LayoutGrid className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
-                        <span className="hidden sm:inline">{isEn ? 'Grid' : 'Dạng lưới'}</span>
-                      </>
-                    )}
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        SoundEngine.playTap();
+                        setIsCircleVideoPlaying(false);
+                        setViewMode('grid');
+                      }}
+                      aria-pressed={viewMode === 'grid'}
+                      style={
+                        viewMode === 'grid'
+                          ? { background: 'var(--bg-button-primary)', color: 'var(--text-button-primary, #FFFFFF)' }
+                          : undefined
+                      }
+                      className={cn(
+                        'h-7.5 px-2 xl:px-2.5 rounded-full inline-flex items-center gap-1 xl:gap-1.5 transition-all cursor-pointer typo-button font-play whitespace-nowrap shrink-0',
+                        viewMode === 'grid' ? 'shadow-xs' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      )}
+                      title={isEn ? 'Card Grid View' : 'Dạng lưới 12 thẻ hệ thống'}
+                    >
+                      <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
+                      <span className="hidden md:inline">{isEn ? 'Grid' : 'Lưới'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        SoundEngine.playTap();
+                        setIsCircleVideoPlaying(false);
+                        setViewMode('pill');
+                      }}
+                      aria-pressed={viewMode === 'pill'}
+                      style={
+                        viewMode === 'pill'
+                          ? { background: 'var(--bg-button-primary)', color: 'var(--text-button-primary, #FFFFFF)' }
+                          : undefined
+                      }
+                      className={cn(
+                        'h-7.5 px-2 xl:px-2.5 rounded-full inline-flex items-center gap-1 xl:gap-1.5 transition-all cursor-pointer typo-button font-play whitespace-nowrap shrink-0',
+                        viewMode === 'pill' ? 'shadow-xs' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      )}
+                      title="Dr. Mario Pill Cards (v2)"
+                    >
+                      <svg viewBox="0 0 20 12" className="w-4 h-2.5 shrink-0" aria-hidden="true">
+                        <rect x="0.75" y="0.75" width="18.5" height="10.5" rx="5.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                        <path d="M6 0.75H10V11.25H6C3.1 11.25 0.75 8.9 0.75 6C0.75 3.1 3.1 0.75 6 0.75Z" fill="currentColor" opacity="0.88" />
+                      </svg>
+                      <span className="hidden sm:inline">Pill v2</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        SoundEngine.playTap();
+                        setIsCircleVideoPlaying(false);
+                        setViewMode('matrix');
+                      }}
+                      aria-pressed={viewMode === 'matrix'}
+                      style={
+                        viewMode === 'matrix'
+                          ? { background: 'var(--bg-button-primary)', color: 'var(--text-button-primary, #FFFFFF)' }
+                          : undefined
+                      }
+                      className={cn(
+                        'h-7.5 px-2 xl:px-2.5 rounded-full inline-flex items-center gap-1 xl:gap-1.5 transition-all cursor-pointer typo-button font-play whitespace-nowrap shrink-0',
+                        viewMode === 'matrix' ? 'shadow-xs' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      )}
+                      title={isEn ? 'Technical Matrix Table' : 'Bảng ma trận kỹ thuật 12 hệ thống'}
+                    >
+                      <Table className="w-3.5 h-3.5 shrink-0" />
+                      <span className="hidden md:inline">{isEn ? 'Matrix' : 'Ma trận'}</span>
+                    </button>
+                  </div>
                 </div>
 
                 {/* Tìm kiếm + Badge số lượng + Video tròn giới thiệu */}
-                <div className="flex items-center gap-2 ml-auto shrink-0 max-w-full">
-                  <div className="relative w-32 sm:w-44 md:w-48">
+                <div className="flex items-center gap-1.5 xl:gap-2 ml-auto shrink min-w-0">
+                  <div id="systems-search-wrap" className="relative w-32 lg:w-36 xl:w-44 2xl:w-48 min-w-[116px] shrink">
                     <WebIcon
                       name="search"
                       className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -748,7 +829,7 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
                         : 'Xem video giới thiệu hệ thống'
                   }
                   className={cn(
-                    'video-play-btn video-play-btn--systems relative shrink-0 w-11 h-11 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-full aspect-square p-0.5 flex items-center justify-center cursor-pointer transition-all duration-300 group',
+                    'video-play-btn video-play-btn--systems relative shrink-0 w-10 h-10 xl:w-12 xl:h-12 rounded-full aspect-square p-0.5 flex items-center justify-center cursor-pointer transition-all duration-300 group',
                     isCircleVideoPlaying ? 'is-playing ring-4 ring-[var(--color-primary)]/45' : ''
                   )}
                 >
@@ -868,7 +949,7 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
                         });
                       }
                     }}
-                    src={SYSTEM_FLOATING_INTRO_VIDEO_URL}
+                    src={introStageVideoPlaySrc}
                     controls={false}
                     disablePictureInPicture
                     controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
@@ -943,6 +1024,18 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
                         },
                       })
                     }
+                    onError={(e) => {
+                      tryRecoverMp4VideoError(e.currentTarget, SYSTEM_FLOATING_INTRO_VIDEO_URL, {
+                        muted: isIntroStageMutedRef.current,
+                        autoplay: true,
+                        loop: true,
+                        onFallbackSrc: (nextSrc) => setIntroStageVideoPlaySrc(nextSrc),
+                        onMutedFallback: () => {
+                          isIntroStageMutedRef.current = true;
+                          setIsIntroStageMuted(true);
+                        },
+                      });
+                    }}
                     style={{
                       position: 'absolute',
                       inset: 0,
@@ -1102,6 +1195,16 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
                 </tbody>
               </table>
             </div>
+          ) : viewMode === 'pill' ? (
+            /* CHẾ ĐỘ XEM DR. MARIO PILL CARDS (V2) */
+            <SystemDrMarioPillView
+              systems={filteredSystems}
+              isEn={isEn}
+              onOpenExternalUrl={handleOpenExternalUrl}
+              cardRef={(id, el) => {
+                cardRefs.current[id] = el;
+              }}
+            />
           ) : (
             /* LƯỚI BENTO STUDIO 12 THẺ HỆ THỐNG */
             <div

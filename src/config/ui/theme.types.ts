@@ -201,6 +201,7 @@ export type ThemeMediaAssetKey =
   | 'mica-fluent'
   | 'cowhide-leather'
   | 'porcelain-ceramic'
+  | 'porcelain-ceramic-dark'
   | 'brushed-metal'
   | 'velvet-fabric'
   | 'marble-stone';

@@ -5,20 +5,17 @@ import { cn } from '@/lib/utils';
 import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/context/LanguageContext';
 import { BentoCard } from '@/components/ui/BentoCard';
+import { AudioWaveform, Play, Square, Volume2, VolumeX } from 'lucide-react';
 import { WebIcon, createFaIcon } from '@/components/ui/WebIcon';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { resolveTheme } from '@/config/ui/themeResolver';
 
 const Sparkles = createFaIcon('sparkles');
-const Play = createFaIcon('play');
 const MapPin = createFaIcon('map-pin');
 const Home = createFaIcon('home');
 const Mail = createFaIcon('mail');
 const Phone = createFaIcon('phone');
 const Globe = createFaIcon('globe');
-const Volume2 = createFaIcon('volume-2');
-const VolumeX = createFaIcon('volume-x');
-const X = createFaIcon('x');
 const Target = createFaIcon('target');
 const User = createFaIcon('user');
 const BarChart3 = createFaIcon('bar-chart-3');
@@ -28,22 +25,20 @@ const Star = createFaIcon('star');
 const Award = createFaIcon('award');
 const Clock = createFaIcon('clock');
 const HeartHandshake = createFaIcon('heart-handshake');
-const Navigation = createFaIcon('navigation');
-const Bot = createFaIcon('bot');
 const Calendar = createFaIcon('calendar');
-const Building2 = createFaIcon('building-2');
 const ExternalLink = createFaIcon('external-link');
 const Quote = createFaIcon('quote');
 const UserCheck = createFaIcon('user-check');
 const CheckCircle = createFaIcon('check-circle');
 const Info = createFaIcon('info');
-const Maximize2 = createFaIcon('maximize-2');
 const Copy = createFaIcon('copy');
 import { evaluateOverallLayoutTypography } from '@/config/typographyScale';
 import {
   enforceBgVideoAttributes,
   ensureBgVideoPlaying,
+  normalizePlayableMp4Src,
   restartBgVideoLoop,
+  tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
 
 const ABOUT_CARD_GAP_PX = 10;
@@ -56,49 +51,12 @@ const ABOUT_SLIDES = [
 // 1. DỮ LIỆU GỐC (GIỮ NGUYÊN 100% DATA CỦA CHUYÊN GIA NGUYỄN HÙNG THÁI)
 // ============================================================================
 
-const ABOUT_VIDEO_1_STREAM_URL =
+const ABOUT_INTRO_VIDEO_URL =
   'https://cdn.scena.ai/project/8606/e48a67884f3a52e8a68cf06b97979f3b22835ec92bf466a058c0d78da97c83b0.mp4';
-const ABOUT_VIDEO_2_STREAM_URL =
-  'https://cdn.scena.ai/project/9626/42eba857297b415c8be72327102671129b5ebbdbaab55ac9eb6897411b4bdeda.mp4';
-
-const ABOUT_PROFILE_STATS = [
-  {
-    id: 'experience',
-    icon: Calendar,
-    labelVi: 'Kinh nghiệm CX & CS',
-    metric: '22+',
-    unitVi: 'Năm',
-    color: '#38bdf8',
-    desc: 'Hơn hai thập kỷ trực tiếp điều hành, thiết lập quy chuẩn và nâng cấp dịch vụ.',
-  },
-  {
-    id: 'scale',
-    icon: Building2,
-    labelVi: 'Quy mô lớn',
-    metric: '8+',
-    unitVi: 'Môi trường',
-    color: '#c084fc',
-    desc: 'Từng quản lý và xây dựng hệ thống tại hơn 8 tập đoàn, doanh nghiệp quy mô lớn.',
-  },
-  {
-    id: 'automation',
-    icon: Bot,
-    labelVi: 'Tự động hoá',
-    metric: '24/7',
-    unitVi: 'AI CRM',
-    color: '#34d399',
-    desc: 'Tích hợp công nghệ AI, CRM & quy trình tự động hoá chăm sóc khách hàng 24/7.',
-  },
-  {
-    id: 'csat',
-    icon: Heart,
-    labelVi: 'Tỷ lệ hài lòng KH',
-    metric: '99%',
-    unitVi: 'CSAT',
-    color: '#fb7185',
-    desc: 'Chỉ số hài lòng khách hàng (CSAT) liên tục duy trì ở mức cao kỷ lục.',
-  },
-];
+const ABOUT_INTRO_PLAYABLE_URL = normalizePlayableMp4Src(ABOUT_INTRO_VIDEO_URL);
+const ABOUT_INTRO_VIDEO_2_URL =
+  'https://cdn.scena.ai/project/8606/5f84521bf5c51ff234fb0f4029fb9fba29e7e386f13912a56bc7ee25aebcbc10.mp4';
+const ABOUT_INTRO_VIDEO_2_PLAYABLE_URL = normalizePlayableMp4Src(ABOUT_INTRO_VIDEO_2_URL);
 
 export interface AboutViewProps {
   currentTheme?: string;
@@ -347,51 +305,138 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
   // Hệ thống thông báo Toast
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
-  // Media Card 1: 'video' | 'map'
-  const [activeHeroMedia, setActiveHeroMedia] = useState<'video' | 'map'>('video');
-  const [activeHeroMapType, setActiveHeroMapType] = useState<'tam_tru' | 'cu_tru'>('tam_tru');
+  // Card Video Giới Thiệu 2 lớp (Video 1: Chế độ chờ tự động phát, lặp · Video 2: Giới thiệu bản thân có tiếng)
+  const video1Ref = useRef<HTMLVideoElement | null>(null);
+  const video2Ref = useRef<HTMLVideoElement | null>(null);
+  const [heroVideoPlaySrc, setHeroVideoPlaySrc] = useState<string>(ABOUT_INTRO_PLAYABLE_URL);
+  const [heroVideo2PlaySrc, setHeroVideo2PlaySrc] = useState<string>(ABOUT_INTRO_VIDEO_2_PLAYABLE_URL);
+  const [isIntroVideo2Active, setIsIntroVideo2Active] = useState<boolean>(false);
+  const [isVid1Muted, setIsVid1Muted] = useState<boolean>(true);
+  const [isVid2Muted, setIsVid2Muted] = useState<boolean>(false);
+  const isIntroVideo2ActiveRef = useRef<boolean>(false);
+  isIntroVideo2ActiveRef.current = isIntroVideo2Active;
+  const isVid1MutedRef = useRef<boolean>(true);
+  isVid1MutedRef.current = isVid1Muted;
+  const isVid2MutedRef = useRef<boolean>(false);
+  isVid2MutedRef.current = isVid2Muted;
 
-  // Dual-Layer Video State & Refs
-  const video1Ref = useRef<HTMLVideoElement>(null);
-  const video2Ref = useRef<HTMLVideoElement>(null);
-  const [isPlayingIntro, setIsPlayingIntro] = useState(false);
-  const [isVideo2Ready, setIsVideo2Ready] = useState(false);
-  const [isAudioOn, setIsAudioOn] = useState(false);
-  const [introProgress, setIntroProgress] = useState(0);
-  const [introTimeLabel, setIntroTimeLabel] = useState('00:00');
-  const isPlayingIntroRef = useRef(false);
-  const isAudioOnRef = useRef(false);
-  const activeHeroMediaRef = useRef<'video' | 'map'>('video');
-  isPlayingIntroRef.current = isPlayingIntro;
-  isAudioOnRef.current = isAudioOn;
-  activeHeroMediaRef.current = activeHeroMedia;
+  const attachHeroVideoRef = useCallback((el: HTMLVideoElement | null) => {
+    video1Ref.current = el;
+    if (!el) return;
+    if (isIntroVideo2ActiveRef.current) return;
+    enforceBgVideoAttributes(el, { muted: isVid1MutedRef.current, autoplay: true, loop: true });
+    ensureBgVideoPlaying(el, { muted: isVid1MutedRef.current, autoplay: true, loop: true });
+  }, []);
 
-  useEffect(() => {
-    if (activeHeroMedia !== 'video' || typeof document === 'undefined') return;
-    const resumeActiveVideo = () => {
-      if (document.hidden || activeHeroMediaRef.current !== 'video') return;
-      if (isPlayingIntroRef.current) {
-        const v2 = video2Ref.current;
-        if (v2 && v2.paused) {
-          ensureBgVideoPlaying(v2, {
-            muted: !isAudioOnRef.current,
-            autoplay: true,
-            loop: true,
-            onMutedFallback: () => setIsAudioOn(false),
-          });
-        }
-      } else {
-        const v1 = video1Ref.current;
-        if (v1 && v1.paused) {
-          ensureBgVideoPlaying(v1, {
-            muted: !isAudioOnRef.current,
-            autoplay: true,
-            loop: true,
-            onMutedFallback: () => setIsAudioOn(false),
-          });
+  const toggleIntroMute = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    SoundEngine.playTap();
+    setIsVid1Muted((prev) => {
+      const nextMuted = !prev;
+      isVid1MutedRef.current = nextMuted;
+      const v1 = video1Ref.current;
+      if (v1) {
+        v1.muted = nextMuted;
+        if (!nextMuted && v1.paused) {
+          v1.play().catch(() => {});
         }
       }
+      return nextMuted;
+    });
+  }, []);
+
+  const toggleVid2Mute = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    SoundEngine.playTap();
+    setIsVid2Muted((prev) => {
+      const nextMuted = !prev;
+      isVid2MutedRef.current = nextMuted;
+      const v2 = video2Ref.current;
+      if (v2) {
+        v2.muted = nextMuted;
+        if (!nextMuted && v2.paused) {
+          v2.play().catch(() => {});
+        }
+      }
+      return nextMuted;
+    });
+  }, []);
+
+  const switchToVideo2 = useCallback(() => {
+    SoundEngine.playTap();
+    const v1 = video1Ref.current;
+    const v2 = video2Ref.current;
+    if (v1 && !v1.paused) {
+      v1.pause();
+    }
+    isIntroVideo2ActiveRef.current = true;
+    setIsIntroVideo2Active(true);
+    if (v2) {
+      try {
+        v2.currentTime = 0;
+      } catch {
+        // Ignore seek errors before metadata
+      }
+      v2.muted = isVid2MutedRef.current;
+      v2.play().catch(() => {
+        v2.muted = true;
+        isVid2MutedRef.current = true;
+        setIsVid2Muted(true);
+        v2.play().catch(() => {});
+      });
+    }
+  }, []);
+
+  const stopAndReturnToVideo1 = useCallback(() => {
+    SoundEngine.playTap();
+    const v1 = video1Ref.current;
+    const v2 = video2Ref.current;
+    if (v2 && !v2.paused) {
+      v2.pause();
+    }
+    isIntroVideo2ActiveRef.current = false;
+    setIsIntroVideo2Active(false);
+    if (v1) {
+      v1.muted = isVid1MutedRef.current;
+      ensureBgVideoPlaying(v1, {
+        muted: isVid1MutedRef.current,
+        autoplay: true,
+        loop: true,
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    if (activeCardIndex !== 0) {
+      const v2 = video2Ref.current;
+      if (v2 && !v2.paused) v2.pause();
+      if (isIntroVideo2ActiveRef.current) {
+        isIntroVideo2ActiveRef.current = false;
+        setIsIntroVideo2Active(false);
+      }
+      return;
+    }
+    if (typeof document === 'undefined') return;
+    const resumeActiveVideo = () => {
+      if (document.hidden) return;
+      if (isIntroVideo2ActiveRef.current) {
+        const v2 = video2Ref.current;
+        if (v2 && v2.paused) {
+          v2.muted = isVid2MutedRef.current;
+          v2.play().catch(() => {});
+        }
+        return;
+      }
+      const v1 = video1Ref.current;
+      if (v1 && v1.paused) {
+        ensureBgVideoPlaying(v1, {
+          muted: isVid1MutedRef.current,
+          autoplay: true,
+          loop: true,
+        });
+      }
     };
+    resumeActiveVideo();
     document.addEventListener('visibilitychange', resumeActiveVideo);
     window.addEventListener('focus', resumeActiveVideo);
     window.addEventListener('pageshow', resumeActiveVideo);
@@ -404,13 +449,10 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
       window.removeEventListener('pointerdown', resumeActiveVideo);
       window.removeEventListener('touchstart', resumeActiveVideo);
     };
-  }, [activeHeroMedia]);
+  }, [activeCardIndex]);
 
   // Cross-Highlight Connection giữa 3 Trụ Cột & 3 Giá Trị Cốt Lõi
   const [hoveredPillarOrValue, setHoveredPillarOrValue] = useState<string | null>(null);
-
-  // Modal phóng to chi tiết từng Bento Card
-  const [focusedBentoCard, setFocusedBentoCard] = useState<'hero' | 'stats' | null>(null);
 
   const showToast = useCallback(
     (message: string, type: 'info' | 'success' = 'info') => {
@@ -436,83 +478,6 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
     [showToast]
   );
 
-  // Điều khiển Video 1 (nền mặc định) & Video 2 (giới thiệu có tiếng)
-  const handlePlayIntro = useCallback(() => {
-    isPlayingIntroRef.current = true;
-    isAudioOnRef.current = true;
-    setIsPlayingIntro(true);
-    setIsAudioOn(true);
-    setIsVideo2Ready(false);
-
-    const v2 = video2Ref.current;
-    if (v2) {
-      enforceBgVideoAttributes(v2, { muted: false, autoplay: true, loop: true });
-      try {
-        v2.currentTime = 0;
-      } catch {
-        // Ignore seek before metadata
-      }
-      const p = v2.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {
-          isAudioOnRef.current = false;
-          setIsAudioOn(false);
-          enforceBgVideoAttributes(v2, { muted: true, autoplay: true, loop: true });
-          v2.play().catch(() => {});
-          showToast('Trình duyệt tạm chặn âm thanh tự động — bấm biểu tượng loa để bật tiếng.');
-        });
-      }
-    }
-    showToast('Đang phát Video 2 giới thiệu (mở âm thanh)', 'success');
-  }, [showToast]);
-
-  const handleCancelIntro = useCallback(() => {
-    isPlayingIntroRef.current = false;
-    isAudioOnRef.current = false;
-    setIsPlayingIntro(false);
-    setIsVideo2Ready(false);
-    setIsAudioOn(false);
-    setIntroProgress(0);
-    setIntroTimeLabel('00:00');
-
-    const v2 = video2Ref.current;
-    if (v2) {
-      v2.pause();
-      enforceBgVideoAttributes(v2, { muted: true, autoplay: false, loop: true });
-      try {
-        v2.currentTime = 0;
-      } catch {
-        // Ignore seek error
-      }
-    }
-
-    const v1 = video1Ref.current;
-    if (v1) {
-      ensureBgVideoPlaying(v1, { muted: true, autoplay: true, loop: true });
-    }
-    showToast('Đã hủy video — quay về Video 1 mặc định (tắt âm thanh)', 'info');
-  }, [showToast]);
-
-  const toggleVideoMute = useCallback(() => {
-    const nextAudio = !isAudioOn;
-    isAudioOnRef.current = nextAudio;
-    setIsAudioOn(nextAudio);
-
-    if (isPlayingIntro) {
-      const v2 = video2Ref.current;
-      if (v2) {
-        enforceBgVideoAttributes(v2, { muted: !nextAudio, autoplay: true, loop: true });
-        if (v2.paused) v2.play().catch(() => {});
-      }
-    } else {
-      const v1 = video1Ref.current;
-      if (v1) {
-        enforceBgVideoAttributes(v1, { muted: !nextAudio, autoplay: true, loop: true });
-        if (v1.paused) v1.play().catch(() => {});
-      }
-    }
-    showToast(nextAudio ? 'Đã bật âm thanh video' : 'Đã tắt âm thanh video', 'info');
-  }, [isAudioOn, isPlayingIntro, showToast]);
 
   // Tương quan sáng viền giữa 3 Trụ Cột & 3 Giá Trị Cốt Lõi
   const isPillarHighlighted = useCallback(
@@ -539,17 +504,9 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (focusedBentoCard) setFocusedBentoCard(null);
-        else if (isPlayingIntro) handleCancelIntro();
-        return;
-      }
-      if (focusedBentoCard) return;
       const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-      if (e.key.toLowerCase() === 'm') {
-        setActiveHeroMedia((prev) => (prev === 'video' ? 'map' : 'video'));
-      } else if (e.key === 'ArrowLeft') {
+      if (e.key === 'ArrowLeft') {
         e.preventDefault();
         handlePrevAboutCard();
       } else if (e.key === 'ArrowRight') {
@@ -559,9 +516,68 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [focusedBentoCard, isPlayingIntro, handleCancelIntro, handlePrevAboutCard, handleNextAboutCard]);
+  }, [handlePrevAboutCard, handleNextAboutCard]);
 
-  // Danh sách thông tin Cá nhân (Giữ nguyên 100% dữ liệu)
+  // Bản đồ Cư trú / Tạm trú hiển thị trực tiếp bên trong Card Video (#intro-video-card)
+  const [activeMapMode, setActiveMapMode] = useState<'tam_tru' | 'cu_tru' | null>(null);
+
+  const MAP_LOCATIONS = useMemo(
+    () => ({
+      tam_tru: {
+        id: 'tam_tru' as const,
+        label: 'Tạm trú',
+        shortValue: 'P.Tân Phú (Q7), TP. Hồ Chí Minh',
+        fullAddress: 'Chung Cư Tân Mỹ, Phường Tân Phú, Quận 7, TP. Hồ Chí Minh',
+        embedUrl:
+          'https://maps.google.com/maps?q=Chung%20C%C6%B0%20T%C3%A2n%20M%E1%BB%B9%2C%20Ph%C6%B0%E1%BB%9Dng%20T%C3%A2n%20Ph%C3%BA%2C%20Qu%E1%BA%ADn%207%2C%20TP.%20H%E1%BB%93%20Ch%C3%AD%20Minh&t=m&z=16&ie=UTF8&iwloc=near&output=embed',
+        externalUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Chung Cư Tân Mỹ, Phường Tân Phú, Quận 7, TP. Hồ Chí Minh')}`,
+      },
+      cu_tru: {
+        id: 'cu_tru' as const,
+        label: 'Cư trú',
+        shortValue: 'Phường Mỹ Tho, Tỉnh Đồng Tháp',
+        fullAddress: '7D7 Hoàng Hoa Thám, Phường Mỹ Tho, Tỉnh Đồng Tháp',
+        embedUrl:
+          'https://maps.google.com/maps?q=7D7%20Ho%C3%A0ng%20Hoa%20Th%C3%A1m%2C%20M%E1%BB%B9%20Tho&t=m&z=16&ie=UTF8&iwloc=near&output=embed',
+        externalUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('7D7 Hoàng Hoa Thám, Phường Mỹ Tho, Tỉnh Đồng Tháp')}`,
+      },
+    }),
+    []
+  );
+
+  const openMapInVideoCard = useCallback(
+    (mode: 'tam_tru' | 'cu_tru') => {
+      SoundEngine.playTap();
+      const v2 = video2Ref.current;
+      if (v2 && !v2.paused) {
+        v2.pause();
+      }
+      if (isIntroVideo2ActiveRef.current) {
+        isIntroVideo2ActiveRef.current = false;
+        setIsIntroVideo2Active(false);
+      }
+      setActiveMapMode(mode);
+      const loc = MAP_LOCATIONS[mode];
+      showToast(`📍 Bản đồ ${loc.label}: ${loc.shortValue}`, 'info');
+    },
+    [MAP_LOCATIONS, showToast]
+  );
+
+  const closeMapInVideoCard = useCallback(() => {
+    SoundEngine.playTap();
+    setActiveMapMode(null);
+    const v1 = video1Ref.current;
+    if (v1) {
+      v1.muted = isVid1MutedRef.current;
+      ensureBgVideoPlaying(v1, {
+        muted: isVid1MutedRef.current,
+        autoplay: true,
+        loop: true,
+      });
+    }
+  }, []);
+
+  // Danh sách thông tin Cá nhân (Giữ nguyên 100% dữ liệu, nội dung sub card 1 dòng)
   const personalItems = useMemo(
     () => [
       {
@@ -572,12 +588,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         accent: 'amber' as const,
         hint: 'info' as const,
         iconCls: isDark ? 'text-amber-300' : 'text-amber-700',
-        iconBoxCls: isDark
-          ? 'bg-amber-400/15 border-amber-300/25'
-          : 'bg-amber-500/15 border-amber-400/35',
-        chipCls: isDark
-          ? 'bg-gradient-to-br from-amber-500/18 via-amber-500/10 to-orange-900/20 border-amber-400/30 hover:border-amber-300/55 hover:from-amber-500/25'
-          : 'bg-gradient-to-br from-amber-50/95 via-amber-50/75 to-orange-100/75 border-amber-300/65 hover:border-amber-400',
+        chipCls: '',
         chipSpan: 'half' as const,
         colSpan: 'col-span-1 sm:col-span-3',
         action: () => showToast('Sinh nhật: 22/06/1984', 'info'),
@@ -585,20 +596,15 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
       {
         id: 'horoscope',
         label: 'Tử vi',
-        value: 'Giáp Tý · Hải Trung Kim',
+        value: 'Giáp Tý Hải Trung Kim',
         icon: Sparkles,
         accent: 'purple' as const,
         hint: 'info' as const,
         iconCls: isDark ? 'text-purple-300' : 'text-purple-700',
-        iconBoxCls: isDark
-          ? 'bg-purple-400/15 border-purple-300/25'
-          : 'bg-purple-500/15 border-purple-400/35',
-        chipCls: isDark
-          ? 'bg-gradient-to-br from-purple-500/18 via-purple-500/10 to-indigo-900/20 border-purple-400/30 hover:border-purple-300/55 hover:from-purple-500/25'
-          : 'bg-gradient-to-br from-purple-50/95 via-purple-50/75 to-indigo-100/75 border-purple-300/65 hover:border-purple-400',
+        chipCls: '',
         chipSpan: 'half' as const,
         colSpan: 'col-span-1 sm:col-span-3',
-        action: () => showToast('Tử vi: Giáp Tý - Mệnh Hải Trung Kim', 'info'),
+        action: () => showToast('Tử vi: Giáp Tý Hải Trung Kim', 'info'),
       },
       {
         id: 'gender',
@@ -608,12 +614,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         accent: 'sky' as const,
         hint: 'info' as const,
         iconCls: isDark ? 'text-sky-300' : 'text-sky-700',
-        iconBoxCls: isDark
-          ? 'bg-sky-400/15 border-sky-300/25'
-          : 'bg-sky-500/15 border-sky-400/35',
-        chipCls: isDark
-          ? 'bg-gradient-to-br from-sky-500/18 via-sky-500/10 to-blue-900/20 border-sky-400/30 hover:border-sky-300/55 hover:from-sky-500/25'
-          : 'bg-gradient-to-br from-sky-50/95 via-sky-50/75 to-blue-100/75 border-sky-300/65 hover:border-sky-400',
+        chipCls: '',
         chipSpan: 'third' as const,
         colSpan: 'col-span-1 sm:col-span-2',
         action: () => showToast('Giới tính: Nam giới', 'info'),
@@ -626,12 +627,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         accent: 'emerald' as const,
         hint: 'info' as const,
         iconCls: isDark ? 'text-emerald-300' : 'text-emerald-700',
-        iconBoxCls: isDark
-          ? 'bg-emerald-400/15 border-emerald-300/25'
-          : 'bg-emerald-500/15 border-emerald-400/35',
-        chipCls: isDark
-          ? 'bg-gradient-to-br from-emerald-500/18 via-emerald-500/10 to-teal-900/20 border-emerald-400/30 hover:border-emerald-300/55 hover:from-emerald-500/25'
-          : 'bg-gradient-to-br from-emerald-50/95 via-emerald-50/75 to-teal-100/75 border-emerald-300/65 hover:border-emerald-400',
+        chipCls: '',
         chipSpan: 'third' as const,
         colSpan: 'col-span-1 sm:col-span-2',
         action: () => showToast('Dân tộc: Kinh', 'info'),
@@ -644,12 +640,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         accent: 'rose' as const,
         hint: 'info' as const,
         iconCls: isDark ? 'text-rose-300' : 'text-rose-700',
-        iconBoxCls: isDark
-          ? 'bg-rose-400/15 border-rose-300/25'
-          : 'bg-rose-500/15 border-rose-400/35',
-        chipCls: isDark
-          ? 'bg-gradient-to-br from-rose-500/18 via-rose-500/10 to-pink-900/20 border-rose-400/30 hover:border-rose-300/55 hover:from-rose-500/25'
-          : 'bg-gradient-to-br from-rose-50/95 via-rose-50/75 to-pink-100/75 border-rose-300/65 hover:border-rose-400',
+        chipCls: '',
         chipSpan: 'third-last' as const,
         colSpan: 'col-span-1 sm:col-span-2',
         action: () => showToast('Hôn nhân: Độc thân', 'info'),
@@ -658,7 +649,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
     [isDark, showToast]
   );
 
-  // Danh sách thông tin Liên hệ (Giữ nguyên 100% dữ liệu)
+  // Danh sách thông tin Liên hệ (Khi click vào Cư trú & Tạm trú thì bản đồ Map hiển thị bên Card Video)
   const contactItems = useMemo(
     () => [
       {
@@ -669,12 +660,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         accent: 'orange' as const,
         hint: 'link' as const,
         iconCls: isDark ? 'text-orange-300' : 'text-orange-700',
-        iconBoxCls: isDark
-          ? 'bg-orange-400/15 border-orange-300/25'
-          : 'bg-orange-500/15 border-orange-400/35',
-        chipCls: isDark
-          ? 'bg-gradient-to-br from-orange-500/18 via-orange-500/10 to-amber-900/20 border-orange-400/30 hover:border-orange-300/55 hover:from-orange-500/25'
-          : 'bg-gradient-to-br from-orange-50/95 via-orange-50/75 to-amber-100/75 border-orange-300/65 hover:border-orange-400',
+        chipCls: '',
         chipSpan: 'contact-pair' as const,
         colSpan: 'col-span-1 sm:col-span-3',
         href: 'https://zalo.me/0909097882',
@@ -688,12 +674,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         accent: 'pink' as const,
         hint: 'copy' as const,
         iconCls: isDark ? 'text-pink-300' : 'text-pink-700',
-        iconBoxCls: isDark
-          ? 'bg-pink-400/15 border-pink-300/25'
-          : 'bg-pink-500/15 border-pink-400/35',
-        chipCls: isDark
-          ? 'bg-gradient-to-br from-pink-500/18 via-pink-500/10 to-rose-900/20 border-pink-400/30 hover:border-pink-300/55 hover:from-pink-500/25'
-          : 'bg-gradient-to-br from-pink-50/95 via-pink-50/75 to-rose-100/75 border-pink-300/65 hover:border-pink-400',
+        chipCls: '',
         chipSpan: 'contact-pair' as const,
         colSpan: 'col-span-1 sm:col-span-3',
         action: () => copySnippet('hungthai84@gmail.com', 'Email'),
@@ -706,12 +687,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         accent: 'sky' as const,
         hint: 'link' as const,
         iconCls: isDark ? 'text-sky-300' : 'text-sky-700',
-        iconBoxCls: isDark
-          ? 'bg-sky-400/15 border-sky-300/25'
-          : 'bg-sky-500/15 border-sky-400/35',
-        chipCls: isDark
-          ? 'bg-gradient-to-br from-sky-500/18 via-sky-500/10 to-cyan-900/20 border-sky-400/30 hover:border-sky-300/55 hover:from-sky-500/25'
-          : 'bg-gradient-to-br from-sky-50/95 via-sky-50/75 to-cyan-100/75 border-sky-300/65 hover:border-sky-400',
+        chipCls: '',
         chipSpan: 'half' as const,
         colSpan: 'col-span-1 sm:col-span-3',
         href: 'https://nguyenhungthai.powerservice.one/',
@@ -725,12 +701,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         accent: 'indigo' as const,
         hint: 'link' as const,
         iconCls: isDark ? 'text-indigo-300' : 'text-indigo-700',
-        iconBoxCls: isDark
-          ? 'bg-indigo-400/15 border-indigo-300/25'
-          : 'bg-indigo-500/15 border-indigo-400/35',
-        chipCls: isDark
-          ? 'bg-gradient-to-br from-indigo-500/18 via-indigo-500/10 to-violet-900/20 border-indigo-400/30 hover:border-indigo-300/55 hover:from-indigo-500/25'
-          : 'bg-gradient-to-br from-indigo-50/95 via-indigo-50/75 to-violet-100/75 border-indigo-300/65 hover:border-indigo-400',
+        chipCls: '',
         chipSpan: 'half' as const,
         colSpan: 'col-span-1 sm:col-span-3',
         href: 'https://www.linkedin.com/in/hungthai84/',
@@ -739,31 +710,15 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
       {
         id: 'tam_tru',
         label: 'Tạm trú',
-        value: 'P.Tân Phú (Q7) , TP. Hồ Chí Minh',
+        value: 'P.Tân Phú (Q7), TP. Hồ Chí Minh',
         icon: MapPin,
         accent: 'cyan' as const,
         hint: 'map' as const,
         iconCls: isDark ? 'text-cyan-300' : 'text-cyan-700',
-        iconBoxCls: isDark
-          ? 'bg-cyan-400/15 border-cyan-300/25'
-          : 'bg-cyan-500/15 border-cyan-400/35',
-        chipCls: cn(
-          isDark
-            ? 'bg-gradient-to-br from-cyan-500/18 via-cyan-500/10 to-sky-900/20 border-cyan-400/30 hover:border-cyan-300/55 hover:from-cyan-500/25'
-            : 'bg-gradient-to-br from-cyan-50/95 via-cyan-50/75 to-sky-100/75 border-cyan-300/65 hover:border-cyan-400',
-          activeHeroMedia === 'map' && activeHeroMapType === 'tam_tru'
-            ? isDark
-              ? 'ring-2 ring-cyan-300'
-              : 'ring-2 ring-cyan-500'
-            : ''
-        ),
+        chipCls: activeMapMode === 'tam_tru' ? 'ring-2 ring-cyan-400' : '',
         chipSpan: 'address' as const,
         colSpan: 'col-span-1 sm:col-span-3',
-        action: () => {
-          setActiveHeroMedia('map');
-          setActiveHeroMapType('tam_tru');
-          showToast('📍 Tạm trú: P.Tân Phú (Q7) , TP. Hồ Chí Minh', 'info');
-        },
+        action: () => openMapInVideoCard('tam_tru'),
       },
       {
         id: 'cu_tru',
@@ -773,29 +728,13 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         accent: 'teal' as const,
         hint: 'map' as const,
         iconCls: isDark ? 'text-teal-300' : 'text-teal-700',
-        iconBoxCls: isDark
-          ? 'bg-teal-400/15 border-teal-300/25'
-          : 'bg-teal-500/15 border-teal-400/35',
-        chipCls: cn(
-          isDark
-            ? 'bg-gradient-to-br from-teal-500/18 via-teal-500/10 to-emerald-900/20 border-teal-400/30 hover:border-teal-300/55 hover:from-teal-500/25'
-            : 'bg-gradient-to-br from-teal-50/95 via-teal-50/75 to-emerald-100/75 border-teal-300/65 hover:border-teal-400',
-          activeHeroMedia === 'map' && activeHeroMapType === 'cu_tru'
-            ? isDark
-              ? 'ring-2 ring-teal-300'
-              : 'ring-2 ring-teal-500'
-            : ''
-        ),
+        chipCls: activeMapMode === 'cu_tru' ? 'ring-2 ring-teal-400' : '',
         chipSpan: 'address' as const,
         colSpan: 'col-span-1 sm:col-span-3',
-        action: () => {
-          setActiveHeroMedia('map');
-          setActiveHeroMapType('cu_tru');
-          showToast('📍 Cư trú: Phường Mỹ Tho, Tỉnh Đồng Tháp', 'info');
-        },
+        action: () => openMapInVideoCard('cu_tru'),
       },
     ],
-    [activeHeroMapType, activeHeroMedia, copySnippet, isDark, showToast]
+    [activeMapMode, copySnippet, isDark, openMapInVideoCard, showToast]
   );
 
   const toastOverlay = (
@@ -854,7 +793,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         onTouchEnd={handleTouchEnd}
         className="main-card relative w-full max-w-full min-w-0 h-full mx-0 flex-1 flex flex-row items-stretch justify-center p-0 font-play text-left text-[var(--text-primary)] rounded-none overflow-x-clip overflow-y-visible no-scrollbar box-border"
       >
-        {/* Toàn bộ hệ thống CSS tĩnh (Đã xóa toàn bộ hiệu ứng động) */}
+        {/* Toàn bộ hệ thống CSS tĩnh */}
         <style>{`
           @import url('https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap');
 
@@ -867,12 +806,6 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
             padding: 16px;
             position: relative;
             overflow: hidden;
-            transition: none !important;
-            transform: none !important;
-          }
-
-          #about-page-container .bento-card:hover {
-            transform: none !important;
           }
 
           #about-page-container .gradient-text {
@@ -886,32 +819,37 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
           }
 
           /* Chuẩn hóa đồng nhất 100% kích thước, độ đậm và giãn cách chữ cho tiêu đề Card & Sub-card */
-          #about-page-container .bento-unified-title {
+          #about-page-container .bento-unified-title,
+          #about-page-container .about-info-title {
             font-family: 'Play', sans-serif;
-            font-size: 16px !important;
+            font-size: calc(16px * var(--font-scale, 1)) !important;
             line-height: 1.3 !important;
             font-weight: 700 !important;
             letter-spacing: 0em !important;
           }
 
           #about-page-container .about-chip-label {
-            font-size: 0.6875rem;
+            font-size: calc(12px * var(--font-scale, 1));
             line-height: 1.25;
           }
 
-          #about-page-container .about-chip-value {
-            font-size: 0.8125rem;
-            line-height: 1.35;
+          #about-page-container .about-chip-value,
+          #about-page-container .about-lead-paragraph {
+            font-size: calc(14px * var(--font-scale, 1)) !important;
+            line-height: 1.45 !important;
+          }
+
+          #about-page-container .about-info-chip .about-chip-value {
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            display: block !important;
+            max-width: 100% !important;
           }
 
           #about-page-container .about-stat-caption {
             font-size: 0.625rem;
             line-height: 1.2;
-          }
-
-          #about-page-container .about-lead-paragraph {
-            font-size: 0.9375rem;
-            line-height: 1.625;
           }
         `}</style>
 
@@ -954,7 +892,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
           className="page-cards-track flex flex-row flex-nowrap items-stretch gap-[10px] mx-auto h-full overflow-visible box-border"
         >
           {/* ===================================================================== */}
-          {/* CARD CHÍNH 1: VIDEO / BẢN ĐỒ + THÔNG TIN CHI TIẾT                     */}
+          {/* CARD CHÍNH 1: VIEW CARD 2 CỘT (VIDEO / BẢN ĐỒ + THÔNG TIN CHI TIẾT)   */}
           {/* ===================================================================== */}
           <div
             id="about-intro-card-1"
@@ -989,561 +927,358 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
             <div
               id="about-intro-grid-1"
               className={cn(
-                'grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch w-full min-w-0 transition-all duration-500 opacity-100 scale-100',
+                'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 items-stretch w-full min-w-0 flex-1 transition-all duration-500 opacity-100 scale-100',
                 activeCardIndex !== 0 && 'pointer-events-none select-none'
               )}
             >
                 {/* ------------------------------------------------------------------- */}
-                {/* THẺ 1: CARD VIDEO GIỚI THIỆU / BẢN ĐỒ TƯƠNG TÁC                    */}
+                {/* THẺ 1 (CỘT 1): CARD VIDEO GIỚI THIỆU & BẢN ĐỒ (#intro-video-card)  */}
                 {/* ------------------------------------------------------------------- */}
-                <BentoCard
-                  id="about-hero-video-container"
-                  as="div"
-                  variant="info"
-                  cardType="hero"
-                  elevation="elevated"
-                  surface={isFlatSoftUi ? (isDark ? 'gradient' : 'solid') : (resolvedTheme.effect.surfaceKind === 'glass' ? 'glass' : 'solid')}
-                  accent="cyan"
-                  disableTilt
-                  hasRipple={false}
-                  isDarkText={!isDark}
-                  data-about-video-card="true"
+                <div
+                  id="intro-video-card"
                   data-section-card="true"
+                  data-media-card="video"
                   data-card-level="2"
                   data-card-type="media"
-                  data-card-surface={resolvedTheme.effect.surfaceKind}
-                  data-hero-mode={activeHeroMedia}
-                  className={cn(
-                    'lg:col-span-7 flex flex-col justify-between gap-2.5 p-[15px] min-h-[260px] sm:min-h-[340px] min-w-0',
-                    isFlatSoftUi
-                      ? isDark
-                        ? 'bg-gray-800/90 backdrop-blur-md text-white'
-                        : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
-                      : 'text-[var(--text-primary)]'
-                  )}
+                  data-card-surface="glass"
+                  data-card-elevation="elevated"
+                  data-element-name="Card Video Giới Thiệu & Bản Đồ"
+                  data-element-type="card"
+                  data-element-page="about"
+                  data-element-parent="about-intro-card-1"
+                  className="bento-card glass-card md:col-span-1 lg:col-span-6 relative flex flex-col rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 min-h-[280px] sm:min-h-[340px] h-full min-w-0 overflow-hidden"
                 >
-                  {/* Card Header Bar (Đồng bộ Card Video Phỏng Vấn & 24 Theme) */}
-                  <div
-                    className="about-video-card-header flex items-center justify-between gap-2 pb-2 border-b shrink-0 min-w-0"
-                    style={{
-                      borderColor: 'var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.22)))',
-                    }}
-                  >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span
-                        className="w-7 h-7 rounded-lg border flex items-center justify-center shrink-0"
-                        style={{
-                          background: 'var(--surface-tertiary-bg, var(--bg-subcard))',
-                          borderColor: 'var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.24)))',
-                        }}
-                      >
-                        <WebIcon
-                          name={activeHeroMedia === 'video' ? 'video' : 'map-pin'}
-                          className="w-3.5 h-3.5 shrink-0"
-                          style={{ color: 'var(--text-link, var(--color-primary, #0ea5e9))' }}
-                        />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <h2
-                            className="typo-title-card font-bold leading-tight truncate"
-                            style={{ color: 'var(--text-heading, var(--text-primary))' }}
-                          >
-                            {activeHeroMedia === 'video'
-                              ? isPlayingIntro
-                                ? 'Đang phát Video Giới Thiệu'
-                                : 'Card Video Giới Thiệu'
-                              : 'Bản đồ Định vị & Địa chỉ'}
-                          </h2>
-                          {activeHeroMedia === 'video' && isPlayingIntro && (
-                            <span
-                              className="font-mono typo-label tabular-nums shrink-0 opacity-80 hidden sm:inline"
-                              style={{ color: 'var(--text-secondary, var(--text-muted))' }}
-                            >
-                              {introTimeLabel}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </div>
+                  <div className="relative flex-1 w-full h-full aspect-video min-h-[270px] sm:min-h-[330px] rounded-[var(--radius-card,14px)] overflow-hidden bg-slate-950">
+                    {/* VIDEO 1 (Mặc định: Autoplay, Muted, Loop) */}
+                    <video
+                      id="intro-vid-1"
+                      ref={attachHeroVideoRef}
+                      src={heroVideoPlaySrc}
+                      autoPlay
+                      muted={isVid1Muted}
+                      loop
+                      playsInline
+                      preload="auto"
+                      controls={false}
+                      disablePictureInPicture
+                      controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                      aria-hidden="true"
+                      tabIndex={-1}
+                      onLoadedMetadata={(e) => {
+                        if (isIntroVideo2ActiveRef.current) return;
+                        ensureBgVideoPlaying(e.currentTarget, {
+                          muted: isVid1MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }}
+                      onLoadedData={(e) => {
+                        if (isIntroVideo2ActiveRef.current) return;
+                        ensureBgVideoPlaying(e.currentTarget, {
+                          muted: isVid1MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }}
+                      onCanPlay={(e) => {
+                        if (isIntroVideo2ActiveRef.current) return;
+                        ensureBgVideoPlaying(e.currentTarget, {
+                          muted: isVid1MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }}
+                      onPlaying={(e) => {
+                        enforceBgVideoAttributes(e.currentTarget, {
+                          muted: isVid1MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }}
+                      onPause={(e) => {
+                        if (isIntroVideo2ActiveRef.current) return;
+                        if (typeof document !== 'undefined' && document.hidden) return;
+                        if (e.currentTarget.seeking) return;
+                        ensureBgVideoPlaying(e.currentTarget, {
+                          muted: isVid1MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }}
+                      onEnded={(e) => {
+                        if (isIntroVideo2ActiveRef.current) return;
+                        restartBgVideoLoop(e.currentTarget, {
+                          muted: isVid1MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }}
+                      onError={(e) => {
+                        tryRecoverMp4VideoError(e.currentTarget, ABOUT_INTRO_VIDEO_URL, {
+                          muted: isVid1MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                          onFallbackSrc: (nextSrc) => setHeroVideoPlaySrc(nextSrc),
+                        });
+                      }}
+                      className={cn(
+                        'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
+                        isIntroVideo2Active || activeMapMode !== null
+                          ? 'opacity-0 pointer-events-none z-[1]'
+                          : 'opacity-100 z-[2]'
+                      )}
+                    />
 
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          SoundEngine.playTap();
-                          setActiveHeroMedia((prev) => (prev === 'video' ? 'map' : 'video'));
-                        }}
-                        className="h-7 px-2.5 rounded-lg border typo-caption font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
-                        style={{
-                          background: 'var(--surface-interactive-bg, var(--surface-tertiary-bg, rgba(148, 163, 184, 0.14)))',
-                          borderColor: 'var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.28)))',
-                          color: 'var(--text-primary)',
-                        }}
-                        title={activeHeroMedia === 'video' ? 'Xem bản đồ định vị' : 'Quay lại video giới thiệu'}
-                      >
-                        {activeHeroMedia === 'video' ? (
-                          <>
-                            <MapPin className="w-3.5 h-3.5 shrink-0" />
-                            <span className="hidden sm:inline">Bản đồ</span>
-                          </>
-                        ) : (
-                          <>
-                            <WebIcon name="video" className="w-3.5 h-3.5 shrink-0" />
-                            <span className="hidden sm:inline">Video</span>
-                          </>
-                        )}
-                      </button>
+                    {/* VIDEO 2 (Phát nền lặp vô tận khi bấm vào Giới thiệu bản thân) */}
+                    <video
+                      id="intro-vid-2"
+                      ref={video2Ref}
+                      src={heroVideo2PlaySrc}
+                      autoPlay={isIntroVideo2Active}
+                      loop
+                      muted={isVid2Muted}
+                      playsInline
+                      preload="metadata"
+                      controls={false}
+                      disablePictureInPicture
+                      controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                      aria-hidden="true"
+                      tabIndex={-1}
+                      onEnded={(e) => {
+                        if (!isIntroVideo2ActiveRef.current) return;
+                        restartBgVideoLoop(e.currentTarget, {
+                          muted: isVid2MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }}
+                      onError={(e) => {
+                        tryRecoverMp4VideoError(e.currentTarget, ABOUT_INTRO_VIDEO_2_URL, {
+                          muted: isVid2MutedRef.current,
+                          autoplay: isIntroVideo2ActiveRef.current,
+                          loop: true,
+                          onFallbackSrc: (nextSrc) => setHeroVideo2PlaySrc(nextSrc),
+                        });
+                      }}
+                      className={cn(
+                        'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
+                        isIntroVideo2Active && activeMapMode === null
+                          ? 'opacity-100 z-[3]'
+                          : 'opacity-0 pointer-events-none z-[1]'
+                      )}
+                    />
 
-                      <button
-                        type="button"
-                        onClick={() => setFocusedBentoCard('hero')}
-                        className="w-7 h-7 rounded-lg border inline-flex items-center justify-center cursor-pointer transition-colors"
-                        style={{
-                          background: 'var(--surface-interactive-bg, var(--surface-tertiary-bg, rgba(148, 163, 184, 0.14)))',
-                          borderColor: 'var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.28)))',
-                          color: 'var(--text-primary)',
-                        }}
-                        title="Mở rộng xem video giới thiệu"
-                        aria-label="Mở rộng xem video giới thiệu"
-                      >
-                        <Maximize2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-
-                  <div
-                    data-media-card={activeHeroMedia === 'video' ? 'video' : undefined}
-                    className="about-hero-media-frame relative w-full h-full flex-1 rounded-xl overflow-hidden min-h-[210px] flex items-center justify-center border bg-slate-950 shadow-inner"
-                    style={{
-                      borderColor: 'var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.25)))',
-                    }}
-                  >
-                    {activeHeroMedia === 'video' ? (
+                    {/* BẢN ĐỒ GOOGLE MAPS KHI CLICK VÀO THẺ CƯ TRÚ / TẠM TRÚ */}
+                    {activeMapMode !== null && (
                       <div
-                        data-intro-video-card="true"
-                        data-playing={isPlayingIntro ? 'true' : 'false'}
-                        className="absolute inset-0 w-full h-full overflow-hidden group/intro-card bg-slate-950"
+                        id="intro-map-stage"
+                        className="absolute inset-0 z-[15] w-full h-full flex flex-col bg-slate-900 rounded-[var(--radius-card,14px)] overflow-hidden"
                       >
-                        {/* VIDEO 1 — Hình nền chân dung mặc định (tự động phát, tắt âm thanh, phát vòng lặp) */}
-                        <video
-                          ref={(el) => {
-                            video1Ref.current = el;
-                            if (el) {
-                              enforceBgVideoAttributes(el, {
-                                muted: !(!isPlayingIntroRef.current && isAudioOnRef.current),
-                                autoplay: !isPlayingIntroRef.current,
-                                loop: true,
-                              });
-                            }
-                          }}
-                          src={ABOUT_VIDEO_1_STREAM_URL}
-                          autoPlay
-                          loop
-                          muted={!(!isPlayingIntro && isAudioOn)}
-                          playsInline
-                          preload="auto"
-                          controls={false}
-                          disablePictureInPicture
-                          controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-                          aria-hidden="true"
-                          tabIndex={-1}
-                          onLoadedMetadata={(e) => {
-                            if (isPlayingIntroRef.current) return;
-                            ensureBgVideoPlaying(e.currentTarget, {
-                              muted: !isAudioOnRef.current,
-                              autoplay: true,
-                              loop: true,
-                              onMutedFallback: () => setIsAudioOn(false),
-                            });
-                          }}
-                          onLoadedData={(e) => {
-                            if (isPlayingIntroRef.current) return;
-                            ensureBgVideoPlaying(e.currentTarget, {
-                              muted: !isAudioOnRef.current,
-                              autoplay: true,
-                              loop: true,
-                              onMutedFallback: () => setIsAudioOn(false),
-                            });
-                          }}
-                          onCanPlay={(e) => {
-                            if (isPlayingIntroRef.current) return;
-                            ensureBgVideoPlaying(e.currentTarget, {
-                              muted: !isAudioOnRef.current,
-                              autoplay: true,
-                              loop: true,
-                              onMutedFallback: () => setIsAudioOn(false),
-                            });
-                          }}
-                          onPlaying={(e) => {
-                            enforceBgVideoAttributes(e.currentTarget, {
-                              muted: !(!isPlayingIntroRef.current && isAudioOnRef.current),
-                              autoplay: !isPlayingIntroRef.current,
-                              loop: true,
-                            });
-                          }}
-                          onPause={(e) => {
-                            if (isPlayingIntroRef.current || activeHeroMediaRef.current !== 'video') return;
-                            if (typeof document !== 'undefined' && document.hidden) return;
-                            if (e.currentTarget.seeking) return;
-                            ensureBgVideoPlaying(e.currentTarget, {
-                              muted: !isAudioOnRef.current,
-                              autoplay: true,
-                              loop: true,
-                              onMutedFallback: () => setIsAudioOn(false),
-                            });
-                          }}
-                          onEnded={(e) => {
-                            if (isPlayingIntroRef.current) return;
-                            restartBgVideoLoop(e.currentTarget, {
-                              muted: !isAudioOnRef.current,
-                              autoplay: true,
-                              loop: true,
-                              onMutedFallback: () => setIsAudioOn(false),
-                            });
-                          }}
-                          className={`absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-all duration-500 ${
-                            isPlayingIntro && isVideo2Ready
-                              ? 'opacity-0 scale-100 z-[1]'
-                              : 'opacity-100 group-hover/intro-card:scale-[1.02] z-[1]'
-                          }`}
-                        />
-
-                        {/* VIDEO 2 — Video giới thiệu chuyên gia khi bấm Phát Video */}
-                        <video
-                          ref={(el) => {
-                            video2Ref.current = el;
-                            if (el) {
-                              enforceBgVideoAttributes(el, {
-                                muted: !(isPlayingIntroRef.current && isAudioOnRef.current),
-                                autoplay: isPlayingIntroRef.current,
-                                loop: true,
-                              });
-                            }
-                          }}
-                          src={ABOUT_VIDEO_2_STREAM_URL}
-                          loop
-                          muted={!(isPlayingIntro && isAudioOn)}
-                          playsInline
-                          preload="auto"
-                          controls={false}
-                          disablePictureInPicture
-                          controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-                          aria-hidden="true"
-                          tabIndex={-1}
-                          onLoadedMetadata={(e) => {
-                            if (!isPlayingIntroRef.current) return;
-                            ensureBgVideoPlaying(e.currentTarget, {
-                              muted: !isAudioOnRef.current,
-                              autoplay: true,
-                              loop: true,
-                              onMutedFallback: () => setIsAudioOn(false),
-                            });
-                          }}
-                          onLoadedData={(e) => {
-                            if (!isPlayingIntroRef.current) return;
-                            ensureBgVideoPlaying(e.currentTarget, {
-                              muted: !isAudioOnRef.current,
-                              autoplay: true,
-                              loop: true,
-                              onMutedFallback: () => setIsAudioOn(false),
-                            });
-                          }}
-                          onCanPlay={(e) => {
-                            if (!isPlayingIntroRef.current) return;
-                            ensureBgVideoPlaying(e.currentTarget, {
-                              muted: !isAudioOnRef.current,
-                              autoplay: true,
-                              loop: true,
-                              onMutedFallback: () => setIsAudioOn(false),
-                            });
-                          }}
-                          onTimeUpdate={(e) => {
-                            if (!isPlayingIntroRef.current) return;
-                            const v = e.currentTarget;
-                            const dur = Number.isFinite(v.duration) && v.duration > 0 ? v.duration : 0;
-                            const cur = Math.max(0, v.currentTime || 0);
-                            if (dur > 0) {
-                              setIntroProgress(Math.min(100, (cur / dur) * 100));
-                              const fmt = (sec: number) => {
-                                const m = Math.floor(sec / 60);
-                                const s = Math.floor(sec % 60);
-                                return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-                              };
-                              setIntroTimeLabel(`${fmt(cur)} / ${fmt(dur)}`);
-                            }
-                          }}
-                          onPlaying={(e) => {
-                            if (isPlayingIntroRef.current) {
-                              enforceBgVideoAttributes(e.currentTarget, {
-                                muted: !isAudioOnRef.current,
-                                autoplay: true,
-                                loop: true,
-                              });
-                              setIsVideo2Ready(true);
-                              if (video1Ref.current && !video1Ref.current.paused) {
-                                video1Ref.current.pause();
-                              }
-                            } else {
-                              e.currentTarget.pause();
-                            }
-                          }}
-                          onPause={(e) => {
-                            if (!isPlayingIntroRef.current || activeHeroMediaRef.current !== 'video') return;
-                            if (typeof document !== 'undefined' && document.hidden) return;
-                            if (e.currentTarget.seeking) return;
-                            ensureBgVideoPlaying(e.currentTarget, {
-                              muted: !isAudioOnRef.current,
-                              autoplay: true,
-                              loop: true,
-                              onMutedFallback: () => setIsAudioOn(false),
-                            });
-                          }}
-                          onEnded={(e) => {
-                            if (!isPlayingIntroRef.current) return;
-                            restartBgVideoLoop(e.currentTarget, {
-                              muted: !isAudioOnRef.current,
-                              autoplay: true,
-                              loop: true,
-                              onMutedFallback: () => setIsAudioOn(false),
-                            });
-                          }}
-                          className={`absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500 ${
-                            isPlayingIntro && isVideo2Ready ? 'opacity-100 z-[2]' : 'opacity-0 z-[0]'
-                          }`}
-                        />
-
-                        {/* Lớp phủ chuyển sắc mềm để tiêu đề & nút điều khiển card video luôn sắc nét */}
-                        <div
-                          aria-hidden="true"
-                          className={`absolute inset-0 z-[5] pointer-events-none transition-opacity duration-300 ${
-                            isPlayingIntro
-                              ? 'bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/20'
-                              : 'bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-slate-950/25'
-                          }`}
-                        />
-
-                        {/* Nút Play trung tâm khi card đang ở trạng thái chờ */}
-                        {!isPlayingIntro && (
-                          <button
-                            type="button"
-                            onClick={handlePlayIntro}
-                            aria-label="Phát video giới thiệu Nguyễn Hùng Thái"
-                            className="absolute inset-0 z-10 flex items-center justify-center cursor-pointer focus-visible:outline-none"
-                          >
-                            <span className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/20 hover:bg-white/30 group-hover/intro-card:scale-105 active:scale-95 backdrop-blur-md border border-white/45 text-white shadow-2xl inline-flex items-center justify-center transition-all duration-300">
-                              <Play className="w-6 h-6 sm:w-7 sm:h-7 translate-x-0.5 text-white" />
-                            </span>
-                          </button>
-                        )}
-
-                        {/* Chân Card Video Giới Thiệu: Tiêu đề + Mô tả + Bộ điều khiển phát & thanh tiến trình */}
-                        <div className="absolute bottom-0 inset-x-0 z-30 p-3 sm:p-4 flex flex-col gap-2.5">
-                          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
-                            <div className="min-w-0 text-left">
-                              <h3 className="typo-h4 font-bold text-white leading-tight drop-shadow-sm truncate">
-                                Giới thiệu Nguyễn Hùng Thái
-                              </h3>
-                              <p className="typo-caption text-white/80 font-medium mt-0.5 truncate">
-                                Head of CS & CX Operations · 22+ năm kinh nghiệm thực chiến
-                              </p>
-                            </div>
-
-                            <div className="inline-flex items-center gap-2 shrink-0 self-start sm:self-end">
-                              <button
-                                type="button"
-                                onClick={toggleVideoMute}
-                                className={`w-9 h-9 rounded-lg flex items-center justify-center cursor-pointer backdrop-blur-md border transition-colors ${
-                                  isAudioOn
-                                    ? 'bg-emerald-500/25 border-emerald-400/40 text-emerald-200 hover:bg-emerald-500/35'
-                                    : 'bg-slate-950/70 border-white/20 text-white hover:bg-slate-950/90'
-                                }`}
-                                title={isAudioOn ? 'Tắt âm thanh video' : 'Bật âm thanh video'}
-                                aria-label={isAudioOn ? 'Tắt âm thanh video' : 'Bật âm thanh video'}
-                              >
-                                {isAudioOn ? (
-                                  <Volume2 className="w-4 h-4" />
-                                ) : (
-                                  <VolumeX className="w-4 h-4" />
-                                )}
-                              </button>
-
-                              {!isPlayingIntro ? (
-                                <button
-                                  type="button"
-                                  onClick={handlePlayIntro}
-                                  className="h-9 px-3.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold typo-caption inline-flex items-center gap-2 cursor-pointer transition-colors shadow-lg whitespace-nowrap"
-                                >
-                                  <Play className="w-3.5 h-3.5 shrink-0" />
-                                  <span>Phát video</span>
-                                </button>
-                              ) : (
-                                <button
-                                  type="button"
-                                  onClick={handleCancelIntro}
-                                  className="h-9 px-3.5 rounded-lg bg-slate-950/75 hover:bg-rose-600/90 border border-white/25 text-white font-bold typo-caption inline-flex items-center gap-2 cursor-pointer backdrop-blur-md transition-colors shadow-lg whitespace-nowrap"
-                                >
-                                  <X className="w-3.5 h-3.5 shrink-0" />
-                                  <span>Dừng video</span>
-                                </button>
-                              )}
-                            </div>
-                          </div>
-
-                          {/* Thanh tiến trình video tương tác (hiện khi đang phát video giới thiệu) */}
-                          {isPlayingIntro && (
-                            <div
-                              role="slider"
-                              tabIndex={0}
-                              aria-label="Tiến trình video giới thiệu"
-                              aria-valuemin={0}
-                              aria-valuemax={100}
-                              aria-valuenow={Math.round(introProgress)}
-                              onClick={(e) => {
-                                const v = video2Ref.current;
-                                if (!v || !Number.isFinite(v.duration) || v.duration <= 0) return;
-                                const rect = e.currentTarget.getBoundingClientRect();
-                                const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-                                v.currentTime = ratio * v.duration;
-                                setIntroProgress(ratio * 100);
-                              }}
-                              onKeyDown={(e) => {
-                                const v = video2Ref.current;
-                                if (!v || !Number.isFinite(v.duration) || v.duration <= 0) return;
-                                if (e.key === 'ArrowRight') {
-                                  v.currentTime = Math.min(v.duration, v.currentTime + 5);
-                                } else if (e.key === 'ArrowLeft') {
-                                  v.currentTime = Math.max(0, v.currentTime - 5);
-                                }
-                              }}
-                              className="w-full h-1.5 rounded-full bg-white/25 overflow-hidden cursor-pointer hover:h-2 transition-all"
-                            >
-                              <div
-                                className="h-full bg-cyan-400 rounded-full transition-[width] duration-150"
-                                style={{ width: `${introProgress}%` }}
-                              />
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    ) : (
-                      /* CHẾ ĐỘ BẢN ĐỒ GOOGLE MAPS TƯƠNG TÁC */
-                      <div className="absolute inset-0 w-full h-full z-10 flex flex-col justify-between">
                         <iframe
-                          title={
-                            activeHeroMapType === 'tam_tru'
-                              ? 'Bản đồ Tạm trú: Chung Cư Tân Mỹ'
-                              : 'Bản đồ Cư trú: 7D7 Hoàng Hoa Tám'
-                          }
-                          src={`https://maps.google.com/maps?q=${encodeURIComponent(
-                            activeHeroMapType === 'tam_tru'
-                              ? 'Chung Cư Tân Mỹ , Phường Tân mỹ , TP. Hồ Chí Minh'
-                              : '7D7 Hoàng Hoa Tám, Phường Mỹ Tho, Tỉnh Đồng Tháp'
-                          )}&t=&z=16&ie=UTF8&iwloc=B&output=embed`}
-                          className="absolute inset-0 w-full h-full border-0 z-0"
+                          key={activeMapMode}
+                          title={`Bản đồ ${MAP_LOCATIONS[activeMapMode].label}`}
+                          src={MAP_LOCATIONS[activeMapMode].embedUrl}
+                          className="w-full h-full border-0 flex-1"
                           loading="lazy"
-                          allowFullScreen
+                          referrerPolicy="no-referrer-when-downgrade"
                         />
 
-                        <div className="relative z-20 p-2 sm:p-3 flex flex-wrap items-center justify-between gap-2">
-                          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-gray-950/85 backdrop-blur-md border border-white/20 shadow-lg">
+                        {/* Thanh điều khiển Bản đồ góc trên */}
+                        <div className="absolute top-3 inset-x-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                          <div className="pointer-events-auto inline-flex items-center gap-1.5 p-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/15 shadow-lg">
                             <button
                               type="button"
-                              onClick={() => setActiveHeroMapType('tam_tru')}
-                              className={`px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
-                                activeHeroMapType === 'tam_tru'
-                                  ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white'
-                                  : 'text-gray-300 hover:text-white'
-                              }`}
+                              onClick={() => openMapInVideoCard('tam_tru')}
+                              className={cn(
+                                'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer',
+                                activeMapMode === 'tam_tru'
+                                  ? 'bg-cyan-500 text-slate-950 shadow-sm'
+                                  : 'text-slate-200 hover:bg-white/10'
+                              )}
                             >
-                              <span className="w-2 h-2 rounded-full bg-red-500 ring-1 ring-white" />
+                              <MapPin className="w-3.5 h-3.5 shrink-0" />
                               <span>Tạm trú</span>
                             </button>
                             <button
                               type="button"
-                              onClick={() => setActiveHeroMapType('cu_tru')}
-                              className={`px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
-                                activeHeroMapType === 'cu_tru'
-                                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white'
-                                  : 'text-gray-300 hover:text-white'
-                              }`}
+                              onClick={() => openMapInVideoCard('cu_tru')}
+                              className={cn(
+                                'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer',
+                                activeMapMode === 'cu_tru'
+                                  ? 'bg-teal-400 text-slate-950 shadow-sm'
+                                  : 'text-slate-200 hover:bg-white/10'
+                              )}
                             >
-                              <span className="w-2 h-2 rounded-full bg-red-500 ring-1 ring-white" />
+                              <Home className="w-3.5 h-3.5 shrink-0" />
                               <span>Cư trú</span>
                             </button>
                           </div>
 
-                          <button
-                            type="button"
-                            onClick={() => setActiveHeroMedia('video')}
-                            className="px-2.5 sm:px-3 py-1.5 rounded-full shadow-lg bg-gray-950/85 hover:bg-gray-900 backdrop-blur-md border border-white/20 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
-                          >
-                            <X className="w-3.5 h-3.5" />
-                            <span>Quay lại video</span>
-                          </button>
+                          <div className="pointer-events-auto flex items-center gap-1.5">
+                            <a
+                              href={MAP_LOCATIONS[activeMapMode].externalUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/85 hover:bg-slate-900 text-white text-xs font-bold border border-white/15 backdrop-blur-md shadow-lg no-underline transition-all"
+                              title="Mở trên Google Maps"
+                            >
+                              <span>Google Maps</span>
+                              <ExternalLink className="w-3.5 h-3.5 shrink-0 text-cyan-300" />
+                            </a>
+                            <button
+                              type="button"
+                              onClick={closeMapInVideoCard}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold border border-white/20 shadow-lg cursor-pointer transition-all"
+                              title="Quay lại Video giới thiệu"
+                            >
+                              <Play className="w-3.5 h-3.5 fill-current shrink-0" />
+                              <span>Xem Video</span>
+                            </button>
+                          </div>
                         </div>
 
-                        <div className="relative z-20 m-2 sm:m-3 p-2.5 sm:p-3 rounded-xl bg-gray-950/90 backdrop-blur-md border border-white/20 text-white shadow-xl flex flex-col gap-2">
-                          <div className="flex items-start gap-2.5">
-                            <div className="w-8 h-8 rounded-full bg-red-600/20 border border-red-500/50 flex items-center justify-center shrink-0 text-base">
-                              📍
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                                <span className="font-bold text-xs text-cyan-300">
-                                  {activeHeroMapType === 'tam_tru'
-                                    ? 'Tạm trú hiện tại'
-                                    : 'Cư trú quê quán'}
-                                </span>
-                                <span className="px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/30 about-stat-caption font-bold">
-                                  Đã ghim đỏ trên Map
-                                </span>
-                              </div>
-                              <p className="text-xs text-gray-100 font-bold mt-0.5 leading-snug break-words">
-                                {activeHeroMapType === 'tam_tru'
-                                  ? 'Chung Cư Tân Mỹ , Phường Tân mỹ , TP. Hồ Chí Minh'
-                                  : '7D7 Hoàng Hoa Tám, Phường Mỹ Tho, Tỉnh Đồng Tháp'}
-                              </p>
-                            </div>
-                          </div>
-
-                          <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-white/10 text-xs">
-                            <a
-                              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                                activeHeroMapType === 'tam_tru'
-                                  ? 'Chung Cư Tân Mỹ , Phường Tân mỹ , TP. Hồ Chí Minh'
-                                  : '7D7 Hoàng Hoa Tám, Phường Mỹ Tho, Tỉnh Đồng Tháp'
-                              )}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="px-3 py-1.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold inline-flex items-center gap-1.5"
-                            >
-                              <span>Mở Google Maps</span>
-                              <ExternalLink className="w-3 h-3" />
-                            </a>
-
-                            <a
-                              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-                                activeHeroMapType === 'tam_tru'
-                                  ? 'Chung Cư Tân Mỹ , Phường Tân mỹ , TP. Hồ Chí Minh'
-                                  : '7D7 Hoàng Hoa Tám, Phường Mỹ Tho, Tỉnh Đồng Tháp'
-                              )}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold inline-flex items-center gap-1.5"
-                            >
-                              <span>Chỉ đường</span>
-                              <Navigation className="w-3 h-3" />
-                            </a>
+                        {/* Thông tin địa chỉ góc dưới bản đồ */}
+                        <div className="absolute bottom-3 inset-x-3 z-20 pointer-events-none flex justify-center">
+                          <div className="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/15 text-white text-xs font-bold shadow-xl max-w-full truncate">
+                            {activeMapMode === 'tam_tru' ? (
+                              <MapPin className="w-4 h-4 shrink-0 text-cyan-400" />
+                            ) : (
+                              <Home className="w-4 h-4 shrink-0 text-teal-400" />
+                            )}
+                            <span className="truncate">
+                              {MAP_LOCATIONS[activeMapMode].label}: {MAP_LOCATIONS[activeMapMode].fullAddress}
+                            </span>
                           </div>
                         </div>
                       </div>
                     )}
+
+                    {/* Lớp phủ nhẹ ở đáy để nổi bật nút (chỉ hiện khi đang ở chế độ Video) */}
+                    {activeMapMode === null && (
+                      <>
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none z-[5]"
+                        />
+
+                        {/* Nhãn trạng thái góc trên trái */}
+                        <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white text-xs font-medium z-20 pointer-events-none">
+                          <span
+                            id="intro-status-dot"
+                            className={cn(
+                              'w-2 h-2 rounded-full animate-pulse',
+                              isIntroVideo2Active ? 'bg-amber-400' : 'bg-cyan-400'
+                            )}
+                          />
+                          <span id="intro-status-label">
+                            {isIntroVideo2Active
+                              ? isVid2Muted
+                                ? 'Video 2 • Đang tắt âm'
+                                : 'Video 2 • Đang giới thiệu'
+                              : isVid1Muted
+                                ? 'Video 1 • Chế độ chờ'
+                                : 'Video 1 • Đang bật âm'}
+                          </span>
+                        </div>
+
+                        {/* TIÊU ĐỀ & MÔ TẢ TRONG CARD */}
+                        <div className="absolute bottom-20 inset-x-0 px-6 text-center pointer-events-none z-10">
+                          <span className="inline-block px-2.5 py-0.5 mb-1.5 rounded-md bg-white/10 backdrop-blur-md border border-white/15 typo-badge font-semibold uppercase tracking-wider text-cyan-300">
+                            Hồ Sơ Cá Nhân • Interactive Profile
+                          </span>
+                          <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight drop-shadow-md m-0">
+                            Giới thiệu Nguyễn Hùng Thái
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-200/90 mt-1 max-w-lg mx-auto drop-shadow m-0">
+                            Head of CS &amp; CX Operations · 22+ năm kinh nghiệm thực chiến
+                          </p>
+                        </div>
+
+                        {/* CỤM NÚT ĐIỀU KHIỂN TRUNG TÂM Ở ĐÁY VIDEO */}
+                        <div className="absolute bottom-5 inset-x-0 flex justify-center px-4 z-20">
+                          {!isIntroVideo2Active ? (
+                            /* NÚT TRẠNG THÁI 1: GIỚI THIỆU BẢN THÂN (Dành cho Video 1) */
+                            <div
+                              id="btn-group-video-1"
+                              className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(99,102,241,0.45)] hover:shadow-[0_0_38px_rgba(56,189,248,0.85)] hover:scale-105 transition-all duration-300"
+                            >
+                              <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#38bdf8,#818cf8,#e879f9,#22d3ee,#38bdf8)]" />
+                              <div className="relative flex items-center bg-slate-950/90 backdrop-blur-xl rounded-full p-1 text-white">
+                                <button
+                                  type="button"
+                                  onClick={toggleIntroMute}
+                                  title={isVid1Muted ? 'Bật âm thanh Video 1' : 'Tắt âm thanh Video 1'}
+                                  aria-label={isVid1Muted ? 'Bật âm thanh Video 1' : 'Tắt âm thanh Video 1'}
+                                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-indigo-500/40 flex items-center justify-center text-cyan-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
+                                >
+                                  {isVid1Muted ? (
+                                    <VolumeX className="w-4 h-4" />
+                                  ) : (
+                                    <Volume2 className="w-4 h-4" />
+                                  )}
+                                </button>
+                                <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
+                                <button
+                                  type="button"
+                                  onClick={switchToVideo2}
+                                  className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
+                                >
+                                  <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
+                                    <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                                  </span>
+                                  <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-cyan-100 to-indigo-200 bg-clip-text text-transparent whitespace-nowrap">
+                                    Giới thiệu bản thân
+                                  </span>
+                                  <Sparkles className="w-4 h-4 text-cyan-400 group-hover:rotate-12 transition-transform shrink-0" />
+                                </button>
+                              </div>
+                            </div>
+                          ) : (
+                            /* NÚT TRẠNG THÁI 2: DỪNG NGHE (Dành cho Video 2 - Tông Hổ Phách / Đỏ Cam) */
+                            <div
+                              id="btn-group-video-2"
+                              className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(244,63,94,0.5)] hover:shadow-[0_0_38px_rgba(251,146,60,0.9)] hover:scale-105 transition-all duration-300"
+                            >
+                              <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#f43f5e,#f59e0b,#fb7185,#f97316,#f43f5e)]" />
+                              <div className="relative flex items-center bg-rose-950/90 backdrop-blur-xl rounded-full p-1 text-white">
+                                <button
+                                  type="button"
+                                  onClick={toggleVid2Mute}
+                                  title={isVid2Muted ? 'Bật âm thanh Video 2' : 'Tắt âm thanh Video 2'}
+                                  aria-label={isVid2Muted ? 'Bật âm thanh Video 2' : 'Tắt âm thanh Video 2'}
+                                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-rose-500/40 flex items-center justify-center text-amber-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
+                                >
+                                  {isVid2Muted ? (
+                                    <VolumeX className="w-4 h-4" />
+                                  ) : (
+                                    <Volume2 className="w-4 h-4" />
+                                  )}
+                                </button>
+                                <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
+                                <button
+                                  type="button"
+                                  onClick={stopAndReturnToVideo1}
+                                  className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
+                                >
+                                  <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
+                                    <Square className="w-3 h-3 fill-current" />
+                                  </span>
+                                  <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-amber-100 to-rose-200 bg-clip-text text-transparent whitespace-nowrap">
+                                    Dừng nghe
+                                  </span>
+                                  <AudioWaveform className="w-4 h-4 text-amber-400 animate-pulse shrink-0" />
+                                </button>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </>
+                    )}
                   </div>
-                </BentoCard>
+                </div>
 
                 {/* ------------------------------------------------------------------- */}
-                {/* THẺ 2: CARD THÔNG TIN CHI TIẾT (CÁ NHÂN & LIÊN HỆ GỘP CHUNG)        */}
+                {/* THẺ 2 (CỘT 2): CARD THÔNG TIN CHI TIẾT (CÁ NHÂN & LIÊN HỆ GỘP CHUNG) */}
                 {/* ------------------------------------------------------------------- */}
                 <BentoCard
                   id="about-personal-info-card-right"
@@ -1559,7 +1294,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-section-card="true"
                   data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
-                    'lg:col-span-5 flex flex-col justify-between gap-2',
+                    'md:col-span-1 lg:col-span-6 flex flex-col justify-between gap-2',
                     isFlatSoftUi
                       ? isDark
                         ? 'bg-gradient-to-br from-slate-800 via-gray-800 to-slate-900 text-white'
@@ -1573,22 +1308,14 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       borderColor: 'var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.22)))',
                     }}
                   >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span
-                        className="w-7 h-7 rounded-lg border flex items-center justify-center shrink-0"
-                        style={{
-                          background: 'var(--surface-tertiary-bg, var(--bg-subcard))',
-                          borderColor: 'var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.24)))',
-                        }}
-                      >
-                        <User
-                          className="w-3.5 h-3.5 shrink-0"
-                          style={{ color: 'var(--text-link, var(--color-primary, #0ea5e9))' }}
-                        />
-                      </span>
+                    <div
+                      className="card-header-sync flex items-center gap-2 min-w-0"
+                      data-card-accent="blue"
+                    >
+                      <User className="w-5 h-5 shrink-0" />
                       <h2
-                        className="typo-title-card font-bold leading-tight truncate"
-                        style={{ color: 'var(--text-heading, var(--text-primary))' }}
+                        data-card-title="true"
+                        className="bento-unified-title card-title-synced font-bold leading-tight truncate m-0"
                       >
                         Thông tin Cá nhân &amp; Liên hệ
                       </h2>
@@ -1610,14 +1337,16 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                               item.action();
                             }
                           }}
+                          data-subcard="true"
                           data-card-level="3"
                           data-bento-accent={item.accent}
+                          data-subcard-accent={item.accent}
                           data-interactive="true"
                           data-chip-span={item.chipSpan}
                           data-chip-group="personal"
                           title={`${item.label}: ${item.value}`}
                           className={cn(
-                            'about-info-chip group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-2.5 rounded-[var(--subcard-radius,11px)] border cursor-pointer min-w-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
+                            'about-info-chip sub-card group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-2.5 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
                             item.colSpan,
                             item.chipCls
                           )}
@@ -1630,26 +1359,20 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                             )}
                           />
                           <div className="relative z-10 flex items-center justify-between gap-1.5 min-w-0">
-                            <div className="flex items-center gap-1.5 min-w-0">
+                            <div
+                              className="subcard-header-sync flex items-center gap-1.5 min-w-0"
+                              data-subcard-accent={item.accent}
+                            >
+                              <IconComp className="w-4 h-4 shrink-0" />
                               <span
-                                className={cn(
-                                  'w-5 h-5 rounded-md border flex items-center justify-center shrink-0',
-                                  item.iconBoxCls
-                                )}
+                                data-subcard-title="true"
+                                className="about-info-title subcard-title-synced bento-unified-title font-bold truncate"
                               >
-                                <IconComp className={cn('w-3 h-3 shrink-0', item.iconCls)} />
-                              </span>
-                              <span className={cn('about-chip-label font-bold truncate', item.iconCls)}>
                                 {item.label}
                               </span>
                             </div>
                           </div>
-                          <div
-                            className={cn(
-                              'relative z-10 about-chip-value font-bold leading-snug break-words tabular-nums',
-                              isDark ? 'text-white' : 'text-[var(--text-primary)]'
-                            )}
-                          >
+                          <div className="relative z-10 about-chip-value font-bold leading-snug truncate whitespace-nowrap tabular-nums text-[var(--text-primary)]">
                             {item.value}
                           </div>
                         </div>
@@ -1658,10 +1381,6 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
 
                     {contactItems.map((item) => {
                       const IconComp = item.icon;
-                      const isMapActive =
-                        activeHeroMedia === 'map' &&
-                        ((item.id === 'tam_tru' && activeHeroMapType === 'tam_tru') ||
-                          (item.id === 'cu_tru' && activeHeroMapType === 'cu_tru'));
                       const tileContent = (
                         <>
                           <IconComp
@@ -1672,51 +1391,36 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                             )}
                           />
                           <div className="relative z-10 flex items-center justify-between gap-1.5 min-w-0">
-                            <div className="flex items-center gap-1.5 min-w-0">
+                            <div
+                              className="subcard-header-sync flex items-center gap-1.5 min-w-0"
+                              data-subcard-accent={item.accent}
+                            >
+                              <IconComp className="w-4 h-4 shrink-0" />
                               <span
-                                className={cn(
-                                  'w-5 h-5 rounded-md border flex items-center justify-center shrink-0',
-                                  item.iconBoxCls
-                                )}
+                                data-subcard-title="true"
+                                className="about-info-title subcard-title-synced bento-unified-title font-bold truncate"
                               >
-                                <IconComp className={cn('w-3 h-3 shrink-0', item.iconCls)} />
-                              </span>
-                              <span className={cn('about-chip-label font-bold truncate', item.iconCls)}>
                                 {item.label}
                               </span>
                             </div>
                             {item.hint === 'link' ? (
                               <ExternalLink
-                                className={cn(
-                                  'w-3 h-3 shrink-0 opacity-50 group-hover/info-tile:opacity-100 transition-opacity',
-                                  item.iconCls
-                                )}
+                                className="w-3.5 h-3.5 shrink-0 opacity-60 group-hover/info-tile:opacity-100 transition-opacity"
+                                style={{ color: 'var(--subcard-accent-color)' }}
+                              />
+                            ) : item.hint === 'map' ? (
+                              <MapPin
+                                className="w-3.5 h-3.5 shrink-0 opacity-75 group-hover/info-tile:opacity-100 transition-opacity"
+                                style={{ color: 'var(--subcard-accent-color)' }}
                               />
                             ) : item.hint === 'copy' ? (
                               <Copy
-                                className={cn(
-                                  'w-3 h-3 shrink-0 opacity-50 group-hover/info-tile:opacity-100 transition-opacity',
-                                  item.iconCls
-                                )}
-                              />
-                            ) : item.hint === 'map' ? (
-                              <Navigation
-                                className={cn(
-                                  'w-3 h-3 shrink-0 transition-opacity',
-                                  isMapActive
-                                    ? 'opacity-100'
-                                    : 'opacity-50 group-hover/info-tile:opacity-100',
-                                  item.iconCls
-                                )}
+                                className="w-3.5 h-3.5 shrink-0 opacity-60 group-hover/info-tile:opacity-100 transition-opacity"
+                                style={{ color: 'var(--subcard-accent-color)' }}
                               />
                             ) : null}
                           </div>
-                          <div
-                            className={cn(
-                              'relative z-10 about-chip-value font-bold leading-snug break-words tabular-nums',
-                              isDark ? 'text-white' : 'text-[var(--text-primary)]'
-                            )}
-                          >
+                          <div className="relative z-10 about-chip-value font-bold leading-snug truncate whitespace-nowrap tabular-nums text-[var(--text-primary)]">
                             {item.value}
                           </div>
                         </>
@@ -1729,15 +1433,17 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                             href={item.href}
                             target="_blank"
                             rel="noopener noreferrer"
+                            data-subcard="true"
                             data-card-level="3"
                             data-bento-accent={item.accent}
+                            data-subcard-accent={item.accent}
                             data-interactive="true"
                             data-chip-span={item.chipSpan}
                             data-chip-group="contact"
                             onClick={() => item.action?.()}
                             title={`${item.label}: ${item.value}`}
                             className={cn(
-                              'about-info-chip group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-2.5 rounded-[var(--subcard-radius,11px)] border cursor-pointer min-w-0 no-underline transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
+                              'about-info-chip sub-card group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-2.5 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 no-underline transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
                               item.colSpan,
                               item.chipCls
                             )}
@@ -1758,14 +1464,22 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                               item.action();
                             }
                           }}
+                          data-subcard="true"
                           data-card-level="3"
                           data-bento-accent={item.accent}
+                          data-subcard-accent={item.accent}
                           data-interactive="true"
                           data-chip-span={item.chipSpan}
                           data-chip-group="contact"
-                          title={`${item.label}: ${item.value}`}
+                          data-map-active={
+                            (item.id === 'tam_tru' && activeMapMode === 'tam_tru') ||
+                            (item.id === 'cu_tru' && activeMapMode === 'cu_tru')
+                              ? 'true'
+                              : undefined
+                          }
+                          title={`${item.label}: ${item.value} (Nhấn để xem Bản đồ bên Card Video)`}
                           className={cn(
-                            'about-info-chip group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-2.5 rounded-[var(--subcard-radius,11px)] border cursor-pointer min-w-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
+                            'about-info-chip sub-card group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-2.5 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
                             item.colSpan,
                             item.chipCls
                           )}
@@ -1776,15 +1490,11 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                     })}
                   </div>
                 </BentoCard>
-
-                {/* ------------------------------------------------------------------- */}
-                {/* THẺ 2: CARD THÔNG TIN CHI TIẾT (CÁ NHÂN & LIÊN HỆ GỘP CHUNG)        */}
-                {/* ------------------------------------------------------------------- */}
               </div>
           </div>
 
           {/* ===================================================================== */}
-          {/* CARD CHÍNH 2: GIỚI THIỆU BẢN THÂN + TRỤ CỘT + GIÁ TRỊ + TRIẾT LÝ      */}
+          {/* CARD CHÍNH 2: VIEW CARD 2 CỘT (GIỚI THIỆU + TRỤ CỘT + GIÁ TRỊ + TRIẾT LÝ) */}
           {/* ===================================================================== */}
           <div
             id="about-intro-card-2"
@@ -1841,7 +1551,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-section-card="true"
                   data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
-                    'md:col-span-1 lg:col-span-5 h-full min-h-0 flex flex-col justify-between gap-3 relative overflow-hidden',
+                    'md:col-span-1 lg:col-span-6 h-full min-h-0 flex flex-col justify-between gap-3 relative overflow-hidden',
                     isFlatSoftUi
                       ? isDark
                         ? 'bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-900 text-white'
@@ -1858,22 +1568,13 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                     )}
                   >
                     <div
-                      className={cn(
-                        'flex items-start gap-2 min-w-0',
-                        isDark ? 'text-purple-200' : 'text-purple-700'
-                      )}
+                      className="card-header-sync flex items-center gap-2 min-w-0"
+                      data-card-accent="purple"
                     >
-                      <User
-                        className={cn(
-                          'w-5 h-5 shrink-0 mt-0.5',
-                          isDark ? 'text-purple-200' : 'text-purple-700'
-                        )}
-                      />
+                      <User className="w-5 h-5 shrink-0" />
                       <h3
-                        className={cn(
-                          'bento-unified-title',
-                          isDark ? 'text-purple-200' : 'text-purple-700'
-                        )}
+                        data-card-title="true"
+                        className="bento-unified-title card-title-synced m-0"
                       >
                         Giới thiệu bản thân
                       </h3>
@@ -1934,7 +1635,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-section-card="true"
                   data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
-                    'md:col-span-2 lg:col-span-7 h-full min-h-0 flex flex-col justify-between gap-3 relative overflow-hidden',
+                    'md:col-span-1 lg:col-span-6 h-full min-h-0 flex flex-col justify-between gap-3 relative overflow-hidden',
                     isFlatSoftUi
                       ? isDark
                         ? 'bg-gray-800/90 backdrop-blur-md text-white'
@@ -1950,9 +1651,15 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         : 'border-[var(--surface-tertiary-border,var(--border-subcard))]'
                     )}
                   >
-                    <div className={cn('flex items-start gap-2', isDark ? 'text-cyan-400' : 'text-cyan-700')}>
-                      <Target className={cn('w-5 h-5 shrink-0 mt-0.5', isDark ? 'text-cyan-400' : 'text-cyan-700')} />
-                      <h3 className={cn('bento-unified-title', isDark ? 'text-cyan-400' : 'text-cyan-700')}>
+                    <div
+                      className="card-header-sync flex items-center gap-2 min-w-0"
+                      data-card-accent="cyan"
+                    >
+                      <Target className="w-5 h-5 shrink-0" />
+                      <h3
+                        data-card-title="true"
+                        className="bento-unified-title card-title-synced m-0"
+                      >
                         Trụ cột vận hành
                       </h3>
                     </div>
@@ -1986,22 +1693,13 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       />
                       <div className="relative z-10 flex flex-col gap-1.5 min-w-0">
                         <div
-                          className={cn(
-                            'flex items-start gap-1.5 min-w-0',
-                            isDark ? 'text-cyan-300' : 'text-cyan-800'
-                          )}
+                          className="subcard-header-sync flex items-center gap-1.5 min-w-0"
+                          data-subcard-accent="cyan"
                         >
-                          <BarChart3
-                            className={cn(
-                              'w-4 h-4 shrink-0 mt-0.5',
-                              isDark ? 'text-cyan-300' : 'text-cyan-700'
-                            )}
-                          />
+                          <BarChart3 className="w-4 h-4 shrink-0" />
                           <h4
-                            className={cn(
-                              'bento-unified-title break-words min-w-0',
-                              isDark ? 'text-cyan-300' : 'text-cyan-800'
-                            )}
+                            data-subcard-title="true"
+                            className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
                           >
                             Hiệu quả vận hành
                           </h4>
@@ -2052,22 +1750,13 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       />
                       <div className="relative z-10 flex flex-col gap-1.5 min-w-0">
                         <div
-                          className={cn(
-                            'flex items-start gap-1.5 min-w-0',
-                            isDark ? 'text-rose-300' : 'text-rose-800'
-                          )}
+                          className="subcard-header-sync flex items-center gap-1.5 min-w-0"
+                          data-subcard-accent="rose"
                         >
-                          <Heart
-                            className={cn(
-                              'w-4 h-4 shrink-0 mt-0.5',
-                              isDark ? 'text-rose-300' : 'text-rose-700'
-                            )}
-                          />
+                          <Heart className="w-4 h-4 shrink-0" />
                           <h4
-                            className={cn(
-                              'bento-unified-title break-words min-w-0',
-                              isDark ? 'text-rose-300' : 'text-rose-800'
-                            )}
+                            data-subcard-title="true"
+                            className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
                           >
                             Nhân văn con người
                           </h4>
@@ -2118,22 +1807,13 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       />
                       <div className="relative z-10 flex flex-col gap-1.5 min-w-0">
                         <div
-                          className={cn(
-                            'flex items-start gap-1.5 min-w-0',
-                            isDark ? 'text-emerald-300' : 'text-emerald-800'
-                          )}
+                          className="subcard-header-sync flex items-center gap-1.5 min-w-0"
+                          data-subcard-accent="emerald"
                         >
-                          <Leaf
-                            className={cn(
-                              'w-4 h-4 shrink-0 mt-0.5',
-                              isDark ? 'text-emerald-300' : 'text-emerald-700'
-                            )}
-                          />
+                          <Leaf className="w-4 h-4 shrink-0" />
                           <h4
-                            className={cn(
-                              'bento-unified-title break-words min-w-0',
-                              isDark ? 'text-emerald-300' : 'text-emerald-800'
-                            )}
+                            data-subcard-title="true"
+                            className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
                           >
                             Bền vững dài hạn
                           </h4>
@@ -2176,7 +1856,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-section-card="true"
                   data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
-                    'md:col-span-2 lg:col-span-7 h-full min-h-0 flex flex-col justify-between gap-3 relative overflow-hidden',
+                    'md:col-span-1 lg:col-span-6 h-full min-h-0 flex flex-col justify-between gap-3 relative overflow-hidden',
                     isFlatSoftUi
                       ? isDark
                         ? 'bg-gray-800/90 backdrop-blur-md text-white'
@@ -2192,14 +1872,15 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         : 'border-[var(--surface-tertiary-border,var(--border-subcard))]'
                     )}
                   >
-                    <div className={cn('flex items-start gap-2', isDark ? 'text-amber-300' : 'text-amber-700')}>
-                      <Star
-                        className={cn(
-                          'w-5 h-5 fill-current shrink-0 mt-0.5',
-                          isDark ? 'text-amber-300' : 'text-amber-600'
-                        )}
-                      />
-                      <h3 className={cn('bento-unified-title', isDark ? 'text-amber-300' : 'text-amber-700')}>
+                    <div
+                      className="card-header-sync flex items-center gap-2 min-w-0"
+                      data-card-accent="amber"
+                    >
+                      <Star className="w-5 h-5 fill-current shrink-0" />
+                      <h3
+                        data-card-title="true"
+                        className="bento-unified-title card-title-synced m-0"
+                      >
                         Giá trị cốt lõi
                       </h3>
                     </div>
@@ -2236,22 +1917,13 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       />
                       <div className="relative z-10 flex flex-col gap-1.5 min-w-0">
                         <div
-                          className={cn(
-                            'flex items-start gap-1.5 min-w-0',
-                            isDark ? 'text-amber-300' : 'text-amber-800'
-                          )}
+                          className="subcard-header-sync flex items-center gap-1.5 min-w-0"
+                          data-subcard-accent="amber"
                         >
-                          <Award
-                            className={cn(
-                              'w-4 h-4 shrink-0 mt-0.5',
-                              isDark ? 'text-amber-300' : 'text-amber-700'
-                            )}
-                          />
+                          <Award className="w-4 h-4 shrink-0" />
                           <h4
-                            className={cn(
-                              'bento-unified-title break-words min-w-0',
-                              isDark ? 'text-amber-300' : 'text-amber-800'
-                            )}
+                            data-subcard-title="true"
+                            className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
                           >
                             Tận tâm trách nhiệm
                           </h4>
@@ -2306,22 +1978,13 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       />
                       <div className="relative z-10 flex flex-col gap-1.5 min-w-0">
                         <div
-                          className={cn(
-                            'flex items-start gap-1.5 min-w-0',
-                            isDark ? 'text-pink-300' : 'text-pink-800'
-                          )}
+                          className="subcard-header-sync flex items-center gap-1.5 min-w-0"
+                          data-subcard-accent="pink"
                         >
-                          <Clock
-                            className={cn(
-                              'w-4 h-4 shrink-0 mt-0.5',
-                              isDark ? 'text-pink-300' : 'text-pink-700'
-                            )}
-                          />
+                          <Clock className="w-4 h-4 shrink-0" />
                           <h4
-                            className={cn(
-                              'bento-unified-title break-words min-w-0',
-                              isDark ? 'text-pink-300' : 'text-pink-800'
-                            )}
+                            data-subcard-title="true"
+                            className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
                           >
                             Kịp thời nhanh nhạy
                           </h4>
@@ -2376,22 +2039,13 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       />
                       <div className="relative z-10 flex flex-col gap-1.5 min-w-0">
                         <div
-                          className={cn(
-                            'flex items-start gap-1.5 min-w-0',
-                            isDark ? 'text-violet-300' : 'text-violet-800'
-                          )}
+                          className="subcard-header-sync flex items-center gap-1.5 min-w-0"
+                          data-subcard-accent="violet"
                         >
-                          <HeartHandshake
-                            className={cn(
-                              'w-4 h-4 shrink-0 mt-0.5',
-                              isDark ? 'text-violet-300' : 'text-violet-700'
-                            )}
-                          />
+                          <HeartHandshake className="w-4 h-4 shrink-0" />
                           <h4
-                            className={cn(
-                              'bento-unified-title break-words min-w-0',
-                              isDark ? 'text-violet-300' : 'text-violet-800'
-                            )}
+                            data-subcard-title="true"
+                            className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
                           >
                             Đồng cảm chân thành
                           </h4>
@@ -2435,7 +2089,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-section-card="true"
                   data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
-                    'md:col-span-1 lg:col-span-5 h-full min-h-0 flex flex-col justify-between gap-3 relative overflow-hidden',
+                    'md:col-span-1 lg:col-span-6 h-full min-h-0 flex flex-col justify-between gap-3 relative overflow-hidden',
                     isFlatSoftUi
                       ? isDark
                         ? 'bg-gradient-to-br from-violet-800 via-purple-900 to-slate-900 text-white'
@@ -2452,56 +2106,16 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                     )}
                   >
                     <div
-                      className={cn(
-                        'flex items-start gap-2 min-w-0',
-                        isDark ? 'text-amber-300' : 'text-amber-700'
-                      )}
+                      className="card-header-sync flex items-center gap-2 min-w-0"
+                      data-card-accent="amber"
                     >
-                      <Target
-                        className={cn(
-                          'w-5 h-5 shrink-0 mt-0.5',
-                          isDark ? 'text-amber-300' : 'text-amber-700'
-                        )}
-                      />
+                      <Target className="w-5 h-5 shrink-0" />
                       <h3
-                        className={cn(
-                          'bento-unified-title',
-                          isDark ? 'text-amber-300' : 'text-amber-700'
-                        )}
+                        data-card-title="true"
+                        className="bento-unified-title card-title-synced m-0"
                       >
                         Triết lý tầm nhìn
                       </h3>
-                    </div>
-
-                    <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          copySnippet(
-                            '“Tôi luôn nỗ lực để mang lại sản phẩm, dịch vụ chất lượng cao với chi phí hợp lý. Và trên hết, để mỗi khách hàng cảm nhận được một điều đơn giản mà rất lớn: họ luôn được lắng nghe.” — Nguyễn Hùng Thái',
-                            'Triết lý tầm nhìn'
-                          )
-                        }
-                        className={cn(
-                          'p-1.5 rounded-lg cursor-pointer',
-                          isDark
-                            ? 'bg-white/10 hover:bg-white/20 text-gray-200'
-                            : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                        )}
-                        title="Sao chép câu nói"
-                      >
-                        <Copy className="w-4 h-4" />
-                      </button>
-                      <span
-                        className={cn(
-                          'about-chip-label font-bold uppercase tracking-wider border px-2.5 py-0.5 rounded-full',
-                          isDark
-                            ? 'text-amber-300 bg-amber-400/15 border-amber-400/30'
-                            : 'text-amber-800 bg-amber-100/90 border-amber-200'
-                        )}
-                      >
-                        Tầm nhìn 2026+
-                      </span>
                     </div>
                   </div>
 
@@ -2571,284 +2185,6 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
           )}
         </div>
       )}
-
-      {/* ===================================================================== */}
-      {/* MODAL PHÓNG TO CHI TIẾT (HERO / 4 DẤU ẤN)                             */}
-      {/* ===================================================================== */}
-      {focusedBentoCard &&
-        (() => {
-          const modalNode = (
-            <div
-              onClick={() => setFocusedBentoCard(null)}
-              className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
-            >
-              <div
-                onClick={(e) => e.stopPropagation()}
-                className={cn(
-                  'theme-modal-card w-full max-w-4xl rounded-2xl border p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto',
-                  isFlatSoftUi
-                    ? isDark
-                      ? 'bg-gray-900/95 border-white/15 text-white'
-                      : 'bg-white/95 border-slate-200 text-slate-900'
-                    : 'bg-[var(--bg-popup,var(--surface-primary-bg,var(--bg-card)))] border-[var(--border-popup,var(--surface-primary-border,var(--border-card)))] text-[var(--text-primary)]'
-                )}
-              >
-                <div
-                  className={cn(
-                    'flex items-center justify-between pb-3 mb-4 border-b',
-                    isFlatSoftUi
-                      ? isDark ? 'border-white/10' : 'border-slate-200'
-                      : 'border-[var(--surface-tertiary-border,var(--border-subcard))]'
-                  )}
-                >
-                  <div
-                    className={cn(
-                      'flex items-start gap-2.5',
-                      focusedBentoCard === 'hero'
-                        ? isDark
-                          ? 'text-cyan-400'
-                          : 'text-cyan-700'
-                        : isDark
-                          ? 'text-emerald-400'
-                          : 'text-emerald-700'
-                    )}
-                  >
-                    {focusedBentoCard === 'hero' ? (
-                      <Bot
-                        className={cn(
-                          'w-5 h-5 shrink-0 mt-0.5',
-                          isDark ? 'text-cyan-400' : 'text-cyan-700'
-                        )}
-                      />
-                    ) : (
-                      <BarChart3
-                        className={cn(
-                          'w-5 h-5 shrink-0 mt-0.5',
-                          isDark ? 'text-emerald-400' : 'text-emerald-700'
-                        )}
-                      />
-                    )}
-                    <h3
-                      className={cn(
-                        'text-lg font-bold leading-tight',
-                        focusedBentoCard === 'hero'
-                          ? isDark
-                            ? 'text-cyan-400'
-                            : 'text-cyan-700'
-                          : isDark
-                            ? 'text-emerald-400'
-                            : 'text-emerald-700'
-                      )}
-                    >
-                      {focusedBentoCard === 'hero'
-                        ? 'Chân Dung Chuyên Gia & Trợ Lý Ảo'
-                        : '4 Dấu Ấn Năng Lực Vận Hành Thực Chiến'}
-                    </h3>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setFocusedBentoCard(null)}
-                    className={cn(
-                      'p-2 rounded-full cursor-pointer',
-                      isDark
-                        ? 'bg-white/10 hover:bg-white/20 text-white'
-                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                    )}
-                    aria-label="Đóng cửa sổ"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-
-                {focusedBentoCard === 'hero' ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
-                    <div className="relative aspect-video rounded-xl overflow-hidden bg-black border border-white/15">
-                      <video
-                        ref={(el) =>
-                          enforceBgVideoAttributes(el, { muted: true, autoplay: true, loop: true })
-                        }
-                        src={ABOUT_VIDEO_2_STREAM_URL}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        preload="auto"
-                        controls={false}
-                        disablePictureInPicture
-                        controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-                        aria-hidden="true"
-                        tabIndex={-1}
-                        onLoadedMetadata={(e) =>
-                          ensureBgVideoPlaying(e.currentTarget, {
-                            muted: true,
-                            autoplay: true,
-                            loop: true,
-                          })
-                        }
-                        onLoadedData={(e) =>
-                          ensureBgVideoPlaying(e.currentTarget, {
-                            muted: true,
-                            autoplay: true,
-                            loop: true,
-                          })
-                        }
-                        onCanPlay={(e) =>
-                          ensureBgVideoPlaying(e.currentTarget, {
-                            muted: true,
-                            autoplay: true,
-                            loop: true,
-                          })
-                        }
-                        onPlaying={(e) =>
-                          enforceBgVideoAttributes(e.currentTarget, {
-                            muted: true,
-                            autoplay: true,
-                            loop: true,
-                          })
-                        }
-                        onPause={(e) => {
-                          if (typeof document !== 'undefined' && document.hidden) return;
-                          if (e.currentTarget.seeking) return;
-                          ensureBgVideoPlaying(e.currentTarget, {
-                            muted: true,
-                            autoplay: true,
-                            loop: true,
-                          });
-                        }}
-                        onEnded={(e) =>
-                          restartBgVideoLoop(e.currentTarget, {
-                            muted: true,
-                            autoplay: true,
-                            loop: true,
-                          })
-                        }
-                        className="w-full h-full object-cover object-[50%_20%] pointer-events-none select-none"
-                      />
-                    </div>
-                    <div
-                      className={cn(
-                        'space-y-3 text-sm',
-                        isDark ? 'text-gray-200' : 'text-slate-700'
-                      )}
-                    >
-                      <div
-                        className={cn(
-                          'inline-flex items-center gap-1.5 text-xs font-bold',
-                          isDark ? 'text-cyan-400' : 'text-cyan-700'
-                        )}
-                      >
-                        <Sparkles className="w-4 h-4" />
-                        <span>Lãnh Đạo Vận Hành CX 22+ Năm</span>
-                      </div>
-                      <h4
-                        className={cn(
-                          'text-xl font-bold',
-                          isDark ? 'text-white' : 'text-slate-900'
-                        )}
-                      >
-                        Nguyễn Hùng Thái
-                      </h4>
-                      <p className="leading-relaxed">
-                        Một chuyên gia dịch vụ khách hàng với hơn{' '}
-                        <strong className={isDark ? 'text-white' : 'text-slate-900'}>
-                          22 năm kinh nghiệm thực chiến
-                        </strong>
-                        . Với tôi, Chăm Sóc Khách Hàng không chỉ là phục vụ, mà là sự đồng hành. Mỗi
-                        cuộc trò chuyện, mỗi khoảnh khắc, dù là nhỏ nhất, đều là một cơ hội quý giá:
-                        để lắng nghe, để thấu hiểu, và để tạo ra những trải nghiệm vượt trên cả sự
-                        mong đợi.
-                      </p>
-                      <div
-                        className={cn(
-                          'p-2.5 rounded-xl border font-bold text-center text-xs sm:text-sm',
-                          isDark
-                            ? 'bg-purple-600/25 border-purple-400/30 text-purple-200'
-                            : 'bg-purple-50 border-purple-200 text-purple-800'
-                        )}
-                      >
-                        Hiệu quả – Nhân văn – Bền vững
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                      {ABOUT_PROFILE_STATS.map((stat) => {
-                        const IconComp = stat.icon;
-                        return (
-                          <div
-                            key={stat.id}
-                            className={cn(
-                              'p-4 rounded-xl border flex flex-col justify-between',
-                              isFlatSoftUi
-                                ? isDark
-                                  ? 'bg-gray-800/90 border-white/10'
-                                  : 'bg-slate-50 border-slate-200'
-                                : 'bg-[var(--surface-secondary-bg,var(--bg-card))] border-[var(--surface-secondary-border,var(--border-subcard))]'
-                            )}
-                          >
-                            <div
-                              className="w-9 h-9 rounded-xl flex items-center justify-center"
-                              style={{ backgroundColor: `${stat.color}25` }}
-                            >
-                              <IconComp className="w-4 h-4" style={{ color: stat.color }} />
-                            </div>
-                            <div className="my-3">
-                              <span
-                                className="text-2xl font-bold block"
-                                style={{ color: stat.color }}
-                              >
-                                {stat.metric}
-                              </span>
-                              <span
-                                className={cn(
-                                  'text-xs font-bold block mt-0.5',
-                                  isFlatSoftUi
-                                    ? isDark ? 'text-gray-400' : 'text-slate-600'
-                                    : 'text-[var(--text-muted,var(--text-secondary))]'
-                                )}
-                              >
-                                {stat.unitVi}
-                              </span>
-                            </div>
-                            <p
-                              className={cn(
-                                'text-xs leading-relaxed',
-                                isFlatSoftUi
-                                  ? isDark ? 'text-gray-300' : 'text-slate-700'
-                                  : 'text-[var(--text-secondary,var(--text-primary))]'
-                              )}
-                            >
-                              {stat.desc}
-                            </p>
-                          </div>
-                        );
-                      })}
-                    </div>
-                    <div
-                      className={cn(
-                        'p-3.5 rounded-xl border text-xs sm:text-sm',
-                        isFlatSoftUi
-                          ? isDark
-                            ? 'bg-white/5 border-white/10 text-gray-300'
-                            : 'bg-slate-50 border-slate-200 text-slate-700'
-                          : 'bg-[var(--surface-tertiary-bg,var(--bg-subcard))] border-[var(--surface-tertiary-border,var(--border-subcard))] text-[var(--text-secondary,var(--text-primary))]'
-                      )}
-                    >
-                      <strong className={isFlatSoftUi ? (isDark ? 'text-white' : 'text-slate-900') : 'text-[var(--text-heading,var(--text-primary))]'}>
-                        💡 Triết lý đo lường thực chiến:
-                      </strong>{' '}
-                      Số liệu phản ánh năng lực kiểm soát chi tiết từ vi mô (từng cuộc gọi, khiếu
-                      nại, phản hồi khách hàng) đến vĩ mô (chiến lược ngân sách, nhân sự, kiến trúc
-                      hệ thống CRM và chuyển đổi số).
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          );
-          return typeof document !== 'undefined' ? createPortal(modalNode, document.body) : modalNode;
-        })()}
     </div>
   );
 };

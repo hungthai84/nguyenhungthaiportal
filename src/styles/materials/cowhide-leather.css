@@ -1,0 +1,41 @@
+/* ========================================================================= */
+/* MATERIAL: COWHIDE LEATHER (DA BÒ THỦ CÔNG)                                */
+/* Full-grain pebbled leather texture + perimeter stitch accent at edge only */
+/* ========================================================================= */
+
+html[data-ums="active"][data-material-id="cowhide-leather"] :is(
+  #app-header,
+  #app-footer,
+  [data-shell-surface="main"],
+  .page-main-card,
+  [data-main-card="true"]
+):not(#pdf-page-container) {
+  background-image:
+    var(--ums-ambient-light),
+    var(--ums-texture-pattern),
+    var(--ums-main-bg);
+  background-size: auto, 6px 6px, auto;
+}
+
+/* Perimeter saddle-stitch accent placed strictly along outer edge, never crossing text */
+html[data-ums="active"][data-material-id="cowhide-leather"] :is(
+  [data-section-card="true"],
+  .bento-card,
+  .glass-card,
+  .theme-modal-card
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not(#card-main-letter-content):not([data-media-card="video"]):not(#home-video-card):not(#intro-video-card):not(#bento-letter-video) {
+  outline: 1px dashed var(--ums-edge-detail-color);
+  outline-offset: -5px;
+  background-image:
+    var(--ums-texture-pattern),
+    var(--ums-section-bg);
+  background-size: 6px 6px, auto;
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"] :is(
+  #app-header,
+  #app-footer
+) {
+  outline: 1px dashed var(--ums-edge-detail-color);
+  outline-offset: -4px;
+}

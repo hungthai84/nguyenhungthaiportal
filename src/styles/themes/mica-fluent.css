@@ -478,9 +478,16 @@ html[data-card-style="mica-fluent"] #footer-ai-btn { --nav-pill-accent: #16D6FA;
 html[data-card-style="mica-fluent"] :is(
   #app-header button.nav-pill,
   #app-footer button.nav-pill,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
   button#header-btn-hungthai-avatar,
   #app-footer #footer-nav-capsule,
+  #footer-nav-capsule,
   #el-p0-div-16,
+  #footer-prev-btn,
+  #footer-next-btn,
+  #weather-widget-card,
   .banner-control-pill,
   .nav-arrow-btn,
   .theme-prev-next-btn,
@@ -491,6 +498,10 @@ html[data-card-style="mica-fluent"] :is(
   box-shadow: var(--surface-interactive-shadow), var(--liquid-rim-inset) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
+  color: #1c0708 !important;
+}
+
+html[data-card-style="mica-fluent"] :is(#footer-page-counter, #footer-page-icon) {
   color: #1c0708 !important;
 }
 
@@ -517,19 +528,22 @@ html[data-card-style="mica-fluent"] :is(
 ):is(:hover, [aria-current="page"], [data-active="true"]) {
   background: var(--nav-pill-accent, #EA1A7F) !important;
   border-color: color-mix(in srgb, var(--nav-pill-accent, #EA1A7F) 68%, var(--color-bg, #E8E2DC)) !important;
-  color: var(--color-bg, #E8E2DC) !important;
+  color: #FFFFFF !important;
   box-shadow: 0 10px 24px -6px color-mix(in srgb, var(--nav-pill-accent, #EA1A7F) 46%, rgba(15, 23, 42, 0.18)) !important;
 }
 
 html[data-card-style="mica-fluent"] :is(
   .banner-dropdown-menu,
+  .spring-dropdown-menu,
   [role="listbox"],
   [role="dialog"] .glass-card,
   .theme-popup,
   .theme-modal-card,
   .theme-pip-player,
   #footer-theme-popup,
-  #footer-lang-popup
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel
 ) {
   background: hsla(0, 0%, 98%, 0.92) !important;
   border: 1px solid rgba(255, 255, 255, 0.55) !important;

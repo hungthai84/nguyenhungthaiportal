@@ -742,6 +742,8 @@ html[data-card-style="velvet-fabric-light"] :is(
   #app-header button.nav-pill,
   #app-footer button.nav-pill,
   #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
   #mobile-floating-page-nav button,
   button.nav-pill,
   .theme-capsule-btn,
@@ -782,6 +784,10 @@ html[data-card-style="velvet-fabric-light"] :is(
   outline-offset: -3px;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="velvet-fabric-light"] :is(#footer-page-counter, #footer-page-icon) {
+  color: #26141C !important;
 }
 
 html[data-card-style="velvet-fabric-light"] :is(
@@ -855,6 +861,8 @@ html[data-card-style="velvet-fabric-dark"] :is(
   #app-header button.nav-pill,
   #app-footer button.nav-pill,
   #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
   #mobile-floating-page-nav button,
   button.nav-pill,
   .theme-capsule-btn,
@@ -895,6 +903,10 @@ html[data-card-style="velvet-fabric-dark"] :is(
   outline-offset: -3px;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+}
+
+html[data-card-style="velvet-fabric-dark"] :is(#footer-page-counter, #footer-page-icon) {
+  color: #FAF0F4 !important;
 }
 
 html[data-card-style="velvet-fabric-dark"] :is(

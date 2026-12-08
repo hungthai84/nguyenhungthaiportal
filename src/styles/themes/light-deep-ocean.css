@@ -413,10 +413,14 @@ html[data-card-style="light-deep-ocean"] :is(
   .dropdown-menu,
   .popover-card,
   .banner-dropdown-menu,
+  .spring-dropdown-menu,
   [role="listbox"],
   .theme-popup,
   #footer-theme-popup,
-  #footer-lang-popup
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  #ecosystem-diagram-modal
 ) {
   background: linear-gradient(145deg, rgba(235, 246, 255, 0.96), rgba(203, 233, 253, 0.92)) !important;
   border: 1px solid rgba(255, 255, 255, 0.75) !important;
@@ -425,6 +429,32 @@ html[data-card-style="light-deep-ocean"] :is(
   -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
   color: #03195B !important;
   border-radius: var(--radius-modal, 14px) !important;
+}
+
+/* Header & Footer Capsule, Pin Button, Mobile Nav & Weather Card */
+html[data-card-style="light-deep-ocean"] :is(
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  #footer-nav-capsule,
+  #el-p0-div-16,
+  #footer-prev-btn,
+  #footer-next-btn,
+  #weather-widget-card,
+  .theme-prev-next-btn,
+  .nav-arrow-btn,
+  .banner-control-pill
+) {
+  background: linear-gradient(145deg, rgba(242, 249, 255, 0.88) 0%, rgba(203, 233, 253, 0.76) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 8px 22px rgba(3, 25, 91, 0.12), inset 0 1px 1.5px rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(18px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(155%) !important;
+  color: #03195B !important;
+}
+
+html[data-card-style="light-deep-ocean"] :is(#footer-page-counter, #footer-page-icon) {
+  color: #03195B !important;
 }
 
 /* Inputs, Textareas, Selects */

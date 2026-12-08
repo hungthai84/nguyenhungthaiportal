@@ -219,11 +219,11 @@ html:not([data-surface-depth="flat"]) :is(
   }
 
   /* Material-authentic hover glow accents per theme family (excluding .project-card hover) */
-  html[data-card-style="liquid-glass"] :is([data-section-card="true"], .bento-card, .education-course-card, .service-card, .domain-card, .home-hero-card):not(.page-main-card):not([data-main-card="true"]):hover {
+  html[data-card-style="liquid-glass"]:not([data-ums="active"]) :is([data-section-card="true"], .bento-card, .education-course-card, .service-card, .domain-card, .home-hero-card):not(.page-main-card):not([data-main-card="true"]):hover {
     border-color: rgba(167, 139, 250, 0.62) !important;
   }
 
-  html[data-card-style="dark-liquid-glass"] :is([data-section-card="true"], .bento-card, .education-course-card, .service-card, .domain-card, .home-hero-card):not(.page-main-card):not([data-main-card="true"]):hover {
+  html[data-card-style="dark-liquid-glass"]:not([data-ums="active"]) :is([data-section-card="true"], .bento-card, .education-course-card, .service-card, .domain-card, .home-hero-card):not(.page-main-card):not([data-main-card="true"]):hover {
     border-color: rgba(181, 167, 244, 0.56) !important;
   }
 

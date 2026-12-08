@@ -100,6 +100,26 @@ import {
   type WallpaperDomPayload,
 } from '../config/ui/themeRuntime';
 import { SoundEngine } from '../components/ui/SoundEngine';
+import type {
+  MaterialAppearance,
+  MaterialId,
+  ResolvedMaterialResult,
+} from '../config/ui/material.types';
+import {
+  DEFAULT_MATERIAL_ID,
+  FIXED_DESIGN_SYSTEM_DARK_STYLE,
+  FIXED_DESIGN_SYSTEM_LIGHT_STYLE,
+  MATERIAL_SYNC_EVENT,
+} from '../config/ui/materialTokens';
+import { mapLegacyThemeToMaterialId, resolveMaterial } from '../config/ui/materialResolver';
+import {
+  applyMaterialToDom,
+  migrateMaterialFromLegacyStorage,
+  persistMaterialId,
+  triggerMaterialTransition,
+} from '../config/ui/materialRuntime';
+import { isValidMaterialId } from '../config/ui/materialValidation';
+import { getMaterialMediaUrl } from '../config/ui/materialMediaAssets';
 
 function getDefaultWallpaperForTheme(mode: CardStyleMode): WallpaperPreset {
   const targetId = THEME_DEFAULT_WALLPAPER_ID[mode];
@@ -142,6 +162,10 @@ function resolveCardStyleDark(style: CardStyleMode): boolean {
   return Boolean(CARD_STYLES_MAP[style]?.isDark);
 }
 
+function resolveFixedDesignSystemStyle(isDarkAppearance: boolean): CardStyleMode {
+  return isDarkAppearance ? FIXED_DESIGN_SYSTEM_DARK_STYLE : FIXED_DESIGN_SYSTEM_LIGHT_STYLE;
+}
+
 export interface ThemeContextType {
   isDark: boolean;
   colorSchemeMode: ColorSchemeMode;
@@ -153,6 +177,12 @@ export interface ThemeContextType {
   setCardStyle: (mode: CardStyleMode) => void;
   toggleLightDark: (targetDark?: boolean) => void;
   getCardStyleProps: (mode?: CardStyleMode) => React.CSSProperties;
+  /** Universal Material System (UMS) — 100% independent of Theme/Appearance */
+  materialId: MaterialId;
+  materialAppearance: MaterialAppearance;
+  activeMaterial: ResolvedMaterialResult;
+  setMaterial: (id: MaterialId) => void;
+  resetMaterial: () => void;
   glassSettings: GlassCustomization;
   getGlassSettingsForMode: (mode: CardStyleMode) => GlassCustomization;
   isGlassCustomized: (mode?: CardStyleMode) => boolean;
@@ -187,13 +217,21 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const initialBootRef = useRef<{
     schemeMode: ColorSchemeMode;
+    rawCardStyle: CardStyleMode;
     cardStyle: CardStyleMode;
+    materialId: MaterialId;
   } | null>(null);
   if (!initialBootRef.current) {
     const schemeMode = readInitialColorSchemeMode();
+    const rawCardStyle = readInitialCardStyle(schemeMode);
+    const initialDark = resolveCardStyleDark(rawCardStyle);
+    const canonicalStyle = resolveFixedDesignSystemStyle(initialDark);
+    const migrated = migrateMaterialFromLegacyStorage();
     initialBootRef.current = {
       schemeMode,
-      cardStyle: readInitialCardStyle(schemeMode),
+      rawCardStyle,
+      cardStyle: canonicalStyle,
+      materialId: migrated.materialId,
     };
   }
 
@@ -205,11 +243,26 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     initialBootRef.current.cardStyle
   );
 
+  const [materialId, setMaterialIdState] = useState<MaterialId>(
+    initialBootRef.current.materialId
+  );
+
   const [activeWallpaper, setActiveWallpaper] = useState<WallpaperPreset>(() => {
     const initialStyle = initialBootRef.current!.cardStyle;
-    const perTheme = getThemeCustomizationForId(initialStyle);
-    if (perTheme.wallpaper) {
-      return resolveStoredWallpaperForTheme(initialStyle, perTheme.wallpaper);
+    const rawStyle = initialBootRef.current!.rawCardStyle;
+    const perCanonical = getThemeCustomizationForId(initialStyle);
+    if (perCanonical.wallpaper) {
+      return resolveStoredWallpaperForTheme(initialStyle, perCanonical.wallpaper);
+    }
+    if (rawStyle !== initialStyle) {
+      const perLegacy = getThemeCustomizationForId(rawStyle);
+      if (
+        perLegacy.wallpaper &&
+        typeof perLegacy.wallpaper === 'object' &&
+        !String((perLegacy.wallpaper as WallpaperPreset).id || '').startsWith('theme-bg-')
+      ) {
+        return resolveStoredWallpaperForTheme(initialStyle, perLegacy.wallpaper);
+      }
     }
     return getDefaultWallpaperForTheme(initialStyle);
   });
@@ -232,29 +285,103 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     readStoredWaveMotion()
   );
 
-  const [customSurfaceColor, setCustomSurfaceColorState] = useState<string>(() =>
-    readStoredCustomColor(CUSTOM_SURFACE_COLOR_STORAGE_KEY, undefined, initialBootRef.current!.cardStyle)
-  );
+  const [customSurfaceColor, setCustomSurfaceColorState] = useState<string>(() => {
+    const canonicalColor = readStoredCustomColor(
+      CUSTOM_SURFACE_COLOR_STORAGE_KEY,
+      undefined,
+      initialBootRef.current!.cardStyle
+    );
+    if (canonicalColor !== 'default') return canonicalColor;
+    if (initialBootRef.current!.rawCardStyle !== initialBootRef.current!.cardStyle) {
+      return readStoredCustomColor(
+        CUSTOM_SURFACE_COLOR_STORAGE_KEY,
+        undefined,
+        initialBootRef.current!.rawCardStyle
+      );
+    }
+    return 'default';
+  });
 
-  const [customPrimaryColor, setCustomPrimaryColorState] = useState<string>(() =>
-    readStoredCustomColor(CUSTOM_PRIMARY_COLOR_STORAGE_KEY, undefined, initialBootRef.current!.cardStyle)
-  );
+  const [customPrimaryColor, setCustomPrimaryColorState] = useState<string>(() => {
+    const canonicalColor = readStoredCustomColor(
+      CUSTOM_PRIMARY_COLOR_STORAGE_KEY,
+      undefined,
+      initialBootRef.current!.cardStyle
+    );
+    if (canonicalColor !== 'default') return canonicalColor;
+    if (initialBootRef.current!.rawCardStyle !== initialBootRef.current!.cardStyle) {
+      return readStoredCustomColor(
+        CUSTOM_PRIMARY_COLOR_STORAGE_KEY,
+        undefined,
+        initialBootRef.current!.rawCardStyle
+      );
+    }
+    return 'default';
+  });
 
   const [cardEffect, setCardEffectState] = useState<CardEffectMode>(() =>
     readStoredCardEffect(initialBootRef.current!.cardStyle)
   );
 
-  const activeWallpaperIdRef = useRef<string>(activeWallpaper.id);
+  const activeWallpaperRef = useRef<WallpaperPreset>(activeWallpaper);
   useEffect(() => {
-    activeWallpaperIdRef.current = activeWallpaper.id;
-  }, [activeWallpaper.id]);
+    activeWallpaperRef.current = activeWallpaper;
+  }, [activeWallpaper]);
 
   const cardStyleRef = useRef<CardStyleMode>(cardStyle);
   useEffect(() => {
     cardStyleRef.current = cardStyle;
   }, [cardStyle]);
 
+  const materialIdRef = useRef<MaterialId>(materialId);
+  useEffect(() => {
+    materialIdRef.current = materialId;
+  }, [materialId]);
+
+  const customSurfaceColorRef = useRef<string>(customSurfaceColor);
+  useEffect(() => {
+    customSurfaceColorRef.current = customSurfaceColor;
+  }, [customSurfaceColor]);
+
+  const customPrimaryColorRef = useRef<string>(customPrimaryColor);
+  useEffect(() => {
+    customPrimaryColorRef.current = customPrimaryColor;
+  }, [customPrimaryColor]);
+
+  const cardEffectRef = useRef<CardEffectMode>(cardEffect);
+  useEffect(() => {
+    cardEffectRef.current = cardEffect;
+  }, [cardEffect]);
+
   const isDark = resolveCardStyleDark(cardStyle);
+  const materialAppearance: MaterialAppearance = isDark ? 'dark' : 'light';
+
+  const activeMaterial = useMemo<ResolvedMaterialResult>(
+    () => resolveMaterial(materialId, materialAppearance),
+    [materialId, materialAppearance]
+  );
+
+  /**
+   * Independent UMS Material switcher.
+   * Strictly follows Section 7 rules:
+   * - Validates Material ID against Registry
+   * - Updates only materialId & Material DOM tokens
+   * - Persists exclusively to hungthai_material_id_v1
+   * - NEVER calls setCardStyle or mutates Appearance, Wallpaper, Brand Colors, Radius, or Card Effect
+   */
+  const setMaterial = useCallback((id: MaterialId) => {
+    if (!isValidMaterialId(id)) return;
+    if (materialIdRef.current === id) return;
+    triggerMaterialTransition();
+    materialIdRef.current = id;
+    setMaterialIdState(id);
+    persistMaterialId(id);
+    window.dispatchEvent(new CustomEvent(MATERIAL_SYNC_EVENT, { detail: id }));
+  }, []);
+
+  const resetMaterial = useCallback(() => {
+    setMaterial(DEFAULT_MATERIAL_ID);
+  }, [setMaterial]);
 
   const setWaveMotion = useCallback((mode: WaveMotionMode) => {
     const valid = sanitizeWaveMotion(mode);
@@ -346,7 +473,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     if (mode === cardStyleRef.current) {
       const defaultWp = getDefaultWallpaperForTheme(mode);
       const defaultEffect = THEME_CARD_SPECS[mode]?.defaultCardEffect || DEFAULT_CARD_EFFECT;
-      activeWallpaperIdRef.current = defaultWp.id;
+      activeWallpaperRef.current = defaultWp;
       setActiveWallpaper(defaultWp);
       setCustomSurfaceColorState('default');
       setCustomPrimaryColorState('default');
@@ -369,7 +496,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     const mode = cardStyleRef.current;
     const defaultWp = getDefaultWallpaperForTheme(mode);
     const defaultEffect = THEME_CARD_SPECS[mode]?.defaultCardEffect || DEFAULT_CARD_EFFECT;
-    activeWallpaperIdRef.current = defaultWp.id;
+    activeWallpaperRef.current = defaultWp;
     setActiveWallpaper(defaultWp);
     setCustomSurfaceColorState('default');
     setCustomPrimaryColorState('default');
@@ -395,63 +522,83 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     setAutoTimeTheme(!autoTimeTheme);
   }, [autoTimeTheme, setAutoTimeTheme]);
 
-  const applyCardStyleInternal = useCallback((mode: CardStyleMode, schemeOverride?: ColorSchemeMode) => {
-    const normalized = normalizeCardStyle(mode);
-    if (cardStyleRef.current !== normalized) {
-      triggerThemeCrossFade();
-    }
-    const nextDark = resolveCardStyleDark(normalized);
-    const resolvedScheme: ColorSchemeMode = schemeOverride || (nextDark ? 'dark' : 'light');
+  /**
+   * Switches ONLY the Fixed Design System Light/Dark appearance while keeping
+   * the active UMS Material, manual Wallpaper, Custom Colors, and Card Effect intact.
+   */
+  const applyAppearanceInternal = useCallback(
+    (wantDark: boolean, schemeOverride?: ColorSchemeMode) => {
+      const normalized = resolveFixedDesignSystemStyle(wantDark);
+      if (cardStyleRef.current !== normalized) {
+        triggerThemeCrossFade();
+      }
+      const resolvedScheme: ColorSchemeMode = schemeOverride || (wantDark ? 'dark' : 'light');
 
-    // Restore this theme's independent saved customizations (or clean Registry defaults)
-    const savedForNext = getThemeCustomizationForId(normalized);
-    const nextWp = savedForNext.wallpaper
-      ? resolveStoredWallpaperForTheme(normalized, savedForNext.wallpaper)
-      : getDefaultWallpaperForTheme(normalized);
-    const hasCustomWp = Boolean(savedForNext.wallpaper && nextWp.id !== THEME_DEFAULT_WALLPAPER_ID[normalized]);
-    const nextSurface = savedForNext.customSurfaceColor || 'default';
-    const nextPrimary = savedForNext.customPrimaryColor || 'default';
-    const defaultEffect = THEME_CARD_SPECS[normalized]?.defaultCardEffect || DEFAULT_CARD_EFFECT;
-    const nextEffect = savedForNext.cardEffect
-      ? sanitizeCardEffect(savedForNext.cardEffect, normalized)
-      : defaultEffect;
+      const currentWp = activeWallpaperRef.current;
+      const isCurrentManualWp =
+        Boolean(currentWp?.id) &&
+        !currentWp.id.startsWith('theme-bg-') &&
+        currentWp.id !== THEME_DEFAULT_WALLPAPER_ID[cardStyleRef.current];
 
-    // Persist active theme & scheme in unified v3 storage WITHOUT wiping other themes' customizations
-    persistActiveThemeSelection({
-      themeId: normalized,
-      colorSchemeMode: resolvedScheme,
-      isDark: nextDark,
-      isManualSwitch: !schemeOverride,
-      hasCustomWallpaper: hasCustomWp,
-      customSurfaceColor: nextSurface,
-      customPrimaryColor: nextPrimary,
-      cardEffect: nextEffect,
-      defaultCardEffect: defaultEffect,
-      wallpaper: nextWp,
-    });
+      const savedForNext = getThemeCustomizationForId(normalized);
+      const nextWp = isCurrentManualWp
+        ? currentWp
+        : savedForNext.wallpaper
+          ? resolveStoredWallpaperForTheme(normalized, savedForNext.wallpaper)
+          : getDefaultWallpaperForTheme(normalized);
+      const hasCustomWp =
+        isCurrentManualWp ||
+        Boolean(savedForNext.wallpaper && nextWp.id !== THEME_DEFAULT_WALLPAPER_ID[normalized]);
 
-    cardStyleRef.current = normalized;
-    setCardStyleState(normalized);
-    setColorSchemeModeState(resolvedScheme);
-    activeWallpaperIdRef.current = nextWp.id;
-    setActiveWallpaper(nextWp);
-    setCustomSurfaceColorState(nextSurface);
-    setCustomPrimaryColorState(nextPrimary);
-    setCardEffectState(nextEffect);
+      const nextSurface = customSurfaceColorRef.current;
+      const nextPrimary = customPrimaryColorRef.current;
+      const defaultEffect = THEME_CARD_SPECS[normalized]?.defaultCardEffect || DEFAULT_CARD_EFFECT;
+      const nextEffect = sanitizeCardEffect(cardEffectRef.current, normalized);
 
-    window.dispatchEvent(new CustomEvent(CARD_STYLE_SYNC_EVENT, { detail: normalized }));
-    window.dispatchEvent(new CustomEvent(COLOR_SCHEME_MODE_SYNC_EVENT, { detail: resolvedScheme }));
-    window.dispatchEvent(new CustomEvent(WALLPAPER_SYNC_EVENT, { detail: nextWp }));
-    window.dispatchEvent(new CustomEvent(CUSTOM_SURFACE_COLOR_SYNC_EVENT, { detail: nextSurface }));
-    window.dispatchEvent(new CustomEvent(CUSTOM_PRIMARY_COLOR_SYNC_EVENT, { detail: nextPrimary }));
-    window.dispatchEvent(new CustomEvent(CARD_EFFECT_SYNC_EVENT, { detail: nextEffect }));
-  }, []);
+      persistActiveThemeSelection({
+        themeId: normalized,
+        colorSchemeMode: resolvedScheme,
+        isDark: wantDark,
+        isManualSwitch: !schemeOverride,
+        hasCustomWallpaper: hasCustomWp,
+        customSurfaceColor: nextSurface,
+        customPrimaryColor: nextPrimary,
+        cardEffect: nextEffect,
+        defaultCardEffect: defaultEffect,
+        wallpaper: nextWp,
+      });
 
+      cardStyleRef.current = normalized;
+      setCardStyleState(normalized);
+      setColorSchemeModeState(resolvedScheme);
+      activeWallpaperRef.current = nextWp;
+      setActiveWallpaper(nextWp);
+
+      window.dispatchEvent(new CustomEvent(CARD_STYLE_SYNC_EVENT, { detail: normalized }));
+      window.dispatchEvent(new CustomEvent(COLOR_SCHEME_MODE_SYNC_EVENT, { detail: resolvedScheme }));
+      window.dispatchEvent(new CustomEvent(WALLPAPER_SYNC_EVENT, { detail: nextWp }));
+    },
+    []
+  );
+
+  /**
+   * Backward-compatible bridge for any legacy caller passing a CardStyleMode.
+   * Maps legacy theme IDs into UMS Material + orthogonal Light/Dark appearance.
+   */
   const setCardStyle = useCallback(
     (mode: CardStyleMode) => {
-      applyCardStyleInternal(mode);
+      const normalized = normalizeCardStyle(mode);
+      const mappedMaterial = mapLegacyThemeToMaterialId(normalized);
+      const wantDark = resolveCardStyleDark(normalized);
+      if (isValidMaterialId(mappedMaterial) && mappedMaterial !== materialIdRef.current) {
+        materialIdRef.current = mappedMaterial;
+        setMaterialIdState(mappedMaterial);
+        persistMaterialId(mappedMaterial);
+        window.dispatchEvent(new CustomEvent(MATERIAL_SYNC_EVENT, { detail: mappedMaterial }));
+      }
+      applyAppearanceInternal(wantDark);
     },
-    [applyCardStyleInternal]
+    [applyAppearanceInternal]
   );
 
   useEffect(() => {
@@ -459,15 +606,15 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     const checkTimeTheme = () => {
       const hour = new Date().getHours();
       const isNight = hour >= 18 || hour < 6;
-      const targetStyle = getLightDarkCounterpart(cardStyle, isNight);
-      if (targetStyle !== cardStyle) {
-        setCardStyle(targetStyle);
+      const targetStyle = resolveFixedDesignSystemStyle(isNight);
+      if (targetStyle !== cardStyleRef.current) {
+        applyAppearanceInternal(isNight);
       }
     };
     checkTimeTheme();
     const interval = setInterval(checkTimeTheme, 60000);
     return () => clearInterval(interval);
-  }, [autoTimeTheme, cardStyle, setCardStyle]);
+  }, [autoTimeTheme, applyAppearanceInternal]);
 
   const getGlassSettingsForMode = useCallback(
     (mode: CardStyleMode): GlassCustomization => {
@@ -517,20 +664,50 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     [cardStyle, getGlassSettingsForMode]
   );
 
-  // Single cohesive Theme DOM Adapter pass (includes surfaceDepth & acoustic preset)
+  // Ordered Fixed Design System + Universal Material System DOM Adapter pass
   useEffect(() => {
     persistVisualThemeMode(cardStyle, isNeumorphismCardStyle(cardStyle));
+    // 1. Fixed Design System Light/Dark Brand tokens & attributes
     applyThemeByIdToDom(cardStyle, {
       colorSchemeMode,
       cardEffect,
       waveMotion,
     });
+    // 2. Clear stale custom surface overrides BEFORE applying Material tokens if default
+    if (customSurfaceColor === 'default') {
+      applyCustomSurfaceColorVariables('default');
+    }
+    // 3. Clear stale glass blur overrides BEFORE applying Material tokens when inactive/non-blur
+    const glassIsCustom = isGlassCustomized(cardStyle);
+    if (!activeMaterial.supportsBlur || !glassIsCustom) {
+      const defaults = THEME_DEFAULT_GLASS_SETTINGS[cardStyle] || THEME_DEFAULT_GLASS_SETTINGS[DEFAULT_CARD_STYLE];
+      applyGlassCssVariables(cardStyle, defaults);
+    }
+    // 4. Universal Material System (UMS) — applies all 12 surface roles & material physics
+    const textureImageUrl = getMaterialMediaUrl(activeMaterial.tokens.texture.imageAssetKey);
+    applyMaterialToDom(activeMaterial, { textureImageUrl });
+    // 5. Overlay user's custom glass blur/opacity ONLY when the active Material supports blur
+    if (activeMaterial.supportsBlur && glassIsCustom) {
+      applyGlassCssVariables(cardStyle, glassSettings);
+    }
+    // 6. Preserve user's explicit custom surface color & primary color across Material switches
+    if (customSurfaceColor !== 'default') {
+      applyCustomSurfaceColorVariables(customSurfaceColor);
+    }
+    applyCustomPrimaryColorVariables(customPrimaryColor, isDark);
     SoundEngine.setThemeSoundMode(cardStyle);
-  }, [cardStyle, colorSchemeMode, cardEffect, waveMotion]);
-
-  useEffect(() => {
-    applyGlassCssVariables(cardStyle, glassSettings);
-  }, [cardStyle, glassSettings]);
+  }, [
+    cardStyle,
+    colorSchemeMode,
+    cardEffect,
+    waveMotion,
+    activeMaterial,
+    glassSettings,
+    isGlassCustomized,
+    customSurfaceColor,
+    customPrimaryColor,
+    isDark,
+  ]);
 
   useEffect(() => {
     applyGlobalCornerRadiusCssVariables(cornerRadius);
@@ -539,14 +716,6 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   useEffect(() => {
     applyWaveMotionAttribute(waveMotion);
   }, [waveMotion]);
-
-  useEffect(() => {
-    applyCustomSurfaceColorVariables(customSurfaceColor);
-  }, [customSurfaceColor, cardStyle]);
-
-  useEffect(() => {
-    applyCustomPrimaryColorVariables(customPrimaryColor, isDark);
-  }, [customPrimaryColor, isDark, cardStyle]);
 
   useEffect(() => {
     const effectiveEffect =
@@ -571,7 +740,15 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     };
     const handleCardStyleSync = (e: Event) => {
       const nextStyle = normalizeCardStyle((e as CustomEvent<string>).detail);
-      setCardStyleState((prev) => (prev === nextStyle ? prev : nextStyle));
+      const canonical = resolveFixedDesignSystemStyle(resolveCardStyleDark(nextStyle));
+      setCardStyleState((prev) => (prev === canonical ? prev : canonical));
+    };
+    const handleMaterialSync = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail;
+      if (typeof detail === 'string' && isValidMaterialId(detail)) {
+        materialIdRef.current = detail;
+        setMaterialIdState((prev) => (prev === detail ? prev : detail));
+      }
     };
     const handleGlassSync = (e: Event) => {
       const detail = (e as CustomEvent<GlassCustomizationMap>).detail;
@@ -640,6 +817,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     };
     window.addEventListener(WALLPAPER_SYNC_EVENT, handleSync);
     window.addEventListener(CARD_STYLE_SYNC_EVENT, handleCardStyleSync);
+    window.addEventListener(MATERIAL_SYNC_EVENT, handleMaterialSync);
     window.addEventListener(GLASS_CUSTOMIZATION_SYNC_EVENT, handleGlassSync);
     window.addEventListener(AUTO_TIME_THEME_SYNC_EVENT, handleAutoTimeThemeSync);
     window.addEventListener(COLOR_SCHEME_MODE_SYNC_EVENT, handleColorSchemeModeSync);
@@ -652,6 +830,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     return () => {
       window.removeEventListener(WALLPAPER_SYNC_EVENT, handleSync);
       window.removeEventListener(CARD_STYLE_SYNC_EVENT, handleCardStyleSync);
+      window.removeEventListener(MATERIAL_SYNC_EVENT, handleMaterialSync);
       window.removeEventListener(GLASS_CUSTOMIZATION_SYNC_EVENT, handleGlassSync);
       window.removeEventListener(AUTO_TIME_THEME_SYNC_EVENT, handleAutoTimeThemeSync);
       window.removeEventListener(COLOR_SCHEME_MODE_SYNC_EVENT, handleColorSchemeModeSync);
@@ -765,7 +944,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       wallpaper: isManualCustom ? nextWp : undefined,
     });
     persistActiveWallpaper(nextWp, { isManualCustom });
-    activeWallpaperIdRef.current = nextWp.id;
+    activeWallpaperRef.current = nextWp;
     setActiveWallpaper(nextWp);
     window.dispatchEvent(new CustomEvent(WALLPAPER_SYNC_EVENT, { detail: nextWp }));
   }, []);
@@ -774,10 +953,9 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     (mode: ColorSchemeMode) => {
       const nextScheme: ColorSchemeMode = mode === 'dark' || mode === 'light' || mode === 'system' ? mode : 'system';
       const wantDark = nextScheme === 'system' ? getSystemPrefersDark() : nextScheme === 'dark';
-      const targetStyle = getLightDarkCounterpart(cardStyleRef.current, wantDark);
-      applyCardStyleInternal(targetStyle, nextScheme);
+      applyAppearanceInternal(wantDark, nextScheme);
     },
-    [applyCardStyleInternal]
+    [applyAppearanceInternal]
   );
 
   useEffect(() => {
@@ -790,9 +968,9 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     }
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const syncWithSystem = (matchesDark: boolean) => {
-      const targetStyle = getLightDarkCounterpart(cardStyleRef.current, matchesDark);
+      const targetStyle = resolveFixedDesignSystemStyle(matchesDark);
       if (targetStyle !== cardStyleRef.current) {
-        applyCardStyleInternal(targetStyle, 'system');
+        applyAppearanceInternal(matchesDark, 'system');
       }
     };
     syncWithSystem(mq.matches);
@@ -803,16 +981,15 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     }
     mq.addListener(onChange);
     return () => mq.removeListener(onChange);
-  }, [colorSchemeMode, applyCardStyleInternal]);
+  }, [colorSchemeMode, applyAppearanceInternal]);
 
   const toggleLightDark = useCallback(
     (targetDark?: boolean) => {
       const wantDark = typeof targetDark === 'boolean' ? targetDark : !isDark;
       if (wantDark === isDark && colorSchemeMode !== 'system') return;
-      const targetMode = getLightDarkCounterpart(cardStyle, wantDark);
-      setCardStyle(targetMode);
+      applyAppearanceInternal(wantDark);
     },
-    [cardStyle, isDark, colorSchemeMode, setCardStyle]
+    [isDark, colorSchemeMode, applyAppearanceInternal]
   );
 
   const getCardStyleProps = useCallback(
@@ -887,6 +1064,11 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       setCardStyle,
       toggleLightDark,
       getCardStyleProps,
+      materialId,
+      materialAppearance,
+      activeMaterial,
+      setMaterial,
+      resetMaterial,
       glassSettings,
       getGlassSettingsForMode,
       isGlassCustomized,
@@ -926,6 +1108,11 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       setCardStyle,
       toggleLightDark,
       getCardStyleProps,
+      materialId,
+      materialAppearance,
+      activeMaterial,
+      setMaterial,
+      resetMaterial,
       glassSettings,
       getGlassSettingsForMode,
       isGlassCustomized,

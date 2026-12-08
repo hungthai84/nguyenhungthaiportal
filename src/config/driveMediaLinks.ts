@@ -1,12 +1,6 @@
 /**
- * Centralized Google Drive Media URL helpers & file ID registry
+ * Centralized Media URL registry (non-Google-Drive CDN assets only)
  */
-
-export const driveImageUrl = (id: string): string =>
-  `https://lh3.googleusercontent.com/d/${id}`;
-
-export const driveVideoUrl = (id: string): string =>
-  `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
 
 export const DRIVE_BANNER_VIDEOS = {
   contact: 'https://i.postimg.cc/KvmWrZq1/Dat-lich.gif', // Dat-lich.gif
@@ -32,8 +26,8 @@ export const DRIVE_SERVICE_IMAGES = {
 } as const;
 
 export const DRIVE_AVATARS = {
-  hungThai: driveImageUrl('1QsrsSttLLg_AtUxWiWc4WOe0EWLZ-kPm'), // Avata Hùng Thái.gif
-  aiAssistant: driveImageUrl('1gY_ln5UNMGbqeLu5Sh6AQF-7Ymu7tIxJ'), // Avata AI hỗ trợ.gif
+  hungThai: '',
+  aiAssistant: '',
 } as const;
 
 export const DRIVE_MEMORIES = {
@@ -119,7 +113,7 @@ export const DRIVE_EDUCATION_BANNERS = {
   training: 'https://i.postimg.cc/TPB72JdG/Dao-tao.png', // Đào tạo.png
   presentation: 'https://i.postimg.cc/qRnmN6q3/Thuyet-trinh.png', // Thuyết trình.png
   interview: 'https://i.postimg.cc/1zbCRrmR/Phong-van.png', // Phỏng vấn.png
-  recruitment: driveImageUrl('180WJFqcuq5Qk19XqbzEnIfa-pfBL6M5r'), // Tuyển dụng.png
+  recruitment: '',
   itBachelor: 'https://i.postimg.cc/rp7nyNVL/Cu-nhan-CNTT.png', // Cử nhân CNTT.png
   mcsa: 'https://i.postimg.cc/0NhW50kR/MCSA.png', // MCSA.png
   ccna: 'https://i.postimg.cc/vmCq8tYR/CCNA.png', // CCNA.png
@@ -127,62 +121,62 @@ export const DRIVE_EDUCATION_BANNERS = {
 } as const;
 
 export const DRIVE_ABOUT_VIDEOS = {
-  idle: driveVideoUrl('1YBxLU_NyWM8T3WAjOvtjSz0iP_6m1aB5'), // Man hình chờ Gioi thieu.mp4
-  intro: driveVideoUrl('12cdItjoc6LpIetmw6-1BiSt8kUaaNe7R'), // Giới thiệu vui nhộn.mp4
+  idle: '',
+  intro: '',
 } as const;
 
 export const DRIVE_SYSTEM_MEDIA = {
   aiAssistant: {
     image: 'https://i.postimg.cc/D0kF59yK/AI-Assistant-Tro-ly-Tri-tue-Nhan-tao.webp',
-    video: driveVideoUrl('179Ba81_6ykQAMjp1ogyaolfPIhyz32kk'),
+    video: '',
   },
   biDashboard: {
     image: 'https://i.postimg.cc/Y0Kk85q7/BI-Dashboard-Bao-cao-Phan-tich.webp',
-    video: driveVideoUrl('1JmFAmjRUqwNdknEfy4oonMDPodj64TdW'),
+    video: '',
   },
   bpm: {
     image: 'https://i.postimg.cc/6qJwzk5J/BPM-Quan-ly-Quy-trinh-Nghiep-vu.webp',
-    video: driveVideoUrl('1-e9vmijUSHcSPN-oNORtJNQw5lHICGGD'),
+    video: '',
   },
   clp: {
     image: 'https://i.postimg.cc/0jRxZT21/CLP-Khach-hang-Than-thiet.webp',
-    video: driveVideoUrl('1dvllOsJN5SBN1SeR2r6QUunJFzkdLSuO'),
+    video: '',
   },
   crm: {
     image: 'https://i.postimg.cc/SRFqVBNS/CRM-Quan-ly-Quan-he-Khach-hang.webp',
-    video: driveVideoUrl('1k7n3D4HotTBkh-34wRQRU6MYad6IHbsH'),
+    video: '',
   },
   csc: {
     image: 'https://i.postimg.cc/sxdyKkDf/CSC-Trung-tam-Cham-soc-Khach-hang.webp',
-    video: driveVideoUrl('1fcBeTT6Fao9y_Mzfkb3bU3w0tb_kacKf'),
+    video: '',
   },
   erp: {
     image: 'https://i.postimg.cc/Fz5mGMs9/ERP-Tai-chinh-ke-toan.webp',
-    video: driveVideoUrl('1yxonN-6inK6xMiRRsJEiE-WgSCaWRssV'),
+    video: '',
   },
   hrm: {
     image: 'https://i.postimg.cc/MH7wL9Xh/HRM-Quan-ly-Nguon-nhan-luc.webp',
-    video: driveVideoUrl('1NQ3i1GT3qB8_bQ-TUoCax6fs8m1noLqY'),
+    video: '',
   },
   lms: {
     image: 'https://i.postimg.cc/kGQCHTB3/LMS-Quan-ly-Dao-tao.webp',
-    video: driveVideoUrl('1eF17zSBBDouSURRjL57rUon_tvlycPsi'),
+    video: '',
   },
   office: {
     image: 'https://i.postimg.cc/prfvSspN/Office-Cong-cu-van-phong.webp',
-    video: driveVideoUrl('1VYVxFPSyVZlH8yRBpXFeWiBrkq_lDPdB'),
+    video: '',
   },
   okr: {
     image: 'https://i.postimg.cc/BbT3zmXf/OKR-Quan-ly-Muc-tieu-Ket-qua.webp',
-    video: driveVideoUrl('1Ma_e0nYubC0zWdwV3vuiFgKJlDi54BfJ'),
+    video: '',
   },
   pos: {
     image: 'https://i.postimg.cc/5yBJrs6M/POS-Quan-ly-Ban-hang-tai-Quay.webp',
-    video: driveVideoUrl('1u2LeXzU83AIf_qMsOM6sYVP7xjzQ9Yr9'),
+    video: '',
   },
   sdp: {
     image: 'https://i.postimg.cc/L5tSWxnm/SDP-Cong-lam-viec-CSKH.webp',
-    video: driveVideoUrl('1i3aEPWdyRSoOQCy3zIv5r7w4MjL2bpcH'),
+    video: '',
   },
 } as const;
 

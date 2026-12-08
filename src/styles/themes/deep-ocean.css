@@ -292,7 +292,16 @@ html[data-card-style="deep-ocean"] :is(
   .theme-modal-card,
   [role="dialog"],
   .dropdown-menu,
-  .popover-card
+  .popover-card,
+  .theme-popup,
+  .banner-dropdown-menu,
+  .spring-dropdown-menu,
+  [role="listbox"],
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  #ecosystem-diagram-modal
 ) {
   background: rgba(8, 19, 40, 0.94) !important;
   border: 1px solid rgba(56, 189, 248, 0.34) !important;
@@ -516,7 +525,23 @@ html:is([data-card-style="deep-ocean"], [data-theme="deep-ocean"]) :is(
 }
 
 /* 6. ĐỒNG BỘ NÚT HEADER & FOOTER ĐẢM BẢO 100% TÔNG MÀU ĐẠI DƯƠNG SÂU THẲM */
-html:is([data-card-style="deep-ocean"], [data-theme="deep-ocean"]) :is(#app-header, #app-footer) .nav-pill .nav-pill-title {
+html:is([data-card-style="deep-ocean"], [data-theme="deep-ocean"]) :is(
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  #weather-widget-card,
+  #footer-nav-capsule,
+  #el-p0-div-16
+) {
+  background: linear-gradient(155deg, rgba(14, 34, 68, 0.88) 0%, rgba(8, 22, 48, 0.84) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.36) !important;
+  color: #38BDF8 !important;
+  box-shadow: 0 10px 26px rgba(3, 9, 20, 0.52), inset 0 1px 0 rgba(125, 211, 252, 0.16) !important;
+  backdrop-filter: blur(20px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
+}
+
+html:is([data-card-style="deep-ocean"], [data-theme="deep-ocean"]) :is(#app-header, #app-footer, #header-pin-btn-wrapper) .nav-pill .nav-pill-title {
   color: #38BDF8 !important;
 }
 
@@ -531,7 +556,7 @@ html:is([data-card-style="deep-ocean"], [data-theme="deep-ocean"]) :is(#app-head
   box-shadow: 0 2px 6px rgba(3, 9, 20, 0.45) !important;
 }
 
-html:is([data-card-style="deep-ocean"], [data-theme="deep-ocean"]) :is(#app-header, #app-footer) .nav-pill:not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
+html:is([data-card-style="deep-ocean"], [data-theme="deep-ocean"]) :is(#app-header, #app-footer, #header-pin-btn-wrapper) .nav-pill:not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
   color: #38BDF8 !important;
   stroke: #38BDF8 !important;
 }
@@ -600,9 +625,14 @@ html:is([data-card-style="deep-ocean"], [data-theme="deep-ocean"]) button#home-h
 }
 
 /* 9. NÚT ĐIỀU HƯỚNG TRANG & NÚT TRANG CHỦ THEME ĐẠI DƯƠNG SÂU THẲM */
-html:is([data-card-style="deep-ocean"], [data-theme="deep-ocean"]) :is(#footer-prev-btn, #footer-next-btn, #footer-page-counter, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn) {
+html:is([data-card-style="deep-ocean"], [data-theme="deep-ocean"]) :is(#footer-prev-btn, #footer-next-btn, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn) {
   background: #091C36 !important;
   border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  color: #38BDF8 !important;
+}
+html:is([data-card-style="deep-ocean"], [data-theme="deep-ocean"]) #footer-page-counter {
+  background: transparent !important;
+  border: none !important;
   color: #38BDF8 !important;
 }
 html:is([data-card-style="deep-ocean"], [data-theme="deep-ocean"]) :is(#footer-prev-btn, #footer-next-btn, .nav-arrow-btn, .theme-prev-next-btn, #education-book-close-btn):hover {

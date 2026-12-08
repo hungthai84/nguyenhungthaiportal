@@ -31,6 +31,7 @@ import { VideoBanner } from '@/components/common/VideoBanner';
 import { getDefaultBannerVideoConfig } from '@/data/driveBannerDefaults';
 import { CompactBannerMenu } from '@/components/ui/CompactBannerMenu';
 import { SpringDropdownMenu, SpringTick } from '@/components/ui/SpringDropdown';
+import { isLikelyVideoUrl } from '@/utils/videoPlayback';
 
 export interface WallpaperViewProps {
   activeWallpaper: WallpaperPreset;
@@ -972,7 +973,7 @@ export const WallpaperView: React.FC<WallpaperViewProps> = ({
                 let detectedType: WallpaperType = 'image';
                 let autoName = newName.trim();
 
-                if (link.match(/\.(mp4|webm|ogg|mov)(\?.*)?$/i) || link.includes('youtube.com') || link.includes('youtu.be')) {
+                if (isLikelyVideoUrl(link)) {
                   detectedType = 'video';
                   if (!autoName) autoName = `Video Background #${allWallpapers.length + 1}`;
                 } else if (link.includes('codepen.io')) {

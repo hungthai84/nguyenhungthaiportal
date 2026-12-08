@@ -14,6 +14,7 @@ import {
   LETTER_14_LIGHT_HEXES,
 } from '@/config/ui/themeDefaults';
 import { resolveTheme } from '@/config/ui/themeResolver';
+import { RadialContactMenu } from '@/components/layout/RadialContactMenu';
 
 export interface HeaderProps {
   pages: PageMeta[];
@@ -40,7 +41,6 @@ interface HeaderButtonStyle {
   subColor: string;
   subVi: string;
   subEn: string;
-  avatarGif?: string;
 }
 
 const PAGE_FOOTER_STYLE_MAP: Record<number, HeaderButtonStyle> = {
@@ -239,7 +239,6 @@ const PAGE_FOOTER_STYLE_MAP: Record<number, HeaderButtonStyle> = {
     subColor: 'text-sky-600 dark:text-sky-300',
     subVi: 'Trợ lý 24/7',
     subEn: '24/7 AI',
-    avatarGif: 'https://lh3.googleusercontent.com/d/1gY_ln5UNMGbqeLu5Sh6AQF-7Ymu7tIxJ',
   },
   14: {
     accentColor: '#E11D48',
@@ -343,10 +342,12 @@ export const Header: React.FC<HeaderProps> = React.memo(({
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const pillBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const contactSlotRef = useRef<HTMLElement | null>(null);
 
   const [focusedNavIndex, setFocusedNavIndex] = useState<number | null>(null);
   const [hoveredNavIndex, setHoveredNavIndex] = useState<number | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isContactMenuOpen, setIsContactMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [isCompactMobile, setIsCompactMobile] = useState<boolean>(
     typeof window !== 'undefined' ? window.innerWidth < 768 : false
@@ -409,6 +410,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
   // Tự động đóng menu phụ khi chuyển trang
   useEffect(() => {
     setIsMobileMenuOpen(false);
+    setIsContactMenuOpen(false);
     setFocusedNavIndex(null);
     setHoveredNavIndex(null);
   }, [currentPage]);
@@ -517,7 +519,12 @@ export const Header: React.FC<HeaderProps> = React.memo(({
       } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         SoundEngine.playPageSpecificSound(pageId);
-        onSelectPage(pageId);
+        if (pageId === 12) {
+          setIsContactMenuOpen((prev) => !prev);
+        } else {
+          setIsContactMenuOpen(false);
+          onSelectPage(pageId);
+        }
       }
     };
 
@@ -558,13 +565,16 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.96 }}
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="fixed z-[999999] p-3 flex flex-col gap-2 overflow-y-auto horizontal-scroll-smooth pointer-events-auto select-none"
+                className="theme-popup border rounded-[var(--radius-popup,16px)] fixed z-[999999] p-3 flex flex-col gap-2 overflow-y-auto horizontal-scroll-smooth pointer-events-auto select-none"
                 style={{
                   top: `${mobilePopupCoords.top}px`,
                   left: `${mobilePopupCoords.left}px`,
                   width: `${mobilePopupCoords.width}px`,
                   maxWidth: 'calc(100vw - 16px)',
                   maxHeight: `${mobilePopupCoords.maxHeight}px`,
+                  background: 'var(--bg-popup, var(--bg-card, #ffffff))',
+                  borderColor: 'var(--border-popup, var(--border-card, var(--border-color)))',
+                  boxShadow: 'var(--shadow-popup, var(--shadow-card))',
                 }}
               >
                 <div
@@ -737,7 +747,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
       className={cn(
         'floating-glass-surface floating-surface--header relative mx-auto flex h-full min-w-0 w-[var(--home-main-card-w,var(--header-synced-w,calc(100vw_-_16px)))] max-w-[var(--home-main-card-w,var(--header-synced-w,calc(100vw_-_16px)))] sm:w-[var(--home-main-card-w,var(--header-synced-w,min(calc(100vw_-_32px),var(--main-card-target-w,1200px))))] sm:max-w-[var(--home-main-card-w,var(--header-synced-w,var(--main-card-target-w,1200px)))] md:w-[var(--home-main-card-w,var(--header-synced-w,min(calc(100vw_-_32px),var(--main-card-target-w,1200px))))] md:max-w-[var(--home-main-card-w,var(--header-synced-w,var(--main-card-target-w,1200px)))] shrink-0 items-center px-2.5 py-[5px] sm:px-6 lg:px-[45px]',
         isCompactMobile ? 'justify-start' : 'justify-center',
-        isMobileMenuOpen ? 'z-[99999]' : 'z-20'
+        isMobileMenuOpen || isContactMenuOpen ? 'z-[99999]' : 'z-20'
       )}
     >
       {/* Khu vực Menu chính: Mobile thu gọn thành thanh danh mục bên góc trái trên; Desktop giữ xếp chồng pill */}
@@ -828,7 +838,8 @@ export const Header: React.FC<HeaderProps> = React.memo(({
           >
             {headerPages.map((page: any, index: number) => {
               const navKey = NAV_KEY_BY_PAGE_ID[page.id] || 'home';
-              const isSelected = page.id === currentPage;
+              const isContactBtn = page.id === 12;
+              const isSelected = page.id === currentPage || (isContactBtn && isContactMenuOpen);
               const isHovered = hoveredNavIndex === index;
               const isAfterActive = selectedNavIndex !== null && index === selectedNavIndex + 1;
               const isAfterHovered = hoveredNavIndex !== null && index === hoveredNavIndex + 1;
@@ -845,6 +856,13 @@ export const Header: React.FC<HeaderProps> = React.memo(({
               return (
                 <li
                   key={page.id}
+                  ref={
+                    isContactBtn
+                      ? (el) => {
+                          contactSlotRef.current = el;
+                        }
+                      : undefined
+                  }
                   id={`nav-wrapper-${page.id}`}
                   data-nav-key={navKey}
                   style={{ '--stack-z': index + 10 } as React.CSSProperties}
@@ -873,13 +891,20 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                     data-selectable="true"
                     data-nav-key={navKey}
                     data-active={isSelected ? 'true' : 'false'}
-                    aria-current={isSelected ? 'page' : undefined}
+                    aria-current={page.id === currentPage ? 'page' : undefined}
+                    aria-haspopup={isContactBtn ? 'menu' : undefined}
+                    aria-expanded={isContactBtn ? isContactMenuOpen : undefined}
                     onFocus={() => setFocusedNavIndex(index)}
                     onKeyDown={handleNavKeyDown(index, page.id)}
                     onClick={(e) => {
                       if (e.detail > 0) e.currentTarget.blur();
                       SoundEngine.playPageSpecificSound(page.id);
-                      onSelectPage(page.id);
+                      if (isContactBtn) {
+                        setIsContactMenuOpen((prev) => !prev);
+                      } else {
+                        setIsContactMenuOpen(false);
+                        onSelectPage(page.id);
+                      }
                     }}
                     title={`${pageTitle}${pageSub ? ` · ${pageSub}` : ''}`}
                     style={
@@ -985,6 +1010,19 @@ export const Header: React.FC<HeaderProps> = React.memo(({
       {headerElement}
       {pinButtonElement}
       {mobileCategoryDrawer}
+      <RadialContactMenu
+        isOpen={isContactMenuOpen}
+        onClose={() => setIsContactMenuOpen(false)}
+        onSelectTab={(tabIdx) => {
+          setIsContactMenuOpen(false);
+          onSelectPage(tabIdx);
+        }}
+        onShowNotification={onShowNotification}
+        currentTab={currentPage}
+        position="top"
+        align="right"
+        anchorRef={contactSlotRef}
+      />
     </>
   );
 });

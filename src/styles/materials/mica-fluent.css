@@ -1,0 +1,36 @@
+/* ========================================================================= */
+/* MATERIAL: MICA FLUENT (KÍNH MỜ MICA FLUENT)                               */
+/* Layered frosted Mica translucency with smooth ambient diffusion.          */
+/* ========================================================================= */
+
+html[data-ums="active"][data-material-id="mica-fluent"] :is(
+  #app-header,
+  #app-footer,
+  [data-shell-surface="main"],
+  .page-main-card,
+  [data-main-card="true"]
+):not(#pdf-page-container) {
+  background-image:
+    var(--ums-ambient-light),
+    var(--ums-main-bg);
+}
+
+html[data-ums="active"][data-material-id="mica-fluent"] :is(
+  [data-section-card="true"],
+  .bento-card,
+  .glass-card
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not(#card-main-letter-content) {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, transparent 44%),
+    var(--ums-section-bg);
+}
+
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
+  [data-section-card="true"],
+  .bento-card,
+  .glass-card
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not(#card-main-letter-content) {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 44%),
+    var(--ums-section-bg);
+}

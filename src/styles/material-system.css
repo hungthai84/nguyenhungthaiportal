@@ -1,0 +1,330 @@
+@import "./materials/liquid-glass.css";
+@import "./materials/mica-fluent.css";
+@import "./materials/porcelain-ceramic.css";
+@import "./materials/cowhide-leather.css";
+@import "./materials/walnut-wood.css";
+@import "./materials/brushed-metal.css";
+@import "./materials/velvet-fabric.css";
+@import "./materials/marble-stone.css";
+@import "./materials/mirror-reflective.css";
+@import "./materials/soft-touch.css";
+
+/* ========================================================================= */
+/* UNIVERSAL MATERIAL SYSTEM (UMS) — UNIFIED SEMANTIC SURFACE ENGINE         */
+/* Principle: FIXED DESIGN SYSTEM + DYNAMIC MATERIAL ENGINE                  */
+/*                                                                           */
+/* Controls ONLY surface material properties via html[data-ums="active"]     */
+/* and html[data-material-id="..."][data-material-appearance="light|dark"].  */
+/* NEVER overrides brand colors, typography (Play), layout, card geometry,   */
+/* border radius, locked shell corners, or user wallpaper.                   */
+/* ========================================================================= */
+
+/* ------------------------------------------------------------------------- */
+/* 1. SMOOTH GPU-SAFE MATERIAL TRANSITION (250ms–360ms, NO LAYOUT SHIFT)     */
+/* ------------------------------------------------------------------------- */
+html[data-ums="active"][data-material-transitioning="true"] :is(
+  #app-header,
+  #app-footer,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [data-section-card="true"],
+  .bento-card,
+  .glass-card,
+  [data-subcard="true"],
+  .sub-card,
+  .nested-card,
+  .theme-modal-card,
+  .spring-dropdown-menu,
+  .theme-popup
+) {
+  transition:
+    background 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 320ms ease,
+    -webkit-backdrop-filter 320ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ums="active"][data-material-transitioning="true"] * {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+/* 2. SHELL SURFACE PARITY (Header === Main Card === Footer)                 */
+/*    Preserves shellCornerPolicy.ts (Header bottom-only, Footer top-only)   */
+/* ------------------------------------------------------------------------- */
+html[data-ums="active"][data-material-id] :is(
+  #app-header,
+  #app-footer,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  #el-p0-div-16,
+  #weather-widget-card,
+  .u420-unified-surface,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  #home-main-card,
+  [id^="home-main-card-"],
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #education-main-card,
+  #experience-main-card,
+  #contact-main-card,
+  [id$="-main-card"],
+  [id^="letter-card-"]
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background: var(--ums-main-bg, var(--shell-surface-bg));
+  border-color: var(--ums-main-border, var(--shell-surface-border));
+  box-shadow: var(--ums-main-shadow, var(--shell-surface-shadow));
+  backdrop-filter: var(--ums-main-backdrop, none);
+  -webkit-backdrop-filter: var(--ums-main-backdrop, none);
+}
+
+/* Header & Footer share exact Material surface identity & plane */
+html[data-ums="active"][data-material-id] :is(#app-header, [data-shell-surface="header"]) {
+  background: var(--ums-header-bg, var(--ums-main-bg));
+  border-color: var(--ums-header-border, var(--ums-main-border));
+  box-shadow: var(--ums-header-shadow, var(--ums-main-shadow));
+  backdrop-filter: var(--ums-header-backdrop, none);
+  -webkit-backdrop-filter: var(--ums-header-backdrop, none);
+}
+
+html[data-ums="active"][data-material-id] :is(#app-footer, [data-shell-surface="footer"]) {
+  background: var(--ums-header-bg, var(--ums-main-bg));
+  border-color: var(--ums-header-border, var(--ums-main-border));
+  box-shadow: var(--ums-header-shadow, var(--ums-main-shadow));
+  backdrop-filter: var(--ums-header-backdrop, none);
+  -webkit-backdrop-filter: var(--ums-header-backdrop, none);
+}
+
+/* ------------------------------------------------------------------------- */
+/* 3. LEVEL 2 — SECTION, BENTO, HERO, PROJECT, SERVICE, EXPERIENCE CARDS     */
+/* ------------------------------------------------------------------------- */
+html[data-ums="active"][data-material-id] :is(
+  [data-section-card="true"],
+  [data-element-type="card"],
+  [data-ui="card"],
+  .bento-card,
+  .glass-card,
+  .exp-bento-surface-card,
+  .education-card,
+  .education-course-card,
+  .project-card,
+  .service-card,
+  .domain-card,
+  .system-card-tile,
+  .project-detail-section-card,
+  .exp-detail-card,
+  .home-hero-card,
+  #contact-info-container,
+  #horoscope-card-management-style,
+  #horoscope-card-career-portrait,
+  #horoscope-card-five-elements,
+  #horoscope-card-leadership-philosophy,
+  #horoscope-card-work-synergy-check
+):not(#app-header):not(#app-footer):not([data-shell-surface="header"]):not([data-shell-surface="footer"]):not([data-shell-surface="main"]):not(.page-main-card):not([data-main-card="true"]):not([data-multicolor-bento="true"]):not(.pillar-gradient-card):not(.value-gradient-card):not(#card-main-letter-content):not(.home-screen-media-stage) {
+  background: var(--ums-section-bg, var(--surface-secondary-bg));
+  border-color: var(--ums-section-border, var(--surface-secondary-border));
+  box-shadow: var(--ums-section-shadow, var(--surface-secondary-shadow));
+  backdrop-filter: var(--ums-section-backdrop, none);
+  -webkit-backdrop-filter: var(--ums-section-backdrop, none);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-ums="active"][data-material-id] :is(
+    [data-section-card="true"],
+    .bento-card,
+    .glass-card,
+    .exp-bento-surface-card,
+    .education-card,
+    .education-course-card,
+    .project-card,
+    .service-card,
+    .domain-card,
+    .system-card-tile,
+    .home-hero-card
+  ):not(#app-header):not(#app-footer):not(.page-main-card):not([data-main-card="true"]):not(.static-container):not([data-multicolor-bento="true"]):not(#card-main-letter-content):hover {
+    border-color: var(--ums-hover-border, var(--ums-section-border));
+    box-shadow: var(--ums-section-shadow-hover, var(--shadow-card-hover));
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+/* 4. LEVEL 3 & LEVEL 4 — SUBCARDS & MINI CARDS                              */
+/* ------------------------------------------------------------------------- */
+html[data-ums="active"][data-material-id] :is(
+  [data-subcard="true"],
+  .sub-card,
+  .nested-card,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .education-subcard,
+  .project-detail-subcard,
+  .system-card-sub
+):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
+  background: var(--ums-subcard-bg, var(--surface-tertiary-bg));
+  border-color: var(--ums-subcard-border, var(--surface-tertiary-border));
+  box-shadow: var(--ums-subcard-shadow, var(--shadow-subcard));
+  backdrop-filter: var(--ums-subcard-backdrop, none);
+  -webkit-backdrop-filter: var(--ums-subcard-backdrop, none);
+}
+
+html[data-ums="active"][data-material-id] :is(
+  [data-mini-card="true"],
+  .mini-card,
+  .metric-mini-card
+) {
+  background: var(--ums-mini-bg, var(--surface-nested-bg));
+  border-color: var(--ums-mini-border, var(--surface-nested-border));
+  box-shadow: var(--ums-mini-shadow, var(--shadow-subcard));
+  backdrop-filter: var(--ums-mini-backdrop, none);
+  -webkit-backdrop-filter: var(--ums-mini-backdrop, none);
+}
+
+/* ------------------------------------------------------------------------- */
+/* 5. CONTROLS — NAVIGATION, TABS, NEUTRAL BUTTONS, INPUTS, SELECTS          */
+/*    Primary Brand CTA Buttons retain Fixed Design System brand colors      */
+/* ------------------------------------------------------------------------- */
+html[data-ums="active"][data-material-id] :is(
+  #footer-nav-capsule,
+  #el-p0-div-16,
+  #footer-prev-btn,
+  #footer-next-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #weather-widget-card,
+  .banner-control-pill,
+  .theme-prev-next-btn
+) {
+  background: var(--ums-navigation-bg, var(--bg-nav-pill));
+  border-color: var(--ums-navigation-border, var(--border-card));
+  box-shadow: var(--ums-navigation-shadow, var(--shadow-subcard));
+  backdrop-filter: var(--ums-navigation-backdrop, none);
+  -webkit-backdrop-filter: var(--ums-navigation-backdrop, none);
+}
+
+html[data-ums="active"][data-material-id] :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea
+) {
+  background: var(--ums-input-bg, var(--bg-input));
+  border-color: var(--ums-input-border, var(--border-input));
+  box-shadow: var(--ums-input-shadow, none);
+  backdrop-filter: var(--ums-input-backdrop, none);
+  -webkit-backdrop-filter: var(--ums-input-backdrop, none);
+}
+
+/* ------------------------------------------------------------------------- */
+/* 6. WINDOWS — MODALS, POPUPS, DROPDOWNS, TOOLTIPS, NOTIFICATIONS           */
+/* ------------------------------------------------------------------------- */
+html[data-ums="active"][data-material-id] :is(
+  .theme-modal-card,
+  [role="dialog"]
+) {
+  background: var(--ums-modal-bg, var(--bg-modal));
+  border-color: var(--ums-modal-border, var(--border-modal));
+  box-shadow: var(--ums-modal-shadow, var(--shadow-floating));
+  backdrop-filter: var(--ums-modal-backdrop, none);
+  -webkit-backdrop-filter: var(--ums-modal-backdrop, none);
+}
+
+html[data-ums="active"][data-material-id] :is(
+  .spring-dropdown-menu,
+  .theme-popup,
+  .banner-dropdown-menu,
+  [role="listbox"],
+  #mobile-nav-menu-popup,
+  #footer-theme-popup,
+  #footer-lang-popup
+) {
+  background: var(--ums-popup-bg, var(--bg-popup));
+  border-color: var(--ums-popup-border, var(--border-popup));
+  box-shadow: var(--ums-popup-shadow, var(--shadow-popup));
+  backdrop-filter: var(--ums-popup-backdrop, none);
+  -webkit-backdrop-filter: var(--ums-popup-backdrop, none);
+}
+
+html[data-ums="active"][data-material-id] [role="tooltip"] {
+  background: var(--ums-tooltip-bg, var(--bg-tooltip));
+  border-color: var(--ums-tooltip-border, var(--border-popup));
+  box-shadow: var(--ums-tooltip-shadow, var(--shadow-popup));
+}
+
+/* ------------------------------------------------------------------------- */
+/* 7. OPAQUE MATERIAL BLUR GUARD (ZERO GLASS LEAKAGE ON CRAFTED/MATTE)       */
+/* ------------------------------------------------------------------------- */
+html[data-ums="active"][data-material-blur-capable="false"] :is(
+  #app-header,
+  #app-footer,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  #mobile-nav-menu-popup,
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #weather-widget-card,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [data-section-card="true"],
+  .bento-card,
+  .glass-card,
+  [data-subcard="true"],
+  .sub-card,
+  .nested-card,
+  .theme-modal-card,
+  .spring-dropdown-menu,
+  .theme-popup,
+  .banner-dropdown-menu,
+  #footer-nav-capsule,
+  #el-p0-div-16,
+  #footer-prev-btn,
+  #footer-next-btn,
+  #header-pin-bars-btn,
+  .banner-control-pill
+):not(.hero-banner):not(.banner-card) {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 8. SUBTLE TEXTURE OVERLAY LAYER ON SHELL & SECTION SURFACES               */
+/*    Strictly excluded from media, photos, videos, logos, charts & banners  */
+/* ------------------------------------------------------------------------- */
+html[data-ums="active"][data-material-id] :is(
+  #app-header,
+  #app-footer,
+  [data-shell-surface="main"],
+  .page-main-card,
+  [data-main-card="true"]
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background-image:
+    var(--ums-ambient-light, none),
+    var(--ums-main-bg, none);
+}
+
+/* Media protection: never bleed surface texture onto visual media elements */
+html[data-ums="active"] :is(
+  img,
+  video,
+  canvas,
+  iframe,
+  .project-detail-banner-media,
+  .memory-card-media-frame,
+  [data-media-card="video"],
+  [data-media-card="image"]
+) {
+  mix-blend-mode: normal;
+}

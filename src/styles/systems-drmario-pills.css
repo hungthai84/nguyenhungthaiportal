@@ -1,48 +1,55 @@
 /* ========================================================================= */
-/* SYSTEMS PAGE: DR. MARIO PILL CARDS (V2) — TRUE CAPSULE GEOMETRY           */
-/* - Authentic 50/50 glossy capsule ("viên thuốc") with semicircular ends    */
-/* - Container-query fluid sizing (@container pill-stage) so all 12 pills    */
-/*   stay 100% aligned with ZERO orphan gaps at every viewport width         */
-/* - Exact 4-col (desktop) -> 2-col (tablet) -> 1-col horizontal (mobile)    */
-/* - Full Light / Dark / 25-theme harmony + Shadow Depth Card synergy        */
+/* SYSTEMS PAGE: PILL CARDS (V2) — REFERENCE SPLIT-CAPSULE GEOMETRY & GRID   */
+/* - True 1:1 square grid units (--pill-unit x --pill-unit) with dense flow  */
+/*   so horizontal pills span 2x1 and vertical pills span 1x2 seamlessly     */
+/* - Proportional capsule radius (unit / 2.1 ≈ 95.24px @ 200px unit)         */
+/* - 4 interlocking orientations (card-left, card-top, card-right,           */
+/*   card-bottom) with matched outer-end img radii and safe curved padding   */
+/* - Responsive: 4-col desktop -> 2-col tablet -> horizontal pills <= 500px  */
+/*   -> 38% / 62% split <= 400px                                             */
 /* ========================================================================= */
 
 #systems-page-container #systems-pill-cards-wrapper {
   container-type: inline-size;
   container-name: pill-stage;
-  --pill-spacing: 12px;
-  --pill-unit: clamp(95px, calc((100cqi - (3 * var(--pill-spacing))) / 4), 138px);
-  --pill-radius: 9999px;
+  --pill-spacing: 23px;
+  --pill-unit: clamp(188px, calc((100cqi - (3 * var(--pill-spacing))) / 4), 208px);
+  --pill-radius: calc(var(--pill-unit) * 0.47619);
+  --pill-pad: clamp(16px, calc(var(--pill-unit) * 0.115), 23px);
+  --pill-tip-pad: clamp(26px, calc(var(--pill-unit) * 0.184), 36.8px);
 
   width: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 4px 2px 10px;
+  gap: 16px;
+  padding: 6px 2px 14px;
   box-sizing: border-box;
 }
 
-/* Desktop Default (>= 880px inside Main Card): 4 Exact Fluid Square Columns */
+/* Desktop (>= 860px inside Main Card): 4 Equal Square Tracks Centered */
 .drmario-v2-container {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, var(--pill-unit));
   grid-auto-rows: var(--pill-unit);
   grid-auto-flow: row dense;
+  grid-gap: var(--pill-spacing);
   gap: var(--pill-spacing);
+  justify-content: center;
   align-items: stretch;
   justify-items: stretch;
   box-sizing: border-box;
 }
 
-/* Base True Capsule Pill Card */
+/* Base Split Capsule Pill Card */
 #systems-page-container #systems-pill-cards-grid .drmario-v2-card {
-  --pill-bg: linear-gradient(165deg, #ffffff 0%, #f4f7fb 100%);
-  --pill-text: #0f172a;
-  --pill-muted: #475569;
-  --pill-border: rgba(15, 23, 42, 0.12);
-  --pill-btn-bg: rgba(15, 23, 42, 0.06);
+  --pill-bg: linear-gradient(165deg, #ffffff 0%, #f5f7fb 100%);
+  --pill-text: #1e293b;
+  --pill-muted: #334455;
+  --pill-border: rgba(15, 23, 42, 0.1);
+  --pill-btn-bg: rgba(15, 23, 42, 0.055);
+  --pill-shadow: 0px 3px 9px 1px rgba(0, 10, 20, 0.2);
 
   position: relative;
   display: flex;
@@ -51,8 +58,7 @@
   width: 100%;
   min-width: 0;
   min-height: 0;
-  /* Lock true semicircular pill/capsule silhouette and zero outer padding against global card overrides */
-  border-radius: 999px !important;
+  border-radius: var(--pill-radius) !important;
   padding-left: 0px !important;
   padding-top: 0px !important;
   padding-right: 0px !important;
@@ -62,41 +68,30 @@
   column-gap: 0px !important;
   background: var(--pill-bg);
   color: var(--pill-text);
-  border: 1.5px solid var(--pill-border);
+  border: 1px solid var(--pill-border);
+  box-shadow: var(--pill-shadow);
   overflow: hidden;
   isolation: isolate;
   box-sizing: border-box;
   transform: translate3d(0, 0, 0);
   transition:
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 300ms ease,
-    border-color 240ms ease !important;
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease,
+    border-color 220ms ease !important;
 }
 
-/* Specular glare arc disabled across all themes */
-#systems-page-container #systems-pill-cards-grid .drmario-v2-card::before {
+/* Keep Pill Card Interior Clean Without Specular Overlay Artifacts */
+#systems-page-container #systems-pill-cards-grid .drmario-v2-card::before,
+#systems-page-container #systems-pill-cards-grid .drmario-v2-card::after {
   content: none !important;
   display: none !important;
   opacity: 0 !important;
 }
 
-/* Cylindrical Bottom/Side Inner Depth Rim for 3D Capsule Curvature */
-#systems-page-container #systems-pill-cards-grid .drmario-v2-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 5;
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.58),
-    inset 0 -8px 16px rgba(15, 23, 42, 0.14);
-}
-
 @media (hover: hover) and (pointer: fine) {
   #systems-page-container #systems-pill-cards-grid .drmario-v2-card:hover {
-    transform: translate3d(0, -4px, 0);
-    border-color: color-mix(in srgb, var(--pill-accent, #2563eb) 54%, var(--pill-border));
+    transform: translate3d(0, -3px, 0);
+    border-color: color-mix(in srgb, var(--pill-accent, #2563eb) 46%, var(--pill-border));
   }
 }
 
@@ -104,10 +99,10 @@
   border-color: var(--pill-accent, #2563eb);
   box-shadow:
     0 0 0 2.5px color-mix(in srgb, var(--pill-accent, #2563eb) 40%, transparent),
-    0 20px 40px rgba(0, 0, 0, 0.22) !important;
+    0 16px 34px rgba(0, 10, 20, 0.24) !important;
 }
 
-/* 4 Exact Dr. Mario Interlocking Orientations */
+/* 4 Interlocking Capsule Orientations */
 .drmario-v2-card.card-top {
   flex-direction: column;
   grid-column: auto / span 1;
@@ -161,71 +156,68 @@
   display: block;
 }
 
-/* Exact Semicircular Capsule Outer Radius on Media Half */
+/* Exact Outer Semicircular Radius & Flush Inner Seam on Media Half */
 .drmario-v2-card.card-top .card-image,
 .drmario-v2-card.card-top .card-image img,
 .drmario-v2-card.card-top .card-image video {
-  border-radius: 9999px 9999px 0 0 !important;
+  border-radius: var(--pill-radius) var(--pill-radius) 0 0 !important;
 }
 
 .drmario-v2-card.card-right .card-image,
 .drmario-v2-card.card-right .card-image img,
 .drmario-v2-card.card-right .card-image video {
-  border-radius: 0 9999px 9999px 0 !important;
+  border-radius: 0 var(--pill-radius) var(--pill-radius) 0 !important;
 }
 
 .drmario-v2-card.card-bottom .card-image,
 .drmario-v2-card.card-bottom .card-image img,
 .drmario-v2-card.card-bottom .card-image video {
-  border-radius: 0 0 9999px 9999px !important;
+  border-radius: 0 0 var(--pill-radius) var(--pill-radius) !important;
 }
 
 .drmario-v2-card.card-left .card-image,
 .drmario-v2-card.card-left .card-image img,
 .drmario-v2-card.card-left .card-image video {
-  border-radius: 9999px 0 0 9999px !important;
+  border-radius: var(--pill-radius) 0 0 var(--pill-radius) !important;
 }
 
-/* Tactile Capsule Center Locking Seam Between the Two Halves */
+/* Subtle 1px Center Seam Between Media and Text Half */
 .drmario-v2-card.card-top .card-image {
-  border-bottom: 4px solid var(--pill-accent, #2563eb);
-  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.45);
+  border-bottom: 1px solid var(--pill-border);
 }
 
 .drmario-v2-card.card-bottom .card-image {
-  border-top: 4px solid var(--pill-accent, #2563eb);
-  box-shadow: 0 -2px 0 rgba(255, 255, 255, 0.45);
+  border-top: 1px solid var(--pill-border);
 }
 
 .drmario-v2-card.card-left .card-image {
-  border-right: 4px solid var(--pill-accent, #2563eb);
-  box-shadow: 2px 0 0 rgba(255, 255, 255, 0.45);
+  border-right: 1px solid var(--pill-border);
 }
 
 .drmario-v2-card.card-right .card-image {
-  border-left: 4px solid var(--pill-accent, #2563eb);
-  box-shadow: -2px 0 0 rgba(255, 255, 255, 0.45);
+  border-left: 1px solid var(--pill-border);
 }
 
-/* 50% Content Half — Safe Curved-End Padding so Text Never Clips Semicircle */
+/* 50% Content Half (.card-text) with Directional Curved-Tip Clearance */
 .drmario-v2-card .card-text {
   align-self: center;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 3px;
+  gap: 6px;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
   box-sizing: border-box;
   position: relative;
   z-index: 3;
+  padding: var(--pill-pad);
 }
 
 .drmario-v2-card.card-top .card-text {
   height: 50%;
   width: 100%;
-  padding: 8px 12px clamp(14px, calc(var(--pill-unit) * 0.12), 22px) 12px;
+  padding: 14px var(--pill-pad) var(--pill-tip-pad) var(--pill-pad);
   text-align: center;
   align-items: center;
 }
@@ -233,7 +225,7 @@
 .drmario-v2-card.card-bottom .card-text {
   height: 50%;
   width: 100%;
-  padding: clamp(14px, calc(var(--pill-unit) * 0.12), 22px) 12px 8px 12px;
+  padding: var(--pill-tip-pad) var(--pill-pad) 14px var(--pill-pad);
   text-align: center;
   align-items: center;
 }
@@ -241,7 +233,7 @@
 .drmario-v2-card.card-right .card-text {
   height: 100%;
   width: 50%;
-  padding: 10px 10px 10px clamp(14px, calc(var(--pill-unit) * 0.12), 22px);
+  padding: 16px 16px 16px var(--pill-tip-pad);
   text-align: left;
   align-items: flex-start;
 }
@@ -249,28 +241,57 @@
 .drmario-v2-card.card-left .card-text {
   height: 100%;
   width: 50%;
-  padding: 10px clamp(14px, calc(var(--pill-unit) * 0.12), 22px) 10px 10px;
+  padding: 16px var(--pill-tip-pad) 16px 16px;
   text-align: left;
   align-items: flex-start;
 }
 
 .drmario-v2-card .card-text p {
   margin: 0;
-  line-height: 1.3;
-  font-size: 10px;
+  line-height: 1.35em;
   color: var(--pill-muted);
 }
 
-/* Compact Pill Action Buttons */
+.drmario-v2-meta-row,
+.drmario-v2-actions-row {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  justify-content: flex-start;
+}
+
+.drmario-v2-card:is(.card-top, .card-bottom) .drmario-v2-meta-row,
+.drmario-v2-card:is(.card-top, .card-bottom) .drmario-v2-actions-row {
+  justify-content: center;
+}
+
+.drmario-v2-play-btn {
+  bottom: 10px;
+  right: 10px;
+}
+
+.drmario-v2-card.card-bottom .drmario-v2-play-btn {
+  top: 10px;
+  bottom: auto;
+  right: 12px;
+}
+
+.drmario-v2-card.card-right .drmario-v2-play-btn {
+  bottom: 10px;
+  left: 10px;
+  right: auto;
+}
+
+/* Compact Action Buttons Inside Pill Card */
 .drmario-v2-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  height: 20px;
-  padding: 0 7px;
+  gap: 4px;
+  height: 26px;
+  padding: 0 10px;
   border-radius: 9999px;
-  font-size: 9.5px;
+  font-size: var(--fs-badge, 12px);
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
@@ -298,9 +319,9 @@
   border-color: transparent;
 }
 
-/* Selected Capsule Spec Sheet Panel */
+/* Selected Capsule Technical Spec Drawer */
 .drmario-v2-spec-panel {
-  border-radius: 26px;
+  border-radius: 24px;
   padding: 16px 20px;
   border: 1.5px solid color-mix(in srgb, var(--pill-accent, #2563eb) 42%, var(--border-subcard, rgba(148, 163, 184, 0.28)));
   background: var(--surface-secondary-bg, var(--bg-card));
@@ -310,28 +331,39 @@
 }
 
 /* ========================================================================= */
-/* CONTAINER-QUERY RESPONSIVE ALIGNMENT (ZERO ORPHAN GAPS ON ANY RESIZE)     */
+/* CONTAINER-QUERY RESPONSIVE BREAKPOINTS (PRESERVING SQUARE UNIT RATIO)     */
 /* ========================================================================= */
 
-/* Medium / Tablet Container (540px to 879px): Exact 2 Fluid Square Columns */
-@container pill-stage (min-width: 540px) and (max-width: 879px) {
+/* Tablet / Medium Container (501px to 859px): 2 Square Tracks Centered */
+@container pill-stage (min-width: 501px) and (max-width: 859px) {
+  #systems-page-container #systems-pill-cards-wrapper {
+    --pill-spacing: 20px;
+    --pill-unit: clamp(192px, calc((100cqi - var(--pill-spacing)) / 2), 236px);
+    --pill-radius: calc(var(--pill-unit) * 0.47619);
+    --pill-pad: clamp(16px, calc(var(--pill-unit) * 0.115), 23px);
+    --pill-tip-pad: clamp(26px, calc(var(--pill-unit) * 0.184), 36.8px);
+  }
+
   .drmario-v2-container {
-    --pill-spacing: 16px;
-    --pill-unit: clamp(200px, calc((100cqi - var(--pill-spacing)) / 2), 268px);
-    --pill-radius: 9999px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, var(--pill-unit));
     grid-auto-rows: var(--pill-unit);
     gap: var(--pill-spacing);
   }
 }
 
-/* Narrow / Mobile Container (< 540px): All Capsules Collapse Cleanly to Horizontal Pills */
-@container pill-stage (max-width: 539px) {
+/* Narrow / Mobile Container (<= 500px): Vertical Pills Convert to Horizontal Split Pills */
+@container pill-stage (max-width: 500px) {
+  #systems-page-container #systems-pill-cards-wrapper {
+    --pill-spacing: 16px;
+    --pill-unit: clamp(168px, 44cqi, 196px);
+    --pill-radius: calc(var(--pill-unit) * 0.47619);
+    --pill-pad: 16px;
+    --pill-tip-pad: 28px;
+  }
+
   .drmario-v2-container {
-    --pill-spacing: 14px;
-    --pill-radius: 9999px;
     grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: minmax(168px, auto);
+    grid-auto-rows: minmax(176px, auto);
     gap: var(--pill-spacing);
   }
 
@@ -354,24 +386,22 @@
   .drmario-v2-card.card-left .card-image,
   .drmario-v2-card.card-right .card-image {
     height: auto;
-    min-height: 168px;
-    width: 44%;
+    min-height: 176px;
+    width: 50%;
     border-top: none;
     border-bottom: none;
   }
 
   .drmario-v2-card.card-top .card-image,
   .drmario-v2-card.card-left .card-image {
-    border-right: 4px solid var(--pill-accent, #2563eb);
+    border-right: 1px solid var(--pill-border);
     border-left: none;
-    box-shadow: 2px 0 0 rgba(255, 255, 255, 0.45);
   }
 
   .drmario-v2-card.card-bottom .card-image,
   .drmario-v2-card.card-right .card-image {
-    border-left: 4px solid var(--pill-accent, #2563eb);
+    border-left: 1px solid var(--pill-border);
     border-right: none;
-    box-shadow: -2px 0 0 rgba(255, 255, 255, 0.45);
   }
 
   .drmario-v2-card.card-top .card-image,
@@ -380,7 +410,7 @@
   .drmario-v2-card.card-left .card-image,
   .drmario-v2-card.card-left .card-image img,
   .drmario-v2-card.card-left .card-image video {
-    border-radius: 9999px 0 0 9999px !important;
+    border-radius: var(--pill-radius) 0 0 var(--pill-radius) !important;
   }
 
   .drmario-v2-card.card-bottom .card-image,
@@ -389,14 +419,14 @@
   .drmario-v2-card.card-right .card-image,
   .drmario-v2-card.card-right .card-image img,
   .drmario-v2-card.card-right .card-image video {
-    border-radius: 0 9999px 9999px 0 !important;
+    border-radius: 0 var(--pill-radius) var(--pill-radius) 0 !important;
   }
 
   .drmario-v2-card.card-top .card-text,
   .drmario-v2-card.card-left .card-text {
     height: auto;
-    width: 56%;
-    padding: 14px 24px 14px 14px;
+    width: 50%;
+    padding: 14px var(--pill-tip-pad) 14px 14px;
     text-align: left;
     align-items: flex-start;
   }
@@ -404,33 +434,36 @@
   .drmario-v2-card.card-bottom .card-text,
   .drmario-v2-card.card-right .card-text {
     height: auto;
-    width: 56%;
-    padding: 14px 14px 14px 24px;
+    width: 50%;
+    padding: 14px 14px 14px var(--pill-tip-pad);
     text-align: left;
     align-items: flex-start;
   }
 
-  /* Horizontal specular highlight arc for collapsed mobile capsules */
-  #systems-page-container #systems-pill-cards-grid .drmario-v2-card:is(.card-top, .card-bottom)::before {
-    top: 6px;
-    bottom: auto;
-    left: 16%;
-    right: 16%;
-    width: auto;
-    height: 18px;
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.5) 0%,
-      rgba(255, 255, 255, 0.14) 55%,
-      rgba(255, 255, 255, 0) 100%
-    );
+  .drmario-v2-card:is(.card-top, .card-bottom) .drmario-v2-meta-row,
+  .drmario-v2-card:is(.card-top, .card-bottom) .drmario-v2-actions-row {
+    justify-content: flex-start;
+  }
+
+  .drmario-v2-card.card-top .drmario-v2-play-btn {
+    top: auto;
+    bottom: 10px;
+    right: 10px;
+    left: auto;
+  }
+
+  .drmario-v2-card.card-bottom .drmario-v2-play-btn {
+    top: auto;
+    bottom: 10px;
+    left: 10px;
+    right: auto;
   }
 }
 
-/* Compact Phone (< 400px inside Main Card): 38% media / 62% text capsule */
-@container pill-stage (max-width: 399px) {
-  .drmario-v2-container {
-    --pill-radius: 9999px;
+/* Compact Phone (<= 400px inside Main Card): 38% media / 62% text capsule */
+@container pill-stage (max-width: 400px) {
+  #systems-page-container #systems-pill-cards-wrapper {
+    --pill-tip-pad: 22px;
   }
 
   .drmario-v2-card .card-image {
@@ -443,7 +476,7 @@
 }
 
 /* ========================================================================= */
-/* DARK MODE & 25-THEME MATERIAL HARMONY                                     */
+/* DARK MODE & THEME / MATERIAL SURFACE HARMONY                              */
 /* ========================================================================= */
 
 html.dark #systems-page-container #systems-pill-cards-grid .drmario-v2-card,
@@ -458,25 +491,20 @@ html:is(
   --pill-bg: linear-gradient(165deg, rgba(24, 34, 54, 0.94) 0%, rgba(15, 23, 42, 0.97) 100%);
   --pill-text: #f8fafc;
   --pill-muted: #cbd5e1;
-  --pill-border: rgba(255, 255, 255, 0.18);
+  --pill-border: rgba(255, 255, 255, 0.16);
   --pill-btn-bg: rgba(255, 255, 255, 0.09);
 }
 
-html.dark #systems-page-container #systems-pill-cards-grid .drmario-v2-card::before,
-html[data-theme-mode="dark"] #systems-page-container #systems-pill-cards-grid .drmario-v2-card::before {
-  opacity: 0.48;
-}
-
 html[data-card-style="liquid-glass"] #systems-page-container #systems-pill-cards-grid .drmario-v2-card {
-  --pill-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.72) 0%, rgba(240, 246, 255, 0.62) 100%);
-  --pill-border: rgba(255, 255, 255, 0.76);
+  --pill-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.78) 0%, rgba(240, 246, 255, 0.66) 100%);
+  --pill-border: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
 }
 
 html[data-card-style="dark-liquid-glass"] #systems-page-container #systems-pill-cards-grid .drmario-v2-card {
-  --pill-bg: linear-gradient(165deg, rgba(22, 30, 52, 0.72) 0%, rgba(12, 18, 34, 0.78) 100%);
-  --pill-border: rgba(255, 255, 255, 0.24);
+  --pill-bg: linear-gradient(165deg, rgba(22, 30, 52, 0.76) 0%, rgba(12, 18, 34, 0.82) 100%);
+  --pill-border: rgba(255, 255, 255, 0.22);
   backdrop-filter: blur(20px) saturate(165%);
   -webkit-backdrop-filter: blur(20px) saturate(165%);
 }

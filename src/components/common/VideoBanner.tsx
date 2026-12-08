@@ -4,7 +4,10 @@ import {
   enforceBgVideoAttributes,
   ensureBgVideoPlaying,
   normalizePlayableMp4Src,
+  observeVideoVisibility,
+  resetVideoElement,
   restartBgVideoLoop,
+  startVideoStallWatchdog,
   tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
 
@@ -59,9 +62,12 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
         ? normalizePlayableMp4Src(trimmedInput)
         : '';
 
+    const containerRef = useRef<HTMLDivElement | null>(null);
     const videoElRef = useRef<HTMLVideoElement | null>(null);
+    const isVisibleRef = useRef<boolean>(true);
     const [resolvedVideoSrc, setResolvedVideoSrc] = useState<string>(activeVideoSrc);
     const [isReady, setIsReady] = useState<boolean>(false);
+    const [hasStreamError, setHasStreamError] = useState<boolean>(false);
 
     const enforceVideoAttributes = useCallback(
       (el: HTMLVideoElement | null) => {
@@ -72,7 +78,7 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
 
     const tryAutoPlay = useCallback(
       (el: HTMLVideoElement | null) => {
-        if (!el || !autoplay) return;
+        if (!el || !autoplay || !isVisibleRef.current) return;
         ensureBgVideoPlaying(el, { muted, autoplay, loop, allowMutedFallback: true });
       },
       [autoplay, loop, muted]
@@ -93,12 +99,64 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
 
     useEffect(() => {
       setIsReady(false);
+      setHasStreamError(false);
       setResolvedVideoSrc(activeVideoSrc);
     }, [videoId, activeVideoSrc]);
 
-    // Pause when tab hides, resume playback on tab return, focus, or user gesture
+    // Pause when scrolled offscreen to avoid GPU/decoder contention across multi-section views
     useEffect(() => {
-      if (isAnimatedOrStaticImage || !autoplay || !activeVideoSrc) return;
+      if (isAnimatedOrStaticImage || !autoplay || !activeVideoSrc || hasStreamError) return;
+      return observeVideoVisibility(containerRef.current, (visible) => {
+        isVisibleRef.current = visible;
+        const video = videoElRef.current;
+        if (!video) return;
+        if (!visible || (typeof document !== 'undefined' && document.hidden)) {
+          if (!video.paused) {
+            try {
+              video.pause();
+            } catch {
+              // Ignore pause error
+            }
+          }
+          return;
+        }
+        if (video.paused) {
+          tryAutoPlay(video);
+        }
+      });
+    }, [activeVideoSrc, autoplay, hasStreamError, isAnimatedOrStaticImage, tryAutoPlay]);
+
+    // Stall watchdog: fallback to same-origin /api/media/mp4 proxy if first frame doesn't decode quickly
+    useEffect(() => {
+      if (isAnimatedOrStaticImage || isReady || hasStreamError || !resolvedVideoSrc) return;
+      return startVideoStallWatchdog(videoElRef.current, () => {
+        const video = videoElRef.current;
+        if (!video) return;
+        const recovered = tryRecoverMp4VideoError(video, activeVideoSrc, {
+          muted,
+          autoplay,
+          loop,
+          allowMutedFallback: true,
+          onFallbackSrc: (nextSrc) => setResolvedVideoSrc(nextSrc),
+        });
+        if (!recovered) {
+          setHasStreamError(true);
+        }
+      });
+    }, [
+      activeVideoSrc,
+      autoplay,
+      hasStreamError,
+      isAnimatedOrStaticImage,
+      isReady,
+      loop,
+      muted,
+      resolvedVideoSrc,
+    ]);
+
+    // Pause when tab hides, resume playback on tab return, focus, or first user gesture
+    useEffect(() => {
+      if (isAnimatedOrStaticImage || !autoplay || !activeVideoSrc || hasStreamError) return;
 
       const handleVisibilityOrResume = () => {
         const video = videoElRef.current;
@@ -108,7 +166,7 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
           }
           return;
         }
-        if (video && video.paused) {
+        if (video && video.paused && isVisibleRef.current) {
           tryAutoPlay(video);
         }
       };
@@ -117,8 +175,8 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
       document.addEventListener('visibilitychange', handleVisibilityOrResume);
       window.addEventListener('focus', handleVisibilityOrResume);
       window.addEventListener('pageshow', handleVisibilityOrResume);
-      window.addEventListener('pointerdown', handleVisibilityOrResume, { passive: true });
-      window.addEventListener('touchstart', handleVisibilityOrResume, { passive: true });
+      window.addEventListener('pointerdown', handleVisibilityOrResume, { passive: true, once: true });
+      window.addEventListener('touchstart', handleVisibilityOrResume, { passive: true, once: true });
 
       return () => {
         document.removeEventListener('visibilitychange', handleVisibilityOrResume);
@@ -127,29 +185,25 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
         window.removeEventListener('pointerdown', handleVisibilityOrResume);
         window.removeEventListener('touchstart', handleVisibilityOrResume);
       };
-    }, [activeVideoSrc, autoplay, isAnimatedOrStaticImage, tryAutoPlay, videoId]);
+    }, [activeVideoSrc, autoplay, hasStreamError, isAnimatedOrStaticImage, tryAutoPlay, videoId]);
 
     useEffect(() => {
       return () => {
-        const video = videoElRef.current;
-        if (video) {
-          try {
-            if (!video.paused) video.pause();
-            video.removeAttribute('src');
-            video.load();
-          } catch {}
-        }
+        resetVideoElement(videoElRef.current);
       };
     }, []);
 
     const handleStreamError = (e: React.SyntheticEvent<HTMLVideoElement>) => {
-      tryRecoverMp4VideoError(e.currentTarget, activeVideoSrc, {
+      const recovered = tryRecoverMp4VideoError(e.currentTarget, activeVideoSrc, {
         muted,
         autoplay,
         loop,
         allowMutedFallback: true,
         onFallbackSrc: (nextSrc) => setResolvedVideoSrc(nextSrc),
       });
+      if (!recovered) {
+        setHasStreamError(true);
+      }
     };
 
     if (!trimmedInput || isGifImage || (!isAnimatedOrStaticImage && !resolvedVideoSrc)) {
@@ -158,6 +212,7 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
 
     return (
       <div
+        ref={containerRef}
         data-video-banner-id={videoId}
         data-video-stage={isAnimatedOrStaticImage ? 'image' : 'custom'}
         data-video-autoplay={autoplay ? 'true' : 'false'}
@@ -165,12 +220,12 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
         data-video-muted={muted ? 'true' : 'false'}
         style={{
           aspectRatio: aspectRatio || undefined,
-          background: 'transparent',
+          background: hasStreamError ? 'var(--ums-section-bg, var(--bg-card, transparent))' : 'transparent',
           width: '100%',
           height: '100%',
         }}
         className={cn(
-          'video-banner',
+          'video-banner rounded-[inherit]',
           backgroundMode ? 'video-banner--background pointer-events-none select-none' : '',
           className
         )}
@@ -205,7 +260,7 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
           />
         )}
 
-        {!isAnimatedOrStaticImage && resolvedVideoSrc && (
+        {!isAnimatedOrStaticImage && resolvedVideoSrc && !hasStreamError && (
           <video
             ref={attachVideoRef}
             key={`banner-video-${videoId}`}
@@ -225,22 +280,30 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
             }}
             onLoadedData={(e) => {
               setIsReady(true);
+              setHasStreamError(false);
               tryAutoPlay(e.currentTarget);
             }}
             onCanPlay={(e) => {
               setIsReady(true);
+              setHasStreamError(false);
               tryAutoPlay(e.currentTarget);
             }}
             onPlaying={(e) => {
               setIsReady(true);
+              setHasStreamError(false);
               enforceVideoAttributes(e.currentTarget);
+            }}
+            onStalled={(e) => {
+              if (e.currentTarget.readyState < 2) {
+                handleStreamError(e);
+              }
             }}
             onEnded={(e) => {
               if (!loop) return;
               restartBgVideoLoop(e.currentTarget, { muted, autoplay, loop });
             }}
             onPause={(e) => {
-              if (!autoplay) return;
+              if (!autoplay || !isVisibleRef.current) return;
               if (typeof document !== 'undefined' && document.hidden) return;
               const v = e.currentTarget;
               if (v.seeking || v.ended) return;

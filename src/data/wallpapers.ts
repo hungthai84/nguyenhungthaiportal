@@ -694,7 +694,7 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     previewStyle: {
       background:
         'radial-gradient(circle at 18% 18%, rgba(96, 165, 250, 0.22) 0%, transparent 52%), linear-gradient(145deg, #071022 0%, #0F1D38 52%, #050B18 100%)',
-      backgroundImage: `linear-gradient(145deg, rgba(7, 16, 34, 0.24) 0%, rgba(15, 29, 56, 0.18) 100%), url('${porcelainCeramicDarkWallpaper}')`,
+      backgroundImage: `url('${porcelainCeramicDarkWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },

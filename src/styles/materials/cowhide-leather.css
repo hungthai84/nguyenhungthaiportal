@@ -23,7 +23,7 @@ html[data-ums="active"][data-material-id="cowhide-leather"] :is(
   .bento-card,
   .glass-card,
   .theme-modal-card
-):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not(#card-main-letter-content):not([data-media-card="video"]):not(#home-video-card):not(#intro-video-card):not(#bento-letter-video) {
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not(#card-main-letter-content) {
   outline: 1px dashed var(--ums-edge-detail-color);
   outline-offset: -5px;
   background-image:

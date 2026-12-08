@@ -1,0 +1,1204 @@
+# PROJECT: UNIVERSAL MATERIAL THEME SYSTEM 2.0
+## AUDIT – REFACTOR – STANDARDIZE – MATERIAL COLOR – GLOBAL SURFACE – GENERATE MATCHING WALLPAPERS
+
+### I. VAI TRÒ
+
+Bạn là Senior Frontend Architect, Design System Architect, React/TypeScript Engineer và chuyên gia thiết kế vật liệu giao diện cao cấp.
+
+Hãy làm việc trực tiếp trên toàn bộ source code website Nguyễn Hùng Thái hiện tại.
+
+Mục tiêu là nâng cấp hệ thống giao diện hiện tại thành:
+
+**MATERIAL-DRIVEN DESIGN SYSTEM**
+
+Trong đó:
+- Tên giao diện quyết định chất liệu.
+- Chất liệu quyết định bảng màu đặc trưng.
+- Chất liệu quyết định texture, ánh sáng và hiệu ứng bề mặt.
+- Chất liệu quyết định hình nền tương ứng.
+- Tất cả thành phần website phải đồng bộ theo một Material Preset.
+- Hệ thống phải dễ dàng bổ sung chất liệu mới trong tương lai.
+
+Không tạo lại website. Không thay đổi cấu trúc nội dung. Không thay đổi dữ liệu hiện có.
+
+Chỉ nâng cấp hệ thống Theme, Material, Color Palette, Wallpaper và cách áp dụng chúng.
+
+---
+
+# II. GIAI ĐOẠN 1 – AUDIT TOÀN BỘ DANH SÁCH GIAO DIỆN
+
+Trước khi sửa code, phải đọc trực tiếp:
+
+1. `src/config/ui/themeRegistry.ts`
+2. `src/config/ui/theme.types.ts`
+3. `src/config/ui/themeEffects.ts`
+4. `src/config/ui/themeTokens.ts`
+5. `src/config/ui/themeDefaults.ts`
+6. `src/config/ui/themeMediaAssets.ts`
+7. `src/config/ui/themeResolver.ts`
+8. `src/config/ui/themeRuntime.ts`
+9. `src/config/ui/themePersistence.ts`
+10. `src/config/ui/themeMigration.ts`
+11. `src/config/ui/themeValidation.ts`
+12. `src/config/ui/themeBootScript.ts`
+13. `src/context/ThemeContext.tsx`
+14. `src/data/wallpapers.ts`
+15. `src/components/views/WallpaperView.tsx`
+16. Toàn bộ `src/styles/themes/*.css`
+17. Toàn bộ component Card, Button, Header, Footer, Modal, Input, Tab và các trang.
+
+### 1.1. Rà soát tên giao diện
+
+Lấy dữ liệu trực tiếp từ `THEME_FAMILY_DEFINITIONS` trong `themeRegistry.ts`.
+
+Danh sách 12 Theme Family hiện có cần được rà soát:
+
+| Theme ID | Tên giao diện | Chất liệu cần nhận diện |
+|---|---|---|
+| liquid-glass | Kính Lỏng Mềm Mại | Kính quang học |
+| cowhide-leather | Da Bò Thủ Công | Da bò tự nhiên |
+| walnut-wood | Vân Gỗ Óc Chó | Gỗ tự nhiên |
+| deep-ocean | Đại Dương Sâu Thẳm | Kính nước và đại dương |
+| neumorphism-soft-ui | Neumorphism Soft UI | Bề mặt Soft Touch |
+| flat-soft-ui | Giao diện giấy phẳng | Giấy mờ |
+| soft-elevated-ui | Giao Diện Nổi Mềm | Kính mờ phân lớp |
+| mica-fluent | Kính Mờ Phân Lớp | Mica |
+| porcelain-ceramic | Gốm Sứ Thanh Hoa | Gốm sứ men lam |
+| brushed-metal | Kim Loại Phay Xước | Kim loại CNC |
+| velvet-fabric | Vải Nhung Hoàng Gia | Nhung |
+| marble-stone | Đá Cẩm Thạch | Đá Marble |
+
+Đây là danh sách đối chiếu ban đầu, không phải danh sách cố định vĩnh viễn.
+
+Phải kiểm tra mô tả, Theme ID, Effect ID, Light Mode, Dark Mode, CSS, ảnh và bảng màu thực tế trước khi quyết định mapping cuối cùng.
+
+### 1.2. Phân loại và chuẩn hóa tên
+
+Mỗi giao diện phải có đầy đủ:
+
+- `themeFamilyId`
+- `themePresetId`
+- `materialId`
+- `materialCategory`
+- `materialNameVi`
+- `materialNameEn`
+- `lightPresetId`
+- `darkPresetId`
+- `colorPaletteId`
+- `textureAssetId`
+- `wallpaperAssetId`
+- `surfaceProfileId`
+
+Không tự ý đổi các ID cũ đang được sử dụng trong Persistence hoặc Migration.
+
+Nếu cần đổi tên hiển thị, phải giữ ID tương thích ngược.
+
+### 1.3. Báo cáo audit
+
+Tạo bảng đối chiếu:
+
+| Theme | Material thực tế | Màu hiện tại | Texture hiện tại | Wallpaper hiện tại | Cần sửa |
+|---|---|---|---|---|---|
+
+Phát hiện:
+- Giao diện mang tên một chất liệu nhưng CSS lại sử dụng chất liệu khác.
+- Bảng màu không đúng với đặc điểm vật liệu.
+- Light và Dark không đồng nhất.
+- Thiếu texture.
+- Thiếu Wallpaper.
+- CSS bị ghi đè.
+- Các thành phần chưa áp dụng Material.
+- Các component còn dùng màu hard-code.
+
+Sau khi audit, tiếp tục triển khai, không dừng ở báo cáo.
+
+---
+
+# III. GIAI ĐOẠN 2 – THIẾT KẾ HỆ THỐNG MÀU CHUẨN
+
+Đây là phần bắt buộc phải chuẩn hóa toàn bộ.
+
+Không được để mỗi giao diện tự thay đổi tất cả màu sắc một cách tùy tiện.
+
+Phải chia bảng màu thành hai hệ thống độc lập.
+
+## 3.1. BRAND COLOR SYSTEM – BẢNG MÀU THƯƠNG HIỆU CHUNG
+
+Nhóm màu này được dùng chung cho tất cả 12 giao diện và mọi giao diện bổ sung trong tương lai.
+
+Giữ nguyên màu nhận diện thương hiệu hiện tại của website, đặc biệt các màu xanh thương hiệu đang sử dụng.
+
+Các nhóm màu chuẩn:
+
+| Color Token | Giá trị định hướng | Công dụng |
+|---|---|---|
+| Brand Primary | #1951FC | Nhận diện chính |
+| Brand Secondary | #38BDF8 | Màu phụ |
+| Brand Accent | #22C55E | Điểm nhấn |
+| Brand Info | #0EA5E9 | Thông tin |
+| Brand Success | #16A34A | Thành công |
+| Brand Warning | #F59E0B | Cảnh báo |
+| Brand Danger | #EF4444 | Lỗi |
+| Brand Neutral | Theo Neutral Scale | Trung tính |
+
+Lưu ý:
+
+Đây là bộ màu chuẩn định hướng. Trước khi áp dụng, hãy đối chiếu các giá trị đang được sử dụng trong source code và bảo toàn các giá trị thương hiệu đã được xác lập.
+
+Không ghi đè tùy tiện các biến màu đang được sử dụng trong biểu đồ, nút, icon, liên kết và trạng thái tương tác.
+
+### Quy tắc sử dụng
+
+Các màu sau luôn dùng chung:
+
+- Màu Primary Action.
+- Màu Secondary Action.
+- Màu Focus.
+- Màu Active.
+- Màu Success.
+- Màu Warning.
+- Màu Danger.
+- Màu Info.
+- Màu trạng thái hệ thống.
+- Màu nhận diện thương hiệu.
+
+Khi chuyển vật liệu, các màu này không được thay đổi.
+
+## 3.2. MATERIAL COLOR SYSTEM – BẢNG MÀU RIÊNG CHO CHẤT LIỆU
+
+Mỗi chất liệu có một bảng màu riêng, phản ánh đặc tính vật lý của chất liệu.
+
+Bảng màu riêng được sử dụng cho:
+
+- Background Surface.
+- Card Surface.
+- Surface Tint.
+- Surface Highlight.
+- Border.
+- Material Shadow.
+- Reflection.
+- Texture Overlay.
+- Decorative Accent.
+- Background Atmosphere.
+
+Không dùng Material Color để thay thế Brand Primary.
+
+Ví dụ:
+
+Gốm sứ Thanh Hoa có thể sử dụng:
+- Trắng men sứ.
+- Xanh Cobalt.
+- Xanh Indigo.
+- Xanh Azure.
+- Vàng men kim.
+
+Nhưng nút hành động chính vẫn giữ màu Primary thương hiệu theo quy tắc chung.
+
+---
+
+# IV. GIAI ĐOẠN 3 – CHUẨN HÓA BẢNG MÀU CHO 12 GIAO DIỆN
+
+Hãy thiết lập bộ màu tiêu chuẩn cho từng giao diện dưới đây.
+
+Các HEX là giá trị định hướng cần được kiểm tra độ tương phản, hiệu chỉnh và đưa vào Material Registry chính thức.
+
+Mỗi Material phải có hai bộ màu độc lập Light và Dark.
+
+## 4.1. Liquid Glass – Kính lỏng
+
+Light:
+- Background: #F4F8FF
+- Surface: #FFFFFF
+- Surface Secondary: #EAF2FF
+- Border: #FFFFFF
+- Highlight: #FFFFFF
+- Tint: #DCEBFF
+
+Dark:
+- Background: #081426
+- Surface: #12243D
+- Surface Secondary: #193653
+- Border: #365A7C
+- Highlight: #8CCFFF
+- Tint: #183B5B
+
+Đặc trưng: trong suốt, khúc xạ, phản quang, nhiều lớp.
+
+## 4.2. Cowhide Leather – Da bò thủ công
+
+Light:
+- Background: #E9DDCC
+- Surface: #F2E6D4
+- Surface Secondary: #DDC8AD
+- Border: #B99A76
+- Highlight: #FFF4DF
+- Accent Material: #8B5A2B
+
+Dark:
+- Background: #211914
+- Surface: #34251D
+- Surface Secondary: #493326
+- Border: #725139
+- Highlight: #B88A5C
+- Accent Material: #C58A51
+
+Đặc trưng: da tự nhiên, vân sần, đường chỉ khâu.
+
+## 4.3. Walnut Wood – Gỗ óc chó
+
+Light:
+- Background: #F4EBDD
+- Surface: #E7D2B4
+- Surface Secondary: #D7B88E
+- Border: #B38A5D
+- Highlight: #FFF6E8
+- Accent Material: #8B6038
+
+Dark:
+- Background: #17110D
+- Surface: #2B1D15
+- Surface Secondary: #3A281C
+- Border: #705039
+- Highlight: #A77B50
+- Accent Material: #C28C51
+
+Đặc trưng: vân gỗ tự nhiên, khảm đồng, satin.
+
+## 4.4. Deep Ocean – Đại dương
+
+Light:
+- Background: #E9F7FF
+- Surface: #DDF3FF
+- Surface Secondary: #C3E8FA
+- Border: #8DCDEB
+- Highlight: #FFFFFF
+- Accent Material: #087EA4
+
+Dark:
+- Background: #041626
+- Surface: #09263E
+- Surface Secondary: #103B57
+- Border: #176487
+- Highlight: #42C9F5
+- Accent Material: #38BDF8
+
+Đặc trưng: chiều sâu nước, ánh sáng xuyên nước, xanh biển.
+
+## 4.5. Neumorphism Soft UI
+
+Light:
+- Background: #E0E5EC
+- Surface: #E0E5EC
+- Surface Secondary: #D6DCE5
+- Border: Transparent
+- Highlight: #FFFFFF
+- Accent Material: #64748B
+
+Dark:
+- Background: #202633
+- Surface: #252D3B
+- Surface Secondary: #1C2431
+- Border: Transparent
+- Highlight: #455166
+- Accent Material: #94A3B8
+
+Đặc trưng: matte, không viền, bóng đổ kép nổi/chìm.
+
+## 4.6. Flat Soft UI – Giấy phẳng
+
+Light:
+- Background: #F7F6F2
+- Surface: #FFFFFF
+- Surface Secondary: #F0EEE8
+- Border: #DDD9D0
+- Highlight: #FFFFFF
+- Accent Material: #77736A
+
+Dark:
+- Background: #181A1E
+- Surface: #24272D
+- Surface Secondary: #2E3239
+- Border: #414750
+- Highlight: #555D69
+- Accent Material: #B9C0CA
+
+Đặc trưng: giấy mịn, phẳng, tương phản rõ, ít hiệu ứng.
+
+## 4.7. Soft Elevated UI – Bề mặt nổi mềm
+
+Light:
+- Background: #EFF3F9
+- Surface: #FFFFFF
+- Surface Secondary: #E8EFF8
+- Border: #D8E2F0
+- Highlight: #FFFFFF
+- Accent Material: #6D8EEB
+
+Dark:
+- Background: #111827
+- Surface: #1D293B
+- Surface Secondary: #26364B
+- Border: #3B4B62
+- Highlight: #60758E
+- Accent Material: #8AA9FF
+
+Đặc trưng: Surface nhiều cấp, nổi nhẹ, bóng mềm.
+
+## 4.8. Mica Fluent – Kính Mica
+
+Light:
+- Background: #E9F0FA
+- Surface: rgba(255,255,255,0.72)
+- Surface Secondary: rgba(230,239,251,0.78)
+- Border: rgba(255,255,255,0.68)
+- Highlight: rgba(255,255,255,0.9)
+- Accent Material: #6C9BE8
+
+Dark:
+- Background: #101827
+- Surface: rgba(25,38,58,0.78)
+- Surface Secondary: rgba(35,51,75,0.82)
+- Border: rgba(155,190,230,0.18)
+- Highlight: rgba(190,220,255,0.2)
+- Accent Material: #79B9F5
+
+Đặc trưng: Acrylic/Mica, blur, translucent, layered.
+
+## 4.9. Porcelain Ceramic – Gốm sứ Thanh Hoa
+
+Light:
+- Background: #F4F8FF
+- Surface: #FFFFFF
+- Surface Secondary: #EAF1FB
+- Border: #C9D9F0
+- Highlight: #FFFFFF
+- Accent Material: #1D4ED8
+- Decorative Gold: #C59B4E
+
+Dark:
+- Background: #0F1D38
+- Surface: #172A49
+- Surface Secondary: #203B62
+- Border: #35557F
+- Highlight: #7DA9DB
+- Accent Material: #60A5FA
+- Decorative Gold: #E2B86B
+
+Đặc trưng: men trắng, xanh cobalt, họa tiết Thanh Hoa, viền men vàng.
+
+## 4.10. Brushed Metal – Kim loại phay xước
+
+Light:
+- Background: #E8EBEF
+- Surface: #F3F5F7
+- Surface Secondary: #D9DEE5
+- Border: #B8C0CA
+- Highlight: #FFFFFF
+- Accent Material: #64748B
+
+Dark:
+- Background: #171B21
+- Surface: #272D35
+- Surface Secondary: #343C47
+- Border: #596574
+- Highlight: #8B9AAE
+- Accent Material: #AEBBCB
+
+Đặc trưng: platinum, bạc, titan, gunmetal, anisotropic brushed reflection.
+
+## 4.11. Velvet Fabric – Vải nhung
+
+Light:
+- Background: #F4EAF0
+- Surface: #F8EFF5
+- Surface Secondary: #EAD6E3
+- Border: #D5B6C9
+- Highlight: #FFFFFF
+- Accent Material: #9B4D78
+
+Dark:
+- Background: #1C101C
+- Surface: #32172F
+- Surface Secondary: #49203F
+- Border: #754062
+- Highlight: #A85D85
+- Accent Material: #D18BB0
+
+Đặc trưng: sợi nhung, ánh sáng tán xạ, độ sâu màu.
+
+## 4.12. Marble Stone – Đá cẩm thạch
+
+Light:
+- Background: #F2F1EE
+- Surface: #FFFFFF
+- Surface Secondary: #E8E6E0
+- Border: #D2D0C9
+- Highlight: #FFFFFF
+- Accent Material: #777F8B
+
+Dark:
+- Background: #111318
+- Surface: #20242B
+- Surface Secondary: #2B3039
+- Border: #525B68
+- Highlight: #828B99
+- Accent Material: #AAB3C0
+
+Đặc trưng: vân đá tự nhiên, lớp khoáng chất, bóng đánh bóng.
+
+### Yêu cầu về bảng màu
+
+Không được sử dụng trực tiếp các màu định hướng mà không kiểm tra:
+
+- Contrast Ratio.
+- WCAG AA.
+- Text Contrast.
+- Border Visibility.
+- Focus Visibility.
+- Button State.
+- Active State.
+
+Tạo Color Palette hoàn chỉnh cho từng Theme, không chỉ 6 màu mẫu.
+
+Phải có đầy đủ:
+- Background.
+- Surface 1–5.
+- Surface Hover.
+- Surface Active.
+- Surface Selected.
+- Border Default.
+- Border Strong.
+- Text Primary.
+- Text Secondary.
+- Text Muted.
+- Material Accent.
+- Material Highlight.
+- Material Shadow.
+- Material Overlay.
+- Button Material Treatment.
+
+Không thay đổi màu thương hiệu chung.
+
+---
+
+# V. GIAI ĐOẠN 4 – CHUẨN HÓA MATERIAL ENGINE
+
+Thiết kế hệ thống cấu hình để có thể bổ sung chất liệu mới mà không sửa hàng loạt component.
+
+Mỗi Material phải là một cấu hình độc lập.
+
+Cấu trúc dữ liệu đề xuất:
+
+```ts
+interface MaterialPreset {
+  id: string;
+  name: string;
+  nameEn: string;
+  category: string;
+
+  description: string;
+
+  colors: {
+    light: MaterialColorTokens;
+    dark: MaterialColorTokens;
+  };
+
+  texture: {
+    light?: string;
+    dark?: string;
+    opacity: number;
+    size: string;
+    position: string;
+    repeat: string;
+    blendMode: string;
+  };
+
+  surface: {
+    background: string;
+    border: string;
+    shadow: string;
+    innerShadow: string;
+    blur: string;
+    saturation: string;
+    highlight: string;
+    reflection: string;
+  };
+
+  wallpaper: {
+    light: string;
+    dark: string;
+    preview: string;
+    overlayLight: string;
+    overlayDark: string;
+  };
+
+  effects: {
+    hover: string;
+    active: string;
+    transition: number;
+  };
+}
+```
+
+Đây là cấu trúc tham khảo. Phải đối chiếu TypeScript hiện tại, tránh định nghĩa trùng lặp và bảo đảm type-safe.
+
+### Nguyên tắc:
+
+1. Material Registry là nguồn dữ liệu duy nhất.
+2. Material Resolver xử lý cấu hình Light/Dark.
+3. Material Runtime đưa token lên DOM.
+4. Material CSS chỉ xử lý trình bày.
+5. Component chỉ sử dụng Semantic Tokens.
+6. Không hard-code màu vật liệu trong từng component.
+7. Không hard-code texture trong từng trang.
+
+Thêm một chất liệu mới chỉ cần:
+
+- Thêm Material Definition.
+- Thêm Light/Dark Palette.
+- Thêm Texture.
+- Thêm Wallpaper.
+- Đăng ký Material ID.
+
+Không phải sửa Header, Footer, BentoCard hoặc từng trang.
+
+---
+
+# VI. GIAI ĐOẠN 5 – ĐỒNG BỘ TẤT CẢ THÀNH PHẦN WEBSITE
+
+Đây là điều kiện quan trọng nhất.
+
+Không được chỉ áp dụng Material lên BentoCard.
+
+Phải rà soát và cập nhật toàn bộ hệ thống.
+
+### 6.1. Shell
+
+- Header.
+- Main Card.
+- Footer.
+- Website Background.
+- Main Layout.
+
+### 6.2. Container
+
+- Main Container.
+- Page Container.
+- Section Container.
+- Nested Container.
+- Content Wrapper.
+
+### 6.3. Card
+
+- BentoCard.
+- Hero Card.
+- Profile Card.
+- Service Card.
+- Project Card.
+- Education Card.
+- Experience Card.
+- Skill Card.
+- Metric Card.
+- Timeline Card.
+- Information Card.
+- Mini Card.
+- Nested Card.
+
+### 6.4. Navigation
+
+- Header Navigation.
+- Footer Navigation.
+- Tab.
+- Box Tab.
+- Menu.
+- Dropdown.
+- Breadcrumb.
+- Pagination.
+
+### 6.5. Controls
+
+- Primary Button.
+- Secondary Button.
+- Icon Button.
+- Capsule Button.
+- Input.
+- Textarea.
+- Select.
+- Checkbox.
+- Radio.
+- Switch.
+- Slider.
+- Search Box.
+
+### 6.6. Overlay
+
+- Modal.
+- Dialog.
+- Popup.
+- Tooltip.
+- Notification.
+- Toast.
+- Loading.
+- Context Menu.
+
+### 6.7. Nội dung đặc biệt
+
+- Biểu đồ.
+- Bảng dữ liệu.
+- Timeline.
+- Gallery.
+- Video Frame.
+- Audio Player.
+- Chat AI.
+- Weather Widget.
+- Social Media Icons.
+- Footer Pills.
+
+### 6.8. Tất cả các trang
+
+Phải đồng bộ:
+
+- Trang chủ.
+- Thư ngỏ.
+- Giới thiệu.
+- Học vấn.
+- Kỹ năng.
+- Dịch vụ.
+- Kinh nghiệm.
+- Dự án.
+- Phỏng vấn mẫu.
+- Tử vi.
+- Hình kỷ niệm.
+- Hệ thống mẫu.
+- Chat AI.
+- Liên hệ.
+- Các trang phụ và Modal liên quan.
+
+Không để một trang sử dụng Material mới trong khi trang khác vẫn còn Material cũ.
+
+### Quy tắc đồng bộ
+
+Tất cả thành phần phải nhận cùng một Material ID.
+
+Có thể khác nhau về cấp độ Surface, nhưng phải nhận diện được cùng chất liệu.
+
+Ví dụ Gốm sứ:
+
+- Header: men sứ trắng.
+- Main: men sứ trắng.
+- Footer: men sứ trắng.
+- Card: men sứ nhiều cấp.
+- Button: nút có viền men.
+- Modal: bề mặt gốm.
+- Input: bề mặt men mờ.
+- Dropdown: men sứ.
+- Tooltip: bề mặt men mờ.
+
+Không tạo một hệ màu hoặc vật liệu riêng biệt ngoài Material đang chọn.
+
+Giữ nguyên quy tắc Header chỉ bo hai góc dưới và Footer chỉ bo hai góc trên trong `shellCornerPolicy.ts`.
+
+Giữ Header, Main và Footer đồng cấp độ thị giác, không làm Header nổi quá mức.
+
+---
+
+# VII. GIAI ĐOẠN 6 – TẠO HÌNH NỀN TƯƠNG ỨNG VỚI TỪNG CHẤT LIỆU
+
+Đây là hạng mục phải triển khai thực tế, không chỉ tạo CSS Gradient thay thế.
+
+Mỗi giao diện phải có bộ Wallpaper riêng phù hợp với chất liệu.
+
+Mỗi Material cần:
+
+1. Wallpaper Light.
+2. Wallpaper Dark.
+3. Texture Surface Light.
+4. Texture Surface Dark.
+5. Thumbnail Preview.
+6. Fallback CSS Gradient.
+
+### 7.1. Yêu cầu tạo ảnh
+
+Tạo hình nền chất lượng cao theo phong cách:
+
+- Premium Material Design.
+- Realistic Material Photography.
+- Macro Surface Photography.
+- Abstract Material Composition.
+- Subtle Lighting.
+- Seamless Texture khi phù hợp.
+
+Thông số:
+- Wallpaper: 16:9, độ phân giải tối thiểu 1920 × 1080.
+- Texture: 1024 × 1024 hoặc 2048 × 2048.
+- Ưu tiên WebP hoặc AVIF.
+- Không có chữ.
+- Không có logo.
+- Không watermark.
+- Không chứa vật thể trang trí gây mất tập trung.
+- Không có chi tiết tương phản quá mạnh phía sau nội dung.
+
+### 7.2. Hình nền riêng theo từng chất liệu
+
+**Liquid Glass**
+- Light: kính quang học trong suốt, ánh sáng xanh trắng.
+- Dark: kính khói, phản quang xanh tím.
+
+**Cowhide Leather**
+- Light: da bò kem tự nhiên, vân da nhẹ.
+- Dark: da bò Cognac nâu đậm, đường chỉ thủ công.
+
+**Walnut Wood**
+- Light: gỗ sồi vàng sáng.
+- Dark: gỗ óc chó nâu đen.
+
+**Deep Ocean**
+- Light: đại dương xanh ngọc, ánh sáng xuyên mặt nước.
+- Dark: vực biển sâu xanh Navy, tia sáng từ trên cao.
+
+**Neumorphism**
+- Light: nền xám ngọc trai matte.
+- Dark: nền than chì mờ, ánh sáng cạnh nhẹ.
+
+**Flat Soft UI**
+- Light: giấy trắng ngà.
+- Dark: giấy than chì.
+
+**Soft Elevated UI**
+- Light: các lớp bề mặt sáng, nổi mềm.
+- Dark: các lớp bề mặt tối, chiều sâu tinh tế.
+
+**Mica Fluent**
+- Light: mica trong mờ, xanh trắng.
+- Dark: mica khói, xanh Navy.
+
+**Porcelain Ceramic**
+- Light: men sứ trắng Thanh Hoa, họa tiết cobalt tinh tế.
+- Dark: men lam Indigo, viền vàng men nhẹ.
+
+**Brushed Metal**
+- Light: Platinum bạc phay xước.
+- Dark: Titanium Gunmetal.
+
+**Velvet Fabric**
+- Light: nhung kem hoặc champagne.
+- Dark: nhung đỏ rượu vang hoặc tím đậm.
+
+**Marble Stone**
+- Light: Marble trắng vân xám.
+- Dark: Marble đen vân trắng.
+
+### 7.3. Nguyên tắc bố cục Wallpaper
+
+Wallpaper không được cạnh tranh với nội dung.
+
+- Khu vực trung tâm nên có độ tương phản thấp.
+- Vùng Card và nội dung cần dễ đọc.
+- Có thể sử dụng gradient overlay.
+- Texture nền không được quá rõ.
+- Không đặt họa tiết lớn dưới vùng văn bản quan trọng.
+- Không lặp texture gây cảm giác giả tạo.
+
+### 7.4. Quản lý hình nền
+
+Tận dụng:
+
+- `themeMediaAssets.ts`
+- `themeDefaults.ts`
+- `wallpapers.ts`
+- `WallpaperView.tsx`
+- `WallpaperStudioControls.tsx`
+
+Bổ sung Material Wallpaper Registry thay vì tạo một hệ thống Wallpaper thứ hai.
+
+Tách rõ hai loại:
+
+**Material Default Wallpaper**
+- Tự động đi theo Material.
+- Có Light/Dark riêng.
+- Thay đổi khi người dùng đổi giao diện.
+
+**User Custom Wallpaper**
+- Do người dùng chủ động lựa chọn.
+- Không bị tự động ghi đè.
+- Chỉ thay đổi khi người dùng chủ động chọn Wallpaper khác.
+
+Quy tắc ưu tiên:
+
+1. Nếu người dùng đã chọn Custom Wallpaper, giữ nguyên lựa chọn.
+2. Nếu người dùng chọn chế độ Auto Material Wallpaper, lấy Wallpaper tương ứng với Material.
+3. Nếu thiếu ảnh, sử dụng Material Gradient.
+4. Khi đổi Light/Dark, đổi phiên bản Wallpaper tương ứng.
+5. Không làm mất dữ liệu Wallpaper cũ.
+
+Cung cấp lựa chọn:
+- Auto theo chất liệu.
+- Giữ hình nền cá nhân.
+- Reset về hình nền mặc định của chất liệu.
+
+---
+
+# VIII. GIAI ĐOẠN 7 – CHUẨN HÓA CSS VÀ MATERIAL SELECTORS
+
+Kiểm tra toàn bộ CSS hiện có.
+
+Đặc biệt 17 file trong `src/styles/themes/`.
+
+Tách các trách nhiệm:
+
+- Theme ID: định danh giao diện.
+- Material ID: định danh chất liệu.
+- Appearance: Light/Dark.
+- Brand Tokens: màu thương hiệu.
+- Material Tokens: màu chất liệu.
+- Wallpaper ID: hình nền.
+
+DOM Attributes đề xuất:
+
+```html
+<html
+  data-theme-id="porcelain-ceramic-light"
+  data-material-id="porcelain-ceramic"
+  data-color-scheme="light"
+  data-wallpaper-mode="material"
+>
+```
+
+Đây là ví dụ cấu trúc; phải tương thích với DOM Attributes hiện tại.
+
+Không dùng Theme ID để xác định trực tiếp toàn bộ CSS Material.
+
+Không để CSS cũ tiếp tục ghi đè các Material Tokens mới.
+
+Không tạo hàng loạt `!important`.
+
+Không tạo các CSS ngoại lệ cho từng trang.
+
+Ưu tiên Semantic Surface Classes:
+
+- `.material-page-surface`
+- `.material-header-surface`
+- `.material-main-surface`
+- `.material-footer-surface`
+- `.material-card-surface`
+- `.material-button-surface`
+- `.material-input-surface`
+- `.material-modal-surface`
+- `.material-popup-surface`
+
+Tất cả các lớp này phải sử dụng token từ Material Runtime.
+
+---
+
+# IX. GIAI ĐOẠN 8 – CẬP NHẬT MATERIAL STUDIO
+
+Cập nhật trang:
+
+`src/components/views/InterfaceView.tsx`
+
+`src/components/views/interface/ThemeGallery.tsx`
+
+`src/components/views/interface/ThemePresetCard.tsx`
+
+Chuyển khu vực lựa chọn giao diện thành thư viện quản lý vật liệu rõ ràng.
+
+Mỗi Theme Card cần hiển thị:
+
+- Tên giao diện.
+- Tên chất liệu.
+- Ảnh Wallpaper.
+- Ảnh Texture.
+- Bảng màu Material.
+- Light/Dark.
+- Preview Card.
+- Trạng thái Active.
+- Nút Apply.
+
+Khi người dùng chọn giao diện:
+
+1. Xác định Material ID.
+2. Tải Material Tokens.
+3. Tải Color Palette.
+4. Tải Texture.
+5. Tải Wallpaper mặc định nếu đang bật Auto.
+6. Cập nhật toàn bộ website.
+7. Lưu trạng thái.
+8. Hiển thị trạng thái đang sử dụng.
+
+Có Preview Light/Dark.
+
+Có thể xem trước chất liệu trên Header, Main Card, Footer, Button và Modal.
+
+Không tạo một Preview độc lập khác với giao diện thật. Preview phải sử dụng cùng Material Resolver và Material Tokens.
+
+---
+
+# X. GIAI ĐOẠN 9 – CẤU TRÚC MỞ RỘNG CHẤT LIỆU SAU NÀY
+
+Hệ thống phải cho phép thêm những chất liệu mới như:
+
+- Onyx.
+- Terrazzo.
+- Fluted Glass.
+- Dichroic Glass.
+- Brass.
+- Bronze.
+- Rose Gold.
+- Bouclé.
+- Jacquard.
+- Alcantara.
+- Saffiano Leather.
+- Washi.
+- Rattan.
+- Epoxy Resin.
+- Microcement.
+- Venetian Plaster.
+- Corten Steel.
+- Translucent Resin.
+- Travertine.
+- Agate.
+- Lapis Lazuli.
+- Tiger Eye.
+- Cashmere.
+- Shou Sugi Ban.
+
+Không phải bổ sung tất cả các chất liệu trên ngay trong lần cập nhật này.
+
+Hãy xây dựng cơ chế đăng ký để sau này chỉ cần thêm một Material Definition.
+
+Mỗi Material mới bắt buộc phải có:
+
+- ID.
+- Tên.
+- Category.
+- Description.
+- Light Palette.
+- Dark Palette.
+- Texture.
+- Wallpaper.
+- Surface Profile.
+- Preview.
+- Validation.
+
+Nếu thiếu tài nguyên, phải hiển thị fallback rõ ràng và không làm lỗi toàn website.
+
+---
+
+# XI. GIAI ĐOẠN 10 – PERSISTENCE VÀ MIGRATION
+
+Không được phá vỡ hệ thống lưu trữ hiện tại.
+
+Kiểm tra:
+- `themePersistence.ts`
+- `themeMigration.ts`
+- `themeBootScript.ts`
+- `ThemeContext.tsx`
+
+Bảo toàn:
+- Theme đang sử dụng.
+- Appearance.
+- Custom Colors.
+- Wallpaper.
+- Border Radius.
+- Card Effect.
+- Các thiết lập giao diện khác.
+
+Khi đổi Material:
+- Không reset các tùy chỉnh độc lập.
+- Không thay đổi dữ liệu website.
+- Không làm mất Wallpaper cá nhân.
+- Không đổi ngôn ngữ.
+- Không reload trang.
+
+Khi tải lại trang:
+- Phục hồi đúng Material.
+- Phục hồi đúng Light/Dark.
+- Phục hồi đúng Wallpaper Mode.
+- Không nháy sang giao diện mặc định trước khi tải xong.
+
+Thực hiện migration an toàn, có fallback và tương thích ngược.
+
+---
+
+# XII. GIAI ĐOẠN 11 – KIỂM THỬ TOÀN DIỆN
+
+### Test A – Kiểm tra màu
+
+Đổi lần lượt 12 giao diện.
+
+Xác nhận:
+- Brand Primary không thay đổi.
+- Brand Secondary không thay đổi.
+- Màu Success/Warning/Danger không thay đổi.
+- Material Surface thay đổi đúng chất liệu.
+- Text Contrast đạt chuẩn.
+- Không có màu cũ sót lại.
+
+### Test B – Kiểm tra đồng bộ
+
+Với từng Material:
+
+- Header.
+- Main.
+- Footer.
+- Card cấp 1.
+- Card cấp 2.
+- Card cấp 3.
+- Card cấp 4.
+- Button.
+- Input.
+- Modal.
+- Dropdown.
+- Tooltip.
+- Weather.
+- Chart.
+- Chat AI.
+
+Tất cả phải đồng bộ.
+
+### Test C – Kiểm tra Wallpaper
+
+- Đúng ảnh theo chất liệu.
+- Đúng ảnh Light/Dark.
+- Không bị thay đổi Custom Wallpaper.
+- Không bị mất Wallpaper cũ.
+- Không lỗi đường dẫn ảnh.
+- Có Gradient Fallback.
+
+### Test D – Kiểm tra chuyển đổi
+
+Thử chuyển liên tục:
+
+Gốm sứ → Da bò → Mica → Gương → Kim loại → Nhung → Marble → Liquid Glass.
+
+Không được xuất hiện:
+- Màu giao diện cũ.
+- Texture giao diện cũ.
+- Wallpaper không tương ứng.
+- CSS bị trộn.
+- Card đổi kích thước.
+- Header nhảy vị trí.
+- Footer lệch thiết kế.
+
+### Test E – Responsive
+
+Kiểm tra Desktop, Laptop, Tablet và Mobile.
+
+### Test F – Performance
+
+- Kiểm tra ảnh tải chậm.
+- Tối ưu WebP/AVIF.
+- Lazy Loading Preview.
+- Không preload tất cả Wallpaper.
+- Chỉ tải tài nguyên cần thiết.
+- Không tạo render loop.
+- Không gây giật khi đổi Material.
+
+### Test G – Build
+
+Chạy các lệnh tương ứng với package scripts thực tế:
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
+
+Nếu script không tồn tại, kiểm tra package.json và sử dụng lệnh kiểm thử tương ứng. Không tự tạo kết quả giả.
+
+---
+
+# XIII. ĐIỀU KIỆN NGHIỆM THU
+
+| Hạng mục | Yêu cầu |
+|---|---|
+| Theme Audit | Đủ tất cả giao diện |
+| Material Mapping | Đúng tên và chất liệu |
+| Brand Colors | Dùng chung |
+| Material Colors | Riêng từng chất liệu |
+| Light/Dark | Đầy đủ |
+| Texture | Đúng vật liệu |
+| Wallpaper | Có ảnh theo vật liệu |
+| Global Apply | Toàn website |
+| Header/Main/Footer | Đồng bộ |
+| Cards | Đồng bộ |
+| Buttons | Đồng bộ |
+| Forms | Đồng bộ |
+| Modal/Popup | Đồng bộ |
+| Charts | Giữ màu dữ liệu và áp dụng Surface phù hợp |
+| Persistence | Không mất cấu hình |
+| Migration | Tương thích |
+| Responsive | Hoạt động |
+| Build | Thành công |
+
+---
+
+# XIV. CÁC ĐIỀU CẤM
+
+1. Không tạo Theme mới chỉ để thay đổi màu.
+2. Không tạo Material Engine thứ hai.
+3. Không để mỗi trang tự khai báo màu riêng.
+4. Không hard-code màu vật liệu trong Component.
+5. Không sử dụng Brand Color để thay thế Material Color.
+6. Không để Material Color ghi đè Brand Color.
+7. Không để Header, Main, Footer sử dụng vật liệu khác nhau.
+8. Không bỏ sót các Modal, Popup, Dropdown và Form.
+9. Không dùng chung một Wallpaper cho tất cả vật liệu.
+10. Không tạo ảnh nền bằng cách chỉ đổi màu Gradient rồi gọi đó là ảnh vật liệu.
+11. Không ghi đè Wallpaper cá nhân.
+12. Không xóa các tài nguyên ảnh hiện có khi chưa xác định dependency.
+13. Không làm thay đổi Layout, Typography và dữ liệu.
+14. Không dùng hàng loạt `!important` để ép giao diện.
+15. Không chỉ cập nhật Preview mà bỏ qua giao diện thật.
+
+---
+
+# XV. BÁO CÁO HOÀN THÀNH
+
+Sau khi thực hiện, xuất báo cáo:
+
+1. Danh sách Theme Family đã audit.
+2. Bảng mapping Theme ID → Material ID.
+3. Bảng màu chung Brand Color.
+4. Bảng màu riêng từng Material.
+5. Danh sách CSS đã sửa.
+6. Danh sách component đã đồng bộ.
+7. Danh sách Texture và Wallpaper đã tạo.
+8. Danh sách ảnh cũ được tái sử dụng.
+9. Danh sách ảnh mới được bổ sung.
+10. Kết quả kiểm tra Light/Dark.
+11. Kết quả kiểm tra Responsive.
+12. Kết quả TypeScript, Test và Build.
+13. Các vấn đề còn tồn tại.
+
+Nếu môi trường không hỗ trợ tạo ảnh trực tiếp, phải xuất đầy đủ Image Generation Prompts, danh sách file ảnh cần tạo và vị trí tích hợp. Không tạo đường dẫn ảnh giả hoặc tham chiếu đến tài nguyên chưa tồn tại.
+
+---
+
+## FINAL DESIGN PRINCIPLE
+
+**ONE BRAND COLOR SYSTEM**
+
+Một bộ màu thương hiệu chuẩn áp dụng xuyên suốt website.
+
+**ONE MATERIAL REGISTRY**
+
+Một nguồn dữ liệu quản lý tất cả chất liệu.
+
+**ONE GLOBAL MATERIAL RUNTIME**
+
+Một bộ máy áp dụng chất liệu lên toàn bộ website.
+
+**ONE MATCHING WALLPAPER SYSTEM**
+
+Mỗi chất liệu có hình nền riêng, Light/Dark tương ứng.
+
+**UNLIMITED MATERIAL EXPANSION**
+
+Có thể thêm chất liệu mới mà không phải viết lại toàn bộ giao diện.
+
+KẾT QUẢ CUỐI CÙNG:
+
+Một website có cấu trúc thiết kế cố định, nhận diện thương hiệu nhất quán, nhưng có thể thay đổi hoàn toàn cảm nhận bề mặt, màu sắc vật liệu, ánh sáng, texture và hình nền theo từng chất liệu.
+
+**CHANGE MATERIAL – TRANSFORM THE ENTIRE WEBSITE – KEEP THE DESIGN SYSTEM INTACT.**

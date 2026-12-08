@@ -2,8 +2,12 @@
 
 import React, { useState, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { AudioWaveform, Loader2, Play, RotateCcw, Square, Volume2, VolumeX } from 'lucide-react';
-import { WebIcon, createFaIcon } from '@/components/ui/WebIcon';
+import { WebIcon } from '@/components/ui/WebIcon';
+import {
+  VideoControlCapsule,
+  VideoErrorFallback,
+  VideoStatusBadge,
+} from '@/components/ui/VideoCardOverlay';
 import { SiteTheme } from '@/types';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { useTheme } from '@/hooks/useTheme';
@@ -15,12 +19,12 @@ import {
   enforceBgVideoAttributes,
   ensureBgVideoPlaying,
   normalizePlayableMp4Src,
+  observeVideoVisibility,
   resetMp4FallbackState,
+  resetVideoElement,
   restartBgVideoLoop,
   tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
-
-const Sparkles = createFaIcon('sparkles');
 
 export interface HomeViewProps {
   slideIndex?: number;
@@ -59,8 +63,10 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
   const homeContainerRef = useRef<HTMLDivElement | null>(null);
 
   // Card Video Trang Chủ 2 lớp (Video 1: Nền tự động phát, lặp vô tận · Video 2: Giới thiệu tự động phát, lặp vô tận)
+  const homeVideoCardRef = useRef<HTMLDivElement | null>(null);
   const homeVideo1Ref = useRef<HTMLVideoElement | null>(null);
   const homeVideo2Ref = useRef<HTMLVideoElement | null>(null);
+  const isHomeCardVisibleRef = useRef<boolean>(true);
   const [homeVideo1PlaySrc, setHomeVideo1PlaySrc] = useState<string>(HOME_VIDEO_1_PLAYABLE_URL);
   const [homeVideo2PlaySrc, setHomeVideo2PlaySrc] = useState<string>(HOME_VIDEO_2_PLAYABLE_URL);
   const [isHomeVideo2Active, setIsHomeVideo2Active] = useState<boolean>(false);
@@ -332,9 +338,35 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
   }, [homeVid2Error, homeVideo2PlaySrc, isHomeVid2Ready, isHomeVideo2Active, recoverHomeVideo2]);
 
   useEffect(() => {
+    return observeVideoVisibility(homeVideoCardRef.current, (visible) => {
+      isHomeCardVisibleRef.current = visible;
+      if (!visible || (typeof document !== 'undefined' && document.hidden)) {
+        if (homeVideo1Ref.current && !homeVideo1Ref.current.paused) homeVideo1Ref.current.pause();
+        if (homeVideo2Ref.current && !homeVideo2Ref.current.paused) homeVideo2Ref.current.pause();
+        return;
+      }
+      if (isHomeVideo2ActiveRef.current) {
+        const v2 = homeVideo2Ref.current;
+        if (v2 && v2.paused) {
+          tryStartHomeVideo2(v2, isHomeVid2MutedRef.current);
+        }
+        return;
+      }
+      const v1 = homeVideo1Ref.current;
+      if (v1 && v1.paused) {
+        ensureBgVideoPlaying(v1, {
+          muted: isHomeVid1MutedRef.current,
+          autoplay: true,
+          loop: true,
+        });
+      }
+    });
+  }, [tryStartHomeVideo2]);
+
+  useEffect(() => {
     if (typeof document === 'undefined') return;
     const resumeActiveVideo = () => {
-      if (document.hidden) return;
+      if (document.hidden || !isHomeCardVisibleRef.current) return;
       if (isHomeVideo2ActiveRef.current) {
         const v2 = homeVideo2Ref.current;
         if (v2 && v2.paused) {
@@ -363,6 +395,8 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
       window.removeEventListener('pageshow', resumeActiveVideo);
       window.removeEventListener('pointerdown', resumeActiveVideo);
       window.removeEventListener('touchstart', resumeActiveVideo);
+      resetVideoElement(homeVideo1Ref.current);
+      resetVideoElement(homeVideo2Ref.current);
     };
   }, [tryStartHomeVideo2]);
 
@@ -720,6 +754,7 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                 className="w-full min-w-0 md:col-span-6 flex items-stretch justify-center order-1 md:order-2 py-0 sm:py-2"
               >
                 <div
+                  ref={homeVideoCardRef}
                   id="home-video-card"
                   data-section-card="true"
                   data-media-card="video"
@@ -731,9 +766,9 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                   data-element-type="card"
                   data-element-page="home"
                   data-element-parent="home-hero-stage-1"
-                  className="bento-card glass-card relative flex flex-col items-stretch justify-center w-full aspect-video min-h-[260px] sm:min-h-[320px] lg:min-h-[350px] mx-auto rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 overflow-hidden"
+                  className="bento-card glass-card relative flex flex-col items-stretch justify-center w-full aspect-video min-h-[250px] sm:min-h-[320px] lg:min-h-[350px] mx-auto rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 overflow-hidden"
                 >
-                  <div className="relative flex-1 w-full h-full min-h-[250px] sm:min-h-[310px] lg:min-h-[340px] rounded-[var(--radius-card,14px)] overflow-hidden bg-slate-950">
+                  <div className="relative flex-1 w-full h-full min-h-[240px] sm:min-h-[310px] lg:min-h-[340px] rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
                     {/* VIDEO 1 (Nền video mặc định: Autoplay, Muted, Loop vô tận) */}
                     <video
                       id="home-vid-1"
@@ -896,41 +931,30 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
 
                     {/* Trạng thái tải / lỗi dự phòng nếu video chưa sẵn sàng */}
                     {homeVid1Error && !isHomeVideo2Active && (
-                      <div className="absolute inset-0 z-[15] flex flex-col items-center justify-center gap-3 bg-slate-950/85 backdrop-blur-sm px-6 text-center">
-                        <p className="text-xs sm:text-sm text-slate-200 m-0">
-                          {isEn
+                      <VideoErrorFallback
+                        message={
+                          isEn
                             ? 'Video stream was interrupted. Tap below to reload.'
-                            : 'Luồng video tạm thời bị gián đoạn. Bấm bên dưới để tải lại.'}
-                        </p>
-                        <button
-                          type="button"
-                          onClick={retryHomeVideo1}
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold transition-colors cursor-pointer"
-                        >
-                          <RotateCcw className="w-3.5 h-3.5" />
-                          <span>{isEn ? 'Retry Video' : 'Thử tải lại video'}</span>
-                        </button>
-                      </div>
+                            : 'Luồng video tạm thời bị gián đoạn. Bấm bên dưới để tải lại.'
+                        }
+                        retryLabel={isEn ? 'Retry Video' : 'Thử tải lại video'}
+                        onRetry={retryHomeVideo1}
+                      />
                     )}
 
-                    {/* Lớp phủ nhẹ ở đáy để nổi bật nút */}
+                    {/* Lớp phủ tương phản đáy để nổi bật chữ và nút */}
                     <div
                       aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none z-[5]"
+                      className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none z-[5]"
                     />
 
-                    {/* Nhãn trạng thái căn giữa đỉnh hình tròn */}
-                    <div className="absolute top-4 sm:top-5 inset-x-0 flex justify-center z-20 pointer-events-none">
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white text-[11px] sm:text-xs font-medium">
-                        <span
-                          id="home-status-dot"
-                          className={cn(
-                            'w-2 h-2 rounded-full animate-pulse',
-                            isHomeVideo2Active ? 'bg-amber-400' : 'bg-cyan-400'
-                          )}
-                        />
-                        <span id="home-status-label">
-                          {isHomeVideo2Active
+                    {/* Nhãn trạng thái gọn chuẩn giao diện */}
+                    <div className="absolute top-3.5 sm:top-4 inset-x-0 flex justify-center z-20 pointer-events-none px-3">
+                      <VideoStatusBadge
+                        id="home-status-label"
+                        isActiveSecondary={isHomeVideo2Active}
+                        label={
+                          isHomeVideo2Active
                             ? !isHomeVid2Ready
                               ? isEn
                                 ? 'Video 2 • Loading...'
@@ -948,148 +972,59 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                                 : 'Video 1 • Chế độ chờ'
                               : isEn
                                 ? 'Video 1 • Sound On'
-                                : 'Video 1 • Đang bật âm'}
-                        </span>
-                      </div>
+                                : 'Video 1 • Đang bật âm'
+                        }
+                      />
                     </div>
 
-                    {/* TIÊU ĐỀ & MÔ TẢ TRONG CARD TRÒN */}
-                    <div className="absolute bottom-[68px] sm:bottom-[76px] inset-x-0 px-8 sm:px-10 text-center pointer-events-none z-10">
-                      <span className="inline-block px-2.5 py-0.5 mb-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 typo-badge font-semibold uppercase tracking-wider text-cyan-300">
-                        {isEn ? 'Leadership Profile • Interactive Video' : 'Hồ Sơ Lãnh Đạo • Interactive Profile'}
-                      </span>
+                    {/* TIÊU ĐỀ & MÔ TẢ TRONG CARD */}
+                    <div className="absolute bottom-[68px] sm:bottom-[76px] inset-x-0 px-5 sm:px-8 text-center pointer-events-none z-10">
+                      <p className="typo-badge font-semibold uppercase tracking-[0.14em] text-sky-200/95 drop-shadow m-0 mb-1">
+                        {isEn ? 'Leadership Profile · Interactive Video' : 'Hồ Sơ Lãnh Đạo · Video Tương Tác'}
+                      </p>
                       <h3 className="text-lg sm:text-xl font-extrabold text-white tracking-tight drop-shadow-md m-0">
                         {isEn ? 'Nguyen Hung Thai' : 'Nguyễn Hùng Thái'}
                       </h3>
-                      <p className="text-[11px] sm:text-xs text-slate-200/90 mt-0.5 max-w-[240px] sm:max-w-[270px] mx-auto drop-shadow m-0 line-clamp-2">
+                      <p className="text-[11px] sm:text-xs text-slate-100/95 mt-0.5 max-w-[260px] sm:max-w-[290px] mx-auto drop-shadow m-0 line-clamp-2">
                         {isEn
                           ? 'Leadership Presence · CX & Contact Center Operations'
                           : 'Phong Thái Lãnh Đạo · Vận Hành CSKH & Trải Nghiệm Khách Hàng'}
                       </p>
                     </div>
 
-                    {/* CỤM NÚT ĐIỀU KHIỂN TRUNG TÂM Ở ĐÁY VIDEO */}
-                    <div className="absolute bottom-5 sm:bottom-6 inset-x-0 flex justify-center px-6 z-20">
-                      {!isHomeVideo2Active ? (
-                        /* NÚT TRẠNG THÁI 1: NGHE GIỚI THIỆU (Dành cho Video 1) */
-                        <div
-                          id="home-btn-group-video-1"
-                          onMouseEnter={warmUpHomeVideo2}
-                          onFocus={warmUpHomeVideo2}
-                          onTouchStart={warmUpHomeVideo2}
-                          className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(99,102,241,0.45)] hover:shadow-[0_0_38px_rgba(56,189,248,0.85)] hover:scale-105 transition-all duration-300"
-                        >
-                          <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#38bdf8,#818cf8,#e879f9,#22d3ee,#38bdf8)]" />
-                          <div className="relative flex items-center bg-slate-950/90 backdrop-blur-xl rounded-full p-1 text-white">
-                            <button
-                              type="button"
-                              onClick={toggleHomeVid1Mute}
-                              title={
-                                isHomeVid1Muted
-                                  ? isEn
-                                    ? 'Unmute Video 1'
-                                    : 'Bật âm thanh Video 1'
-                                  : isEn
-                                    ? 'Mute Video 1'
-                                    : 'Tắt âm thanh Video 1'
-                              }
-                              aria-label={
-                                isHomeVid1Muted
-                                  ? isEn
-                                    ? 'Unmute Video 1'
-                                    : 'Bật âm thanh Video 1'
-                                  : isEn
-                                    ? 'Mute Video 1'
-                                    : 'Tắt âm thanh Video 1'
-                              }
-                              className="w-9 h-9 rounded-full bg-white/10 hover:bg-indigo-500/40 flex items-center justify-center text-cyan-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
-                            >
-                              {isHomeVid1Muted ? (
-                                <VolumeX className="w-4 h-4" />
-                              ) : (
-                                <Volume2 className="w-4 h-4" />
-                              )}
-                            </button>
-                            <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
-                            <button
-                              type="button"
-                              onClick={switchToHomeVideo2}
-                              className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
-                            >
-                              <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
-                                <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-                              </span>
-                              <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-cyan-100 to-indigo-200 bg-clip-text text-transparent whitespace-nowrap">
-                                {isEn ? 'Listen Intro' : 'Nghe giới thiệu'}
-                              </span>
-                              <Sparkles className="w-4 h-4 text-cyan-400 group-hover:rotate-12 transition-transform shrink-0" />
-                            </button>
-                          </div>
-                        </div>
-                      ) : (
-                        /* NÚT TRẠNG THÁI 2: DỪNG NGHE (Dành cho Video 2 - Tông Hổ Phách / Đỏ Cam) */
-                        <div
-                          id="home-btn-group-video-2"
-                          className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(244,63,94,0.5)] hover:shadow-[0_0_38px_rgba(251,146,60,0.9)] hover:scale-105 transition-all duration-300"
-                        >
-                          <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#f43f5e,#f59e0b,#fb7185,#f97316,#f43f5e)]" />
-                          <div className="relative flex items-center bg-rose-950/90 backdrop-blur-xl rounded-full p-1 text-white">
-                            <button
-                              type="button"
-                              onClick={toggleHomeVid2Mute}
-                              title={
-                                isHomeVid2Muted
-                                  ? isEn
-                                    ? 'Unmute Video 2'
-                                    : 'Bật âm thanh Video 2'
-                                  : isEn
-                                    ? 'Mute Video 2'
-                                    : 'Tắt âm thanh Video 2'
-                              }
-                              aria-label={
-                                isHomeVid2Muted
-                                  ? isEn
-                                    ? 'Unmute Video 2'
-                                    : 'Bật âm thanh Video 2'
-                                  : isEn
-                                    ? 'Mute Video 2'
-                                    : 'Tắt âm thanh Video 2'
-                              }
-                              className="w-9 h-9 rounded-full bg-white/10 hover:bg-rose-500/40 flex items-center justify-center text-amber-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
-                            >
-                              {isHomeVid2Muted ? (
-                                <VolumeX className="w-4 h-4" />
-                              ) : (
-                                <Volume2 className="w-4 h-4" />
-                              )}
-                            </button>
-                            <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
-                            <button
-                              type="button"
-                              onClick={stopAndReturnToHomeVideo1}
-                              className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
-                            >
-                              <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
-                                {!isHomeVid2Ready ? (
-                                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                                ) : (
-                                  <Square className="w-3 h-3 fill-current" />
-                                )}
-                              </span>
-                              <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-amber-100 to-rose-200 bg-clip-text text-transparent whitespace-nowrap">
-                                {!isHomeVid2Ready
-                                  ? isEn
-                                    ? 'Loading...'
-                                    : 'Đang tải...'
-                                  : isEn
-                                    ? 'Stop Listening'
-                                    : 'Dừng nghe'}
-                              </span>
-                              <AudioWaveform className="w-4 h-4 text-amber-400 animate-pulse shrink-0" />
-                            </button>
-                          </div>
-                        </div>
-                      )}
+                    {/* CỤM NÚT ĐIỀU KHIỂN ĐỒNG BỘ CHẤT LIỆU Ở ĐÁY VIDEO */}
+                    <div className="absolute bottom-4 sm:bottom-5 inset-x-0 flex justify-center px-4 z-20">
+                      <VideoControlCapsule
+                        groupId={isHomeVideo2Active ? 'home-btn-group-video-2' : 'home-btn-group-video-1'}
+                        isSecondaryActive={isHomeVideo2Active}
+                        isSecondaryReady={isHomeVid2Ready}
+                        isMuted={isHomeVideo2Active ? isHomeVid2Muted : isHomeVid1Muted}
+                        primaryPlayLabel={isEn ? 'Listen Intro' : 'Nghe giới thiệu'}
+                        secondaryStopLabel={isEn ? 'Stop Listening' : 'Dừng nghe'}
+                        loadingLabel={isEn ? 'Loading...' : 'Đang tải...'}
+                        muteLabel={
+                          isHomeVideo2Active
+                            ? isEn
+                              ? 'Mute Video 2'
+                              : 'Tắt âm thanh Video 2'
+                            : isEn
+                              ? 'Mute Video 1'
+                              : 'Tắt âm thanh Video 1'
+                        }
+                        unmuteLabel={
+                          isHomeVideo2Active
+                            ? isEn
+                              ? 'Unmute Video 2'
+                              : 'Bật âm thanh Video 2'
+                            : isEn
+                              ? 'Unmute Video 1'
+                              : 'Bật âm thanh Video 1'
+                        }
+                        onWarmUp={warmUpHomeVideo2}
+                        onToggleMute={isHomeVideo2Active ? toggleHomeVid2Mute : toggleHomeVid1Mute}
+                        onPlaySecondary={switchToHomeVideo2}
+                        onStopSecondary={stopAndReturnToHomeVideo1}
+                      />
                     </div>
                   </div>
                 </div>

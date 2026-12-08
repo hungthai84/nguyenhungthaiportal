@@ -7,7 +7,7 @@ import wpLiquidGlass from '@/assets/images/wp_liquid_glass_1795447886339.jpg';
 import darkRainbowGlassWallpaper from '@/assets/images/wallpaper_dark_rainbow_glass_clean_1795175810945.jpg';
 import wpMicaFluent from '@/assets/images/wp_mica_fluent_1796588919668.jpg';
 import porcelainMacro from '@/assets/images/thanh_hoa_floral_pattern_1796755113319.jpg';
-import porcelainBg from '@/assets/images/thanh_hoa_wallpaper_dark_1796755115041.jpg';
+import porcelainBg from '@/assets/images/qinghua_wallpaper_dark_1796769189361.jpg';
 import wpPorcelainCeramic from '@/assets/images/thanh_hoa_material_card_1796755116051.jpg';
 import wpCowhideLeather from '@/assets/images/wp_cowhide_leather_1796588920336.jpg';
 import walnutMacro from '@/assets/images/walnut_wood_texture_macro_1796664717888.jpg';

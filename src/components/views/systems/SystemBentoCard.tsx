@@ -28,6 +28,8 @@ import {
   enforceBgVideoAttributes,
   ensureBgVideoPlaying,
   normalizePlayableMp4Src,
+  observeVideoVisibility,
+  resetVideoElement,
   restartBgVideoLoop,
   tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
@@ -338,6 +340,22 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
       enforceBgVideoAttributes(fullVideoRef.current, { muted: true, autoplay: false, loop: true });
       fullVideoRef.current.pause();
     }
+  }, []);
+
+  useEffect(() => {
+    return observeVideoVisibility(inlineVideoRef.current, (visible) => {
+      if (!visible) {
+        if (inlineVideoRef.current && !inlineVideoRef.current.paused) inlineVideoRef.current.pause();
+        if (fullVideoRef.current && !fullVideoRef.current.paused) fullVideoRef.current.pause();
+      }
+    });
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      resetVideoElement(inlineVideoRef.current);
+      resetVideoElement(fullVideoRef.current);
+    };
   }, []);
 
   const handleOpenExternalUrl = (e: React.MouseEvent, url: string) => {

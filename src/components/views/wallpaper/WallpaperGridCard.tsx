@@ -14,7 +14,10 @@ import {
   enforceBgVideoAttributes,
   ensureBgVideoPlaying,
   normalizePlayableMp4Src,
+  observeVideoVisibility,
+  resetVideoElement,
   restartBgVideoLoop,
+  startVideoStallWatchdog,
   tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
 
@@ -22,22 +25,67 @@ const FALLBACK_GRADIENT =
   'linear-gradient(135deg, #0284c7 0%, #4f46e5 50%, #e11d48 100%)';
 
 const LazyWallpaperVideo: React.FC<{ src: string }> = React.memo(({ src }) => {
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const isVisibleRef = useRef<boolean>(true);
   const [hasError, setHasError] = useState<boolean>(false);
+  const [isReady, setIsReady] = useState<boolean>(false);
   const playableSrc = normalizePlayableMp4Src(src);
   const [currentPlaySrc, setCurrentPlaySrc] = useState<string>(playableSrc);
 
   useEffect(() => {
     setHasError(false);
+    setIsReady(false);
     setCurrentPlaySrc(playableSrc);
   }, [playableSrc]);
+
+  useEffect(() => {
+    if (hasError) return;
+    return observeVideoVisibility(wrapperRef.current, (visible) => {
+      isVisibleRef.current = visible;
+      const video = videoRef.current;
+      if (!video) return;
+      if (!visible || (typeof document !== 'undefined' && document.hidden)) {
+        if (!video.paused) {
+          try {
+            video.pause();
+          } catch {
+            // Ignore pause error
+          }
+        }
+        return;
+      }
+      if (video.paused) {
+        ensureBgVideoPlaying(video, { muted: true, autoplay: true, loop: true });
+      }
+    });
+  }, [hasError]);
+
+  useEffect(() => {
+    if (hasError || isReady || !currentPlaySrc) return;
+    return startVideoStallWatchdog(
+      videoRef.current,
+      () => {
+        const video = videoRef.current;
+        if (!video || !isVisibleRef.current) return;
+        const recovered = tryRecoverMp4VideoError(video, src, {
+          muted: true,
+          autoplay: true,
+          loop: true,
+          onFallbackSrc: (nextSrc) => setCurrentPlaySrc(nextSrc),
+        });
+        if (!recovered) setHasError(true);
+      },
+      5200
+    );
+  }, [currentPlaySrc, hasError, isReady, src]);
 
   useEffect(() => {
     if (hasError || typeof document === 'undefined') return;
     const resume = () => {
       const video = videoRef.current;
       if (!video) return;
-      if (document.hidden) {
+      if (document.hidden || !isVisibleRef.current) {
         if (!video.paused) {
           try {
             video.pause();
@@ -64,6 +112,12 @@ const LazyWallpaperVideo: React.FC<{ src: string }> = React.memo(({ src }) => {
     };
   }, [hasError]);
 
+  useEffect(() => {
+    return () => {
+      resetVideoElement(videoRef.current);
+    };
+  }, []);
+
   if (hasError) {
     return (
       <div
@@ -76,7 +130,7 @@ const LazyWallpaperVideo: React.FC<{ src: string }> = React.memo(({ src }) => {
   }
 
   return (
-    <div className="w-full h-full rounded-[inherit] overflow-hidden">
+    <div ref={wrapperRef} className="w-full h-full rounded-[inherit] overflow-hidden">
       <video
         ref={(el) => {
           videoRef.current = el;
@@ -92,26 +146,44 @@ const LazyWallpaperVideo: React.FC<{ src: string }> = React.memo(({ src }) => {
         controls={false}
         disablePictureInPicture
         controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-        preload="auto"
+        preload="metadata"
         aria-hidden="true"
         tabIndex={-1}
         onLoadedMetadata={(e) => {
+          if (!isVisibleRef.current) return;
           ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
         }}
         onLoadedData={(e) => {
+          setIsReady(true);
+          if (!isVisibleRef.current) return;
           ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
         }}
         onCanPlay={(e) => {
+          setIsReady(true);
+          if (!isVisibleRef.current) return;
           ensureBgVideoPlaying(e.currentTarget, { muted: true, autoplay: true, loop: true });
         }}
         onPlaying={(e) => {
+          setIsReady(true);
           enforceBgVideoAttributes(e.currentTarget, {
             muted: true,
             autoplay: true,
             loop: true,
           });
         }}
+        onStalled={(e) => {
+          if (e.currentTarget.readyState < 2 && isVisibleRef.current) {
+            const recovered = tryRecoverMp4VideoError(e.currentTarget, src, {
+              muted: true,
+              autoplay: true,
+              loop: true,
+              onFallbackSrc: (nextSrc) => setCurrentPlaySrc(nextSrc),
+            });
+            if (!recovered) setHasError(true);
+          }
+        }}
         onPause={(e) => {
+          if (!isVisibleRef.current) return;
           if (typeof document !== 'undefined' && document.hidden) return;
           const v = e.currentTarget;
           if (v.seeking) return;

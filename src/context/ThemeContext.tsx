@@ -126,6 +126,32 @@ function getDefaultWallpaperForTheme(mode: CardStyleMode): WallpaperPreset {
   return WALLPAPER_PRESETS_LIST.find((w) => w.id === targetId) || WALLPAPER_PRESETS_LIST[0];
 }
 
+const MATERIAL_THEME_STYLE_PAIR: Record<
+  string,
+  { light: CardStyleMode; dark: CardStyleMode }
+> = {
+  'liquid-glass': { light: 'liquid-glass', dark: 'dark-liquid-glass' },
+  'mica-fluent': { light: 'mica-fluent', dark: 'dark-mica-fluent' },
+  'porcelain-ceramic': { light: 'porcelain-ceramic-light', dark: 'porcelain-ceramic-dark' },
+  'cowhide-leather': { light: 'light-cowhide-leather', dark: 'cowhide-leather' },
+  'walnut-wood': { light: 'light-walnut-wood', dark: 'walnut-wood' },
+  'brushed-metal': { light: 'brushed-metal-light', dark: 'brushed-metal-dark' },
+  'velvet-fabric': { light: 'velvet-fabric-light', dark: 'velvet-fabric-dark' },
+  'marble-stone': { light: 'marble-stone-light', dark: 'marble-stone-dark' },
+  'mirror-reflective': { light: 'brushed-metal-light', dark: 'brushed-metal-dark' },
+  'soft-touch': { light: 'flat-soft-ui', dark: 'dark-flat-soft-ui' },
+};
+
+function getThemeStyleForMaterial(matId: MaterialId, wantDark: boolean): CardStyleMode {
+  const pair = MATERIAL_THEME_STYLE_PAIR[matId];
+  if (pair) return wantDark ? pair.dark : pair.light;
+  return resolveFixedDesignSystemStyle(wantDark);
+}
+
+function getDefaultWallpaperForMaterial(matId: MaterialId, wantDark: boolean): WallpaperPreset {
+  return getDefaultWallpaperForTheme(getThemeStyleForMaterial(matId, wantDark));
+}
+
 function resolveStoredWallpaperForTheme(
   mode: CardStyleMode,
   rawWallpaper: unknown
@@ -250,8 +276,14 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   const [activeWallpaper, setActiveWallpaper] = useState<WallpaperPreset>(() => {
     const initialStyle = initialBootRef.current!.cardStyle;
     const rawStyle = initialBootRef.current!.rawCardStyle;
+    const initialMaterial = initialBootRef.current!.materialId;
+    const initialDark = resolveCardStyleDark(initialStyle);
     const perCanonical = getThemeCustomizationForId(initialStyle);
-    if (perCanonical.wallpaper) {
+    if (
+      perCanonical.wallpaper &&
+      typeof perCanonical.wallpaper === 'object' &&
+      !String((perCanonical.wallpaper as WallpaperPreset).id || '').startsWith('theme-bg-')
+    ) {
       return resolveStoredWallpaperForTheme(initialStyle, perCanonical.wallpaper);
     }
     if (rawStyle !== initialStyle) {
@@ -264,7 +296,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         return resolveStoredWallpaperForTheme(initialStyle, perLegacy.wallpaper);
       }
     }
-    return getDefaultWallpaperForTheme(initialStyle);
+    return getDefaultWallpaperForMaterial(initialMaterial, initialDark);
   });
 
   const [glassCustomizations, setGlassCustomizations] = useState<GlassCustomizationMap>(() =>
@@ -366,8 +398,9 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
    * Strictly follows Section 7 rules:
    * - Validates Material ID against Registry
    * - Updates only materialId & Material DOM tokens
-   * - Persists exclusively to hungthai_material_id_v1
-   * - NEVER calls setCardStyle or mutates Appearance, Wallpaper, Brand Colors, Radius, or Card Effect
+   * - Syncs automatic theme-bg-* wallpaper to match the selected Material (preserving custom/'none' wallpapers)
+   * - Persists exclusively via materialRuntime & themePersistence
+   * - NEVER calls setCardStyle or mutates Appearance, Brand Colors, Radius, or Card Effect
    */
   const setMaterial = useCallback((id: MaterialId) => {
     if (!isValidMaterialId(id)) return;
@@ -377,6 +410,18 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     setMaterialIdState(id);
     persistMaterialId(id);
     window.dispatchEvent(new CustomEvent(MATERIAL_SYNC_EVENT, { detail: id }));
+
+    const currentWp = activeWallpaperRef.current;
+    if (currentWp?.id !== 'none') {
+      const wantDark = resolveCardStyleDark(cardStyleRef.current);
+      const nextWp = getDefaultWallpaperForMaterial(id, wantDark);
+      if (nextWp && nextWp.id !== currentWp?.id) {
+        persistActiveWallpaper(nextWp, { isManualCustom: false });
+        activeWallpaperRef.current = nextWp;
+        setActiveWallpaper(nextWp);
+        window.dispatchEvent(new CustomEvent(WALLPAPER_SYNC_EVENT, { detail: nextWp }));
+      }
+    }
   }, []);
 
   const resetMaterial = useCallback(() => {
@@ -471,7 +516,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     });
 
     if (mode === cardStyleRef.current) {
-      const defaultWp = getDefaultWallpaperForTheme(mode);
+      const defaultWp = getDefaultWallpaperForMaterial(materialIdRef.current, resolveCardStyleDark(mode));
       const defaultEffect = THEME_CARD_SPECS[mode]?.defaultCardEffect || DEFAULT_CARD_EFFECT;
       activeWallpaperRef.current = defaultWp;
       setActiveWallpaper(defaultWp);
@@ -530,7 +575,8 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     (wantDark: boolean, schemeOverride?: ColorSchemeMode) => {
       const normalized = resolveFixedDesignSystemStyle(wantDark);
       if (cardStyleRef.current !== normalized) {
-        triggerThemeCrossFade();
+        triggerThemeCrossFade(560);
+        triggerMaterialTransition();
       }
       const resolvedScheme: ColorSchemeMode = schemeOverride || (wantDark ? 'dark' : 'light');
 
@@ -541,14 +587,18 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         currentWp.id !== THEME_DEFAULT_WALLPAPER_ID[cardStyleRef.current];
 
       const savedForNext = getThemeCustomizationForId(normalized);
+      const savedNextWp = savedForNext.wallpaper as WallpaperPreset | undefined;
+      const hasManualSavedNext = Boolean(
+        savedNextWp?.id && !String(savedNextWp.id).startsWith('theme-bg-')
+      );
       const nextWp = isCurrentManualWp
         ? currentWp
-        : savedForNext.wallpaper
-          ? resolveStoredWallpaperForTheme(normalized, savedForNext.wallpaper)
-          : getDefaultWallpaperForTheme(normalized);
+        : hasManualSavedNext
+          ? resolveStoredWallpaperForTheme(normalized, savedNextWp)
+          : getDefaultWallpaperForMaterial(materialIdRef.current, wantDark);
       const hasCustomWp =
         isCurrentManualWp ||
-        Boolean(savedForNext.wallpaper && nextWp.id !== THEME_DEFAULT_WALLPAPER_ID[normalized]);
+        Boolean(hasManualSavedNext && nextWp.id !== THEME_DEFAULT_WALLPAPER_ID[normalized]);
 
       const nextSurface = customSurfaceColorRef.current;
       const nextPrimary = customPrimaryColorRef.current;

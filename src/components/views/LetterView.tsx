@@ -1,8 +1,12 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { AudioWaveform, Play, Square, Volume2, VolumeX } from 'lucide-react';
 import { createFaIcon } from '@/components/ui/WebIcon';
+import {
+  VideoControlCapsule,
+  VideoErrorFallback,
+  VideoStatusBadge,
+} from '@/components/ui/VideoCardOverlay';
 
 const Sparkles = createFaIcon('sparkles');
 const Award = createFaIcon('award');
@@ -35,7 +39,11 @@ import {
   enforceBgVideoAttributes,
   ensureBgVideoPlaying,
   normalizePlayableMp4Src,
+  observeVideoVisibility,
+  resetMp4FallbackState,
+  resetVideoElement,
   restartBgVideoLoop,
+  startVideoStallWatchdog,
   tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
 
@@ -460,11 +468,16 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
   const profileCardRef = useRef<HTMLDivElement>(null);
 
   // Card Video Thư Ngỏ 2 lớp (Video 1: Chế độ chờ tự động phát, lặp · Video 2: Thuyết minh Thư Ngỏ có tiếng)
+  const letterVideoCardRef = useRef<HTMLDivElement | null>(null);
   const letterVideo1Ref = useRef<HTMLVideoElement | null>(null);
   const letterVideo2Ref = useRef<HTMLVideoElement | null>(null);
+  const isLetterVideoVisibleRef = useRef<boolean>(true);
   const [letterVid1PlaySrc, setLetterVid1PlaySrc] = useState<string>(LETTER_SLIDE_1_PLAYABLE_URL);
   const [letterVid2PlaySrc, setLetterVid2PlaySrc] = useState<string>(LETTER_SLIDE_2_PLAYABLE_URL);
   const [isLetterVideo2Active, setIsLetterVideo2Active] = useState<boolean>(false);
+  const [isLetterVid1Ready, setIsLetterVid1Ready] = useState<boolean>(false);
+  const [isLetterVid2Ready, setIsLetterVid2Ready] = useState<boolean>(false);
+  const [letterVid1Error, setLetterVid1Error] = useState<boolean>(false);
   const [isLetterVid1Muted, setIsLetterVid1Muted] = useState<boolean>(true);
   const [isLetterVid2Muted, setIsLetterVid2Muted] = useState<boolean>(false);
   const isLetterVideo2ActiveRef = useRef<boolean>(false);
@@ -479,6 +492,41 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
     if (!el || isLetterVideo2ActiveRef.current) return;
     enforceBgVideoAttributes(el, { muted: isLetterVid1MutedRef.current, autoplay: true, loop: true });
     ensureBgVideoPlaying(el, { muted: isLetterVid1MutedRef.current, autoplay: true, loop: true });
+  }, []);
+
+  const retryLetterVideo1 = useCallback(() => {
+    SoundEngine.playTap();
+    const v1 = letterVideo1Ref.current;
+    setLetterVid1Error(false);
+    setIsLetterVid1Ready(false);
+    setLetterVid1PlaySrc(LETTER_SLIDE_1_PLAYABLE_URL);
+    if (v1) {
+      resetMp4FallbackState(v1);
+      v1.src = LETTER_SLIDE_1_PLAYABLE_URL;
+      try {
+        v1.load();
+      } catch {
+        // Ignore reload error
+      }
+      ensureBgVideoPlaying(v1, {
+        muted: isLetterVid1MutedRef.current,
+        autoplay: !isLetterVideo2ActiveRef.current,
+        loop: true,
+      });
+    }
+  }, []);
+
+  const warmUpLetterVideo2 = useCallback(() => {
+    const v2 = letterVideo2Ref.current;
+    if (!v2) return;
+    if (v2.preload !== 'auto') v2.preload = 'auto';
+    if (v2.readyState === 0 && (v2.networkState === 0 || v2.networkState === 3)) {
+      try {
+        v2.load();
+      } catch {
+        // Ignore preload error
+      }
+    }
   }, []);
 
   const toggleLetterVid1Mute = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
@@ -519,16 +567,27 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
     SoundEngine.playTap();
     const v1 = letterVideo1Ref.current;
     const v2 = letterVideo2Ref.current;
-    if (v1 && !v1.paused) {
-      v1.pause();
-    }
     isLetterVideo2ActiveRef.current = true;
     setIsLetterVideo2Active(true);
     if (v2) {
-      try {
-        v2.currentTime = 0;
-      } catch {
-        // Ignore seek errors before metadata
+      v2.preload = 'auto';
+      if (v2.error || v2.networkState === 3) {
+        resetMp4FallbackState(v2);
+        setIsLetterVid2Ready(false);
+        setLetterVid2PlaySrc(LETTER_SLIDE_2_PLAYABLE_URL);
+        v2.src = LETTER_SLIDE_2_PLAYABLE_URL;
+      } else if (v2.readyState >= 2) {
+        setIsLetterVid2Ready(true);
+      }
+      if (v2.readyState >= 2 && v1 && !v1.paused) {
+        v1.pause();
+      }
+      if (v2.readyState >= 1) {
+        try {
+          v2.currentTime = 0;
+        } catch {
+          // Ignore seek errors before metadata
+        }
       }
       v2.muted = isLetterVid2MutedRef.current;
       v2.play().catch(() => {
@@ -560,9 +619,51 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
   }, []);
 
   useEffect(() => {
+    if (isLetterVid1Ready || letterVid1Error) return;
+    return startVideoStallWatchdog(letterVideo1Ref.current, () => {
+      const v1 = letterVideo1Ref.current;
+      if (!v1 || v1.readyState >= 2) return;
+      const recovered = tryRecoverMp4VideoError(v1, LETTER_SLIDE_1_VIDEO_URL, {
+        muted: isLetterVid1MutedRef.current,
+        autoplay: !isLetterVideo2ActiveRef.current,
+        loop: true,
+        onFallbackSrc: (nextSrc) => setLetterVid1PlaySrc(nextSrc),
+      });
+      if (!recovered) setLetterVid1Error(true);
+    });
+  }, [isLetterVid1Ready, letterVid1Error, letterVid1PlaySrc]);
+
+  useEffect(() => {
+    return observeVideoVisibility(letterVideoCardRef.current, (visible) => {
+      isLetterVideoVisibleRef.current = visible;
+      if (!visible) {
+        if (letterVideo1Ref.current && !letterVideo1Ref.current.paused) letterVideo1Ref.current.pause();
+        if (letterVideo2Ref.current && !letterVideo2Ref.current.paused) letterVideo2Ref.current.pause();
+        return;
+      }
+      if (isLetterVideo2ActiveRef.current) {
+        const v2 = letterVideo2Ref.current;
+        if (v2 && v2.paused) {
+          v2.muted = isLetterVid2MutedRef.current;
+          v2.play().catch(() => {});
+        }
+        return;
+      }
+      const v1 = letterVideo1Ref.current;
+      if (v1 && v1.paused) {
+        ensureBgVideoPlaying(v1, {
+          muted: isLetterVid1MutedRef.current,
+          autoplay: true,
+          loop: true,
+        });
+      }
+    });
+  }, []);
+
+  useEffect(() => {
     if (typeof document === 'undefined') return;
     const resumeActiveLetterVideo = () => {
-      if (document.hidden) return;
+      if (document.hidden || !isLetterVideoVisibleRef.current) return;
       if (isLetterVideo2ActiveRef.current) {
         const v2 = letterVideo2Ref.current;
         if (v2 && v2.paused) {
@@ -594,6 +695,8 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
       window.removeEventListener('pageshow', resumeActiveLetterVideo);
       window.removeEventListener('pointerdown', resumeActiveLetterVideo);
       window.removeEventListener('touchstart', resumeActiveLetterVideo);
+      resetVideoElement(letterVideo1Ref.current);
+      resetVideoElement(letterVideo2Ref.current);
     };
   }, [introState]);
 
@@ -1917,6 +2020,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                         data-element-type="card"
                         data-element-page="letter"
                         data-element-parent="letter-main-card"
+                        ref={letterVideoCardRef}
                         style={
                           heroCardHeight
                             ? {
@@ -1932,7 +2036,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                           !heroCardHeight && 'aspect-video min-h-[260px] sm:min-h-[300px]'
                         )}
                       >
-                        <div className="relative flex-1 w-full h-full rounded-[var(--radius-card,14px)] overflow-hidden bg-slate-950">
+                        <div className="relative flex-1 w-full h-full rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
                           {/* VIDEO 1 (Mặc định: Autoplay, Muted, Loop) */}
                           <video
                             id="letter-vid-1"
@@ -1949,6 +2053,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                             aria-hidden="true"
                             tabIndex={-1}
                             onLoadedMetadata={(e) => {
+                              setLetterVid1Error(false);
                               if (isLetterVideo2ActiveRef.current) return;
                               ensureBgVideoPlaying(e.currentTarget, {
                                 muted: isLetterVid1MutedRef.current,
@@ -1957,6 +2062,8 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                               });
                             }}
                             onLoadedData={(e) => {
+                              setIsLetterVid1Ready(true);
+                              setLetterVid1Error(false);
                               if (isLetterVideo2ActiveRef.current) return;
                               ensureBgVideoPlaying(e.currentTarget, {
                                 muted: isLetterVid1MutedRef.current,
@@ -1965,6 +2072,8 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                               });
                             }}
                             onCanPlay={(e) => {
+                              setIsLetterVid1Ready(true);
+                              setLetterVid1Error(false);
                               if (isLetterVideo2ActiveRef.current) return;
                               ensureBgVideoPlaying(e.currentTarget, {
                                 muted: isLetterVid1MutedRef.current,
@@ -1973,14 +2082,31 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                               });
                             }}
                             onPlaying={(e) => {
+                              setIsLetterVid1Ready(true);
+                              setLetterVid1Error(false);
                               enforceBgVideoAttributes(e.currentTarget, {
                                 muted: isLetterVid1MutedRef.current,
                                 autoplay: true,
                                 loop: true,
                               });
                             }}
+                            onStalled={(e) => {
+                              if (e.currentTarget.readyState < 2) {
+                                const recovered = tryRecoverMp4VideoError(
+                                  e.currentTarget,
+                                  LETTER_SLIDE_1_VIDEO_URL,
+                                  {
+                                    muted: isLetterVid1MutedRef.current,
+                                    autoplay: !isLetterVideo2ActiveRef.current,
+                                    loop: true,
+                                    onFallbackSrc: (nextSrc) => setLetterVid1PlaySrc(nextSrc),
+                                  }
+                                );
+                                if (!recovered) setLetterVid1Error(true);
+                              }
+                            }}
                             onPause={(e) => {
-                              if (isLetterVideo2ActiveRef.current) return;
+                              if (isLetterVideo2ActiveRef.current || !isLetterVideoVisibleRef.current) return;
                               if (typeof document !== 'undefined' && document.hidden) return;
                               if (e.currentTarget.seeking) return;
                               ensureBgVideoPlaying(e.currentTarget, {
@@ -1998,16 +2124,19 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                               });
                             }}
                             onError={(e) => {
-                              tryRecoverMp4VideoError(e.currentTarget, LETTER_SLIDE_1_VIDEO_URL, {
+                              const recovered = tryRecoverMp4VideoError(e.currentTarget, LETTER_SLIDE_1_VIDEO_URL, {
                                 muted: isLetterVid1MutedRef.current,
-                                autoplay: true,
+                                autoplay: !isLetterVideo2ActiveRef.current,
                                 loop: true,
                                 onFallbackSrc: (nextSrc) => setLetterVid1PlaySrc(nextSrc),
                               });
+                              if (!recovered) setLetterVid1Error(true);
                             }}
                             className={cn(
                               'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
-                              isLetterVideo2Active ? 'opacity-0 pointer-events-none z-[1]' : 'opacity-100 z-[2]'
+                              isLetterVideo2Active && isLetterVid2Ready
+                                ? 'opacity-0 pointer-events-none z-[1]'
+                                : 'opacity-100 z-[2]'
                             )}
                           />
 
@@ -2026,6 +2155,67 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                             controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
                             aria-hidden="true"
                             tabIndex={-1}
+                            onLoadedMetadata={(e) => {
+                              if (isLetterVideo2ActiveRef.current && e.currentTarget.readyState >= 2) {
+                                setIsLetterVid2Ready(true);
+                                ensureBgVideoPlaying(e.currentTarget, {
+                                  muted: isLetterVid2MutedRef.current,
+                                  autoplay: true,
+                                  loop: true,
+                                });
+                              }
+                            }}
+                            onLoadedData={(e) => {
+                              setIsLetterVid2Ready(true);
+                              if (isLetterVideo2ActiveRef.current && e.currentTarget.paused) {
+                                ensureBgVideoPlaying(e.currentTarget, {
+                                  muted: isLetterVid2MutedRef.current,
+                                  autoplay: true,
+                                  loop: true,
+                                });
+                              }
+                            }}
+                            onCanPlay={(e) => {
+                              setIsLetterVid2Ready(true);
+                              if (isLetterVideo2ActiveRef.current && e.currentTarget.paused) {
+                                ensureBgVideoPlaying(e.currentTarget, {
+                                  muted: isLetterVid2MutedRef.current,
+                                  autoplay: true,
+                                  loop: true,
+                                });
+                              }
+                            }}
+                            onPlaying={(e) => {
+                              setIsLetterVid2Ready(true);
+                              if (letterVideo1Ref.current && !letterVideo1Ref.current.paused) {
+                                letterVideo1Ref.current.pause();
+                              }
+                              enforceBgVideoAttributes(e.currentTarget, {
+                                muted: isLetterVid2MutedRef.current,
+                                autoplay: true,
+                                loop: true,
+                              });
+                            }}
+                            onPause={(e) => {
+                              if (!isLetterVideo2ActiveRef.current || !isLetterVideoVisibleRef.current) return;
+                              if (typeof document !== 'undefined' && document.hidden) return;
+                              if (e.currentTarget.seeking) return;
+                              ensureBgVideoPlaying(e.currentTarget, {
+                                muted: isLetterVid2MutedRef.current,
+                                autoplay: true,
+                                loop: true,
+                              });
+                            }}
+                            onStalled={(e) => {
+                              if (isLetterVideo2ActiveRef.current && e.currentTarget.readyState < 2) {
+                                tryRecoverMp4VideoError(e.currentTarget, LETTER_SLIDE_2_VIDEO_URL, {
+                                  muted: isLetterVid2MutedRef.current,
+                                  autoplay: true,
+                                  loop: true,
+                                  onFallbackSrc: (nextSrc) => setLetterVid2PlaySrc(nextSrc),
+                                });
+                              }
+                            }}
                             onEnded={(e) => {
                               if (!isLetterVideo2ActiveRef.current) return;
                               restartBgVideoLoop(e.currentTarget, {
@@ -2035,133 +2225,87 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                               });
                             }}
                             onError={(e) => {
-                              tryRecoverMp4VideoError(e.currentTarget, LETTER_SLIDE_2_VIDEO_URL, {
+                              const recovered = tryRecoverMp4VideoError(e.currentTarget, LETTER_SLIDE_2_VIDEO_URL, {
                                 muted: isLetterVid2MutedRef.current,
                                 autoplay: isLetterVideo2ActiveRef.current,
                                 loop: true,
                                 onFallbackSrc: (nextSrc) => setLetterVid2PlaySrc(nextSrc),
                               });
+                              if (!recovered && isLetterVideo2ActiveRef.current) {
+                                stopAndReturnToLetterVideo1();
+                              }
                             }}
                             className={cn(
                               'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
-                              isLetterVideo2Active ? 'opacity-100 z-[3]' : 'opacity-0 pointer-events-none z-[1]'
+                              isLetterVideo2Active && isLetterVid2Ready
+                                ? 'opacity-100 z-[3]'
+                                : 'opacity-0 pointer-events-none z-[1]'
                             )}
                           />
 
-                          {/* Lớp phủ nhẹ ở đáy để nổi bật nút */}
+                          {letterVid1Error && !isLetterVideo2Active && (
+                            <VideoErrorFallback
+                              message="Luồng video Thư Ngỏ tạm thời bị gián đoạn. Bấm để thử phát lại."
+                              retryLabel="Thử phát lại"
+                              onRetry={retryLetterVideo1}
+                            />
+                          )}
+
+                          {/* Lớp phủ tương phản đáy để nổi bật chữ và nút */}
                           <div
                             aria-hidden="true"
-                            className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none z-[5]"
+                            className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none z-[5]"
                           />
 
                           {/* Nhãn trạng thái góc trên trái */}
-                          <div className="absolute top-3 left-3 sm:top-4 sm:left-4 flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white text-xs font-medium z-20 pointer-events-none">
-                            <span
-                              id="letter-status-dot"
-                              className={cn(
-                                'w-2 h-2 rounded-full animate-pulse',
-                                isLetterVideo2Active ? 'bg-amber-400' : 'bg-cyan-400'
-                              )}
+                          <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 pointer-events-none">
+                            <VideoStatusBadge
+                              id="letter-status-label"
+                              isActiveSecondary={isLetterVideo2Active}
+                              label={
+                                isLetterVideo2Active
+                                  ? !isLetterVid2Ready
+                                    ? 'Video 2 • Đang tải...'
+                                    : isLetterVid2Muted
+                                      ? 'Video 2 • Đang tắt âm'
+                                      : 'Video 2 • Đang đọc thư'
+                                  : isLetterVid1Muted
+                                    ? 'Video 1 • Chế độ chờ'
+                                    : 'Video 1 • Đang bật âm'
+                              }
                             />
-                            <span id="letter-status-label">
-                              {isLetterVideo2Active
-                                ? isLetterVid2Muted
-                                  ? 'Video 2 • Đang tắt âm'
-                                  : 'Video 2 • Đang đọc thư'
-                                : isLetterVid1Muted
-                                  ? 'Video 1 • Chế độ chờ'
-                                  : 'Video 1 • Đang bật âm'}
-                            </span>
                           </div>
 
                           {/* TIÊU ĐỀ & MÔ TẢ TRONG CARD */}
-                          <div className="absolute bottom-16 sm:bottom-20 inset-x-0 px-5 text-center pointer-events-none z-10">
-                            <span className="inline-block px-2.5 py-0.5 mb-1 sm:mb-1.5 rounded-md bg-white/10 backdrop-blur-md border border-white/15 typo-badge font-semibold uppercase tracking-wider text-cyan-300">
-                              Thư Ngỏ • Interactive Letter
-                            </span>
+                          <div className="absolute bottom-16 sm:bottom-[74px] inset-x-0 px-5 text-center pointer-events-none z-10">
+                            <p className="typo-badge font-semibold uppercase tracking-[0.14em] text-sky-200/95 drop-shadow m-0 mb-1">
+                              Thư Ngỏ · Interactive Letter
+                            </p>
                             <h3 className="text-lg sm:text-2xl font-extrabold text-white tracking-tight drop-shadow-md m-0">
                               Thư Ngỏ Nguyễn Hùng Thái
                             </h3>
-                            <p className="text-xs sm:text-sm text-slate-200/90 mt-0.5 sm:mt-1 max-w-lg mx-auto drop-shadow m-0">
+                            <p className="text-xs sm:text-sm text-slate-100/95 mt-0.5 sm:mt-1 max-w-lg mx-auto drop-shadow m-0 line-clamp-2">
                               Hành trình 22+ năm xây dựng hệ thống CS &amp; CX bền vững
                             </p>
                           </div>
 
-                          {/* CỤM NÚT ĐIỀU KHIỂN TRUNG TÂM Ở ĐÁY VIDEO */}
+                          {/* CỤM NÚT ĐIỀU KHIỂN ĐỒNG BỘ CHẤT LIỆU Ở ĐÁY VIDEO */}
                           <div className="absolute bottom-3.5 sm:bottom-5 inset-x-0 flex justify-center px-4 z-20">
-                            {!isLetterVideo2Active ? (
-                              <div
-                                id="letter-btn-group-video-1"
-                                className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(99,102,241,0.45)] hover:shadow-[0_0_38px_rgba(56,189,248,0.85)] hover:scale-105 transition-all duration-300"
-                              >
-                                <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#38bdf8,#818cf8,#e879f9,#22d3ee,#38bdf8)]" />
-                                <div className="relative flex items-center bg-slate-950/90 backdrop-blur-xl rounded-full p-1 text-white">
-                                  <button
-                                    type="button"
-                                    onClick={toggleLetterVid1Mute}
-                                    title={isLetterVid1Muted ? 'Bật âm thanh Video 1' : 'Tắt âm thanh Video 1'}
-                                    aria-label={isLetterVid1Muted ? 'Bật âm thanh Video 1' : 'Tắt âm thanh Video 1'}
-                                    className="w-9 h-9 rounded-full bg-white/10 hover:bg-indigo-500/40 flex items-center justify-center text-cyan-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
-                                  >
-                                    {isLetterVid1Muted ? (
-                                      <VolumeX className="w-4 h-4" />
-                                    ) : (
-                                      <Volume2 className="w-4 h-4" />
-                                    )}
-                                  </button>
-                                  <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
-                                  <button
-                                    type="button"
-                                    onClick={switchToLetterVideo2}
-                                    className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
-                                  >
-                                    <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
-                                      <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-                                    </span>
-                                    <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-cyan-100 to-indigo-200 bg-clip-text text-transparent whitespace-nowrap">
-                                      Nghe thư ngỏ
-                                    </span>
-                                    <Sparkles className="w-4 h-4 text-cyan-400 group-hover:rotate-12 transition-transform shrink-0" />
-                                  </button>
-                                </div>
-                              </div>
-                            ) : (
-                              <div
-                                id="letter-btn-group-video-2"
-                                className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(244,63,94,0.5)] hover:shadow-[0_0_38px_rgba(251,146,60,0.9)] hover:scale-105 transition-all duration-300"
-                              >
-                                <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#f43f5e,#f59e0b,#fb7185,#f97316,#f43f5e)]" />
-                                <div className="relative flex items-center bg-rose-950/90 backdrop-blur-xl rounded-full p-1 text-white">
-                                  <button
-                                    type="button"
-                                    onClick={toggleLetterVid2Mute}
-                                    title={isLetterVid2Muted ? 'Bật âm thanh Video 2' : 'Tắt âm thanh Video 2'}
-                                    aria-label={isLetterVid2Muted ? 'Bật âm thanh Video 2' : 'Tắt âm thanh Video 2'}
-                                    className="w-9 h-9 rounded-full bg-white/10 hover:bg-rose-500/40 flex items-center justify-center text-amber-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
-                                  >
-                                    {isLetterVid2Muted ? (
-                                      <VolumeX className="w-4 h-4" />
-                                    ) : (
-                                      <Volume2 className="w-4 h-4" />
-                                    )}
-                                  </button>
-                                  <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
-                                  <button
-                                    type="button"
-                                    onClick={stopAndReturnToLetterVideo1}
-                                    className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
-                                  >
-                                    <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
-                                      <Square className="w-3 h-3 fill-current" />
-                                    </span>
-                                    <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-amber-100 to-rose-200 bg-clip-text text-transparent whitespace-nowrap">
-                                      Dừng nghe
-                                    </span>
-                                    <AudioWaveform className="w-4 h-4 text-amber-400 animate-pulse shrink-0" />
-                                  </button>
-                                </div>
-                              </div>
-                            )}
+                            <VideoControlCapsule
+                              groupId={isLetterVideo2Active ? 'letter-btn-group-video-2' : 'letter-btn-group-video-1'}
+                              isSecondaryActive={isLetterVideo2Active}
+                              isSecondaryReady={isLetterVid2Ready}
+                              isMuted={isLetterVideo2Active ? isLetterVid2Muted : isLetterVid1Muted}
+                              primaryPlayLabel="Nghe thư ngỏ"
+                              secondaryStopLabel="Dừng nghe"
+                              loadingLabel="Đang tải..."
+                              muteLabel={isLetterVideo2Active ? 'Tắt âm thanh Video 2' : 'Tắt âm thanh Video 1'}
+                              unmuteLabel={isLetterVideo2Active ? 'Bật âm thanh Video 2' : 'Bật âm thanh Video 1'}
+                              onWarmUp={warmUpLetterVideo2}
+                              onToggleMute={isLetterVideo2Active ? toggleLetterVid2Mute : toggleLetterVid1Mute}
+                              onPlaySecondary={switchToLetterVideo2}
+                              onStopSecondary={stopAndReturnToLetterVideo1}
+                            />
                           </div>
                         </div>
                       </div>

@@ -17,8 +17,8 @@ export const DEFAULT_MATERIAL_ID: BuiltInMaterialId = 'liquid-glass';
 export const FIXED_DESIGN_SYSTEM_LIGHT_STYLE = 'liquid-glass' as const;
 export const FIXED_DESIGN_SYSTEM_DARK_STYLE = 'dark-liquid-glass' as const;
 
-/** GPU-safe smooth transition duration when switching Materials (250-400ms range) */
-export const MATERIAL_TRANSITION_DURATION_MS = 320;
+/** GPU-safe smooth transition duration when switching Materials (crossfade + sheen sweep) */
+export const MATERIAL_TRANSITION_DURATION_MS = 560;
 
 /** All 10 built-in curated Materials */
 export const BUILT_IN_MATERIAL_IDS: readonly BuiltInMaterialId[] = [

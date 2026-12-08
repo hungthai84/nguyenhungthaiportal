@@ -20,9 +20,94 @@
 /* ========================================================================= */
 
 /* ------------------------------------------------------------------------- */
-/* 1. SMOOTH GPU-SAFE MATERIAL TRANSITION (250ms–360ms, NO LAYOUT SHIFT)     */
+/* 1. SMOOTH GPU-SAFE MATERIAL & BACKGROUND TRANSITION SYSTEM                */
 /* ------------------------------------------------------------------------- */
+@keyframes umsBgOutgoingDissolve {
+  0% {
+    opacity: var(--ums-transition-peak-opacity, 1);
+    transform: translateZ(0) scale3d(1, 1, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateZ(0) scale3d(1.018, 1.018, 1);
+  }
+}
+
+@keyframes umsBgIncomingBloom {
+  0% {
+    opacity: 0;
+    transform: translateZ(0) scale3d(0.992, 0.992, 1);
+  }
+  38% {
+    opacity: var(--ums-incoming-peak-opacity, 0.72);
+    transform: translateZ(0) scale3d(1, 1, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateZ(0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes umsBgSpecularSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-72%, -10%, 0) rotate(-12deg);
+  }
+  42% {
+    opacity: 0.62;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(72%, 10%, 0) rotate(-12deg);
+  }
+}
+
+.ums-bg-transition-stage {
+  contain: layout paint style;
+  will-change: opacity, transform;
+}
+
+.ums-bg-outgoing-layer {
+  will-change: opacity, transform;
+  animation: umsBgOutgoingDissolve 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ums-bg-incoming-layer {
+  will-change: opacity, transform;
+  animation: umsBgIncomingBloom 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ums-bg-sweep-layer {
+  inset: -25%;
+  width: 150%;
+  height: 150%;
+  will-change: opacity, transform;
+  animation: umsBgSpecularSweep 580ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Global Page Material Canvas when no custom image/video wallpaper is active */
+html[data-ums="active"][data-material-id][data-has-wallpaper="false"] #global-wallpaper-layer .ambient-layer-base {
+  background-color: var(--ums-base-color, var(--app-bg-base, var(--color-bg)));
+  background-image:
+    var(--ums-ambient-light, none),
+    var(--ums-texture-pattern, none),
+    var(--ums-page-bg, var(--app-bg-gradient, var(--ambient-base-bg)));
+  background-size:
+    100% 100%,
+    var(--ums-texture-size, auto),
+    100% 100%;
+  background-position: center;
+  background-repeat:
+    no-repeat,
+    var(--ums-texture-repeat, repeat),
+    no-repeat;
+}
+
 html[data-ums="active"][data-material-transitioning="true"] :is(
+  #global-wallpaper-layer,
+  #global-wallpaper-layer .ambient-layer-base,
+  #global-wallpaper-layer .ambient-layer-depth,
+  #global-wallpaper-layer .ambient-layer-transition,
   #app-header,
   #app-footer,
   [data-shell-surface="header"],
@@ -33,23 +118,48 @@ html[data-ums="active"][data-material-transitioning="true"] :is(
   [data-section-card="true"],
   .bento-card,
   .glass-card,
+  .exp-bento-surface-card,
+  .education-card,
+  .education-course-card,
+  .project-card,
+  .service-card,
+  .domain-card,
+  .system-card-tile,
+  .home-hero-card,
   [data-subcard="true"],
   .sub-card,
   .nested-card,
+  [data-mini-card="true"],
+  .mini-card,
+  #footer-nav-capsule,
+  #footer-prev-btn,
+  #footer-next-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #weather-widget-card,
+  .banner-control-pill,
   .theme-modal-card,
   .spring-dropdown-menu,
   .theme-popup
 ) {
   transition:
-    background 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1),
-    backdrop-filter 320ms ease,
-    -webkit-backdrop-filter 320ms ease;
+    background-color 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    outline-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 440ms ease,
+    -webkit-backdrop-filter 440ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ums-bg-outgoing-layer,
+  .ums-bg-incoming-layer,
+  .ums-bg-sweep-layer {
+    animation: none;
+    display: none;
+  }
+
   html[data-ums="active"][data-material-transitioning="true"] * {
     transition-duration: 0.01ms;
   }

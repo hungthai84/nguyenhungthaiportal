@@ -138,21 +138,86 @@ export function restartBgVideoLoop(
     loop: true,
   });
   try {
-    if (Number.isFinite(el.duration) && el.duration > 0) {
-      el.currentTime = 0;
-    } else {
-      el.currentTime = 0;
-    }
+    el.currentTime = 0;
   } catch {
     try {
       el.load();
-    } catch {}
+    } catch {
+      // Ignore reload error
+    }
   }
   ensureBgVideoPlaying(el, {
     ...options,
     autoplay: true,
     loop: true,
   });
+}
+
+/**
+ * Observes whether a media container is currently visible inside the viewport.
+ * Allows callers to pause offscreen videos cleanly to eliminate multi-decoder
+ * GPU stutter/lag on scroll & mobile devices, and resume when visible again.
+ */
+export function observeVideoVisibility(
+  targetEl: Element | null,
+  onVisibilityChange: (isVisible: boolean) => void,
+  threshold: number = 0.05
+): () => void {
+  if (!targetEl || typeof window === 'undefined') {
+    onVisibilityChange(true);
+    return () => {};
+  }
+  if (typeof IntersectionObserver === 'undefined') {
+    onVisibilityChange(true);
+    return () => {};
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        onVisibilityChange(entry.isIntersecting && entry.intersectionRatio >= 0);
+      }
+    },
+    { threshold, rootMargin: '80px 0px' }
+  );
+
+  observer.observe(targetEl);
+  return () => observer.disconnect();
+}
+
+/**
+ * Starts a watchdog timer for an HTML5 <video> element that fires `onStalled`
+ * if the stream fails to decode at least `HAVE_CURRENT_DATA` (`readyState >= 2`)
+ * within `timeoutMs`.
+ */
+export function startVideoStallWatchdog(
+  el: HTMLVideoElement | null,
+  onStalled: () => void,
+  timeoutMs: number = 4800
+): () => void {
+  if (!el || typeof window === 'undefined') return () => {};
+  if (el.readyState >= 2) return () => {};
+
+  const timer = window.setTimeout(() => {
+    if (!el.isConnected || el.readyState >= 2) return;
+    onStalled();
+  }, timeoutMs);
+
+  return () => window.clearTimeout(timer);
+}
+
+/**
+ * Cleanly pauses and releases an HTML5 <video> decoder buffer on unmount.
+ */
+export function resetVideoElement(el: HTMLVideoElement | null): void {
+  if (!el) return;
+  try {
+    if (!el.paused) el.pause();
+    el.removeAttribute('src');
+    el.load();
+  } catch {
+    // Ignore cleanup errors
+  }
 }
 
 const MP4_PROXY_ELIGIBLE_EXACT_HOSTS = new Set([

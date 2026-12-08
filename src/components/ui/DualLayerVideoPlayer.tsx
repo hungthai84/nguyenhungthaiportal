@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 import {
   enforceBgVideoAttributes,
   ensureBgVideoPlaying,
+  observeVideoVisibility,
   restartBgVideoLoop,
   normalizePlayableMp4Src,
   resetMp4FallbackState,
@@ -86,9 +87,43 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
 }) => {
   const { showToast } = useToast();
   const { language } = useLanguage();
-  const { cardStyle } = useTheme();
-  const resolvedTheme = resolveTheme(cardStyle);
-  const { circleStage } = resolvedTheme.componentPresets;
+  const { cardStyle, activeMaterial, materialAppearance, isDark } = useTheme();
+  const effectiveDark = materialAppearance ? materialAppearance === 'dark' : isDark;
+  const resolvedThemeIdForMaterial =
+    activeMaterial && activeMaterial.id !== 'liquid-glass'
+      ? activeMaterial.id === 'porcelain-ceramic'
+        ? effectiveDark
+          ? 'porcelain-ceramic-dark'
+          : 'porcelain-ceramic-light'
+        : cardStyle
+      : cardStyle;
+  const resolvedTheme = resolveTheme(resolvedThemeIdForMaterial);
+  const baseCircleStage = resolvedTheme.componentPresets.circleStage;
+  const circleStage =
+    activeMaterial?.id === 'porcelain-ceramic'
+      ? {
+          ...baseCircleStage,
+          videoCapsuleBg: effectiveDark
+            ? 'linear-gradient(145deg, #1A315B 0%, #10203E 60%, #0B162C 100%)'
+            : 'linear-gradient(145deg, #FFFFFF 0%, #EDF4FF 58%, #E1ECFE 100%)',
+          videoCapsuleText: effectiveDark ? '#EFF5FF' : '#102143',
+          videoCapsuleBorder: effectiveDark
+            ? '1.5px solid rgba(96, 165, 250, 0.55)'
+            : '1.5px solid #8FB2E8',
+          videoCapsuleShadow: effectiveDark
+            ? '0 10px 24px -4px rgba(2, 7, 18, 0.7), inset 0 0 0 1px rgba(191, 219, 254, 0.2)'
+            : '0 10px 22px -4px rgba(15, 38, 92, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.92)',
+        }
+      : {
+          ...baseCircleStage,
+          videoCapsuleBg: `var(--ums-navigation-bg, ${baseCircleStage.videoCapsuleBg})`,
+          videoCapsuleText: effectiveDark
+            ? 'var(--text-primary, #F8FAFC)'
+            : 'var(--text-primary, #0F172A)',
+          videoCapsuleBorder: `1.5px solid var(--ums-navigation-border, ${baseCircleStage.videoCapsuleBorder})`,
+          videoCapsuleShadow: `var(--ums-navigation-shadow, ${baseCircleStage.videoCapsuleShadow})`,
+        };
+  const supportsMaterialBlur = activeMaterial?.supportsBlur ?? false;
   const isEn = language === 'en';
   const video1Ref = useRef<HTMLVideoElement | null>(null);
   const video2Ref = useRef<HTMLVideoElement | null>(null);
@@ -327,12 +362,34 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
     }
   }, [enforceVideoAttributes, getVideo2StreamUrl, loadVideo1, muteVideo1, tryStartVideo2, video1Id, resolvedVideo1Src, video2Id, resolvedVideo2Src, yt1Id, yt2Id]);
 
+  const isVisibleRef = useRef<boolean>(true);
+
+  useEffect(() => {
+    return observeVideoVisibility(rootRef.current, (visible) => {
+      isVisibleRef.current = visible;
+      const v1 = video1Ref.current;
+      const v2 = video2Ref.current;
+      if (!visible || (typeof document !== 'undefined' && document.hidden)) {
+        if (v1 && !v1.paused) v1.pause();
+        if (v2 && !v2.paused) v2.pause();
+        return;
+      }
+      if (isPlayingIntroRef.current) {
+        if (v2 && video2StageRef.current !== 'iframe' && v2.paused) {
+          tryStartVideo2(v2, isAudioOnRef.current);
+        }
+      } else if (autoPlayVideo1 && v1 && video1StageRef.current !== 'iframe' && v1.paused) {
+        tryStartVideo1(v1, isAudioOnRef.current);
+      }
+    });
+  }, [autoPlayVideo1, tryStartVideo1, tryStartVideo2]);
+
   useEffect(() => {
     if (typeof document === 'undefined') return;
     const handleVisibilityChange = () => {
       const v1 = video1Ref.current;
       const v2 = video2Ref.current;
-      if (document.hidden) {
+      if (document.hidden || !isVisibleRef.current) {
         if (v1 && !v1.paused) v1.pause();
         if (v2 && !v2.paused) v2.pause();
       } else if (isPlayingIntroRef.current) {
@@ -1115,7 +1172,15 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
         </>
       ) : (
         <div
-          style={{ borderRadius: '999px' }}
+          style={{
+            borderRadius: '999px',
+            background: circleStage.videoCapsuleBg,
+            color: circleStage.videoCapsuleText,
+            border: circleStage.videoCapsuleBorder,
+            boxShadow: circleStage.videoCapsuleShadow,
+            backdropFilter: supportsMaterialBlur ? 'blur(12px) saturate(140%)' : 'none',
+            WebkitBackdropFilter: supportsMaterialBlur ? 'blur(12px) saturate(140%)' : 'none',
+          }}
           className={cn(
             'theme-video-capsule video-play-btn',
             'video-play-btn--about bottom-3 right-3 sm:bottom-4 sm:right-4',

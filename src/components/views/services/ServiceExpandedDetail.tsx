@@ -109,6 +109,8 @@ export interface ServiceScaleOrigin {
 interface ExpandedBentoTileProps {
   tileId: BentoTileId;
   tileBgCss: string;
+  col?: string;
+  row?: string;
   useStudioPastel?: boolean;
   fxMode?: 'spotlight-3d' | 'float-shadow' | 'neon' | 'minimal';
   prefersReducedMotion?: boolean;
@@ -119,6 +121,8 @@ interface ExpandedBentoTileProps {
 const ExpandedBentoTile: React.FC<ExpandedBentoTileProps> = ({
   tileId,
   tileBgCss,
+  col,
+  row,
   useStudioPastel = false,
   fxMode = 'spotlight-3d',
   prefersReducedMotion = false,
@@ -222,7 +226,13 @@ const ExpandedBentoTile: React.FC<ExpandedBentoTileProps> = ({
       onMouseLeave={handleMouseLeave}
       onMouseDown={handleMouseDown}
       onClick={handleTileClick}
-      style={useStudioPastel ? { ['--bento-tile-bg' as string]: tileBgCss } : undefined}
+      style={
+        {
+          ...(useStudioPastel ? { ['--bento-tile-bg' as string]: tileBgCss } : {}),
+          ...(col ? { ['--col' as string]: col } : {}),
+          ...(row ? { ['--row' as string]: row } : {}),
+        } as React.CSSProperties
+      }
       className={`u420-t bento-item service-bento-tile service-bento-studio-card bento-studio-card bento-card bento-border card-reveal ${
         isVisible ? 'is-visible' : ''
       } relative overflow-hidden flex flex-col ${
@@ -426,8 +436,6 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           : 'service-expanded-theme-sync'
       }`}
       style={{
-        height: lockToGridHeight ? `${minHeightPx}px` : undefined,
-        maxHeight: lockToGridHeight ? `${minHeightPx}px` : undefined,
         minHeight: minHeightPx && !isMobileExpand ? `${minHeightPx}px` : undefined,
         borderRadius: useStudioPastel ? 16 : undefined,
         transformOrigin: `${originX} ${originY}`,
@@ -453,11 +461,11 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         />
       )}
       <style>{U420_STYLES}</style>
-      {/* 4-Column Responsive Bento Grid (.bento-container / .bento-item) + Lucian UX/UI #420 hover lift & Click Scale Up */}
+      {/* 3-Column Bento Grid (--col / --row) + Lucian UX/UI #420 hover lift & Click Scale Up */}
       <style>{`
         html #services-page-container #services-expanded-card .bento-container {
           display: grid !important;
-          grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+          grid-template-columns: minmax(0, 1fr) !important;
           grid-auto-flow: dense !important;
           gap: 15px !important;
           width: 100% !important;
@@ -468,13 +476,15 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         html #services-page-container #services-expanded-card .bento-item {
           font-family: 'Play', sans-serif;
           border-radius: var(--radius-card, 16px) !important;
-          padding: 20px !important;
+          padding: 18px !important;
           width: 100% !important;
-          height: 100% !important;
+          height: auto !important;
           min-width: 0 !important;
           margin: 0 !important;
           align-self: stretch !important;
           box-sizing: border-box !important;
+          grid-column: auto !important;
+          grid-row: auto !important;
           transform-origin: center center;
           transition:
             transform 0.46s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -482,24 +492,30 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             border-color 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
         }
 
+        @media (min-width: 50rem) {
+          html #services-page-container #services-expanded-card .bento-container {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            grid-template-rows: repeat(3, auto) !important;
+            gap: 15px !important;
+          }
+
+          html #services-page-container #services-expanded-card .bento-item {
+            grid-column: var(--col, auto) !important;
+            grid-row: var(--row, auto) !important;
+            height: 100% !important;
+            padding: 22px !important;
+          }
+        }
+
         html #services-page-container #services-expanded-card:not(.service-expanded-theme-sync) .bento-item {
           background: var(--bento-tile-bg, #1e293b) !important;
           border-radius: 24px !important;
-          padding: 24px !important;
           border: 1px solid rgba(255, 255, 255, 0.12) !important;
           color: #ffffff !important;
           box-shadow:
             0 12px 26px -8px rgba(0, 0, 0, 0.48),
             0 4px 12px -3px rgba(0, 0, 0, 0.32),
             inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
-        }
-
-        html #services-page-container #services-expanded-card .bento-container .col-span-2 {
-          grid-column: span 2;
-        }
-
-        html #services-page-container #services-expanded-card .bento-container .row-span-2 {
-          grid-row: span 2;
         }
 
         html #services-page-container #services-expanded-card .service-bento-studio-card h2:not(.gradient-text),
@@ -797,23 +813,14 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           z-index: 15;
         }
 
-        /* Tablet Responsiveness (769px - 1099px): 2-column dense asymmetric Bento */
-        @media (max-width: 1099px) {
+        @media (max-width: 49.99rem) {
           html #services-page-container #services-expanded-card .bento-container {
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            grid-template-columns: minmax(0, 1fr) !important;
             gap: 15px !important;
           }
-        }
-
-        /* Mobile Responsiveness */
-        @media (max-width: 768px) {
-          html #services-page-container #services-expanded-card .bento-container {
-            grid-template-columns: 1fr !important;
-            gap: 14px !important;
-          }
           html #services-page-container #services-expanded-card .bento-item {
-            grid-column: span 1 !important;
-            grid-row: span 1 !important;
+            grid-column: auto !important;
+            grid-row: auto !important;
             border-radius: 20px !important;
             padding: 18px !important;
             height: auto !important;
@@ -874,7 +881,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         </motion.button>
       </div>
 
-      {/* Bố cục 4-Column Responsive Bento Grid (.bento-container / .bento-item / .col-span-2 / .row-span-2) */}
+      {/* Bố cục Bento Grid 3 Cột (Pattern 2: 1x1 + 1x1 + 1x3 + 2x2 + 1x1 + 2x1) */}
       <motion.div
         key={expandedDomain.id}
         ref={expandedBodyRef}
@@ -896,16 +903,244 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             : { duration: 0.48, delay: 0.2, ease: smoothEase }
         }
         data-layout="bento-grid"
-        className="bento-container service-bento-grid w-full min-w-0"
+        className="bento-container bento-grid service-bento-grid w-full min-w-0"
       >
-        {/* BENTO ITEM 1 (Cols 1-2, Row 1): Tổng Quan Lĩnh Vực — 2x1 nổi bật */}
+        {/* BENTO ITEM 1 (--row: span 1 | Col 1, Row 1): Doanh nghiệp tiêu biểu */}
+        <ExpandedBentoTile
+          tileId="partners"
+          row="span 1"
+          useStudioPastel={useStudioPastel}
+          fxMode="float-shadow"
+          prefersReducedMotion={prefersReducedMotion}
+          tileBgCss="linear-gradient(135deg, #1f2937 0%, #111827 100%)"
+          className={`justify-between gap-3.5 ${useStudioPastel ? 'bg-gray-800/90' : ''}`}
+        >
+          <div className="relative z-10 flex flex-col gap-1.5 max-[799px]:pr-11">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <Building2 className="w-5 h-5 shrink-0 text-purple-400 service-light-purple" />
+                <h3 className="bento-unified-title font-play typo-h4 font-bold text-white tracking-tight m-0 truncate">
+                  {isEn ? 'Enterprise Partners' : 'Doanh nghiệp tiêu biểu'}
+                </h3>
+              </div>
+              <span className="text-xs font-bold text-purple-300 service-light-purple shrink-0 tabular-nums whitespace-nowrap">
+                {partners.length} {isEn ? 'partners' : 'đối tác'}
+              </span>
+            </div>
+            <p className="text-xs text-slate-300/85 service-light-muted m-0 leading-relaxed">
+              {isEn
+                ? 'Trusted organizations & ecosystems served directly.'
+                : 'Các tập đoàn và hệ sinh thái doanh nghiệp đã trực tiếp vận hành.'}
+            </p>
+          </div>
+
+          <div
+            className={`bento-partners-grid relative z-10 grid gap-2.5 ${
+              partners.length <= 2 ? 'grid-cols-1' : 'grid-cols-2'
+            }`}
+          >
+            {partners.map((partner, pIdx) => {
+              const content = (
+                <>
+                  <div className="company-logo-surface w-8 h-8 aspect-square rounded-full overflow-hidden shrink-0 flex items-center justify-center border-0 ring-0 shadow-none bg-transparent">
+                    <BlurUpImage
+                      src={partner.logo}
+                      fallbackSrc={partner.fallbackLogo || illustrationUrl}
+                      alt={partner.name}
+                      variant="contain"
+                      className="w-full h-full object-contain rounded-full block"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1 flex items-center gap-1">
+                    <span className="text-xs font-bold text-slate-100 service-light-ink truncate">
+                      {partner.name}
+                    </span>
+                    {partner.url && (
+                      <ExternalLink className="w-3 h-3 text-purple-300 service-light-purple shrink-0" />
+                    )}
+                  </div>
+                </>
+              );
+
+              return partner.url ? (
+                <a
+                  key={partner.name || pIdx}
+                  href={partner.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-bento-styled="true"
+                  className="service-bento-subtile p-2.5 rounded-2xl bg-slate-900/55 hover:bg-purple-600/30 border border-white/10 hover:border-purple-400/50 flex items-center gap-2 transition-all duration-200 min-w-0"
+                  title={partner.name}
+                >
+                  {content}
+                </a>
+              ) : (
+                <div
+                  key={partner.name || pIdx}
+                  data-bento-styled="true"
+                  className="service-bento-subtile p-2.5 rounded-2xl bg-slate-900/55 border border-white/10 flex items-center gap-2 min-w-0"
+                  title={partner.name}
+                >
+                  {content}
+                </div>
+              );
+            })}
+          </div>
+
+          <span className="relative z-10 text-xs font-semibold text-purple-300/95 service-light-purple leading-snug">
+            {expandedDomain.ecosystemNote ||
+              (isEn ? 'Verified enterprise track record' : 'Kinh nghiệm triển khai thực tế đa ngành')}
+          </span>
+        </ExpandedBentoTile>
+
+        {/* BENTO ITEM 2 (--col: 2; --row: 1 | Col 2, Row 1): Kinh nghiệm & Vai trò */}
+        <ExpandedBentoTile
+          tileId="experience"
+          col="2"
+          row="1"
+          useStudioPastel={useStudioPastel}
+          fxMode="minimal"
+          prefersReducedMotion={prefersReducedMotion}
+          tileBgCss="linear-gradient(135deg, #1e293b 0%, #0f172a 52%, #1e1b4b 100%)"
+          className={`justify-between gap-3.5 ${
+            useStudioPastel ? 'bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950' : ''
+          }`}
+        >
+          {showGlassOrbs && (
+            <div className="absolute -right-12 -bottom-12 w-44 h-44 rounded-full bg-purple-500/20 blur-3xl pointer-events-none" />
+          )}
+
+          <div className="relative z-10 flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-2 min-w-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <Briefcase className="w-5 h-5 shrink-0 text-purple-400 service-light-purple" />
+                <h3 className="bento-unified-title font-play typo-h4 font-bold text-white tracking-tight m-0 truncate">
+                  {isEn ? 'Experience & Roles' : 'Kinh nghiệm & Vai trò'}
+                </h3>
+              </div>
+              <span className="text-xs font-bold text-purple-300 service-light-purple shrink-0 whitespace-nowrap">
+                {rolesHeld.length} {isEn ? 'roles' : 'vị trí'}
+              </span>
+            </div>
+
+            {expandedDomain.experienceAndScale && (
+              <p className="typo-body-sm text-slate-300 service-light-muted leading-relaxed m-0">
+                {expandedDomain.experienceAndScale}
+              </p>
+            )}
+          </div>
+
+          {rolesHeld.length > 0 && (
+            <div className="service-light-divider relative z-10 flex flex-col gap-1.5 pt-3 border-t border-white/10">
+              {rolesHeld.map((role, rIdx) => (
+                <span
+                  key={rIdx}
+                  data-bento-styled="true"
+                  className="service-bento-subtile text-xs font-semibold text-purple-200 service-light-purple leading-snug px-2.5 py-1.5 rounded-xl bg-black/25 border border-white/10"
+                >
+                  {role}
+                </span>
+              ))}
+            </div>
+          )}
+        </ExpandedBentoTile>
+
+        {/* BENTO ITEM 3 (--row: span 3 | Col 3, Rows 1-3): Năng lực & Trọng tâm vận hành */}
+        <ExpandedBentoTile
+          tileId="capability"
+          row="span 3"
+          useStudioPastel={useStudioPastel}
+          fxMode="spotlight-3d"
+          prefersReducedMotion={prefersReducedMotion}
+          tileBgCss="linear-gradient(135deg, #0891b2 0%, #1d4ed8 52%, #312e81 100%)"
+          className={`justify-between gap-4 ${
+            useStudioPastel ? 'bg-gradient-to-br from-cyan-600 via-blue-700 to-indigo-900' : ''
+          }`}
+        >
+          {showGlassOrbs && (
+            <div className="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none" />
+          )}
+
+          <div className="relative z-10 flex flex-col gap-3">
+            <div className="flex items-center gap-2.5 min-[800px]:pr-11">
+              <Compass className="w-5 h-5 shrink-0 text-cyan-200 service-light-cyan" />
+              <h3 className="bento-unified-title font-play typo-h4 font-bold text-white tracking-tight m-0 truncate">
+                {isEn ? 'Capability & Scope' : 'Năng lực & Phạm vi'}
+              </h3>
+            </div>
+
+            {expandedDomain.operationalCapability && (
+              <p className="typo-body-sm text-cyan-50/90 service-light-muted leading-relaxed m-0">
+                {expandedDomain.operationalCapability}
+              </p>
+            )}
+
+            {scaleItems.length > 0 && (
+              <div className="flex flex-col gap-2.5">
+                {scaleItems.map((item, sIdx) => (
+                  <div
+                    key={sIdx}
+                    data-bento-styled="true"
+                    className="service-bento-subtile px-3.5 py-2.5 rounded-2xl bg-black/25 border border-white/15 hover:border-white/30 transition-colors"
+                  >
+                    <div className="font-play typo-body-sm font-bold text-cyan-200 service-light-cyan leading-snug">
+                      {item.label}
+                    </div>
+                    <div className="text-xs text-white/90 service-light-muted leading-relaxed mt-0.5">
+                      {item.content}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {challenges.length > 0 && (
+            <div className="service-light-divider relative z-10 flex flex-col gap-3 pt-3.5 border-t border-white/15">
+              <div className="flex items-center gap-2">
+                <Activity className="w-4 h-4 shrink-0 text-blue-300 service-light-blue" />
+                <h4 className="bento-unified-title font-play typo-body-sm font-bold text-white tracking-tight m-0 truncate">
+                  {isEn ? 'Operational Focus' : 'Trọng tâm vận hành'}
+                </h4>
+              </div>
+              <ol className="flex flex-col justify-between gap-2.5 p-0 m-0 list-none">
+                {challenges.map((challenge, cIdx) => {
+                  const isLast = cIdx === challenges.length - 1;
+                  const palette = TIMELINE_DOT_STYLES[cIdx % TIMELINE_DOT_STYLES.length];
+                  return (
+                    <li key={cIdx} className="relative flex items-start gap-3">
+                      <div className="relative flex flex-col items-center shrink-0 mt-1.5">
+                        <span className={`w-2.5 h-2.5 rounded-full ring-4 ${palette.dot}`} />
+                        {!isLast && (
+                          <span
+                            aria-hidden="true"
+                            className={`w-[2px] h-full min-h-[16px] bg-gradient-to-b ${palette.line} rounded-full mt-1.5`}
+                          />
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="typo-body-sm text-slate-100 service-light-ink leading-relaxed m-0 font-medium">
+                          {challenge}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          )}
+        </ExpandedBentoTile>
+
+        {/* BENTO ITEM 4 (--col: 1 / span 2; --row: 2 / span 2 | Cols 1-2, Rows 2-3): Tổng quan & Kết quả đạt được */}
         <ExpandedBentoTile
           tileId="hero"
+          col="1 / span 2"
+          row="2 / span 2"
           useStudioPastel={useStudioPastel}
           fxMode="spotlight-3d"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #9333ea 0%, #7e22ce 50%, #312e81 100%)"
-          className={`col-span-2 justify-between gap-4 ${
+          className={`justify-between gap-4 ${
             useStudioPastel ? 'bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-900' : ''
           }`}
         >
@@ -916,7 +1151,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             </>
           )}
 
-          <div className="bento-hero-layout relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 min-w-0 max-[1099px]:pr-12">
+          <div className="bento-hero-layout relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 min-w-0">
             <div className="flex-1 min-w-0 flex flex-col gap-2.5 w-full">
               <div className="flex items-start sm:items-center gap-3 min-w-0">
                 <span
@@ -969,7 +1204,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             </div>
           </div>
 
-          <div className="service-light-divider relative z-10 flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-3.5 border-t border-white/15 text-xs font-semibold text-purple-100/90">
+          <div className="service-light-divider relative z-10 flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-3 border-t border-white/15 text-xs font-semibold text-purple-100/90">
             <span className="text-white service-light-ink font-bold">
               {isEn ? 'Standardized Ops' : 'Vận hành chuẩn hóa'}
             </span>
@@ -980,258 +1215,58 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
               </React.Fragment>
             ))}
           </div>
-        </ExpandedBentoTile>
 
-        {/* BENTO ITEM 2 (Col 3, Row 1): Doanh nghiệp tiêu biểu — 1x1 (Thẻ 4 + Thẻ 21) */}
-        <ExpandedBentoTile
-          tileId="partners"
-          useStudioPastel={useStudioPastel}
-          fxMode="float-shadow"
-          prefersReducedMotion={prefersReducedMotion}
-          tileBgCss="linear-gradient(135deg, #1f2937 0%, #111827 100%)"
-          className={`justify-between gap-3.5 ${useStudioPastel ? 'bg-gray-800/90' : ''}`}
-        >
-          <div className="relative z-10 flex flex-col gap-1.5">
-            <div className="flex items-center justify-between gap-2">
+          {/* Kết quả đạt được & Chỉ số KPI tích hợp trong thẻ trung tâm 2x2 */}
+          <div className="service-light-divider relative z-10 flex flex-col gap-3 pt-3.5 border-t border-white/15">
+            <div className="flex items-center justify-between gap-2 min-w-0">
               <div className="flex items-center gap-2 min-w-0">
-                <Building2 className="w-5 h-5 shrink-0 text-purple-400 service-light-purple" />
-                <h3 className="bento-unified-title font-play typo-h4 font-bold text-white tracking-tight m-0 truncate">
-                  {isEn ? 'Enterprise Partners' : 'Doanh nghiệp tiêu biểu'}
+                <Zap className="w-5 h-5 shrink-0 text-amber-300 service-light-rose" />
+                <h3 className="bento-unified-title gradient-text bg-gradient-to-r from-yellow-200 via-yellow-300 to-pink-200 font-play typo-h4 font-bold tracking-tight m-0 truncate">
+                  {isEn ? 'Key Results' : 'Kết quả đạt được'}
                 </h3>
               </div>
-              <span className="text-xs font-bold text-purple-300 service-light-purple shrink-0 tabular-nums whitespace-nowrap">
-                {partners.length} {isEn ? 'partners' : 'đối tác'}
+              <span className="text-xs font-bold text-amber-200 service-light-rose shrink-0 whitespace-nowrap">
+                {isEn ? 'SLA Verified' : 'Đạt chuẩn SLA'}
               </span>
             </div>
-            <p className="text-xs text-slate-300/85 service-light-muted m-0 leading-relaxed">
-              {isEn
-                ? 'Trusted organizations & ecosystems served directly.'
-                : 'Các tập đoàn và hệ sinh thái doanh nghiệp đã trực tiếp vận hành.'}
-            </p>
-          </div>
 
-          <div
-            className={`bento-partners-grid relative z-10 grid gap-2.5 ${
-              partners.length <= 2 ? 'grid-cols-1' : 'grid-cols-2'
-            }`}
-          >
-            {partners.map((partner, pIdx) => {
-              const content = (
-                <>
-                  <div
-                    className="company-logo-surface w-8 h-8 aspect-square rounded-full overflow-hidden shrink-0 flex items-center justify-center border-0 ring-0 shadow-none bg-transparent"
-                  >
-                    <BlurUpImage
-                      src={partner.logo}
-                      fallbackSrc={partner.fallbackLogo || illustrationUrl}
-                      alt={partner.name}
-                      variant="contain"
-                      className="w-full h-full object-contain rounded-full block"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1 flex items-center gap-1">
-                    <span className="text-xs font-bold text-slate-100 service-light-ink truncate">
-                      {partner.name}
+            <div className="bento-kpi-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {expandedMeta.detailKpis.map((kpi, kIdx) => (
+                <div
+                  key={kIdx}
+                  data-bento-styled="true"
+                  className="service-bento-subtile rounded-2xl bg-black/25 border border-white/10 hover:border-amber-200/35 p-3 flex flex-col justify-between gap-2 min-w-0 transition-colors"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-lg sm:text-xl font-bold text-amber-200 service-light-rose tabular-nums tracking-tight truncate">
+                      {isEn && kpi.valueEn ? kpi.valueEn : kpi.value}
                     </span>
-                    {partner.url && (
-                      <ExternalLink className="w-3 h-3 text-purple-300 service-light-purple shrink-0" />
-                    )}
+                    <span className="service-light-icon-chip inline-flex items-center justify-center w-7 h-7 rounded-xl bg-white/10 text-yellow-200 shrink-0">
+                      {renderKpiIcon(kpi.icon, 'w-3.5 h-3.5 shrink-0')}
+                    </span>
                   </div>
-                </>
-              );
-
-              return partner.url ? (
-                <a
-                  key={partner.name || pIdx}
-                  href={partner.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-bento-styled="true"
-                  className="service-bento-subtile p-2.5 rounded-2xl bg-slate-900/55 hover:bg-purple-600/30 border border-white/10 hover:border-purple-400/50 flex items-center gap-2 transition-all duration-200 min-w-0"
-                  title={partner.name}
-                >
-                  {content}
-                </a>
-              ) : (
-                <div
-                  key={partner.name || pIdx}
-                  data-bento-styled="true"
-                  className="service-bento-subtile p-2.5 rounded-2xl bg-slate-900/55 border border-white/10 flex items-center gap-2 min-w-0"
-                  title={partner.name}
-                >
-                  {content}
-                </div>
-              );
-            })}
-          </div>
-
-          <span className="relative z-10 text-xs font-semibold text-purple-300/95 service-light-purple leading-snug">
-            {expandedDomain.ecosystemNote ||
-              (isEn ? 'Verified enterprise track record' : 'Kinh nghiệm triển khai thực tế đa ngành')}
-          </span>
-        </ExpandedBentoTile>
-
-        {/* BENTO ITEM 3 (Col 4, Rows 1-2): Năng lực & Phạm vi — 1x2 thẻ dọc nổi bật */}
-        <ExpandedBentoTile
-          tileId="capability"
-          useStudioPastel={useStudioPastel}
-          fxMode="spotlight-3d"
-          prefersReducedMotion={prefersReducedMotion}
-          tileBgCss="linear-gradient(135deg, #0891b2 0%, #1d4ed8 52%, #312e81 100%)"
-          className={`row-span-2 justify-start gap-3.5 ${
-            useStudioPastel ? 'bg-gradient-to-br from-cyan-600 via-blue-700 to-indigo-900' : ''
-          }`}
-        >
-          {showGlassOrbs && (
-            <div className="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none" />
-          )}
-
-          <div className="relative z-10 flex items-center gap-2.5 min-[1100px]:pr-11">
-            <Compass className="w-5 h-5 shrink-0 text-cyan-200 service-light-cyan" />
-            <h3 className="bento-unified-title font-play typo-h4 font-bold text-white tracking-tight m-0 truncate">
-              {isEn ? 'Capability & Scope' : 'Năng lực & Phạm vi'}
-            </h3>
-          </div>
-
-          {expandedDomain.operationalCapability && (
-            <p className="relative z-10 typo-body-sm text-cyan-50/90 service-light-muted leading-relaxed m-0">
-              {expandedDomain.operationalCapability}
-            </p>
-          )}
-
-          {scaleItems.length > 0 && (
-            <div className="relative z-10 flex-1 flex flex-col justify-between gap-2.5">
-              {scaleItems.map((item, sIdx) => (
-                <div
-                  key={sIdx}
-                  data-bento-styled="true"
-                  className="service-bento-subtile px-3.5 py-2.5 rounded-2xl bg-black/25 border border-white/15 hover:border-white/30 transition-colors"
-                >
-                  <div className="font-play typo-body-sm font-bold text-cyan-200 service-light-cyan leading-snug">
-                    {item.label}
-                  </div>
-                  <div className="text-xs text-white/90 service-light-muted leading-relaxed mt-0.5">
-                    {item.content}
+                  <span className="text-xs font-medium text-rose-100/90 service-light-muted leading-snug line-clamp-2">
+                    {isEn ? kpi.labelEn : kpi.label}
+                  </span>
+                  <div className="service-light-track w-full bg-black/35 h-1.5 rounded-full overflow-hidden mt-0.5">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-yellow-300 to-pink-400"
+                      style={{ width: KPI_PROGRESS_WIDTHS[kIdx % KPI_PROGRESS_WIDTHS.length] }}
+                    />
                   </div>
                 </div>
               ))}
             </div>
-          )}
-        </ExpandedBentoTile>
 
-        {/* BENTO ITEM 4 (Cols 1-2, Row 2): Kết quả đạt được & Chỉ số KPI — 2x1 nổi bật */}
-        <ExpandedBentoTile
-          tileId="kpis"
-          useStudioPastel={useStudioPastel}
-          fxMode="neon"
-          prefersReducedMotion={prefersReducedMotion}
-          tileBgCss="linear-gradient(135deg, #be123c 0%, #9d174d 50%, #3b0764 100%)"
-          className={`col-span-2 justify-between gap-3.5 ${
-            useStudioPastel ? 'bg-gradient-to-br from-rose-700 via-pink-800 to-purple-950' : ''
-          }`}
-        >
-          {showGlassOrbs && (
-            <div className="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-amber-300/20 blur-3xl pointer-events-none" />
-          )}
-
-          <div className="relative z-10 flex items-center justify-between gap-2 min-w-0">
-            <div className="flex items-center gap-2 min-w-0">
-              <Zap className="w-5 h-5 shrink-0 text-amber-300 service-light-rose" />
-              <h3 className="bento-unified-title gradient-text bg-gradient-to-r from-yellow-200 via-yellow-300 to-pink-200 font-play typo-h4 font-bold tracking-tight m-0 truncate">
-                {isEn ? 'Key Results' : 'Kết quả đạt được'}
-              </h3>
-            </div>
-            <span className="text-xs font-bold text-amber-200 service-light-rose shrink-0 whitespace-nowrap">
-              {isEn ? 'SLA Verified' : 'Đạt chuẩn SLA'}
-            </span>
-          </div>
-
-          <div className="bento-kpi-grid relative z-10 grid grid-cols-2 gap-3">
-            {expandedMeta.detailKpis.map((kpi, kIdx) => (
-              <div
-                key={kIdx}
-                data-bento-styled="true"
-                className="service-bento-subtile rounded-2xl bg-black/25 border border-white/10 hover:border-amber-200/35 p-3 flex flex-col justify-between gap-2 min-w-0 transition-colors"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-lg sm:text-xl font-bold text-amber-200 service-light-rose tabular-nums tracking-tight truncate">
-                    {isEn && kpi.valueEn ? kpi.valueEn : kpi.value}
-                  </span>
-                  <span className="service-light-icon-chip inline-flex items-center justify-center w-7 h-7 rounded-xl bg-white/10 text-yellow-200 shrink-0">
-                    {renderKpiIcon(kpi.icon, 'w-3.5 h-3.5 shrink-0')}
-                  </span>
-                </div>
-                <span className="text-xs font-medium text-rose-100/90 service-light-muted leading-snug line-clamp-2">
-                  {isEn ? kpi.labelEn : kpi.label}
-                </span>
-                <div className="service-light-track w-full bg-black/35 h-1.5 rounded-full overflow-hidden mt-0.5">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-yellow-300 to-pink-400"
-                    style={{ width: KPI_PROGRESS_WIDTHS[kIdx % KPI_PROGRESS_WIDTHS.length] }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {(expandedDomain.valueDelivered || expandedDomain.keyResultsSummary) && (
-            <p className="relative z-10 text-xs text-rose-100/90 service-light-muted leading-relaxed m-0">
-              {expandedDomain.valueDelivered || expandedDomain.keyResultsSummary}
-            </p>
-          )}
-        </ExpandedBentoTile>
-
-        {/* BENTO ITEM 5 (Col 3, Row 2): Kinh nghiệm & Vai trò — 1x1 */}
-        <ExpandedBentoTile
-          tileId="experience"
-          useStudioPastel={useStudioPastel}
-          fxMode="minimal"
-          prefersReducedMotion={prefersReducedMotion}
-          tileBgCss="linear-gradient(135deg, #1e293b 0%, #0f172a 52%, #1e1b4b 100%)"
-          className={`justify-between gap-3.5 ${
-            useStudioPastel ? 'bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950' : ''
-          }`}
-        >
-          {showGlassOrbs && (
-            <div className="absolute -right-12 -bottom-12 w-44 h-44 rounded-full bg-purple-500/20 blur-3xl pointer-events-none" />
-          )}
-
-          <div className="relative z-10 flex flex-col gap-3">
-            <div className="flex items-center justify-between gap-2 min-w-0">
-              <div className="flex items-center gap-2 min-w-0">
-                <Briefcase className="w-5 h-5 shrink-0 text-purple-400 service-light-purple" />
-                <h3 className="bento-unified-title font-play typo-h4 font-bold text-white tracking-tight m-0 truncate">
-                  {isEn ? 'Experience & Roles' : 'Kinh nghiệm & Vai trò'}
-                </h3>
-              </div>
-              <span className="text-xs font-bold text-purple-300 service-light-purple shrink-0 whitespace-nowrap">
-                {rolesHeld.length} {isEn ? 'roles' : 'vị trí'}
-              </span>
-            </div>
-
-            {expandedDomain.experienceAndScale && (
-              <p className="typo-body-sm text-slate-300 service-light-muted leading-relaxed m-0">
-                {expandedDomain.experienceAndScale}
+            {(expandedDomain.valueDelivered || expandedDomain.keyResultsSummary) && (
+              <p className="text-xs text-rose-100/90 service-light-muted leading-relaxed m-0">
+                {expandedDomain.valueDelivered || expandedDomain.keyResultsSummary}
               </p>
             )}
           </div>
-
-          {rolesHeld.length > 0 && (
-            <div className="service-light-divider relative z-10 flex flex-col gap-1.5 pt-3 border-t border-white/10">
-              {rolesHeld.map((role, rIdx) => (
-                <span
-                  key={rIdx}
-                  data-bento-styled="true"
-                  className="service-bento-subtile text-xs font-semibold text-purple-200 service-light-purple leading-snug px-2.5 py-1.5 rounded-xl bg-black/25 border border-white/10"
-                >
-                  {role}
-                </span>
-              ))}
-            </div>
-          )}
         </ExpandedBentoTile>
 
-        {/* BENTO ITEM 6 (Col 1, Row 3): Chuẩn mực & Phương pháp — 1x1 */}
+        {/* BENTO ITEM 5 (auto | Col 1, Row 4): Chuẩn mực quản trị */}
         <ExpandedBentoTile
           tileId="tools"
           useStudioPastel={useStudioPastel}
@@ -1284,60 +1319,15 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           )}
         </ExpandedBentoTile>
 
-        {/* BENTO ITEM 7 (Col 2, Row 3): Trọng tâm vận hành — 1x1 (Thẻ 7) */}
-        <ExpandedBentoTile
-          tileId="focus"
-          useStudioPastel={useStudioPastel}
-          fxMode="float-shadow"
-          prefersReducedMotion={prefersReducedMotion}
-          tileBgCss="linear-gradient(135deg, #1f2937 0%, #111827 100%)"
-          className={`justify-start gap-3.5 ${useStudioPastel ? 'bg-gray-800/90' : ''}`}
-        >
-          {showGlassOrbs && (
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-purple-600 opacity-15 pointer-events-none" />
-          )}
-
-          <div className="relative z-10 flex items-center gap-2.5">
-            <Activity className="w-5 h-5 shrink-0 text-blue-400 service-light-blue" />
-            <h3 className="bento-unified-title font-play typo-h4 font-bold text-white tracking-tight m-0 truncate">
-              {isEn ? 'Operational Focus' : 'Trọng tâm vận hành'}
-            </h3>
-          </div>
-
-          <ol className="relative z-10 flex-1 flex flex-col justify-between gap-3 p-0 list-none">
-            {challenges.map((challenge, cIdx) => {
-              const isLast = cIdx === challenges.length - 1;
-              const palette = TIMELINE_DOT_STYLES[cIdx % TIMELINE_DOT_STYLES.length];
-              return (
-                <li key={cIdx} className="relative flex items-start gap-3">
-                  <div className="relative flex flex-col items-center shrink-0 mt-1.5">
-                    <span className={`w-2.5 h-2.5 rounded-full ring-4 ${palette.dot}`} />
-                    {!isLast && (
-                      <span
-                        aria-hidden="true"
-                        className={`w-[2px] h-full min-h-[20px] bg-gradient-to-b ${palette.line} rounded-full mt-1.5`}
-                      />
-                    )}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="typo-body-sm text-slate-200 service-light-ink leading-relaxed m-0 font-medium">
-                      {challenge}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </ExpandedBentoTile>
-
-        {/* BENTO ITEM 8 (Cols 3-4, Row 3): Giải pháp công nghệ — 2x1 nổi bật */}
+        {/* BENTO ITEM 6 (--col: span 2 | Cols 2-3, Row 4): Giải pháp công nghệ */}
         <ExpandedBentoTile
           tileId="tech"
+          col="span 2"
           useStudioPastel={useStudioPastel}
           fxMode="spotlight-3d"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #1e293b 0%, #1f2937 52%, #022c22 100%)"
-          className={`col-span-2 justify-between gap-3.5 ${
+          className={`justify-between gap-3.5 ${
             useStudioPastel ? 'bg-gradient-to-br from-slate-800 via-gray-800 to-emerald-950' : ''
           }`}
         >

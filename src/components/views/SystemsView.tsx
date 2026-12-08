@@ -37,7 +37,10 @@ import {
   enforceBgVideoAttributes,
   ensureBgVideoPlaying,
   normalizePlayableMp4Src,
+  observeVideoVisibility,
+  resetVideoElement,
   restartBgVideoLoop,
+  startVideoStallWatchdog,
   tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
 
@@ -202,6 +205,29 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
       },
     });
 
+    const unobserve = observeVideoVisibility(
+      document.getElementById('systems-intro-video-stage'),
+      (visible) => {
+        const v = introStageVideoRef.current;
+        if (!v) return;
+        if (!visible || (typeof document !== 'undefined' && document.hidden)) {
+          if (!v.paused) v.pause();
+          return;
+        }
+        if (v.paused) {
+          ensureBgVideoPlaying(v, {
+            muted: isIntroStageMutedRef.current,
+            autoplay: true,
+            loop: true,
+            onMutedFallback: () => {
+              isIntroStageMutedRef.current = true;
+              setIsIntroStageMuted(true);
+            },
+          });
+        }
+      }
+    );
+
     const resumeIntro = () => {
       if (typeof document !== 'undefined' && document.hidden) return;
       const v = introStageVideoRef.current;
@@ -224,6 +250,8 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
       document.removeEventListener('visibilitychange', resumeIntro);
       window.removeEventListener('focus', resumeIntro);
       window.removeEventListener('pageshow', resumeIntro);
+      unobserve();
+      resetVideoElement(introStageVideoRef.current);
     };
   }, [isCircleVideoPlaying]);
 

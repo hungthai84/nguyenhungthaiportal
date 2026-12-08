@@ -5,6 +5,7 @@ import { Footer } from './components/layout/Footer';
 import { MobileTopBarAndFloatingNav } from './components/layout/MobileTopBarAndFloatingNav';
 import { HomeView } from './components/views/HomeView';
 import { GlobalLoadingOverlay } from './components/common/GlobalLoadingOverlay';
+import { MaterialBackgroundTransition } from './components/layout/MaterialBackgroundTransition';
 
 import { MapLocation } from './data/aboutData';
 import { ExperienceMilestone } from './data/experience';
@@ -190,7 +191,7 @@ export default function App() {
     slide: number;
   } | null>(null);
 
-  const { isDark, cardStyle, activeWallpaper, setWallpaper } = useTheme();
+  const { isDark, cardStyle, activeWallpaper, setWallpaper, activeMaterial } = useTheme();
   const currentTabIndexRef = useRef(currentTabIndex);
   currentTabIndexRef.current = currentTabIndex;
   const pageSlidesRef = useRef(pageSlides);
@@ -1275,6 +1276,15 @@ export default function App() {
             <div aria-hidden="true" className="ambient-layer-transition" />
           </>
         )}
+
+        {/* Hiệu ứng chuyển đổi mượt mà giữa các chất liệu nền toàn website */}
+        <MaterialBackgroundTransition
+          activeMaterial={activeMaterial}
+          hasActiveWallpaper={hasActiveWallpaper}
+          activeWallpaper={activeWallpaper}
+          activeImageUrl={activeImageUrl}
+          wallpaperCssStyle={wallpaperCssStyle}
+        />
       </div>
 
       {/* HEADER: Top Zone 9% chiều cao, nội dung bên trong căn giữa tối đa 1200px (Ẩn khi xem Trang Tải PDF) */}

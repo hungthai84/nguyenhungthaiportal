@@ -22,6 +22,23 @@ import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/context/LanguageContext';
 import { resolveTheme } from '@/config/ui/themeResolver';
 
+import {
+  VideoControlCapsule,
+  VideoErrorFallback,
+  VideoStatusBadge,
+} from '@/components/ui/VideoCardOverlay';
+import {
+  enforceBgVideoAttributes,
+  ensureBgVideoPlaying,
+  normalizePlayableMp4Src,
+  observeVideoVisibility,
+  resetMp4FallbackState,
+  resetVideoElement,
+  restartBgVideoLoop,
+  startVideoStallWatchdog,
+  tryRecoverMp4VideoError,
+} from '@/utils/videoPlayback';
+
 const Briefcase = createAnimatedIcon('briefcase');
 const Layers = createAnimatedIcon('layers');
 const ShieldCheck = createAnimatedIcon('shield-check');
@@ -36,12 +53,6 @@ const Clock = createAnimatedIcon('clock');
 const Compass = createAnimatedIcon('compass');
 const Folder = createAnimatedIcon('folder');
 const Shield = createAnimatedIcon('shield');
-const Play = createAnimatedIcon('play');
-const Square = createAnimatedIcon('square');
-const Volume2 = createAnimatedIcon('volume-2');
-const VolumeX = createAnimatedIcon('volume-x');
-const Sparkles = createAnimatedIcon('sparkles');
-const AudioWaveform = createAnimatedIcon('activity');
 const ChevronLeft = createAnimatedIcon('chevron-left');
 const ChevronRight = createAnimatedIcon('chevron-right');
 
@@ -219,6 +230,8 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
   const activeKey = activeKeyProp !== undefined ? activeKeyProp : internalActiveKey;
   const showJobCard = showJobCardProp !== undefined ? showJobCardProp : internalShowJobCard;
   const isStoryOverviewMode = !showJobCard;
+  const contentKey = activeKey;
+  const activeMilestone = EXPERIENCE_MILESTONES[activeKey] || EXPERIENCE_MILESTONES['2013'];
 
   const setActiveKey = (next: string) => {
     setInternalActiveKey(next);
@@ -242,16 +255,24 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
   const [isPhotoLightboxOpen, setIsPhotoLightboxOpen] = useState<boolean>(false);
 
   // Dual-video interactive state for 2026 ("Sẵn sàng Cho thử thách mới") intro-style video card
+  const expVideoCardRef = useRef<HTMLDivElement | null>(null);
   const [isExpVideo2Active, setIsExpVideo2Active] = useState<boolean>(false);
+  const [isExpVid1Ready, setIsExpVid1Ready] = useState<boolean>(false);
+  const [isExpVid2Ready, setIsExpVid2Ready] = useState<boolean>(false);
+  const [expVid1Error, setExpVid1Error] = useState<boolean>(false);
   const [isExpVid1Muted, setIsExpVid1Muted] = useState<boolean>(true);
   const [isExpVid2Muted, setIsExpVid2Muted] = useState<boolean>(false);
   const expVideo1Ref = useRef<HTMLVideoElement | null>(null);
   const expVideo2Ref = useRef<HTMLVideoElement | null>(null);
+  const isExpCardVisibleRef = useRef<boolean>(true);
 
   useEffect(() => {
     setIsExpVideo2Active(false);
     setIsExpVid1Muted(true);
     setIsExpVid2Muted(false);
+    setIsExpVid1Ready(false);
+    setIsExpVid2Ready(false);
+    setExpVid1Error(false);
     if (expVideo2Ref.current) {
       expVideo2Ref.current.pause();
       try {
@@ -262,21 +283,64 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
     }
   }, [activeKey, showJobCard]);
 
+  const retryExpVideo1 = useCallback(() => {
+    SoundEngine.playTap();
+    const v1 = expVideo1Ref.current;
+    setExpVid1Error(false);
+    setIsExpVid1Ready(false);
+    if (v1 && activeMilestone.videoCard) {
+      resetMp4FallbackState(v1);
+      v1.src = activeMilestone.videoCard.idleUrl;
+      try {
+        v1.load();
+      } catch {
+        // Ignore
+      }
+      ensureBgVideoPlaying(v1, {
+        muted: isExpVid1Muted,
+        autoplay: !isExpVideo2Active,
+        loop: true,
+      });
+    }
+  }, [activeMilestone.videoCard, isExpVid1Muted, isExpVideo2Active]);
+
+  const warmUpExpVideo2 = useCallback(() => {
+    const v2 = expVideo2Ref.current;
+    if (!v2) return;
+    if (v2.preload !== 'auto') v2.preload = 'auto';
+    if (v2.readyState === 0 && (v2.networkState === 0 || v2.networkState === 3)) {
+      try {
+        v2.load();
+      } catch {
+        // Ignore
+      }
+    }
+  }, []);
+
   const switchToExpVideo2 = () => {
     SoundEngine.playTap();
     setIsExpVideo2Active(true);
     setIsExpVid2Muted(false);
-    if (expVideo1Ref.current && !expVideo1Ref.current.paused) {
-      expVideo1Ref.current.pause();
-    }
     const v2 = expVideo2Ref.current;
+    const v1 = expVideo1Ref.current;
     if (v2) {
-      v2.muted = false;
+      v2.preload = 'auto';
+      if (v2.error || v2.networkState === 3) {
+        resetMp4FallbackState(v2);
+        setIsExpVid2Ready(false);
+        if (activeMilestone.videoCard) v2.src = activeMilestone.videoCard.playUrl;
+      } else if (v2.readyState >= 2) {
+        setIsExpVid2Ready(true);
+      }
+      if (v2.readyState >= 2 && v1 && !v1.paused) {
+        v1.pause();
+      }
       try {
         v2.currentTime = 0;
       } catch {
-        // Ignore seek errors
+        // Ignore
       }
+      v2.muted = false;
       v2.play().catch(() => {
         v2.muted = true;
         setIsExpVid2Muted(true);
@@ -329,6 +393,55 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
       }
     }
   };
+
+  useEffect(() => {
+    const videoCard = activeMilestone.videoCard;
+    if (isExpVid1Ready || expVid1Error || !videoCard) return;
+    return startVideoStallWatchdog(expVideo1Ref.current, () => {
+      const v1 = expVideo1Ref.current;
+      if (!v1 || v1.readyState >= 2) return;
+      const recovered = tryRecoverMp4VideoError(v1, videoCard.idleUrl, {
+        muted: isExpVid1Muted,
+        autoplay: !isExpVideo2Active,
+        loop: true,
+      });
+      if (!recovered) setExpVid1Error(true);
+    });
+  }, [activeMilestone.videoCard, expVid1Error, isExpVid1Muted, isExpVid1Ready, isExpVideo2Active]);
+
+  useEffect(() => {
+    return observeVideoVisibility(expVideoCardRef.current, (visible) => {
+      isExpCardVisibleRef.current = visible;
+      if (!visible || contentKey !== '2026' || !activeMilestone.videoCard) {
+        if (expVideo1Ref.current && !expVideo1Ref.current.paused) expVideo1Ref.current.pause();
+        if (expVideo2Ref.current && !expVideo2Ref.current.paused) expVideo2Ref.current.pause();
+        return;
+      }
+      if (isExpVideo2Active) {
+        const v2 = expVideo2Ref.current;
+        if (v2 && v2.paused) {
+          v2.muted = isExpVid2Muted;
+          v2.play().catch(() => {});
+        }
+        return;
+      }
+      const v1 = expVideo1Ref.current;
+      if (v1 && v1.paused) {
+        ensureBgVideoPlaying(v1, {
+          muted: isExpVid1Muted,
+          autoplay: true,
+          loop: true,
+        });
+      }
+    });
+  }, [activeMilestone.videoCard, contentKey, isExpVid1Muted, isExpVid2Muted, isExpVideo2Active]);
+
+  useEffect(() => {
+    return () => {
+      resetVideoElement(expVideo1Ref.current);
+      resetVideoElement(expVideo2Ref.current);
+    };
+  }, []);
 
   const prefersReducedMotionHook = useReducedMotion();
 
@@ -445,8 +558,6 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [showJobCard, isPhotoLightboxOpen, foldPhase]);
-
-  const activeMilestone = EXPERIENCE_MILESTONES[activeKey] || EXPERIENCE_MILESTONES['2013'];
 
   const [bannerImgError, setBannerImgError] = useState<boolean>(false);
 
@@ -1311,535 +1422,103 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, transition: { duration: 0.12 } }}
             transition={getExpandDetailRevealTransition(reducedMotion, false)}
-            className="bento-card exp-bento-detail-shell rounded-xl p-3 sm:p-4 relative overflow-hidden md:col-span-3 bg-gradient-to-br from-slate-950 via-indigo-950/90 to-rose-950/90 border border-white/15 flex flex-col justify-between w-full min-w-0 z-20"
+            className="bento-card exp-bento-detail-shell rounded-xl p-3 sm:p-4 relative overflow-hidden md:col-span-3 bg-gradient-to-br from-slate-950 via-indigo-950/90 to-rose-950/90 border border-white/15 flex flex-col justify-start gap-3.5 sm:gap-4 w-full min-w-0 z-20"
           >
-              {/* BENTO CARD RESPONSIVE GRID CHO THẺ CHI TIẾT CÔNG VIỆC */}
+              {/* 0. HERO BENTO HEADER BAR ĐỊNH DANH DOANH NGHIỆP & ĐIỀU HƯỚNG CỘT MỐC */}
+              <div
+                id="experience-company-name-card"
+                className="exp-bento-card exp-section-card exp-section-card--hero exp-bento-header-row relative z-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-slate-900/80 via-indigo-950/70 to-slate-900/80 border border-white/15"
+              >
+                <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
+                  <img
+                    src={heroDisplayLogo.src}
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (heroDisplayLogo.fallback && target.src !== heroDisplayLogo.fallback) {
+                        target.src = heroDisplayLogo.fallback;
+                      }
+                    }}
+                    alt={heroDisplayLogo.alt || `Logo ${companyFullName}`}
+                    className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-contain bg-transparent p-0 border-0 ring-0 shadow-none shrink-0"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold text-rose-200 mb-1">
+                      <span>{activeMilestone.period}</span>
+                      <span aria-hidden="true" className="opacity-50">·</span>
+                      <span className="text-amber-300">{activeMilestone.tenure}</span>
+                      <span aria-hidden="true" className="opacity-50">·</span>
+                      <span>{shortBrandBadge}</span>
+                    </div>
+                    <h3 className="text-xl sm:text-3xl font-bold text-white leading-tight break-words text-balance m-0">
+                      {companyFullName}
+                    </h3>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-300 mt-1.5">
+                      <span className="font-semibold text-amber-200">{activeMilestone.roleTitle}</span>
+                      <span aria-hidden="true" className="opacity-50">·</span>
+                      <span className="tabular-nums">{activeMilestone.headcount} {isEn ? 'staff' : 'nhân sự'}</span>
+                      <span aria-hidden="true" className="opacity-50">·</span>
+                      <span>{activeMilestone.tag}</span>
+                      {activeMilestone.location && (
+                        <>
+                          <span aria-hidden="true" className="opacity-50">·</span>
+                          <span className="text-emerald-300 font-medium">{activeMilestone.location}</span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0 ml-auto">
+                  <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-black/25 border border-white/10">
+                    <button
+                      type="button"
+                      onClick={() => handleStepMilestone(-1)}
+                      aria-label={isEn ? 'Previous milestone' : 'Cột mốc trước'}
+                      title={isEn ? 'Previous milestone' : 'Cột mốc trước'}
+                      className="w-9 h-9 rounded-lg flex items-center justify-center text-gray-200 hover:bg-white/10 transition-colors cursor-pointer"
+                    >
+                      <WebIcon name="chevron-left" className="w-4 h-4" />
+                    </button>
+                    <span className="px-2 text-xs font-mono font-bold tabular-nums text-gray-200 whitespace-nowrap">
+                      {currentMilestoneIdx + 1}/{roadmapCards.length}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleStepMilestone(1)}
+                      aria-label={isEn ? 'Next milestone' : 'Cột mốc tiếp theo'}
+                      title={isEn ? 'Next milestone' : 'Cột mốc tiếp theo'}
+                      className="w-9 h-9 rounded-lg flex items-center justify-center text-gray-200 hover:bg-white/10 transition-colors cursor-pointer"
+                    >
+                      <WebIcon name="chevron-right" className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCloseJobCard}
+                    aria-label={isEn ? 'Close milestone details' : 'Đóng chi tiết công việc'}
+                    title={isEn ? 'Back to timeline' : 'Quay lại hành trình sự nghiệp'}
+                    className="h-10 px-3.5 rounded-xl inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <WebIcon name="cancel" className="w-4 h-4 shrink-0" />
+                    <span>{isEn ? 'Close' : 'Đóng'}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* BENTO CARD 3-COLUMN GRID (Pattern 1: 1x2 + 1x1 + 1x2 + 1x1 + 1x2 + 1x1) */}
               <div
                 id="experience-bento-3col-grid"
                 data-layout="bento-grid"
                 data-element-name="Bố cục Bento Grid Kinh nghiệm"
                 data-element-type="container"
                 data-element-page="experience"
-                className="experience-bento-responsive-grid relative z-10 grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 grid-flow-row-dense items-stretch gap-3.5 sm:gap-4 w-full min-w-0"
+                className="experience-bento-responsive-grid bento-grid relative z-10 w-full min-w-0"
               >
-                {/* 0. HERO BENTO CARD ĐỊNH DANH DOANH NGHIỆP & ĐIỀU HƯỚNG CỘT MỐC */}
-                <div
-                  id="experience-company-name-card"
-                  className="exp-bento-card exp-section-card exp-section-card--hero exp-bento-header-row md:col-span-6 lg:col-span-12 relative z-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-slate-900/80 via-indigo-950/70 to-slate-900/80 border border-white/15"
-                >
-                  <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
-                    <img
-                      src={heroDisplayLogo.src}
-                      onError={(e) => {
-                        const target = e.currentTarget;
-                        if (heroDisplayLogo.fallback && target.src !== heroDisplayLogo.fallback) {
-                          target.src = heroDisplayLogo.fallback;
-                        }
-                      }}
-                      alt={heroDisplayLogo.alt || `Logo ${companyFullName}`}
-                      className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-contain bg-transparent p-0 border-0 ring-0 shadow-none shrink-0"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold text-rose-200 mb-1">
-                        <span>{activeMilestone.period}</span>
-                        <span aria-hidden="true" className="opacity-50">·</span>
-                        <span className="text-amber-300">{activeMilestone.tenure}</span>
-                        <span aria-hidden="true" className="opacity-50">·</span>
-                        <span>{shortBrandBadge}</span>
-                      </div>
-                      <h3 className="text-xl sm:text-3xl font-bold text-white leading-tight break-words text-balance m-0">
-                        {companyFullName}
-                      </h3>
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-300 mt-1.5">
-                        <span className="font-semibold text-amber-200">{activeMilestone.roleTitle}</span>
-                        <span aria-hidden="true" className="opacity-50">·</span>
-                        <span className="tabular-nums">{activeMilestone.headcount} {isEn ? 'staff' : 'nhân sự'}</span>
-                        <span aria-hidden="true" className="opacity-50">·</span>
-                        <span>{activeMilestone.tag}</span>
-                        {activeMilestone.location && (
-                          <>
-                            <span aria-hidden="true" className="opacity-50">·</span>
-                            <span className="text-emerald-300 font-medium">{activeMilestone.location}</span>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 shrink-0 ml-auto">
-                    <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-black/25 border border-white/10">
-                      <button
-                        type="button"
-                        onClick={() => handleStepMilestone(-1)}
-                        aria-label={isEn ? 'Previous milestone' : 'Cột mốc trước'}
-                        title={isEn ? 'Previous milestone' : 'Cột mốc trước'}
-                        className="w-9 h-9 rounded-lg flex items-center justify-center text-gray-200 hover:bg-white/10 transition-colors cursor-pointer"
-                      >
-                        <WebIcon name="chevron-left" className="w-4 h-4" />
-                      </button>
-                      <span className="px-2 text-xs font-mono font-bold tabular-nums text-gray-200 whitespace-nowrap">
-                        {currentMilestoneIdx + 1}/{roadmapCards.length}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => handleStepMilestone(1)}
-                        aria-label={isEn ? 'Next milestone' : 'Cột mốc tiếp theo'}
-                        title={isEn ? 'Next milestone' : 'Cột mốc tiếp theo'}
-                        className="w-9 h-9 rounded-lg flex items-center justify-center text-gray-200 hover:bg-white/10 transition-colors cursor-pointer"
-                      >
-                        <WebIcon name="chevron-right" className="w-4 h-4" />
-                      </button>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleCloseJobCard}
-                      aria-label={isEn ? 'Close milestone details' : 'Đóng chi tiết công việc'}
-                      title={isEn ? 'Back to timeline' : 'Quay lại hành trình sự nghiệp'}
-                      className="h-10 px-3.5 rounded-xl inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                    >
-                      <WebIcon name="cancel" className="w-4 h-4 shrink-0" />
-                      <span>{isEn ? 'Close' : 'Đóng'}</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* 1. THÔNG TIN DOANH NGHIỆP */}
-                <div
-                  id="experience-general-info-card"
-                  className="exp-bento-card exp-section-card exp-section-card--rose md:col-span-3 lg:col-span-4 h-full min-w-0 flex flex-col justify-between gap-3.5 bg-gradient-to-br from-rose-900/50 via-red-950/50 to-slate-900/70 border border-rose-500/25 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <div className="flex items-center gap-2">
-                        <Briefcase className="w-4 h-4 text-amber-300 shrink-0" />
-                        <span className="text-xs font-bold tracking-wide text-rose-200">
-                          01. Thông tin doanh nghiệp
-                        </span>
-                      </div>
-                      <span className="typo-caption font-semibold text-amber-200 tabular-nums">
-                        {activeMilestone.tenure} · {activeMilestone.headcount} nhân sự
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                      <div
-                        id="experience-company-services"
-                        className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5 border border-white/10"
-                      >
-                        <Layers className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
-                        <div className="min-w-0">
-                          <span className="text-rose-200/80 block typo-label">
-                            Lĩnh vực
-                          </span>
-                          <span className="font-bold text-white break-words">
-                            {activeMilestone.tag || activeMilestone.industry}
-                          </span>
-                        </div>
-                      </div>
-                      <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5 border border-white/10">
-                        <MapPin className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
-                        <div className="min-w-0">
-                          <span className="text-rose-200/80 block typo-label">
-                            Địa điểm
-                          </span>
-                          <span className="font-bold text-white break-words">
-                            {activeMilestone.location || 'TP. Hồ Chí Minh'}
-                          </span>
-                        </div>
-                      </div>
-                      <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5 border border-white/10">
-                        <Clock className="w-4 h-4 text-sky-300 shrink-0 mt-0.5" />
-                        <div className="min-w-0">
-                          <span className="text-rose-200/80 block typo-label">
-                            Thời gian
-                          </span>
-                          <span className="font-bold text-white break-words tabular-nums">
-                            {activeMilestone.period}
-                          </span>
-                        </div>
-                      </div>
-                      <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-3 py-2.5 border border-white/10">
-                        <Award className="w-4 h-4 text-yellow-300 shrink-0 mt-0.5" />
-                        <div className="min-w-0">
-                          <span className="text-rose-200/80 block typo-label">
-                            Chức danh
-                          </span>
-                          <span className="font-bold text-amber-300 break-words">
-                            {activeMilestone.roleTitle}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="pt-2.5 border-t border-white/10">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <span className="typo-caption font-bold text-rose-200/90 block">
-                        Hệ sinh thái thương hiệu
-                      </span>
-                      {derivedServicesList.length > 0 && (
-                        <button
-                          type="button"
-                          onClick={navigateToServices}
-                          className="inline-flex items-center gap-1 typo-caption font-bold text-amber-300 hover:underline cursor-pointer"
-                          title="Xem chi tiết Lĩnh vực & Dịch vụ"
-                        >
-                          <span className="tabular-nums">{derivedServicesList.length} dịch vụ</span>
-                          <ArrowUpRight className="w-3 h-3 shrink-0" />
-                        </button>
-                      )}
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {brandEcosystemList.map((brand) => (
-                        <button
-                          key={brand}
-                          type="button"
-                          onClick={navigateToServices}
-                          className="exp-brand-chip text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/30 text-rose-100 cursor-pointer hover:bg-rose-500/30 transition-colors"
-                        >
-                          {brand}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {contentKey === '2026' && activeMilestone.videoCard ? (
-                  /* CARD VIDEO THỬ THÁCH MỚI 2026 (TƯƠNG TỰ CARD VIDEO GIỚI THIỆU) */
-                  <div
-                    id="experience-2026-video-card"
-                    data-section-card="true"
-                    data-media-card="video"
-                    data-card-level="2"
-                    data-card-type="media"
-                    data-card-surface="glass"
-                    data-card-elevation="elevated"
-                    className="bento-card glass-card exp-bento-card md:col-span-3 lg:col-span-8 relative flex flex-col rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 min-h-[280px] sm:min-h-[340px] h-full min-w-0 overflow-hidden"
-                  >
-                    <div className="relative flex-1 w-full h-full aspect-video min-h-[270px] sm:min-h-[330px] rounded-[var(--radius-card,14px)] overflow-hidden bg-slate-950">
-                      {/* VIDEO 1 (Mặc định: Autoplay, Muted, Loop) */}
-                      <video
-                        id="exp-2026-vid-1"
-                        ref={expVideo1Ref}
-                        src={activeMilestone.videoCard.idleUrl}
-                        autoPlay
-                        muted={isExpVid1Muted}
-                        loop
-                        playsInline
-                        preload="auto"
-                        controls={false}
-                        disablePictureInPicture
-                        controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-                        aria-hidden="true"
-                        tabIndex={-1}
-                        className={cn(
-                          'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
-                          isExpVideo2Active
-                            ? 'opacity-0 pointer-events-none z-[1]'
-                            : 'opacity-100 z-[2]'
-                        )}
-                      />
-
-                      {/* VIDEO 2 (Phát nền lặp vô tận khi bấm vào nút Nghe giới thiệu) */}
-                      <video
-                        id="exp-2026-vid-2"
-                        ref={expVideo2Ref}
-                        src={activeMilestone.videoCard.playUrl}
-                        autoPlay={isExpVideo2Active}
-                        loop
-                        muted={isExpVid2Muted}
-                        playsInline
-                        preload="metadata"
-                        controls={false}
-                        disablePictureInPicture
-                        controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-                        aria-hidden="true"
-                        tabIndex={-1}
-                        className={cn(
-                          'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
-                          isExpVideo2Active
-                            ? 'opacity-100 z-[3]'
-                            : 'opacity-0 pointer-events-none z-[1]'
-                        )}
-                      />
-
-                      {/* Lớp phủ nhẹ ở đáy để nổi bật nút */}
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none z-[5]"
-                      />
-
-                      {/* Nhãn trạng thái góc trên trái */}
-                      <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-white text-xs font-medium z-20 pointer-events-none">
-                        <span
-                          className={cn(
-                            'w-2 h-2 rounded-full animate-pulse',
-                            isExpVideo2Active ? 'bg-amber-400' : 'bg-cyan-400'
-                          )}
-                        />
-                        <span>
-                          {isExpVideo2Active
-                            ? isExpVid2Muted
-                              ? 'Video 2 • Đang tắt âm'
-                              : 'Video 2 • Đang giới thiệu'
-                            : isExpVid1Muted
-                              ? 'Video 1 • Chế độ chờ'
-                              : 'Video 1 • Đang bật âm'}
-                        </span>
-                      </div>
-
-                      {/* TIÊU ĐỀ & MÔ TẢ TRONG CARD */}
-                      <div className="absolute bottom-20 inset-x-0 px-6 text-center pointer-events-none z-10">
-                        <span className="inline-block px-2.5 py-0.5 mb-1.5 rounded-md bg-white/10 backdrop-blur-md border border-white/15 typo-badge font-semibold uppercase tracking-wider text-cyan-300">
-                          Sẵn Sàng Cho Thử Thách Mới • 2026+
-                        </span>
-                        <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight drop-shadow-md m-0">
-                          Giới thiệu Nguyễn Hùng Thái
-                        </h3>
-                        <p className="text-xs sm:text-sm text-slate-200/90 mt-1 max-w-lg mx-auto drop-shadow m-0">
-                          {activeMilestone.roleTitle} · Chiến lược CX &amp; AI CRM 2026+
-                        </p>
-                      </div>
-
-                      {/* CỤM NÚT ĐIỀU KHIỂN TRUNG TÂM Ở ĐÁY VIDEO */}
-                      <div className="absolute bottom-5 inset-x-0 flex justify-center px-4 z-20">
-                        {!isExpVideo2Active ? (
-                          <div className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(99,102,241,0.45)] hover:shadow-[0_0_38px_rgba(56,189,248,0.85)] hover:scale-105 transition-all duration-300">
-                            <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#38bdf8,#818cf8,#e879f9,#22d3ee,#38bdf8)]" />
-                            <div className="relative flex items-center bg-slate-950/90 backdrop-blur-xl rounded-full p-1 text-white">
-                              <button
-                                type="button"
-                                onClick={toggleExpVid1Mute}
-                                title={isExpVid1Muted ? 'Bật âm thanh Video 1' : 'Tắt âm thanh Video 1'}
-                                aria-label={isExpVid1Muted ? 'Bật âm thanh Video 1' : 'Tắt âm thanh Video 1'}
-                                className="w-9 h-9 rounded-full bg-white/10 hover:bg-indigo-500/40 flex items-center justify-center text-cyan-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
-                              >
-                                {isExpVid1Muted ? (
-                                  <VolumeX className="w-4 h-4" />
-                                ) : (
-                                  <Volume2 className="w-4 h-4" />
-                                )}
-                              </button>
-                              <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
-                              <button
-                                type="button"
-                                onClick={switchToExpVideo2}
-                                className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
-                              >
-                                <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
-                                  <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-                                </span>
-                                <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-cyan-100 to-indigo-200 bg-clip-text text-transparent whitespace-nowrap">
-                                  Nghe giới thiệu
-                                </span>
-                                <Sparkles className="w-4 h-4 text-cyan-400 group-hover:rotate-12 transition-transform shrink-0" />
-                              </button>
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(244,63,94,0.5)] hover:shadow-[0_0_38px_rgba(251,146,60,0.9)] hover:scale-105 transition-all duration-300">
-                            <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#f43f5e,#f59e0b,#fb7185,#f97316,#f43f5e)]" />
-                            <div className="relative flex items-center bg-rose-950/90 backdrop-blur-xl rounded-full p-1 text-white">
-                              <button
-                                type="button"
-                                onClick={toggleExpVid2Mute}
-                                title={isExpVid2Muted ? 'Bật âm thanh Video 2' : 'Tắt âm thanh Video 2'}
-                                aria-label={isExpVid2Muted ? 'Bật âm thanh Video 2' : 'Tắt âm thanh Video 2'}
-                                className="w-9 h-9 rounded-full bg-white/10 hover:bg-rose-500/40 flex items-center justify-center text-amber-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
-                              >
-                                {isExpVid2Muted ? (
-                                  <VolumeX className="w-4 h-4" />
-                                ) : (
-                                  <Volume2 className="w-4 h-4" />
-                                )}
-                              </button>
-                              <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
-                              <button
-                                type="button"
-                                onClick={stopAndReturnToExpVideo1}
-                                className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
-                              >
-                                <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
-                                  <Square className="w-3 h-3 fill-current" />
-                                </span>
-                                <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-amber-100 to-rose-200 bg-clip-text text-transparent whitespace-nowrap">
-                                  Dừng nghe
-                                </span>
-                                <AudioWaveform className="w-4 h-4 text-amber-400 animate-pulse shrink-0" />
-                              </button>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <>
-                    {/* HÌNH ẢNH VẬN HÀNH & CSKH */}
-                    <div
-                      id="experience-info-card"
-                      className="exp-bento-card exp-section-card exp-section-card--media md:col-span-3 lg:col-span-4 h-full min-w-0 flex flex-col justify-between gap-3 bg-gradient-to-br from-rose-950/65 via-slate-900/80 to-indigo-950/75 border border-rose-400/30 rounded-2xl p-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
-                    >
-                      <div className="flex items-center justify-between gap-2 shrink-0">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <Camera className="w-4 h-4 text-rose-300 shrink-0" />
-                          <span className="text-xs font-bold tracking-wide text-rose-200 truncate">
-                            Hình ảnh vận hành {contentKey === '2013' ? 'eSport & CSKH' : '& CSKH'}
-                          </span>
-                        </div>
-                        <span className="typo-caption font-semibold text-rose-200 shrink-0 truncate max-w-[42%]">
-                          {operationBadgeLabel}
-                        </span>
-                      </div>
-                      <div className="relative w-full flex-1 aspect-[16/10] min-h-[210px] rounded-xl overflow-hidden border border-white/15 bg-black/40 shadow-lg">
-                        <img
-                          src={operationImageSrc}
-                          onError={() => setBannerImgError(true)}
-                          alt={`Hình ảnh vận hành ${companyFullName}`}
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-[1.03]"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent pointer-events-none" />
-                        <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-xs font-bold text-white drop-shadow pointer-events-none">
-                          <span className="truncate">{operationCaptionText}</span>
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/65 border border-white/20 text-xs text-rose-200 shrink-0">
-                            <span>Vận hành</span>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* CARD HÌNH ẢNH KỶ NIỆM RIÊNG (STANDALONE BENTO CARD) */}
-                    <div
-                      id="experience-memories-card"
-                      className="exp-bento-card exp-section-card exp-section-card--media md:col-span-6 lg:col-span-4 h-full min-w-0 flex flex-col justify-between gap-3 bg-gradient-to-br from-amber-950/60 via-slate-900/80 to-purple-950/75 border border-amber-400/30 rounded-2xl p-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
-                    >
-                      <div className="flex items-center justify-between gap-2 shrink-0">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <Camera className="w-4 h-4 text-amber-300 shrink-0" />
-                          <span className="text-xs font-bold tracking-wide text-amber-200 truncate">
-                            Hình ảnh kỷ niệm công tác
-                          </span>
-                        </div>
-                        <span className="typo-caption font-semibold text-amber-200 shrink-0 tabular-nums">
-                          {photosList.length > 0
-                            ? `${Math.min(carouselSlideIdx + 1, photosList.length)}/${photosList.length} ảnh`
-                            : 'Tư liệu kỷ niệm'}
-                        </span>
-                      </div>
-
-                      {(() => {
-                        const activeMemoryPhoto =
-                          photosList[Math.min(carouselSlideIdx, Math.max(0, photosList.length - 1))] ||
-                          photosList[0];
-                        return (
-                          <div className="flex flex-col flex-1 gap-2.5 min-h-0">
-                            <div
-                              onClick={() => {
-                                if (photosList.length > 0) {
-                                  SoundEngine.playTap();
-                                  setIsPhotoLightboxOpen(true);
-                                }
-                              }}
-                              className={cn(
-                                'relative w-full flex-1 aspect-[16/10] min-h-[175px] rounded-xl overflow-hidden border border-white/15 bg-black/40 shadow-lg',
-                                photosList.length > 0 && 'cursor-pointer group'
-                              )}
-                            >
-                              <img
-                                src={activeMemoryPhoto ? activeMemoryPhoto.src : operationImageSrc}
-                                alt={
-                                  activeMemoryPhoto?.title ||
-                                  `Hình ảnh kỷ niệm ${companyFullName}`
-                                }
-                                referrerPolicy="no-referrer"
-                                className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
-                              />
-                              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none" />
-                              {photosList.length > 1 && (
-                                <>
-                                  <button
-                                    type="button"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      SoundEngine.playTap();
-                                      setCarouselSlideIdx((prev) =>
-                                        prev <= 0 ? photosList.length - 1 : prev - 1
-                                      );
-                                    }}
-                                    aria-label="Ảnh kỷ niệm trước"
-                                    className="absolute left-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/65 hover:bg-black/85 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer z-10"
-                                  >
-                                    <ChevronLeft className="w-3.5 h-3.5" />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      SoundEngine.playTap();
-                                      setCarouselSlideIdx((prev) =>
-                                        prev >= photosList.length - 1 ? 0 : prev + 1
-                                      );
-                                    }}
-                                    aria-label="Ảnh kỷ niệm tiếp theo"
-                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/65 hover:bg-black/85 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer z-10"
-                                  >
-                                    <ChevronRight className="w-3.5 h-3.5" />
-                                  </button>
-                                </>
-                              )}
-                              <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-xs font-bold text-white drop-shadow pointer-events-none">
-                                <span className="truncate">
-                                  {activeMemoryPhoto?.title || operationCaptionText}
-                                </span>
-                                {photosList.length > 0 && (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/65 border border-white/20 text-xs text-amber-200 shrink-0 tabular-nums">
-                                    <ZoomIn className="w-3.5 h-3.5" />
-                                    <span>Phóng lớn</span>
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-
-                            {photosList.length > 1 && (
-                              <div className="grid grid-cols-4 gap-1.5 shrink-0">
-                                {photosList.slice(0, 4).map((photo, pIdx) => {
-                                  const isCurrentThumb = pIdx === carouselSlideIdx;
-                                  return (
-                                    <button
-                                      key={photo.src + pIdx}
-                                      type="button"
-                                      onClick={() => {
-                                        SoundEngine.playTap();
-                                        setCarouselSlideIdx(pIdx);
-                                      }}
-                                      className={cn(
-                                        'relative h-10 rounded-lg overflow-hidden border transition-all cursor-pointer',
-                                        isCurrentThumb
-                                          ? 'border-amber-400 ring-1 ring-amber-400/60 opacity-100'
-                                          : 'border-white/15 opacity-70 hover:opacity-100'
-                                      )}
-                                    >
-                                      <img
-                                        src={photo.src}
-                                        alt={photo.title || `Ảnh kỷ niệm ${pIdx + 1}`}
-                                        referrerPolicy="no-referrer"
-                                        className="w-full h-full object-cover"
-                                      />
-                                    </button>
-                                  );
-                                })}
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })()}
-                    </div>
-                  </>
-                )}
-
-                {/* 2. GIỚI THIỆU HÀNH TRÌNH */}
+                {/* BENTO ITEM 1 (--row: span 2 | Col 1, Rows 1-2): 02. GIỚI THIỆU HÀNH TRÌNH & TRIẾT LÝ */}
                 <div
                   id="experience-banner-card"
-                  className="exp-bento-card exp-section-card exp-section-card--purple md:col-span-3 lg:col-span-6 h-full min-w-0 flex flex-col justify-between gap-3.5 bg-gradient-to-br from-purple-950/60 via-indigo-950/60 to-slate-900/70 border border-purple-500/25 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                  style={{ '--row': 'span 2' } as React.CSSProperties}
+                  className="exp-bento-grid-item exp-bento-card exp-section-card exp-section-card--purple h-full min-w-0 flex flex-col justify-between gap-3.5 bg-gradient-to-br from-purple-950/60 via-indigo-950/60 to-slate-900/70 border border-purple-500/25 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-2.5">
@@ -1894,57 +1573,110 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                   </div>
                 </div>
 
-                {/* 3. CAM KẾT CHẤT LƯỢNG */}
+                {/* BENTO ITEM 2 (auto | Col 2, Row 1): 01. THÔNG TIN DOANH NGHIỆP */}
                 <div
-                  id="experience-commitments-card"
-                  className="exp-bento-card exp-section-card exp-section-card--emerald md:col-span-3 lg:col-span-6 h-full min-w-0 flex flex-col justify-between gap-3 bg-gradient-to-br from-emerald-950/65 via-teal-950/60 to-slate-900/70 border border-emerald-500/30 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                  id="experience-general-info-card"
+                  className="exp-bento-grid-item exp-bento-card exp-section-card exp-section-card--rose h-full min-w-0 flex flex-col justify-between gap-3.5 bg-gradient-to-br from-rose-900/50 via-red-950/50 to-slate-900/70 border border-rose-500/25 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <div className="flex items-center gap-2">
-                        <ShieldCheck className="w-4 h-4 text-emerald-300 shrink-0" />
-                        <span className="text-xs font-bold tracking-wide text-emerald-200">
-                          03. Cam kết chất lượng
+                        <Briefcase className="w-4 h-4 text-amber-300 shrink-0" />
+                        <span className="text-xs font-bold tracking-wide text-rose-200">
+                          01. Thông tin doanh nghiệp
                         </span>
                       </div>
-                      <span className="typo-caption font-semibold text-emerald-200 tabular-nums">
-                        {commitmentsList.length} tiêu chuẩn
+                      <span className="typo-caption font-semibold text-amber-200 tabular-nums">
+                        {activeMilestone.tenure} · {activeMilestone.headcount} nhân sự
                       </span>
                     </div>
-                    <div className="grid grid-cols-1 gap-2.5">
-                      {commitmentsList.map((cmtText, cIdx) => {
-                        const { heading, body } = getCommitmentMeta(cmtText, cIdx);
-                        return (
-                          <div
-                            key={cIdx}
-                            className="exp-inner-tile bg-black/35 border border-emerald-400/20 rounded-xl p-3.5 space-y-1"
-                          >
-                            <div
-                              className={cn(
-                                'text-xs font-bold',
-                                cIdx % 2 === 0 ? 'text-amber-300' : 'text-cyan-300'
-                              )}
-                            >
-                              {heading}
-                            </div>
-                            <p className="text-xs text-gray-200 leading-relaxed m-0">
-                              {body}
-                            </p>
-                          </div>
-                        );
-                      })}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                      <div
+                        id="experience-company-services"
+                        className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-2.5 py-2 border border-white/10"
+                      >
+                        <Layers className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+                        <div className="min-w-0">
+                          <span className="text-rose-200/80 block typo-label">
+                            Lĩnh vực
+                          </span>
+                          <span className="font-bold text-white break-words">
+                            {activeMilestone.tag || activeMilestone.industry}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-2.5 py-2 border border-white/10">
+                        <MapPin className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
+                        <div className="min-w-0">
+                          <span className="text-rose-200/80 block typo-label">
+                            Địa điểm
+                          </span>
+                          <span className="font-bold text-white break-words">
+                            {activeMilestone.location || 'TP. Hồ Chí Minh'}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-2.5 py-2 border border-white/10">
+                        <Clock className="w-4 h-4 text-sky-300 shrink-0 mt-0.5" />
+                        <div className="min-w-0">
+                          <span className="text-rose-200/80 block typo-label">
+                            Thời gian
+                          </span>
+                          <span className="font-bold text-white break-words tabular-nums">
+                            {activeMilestone.period}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="exp-inner-tile flex items-start gap-2 bg-black/35 rounded-xl px-2.5 py-2 border border-white/10">
+                        <Award className="w-4 h-4 text-yellow-300 shrink-0 mt-0.5" />
+                        <div className="min-w-0">
+                          <span className="text-rose-200/80 block typo-label">
+                            Chức danh
+                          </span>
+                          <span className="font-bold text-amber-300 break-words">
+                            {activeMilestone.roleTitle}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                  <div className="pt-2.5 border-t border-white/10 flex items-center gap-2 text-xs font-bold text-emerald-300">
-                    <Shield className="w-4 h-4 shrink-0" />
-                    <span>Bảo chứng cam kết SLA &amp; Bảo mật</span>
+                  <div className="pt-2.5 border-t border-white/10">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span className="typo-caption font-bold text-rose-200/90 block">
+                        Hệ sinh thái thương hiệu
+                      </span>
+                      {derivedServicesList.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={navigateToServices}
+                          className="inline-flex items-center gap-1 typo-caption font-bold text-amber-300 hover:underline cursor-pointer"
+                          title="Xem chi tiết Lĩnh vực & Dịch vụ"
+                        >
+                          <span className="tabular-nums">{derivedServicesList.length} dịch vụ</span>
+                          <ArrowUpRight className="w-3 h-3 shrink-0" />
+                        </button>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {brandEcosystemList.map((brand) => (
+                        <button
+                          key={brand}
+                          type="button"
+                          onClick={navigateToServices}
+                          className="exp-brand-chip text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/30 text-rose-100 cursor-pointer hover:bg-rose-500/30 transition-colors"
+                        >
+                          {brand}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                {/* 4. DANH SÁCH CÔNG VIỆC (BENTO SUB-CARDS) */}
+                {/* BENTO ITEM 3 (--row: span 2 | Col 3, Rows 1-2): 04. DANH SÁCH CÔNG VIỆC */}
                 <div
                   id="experience-responsibility-card"
-                  className="exp-bento-card exp-section-card exp-section-card--dark md:col-span-6 lg:col-span-12 h-full min-w-0 flex flex-col justify-start gap-3 bg-black/35 border border-white/15 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                  style={{ '--row': 'span 2' } as React.CSSProperties}
+                  className="exp-bento-grid-item exp-bento-card exp-section-card exp-section-card--dark h-full min-w-0 flex flex-col justify-start gap-3 bg-black/35 border border-white/15 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -1963,7 +1695,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                       value={taskFilterQuery}
                       onChange={(e) => setTaskFilterQuery(e.target.value)}
                       onClick={(e) => e.stopPropagation()}
-                      placeholder="Nhập từ khóa tìm hạng mục công việc..."
+                      placeholder="Tìm hạng mục công việc..."
                       className="exp-search-input w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 pr-9 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-amber-400/60"
                     />
                     {taskFilterQuery && (
@@ -1978,12 +1710,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                     )}
                   </div>
                   {filteredTasksWithIndex.length > 0 ? (
-                    <div
-                      className={cn(
-                        'grid gap-2.5 text-xs',
-                        filteredTasksWithIndex.length >= 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
-                      )}
-                    >
+                    <div className="grid grid-cols-1 gap-2 text-xs">
                       {filteredTasksWithIndex.map((taskItem) => {
                         const cleanTaskText = taskItem.text
                           .replace(/^\d+\.\s*/, '')
@@ -1992,7 +1719,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                         return (
                           <div
                             key={taskItem.number}
-                            className="exp-task-item exp-inner-tile bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-3 flex items-start gap-2.5 text-gray-100 leading-relaxed transition-colors"
+                            className="exp-task-item exp-inner-tile bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-2.5 flex items-start gap-2.5 text-gray-100 leading-relaxed transition-colors"
                           >
                             <span className="font-mono font-bold tabular-nums text-xs text-amber-300 shrink-0 mt-0.5">
                               {String(taskItem.number).padStart(2, '0')}
@@ -2009,61 +1736,495 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                   )}
                 </div>
 
-                {/* 5. DANH SÁCH DỰ ÁN (BENTO CARDS) */}
+                {/* BENTO ITEM 4 (auto | Col 1, Row 3): 05. DANH SÁCH DỰ ÁN */}
                 <div
                   id="experience-achievement-card"
-                  className={cn(
-                    'exp-bento-card exp-section-card exp-section-card--dark md:col-span-6 h-full min-w-0 flex flex-col justify-between gap-3 bg-black/35 border border-white/15 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl',
-                    kpisList.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'
-                  )}
+                  className="exp-bento-grid-item exp-bento-card exp-section-card exp-section-card--dark h-full min-w-0 flex flex-col justify-between gap-3 bg-black/35 border border-white/15 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                 >
-                  <div className="space-y-3">
+                  <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
                         <Folder className="w-4 h-4 text-cyan-300 shrink-0" />
-                        <span className="text-xs font-bold tracking-wide text-cyan-200">
+                        <span className="text-xs font-bold tracking-wide text-cyan-200 truncate">
                           05. Danh sách dự án
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => navigateToProjects()}
-                        className="exp-btn-cyan inline-flex items-center gap-1 typo-caption font-bold bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/35 text-cyan-200 px-3 py-1 rounded-lg cursor-pointer transition-colors"
+                        className="exp-btn-cyan inline-flex items-center gap-1 typo-caption font-bold bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/35 text-cyan-200 px-2.5 py-1 rounded-lg cursor-pointer transition-colors shrink-0"
                       >
-                        <span>Tất cả dự án</span>
+                        <span>Tất cả</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-1 gap-2">
                       {projectsList.map((proj, pIdx) => (
                         <button
                           key={pIdx}
                           type="button"
                           onClick={() => navigateToProjects(proj.projectId)}
-                          className="exp-inner-tile group text-left bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-3.5 flex flex-col justify-between gap-2 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                          className="exp-inner-tile group text-left bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                         >
-                          <div className="flex items-center justify-between gap-2 w-full">
-                            <span className="font-mono text-xs font-bold tabular-nums text-amber-300">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="font-mono text-xs font-bold tabular-nums text-amber-300 shrink-0">
                               {proj.code}
                             </span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-cyan-300 opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                            <span className="text-xs font-bold text-gray-100 leading-snug break-words">
+                              {proj.title}
+                            </span>
                           </div>
-                          <span className="text-xs sm:text-sm font-bold text-gray-100 leading-snug break-words">
-                            {proj.title}
-                          </span>
+                          <ArrowUpRight className="w-3.5 h-3.5 text-cyan-300 opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
                         </button>
                       ))}
                     </div>
                   </div>
                 </div>
 
-                {/* 6. KẾT QUẢ ĐẠT ĐƯỢC (KPI BENTO TILES) */}
-                {kpisList.length > 0 && (
+                {/* BENTO ITEM 5 (--col: 2; --row: 2 / span 2 | Col 2, Rows 2-3): HÌNH ẢNH VẬN HÀNH & KỶ NIỆM / VIDEO 2026 */}
+                {contentKey === '2026' && activeMilestone.videoCard ? (
                   <div
-                    id="experience-results-card"
-                    className="exp-bento-card exp-section-card exp-section-card--kpi md:col-span-6 lg:col-span-5 h-full min-w-0 flex flex-col justify-between gap-3.5 bg-gradient-to-r from-indigo-950/75 via-purple-950/75 to-rose-950/75 border border-white/15 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                    ref={expVideoCardRef}
+                    id="experience-2026-video-card"
+                    style={{ '--col': '2', '--row': '2 / span 2' } as React.CSSProperties}
+                    data-section-card="true"
+                    data-media-card="video"
+                    data-card-level="2"
+                    data-card-type="media"
+                    data-card-surface="glass"
+                    data-card-elevation="elevated"
+                    className="exp-bento-grid-item bento-card glass-card exp-bento-card relative flex flex-col rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 min-h-[360px] h-full min-w-0 overflow-hidden"
                   >
-                    <div className="flex flex-col flex-1 justify-between space-y-3.5">
+                    <div className="relative flex-1 w-full h-full min-h-[350px] rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
+                      {/* VIDEO 1 (Mặc định: Autoplay, Muted, Loop) */}
+                      <video
+                        id="exp-2026-vid-1"
+                        ref={expVideo1Ref}
+                        src={activeMilestone.videoCard.idleUrl}
+                        autoPlay
+                        muted={isExpVid1Muted}
+                        loop
+                        playsInline
+                        preload="auto"
+                        controls={false}
+                        disablePictureInPicture
+                        controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                        aria-hidden="true"
+                        tabIndex={-1}
+                        onLoadedMetadata={(e) => {
+                          setExpVid1Error(false);
+                          if (!isExpVideo2Active) {
+                            ensureBgVideoPlaying(e.currentTarget, {
+                              muted: isExpVid1Muted,
+                              autoplay: true,
+                              loop: true,
+                            });
+                          }
+                        }}
+                        onLoadedData={(e) => {
+                          setIsExpVid1Ready(true);
+                          setExpVid1Error(false);
+                          if (!isExpVideo2Active) {
+                            ensureBgVideoPlaying(e.currentTarget, {
+                              muted: isExpVid1Muted,
+                              autoplay: true,
+                              loop: true,
+                            });
+                          }
+                        }}
+                        onCanPlay={(e) => {
+                          setIsExpVid1Ready(true);
+                          setExpVid1Error(false);
+                          if (!isExpVideo2Active) {
+                            ensureBgVideoPlaying(e.currentTarget, {
+                              muted: isExpVid1Muted,
+                              autoplay: true,
+                              loop: true,
+                            });
+                          }
+                        }}
+                        onPlaying={(e) => {
+                          setIsExpVid1Ready(true);
+                          setExpVid1Error(false);
+                          enforceBgVideoAttributes(e.currentTarget, {
+                            muted: isExpVid1Muted,
+                            autoplay: true,
+                            loop: true,
+                          });
+                        }}
+                        onStalled={(e) => {
+                          if (e.currentTarget.readyState < 2 && activeMilestone.videoCard) {
+                            const recovered = tryRecoverMp4VideoError(e.currentTarget, activeMilestone.videoCard.idleUrl, {
+                              muted: isExpVid1Muted,
+                              autoplay: !isExpVideo2Active,
+                              loop: true,
+                            });
+                            if (!recovered) setExpVid1Error(true);
+                          }
+                        }}
+                        onPause={(e) => {
+                          if (isExpVideo2Active || !isExpCardVisibleRef.current) return;
+                          if (typeof document !== 'undefined' && document.hidden) return;
+                          if (e.currentTarget.seeking) return;
+                          ensureBgVideoPlaying(e.currentTarget, {
+                            muted: isExpVid1Muted,
+                            autoplay: true,
+                            loop: true,
+                          });
+                        }}
+                        onError={(e) => {
+                          if (activeMilestone.videoCard) {
+                            const recovered = tryRecoverMp4VideoError(e.currentTarget, activeMilestone.videoCard.idleUrl, {
+                              muted: isExpVid1Muted,
+                              autoplay: !isExpVideo2Active,
+                              loop: true,
+                            });
+                            if (!recovered) setExpVid1Error(true);
+                          }
+                        }}
+                        className={cn(
+                          'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
+                          isExpVideo2Active && isExpVid2Ready
+                            ? 'opacity-0 pointer-events-none z-[1]'
+                            : 'opacity-100 z-[2]'
+                        )}
+                      />
+
+                      {/* VIDEO 2 (Phát nền lặp vô tận khi bấm vào nút Nghe giới thiệu) */}
+                      <video
+                        id="exp-2026-vid-2"
+                        ref={expVideo2Ref}
+                        src={activeMilestone.videoCard.playUrl}
+                        autoPlay={isExpVideo2Active}
+                        loop
+                        muted={isExpVid2Muted}
+                        playsInline
+                        preload="metadata"
+                        controls={false}
+                        disablePictureInPicture
+                        controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                        aria-hidden="true"
+                        tabIndex={-1}
+                        onLoadedMetadata={(e) => {
+                          if (isExpVideo2Active && e.currentTarget.readyState >= 2) {
+                            setIsExpVid2Ready(true);
+                            ensureBgVideoPlaying(e.currentTarget, {
+                              muted: isExpVid2Muted,
+                              autoplay: true,
+                              loop: true,
+                            });
+                          }
+                        }}
+                        onLoadedData={(e) => {
+                          setIsExpVid2Ready(true);
+                          if (isExpVideo2Active && e.currentTarget.paused) {
+                            ensureBgVideoPlaying(e.currentTarget, {
+                              muted: isExpVid2Muted,
+                              autoplay: true,
+                              loop: true,
+                            });
+                          }
+                        }}
+                        onCanPlay={(e) => {
+                          setIsExpVid2Ready(true);
+                          if (isExpVideo2Active && e.currentTarget.paused) {
+                            ensureBgVideoPlaying(e.currentTarget, {
+                              muted: isExpVid2Muted,
+                              autoplay: true,
+                              loop: true,
+                            });
+                          }
+                        }}
+                        onPlaying={(e) => {
+                          setIsExpVid2Ready(true);
+                          if (expVideo1Ref.current && !expVideo1Ref.current.paused) {
+                            expVideo1Ref.current.pause();
+                          }
+                          enforceBgVideoAttributes(e.currentTarget, {
+                            muted: isExpVid2Muted,
+                            autoplay: true,
+                            loop: true,
+                          });
+                        }}
+                        onPause={(e) => {
+                          if (!isExpVideo2Active || !isExpCardVisibleRef.current) return;
+                          if (typeof document !== 'undefined' && document.hidden) return;
+                          if (e.currentTarget.seeking) return;
+                          ensureBgVideoPlaying(e.currentTarget, {
+                            muted: isExpVid2Muted,
+                            autoplay: true,
+                            loop: true,
+                          });
+                        }}
+                        onStalled={(e) => {
+                          if (isExpVideo2Active && e.currentTarget.readyState < 2 && activeMilestone.videoCard) {
+                            tryRecoverMp4VideoError(e.currentTarget, activeMilestone.videoCard.playUrl, {
+                              muted: isExpVid2Muted,
+                              autoplay: true,
+                              loop: true,
+                            });
+                          }
+                        }}
+                        onEnded={(e) => {
+                          if (!isExpVideo2Active) return;
+                          restartBgVideoLoop(e.currentTarget, {
+                            muted: isExpVid2Muted,
+                            autoplay: true,
+                            loop: true,
+                          });
+                        }}
+                        onError={(e) => {
+                          if (activeMilestone.videoCard) {
+                            const recovered = tryRecoverMp4VideoError(e.currentTarget, activeMilestone.videoCard.playUrl, {
+                              muted: isExpVid2Muted,
+                              autoplay: isExpVideo2Active,
+                              loop: true,
+                            });
+                            if (!recovered && isExpVideo2Active) {
+                              stopAndReturnToExpVideo1();
+                            }
+                          }
+                        }}
+                        className={cn(
+                          'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
+                          isExpVideo2Active && isExpVid2Ready
+                            ? 'opacity-100 z-[3]'
+                            : 'opacity-0 pointer-events-none z-[1]'
+                        )}
+                      />
+
+                      {expVid1Error && !isExpVideo2Active && (
+                        <VideoErrorFallback
+                          message="Luồng video giới thiệu 2026 tạm thời bị gián đoạn. Bấm để thử phát lại."
+                          retryLabel="Thử phát lại"
+                          onRetry={retryExpVideo1}
+                        />
+                      )}
+
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none z-[5]"
+                      />
+
+                      <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20 pointer-events-none">
+                        <VideoStatusBadge
+                          id="experience-status-label"
+                          isActiveSecondary={isExpVideo2Active}
+                          label={
+                            isExpVideo2Active
+                              ? !isExpVid2Ready
+                                ? 'Video 2 • Đang tải...'
+                                : isExpVid2Muted
+                                  ? 'Video 2 • Đang tắt âm'
+                                  : 'Video 2 • Đang giới thiệu'
+                              : isExpVid1Muted
+                                ? 'Video 1 • Chế độ chờ'
+                                : 'Video 1 • Đang bật âm'
+                          }
+                        />
+                      </div>
+
+                      <div className="absolute bottom-[68px] sm:bottom-[76px] inset-x-0 px-5 text-center pointer-events-none z-10">
+                        <p className="typo-badge font-semibold uppercase tracking-[0.14em] text-sky-200/95 drop-shadow m-0 mb-1">
+                          Sẵn Sàng Cho Thử Thách Mới · 2026+
+                        </p>
+                        <h3 className="text-lg sm:text-xl font-extrabold text-white tracking-tight drop-shadow-md m-0">
+                          Giới thiệu Nguyễn Hùng Thái
+                        </h3>
+                        <p className="text-xs text-slate-100/95 mt-0.5 mx-auto drop-shadow m-0">
+                          {activeMilestone.roleTitle} · Chiến lược CX &amp; AI CRM 2026+
+                        </p>
+                      </div>
+
+                      <div className="absolute bottom-4 sm:bottom-5 inset-x-0 flex justify-center px-4 z-20">
+                        <VideoControlCapsule
+                          groupId={isExpVideo2Active ? 'exp-btn-group-video-2' : 'exp-btn-group-video-1'}
+                          isSecondaryActive={isExpVideo2Active}
+                          isSecondaryReady={isExpVid2Ready}
+                          isMuted={isExpVideo2Active ? isExpVid2Muted : isExpVid1Muted}
+                          primaryPlayLabel="Nghe giới thiệu"
+                          secondaryStopLabel="Dừng nghe"
+                          loadingLabel="Đang tải..."
+                          muteLabel={isExpVideo2Active ? 'Tắt âm thanh Video 2' : 'Tắt âm thanh Video 1'}
+                          unmuteLabel={isExpVideo2Active ? 'Bật âm thanh Video 2' : 'Bật âm thanh Video 1'}
+                          onWarmUp={warmUpExpVideo2}
+                          onToggleMute={isExpVideo2Active ? toggleExpVid2Mute : toggleExpVid1Mute}
+                          onPlaySecondary={switchToExpVideo2}
+                          onStopSecondary={stopAndReturnToExpVideo1}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    id="experience-memories-card"
+                    style={{ '--col': '2', '--row': '2 / span 2' } as React.CSSProperties}
+                    className="exp-bento-grid-item exp-bento-card exp-section-card exp-section-card--media h-full min-w-0 flex flex-col justify-between gap-3.5 bg-gradient-to-br from-rose-950/65 via-slate-900/80 to-indigo-950/75 border border-amber-400/30 rounded-2xl p-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                  >
+                    {/* Phần trên: Hình ảnh vận hành & CSKH */}
+                    <div id="experience-info-card" className="flex flex-col gap-2 min-w-0">
+                      <div className="flex items-center justify-between gap-2 shrink-0">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <Camera className="w-4 h-4 text-rose-300 shrink-0" />
+                          <span className="text-xs font-bold tracking-wide text-rose-200 truncate">
+                            Hình ảnh vận hành {contentKey === '2013' ? 'eSport & CSKH' : '& CSKH'}
+                          </span>
+                        </div>
+                        <span className="typo-caption font-semibold text-rose-200 shrink-0 truncate max-w-[42%]">
+                          {operationBadgeLabel}
+                        </span>
+                      </div>
+                      <div className="relative w-full aspect-[16/9] min-h-[155px] rounded-xl overflow-hidden border border-white/15 bg-black/40 shadow-lg">
+                        <img
+                          src={operationImageSrc}
+                          onError={() => setBannerImgError(true)}
+                          alt={`Hình ảnh vận hành ${companyFullName}`}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-[1.03]"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent pointer-events-none" />
+                        <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between gap-2 text-xs font-bold text-white drop-shadow pointer-events-none">
+                          <span className="truncate">{operationCaptionText}</span>
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/65 border border-white/20 text-[11px] text-rose-200 shrink-0">
+                            <span>Vận hành</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Phần dưới: Thư viện hình ảnh kỷ niệm công tác */}
+                    <div className="flex flex-col flex-1 gap-2 min-h-0 pt-2.5 border-t border-white/10">
+                      <div className="flex items-center justify-between gap-2 shrink-0">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <Camera className="w-4 h-4 text-amber-300 shrink-0" />
+                          <span className="text-xs font-bold tracking-wide text-amber-200 truncate">
+                            Hình ảnh kỷ niệm công tác
+                          </span>
+                        </div>
+                        <span className="typo-caption font-semibold text-amber-200 shrink-0 tabular-nums">
+                          {photosList.length > 0
+                            ? `${Math.min(carouselSlideIdx + 1, photosList.length)}/${photosList.length} ảnh`
+                            : 'Tư liệu kỷ niệm'}
+                        </span>
+                      </div>
+
+                      {(() => {
+                        const activeMemoryPhoto =
+                          photosList[Math.min(carouselSlideIdx, Math.max(0, photosList.length - 1))] ||
+                          photosList[0];
+                        return (
+                          <div className="flex flex-col flex-1 gap-2 min-h-0">
+                            <div
+                              onClick={() => {
+                                if (photosList.length > 0) {
+                                  SoundEngine.playTap();
+                                  setIsPhotoLightboxOpen(true);
+                                }
+                              }}
+                              className={cn(
+                                'relative w-full flex-1 aspect-[16/10] min-h-[155px] rounded-xl overflow-hidden border border-white/15 bg-black/40 shadow-lg',
+                                photosList.length > 0 && 'cursor-pointer group'
+                              )}
+                            >
+                              <img
+                                src={activeMemoryPhoto ? activeMemoryPhoto.src : operationImageSrc}
+                                alt={
+                                  activeMemoryPhoto?.title ||
+                                  `Hình ảnh kỷ niệm ${companyFullName}`
+                                }
+                                referrerPolicy="no-referrer"
+                                className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none" />
+                              {photosList.length > 1 && (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      SoundEngine.playTap();
+                                      setCarouselSlideIdx((prev) =>
+                                        prev <= 0 ? photosList.length - 1 : prev - 1
+                                      );
+                                    }}
+                                    aria-label="Ảnh kỷ niệm trước"
+                                    className="absolute left-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/65 hover:bg-black/85 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer z-10"
+                                  >
+                                    <ChevronLeft className="w-3.5 h-3.5" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      SoundEngine.playTap();
+                                      setCarouselSlideIdx((prev) =>
+                                        prev >= photosList.length - 1 ? 0 : prev + 1
+                                      );
+                                    }}
+                                    aria-label="Ảnh kỷ niệm tiếp theo"
+                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/65 hover:bg-black/85 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer z-10"
+                                  >
+                                    <ChevronRight className="w-3.5 h-3.5" />
+                                  </button>
+                                </>
+                              )}
+                              <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between gap-2 text-xs font-bold text-white drop-shadow pointer-events-none">
+                                <span className="truncate">
+                                  {activeMemoryPhoto?.title || operationCaptionText}
+                                </span>
+                                {photosList.length > 0 && (
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/65 border border-white/20 text-[11px] text-amber-200 shrink-0 tabular-nums">
+                                    <ZoomIn className="w-3 h-3" />
+                                    <span>Phóng lớn</span>
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+
+                            {photosList.length > 1 && (
+                              <div className="grid grid-cols-4 gap-1.5 shrink-0">
+                                {photosList.slice(0, 4).map((photo, pIdx) => {
+                                  const isCurrentThumb = pIdx === carouselSlideIdx;
+                                  return (
+                                    <button
+                                      key={photo.src + pIdx}
+                                      type="button"
+                                      onClick={() => {
+                                        SoundEngine.playTap();
+                                        setCarouselSlideIdx(pIdx);
+                                      }}
+                                      className={cn(
+                                        'relative h-10 rounded-lg overflow-hidden border transition-all cursor-pointer',
+                                        isCurrentThumb
+                                          ? 'border-amber-400 ring-1 ring-amber-400/60 opacity-100'
+                                          : 'border-white/15 opacity-70 hover:opacity-100'
+                                      )}
+                                    >
+                                      <img
+                                        src={photo.src}
+                                        alt={photo.title || `Ảnh kỷ niệm ${pIdx + 1}`}
+                                        referrerPolicy="no-referrer"
+                                        className="w-full h-full object-cover"
+                                      />
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })()}
+                    </div>
+                  </div>
+                )}
+
+                {/* BENTO ITEM 6 (auto | Col 3, Row 3): 06. KẾT QUẢ ĐẠT ĐƯỢC & 03. CAM KẾT CHẤT LƯỢNG */}
+                <div
+                  id="experience-results-card"
+                  className="exp-bento-grid-item exp-bento-card exp-section-card exp-section-card--kpi h-full min-w-0 flex flex-col justify-between gap-3 bg-gradient-to-r from-indigo-950/75 via-purple-950/75 to-rose-950/75 border border-white/15 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                >
+                  {kpisList.length > 0 && (
+                    <div className="flex flex-col gap-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <TrendingUp className="w-4 h-4 text-emerald-300 shrink-0" />
@@ -2077,12 +2238,8 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                       </div>
                       <div
                         className={cn(
-                          'grid gap-2.5 flex-1',
-                          kpisList.length === 1
-                            ? 'grid-cols-1'
-                            : kpisList.length >= 3
-                              ? 'grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-2'
-                              : 'grid-cols-1 sm:grid-cols-2'
+                          'grid gap-2',
+                          kpisList.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
                         )}
                       >
                         {kpisList.map((kpi, kIdx) => {
@@ -2091,17 +2248,17 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                           return (
                             <div
                               key={`${kpi.label}-${kIdx}`}
-                              className="exp-inner-tile bg-black/35 border border-white/10 rounded-xl p-3.5 flex flex-col justify-between gap-2"
+                              className="exp-inner-tile bg-black/35 border border-white/10 rounded-xl p-2.5 flex flex-col justify-between gap-1.5"
                             >
                               <div>
-                                <div className={cn('text-xl sm:text-2xl font-bold tabular-nums', styleMeta.valueClass)}>
+                                <div className={cn('text-lg font-bold tabular-nums', styleMeta.valueClass)}>
                                   {cleanValue}
                                 </div>
-                                <div className="typo-caption font-bold text-white mt-1 leading-snug">
+                                <div className="typo-caption font-bold text-white mt-0.5 leading-snug line-clamp-2">
                                   {kpi.label}
                                 </div>
                               </div>
-                              <div className="space-y-1.5">
+                              <div className="space-y-1">
                                 <div className="w-full h-1 rounded-full bg-white/10 overflow-hidden">
                                   <div
                                     className="h-full rounded-full bg-current opacity-80"
@@ -2111,7 +2268,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                                     }}
                                   />
                                 </div>
-                                <span className="block typo-caption font-semibold text-gray-300">
+                                <span className="block typo-caption font-semibold text-gray-300 truncate">
                                   {getKpiBadgeLabel(kpi.label, kIdx)}
                                 </span>
                               </div>
@@ -2120,8 +2277,53 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                         })}
                       </div>
                     </div>
+                  )}
+
+                  {/* 03. CAM KẾT CHẤT LƯỢNG */}
+                  <div
+                    id="experience-commitments-card"
+                    className="flex flex-col justify-between gap-2 pt-2.5 border-t border-white/10"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <ShieldCheck className="w-4 h-4 text-emerald-300 shrink-0" />
+                        <span className="text-xs font-bold tracking-wide text-emerald-200">
+                          03. Cam kết chất lượng
+                        </span>
+                      </div>
+                      <span className="typo-caption font-semibold text-emerald-200 tabular-nums">
+                        {commitmentsList.length} tiêu chuẩn
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 gap-2">
+                      {commitmentsList.map((cmtText, cIdx) => {
+                        const { heading, body } = getCommitmentMeta(cmtText, cIdx);
+                        return (
+                          <div
+                            key={cIdx}
+                            className="exp-inner-tile bg-black/35 border border-emerald-400/20 rounded-xl px-3 py-2 space-y-0.5"
+                          >
+                            <div
+                              className={cn(
+                                'text-xs font-bold',
+                                cIdx % 2 === 0 ? 'text-amber-300' : 'text-cyan-300'
+                              )}
+                            >
+                              {heading}
+                            </div>
+                            <p className="text-xs text-gray-200 leading-relaxed m-0">
+                              {body}
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <div className="flex items-center gap-2 text-xs font-bold text-emerald-300 pt-1">
+                      <Shield className="w-3.5 h-3.5 shrink-0" />
+                      <span>Bảo chứng cam kết SLA &amp; Bảo mật</span>
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             </motion.div>
         );

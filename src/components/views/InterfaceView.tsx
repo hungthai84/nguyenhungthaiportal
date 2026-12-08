@@ -106,8 +106,8 @@ export const InterfaceView: React.FC<InterfaceViewProps> = React.memo(({ onShowN
       setMaterial(nextId);
       onShowNotification?.(
         isEn
-          ? `✓ Applied material: ${label} (Brand & Wallpaper preserved)`
-          : `✓ Đã áp dụng chất liệu: ${label} (Giữ nguyên Màu thương hiệu & Hình nền)`
+          ? `✓ Applied material: ${label} & synced background`
+          : `✓ Đã áp dụng chất liệu: ${label} & đồng bộ hình nền`
       );
     },
     [materials, isEn, setMaterial, onShowNotification]

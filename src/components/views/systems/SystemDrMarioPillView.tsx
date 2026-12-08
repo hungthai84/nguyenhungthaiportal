@@ -16,6 +16,8 @@ import {
   enforceBgVideoAttributes,
   ensureBgVideoPlaying,
   normalizePlayableMp4Src,
+  observeVideoVisibility,
+  resetVideoElement,
   restartBgVideoLoop,
   tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
@@ -31,8 +33,8 @@ type PillOrientation = 'left' | 'top' | 'right' | 'bottom';
 
 /**
  * Balanced 4-orientation interlocking pattern matching Dr. Mario Pill Cards (v2):
- * Every 4 cards fill an exact 4x2 block on 4-column desktop with zero orphan holes
- * while mixing all 4 directions (left, top, right, bottom) evenly.
+ * Every 4 cards fill an exact 4x2 block on 4-column desktop AND cleanly pair on
+ * 2-column tablet with zero orphan holes while mixing all 4 directions evenly.
  */
 const PILL_ORIENTATION_PATTERN: PillOrientation[] = [
   'left',
@@ -76,6 +78,7 @@ const DrMarioPillTile: React.FC<DrMarioPillTileProps> = React.memo(
 
     const [isHoverPreview, setIsHoverPreview] = useState(false);
     const [isPinnedVideo, setIsPinnedVideo] = useState(false);
+    const [imageFailed, setImageFailed] = useState(false);
     const isVideoActive = isHoverPreview || isPinnedVideo;
 
     const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -88,24 +91,23 @@ const DrMarioPillTile: React.FC<DrMarioPillTileProps> = React.memo(
     }, [sys.videoUrl]);
 
     useEffect(() => {
-      const video = videoRef.current;
-      if (!video || !sys.videoUrl) return;
-
-      if (isVideoActive) {
-        enforceBgVideoAttributes(video);
-        ensureBgVideoPlaying(video, { muted: true, autoplay: true, loop: true });
-      } else {
-        video.pause();
-        try {
-          video.currentTime = 0;
-        } catch {
-          // Ignore seek errors while unloading
+      const tileEl = document.getElementById(`drmario-pill-${sys.id}`);
+      return observeVideoVisibility(tileEl, (visible) => {
+        if (!visible && videoRef.current && !videoRef.current.paused) {
+          videoRef.current.pause();
         }
-      }
-    }, [isVideoActive, sys.videoUrl, videoSrc]);
+      });
+    }, [sys.id]);
+
+    useEffect(() => {
+      return () => {
+        resetVideoElement(videoRef.current);
+      };
+    }, []);
 
     const leftTextColor = meta.isLightCard ? '#1C1917' : '#FFFFFF';
-    const isVertical = orientation === 'top' || orientation === 'bottom';
+    const displayName = isEn ? sys.nameEn : sys.nameVi;
+    const displayDesc = isEn ? sys.descEn : sys.descVi;
 
     return (
       <article
@@ -114,17 +116,12 @@ const DrMarioPillTile: React.FC<DrMarioPillTileProps> = React.memo(
         data-system-pill-id={sys.id}
         data-orientation={orientation}
         data-selected={isSelected ? 'true' : 'false'}
-        className={cn('drmario-v2-card p-0 rounded-[999px]', `card-${orientation}`)}
+        className={cn('drmario-v2-card group', `card-${orientation}`)}
         style={
           {
             '--pill-accent': meta.cardTheme,
             '--pill-left-bg': meta.vibrantBg,
             '--pill-left-text': leftTextColor,
-            borderRadius: '999px',
-            paddingLeft: '0px',
-            paddingTop: '0px',
-            paddingRight: '0px',
-            paddingBottom: '0px',
           } as React.CSSProperties
         }
       >
@@ -136,15 +133,32 @@ const DrMarioPillTile: React.FC<DrMarioPillTileProps> = React.memo(
           }}
           onMouseLeave={() => setIsHoverPreview(false)}
         >
-          <img
-            src={meta.illustrationSrc || sys.imageUrl}
-            alt={`${sys.abbr} — ${isEn ? sys.nameEn : sys.nameVi}`}
-            loading="lazy"
-            className={cn(
-              'transition-opacity duration-300',
-              isVideoActive ? 'opacity-0' : 'opacity-100'
-            )}
-          />
+          {/* Fallback visual mesh if illustration fails to load */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 p-3"
+            style={{ background: meta.vibrantBg, color: leftTextColor }}
+          >
+            <WebIcon name={meta.iconName} className="w-7 h-7 opacity-90" />
+            <span className="typo-badge font-mono font-bold tracking-wider">
+              {sys.abbr}
+            </span>
+          </div>
+
+          {!imageFailed && (
+            <img
+              src={meta.illustrationSrc || sys.imageUrl}
+              alt={`${sys.abbr} — ${displayName}`}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              onError={() => setImageFailed(true)}
+              className={cn(
+                'relative z-[1] transition-opacity duration-300',
+                isVideoActive ? 'opacity-0' : 'opacity-100'
+              )}
+            />
+          )}
+
           {sys.videoUrl && isVideoActive && (
             <video
               ref={videoRef}
@@ -160,99 +174,73 @@ const DrMarioPillTile: React.FC<DrMarioPillTileProps> = React.memo(
                   onFallbackSrc: setVideoSrc,
                 });
               }}
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 z-[2] w-full h-full object-cover"
             />
           )}
 
-          {/* Subtle Gradient Vignette for Badge Legibility */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-14 pointer-events-none"
-            style={{
-              background:
-                'linear-gradient(0deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0) 100%)',
-            }}
-          />
-
-          {/* Compact Code + Index Stamp on Media Half */}
-          <div
-            className={cn(
-              'absolute inset-x-3 flex items-center justify-between gap-1.5 z-10',
-              orientation === 'bottom' ? 'top-2.5' : 'bottom-2.5'
-            )}
-          >
-            <span
-              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold shadow-xs"
-              style={{
-                background: meta.vibrantBg,
-                color: leftTextColor,
+          {/* Subtle Inner-Seam Video Preview Button (kept clear of curved capsule ends) */}
+          {sys.videoUrl && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                SoundEngine.playTap();
+                setIsPinnedVideo((prev) => !prev);
               }}
+              aria-label={
+                isPinnedVideo
+                  ? isEn
+                    ? `Pause ${sys.abbr} preview`
+                    : `Dừng video ${sys.abbr}`
+                  : isEn
+                    ? `Play ${sys.abbr} preview`
+                    : `Phát video ${sys.abbr}`
+              }
+              title={
+                isPinnedVideo
+                  ? isEn
+                    ? 'Pause video preview'
+                    : 'Dừng xem thử video'
+                  : isEn
+                    ? 'Play video preview'
+                    : 'Xem thử video'
+              }
+              className={cn(
+                'drmario-v2-play-btn absolute z-10 w-7 h-7 rounded-full flex items-center justify-center bg-slate-950/65 text-white hover:bg-slate-950/85 backdrop-blur-sm border border-white/25 shadow-sm transition-opacity duration-200 cursor-pointer shrink-0',
+                isPinnedVideo ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'
+              )}
             >
-              <WebIcon name={meta.iconName} className="w-3 h-3 shrink-0" />
-              <span>
-                {orderNumber} · {sys.abbr}
-              </span>
-            </span>
-
-            {sys.videoUrl && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  SoundEngine.playTap();
-                  setIsPinnedVideo((prev) => !prev);
-                }}
-                aria-label={
-                  isPinnedVideo
-                    ? isEn
-                      ? `Pause ${sys.abbr} preview`
-                      : `Dừng video ${sys.abbr}`
-                    : isEn
-                      ? `Play ${sys.abbr} preview`
-                      : `Phát video ${sys.abbr}`
-                }
-                className="w-6 h-6 rounded-full flex items-center justify-center bg-black/65 text-white hover:bg-black/85 transition-colors cursor-pointer shrink-0"
-              >
-                <WebIcon name={isVideoActive ? 'pause' : 'play'} className="w-3 h-3" />
-              </button>
-            )}
-          </div>
+              <WebIcon name={isVideoActive ? 'pause' : 'play'} className="w-3 h-3" />
+            </button>
+          )}
         </div>
 
         {/* 50% CONTENT HALF (.card-text) */}
         <div className="card-text">
           <div
-            className={cn(
-              'flex items-center gap-1.5 text-[10.5px] font-mono font-semibold uppercase tracking-wide max-w-full',
-              isVertical ? 'justify-center' : 'justify-start'
-            )}
+            className="drmario-v2-meta-row gap-1.5 typo-badge font-mono font-bold tracking-wide"
             style={{ color: meta.cardTheme }}
           >
-            <span className="truncate">
-              {isEn ? tech.ecosystemLabelEn : tech.ecosystemLabel}
+            <span className="shrink-0">
+              {orderNumber} · {sys.abbr}
             </span>
             <span aria-hidden="true">·</span>
-            <span className="shrink-0">{tech.uptimePct}</span>
+            <span className="truncate opacity-85">{tech.uptimePct}</span>
           </div>
 
           <h3
-            className="font-play font-bold text-[14.5px] leading-snug tracking-tight line-clamp-2 max-w-full"
+            className="typo-h5 font-play font-bold leading-snug tracking-tight line-clamp-2 max-w-full"
             style={{ color: 'var(--pill-text)' }}
-            title={isEn ? sys.nameEn : sys.nameVi}
+            title={displayName}
           >
-            {isEn ? sys.nameEn : sys.nameVi}
+            {displayName}
           </h3>
 
-          <p className="text-[12px] line-clamp-2 max-w-full">
-            {isEn ? sys.descEn : sys.descVi}
+          <p className="typo-caption line-clamp-2 max-w-full" title={displayDesc}>
+            {displayDesc}
           </p>
 
-          <div
-            className={cn(
-              'flex flex-wrap items-center gap-1.5 pt-1 max-w-full',
-              isVertical ? 'justify-center' : 'justify-start'
-            )}
-          >
+          <div className="drmario-v2-actions-row flex-wrap gap-1.5 pt-1">
             <button
               type="button"
               onClick={() => {
@@ -368,7 +356,7 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subcard)]">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-bold shrink-0"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full typo-badge font-mono font-bold shrink-0"
                       style={{
                         background: selectedMeta.vibrantBg,
                         color: selectedMeta.isLightCard ? '#1C1917' : '#FFFFFF',
@@ -378,10 +366,10 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
                       <span>{selectedSystem.abbr}</span>
                     </span>
                     <div className="min-w-0">
-                      <h4 className="font-play font-bold text-sm text-[var(--text-primary)] truncate">
+                      <h4 className="typo-h4 font-play font-bold text-[var(--text-primary)] truncate">
                         {isEn ? selectedSystem.nameEn : selectedSystem.nameVi}
                       </h4>
-                      <p className="text-xs text-[var(--text-muted)] truncate">
+                      <p className="typo-caption text-[var(--text-muted)] truncate">
                         {selectedSystem.metrics} · {selectedTech.slaCommitment}
                       </p>
                     </div>
@@ -421,12 +409,12 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3">
                   <div className="flex flex-col gap-1.5 min-w-0">
                     <span
-                      className="text-[11px] font-mono font-bold uppercase tracking-wider"
+                      className="typo-badge font-mono font-bold uppercase tracking-wider"
                       style={{ color: selectedMeta.cardTheme }}
                     >
                       {isEn ? 'Core Capabilities' : 'Chức năng trọng tâm'}
                     </span>
-                    <ul className="flex flex-col gap-1.5 text-[13px] leading-relaxed">
+                    <ul className="flex flex-col gap-1.5 typo-body-sm leading-relaxed">
                       {selectedFeatures.map((feat, idx) => (
                         <li
                           key={idx}
@@ -445,14 +433,14 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
 
                   <div className="flex flex-col gap-1.5 min-w-0">
                     <span
-                      className="text-[11px] font-mono font-bold uppercase tracking-wider"
+                      className="typo-badge font-mono font-bold uppercase tracking-wider"
                       style={{ color: selectedMeta.cardTheme }}
                     >
                       {isEn ? 'Technical Architecture' : 'Thông số kiến trúc'}
                     </span>
-                    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2 text-[12px]">
+                    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2 typo-caption">
                       <div className="min-w-0">
-                        <dt className="text-[var(--text-muted)] text-[11px]">
+                        <dt className="text-[var(--text-muted)] typo-badge">
                           {isEn ? 'Database' : 'Cơ sở dữ liệu'}
                         </dt>
                         <dd className="font-mono font-semibold text-[var(--text-primary)] truncate">
@@ -460,7 +448,7 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
                         </dd>
                       </div>
                       <div className="min-w-0">
-                        <dt className="text-[var(--text-muted)] text-[11px]">
+                        <dt className="text-[var(--text-muted)] typo-badge">
                           {isEn ? 'API Protocol' : 'Giao thức API'}
                         </dt>
                         <dd className="font-mono font-semibold text-[var(--text-primary)] truncate">
@@ -468,13 +456,13 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
                         </dd>
                       </div>
                       <div className="min-w-0">
-                        <dt className="text-[var(--text-muted)] text-[11px]">SLA</dt>
+                        <dt className="text-[var(--text-muted)] typo-badge">SLA</dt>
                         <dd className="font-mono font-semibold text-emerald-600 dark:text-emerald-400 truncate">
                           {selectedTech.slaCommitment}
                         </dd>
                       </div>
                       <div className="min-w-0">
-                        <dt className="text-[var(--text-muted)] text-[11px]">
+                        <dt className="text-[var(--text-muted)] typo-badge">
                           {isEn ? 'Security' : 'Bảo mật'}
                         </dt>
                         <dd className="font-semibold text-[var(--text-primary)] truncate">
@@ -487,7 +475,7 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
 
                 {selectedConnections.length > 0 && (
                   <div className="mt-3 pt-2.5 border-t border-[var(--border-subcard)] flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+                    <span className="typo-badge font-semibold text-[var(--text-muted)]">
                       {isEn ? 'Synced with:' : 'Liên kết đồng bộ:'}
                     </span>
                     {selectedConnections.map((connId) => {
@@ -499,12 +487,8 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
                           key={connId}
                           type="button"
                           onClick={() => handleJumpToSystem(connId)}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-primary)] hover:border-[var(--color-primary)] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full typo-badge font-mono font-bold border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-primary)] hover:border-[var(--color-primary)] transition-colors cursor-pointer"
                         >
-                          <span
-                            className="w-2 h-2 rounded-full shrink-0"
-                            style={{ backgroundColor: targetMeta.cardTheme }}
-                          />
                           <span>{targetSys.abbr}</span>
                         </button>
                       );
@@ -516,7 +500,7 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
           )}
         </AnimatePresence>
 
-        {/* Exact Dr. Mario Pill Cards (v2) Interlocking Dense Grid */}
+        {/* Interlocking Dense Capsule Pill Grid (v2) */}
         <div id="systems-pill-cards-grid" className="drmario-v2-container">
           {systems.map((sys, idx) => {
             const globalIndex = SYSTEMS_DATA.findIndex((s) => s.id === sys.id);

@@ -12,15 +12,24 @@ import {
   INTERVIEW_VIDEO_2_STREAM_URL,
   INTERVIEW_VIDEO_2_URL,
 } from '@/data/interview';
-import { AudioWaveform, Play, Square, Volume2, VolumeX } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { WebIcon, createFaIcon } from '@/components/ui/WebIcon';
+import {
+  VideoControlCapsule,
+  VideoErrorFallback,
+  VideoStatusBadge,
+} from '@/components/ui/VideoCardOverlay';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { cn } from '@/lib/utils';
 import {
   enforceBgVideoAttributes,
+  ensureBgVideoPlaying,
   normalizePlayableMp4Src,
+  observeVideoVisibility,
+  resetMp4FallbackState,
+  resetVideoElement,
   restartBgVideoLoop,
+  startVideoStallWatchdog,
   tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
 import { useLanguage } from '@/context/LanguageContext';
@@ -53,6 +62,7 @@ const INTERVIEW_VIDEO_SHARED_CLASS =
 export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'liquid-glass' }) => {
   const { showToast } = useToast();
   const { language } = useLanguage();
+  const interviewCardRef = useRef<HTMLDivElement | null>(null);
   const video1Ref = useRef<HTMLVideoElement | null>(null);
   const video2Ref = useRef<HTMLVideoElement | null>(null);
   const hasInitializedRef = useRef<boolean>(false);
@@ -62,16 +72,17 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
   const isAudioOnRef = useRef<boolean>(false);
   const pendingSeekSecRef = useRef<number | null>(null);
   const shouldResetVideo2StartRef = useRef<boolean>(false);
+  const isInterviewCardVisibleRef = useRef<boolean>(true);
 
   const [currentQIdx, setCurrentQIdx] = useState<number>(0);
   const [video1Stage, setVideo1Stage] = useState<InterviewStreamStage>('primary');
   const [video2Stage, setVideo2Stage] = useState<InterviewStreamStage>('primary');
   const [isPlayingVideo2, setIsPlayingVideo2] = useState<boolean>(false);
+  const [isVid1Ready, setIsVid1Ready] = useState<boolean>(false);
   const [isVideo2Ready, setIsVideo2Ready] = useState<boolean>(false);
+  const [vid1Error, setVid1Error] = useState<boolean>(false);
   const [video2PlayNonce, setVideo2PlayNonce] = useState<number>(0);
   const [isAudioOn, setIsAudioOn] = useState<boolean>(false);
-
-  const currentQ = INTERVIEW_QUESTIONS[currentQIdx] || INTERVIEW_QUESTIONS[0];
 
   const getVideo1StreamUrl = useCallback((stage: InterviewStreamStage): string => {
     return normalizePlayableMp4Src(
@@ -96,7 +107,6 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
       const playPromise = el.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
-          // Nếu trình duyệt chặn phát có tiếng tự động thì lùi về tắt tiếng để luôn phát mượt
           if (audioOn && !isPlayingVideo2Ref.current) {
             isAudioOnRef.current = false;
             setIsAudioOn(false);
@@ -154,6 +164,72 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
     },
     [enforceVideoAttributes, getVideo1StreamUrl, tryStartVideo1]
   );
+
+  const retryVideo1 = useCallback(() => {
+    SoundEngine.playTap();
+    setVid1Error(false);
+    setIsVid1Ready(false);
+    loadVideo1(video1StageRef.current);
+  }, [loadVideo1]);
+
+  const warmUpVideo2 = useCallback(() => {
+    const v2 = video2Ref.current;
+    if (!v2) return;
+    if (v2.preload !== 'auto') v2.preload = 'auto';
+    if (v2.readyState === 0 && (v2.networkState === 0 || v2.networkState === 3)) {
+      try {
+        v2.load();
+      } catch {
+        // Ignore
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isVid1Ready || vid1Error || video1StageRef.current === 'iframe') return;
+    return startVideoStallWatchdog(video1Ref.current, () => {
+      const v1 = video1Ref.current;
+      if (!v1 || v1.readyState >= 2) return;
+      const audioOn = !isPlayingVideo2Ref.current && isAudioOnRef.current;
+      const recovered = tryRecoverMp4VideoError(v1, getVideo1StreamUrl(video1StageRef.current), {
+        muted: !audioOn,
+        autoplay: !isPlayingVideo2Ref.current,
+        loop: true,
+      });
+      if (!recovered) setVid1Error(true);
+    });
+  }, [getVideo1StreamUrl, isVid1Ready, vid1Error]);
+
+  useEffect(() => {
+    return observeVideoVisibility(interviewCardRef.current, (visible) => {
+      isInterviewCardVisibleRef.current = visible;
+      const v1 = video1Ref.current;
+      const v2 = video2Ref.current;
+      if (!visible || (typeof document !== 'undefined' && document.hidden)) {
+        if (v1 && !v1.paused) v1.pause();
+        if (v2 && !v2.paused) v2.pause();
+        return;
+      }
+      if (isPlayingVideo2Ref.current) {
+        if (v2 && video2StageRef.current !== 'iframe' && v2.paused) {
+          tryStartVideo2(v2, isAudioOnRef.current);
+        }
+      } else {
+        if (v1 && video1StageRef.current !== 'iframe' && v1.paused) {
+          tryStartVideo1(v1, isAudioOnRef.current);
+        }
+      }
+    });
+  }, [tryStartVideo1, tryStartVideo2]);
+
+  useEffect(() => {
+    return () => {
+      resetVideoElement(video1Ref.current);
+      resetVideoElement(video2Ref.current);
+    };
+  }, []);
+
+  const currentQ = INTERVIEW_QUESTIONS[currentQIdx] || INTERVIEW_QUESTIONS[0];
 
   const loadVideo2 = useCallback(
     (stage: InterviewStreamStage, shouldPlayImmediately: boolean) => {
@@ -493,11 +569,12 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
       {/* Main Content Row: Video + Answer Detail always on 1 row & equal height at all sizes */}
       <div
         id="interview-main-content"
-        className="w-full max-w-full min-w-0 flex-1 min-h-full h-full grid grid-cols-[minmax(0,7fr)_minmax(0,3fr)] grid-rows-[minmax(0,1fr)] items-stretch gap-[15px] overflow-hidden bg-transparent border-0 shadow-none"
+        className="w-full max-w-full min-w-0 flex-1 min-h-full h-full flex flex-col lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:grid-rows-[minmax(0,1fr)] items-stretch gap-[15px] overflow-hidden bg-transparent border-0 shadow-none"
       >
         
         {/* 1. CARD VIDEO PHỎNG VẤN (Đồng bộ giao diện Card Video Giới Thiệu) */}
         <section
+          ref={interviewCardRef}
           id="interview-questions-card"
           data-section-card="true"
           data-media-card="video"
@@ -511,9 +588,9 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
           data-element-parent="interview-main-content"
           data-video-slot={activeVideoSlot}
           data-video-id={activeVideoId}
-          className="bento-card glass-card relative flex flex-col w-full h-full min-h-0 max-h-full min-w-0 self-stretch rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 z-30 text-left overflow-hidden"
+          className="bento-card glass-card relative flex flex-col w-full h-full min-h-[280px] sm:min-h-[320px] lg:min-h-0 max-h-full min-w-0 self-stretch rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 z-30 text-left overflow-hidden"
         >
-          <div className="relative flex-1 w-full h-full min-h-[220px] rounded-[var(--radius-card,14px)] overflow-hidden bg-slate-950">
+          <div className="relative flex-1 w-full h-full min-h-[260px] rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
             {/* Lớp nền Video Phỏng vấn: Video 1 (mặc định tắt tiếng, vòng lặp) & Video 2 (phát mở tiếng khi bấm Phát Video) */}
             <div
               id="interview-video-background-layer"
@@ -546,19 +623,36 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
                 }}
                 onLoadedData={(e) => {
                   const v = e.currentTarget;
+                  setIsVid1Ready(true);
+                  setVid1Error(false);
                   const audioOn = !isPlayingVideo2Ref.current && isAudioOnRef.current;
                   enforceVideoAttributes(v, !audioOn, !isPlayingVideo2Ref.current);
                   if (!isPlayingVideo2Ref.current && v.paused) tryStartVideo1(v, audioOn);
                 }}
                 onCanPlay={(e) => {
                   const v = e.currentTarget;
+                  setIsVid1Ready(true);
+                  setVid1Error(false);
                   const audioOn = !isPlayingVideo2Ref.current && isAudioOnRef.current;
                   enforceVideoAttributes(v, !audioOn, !isPlayingVideo2Ref.current);
                   if (!isPlayingVideo2Ref.current && v.paused) tryStartVideo1(v, audioOn);
                 }}
                 onPlaying={(e) => {
+                  setIsVid1Ready(true);
+                  setVid1Error(false);
                   const audioOn = !isPlayingVideo2Ref.current && isAudioOnRef.current;
                   enforceVideoAttributes(e.currentTarget, !audioOn, !isPlayingVideo2Ref.current);
+                }}
+                onStalled={(e) => {
+                  if (e.currentTarget.readyState < 2) {
+                    const audioOn = !isPlayingVideo2Ref.current && isAudioOnRef.current;
+                    const recovered = tryRecoverMp4VideoError(e.currentTarget, INTERVIEW_VIDEO_1_STREAM_URL, {
+                      muted: !audioOn,
+                      autoplay: !isPlayingVideo2Ref.current,
+                      loop: true,
+                    });
+                    if (!recovered) setVid1Error(true);
+                  }
                 }}
                 onEnded={(e) => {
                   if (isPlayingVideo2Ref.current) return;
@@ -574,7 +668,7 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
                   });
                 }}
                 onPause={(e) => {
-                  if (isPlayingVideo2Ref.current) return;
+                  if (isPlayingVideo2Ref.current || !isInterviewCardVisibleRef.current) return;
                   if (typeof document !== 'undefined' && document.hidden) return;
                   const v = e.currentTarget;
                   if (v.seeking) return;
@@ -719,7 +813,7 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
                   });
                 }}
                 onPause={(e) => {
-                  if (!isPlayingVideo2Ref.current) return;
+                  if (!isPlayingVideo2Ref.current || !isInterviewCardVisibleRef.current) return;
                   if (shouldResetVideo2StartRef.current) return;
                   if (typeof document !== 'undefined' && document.hidden) return;
                   const v = e.currentTarget;
@@ -748,148 +842,73 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
             )}
             </div>
 
-            {/* Lớp phủ nhẹ ở đáy để nổi bật tiêu đề và nút */}
+            {vid1Error && !isPlayingVideo2 && (
+              <VideoErrorFallback
+                message={language === 'en' ? 'Interview stream was interrupted. Tap below to reload.' : 'Luồng video phỏng vấn tạm thời bị gián đoạn. Bấm để thử phát lại.'}
+                retryLabel={language === 'en' ? 'Retry Video' : 'Thử tải lại video'}
+                onRetry={retryVideo1}
+              />
+            )}
+
+            {/* Lớp phủ tương phản đáy để nổi bật tiêu đề và nút */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-40 z-[5] bg-gradient-to-t from-black/85 via-black/35 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-44 z-[5] bg-gradient-to-t from-black/85 via-black/45 to-transparent"
             />
 
             {/* Nhãn trạng thái góc trên trái */}
-            <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white text-xs font-medium z-20 pointer-events-none">
-              <span
-                id="interview-status-dot"
-                className={cn(
-                  'w-2 h-2 rounded-full animate-pulse',
-                  isPlayingVideo2 ? 'bg-amber-400' : 'bg-cyan-400'
-                )}
+            <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20 pointer-events-none">
+              <VideoStatusBadge
+                id="interview-status-label"
+                isActiveSecondary={isPlayingVideo2}
+                label={
+                  isPlayingVideo2
+                    ? !isVideo2Ready
+                      ? language === 'en' ? 'Video 2 • Loading...' : 'Video 2 • Đang tải...'
+                      : isAudioOn
+                        ? language === 'en' ? 'Video 2 • Interviewing' : 'Video 2 • Đang phỏng vấn'
+                        : language === 'en' ? 'Video 2 • Muted' : 'Video 2 • Đang tắt âm'
+                    : isAudioOn
+                      ? language === 'en' ? 'Video 1 • Sound On' : 'Video 1 • Đang bật âm'
+                      : language === 'en' ? 'Video 1 • Standby' : 'Video 1 • Chế độ chờ'
+                }
               />
-              <span id="interview-status-label">
-                {isPlayingVideo2
-                  ? isAudioOn
-                    ? 'Video 2 • Đang phỏng vấn'
-                    : 'Video 2 • Đang tắt âm'
-                  : isAudioOn
-                    ? 'Video 1 • Đang bật âm'
-                    : 'Video 1 • Chế độ chờ'}
-              </span>
             </div>
 
             {/* TIÊU ĐỀ & CÂU HỎI HIỆN TẠI TRONG CARD */}
-            <div className="absolute bottom-20 inset-x-0 px-6 text-center pointer-events-none z-10">
-              <span className="inline-block px-2.5 py-0.5 mb-1.5 rounded-md bg-white/10 backdrop-blur-md border border-white/15 typo-badge font-semibold uppercase tracking-wider text-cyan-300">
-                {language === 'en' ? 'Interview Dialogue' : 'Phỏng Vấn Chuyên Gia'} • Câu{' '}
+            <div className="absolute bottom-[68px] sm:bottom-[76px] inset-x-0 px-5 sm:px-6 text-center pointer-events-none z-10">
+              <p className="typo-badge font-semibold uppercase tracking-[0.14em] text-sky-200/95 drop-shadow m-0 mb-1">
+                {language === 'en' ? 'Interview Dialogue' : 'Phỏng Vấn Chuyên Gia'} · Câu{' '}
                 {String(currentQ.stt).padStart(2, '0')} · {currentQ.timestamp}
-              </span>
+              </p>
               <h1
                 id="interview-hero-banner-title"
-                className="text-xl sm:text-2xl font-extrabold text-white tracking-tight drop-shadow-md m-0"
+                className="text-lg sm:text-2xl font-extrabold text-white tracking-tight drop-shadow-md m-0"
               >
                 {language === 'en' ? 'Interview Dialogue Video' : 'Phỏng vấn Nguyễn Hùng Thái'}
               </h1>
-              <p className="text-xs sm:text-sm text-slate-200/90 mt-1 max-w-xl mx-auto drop-shadow m-0 line-clamp-2">
+              <p className="text-xs sm:text-sm text-slate-100/95 mt-0.5 sm:mt-1 max-w-xl mx-auto drop-shadow m-0 line-clamp-2">
                 {currentQ.questionVi.replace(/^Câu hỏi\s*\d+:\s*/, '')}
               </p>
             </div>
 
-            {/* CỤM NÚT ĐIỀU KHIỂN TRUNG TÂM Ở ĐÁY VIDEO */}
-            <div className="absolute bottom-5 inset-x-0 flex justify-center px-4 z-20">
-              {!isPlayingVideo2 ? (
-                <div
-                  id="interview-play-video-capsule"
-                  className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(99,102,241,0.45)] hover:shadow-[0_0_38px_rgba(56,189,248,0.85)] hover:scale-105 transition-all duration-300"
-                >
-                  <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#38bdf8,#818cf8,#e879f9,#22d3ee,#38bdf8)]" />
-                  <div className="relative flex items-center bg-slate-950/90 backdrop-blur-xl rounded-full p-1 text-white">
-                    <button
-                      type="button"
-                      id="interview-btn-sound-toggle"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        SoundEngine.playTap();
-                        toggleAudio();
-                      }}
-                      title={isAudioOn ? 'Tắt âm thanh Video 1' : 'Bật âm thanh Video 1'}
-                      aria-label={isAudioOn ? 'Tắt âm thanh Video 1' : 'Bật âm thanh Video 1'}
-                      aria-pressed={isAudioOn}
-                      className="w-9 h-9 rounded-full bg-white/10 hover:bg-indigo-500/40 flex items-center justify-center text-cyan-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
-                    >
-                      {isAudioOn ? (
-                        <Volume2 className="w-4 h-4" />
-                      ) : (
-                        <VolumeX className="w-4 h-4" />
-                      )}
-                    </button>
-                    <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
-                    <button
-                      type="button"
-                      id="interview-btn-play-toggle"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        SoundEngine.playTap();
-                        handlePlayVideo2();
-                      }}
-                      title="Bấm để chuyển sang Video 2 phỏng vấn và mở âm thanh"
-                      className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
-                    >
-                      <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
-                        <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-                      </span>
-                      <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-cyan-100 to-indigo-200 bg-clip-text text-transparent whitespace-nowrap">
-                        {language === 'en' ? 'Play Interview' : 'Phát Video'}
-                      </span>
-                      <Sparkles className="w-4 h-4 text-cyan-400 group-hover:rotate-12 transition-transform shrink-0" />
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div
-                  id="interview-play-video-capsule"
-                  className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(244,63,94,0.5)] hover:shadow-[0_0_38px_rgba(251,146,60,0.9)] hover:scale-105 transition-all duration-300"
-                >
-                  <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#f43f5e,#f59e0b,#fb7185,#f97316,#f43f5e)]" />
-                  <div className="relative flex items-center bg-rose-950/90 backdrop-blur-xl rounded-full p-1 text-white">
-                    <button
-                      type="button"
-                      id="interview-btn-sound-toggle"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        SoundEngine.playTap();
-                        toggleAudio();
-                      }}
-                      title={isAudioOn ? 'Tắt âm thanh Video 2' : 'Bật âm thanh Video 2'}
-                      aria-label={isAudioOn ? 'Tắt âm thanh Video 2' : 'Bật âm thanh Video 2'}
-                      aria-pressed={isAudioOn}
-                      className="w-9 h-9 rounded-full bg-white/10 hover:bg-rose-500/40 flex items-center justify-center text-amber-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
-                    >
-                      {isAudioOn ? (
-                        <Volume2 className="w-4 h-4" />
-                      ) : (
-                        <VolumeX className="w-4 h-4" />
-                      )}
-                    </button>
-                    <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
-                    <button
-                      type="button"
-                      id="interview-btn-play-toggle"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        SoundEngine.playTap();
-                        handleCancelVideo2();
-                      }}
-                      title="Bấm để hủy video và quay về Video 1"
-                      className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
-                    >
-                      <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
-                        <Square className="w-3 h-3 fill-current" />
-                      </span>
-                      <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-amber-100 to-rose-200 bg-clip-text text-transparent whitespace-nowrap">
-                        {language === 'en' ? 'Stop Video' : 'Hủy Video'}
-                      </span>
-                      <AudioWaveform className="w-4 h-4 text-amber-400 animate-pulse shrink-0" />
-                    </button>
-                  </div>
-                </div>
-              )}
+            {/* CỤM NÚT ĐIỀU KHIỂN ĐỒNG BỘ CHẤT LIỆU Ở ĐÁY VIDEO */}
+            <div className="absolute bottom-4 sm:bottom-5 inset-x-0 flex justify-center px-4 z-20">
+              <VideoControlCapsule
+                groupId={isPlayingVideo2 ? 'interview-btn-group-video-2' : 'interview-btn-group-video-1'}
+                isSecondaryActive={isPlayingVideo2}
+                isSecondaryReady={isVideo2Ready}
+                isMuted={!isAudioOn}
+                primaryPlayLabel={language === 'en' ? 'Play Interview' : 'Phát Video'}
+                secondaryStopLabel={language === 'en' ? 'Stop Video' : 'Hủy Video'}
+                loadingLabel={language === 'en' ? 'Loading...' : 'Đang tải...'}
+                muteLabel={language === 'en' ? 'Mute Video' : 'Tắt âm thanh video'}
+                unmuteLabel={language === 'en' ? 'Unmute Video' : 'Bật âm thanh video'}
+                onWarmUp={warmUpVideo2}
+                onToggleMute={toggleAudio}
+                onPlaySecondary={handlePlayVideo2}
+                onStopSecondary={handleCancelVideo2}
+              />
             </div>
           </div>
         </section>

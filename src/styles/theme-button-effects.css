@@ -1290,12 +1290,10 @@ html:root body :is(
   #footer-ai-btn,
   #header-pin-bars-btn,
   #mobile-menu-trigger-btn,
-  #footer-nav-capsule,
   #footer-prev-btn,
   #footer-next-btn,
   .radial-contact-pill
 ) {
-  background: var(--ums-button-bg, var(--ums-navigation-bg, var(--bg-card))) !important;
   background-color: var(--ums-button-bg, var(--ums-navigation-bg, var(--bg-card))) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -1316,7 +1314,6 @@ html:root body :is(
   #footer-next-btn:hover,
   .radial-contact-pill:hover
 ) {
-  background: var(--ums-button-bg-hover, var(--ums-button-bg, var(--ums-navigation-bg))) !important;
   background-color: var(--ums-button-bg-hover, var(--ums-button-bg, var(--ums-navigation-bg))) !important;
   border-color: var(--nav-pill-accent, var(--btn-color)) !important;
   color: var(--nav-pill-accent, var(--btn-color)) !important;

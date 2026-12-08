@@ -5,8 +5,13 @@ import { cn } from '@/lib/utils';
 import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/context/LanguageContext';
 import { BentoCard } from '@/components/ui/BentoCard';
-import { AudioWaveform, Play, Square, Volume2, VolumeX } from 'lucide-react';
+import { Play } from 'lucide-react';
 import { WebIcon, createFaIcon } from '@/components/ui/WebIcon';
+import {
+  VideoControlCapsule,
+  VideoErrorFallback,
+  VideoStatusBadge,
+} from '@/components/ui/VideoCardOverlay';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { resolveTheme } from '@/config/ui/themeResolver';
 
@@ -37,7 +42,11 @@ import {
   enforceBgVideoAttributes,
   ensureBgVideoPlaying,
   normalizePlayableMp4Src,
+  observeVideoVisibility,
+  resetMp4FallbackState,
+  resetVideoElement,
   restartBgVideoLoop,
+  startVideoStallWatchdog,
   tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
 
@@ -307,10 +316,15 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
 
   // Card Video Giới Thiệu 2 lớp (Video 1: Chế độ chờ tự động phát, lặp · Video 2: Giới thiệu bản thân có tiếng)
   const video1Ref = useRef<HTMLVideoElement | null>(null);
+  const introVideoCardRef = useRef<HTMLDivElement | null>(null);
   const video2Ref = useRef<HTMLVideoElement | null>(null);
+  const isAboutVideoVisibleRef = useRef<boolean>(true);
   const [heroVideoPlaySrc, setHeroVideoPlaySrc] = useState<string>(ABOUT_INTRO_PLAYABLE_URL);
   const [heroVideo2PlaySrc, setHeroVideo2PlaySrc] = useState<string>(ABOUT_INTRO_VIDEO_2_PLAYABLE_URL);
   const [isIntroVideo2Active, setIsIntroVideo2Active] = useState<boolean>(false);
+  const [isIntroVid1Ready, setIsIntroVid1Ready] = useState<boolean>(false);
+  const [isIntroVid2Ready, setIsIntroVid2Ready] = useState<boolean>(false);
+  const [introVid1Error, setIntroVid1Error] = useState<boolean>(false);
   const [isVid1Muted, setIsVid1Muted] = useState<boolean>(true);
   const [isVid2Muted, setIsVid2Muted] = useState<boolean>(false);
   const isIntroVideo2ActiveRef = useRef<boolean>(false);
@@ -326,6 +340,41 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
     if (isIntroVideo2ActiveRef.current) return;
     enforceBgVideoAttributes(el, { muted: isVid1MutedRef.current, autoplay: true, loop: true });
     ensureBgVideoPlaying(el, { muted: isVid1MutedRef.current, autoplay: true, loop: true });
+  }, []);
+
+  const retryIntroVideo1 = useCallback(() => {
+    SoundEngine.playTap();
+    const v1 = video1Ref.current;
+    setIntroVid1Error(false);
+    setIsIntroVid1Ready(false);
+    setHeroVideoPlaySrc(ABOUT_INTRO_PLAYABLE_URL);
+    if (v1) {
+      resetMp4FallbackState(v1);
+      v1.src = ABOUT_INTRO_PLAYABLE_URL;
+      try {
+        v1.load();
+      } catch {
+        // Ignore reload error
+      }
+      ensureBgVideoPlaying(v1, {
+        muted: isVid1MutedRef.current,
+        autoplay: !isIntroVideo2ActiveRef.current,
+        loop: true,
+      });
+    }
+  }, []);
+
+  const warmUpIntroVideo2 = useCallback(() => {
+    const v2 = video2Ref.current;
+    if (!v2) return;
+    if (v2.preload !== 'auto') v2.preload = 'auto';
+    if (v2.readyState === 0 && (v2.networkState === 0 || v2.networkState === 3)) {
+      try {
+        v2.load();
+      } catch {
+        // Ignore preload error
+      }
+    }
   }, []);
 
   const toggleIntroMute = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
@@ -366,16 +415,27 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
     SoundEngine.playTap();
     const v1 = video1Ref.current;
     const v2 = video2Ref.current;
-    if (v1 && !v1.paused) {
-      v1.pause();
-    }
     isIntroVideo2ActiveRef.current = true;
     setIsIntroVideo2Active(true);
     if (v2) {
-      try {
-        v2.currentTime = 0;
-      } catch {
-        // Ignore seek errors before metadata
+      v2.preload = 'auto';
+      if (v2.error || v2.networkState === 3) {
+        resetMp4FallbackState(v2);
+        setIsIntroVid2Ready(false);
+        setHeroVideo2PlaySrc(ABOUT_INTRO_VIDEO_2_PLAYABLE_URL);
+        v2.src = ABOUT_INTRO_VIDEO_2_PLAYABLE_URL;
+      } else if (v2.readyState >= 2) {
+        setIsIntroVid2Ready(true);
+      }
+      if (v2.readyState >= 2 && v1 && !v1.paused) {
+        v1.pause();
+      }
+      if (v2.readyState >= 1) {
+        try {
+          v2.currentTime = 0;
+        } catch {
+          // Ignore seek errors before metadata
+        }
       }
       v2.muted = isVid2MutedRef.current;
       v2.play().catch(() => {
@@ -407,8 +467,52 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
   }, []);
 
   useEffect(() => {
+    if (isIntroVid1Ready || introVid1Error) return;
+    return startVideoStallWatchdog(video1Ref.current, () => {
+      const v1 = video1Ref.current;
+      if (!v1 || v1.readyState >= 2) return;
+      const recovered = tryRecoverMp4VideoError(v1, ABOUT_INTRO_VIDEO_URL, {
+        muted: isVid1MutedRef.current,
+        autoplay: !isIntroVideo2ActiveRef.current,
+        loop: true,
+        onFallbackSrc: (nextSrc) => setHeroVideoPlaySrc(nextSrc),
+      });
+      if (!recovered) setIntroVid1Error(true);
+    });
+  }, [heroVideoPlaySrc, introVid1Error, isIntroVid1Ready]);
+
+  useEffect(() => {
+    return observeVideoVisibility(introVideoCardRef.current, (visible) => {
+      isAboutVideoVisibleRef.current = visible;
+      if (!visible || activeCardIndex !== 0) {
+        if (video1Ref.current && !video1Ref.current.paused) video1Ref.current.pause();
+        if (video2Ref.current && !video2Ref.current.paused) video2Ref.current.pause();
+        return;
+      }
+      if (isIntroVideo2ActiveRef.current) {
+        const v2 = video2Ref.current;
+        if (v2 && v2.paused) {
+          v2.muted = isVid2MutedRef.current;
+          v2.play().catch(() => {});
+        }
+        return;
+      }
+      const v1 = video1Ref.current;
+      if (v1 && v1.paused) {
+        ensureBgVideoPlaying(v1, {
+          muted: isVid1MutedRef.current,
+          autoplay: true,
+          loop: true,
+        });
+      }
+    });
+  }, [activeCardIndex]);
+
+  useEffect(() => {
     if (activeCardIndex !== 0) {
+      const v1 = video1Ref.current;
       const v2 = video2Ref.current;
+      if (v1 && !v1.paused) v1.pause();
       if (v2 && !v2.paused) v2.pause();
       if (isIntroVideo2ActiveRef.current) {
         isIntroVideo2ActiveRef.current = false;
@@ -418,7 +522,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
     }
     if (typeof document === 'undefined') return;
     const resumeActiveVideo = () => {
-      if (document.hidden) return;
+      if (document.hidden || !isAboutVideoVisibleRef.current) return;
       if (isIntroVideo2ActiveRef.current) {
         const v2 = video2Ref.current;
         if (v2 && v2.paused) {
@@ -450,6 +554,13 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
       window.removeEventListener('touchstart', resumeActiveVideo);
     };
   }, [activeCardIndex]);
+
+  useEffect(() => {
+    return () => {
+      resetVideoElement(video1Ref.current);
+      resetVideoElement(video2Ref.current);
+    };
+  }, []);
 
   // Cross-Highlight Connection giữa 3 Trụ Cột & 3 Giá Trị Cốt Lõi
   const [hoveredPillarOrValue, setHoveredPillarOrValue] = useState<string | null>(null);
@@ -935,6 +1046,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                 {/* THẺ 1 (CỘT 1): CARD VIDEO GIỚI THIỆU & BẢN ĐỒ (#intro-video-card)  */}
                 {/* ------------------------------------------------------------------- */}
                 <div
+                  ref={introVideoCardRef}
                   id="intro-video-card"
                   data-section-card="true"
                   data-media-card="video"
@@ -946,9 +1058,9 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-element-type="card"
                   data-element-page="about"
                   data-element-parent="about-intro-card-1"
-                  className="bento-card glass-card md:col-span-1 lg:col-span-6 relative flex flex-col rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 min-h-[280px] sm:min-h-[340px] h-full min-w-0 overflow-hidden"
+                  className="bento-card glass-card md:col-span-1 lg:col-span-6 relative flex flex-col rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 min-h-[270px] sm:min-h-[340px] h-full min-w-0 overflow-hidden"
                 >
-                  <div className="relative flex-1 w-full h-full aspect-video min-h-[270px] sm:min-h-[330px] rounded-[var(--radius-card,14px)] overflow-hidden bg-slate-950">
+                  <div className="relative flex-1 w-full h-full aspect-video min-h-[260px] sm:min-h-[330px] rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
                     {/* VIDEO 1 (Mặc định: Autoplay, Muted, Loop) */}
                     <video
                       id="intro-vid-1"
@@ -965,6 +1077,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       aria-hidden="true"
                       tabIndex={-1}
                       onLoadedMetadata={(e) => {
+                        setIntroVid1Error(false);
                         if (isIntroVideo2ActiveRef.current) return;
                         ensureBgVideoPlaying(e.currentTarget, {
                           muted: isVid1MutedRef.current,
@@ -973,6 +1086,8 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         });
                       }}
                       onLoadedData={(e) => {
+                        setIsIntroVid1Ready(true);
+                        setIntroVid1Error(false);
                         if (isIntroVideo2ActiveRef.current) return;
                         ensureBgVideoPlaying(e.currentTarget, {
                           muted: isVid1MutedRef.current,
@@ -981,6 +1096,8 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         });
                       }}
                       onCanPlay={(e) => {
+                        setIsIntroVid1Ready(true);
+                        setIntroVid1Error(false);
                         if (isIntroVideo2ActiveRef.current) return;
                         ensureBgVideoPlaying(e.currentTarget, {
                           muted: isVid1MutedRef.current,
@@ -989,14 +1106,27 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         });
                       }}
                       onPlaying={(e) => {
+                        setIsIntroVid1Ready(true);
+                        setIntroVid1Error(false);
                         enforceBgVideoAttributes(e.currentTarget, {
                           muted: isVid1MutedRef.current,
                           autoplay: true,
                           loop: true,
                         });
                       }}
+                      onStalled={(e) => {
+                        if (e.currentTarget.readyState < 2) {
+                          const recovered = tryRecoverMp4VideoError(e.currentTarget, ABOUT_INTRO_VIDEO_URL, {
+                            muted: isVid1MutedRef.current,
+                            autoplay: !isIntroVideo2ActiveRef.current,
+                            loop: true,
+                            onFallbackSrc: (nextSrc) => setHeroVideoPlaySrc(nextSrc),
+                          });
+                          if (!recovered) setIntroVid1Error(true);
+                        }
+                      }}
                       onPause={(e) => {
-                        if (isIntroVideo2ActiveRef.current) return;
+                        if (isIntroVideo2ActiveRef.current || !isAboutVideoVisibleRef.current) return;
                         if (typeof document !== 'undefined' && document.hidden) return;
                         if (e.currentTarget.seeking) return;
                         ensureBgVideoPlaying(e.currentTarget, {
@@ -1014,16 +1144,17 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         });
                       }}
                       onError={(e) => {
-                        tryRecoverMp4VideoError(e.currentTarget, ABOUT_INTRO_VIDEO_URL, {
+                        const recovered = tryRecoverMp4VideoError(e.currentTarget, ABOUT_INTRO_VIDEO_URL, {
                           muted: isVid1MutedRef.current,
-                          autoplay: true,
+                          autoplay: !isIntroVideo2ActiveRef.current,
                           loop: true,
                           onFallbackSrc: (nextSrc) => setHeroVideoPlaySrc(nextSrc),
                         });
+                        if (!recovered) setIntroVid1Error(true);
                       }}
                       className={cn(
                         'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
-                        isIntroVideo2Active || activeMapMode !== null
+                        (isIntroVideo2Active && isIntroVid2Ready) || activeMapMode !== null
                           ? 'opacity-0 pointer-events-none z-[1]'
                           : 'opacity-100 z-[2]'
                       )}
@@ -1044,6 +1175,67 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
                       aria-hidden="true"
                       tabIndex={-1}
+                      onLoadedMetadata={(e) => {
+                        if (isIntroVideo2ActiveRef.current && e.currentTarget.readyState >= 2) {
+                          setIsIntroVid2Ready(true);
+                          ensureBgVideoPlaying(e.currentTarget, {
+                            muted: isVid2MutedRef.current,
+                            autoplay: true,
+                            loop: true,
+                          });
+                        }
+                      }}
+                      onLoadedData={(e) => {
+                        setIsIntroVid2Ready(true);
+                        if (isIntroVideo2ActiveRef.current && e.currentTarget.paused) {
+                          ensureBgVideoPlaying(e.currentTarget, {
+                            muted: isVid2MutedRef.current,
+                            autoplay: true,
+                            loop: true,
+                          });
+                        }
+                      }}
+                      onCanPlay={(e) => {
+                        setIsIntroVid2Ready(true);
+                        if (isIntroVideo2ActiveRef.current && e.currentTarget.paused) {
+                          ensureBgVideoPlaying(e.currentTarget, {
+                            muted: isVid2MutedRef.current,
+                            autoplay: true,
+                            loop: true,
+                          });
+                        }
+                      }}
+                      onPlaying={(e) => {
+                        setIsIntroVid2Ready(true);
+                        if (video1Ref.current && !video1Ref.current.paused) {
+                          video1Ref.current.pause();
+                        }
+                        enforceBgVideoAttributes(e.currentTarget, {
+                          muted: isVid2MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }}
+                      onPause={(e) => {
+                        if (!isIntroVideo2ActiveRef.current || !isAboutVideoVisibleRef.current) return;
+                        if (typeof document !== 'undefined' && document.hidden) return;
+                        if (e.currentTarget.seeking) return;
+                        ensureBgVideoPlaying(e.currentTarget, {
+                          muted: isVid2MutedRef.current,
+                          autoplay: true,
+                          loop: true,
+                        });
+                      }}
+                      onStalled={(e) => {
+                        if (isIntroVideo2ActiveRef.current && e.currentTarget.readyState < 2) {
+                          tryRecoverMp4VideoError(e.currentTarget, ABOUT_INTRO_VIDEO_2_URL, {
+                            muted: isVid2MutedRef.current,
+                            autoplay: true,
+                            loop: true,
+                            onFallbackSrc: (nextSrc) => setHeroVideo2PlaySrc(nextSrc),
+                          });
+                        }
+                      }}
                       onEnded={(e) => {
                         if (!isIntroVideo2ActiveRef.current) return;
                         restartBgVideoLoop(e.currentTarget, {
@@ -1053,20 +1245,32 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         });
                       }}
                       onError={(e) => {
-                        tryRecoverMp4VideoError(e.currentTarget, ABOUT_INTRO_VIDEO_2_URL, {
+                        const recovered = tryRecoverMp4VideoError(e.currentTarget, ABOUT_INTRO_VIDEO_2_URL, {
                           muted: isVid2MutedRef.current,
                           autoplay: isIntroVideo2ActiveRef.current,
                           loop: true,
                           onFallbackSrc: (nextSrc) => setHeroVideo2PlaySrc(nextSrc),
                         });
+                        if (!recovered && isIntroVideo2ActiveRef.current) {
+                          stopAndReturnToVideo1();
+                          showToast('Không thể tải Video 2 lúc này — đã quay lại Video 1.');
+                        }
                       }}
                       className={cn(
                         'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
-                        isIntroVideo2Active && activeMapMode === null
+                        isIntroVideo2Active && isIntroVid2Ready && activeMapMode === null
                           ? 'opacity-100 z-[3]'
                           : 'opacity-0 pointer-events-none z-[1]'
                       )}
                     />
+
+                    {introVid1Error && !isIntroVideo2Active && activeMapMode === null && (
+                      <VideoErrorFallback
+                        message="Luồng video giới thiệu tạm thời bị gián đoạn. Bấm để thử phát lại."
+                        retryLabel="Thử phát lại"
+                        onRetry={retryIntroVideo1}
+                      />
+                    )}
 
                     {/* BẢN ĐỒ GOOGLE MAPS KHI CLICK VÀO THẺ CƯ TRÚ / TẠM TRÚ */}
                     {activeMapMode !== null && (
@@ -1153,124 +1357,63 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       </div>
                     )}
 
-                    {/* Lớp phủ nhẹ ở đáy để nổi bật nút (chỉ hiện khi đang ở chế độ Video) */}
+                    {/* Lớp phủ tương phản đáy & cụm điều khiển đồng bộ chất liệu */}
                     {activeMapMode === null && (
                       <>
                         <div
                           aria-hidden="true"
-                          className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none z-[5]"
+                          className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none z-[5]"
                         />
 
                         {/* Nhãn trạng thái góc trên trái */}
-                        <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white text-xs font-medium z-20 pointer-events-none">
-                          <span
-                            id="intro-status-dot"
-                            className={cn(
-                              'w-2 h-2 rounded-full animate-pulse',
-                              isIntroVideo2Active ? 'bg-amber-400' : 'bg-cyan-400'
-                            )}
+                        <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20 pointer-events-none">
+                          <VideoStatusBadge
+                            id="intro-status-label"
+                            isActiveSecondary={isIntroVideo2Active}
+                            label={
+                              isIntroVideo2Active
+                                ? !isIntroVid2Ready
+                                  ? 'Video 2 • Đang tải...'
+                                  : isVid2Muted
+                                    ? 'Video 2 • Đang tắt âm'
+                                    : 'Video 2 • Đang giới thiệu'
+                                : isVid1Muted
+                                  ? 'Video 1 • Chế độ chờ'
+                                  : 'Video 1 • Đang bật âm'
+                            }
                           />
-                          <span id="intro-status-label">
-                            {isIntroVideo2Active
-                              ? isVid2Muted
-                                ? 'Video 2 • Đang tắt âm'
-                                : 'Video 2 • Đang giới thiệu'
-                              : isVid1Muted
-                                ? 'Video 1 • Chế độ chờ'
-                                : 'Video 1 • Đang bật âm'}
-                          </span>
                         </div>
 
                         {/* TIÊU ĐỀ & MÔ TẢ TRONG CARD */}
-                        <div className="absolute bottom-20 inset-x-0 px-6 text-center pointer-events-none z-10">
-                          <span className="inline-block px-2.5 py-0.5 mb-1.5 rounded-md bg-white/10 backdrop-blur-md border border-white/15 typo-badge font-semibold uppercase tracking-wider text-cyan-300">
-                            Hồ Sơ Cá Nhân • Interactive Profile
-                          </span>
-                          <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight drop-shadow-md m-0">
+                        <div className="absolute bottom-[68px] sm:bottom-[76px] inset-x-0 px-5 sm:px-6 text-center pointer-events-none z-10">
+                          <p className="typo-badge font-semibold uppercase tracking-[0.14em] text-sky-200/95 drop-shadow m-0 mb-1">
+                            Hồ Sơ Cá Nhân · Interactive Profile
+                          </p>
+                          <h3 className="text-lg sm:text-2xl font-extrabold text-white tracking-tight drop-shadow-md m-0">
                             Giới thiệu Nguyễn Hùng Thái
                           </h3>
-                          <p className="text-xs sm:text-sm text-slate-200/90 mt-1 max-w-lg mx-auto drop-shadow m-0">
+                          <p className="text-xs sm:text-sm text-slate-100/95 mt-0.5 max-w-lg mx-auto drop-shadow m-0 line-clamp-2">
                             Head of CS &amp; CX Operations · 22+ năm kinh nghiệm thực chiến
                           </p>
                         </div>
 
                         {/* CỤM NÚT ĐIỀU KHIỂN TRUNG TÂM Ở ĐÁY VIDEO */}
-                        <div className="absolute bottom-5 inset-x-0 flex justify-center px-4 z-20">
-                          {!isIntroVideo2Active ? (
-                            /* NÚT TRẠNG THÁI 1: GIỚI THIỆU BẢN THÂN (Dành cho Video 1) */
-                            <div
-                              id="btn-group-video-1"
-                              className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(99,102,241,0.45)] hover:shadow-[0_0_38px_rgba(56,189,248,0.85)] hover:scale-105 transition-all duration-300"
-                            >
-                              <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#38bdf8,#818cf8,#e879f9,#22d3ee,#38bdf8)]" />
-                              <div className="relative flex items-center bg-slate-950/90 backdrop-blur-xl rounded-full p-1 text-white">
-                                <button
-                                  type="button"
-                                  onClick={toggleIntroMute}
-                                  title={isVid1Muted ? 'Bật âm thanh Video 1' : 'Tắt âm thanh Video 1'}
-                                  aria-label={isVid1Muted ? 'Bật âm thanh Video 1' : 'Tắt âm thanh Video 1'}
-                                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-indigo-500/40 flex items-center justify-center text-cyan-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
-                                >
-                                  {isVid1Muted ? (
-                                    <VolumeX className="w-4 h-4" />
-                                  ) : (
-                                    <Volume2 className="w-4 h-4" />
-                                  )}
-                                </button>
-                                <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
-                                <button
-                                  type="button"
-                                  onClick={switchToVideo2}
-                                  className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
-                                >
-                                  <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
-                                    <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-                                  </span>
-                                  <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-cyan-100 to-indigo-200 bg-clip-text text-transparent whitespace-nowrap">
-                                    Giới thiệu bản thân
-                                  </span>
-                                  <Sparkles className="w-4 h-4 text-cyan-400 group-hover:rotate-12 transition-transform shrink-0" />
-                                </button>
-                              </div>
-                            </div>
-                          ) : (
-                            /* NÚT TRẠNG THÁI 2: DỪNG NGHE (Dành cho Video 2 - Tông Hổ Phách / Đỏ Cam) */
-                            <div
-                              id="btn-group-video-2"
-                              className="intro-pill-btn animate-float-btn relative inline-flex items-center p-[2.5px] rounded-full overflow-hidden shadow-[0_0_25px_rgba(244,63,94,0.5)] hover:shadow-[0_0_38px_rgba(251,146,60,0.9)] hover:scale-105 transition-all duration-300"
-                            >
-                              <span className="animate-border-spin absolute inset-[-150%] bg-[conic-gradient(from_0deg,#f43f5e,#f59e0b,#fb7185,#f97316,#f43f5e)]" />
-                              <div className="relative flex items-center bg-rose-950/90 backdrop-blur-xl rounded-full p-1 text-white">
-                                <button
-                                  type="button"
-                                  onClick={toggleVid2Mute}
-                                  title={isVid2Muted ? 'Bật âm thanh Video 2' : 'Tắt âm thanh Video 2'}
-                                  aria-label={isVid2Muted ? 'Bật âm thanh Video 2' : 'Tắt âm thanh Video 2'}
-                                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-rose-500/40 flex items-center justify-center text-amber-300 hover:text-white transition-all duration-200 shrink-0 cursor-pointer"
-                                >
-                                  {isVid2Muted ? (
-                                    <VolumeX className="w-4 h-4" />
-                                  ) : (
-                                    <Volume2 className="w-4 h-4" />
-                                  )}
-                                </button>
-                                <span className="w-[1px] h-5 bg-white/15 mx-1.5" />
-                                <button
-                                  type="button"
-                                  onClick={stopAndReturnToVideo1}
-                                  className="flex items-center gap-2.5 pr-4 pl-1.5 py-1 rounded-full hover:bg-white/10 transition-colors group cursor-pointer"
-                                >
-                                  <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
-                                    <Square className="w-3 h-3 fill-current" />
-                                  </span>
-                                  <span className="text-xs sm:text-sm font-bold tracking-wide bg-gradient-to-r from-white via-amber-100 to-rose-200 bg-clip-text text-transparent whitespace-nowrap">
-                                    Dừng nghe
-                                  </span>
-                                  <AudioWaveform className="w-4 h-4 text-amber-400 animate-pulse shrink-0" />
-                                </button>
-                              </div>
-                            </div>
-                          )}
+                        <div className="absolute bottom-4 sm:bottom-5 inset-x-0 flex justify-center px-4 z-20">
+                          <VideoControlCapsule
+                            groupId={isIntroVideo2Active ? 'btn-group-video-2' : 'btn-group-video-1'}
+                            isSecondaryActive={isIntroVideo2Active}
+                            isSecondaryReady={isIntroVid2Ready}
+                            isMuted={isIntroVideo2Active ? isVid2Muted : isVid1Muted}
+                            primaryPlayLabel="Giới thiệu bản thân"
+                            secondaryStopLabel="Dừng nghe"
+                            loadingLabel="Đang tải..."
+                            muteLabel={isIntroVideo2Active ? 'Tắt âm thanh Video 2' : 'Tắt âm thanh Video 1'}
+                            unmuteLabel={isIntroVideo2Active ? 'Bật âm thanh Video 2' : 'Bật âm thanh Video 1'}
+                            onWarmUp={warmUpIntroVideo2}
+                            onToggleMute={isIntroVideo2Active ? toggleVid2Mute : toggleIntroMute}
+                            onPlaySecondary={switchToVideo2}
+                            onStopSecondary={stopAndReturnToVideo1}
+                          />
                         </div>
                       </>
                     )}

@@ -21,6 +21,7 @@ import { SoundEngine } from '@/components/ui/SoundEngine';
 import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/context/LanguageContext';
 import { resolveTheme } from '@/config/ui/themeResolver';
+import { useDraggableCard } from '@/hooks/useDraggableCard';
 
 import {
   VideoControlCapsule,
@@ -222,6 +223,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
 
   const [internalActiveKey, setInternalActiveKey] = useState<string>(activeKeyProp || '2002');
   const [internalShowJobCard, setInternalShowJobCard] = useState<boolean>(Boolean(showJobCardProp));
+  const { position, isDragging, dragHandlers, savePosition, resetPosition } = useDraggableCard('experience-detail-card-pos');
   const [taskFilterQuery, setTaskFilterQuery] = useState<string>('');
   const [isStorySpatialExpanded, setIsStorySpatialExpanded] = useState<boolean>(false);
 

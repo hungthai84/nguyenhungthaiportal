@@ -312,11 +312,18 @@ html[data-ums="active"][data-material-id] :is(
   #footer-next-btn,
   #header-pin-bars-btn,
   #mobile-menu-trigger-btn,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #app-header #header-center [data-btn-style="pill-flat"] .nav-item-btn,
+  #app-footer #el-p0-div-112 [data-btn-style="pill-flat"] .nav-item-btn,
   #weather-widget-card,
   .banner-control-pill,
   .theme-prev-next-btn
-) {
-  background: var(--ums-navigation-bg, var(--bg-nav-pill));
+):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) {
+  background: var(--ums-navigation-bg, var(--ums-main-bg, var(--bg-card)));
   border-color: var(--ums-navigation-border, var(--border-card));
   box-shadow: var(--ums-navigation-shadow, var(--shadow-subcard));
   backdrop-filter: var(--ums-navigation-backdrop, none);

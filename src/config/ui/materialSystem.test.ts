@@ -118,9 +118,9 @@ function createMockDomPair(): {
   };
 }
 
-test('1. Material Registry: contains Cowhide Leather as default material with complete metadata, 12 surface roles, and supports dynamic extensibility', () => {
+test('1. Material Registry: contains all built-in materials with complete metadata, 12 surface roles, and supports dynamic extensibility', () => {
   const presets = getAllMaterialPresets();
-  assert.equal(presets.length, 1, 'Expected Cowhide Leather as the sole built-in material');
+  assert.equal(presets.length, BUILT_IN_MATERIAL_IDS.length, 'Expected all built-in materials');
 
   for (const id of BUILT_IN_MATERIAL_IDS) {
     const preset = getMaterialPreset(id);
@@ -137,7 +137,7 @@ test('1. Material Registry: contains Cowhide Leather as default material with co
 
   const registryReport = validateMaterialRegistry();
   assert.equal(registryReport.valid, true, registryReport.errors.join('; '));
-  assert.equal(registryReport.count, 1);
+  assert.equal(registryReport.count, BUILT_IN_MATERIAL_IDS.length);
 
   // Extensibility check: register a new custom material ("carbon-fiber") dynamically without touching core code
   const baseLeather = getMaterialPreset('cowhide-leather')!;
@@ -155,14 +155,14 @@ test('1. Material Registry: contains Cowhide Leather as default material with co
   try {
     registerMaterialPreset(customPreset);
     assert.equal(isValidMaterialId('carbon-fiber'), true);
-    assert.equal(getAllMaterialPresets().length, 2);
+    assert.equal(getAllMaterialPresets().length, BUILT_IN_MATERIAL_IDS.length + 1);
     const resolvedCustom = resolveMaterial('carbon-fiber', 'dark');
     assert.equal(resolvedCustom.id, 'carbon-fiber');
     assert.equal(resolvedCustom.appearance, 'dark');
   } finally {
     const removed = unregisterMaterialPreset('carbon-fiber');
     assert.equal(removed, true);
-    assert.equal(getAllMaterialPresets().length, 1);
+    assert.equal(getAllMaterialPresets().length, BUILT_IN_MATERIAL_IDS.length);
     assert.equal(isValidMaterialId('carbon-fiber'), false);
   }
 });

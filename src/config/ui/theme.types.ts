@@ -13,6 +13,7 @@ export type CardEffectMode = 'default' | 'float' | 'inset' | 'glow' | 'shine' | 
 export type ThemeStatus = 'active' | 'legacy' | 'alias' | 'deprecated';
 
 export type ThemeEffectId =
+  | 'dong-son-bronze'
   | 'liquid-glass'
   | 'cowhide-leather'
   | 'walnut-wood'
@@ -31,6 +32,8 @@ export type ThemeSurfaceKind = 'glass' | 'matte-neu' | 'flat' | 'crafted';
 export type ThemePaletteKind = 'letter-14' | 'flat-studio' | 'family-spectrum';
 
 export type BuiltInActiveCardStyleMode =
+  | 'dong-son-bronze'
+  | 'light-dong-son-bronze'
   | 'liquid-glass'
   | 'dark-liquid-glass'
   | 'cowhide-leather'
@@ -69,6 +72,7 @@ export type LegacyDeletedCardStyleMode =
 export type CardStyleMode = ActiveCardStyleMode | LegacyDeletedCardStyleMode;
 
 export type ActiveThemeFamilyId =
+  | 'dong-son-bronze'
   | 'liquid-glass'
   | 'cowhide-leather'
   | 'walnut-wood'
@@ -192,6 +196,8 @@ export interface ThemeCardSpec {
 }
 
 export type ThemeMediaAssetKey =
+  | 'dong-son-bronze-light'
+  | 'dong-son-bronze-dark'
   | 'dark-liquid-glass'
   | 'walnut-wood'
   | 'deep-ocean'

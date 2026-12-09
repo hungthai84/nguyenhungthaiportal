@@ -1,43 +1,46 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { cn } from '@/lib/utils';
+'use client';
 
-export type PageIntroVariant =
-  | 'home'
-  | 'about'
-  | 'education'
-  | 'services'
-  | 'experience'
-  | 'projects'
-  | 'systems'
-  | 'interview'
-  | 'horoscope'
-  | 'memories'
-  | 'contact'
-  | 'ai-assistant'
-  | 'wallpaper'
-  | 'interface'
-  | 'pdf'
-  | string;
+import React, { useCallback, useState } from 'react';
+
+export type PageIntroVariant = 'home' | 'letter' | 'about' | 'default';
 
 export interface PageOpeningIntroProps {
-  variant: PageIntroVariant;
+  variant?: PageIntroVariant;
   isVi?: boolean;
   onRevealStart?: () => void;
   onComplete?: () => void;
 }
 
-export function usePageIntroState(_skipIntro = true) {
-  const revealImmediately = useCallback(() => {}, []);
-  const onRevealStart = useCallback(() => {}, []);
-  const onComplete = useCallback(() => {}, []);
+export interface PageIntroStateResult {
+  introState: 'active' | 'revealed';
+  showIntroOverlay: boolean;
+  onRevealStart: () => void;
+  onComplete: () => void;
+}
+
+export function usePageIntroState(): PageIntroStateResult {
+  const [introState, setIntroState] = useState<'active' | 'revealed'>('revealed');
+  const [showIntroOverlay, setShowIntroOverlay] = useState<boolean>(false);
+
+  const onRevealStart = useCallback(() => {
+    setIntroState('revealed');
+  }, []);
+
+  const onComplete = useCallback(() => {
+    setIntroState('revealed');
+    setShowIntroOverlay(false);
+  }, []);
 
   return {
-    introState: 'revealed' as const,
-    showIntroOverlay: false,
+    introState,
+    showIntroOverlay,
     onRevealStart,
     onComplete,
-    revealImmediately,
   };
 }
 
-export const PageOpeningIntro: React.FC<PageOpeningIntroProps> = () => null;
+export const PageOpeningIntro: React.FC<PageOpeningIntroProps> = () => {
+  return null;
+};
+
+export default PageOpeningIntro;

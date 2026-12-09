@@ -540,6 +540,20 @@ html[data-card-style="light-cowhide-leather"] :is(
   -webkit-backdrop-filter: none !important;
 }
 
+/* Project Card: keep cowhide stitch behind banner image (.project-card-banner sits at z-10) */
+html[data-card-style="light-cowhide-leather"] .project-card {
+  outline: none !important;
+}
+html[data-card-style="light-cowhide-leather"] .project-card::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(139, 69, 19, 0.38);
+  border-radius: calc(var(--radius-card, 14px) - 4px);
+  pointer-events: none;
+  z-index: 0;
+}
+
 /* Hero & Section Banners — Unified background matching #education-hero-banner */
 html[data-card-style="light-cowhide-leather"] :is(
   .hero-banner,
@@ -797,6 +811,7 @@ html[data-card-style="light-cowhide-leather"] :is(
   #mobile-menu-trigger-btn,
   #mobile-floating-page-nav > div,
   #header-pin-bars-btn,
+  #header-material-toggle-btn,
   #weather-widget-card
 ) {
   background-color: #F6E9D6 !important;

@@ -147,12 +147,13 @@ article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multico
   overflow: hidden !important;
 }
 
-#contact-info-container {
-  background: var(--bg-card) !important;
-  border: var(--card-border-width, 1px) solid var(--border-color) !important;
-  box-shadow: var(--shadow-card) !important;
-  backdrop-filter: blur(var(--bg-blur)) !important;
-  -webkit-backdrop-filter: blur(var(--bg-blur)) !important;
+#contact-info-container,
+#contact-hero-banner {
+  background: var(--bg-card);
+  border: var(--card-border-width, 1px) solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(var(--bg-blur));
+  -webkit-backdrop-filter: blur(var(--bg-blur));
   border-radius: var(--radius-card, 14px) !important;
   padding: var(--card-padding, 16px) !important;
   gap: var(--card-gap, 14px) !important;
@@ -479,8 +480,8 @@ html.dark .bento-tone-sky {
   border: 1px solid rgba(56, 189, 248, 0.26) !important;
 }
 
-[data-subcard="true"]:not(.skill-swot-subcard):not(.education-course-card),
-.sub-card:not(.skill-swot-subcard):not(.education-course-card) {
+[data-subcard="true"]:not(.education-course-card),
+.sub-card:not(.education-course-card) {
   background: var(--surface-tertiary-bg, var(--surface-subcard-glass, var(--bg-subcard)));
   border: 1px solid var(--surface-tertiary-border, var(--glass-subcard-border, var(--border-subcard, var(--color-border-soft))));
   border-radius: var(--subcard-radius, var(--radius-subcard, 11px));
@@ -1516,32 +1517,14 @@ h3.card-title,
   --swot-accent-border: rgba(225, 29, 72, 0.38);
 }
 
-/* Mỗi thẻ S - W - O - T áp dụng đúng chất liệu giao diện đang chọn nhưng mang sắc thái màu riêng biệt */
+/* Mỗi thẻ S - W - O - T sử dụng đúng nền thẻ cùng cấp (Level 2) và sub-card cùng cấp (Level 3) của vật liệu đang chọn */
 #skills-swot-grid .swot-quadrant-card[data-swot] {
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--swot-accent) 12%, var(--surface-secondary-bg, var(--bg-card, rgba(255, 255, 255, 0.78)))) 0%,
-    color-mix(in srgb, var(--swot-accent) 5%, var(--surface-secondary-bg, var(--bg-card, rgba(255, 255, 255, 0.78)))) 100%
-  ) !important;
+  background: var(--ums-section-bg, var(--surface-secondary-bg, var(--bg-card)));
   border: var(--card-border-width, 1px) solid
-    color-mix(in srgb, var(--swot-accent) 42%, var(--surface-secondary-border, var(--border-card, rgba(255, 255, 255, 0.6)))) !important;
-  box-shadow: var(--elev-card-l2, var(--shadow-card)) !important;
-  backdrop-filter: blur(var(--glass-card-blur, 18px)) saturate(var(--glass-card-saturate, 145%));
-  -webkit-backdrop-filter: blur(var(--glass-card-blur, 18px)) saturate(var(--glass-card-saturate, 145%));
-}
-
-html:is([data-card-style="cowhide-leather"], [data-card-style="walnut-wood"])
-  #skills-swot-grid .swot-quadrant-card[data-swot] {
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--swot-accent) 16%, var(--bg-card)) 0%,
-    color-mix(in srgb, var(--swot-accent) 8%, var(--bg-card)) 100%
-  ) !important;
-  border: 2px solid color-mix(in srgb, var(--swot-accent) 48%, var(--border-default)) !important;
-  outline: 1px dashed color-mix(in srgb, var(--swot-accent) 45%, var(--leather-stitch, rgba(245, 222, 179, 0.5))) !important;
-  outline-offset: -6px !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+    var(--ums-section-border, var(--surface-secondary-border, var(--border-card)));
+  box-shadow: var(--ums-section-shadow, var(--elev-card-l2, var(--shadow-card)));
+  backdrop-filter: var(--ums-section-backdrop, blur(var(--glass-card-blur, 18px)) saturate(var(--glass-card-saturate, 145%)));
+  -webkit-backdrop-filter: var(--ums-section-backdrop, blur(var(--glass-card-blur, 18px)) saturate(var(--glass-card-saturate, 145%)));
 }
 
 .swot-quadrant-icon,
@@ -1555,11 +1538,14 @@ html:is([data-card-style="cowhide-leather"], [data-card-style="walnut-wood"])
 [id^="skill-item-"]:hover,
 .skill-swot-subcard[data-expanded="true"],
 [id^="skill-item-"][data-expanded="true"] {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 10px 12px !important;
-  background: color-mix(in srgb, var(--swot-accent) 6%, var(--bg-subcard, transparent)) !important;
-  border: 1px solid var(--swot-accent-border, var(--border-subcard, var(--color-border-soft))) !important;
+  background: var(--ums-subcard-bg, var(--surface-tertiary-bg, var(--bg-subcard)));
+  border: 1px solid var(--ums-subcard-border, var(--surface-tertiary-border, var(--border-subcard, var(--color-border-soft))));
   border-radius: var(--radius-subcard, 14px) !important;
-  box-shadow: var(--elev-subcard-l1, none) !important;
+  box-shadow: var(--ums-subcard-shadow, var(--elev-subcard-l1, var(--shadow-subcard)));
   outline: var(--outline-subcard, none);
   outline-offset: var(--outline-offset-subcard, 0px);
 }
@@ -5759,7 +5745,9 @@ html[data-card-style="cowhide-leather"] :is(.bento-color-blue, .bento-color-emer
 #about-operating-pillars-card .about-triplet-grid,
 #about-core-values-card .about-triplet-grid {
   display: grid !important;
+  flex: 1 1 auto !important;
   align-items: stretch !important;
+  align-content: stretch !important;
   height: auto !important;
 }
 
@@ -5768,6 +5756,7 @@ html[data-card-style="cowhide-leather"] :is(.bento-color-blue, .bento-color-emer
 #about-operating-pillars-card .about-triplet-item,
 #about-core-values-card .about-triplet-item {
   height: 100% !important;
+  align-self: stretch !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: flex-start !important;

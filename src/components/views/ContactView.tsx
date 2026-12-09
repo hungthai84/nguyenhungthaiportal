@@ -5,8 +5,6 @@ import { WebIcon } from '@/components/ui/WebIcon';
 import { BentoCard } from '@/components/ui/BentoCard';
 import { useLanguage } from '@/context/LanguageContext';
 import { useToast } from '@/components/ui/Toast';
-import { VideoBanner } from '@/components/common/VideoBanner';
-import { getDefaultBannerVideoConfig } from '@/data/driveBannerDefaults';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 
 const GOOGLE_CALENDAR_BOOKING_URL =
@@ -33,10 +31,8 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
     const { language } = useLanguage();
     const { showToast } = useToast();
     const isEn = language === 'en';
-    const contactBannerVideo = getDefaultBannerVideoConfig('contact');
 
     const [isCalendarLoaded, setIsCalendarLoaded] = useState(false);
-    const [calendarReloadKey, setCalendarReloadKey] = useState(0);
     const [isCalendarExpanded, setIsCalendarExpanded] = useState(false);
     const [copiedField, setCopiedField] = useState<CopyField>(null);
     const copyResetTimerRef = useRef<number | null>(null);
@@ -59,7 +55,7 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
         setIsCalendarLoaded(true);
       }, 5000);
       return () => window.clearTimeout(timer);
-    }, [isCalendarLoaded, calendarReloadKey]);
+    }, [isCalendarLoaded]);
 
     useEffect(() => {
       return () => {
@@ -116,13 +112,6 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
       [isEn, notify]
     );
 
-    const handleReloadCalendar = useCallback(() => {
-      SoundEngine.playTap();
-      setIsCalendarLoaded(false);
-      setCalendarReloadKey((prev) => prev + 1);
-      notify(isEn ? 'Refreshing Google Calendar...' : 'Đang tải lại lịch hẹn Google Calendar...');
-    }, [isEn, notify]);
-
     const handleToggleExpand = useCallback(() => {
       SoundEngine.playTap();
       setIsCalendarExpanded((prev) => !prev);
@@ -175,46 +164,37 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
               <div
                 id="contact-main-content"
                 data-element-parent="contact-main-card"
-                className="w-full h-full min-h-0 min-w-0 flex-1 flex flex-col lg:flex-row items-stretch justify-start gap-2.5 sm:gap-3 lg:gap-[15px] overflow-hidden box-border"
+                className="w-full h-full min-h-0 min-w-0 flex-1 flex flex-col sm:flex-row items-stretch justify-start gap-2.5 sm:gap-3 lg:gap-[15px] overflow-hidden box-border"
               >
-                {/* 0. HERO BANNER ĐẶT LỊCH HẸN & LIÊN HỆ — GỌN TRÊN MOBILE/TABLET, DỌC BÊN TRÁI TRÊN DESKTOP */}
+                {/* 0. HERO BANNER ĐẶT LỊCH HẸN & LIÊN HỆ — CHIỀU CAO LUÔN BẰNG THẺ LỊCH HẸN TRỰC TUYẾN GOOGLE CALENDAR Ở MỌI KÍCH THƯỚC */}
                 {!isCalendarExpanded && (
-                  <section
+                  <BentoCard
+                    as="section"
                     id="contact-hero-banner"
+                    variant="info"
+                    cardType="nested"
+                    elevation="elevated"
+                    surface="glass"
+                    accent="indigo"
+                    fxMode="minimal"
+                    isDarkText={true}
                     data-element-name="Banner card Đặt lịch hẹn"
                     data-element-type="banner-card"
                     data-element-page="contact"
                     data-section-card="true"
                     data-card-level="2"
-                    data-card-type="hero"
-                    data-card-surface="glass"
-                    data-card-elevation="elevated"
-                    data-card-interaction="static"
                     data-banner-orientation="vertical-left"
-                    className="banner-card hero-banner group w-full lg:w-[248px] xl:w-[264px] lg:min-w-[248px] xl:min-w-[264px] lg:max-w-[248px] xl:max-w-[264px] h-auto lg:h-full lg:min-h-0 lg:max-h-full mx-0 rounded-[var(--radius-banner,14px)] overflow-hidden relative border text-[var(--text-primary)] shrink-0 flex flex-row lg:flex-col items-center lg:items-stretch justify-between gap-2 lg:gap-4 px-3.5 py-2.5 lg:p-[var(--space-card-padding,16px)] z-30 transition-all duration-300 box-border"
-                    style={{
-                      borderRadius: 'var(--radius-banner, 14px)',
-                      boxSizing: 'border-box',
-                    }}
+                    className="w-full sm:w-[204px] md:w-[224px] lg:w-[248px] xl:w-[264px] sm:min-w-[204px] md:min-w-[224px] lg:min-w-[248px] xl:min-w-[264px] sm:max-w-[204px] md:max-w-[224px] lg:max-w-[248px] xl:max-w-[264px] h-full min-h-0 max-h-full self-stretch mx-0 rounded-[var(--radius-card,14px)] overflow-hidden relative text-[var(--text-primary)] shrink-0 flex flex-col items-stretch justify-between gap-2.5 sm:gap-3 lg:gap-4 !p-3 sm:!p-3.5 lg:!p-4 z-30 box-border"
                   >
-                    <div className="project-detail-banner-media absolute inset-0 z-0 rounded-[inherit] overflow-hidden pointer-events-none">
-                      <VideoBanner
-                        videoId={contactBannerVideo.videoId}
-                        title={contactBannerVideo.title}
-                        className="rounded-[inherit]"
-                      />
-                    </div>
-                    <div className="project-detail-banner-scrim absolute inset-0 pointer-events-none rounded-[inherit] z-0" />
-
-                    {/* Phần đầu: Tiêu đề (+ Câu trích dẫn chỉ hiện trên Desktop để không chiếm chiều cao màn nhỏ) */}
-                    <div className="banner-header-row relative z-10 flex flex-col items-start justify-center lg:justify-start gap-1.5 lg:gap-2 flex-1 lg:flex-none min-w-0">
+                    {/* Phần đầu: Tiêu đề & Câu trích dẫn đồng bộ ở mọi kích thước */}
+                    <div className="banner-header-row relative z-10 flex flex-col items-start justify-start gap-1.5 lg:gap-2 w-full min-w-0 shrink-0">
                       <div
-                        className="card-header-sync flex items-center lg:items-start gap-2 w-full min-w-0"
+                        className="card-header-sync flex items-start gap-2 w-full min-w-0"
                         style={{ color: 'var(--text-link, var(--color-primary))' }}
                       >
-                        <WebIcon name="calendar" className="w-[19px] h-[19px] lg:w-[21px] lg:h-[21px] shrink-0 lg:mt-0.5" />
+                        <WebIcon name="calendar" className="w-[19px] h-[19px] lg:w-[21px] lg:h-[21px] shrink-0 mt-0.5" />
                         <h1
-                          className="typo-h3 card-title-synced font-bold font-play not-italic tracking-tight truncate lg:whitespace-normal lg:break-words leading-snug m-0"
+                          className="typo-h3 card-title-synced font-bold font-play not-italic tracking-tight whitespace-normal break-words leading-snug m-0"
                           data-card-title="true"
                           style={{
                             fontWeight: 700,
@@ -223,11 +203,11 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                             transform: 'none',
                           }}
                         >
-                          {isEn ? 'Booking & Appointment' : 'Đặt lịch hẹn & Kết nối'}
+                          {isEn ? 'Book Your Appointment Now' : 'Đặt lịch kết nối'}
                         </h1>
                       </div>
                       <p
-                        className="banner-quote hidden lg:block typo-h3 font-handwriting font-quote not-italic font-semibold select-none text-left whitespace-normal break-words overflow-visible w-full max-w-full m-0"
+                        className="banner-quote block typo-h3 font-handwriting font-quote not-italic font-semibold select-none text-left whitespace-normal break-words overflow-visible w-full max-w-full m-0"
                         style={{
                           color: 'var(--text-secondary)',
                           fontFamily: "var(--font-quote, 'Dancing Script', cursive)",
@@ -243,62 +223,61 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                       </p>
                     </div>
 
-                    {/* Nút thao tác nhanh dạng gọn khi < 1024px để dành tối đa chiều cao cho khung Google Calendar */}
-                    <div className="relative z-20 flex lg:hidden items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleCopy(
-                            'booking',
-                            GOOGLE_CALENDAR_BOOKING_URL,
-                            isEn ? 'booking link' : 'liên kết đặt lịch'
-                          )
-                        }
-                        aria-label={isEn ? 'Copy booking link' : 'Sao chép link đặt lịch'}
-                        title={isEn ? 'Copy booking link' : 'Sao chép link đặt lịch'}
-                        className="banner-control-pill h-8 px-2.5 inline-flex items-center justify-center gap-1.5 rounded-full transition-colors cursor-pointer typo-badge font-semibold whitespace-nowrap shrink-0"
-                      >
-                        <WebIcon
-                          name={copiedField === 'booking' ? 'check' : 'copy'}
-                          className="w-3.5 h-3.5 shrink-0"
-                        />
-                        <span className="hidden sm:inline">
-                          {copiedField === 'booking'
-                            ? isEn
-                              ? 'Copied'
-                              : 'Đã chép'
-                            : isEn
-                            ? 'Copy Link'
-                            : 'Chép link'}
-                        </span>
-                      </button>
+                    {/* Phần cuối: Nút thao tác nhanh (< 1024px) + Thông tin phiên hẹn gọn gàng */}
+                    <div className="relative z-20 flex flex-col gap-2 sm:gap-2.5 mt-auto w-full min-w-0 min-h-0 overflow-y-auto no-scrollbar">
+                      <div className="flex lg:hidden flex-wrap items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleCopy(
+                              'booking',
+                              GOOGLE_CALENDAR_BOOKING_URL,
+                              isEn ? 'booking link' : 'liên kết đặt lịch'
+                            )
+                          }
+                          aria-label={isEn ? 'Copy booking link' : 'Sao chép link đặt lịch'}
+                          title={isEn ? 'Copy booking link' : 'Sao chép link đặt lịch'}
+                          className="banner-control-pill h-8 px-2.5 inline-flex items-center justify-center gap-1.5 rounded-full transition-colors cursor-pointer typo-badge font-semibold whitespace-nowrap shrink-0"
+                        >
+                          <WebIcon
+                            name={copiedField === 'booking' ? 'check' : 'copy'}
+                            className="w-3.5 h-3.5 shrink-0"
+                          />
+                          <span>
+                            {copiedField === 'booking'
+                              ? isEn
+                                ? 'Copied'
+                                : 'Đã chép'
+                              : isEn
+                              ? 'Copy Link'
+                              : 'Chép link'}
+                          </span>
+                        </button>
 
-                      <a
-                        href={DIRECT_CONTACT.zaloUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => SoundEngine.playTap()}
-                        aria-label="Zalo / Hotline"
-                        title={`Zalo / Hotline: ${DIRECT_CONTACT.phoneDisplay}`}
-                        className="banner-control-pill w-8 h-8 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer shrink-0"
-                      >
-                        <WebIcon name="phone" className="w-3.5 h-3.5 shrink-0" />
-                      </a>
+                        <a
+                          href={DIRECT_CONTACT.zaloUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => SoundEngine.playTap()}
+                          aria-label="Zalo / Hotline"
+                          title={`Zalo / Hotline: ${DIRECT_CONTACT.phoneDisplay}`}
+                          className="banner-control-pill w-8 h-8 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer shrink-0"
+                        >
+                          <WebIcon name="phone" className="w-3.5 h-3.5 shrink-0" />
+                        </a>
 
-                      <a
-                        href={DIRECT_CONTACT.mailUrl}
-                        onClick={() => SoundEngine.playTap()}
-                        aria-label="Email"
-                        title={`Email: ${DIRECT_CONTACT.email}`}
-                        className="banner-control-pill w-8 h-8 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer shrink-0"
-                      >
-                        <WebIcon name="mail" className="w-3.5 h-3.5 shrink-0" />
-                      </a>
-                    </div>
+                        <a
+                          href={DIRECT_CONTACT.mailUrl}
+                          onClick={() => SoundEngine.playTap()}
+                          aria-label="Email"
+                          title={`Email: ${DIRECT_CONTACT.email}`}
+                          className="banner-control-pill w-8 h-8 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer shrink-0"
+                        >
+                          <WebIcon name="mail" className="w-3.5 h-3.5 shrink-0" />
+                        </a>
+                      </div>
 
-                    {/* Thông tin phiên hẹn gọn gàng + Kênh liên hệ trực tiếp (hiển thị đầy đủ trên Desktop >= 1024px, tự cuộn nếu cửa sổ thấp) */}
-                    <div className="relative z-20 hidden lg:flex flex-col gap-3 mt-auto w-full min-w-0 overflow-y-auto no-scrollbar">
-                      <dl className="grid grid-cols-1 gap-2 pt-2.5 border-t border-white/15 dark:border-white/10 text-[12.5px] leading-snug m-0">
+                      <dl className="grid grid-cols-1 gap-1.5 sm:gap-2 pt-2 border-t border-white/15 dark:border-white/10 typo-caption leading-snug m-0">
                         <div className="flex items-center justify-between gap-2 min-w-0">
                           <dt className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] opacity-90 shrink-0">
                             <WebIcon name="clock" className="w-3.5 h-3.5 shrink-0" />
@@ -330,7 +309,7 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                         </div>
                       </dl>
                     </div>
-                  </section>
+                  </BentoCard>
                 )}
 
                 {/* 1. GOOGLE CALENDAR APPOINTMENT SCHEDULER — LUÔN NẰM GỌN 100% TRONG THẺ CHÍNH Ở MỌI KÍCH THƯỚC */}
@@ -349,7 +328,7 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                   data-section-card="true"
                   data-element-page="contact"
                   data-element-parent="contact-main-card"
-                  className="flex-1 min-w-0 min-h-0 w-full h-full max-w-full max-h-full flex flex-col gap-2.5 sm:gap-3 overflow-hidden relative !p-3 sm:!p-3.5 lg:!p-4 box-border"
+                  className="flex-1 min-w-0 min-h-0 w-full h-full max-w-full max-h-full self-stretch flex flex-col gap-2.5 sm:gap-3 overflow-hidden relative !p-3 sm:!p-3.5 lg:!p-4 box-border"
                 >
                   {/* Thanh tiêu đề & công cụ gọn 1 dòng */}
                   <div className="relative z-10 flex items-center justify-between gap-2 pb-2 border-b border-[var(--border-subcard)] min-w-0 shrink-0">
@@ -366,30 +345,10 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                             ? 'Google Calendar Appointment Schedule'
                             : 'Lịch hẹn trực tuyến Google Calendar'}
                         </h3>
-                        <p className="hidden sm:block text-[12px] text-[var(--text-muted,var(--text-secondary))] truncate m-0 mt-0.5">
-                          {isEn
-                            ? 'Select an available slot · Instant confirmation & Google Meet link'
-                            : 'Chọn khung giờ phù hợp · Xác nhận tự động qua email & Google Meet'}
-                        </p>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={handleReloadCalendar}
-                        title={isEn ? 'Reload calendar' : 'Tải lại lịch'}
-                        aria-label={isEn ? 'Reload calendar' : 'Tải lại lịch'}
-                        className="ums-surface-btn inline-flex items-center justify-center gap-1.5 h-8 px-2 sm:px-2.5 rounded-[var(--subcard-radius,10px)] border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-heading,var(--text-primary))] transition-colors cursor-pointer typo-badge font-semibold whitespace-nowrap shrink-0"
-                      >
-                        <WebIcon
-                          name="refresh-cw"
-                          className={`w-3.5 h-3.5 shrink-0 ${!isCalendarLoaded ? 'animate-spin' : ''}`}
-                        />
-                        <span className="hidden sm:inline">
-                          {isEn ? 'Refresh' : 'Tải lại'}
-                        </span>
-                      </button>
 
                       <button
                         type="button"
@@ -413,7 +372,7 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                             : 'Mở rộng khung lịch'
                         }
                         aria-pressed={isCalendarExpanded}
-                        className="ums-surface-btn hidden lg:inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-[var(--subcard-radius,10px)] border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-heading,var(--text-primary))] transition-colors cursor-pointer typo-badge font-semibold whitespace-nowrap shrink-0"
+                        className="ums-surface-btn hidden sm:inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-[var(--subcard-radius,10px)] border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-heading,var(--text-primary))] transition-colors cursor-pointer typo-badge font-semibold whitespace-nowrap shrink-0"
                       >
                         <WebIcon
                           name={isCalendarExpanded ? 'minimize-2' : 'maximize-2'}
@@ -429,21 +388,6 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                             : 'Mở rộng'}
                         </span>
                       </button>
-
-                      <a
-                        href={GOOGLE_CALENDAR_BOOKING_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => SoundEngine.playSelect()}
-                        title={isEn ? 'Open in new tab' : 'Mở trong tab mới'}
-                        aria-label={isEn ? 'Open in new tab' : 'Mở trong tab mới'}
-                        className="inline-flex items-center justify-center gap-1.5 h-8 px-2 sm:px-2.5 rounded-[var(--subcard-radius,14px)] border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-link,var(--color-primary))] hover:opacity-85 transition-opacity cursor-pointer typo-badge font-semibold whitespace-nowrap shrink-0"
-                      >
-                        <WebIcon name="external-link" className="w-3.5 h-3.5 shrink-0" />
-                        <span className="hidden md:inline">
-                          {isEn ? 'New Tab' : 'Tab mới'}
-                        </span>
-                      </a>
                     </div>
                   </div>
 
@@ -509,7 +453,6 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                     )}
 
                     <iframe
-                      key={calendarReloadKey}
                       id="contact-calendar-iframe"
                       src={GOOGLE_CALENDAR_BOOKING_URL}
                       onLoad={() => setIsCalendarLoaded(true)}
@@ -560,26 +503,6 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                         zIndex: 15,
                       }}
                     />
-                  </div>
-
-                  {/* Thanh tóm tắt quy trình đặt lịch gọn thay thế khoảng trắng thừa phía dưới khung lịch */}
-                  <div
-                    id="contact-calendar-footer-strip"
-                    className="relative z-10 hidden sm:flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-[var(--subcard-radius,14px)] border border-[var(--border-subcard)] bg-[var(--bg-subcard)] typo-badge text-[var(--text-secondary)] shrink-0"
-                  >
-                    <div className="flex flex-wrap items-center gap-3 min-w-0">
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
-                        <WebIcon name="check-circle" className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
-                        <span>{isEn ? 'Instant Email Confirmation' : 'Xác nhận tự động qua Email'}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <WebIcon name="video" className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
-                        <span>{isEn ? 'Google Meet link attached' : 'Kèm liên kết Google Meet'}</span>
-                      </span>
-                    </div>
-                    <span className="font-semibold text-[var(--color-primary)] shrink-0">
-                      {isEn ? '1:1 Session · GMT+7' : 'Trao đổi 1:1 · GMT+7'}
-                    </span>
                   </div>
                 </BentoCard>
               </div>

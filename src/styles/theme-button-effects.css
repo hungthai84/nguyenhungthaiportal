@@ -1332,7 +1332,7 @@ html:root:not([data-card-style="mica-fluent"]):not([data-card-style="dark-mica-f
   #footer-prev-btn,
   #footer-next-btn,
   .radial-contact-pill
-):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) {
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) {
   background-color: var(--ums-button-bg, var(--ums-navigation-bg, var(--bg-card))) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -1340,12 +1340,12 @@ html:root:not([data-card-style="mica-fluent"]):not([data-card-style="dark-mica-f
 }
 
 html:root:not([data-card-style="mica-fluent"]):not([data-card-style="dark-mica-fluent"]):not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="deep-ocean"]):not([data-card-style="light-deep-ocean"]):not([data-card-style="soft-elevated-ui"]):not([data-card-style="dark-soft-elevated-ui"]):not([data-card-style="porcelain-ceramic-light"]):not([data-card-style="porcelain-ceramic-dark"]):not([data-card-style="cowhide-leather"]):not([data-material-id="mica-fluent"]):not([data-material-id="porcelain-ceramic"]):not([data-material-id="liquid-glass"]):not([data-material-id="cowhide-leather"]) body :is(
-  #header-pin-bars-btn:hover,
-  #mobile-menu-trigger-btn:hover,
-  #footer-prev-btn:hover,
-  #footer-next-btn:hover,
-  .radial-contact-pill:hover
-) {
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #footer-prev-btn,
+  #footer-next-btn,
+  .radial-contact-pill
+):is(:hover, :focus-visible) {
   background-color: var(--ums-button-bg-hover, var(--ums-button-bg, var(--ums-navigation-bg))) !important;
   border-color: var(--nav-pill-accent, var(--btn-color)) !important;
   color: var(--nav-pill-accent, var(--btn-color)) !important;

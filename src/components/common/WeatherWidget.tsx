@@ -7,8 +7,333 @@ import { SoundEngine } from '@/components/ui/SoundEngine';
 import { useToast } from '@/components/ui/Toast';
 import { Modal } from '@/components/ui/Modal';
 import { useLanguage, Language } from '@/context/LanguageContext';
-import { useTheme } from '@/hooks/useTheme';
+import {
+  useTheme,
+  useMaterial,
+  type MaterialAppearance,
+  type MaterialId,
+} from '@/hooks/useTheme';
 import { resolveTheme } from '@/config/ui/themeResolver';
+
+interface MaterialWeatherVisualPreset {
+  fontFamily: string;
+  timeFontWeight: number;
+  letterSpacing: string;
+  timeColor: string;
+  tempColor: string;
+  conditionColor: string;
+  locationTextColor: string;
+  locationIconColor: string;
+  datePrimaryColor: string;
+  dateSecondaryColor: string;
+  dividerColor: string;
+  badgeShapeClass: string;
+  badgeBg: string;
+  badgeBorder: string;
+  badgeOutline?: string;
+  badgeShadow: string;
+  iconStrokeWidth: number;
+  iconGlyphShadow: string;
+  toneColors: Record<'sun' | 'cloud' | 'rain' | 'storm' | 'night', string>;
+}
+
+const MATERIAL_WEATHER_PRESETS: Record<
+  'dong-son-bronze' | 'cowhide-leather' | 'mica-fluent' | 'bento' | 'soft-plastic',
+  Record<MaterialAppearance, MaterialWeatherVisualPreset>
+> = {
+  'dong-son-bronze': {
+    light: {
+      fontFamily: "Georgia, 'Palatino Linotype', 'Book Antiqua', serif",
+      timeFontWeight: 700,
+      letterSpacing: '0.015em',
+      timeColor: '#58380A',
+      tempColor: '#2A1F0D',
+      conditionColor: '#8B5E1A',
+      locationTextColor: '#4A3412',
+      locationIconColor: '#1F6F63',
+      datePrimaryColor: '#2A1F0D',
+      dateSecondaryColor: '#70490F',
+      dividerColor: '#B8934A',
+      badgeShapeClass: 'rounded-full',
+      badgeBg: 'linear-gradient(145deg, #8B5E1A 0%, #58380A 100%)',
+      badgeBorder: '1.5px solid #F3DC9B',
+      badgeOutline: '1px solid rgba(139, 94, 26, 0.36)',
+      badgeShadow: '0 2px 7px rgba(88, 56, 10, 0.28), inset 0 1px 1.5px rgba(255, 244, 214, 0.45)',
+      iconStrokeWidth: 2.35,
+      iconGlyphShadow: 'drop-shadow(0 1px 2px rgba(42, 31, 13, 0.42))',
+      toneColors: {
+        sun: '#FFE082',
+        cloud: '#FFF4D6',
+        rain: '#7DD3FC',
+        storm: '#FDE047',
+        night: '#FDE68A',
+      },
+    },
+    dark: {
+      fontFamily: "Georgia, 'Palatino Linotype', 'Book Antiqua', serif",
+      timeFontWeight: 700,
+      letterSpacing: '0.015em',
+      timeColor: '#FAE4A6',
+      tempColor: '#FDF6E3',
+      conditionColor: '#E2B857',
+      locationTextColor: '#F3DFB4',
+      locationIconColor: '#5EEAD4',
+      datePrimaryColor: '#FDF6E3',
+      dateSecondaryColor: '#E2B857',
+      dividerColor: 'rgba(226, 184, 87, 0.58)',
+      badgeShapeClass: 'rounded-full',
+      badgeBg: 'radial-gradient(circle at 32% 30%, #4A371C 0%, #1F170B 100%)',
+      badgeBorder: '1.5px solid #E2B857',
+      badgeOutline: '1px solid rgba(250, 228, 166, 0.28)',
+      badgeShadow: '0 3px 10px rgba(0, 0, 0, 0.48), inset 0 1px 1.5px rgba(250, 228, 166, 0.32)',
+      iconStrokeWidth: 2.35,
+      iconGlyphShadow: 'drop-shadow(0 1px 3px rgba(0, 0, 0, 0.65))',
+      toneColors: {
+        sun: '#FFD54F',
+        cloud: '#FDF6E3',
+        rain: '#5EEAD4',
+        storm: '#FACC15',
+        night: '#FDE68A',
+      },
+    },
+  },
+  'cowhide-leather': {
+    light: {
+      fontFamily: "'Play', 'Trebuchet MS', sans-serif",
+      timeFontWeight: 700,
+      letterSpacing: '0.01em',
+      timeColor: '#6B320B',
+      tempColor: '#241105',
+      conditionColor: '#8B4513',
+      locationTextColor: '#582808',
+      locationIconColor: '#9A551C',
+      datePrimaryColor: '#241105',
+      dateSecondaryColor: '#7A3B10',
+      dividerColor: '#A46A3C',
+      badgeShapeClass: 'rounded-[9px]',
+      badgeBg: 'linear-gradient(145deg, #8B4513 0%, #582808 100%)',
+      badgeBorder: '1px dashed rgba(255, 240, 214, 0.78)',
+      badgeShadow: '0 2px 6px rgba(92, 46, 14, 0.28), inset 0 1px 1px rgba(255, 235, 205, 0.34)',
+      iconStrokeWidth: 2.25,
+      iconGlyphShadow: 'drop-shadow(0 1px 2px rgba(36, 17, 5, 0.38))',
+      toneColors: {
+        sun: '#FBBF24',
+        cloud: '#FFF7ED',
+        rain: '#93C5FD',
+        storm: '#FDE047',
+        night: '#FDE68A',
+      },
+    },
+    dark: {
+      fontFamily: "'Play', 'Trebuchet MS', sans-serif",
+      timeFontWeight: 700,
+      letterSpacing: '0.01em',
+      timeColor: '#FDE68A',
+      tempColor: '#FFF8EC',
+      conditionColor: '#F3C68F',
+      locationTextColor: '#F5DEB3',
+      locationIconColor: '#FBBF24',
+      datePrimaryColor: '#FFF8EC',
+      dateSecondaryColor: '#E8CAA4',
+      dividerColor: 'rgba(245, 222, 179, 0.48)',
+      badgeShapeClass: 'rounded-[9px]',
+      badgeBg: 'linear-gradient(145deg, #6E3916 0%, #3A1C09 100%)',
+      badgeBorder: '1px dashed rgba(245, 222, 179, 0.74)',
+      badgeShadow: '0 3px 9px rgba(0, 0, 0, 0.45), inset 0 1px 1.5px rgba(255, 222, 178, 0.28)',
+      iconStrokeWidth: 2.25,
+      iconGlyphShadow: 'drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55))',
+      toneColors: {
+        sun: '#FCD34D',
+        cloud: '#FFF8EC',
+        rain: '#7DD3FC',
+        storm: '#FDE047',
+        night: '#FDE68A',
+      },
+    },
+  },
+  'mica-fluent': {
+    light: {
+      fontFamily: "'Play', 'Segoe UI', system-ui, -apple-system, sans-serif",
+      timeFontWeight: 700,
+      letterSpacing: '-0.01em',
+      timeColor: '#0067C0',
+      tempColor: '#0F172A',
+      conditionColor: '#0284C7',
+      locationTextColor: '#334155',
+      locationIconColor: '#0078D4',
+      datePrimaryColor: '#0F172A',
+      dateSecondaryColor: '#475569',
+      dividerColor: 'rgba(148, 163, 184, 0.55)',
+      badgeShapeClass: 'rounded-[10px]',
+      badgeBg: 'linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(224, 242, 254, 0.86) 100%)',
+      badgeBorder: '1px solid rgba(255, 255, 255, 0.96)',
+      badgeShadow: '0 4px 12px rgba(0, 103, 192, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1)',
+      iconStrokeWidth: 2.05,
+      iconGlyphShadow: 'drop-shadow(0 2px 4px rgba(15, 23, 42, 0.14))',
+      toneColors: {
+        sun: '#EA580C',
+        cloud: '#0284C7',
+        rain: '#2563EB',
+        storm: '#7C3AED',
+        night: '#4F46E5',
+      },
+    },
+    dark: {
+      fontFamily: "'Play', 'Segoe UI', system-ui, -apple-system, sans-serif",
+      timeFontWeight: 700,
+      letterSpacing: '-0.01em',
+      timeColor: '#60CDFF',
+      tempColor: '#F8FAFC',
+      conditionColor: '#7DD3FC',
+      locationTextColor: '#CBD5E1',
+      locationIconColor: '#60CDFF',
+      datePrimaryColor: '#F8FAFC',
+      dateSecondaryColor: '#94A3B8',
+      dividerColor: 'rgba(148, 163, 184, 0.36)',
+      badgeShapeClass: 'rounded-[10px]',
+      badgeBg: 'linear-gradient(135deg, rgba(56, 189, 248, 0.24) 0%, rgba(99, 102, 241, 0.24) 100%)',
+      badgeBorder: '1px solid rgba(255, 255, 255, 0.28)',
+      badgeShadow: '0 4px 14px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.24)',
+      iconStrokeWidth: 2.05,
+      iconGlyphShadow: 'drop-shadow(0 2px 5px rgba(2, 6, 23, 0.55))',
+      toneColors: {
+        sun: '#FBBF24',
+        cloud: '#93C5FD',
+        rain: '#60CDFF',
+        storm: '#C4B5FD',
+        night: '#A5B4FC',
+      },
+    },
+  },
+  bento: {
+    light: {
+      fontFamily: "'Play', 'Poppins', system-ui, sans-serif",
+      timeFontWeight: 700,
+      letterSpacing: '-0.01em',
+      timeColor: '#6D28D9',
+      tempColor: '#111827',
+      conditionColor: '#059669',
+      locationTextColor: '#374151',
+      locationIconColor: '#7C3AED',
+      datePrimaryColor: '#111827',
+      dateSecondaryColor: '#4B5563',
+      dividerColor: '#E5E7EB',
+      badgeShapeClass: 'rounded-[11px]',
+      badgeBg: 'linear-gradient(135deg, #7C3AED 0%, #3730A3 100%)',
+      badgeBorder: '1px solid rgba(255, 255, 255, 0.85)',
+      badgeShadow: '0 4px 12px rgba(124, 58, 237, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.40)',
+      iconStrokeWidth: 2.15,
+      iconGlyphShadow: 'drop-shadow(0 2px 4px rgba(17, 24, 39, 0.16))',
+      toneColors: {
+        sun: '#FACC15',
+        cloud: '#FFFFFF',
+        rain: '#93C5FD',
+        storm: '#F97316',
+        night: '#DDD6FE',
+      },
+    },
+    dark: {
+      fontFamily: "'Play', 'Poppins', system-ui, sans-serif",
+      timeFontWeight: 700,
+      letterSpacing: '-0.01em',
+      timeColor: '#C4B5FD',
+      tempColor: '#F9FAFB',
+      conditionColor: '#34D399',
+      locationTextColor: '#D1D5DB',
+      locationIconColor: '#A78BFA',
+      datePrimaryColor: '#F9FAFB',
+      dateSecondaryColor: '#9CA3AF',
+      dividerColor: '#374151',
+      badgeShapeClass: 'rounded-[11px]',
+      badgeBg: 'linear-gradient(135deg, #7C3AED 0%, #3730A3 100%)',
+      badgeBorder: '1px solid rgba(167, 139, 250, 0.45)',
+      badgeShadow: '0 4px 14px rgba(124, 58, 237, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22)',
+      iconStrokeWidth: 2.15,
+      iconGlyphShadow: 'drop-shadow(0 2px 5px rgba(3, 7, 18, 0.55))',
+      toneColors: {
+        sun: '#FACC15',
+        cloud: '#F9FAFB',
+        rain: '#60A5FA',
+        storm: '#F472B6',
+        night: '#DDD6FE',
+      },
+    },
+  },
+  'soft-plastic': {
+    light: {
+      fontFamily: "'Play', 'Segoe UI', system-ui, sans-serif",
+      timeFontWeight: 700,
+      letterSpacing: '-0.01em',
+      timeColor: '#4F7DF3',
+      tempColor: '#2B3445',
+      conditionColor: '#14B8A6',
+      locationTextColor: '#4A5568',
+      locationIconColor: '#E864C6',
+      datePrimaryColor: '#2B3445',
+      dateSecondaryColor: '#64748B',
+      dividerColor: 'rgba(174, 187, 206, 0.55)',
+      badgeShapeClass: 'rounded-[12px]',
+      badgeBg: 'linear-gradient(145deg, #F6F8FC 0%, #E7ECF5 100%)',
+      badgeBorder: '1px solid rgba(255, 255, 255, 0.92)',
+      badgeShadow: '-3px -3px 7px rgba(255, 255, 255, 0.92), 3px 3px 8px rgba(174, 187, 206, 0.55)',
+      iconStrokeWidth: 2.15,
+      iconGlyphShadow: 'drop-shadow(0 2px 4px rgba(79, 125, 243, 0.18))',
+      toneColors: {
+        sun: '#F59E0B',
+        cloud: '#4F7DF3',
+        rain: '#06B6D4',
+        storm: '#E864C6',
+        night: '#6366F1',
+      },
+    },
+    dark: {
+      fontFamily: "'Play', 'Segoe UI', system-ui, sans-serif",
+      timeFontWeight: 700,
+      letterSpacing: '-0.01em',
+      timeColor: '#60A5FA',
+      tempColor: '#F1F5F9',
+      conditionColor: '#2DD4BF',
+      locationTextColor: '#CBD5E1',
+      locationIconColor: '#F472B6',
+      datePrimaryColor: '#F1F5F9',
+      dateSecondaryColor: '#94A3B8',
+      dividerColor: 'rgba(148, 163, 184, 0.25)',
+      badgeShapeClass: 'rounded-[12px]',
+      badgeBg: 'linear-gradient(145deg, #2A3140 0%, #1F2532 100%)',
+      badgeBorder: '1px solid rgba(255, 255, 255, 0.08)',
+      badgeShadow: '-3px -3px 7px rgba(48, 57, 74, 0.65), 4px 4px 9px rgba(10, 13, 20, 0.78)',
+      iconStrokeWidth: 2.15,
+      iconGlyphShadow: 'drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55))',
+      toneColors: {
+        sun: '#FBBF24',
+        cloud: '#60A5FA',
+        rain: '#22D3EE',
+        storm: '#F472B6',
+        night: '#818CF8',
+      },
+    },
+  },
+};
+
+function resolveMaterialWeatherVisual(
+  materialId?: MaterialId | null,
+  appearance: MaterialAppearance = 'light'
+): MaterialWeatherVisualPreset | null {
+  switch (materialId) {
+    case 'dong-son-bronze':
+      return MATERIAL_WEATHER_PRESETS['dong-son-bronze'][appearance];
+    case 'cowhide-leather':
+      return MATERIAL_WEATHER_PRESETS['cowhide-leather'][appearance];
+    case 'mica-fluent':
+      return MATERIAL_WEATHER_PRESETS['mica-fluent'][appearance];
+    case 'bento':
+      return MATERIAL_WEATHER_PRESETS['bento'][appearance];
+    case 'soft-plastic':
+      return MATERIAL_WEATHER_PRESETS['soft-plastic'][appearance];
+    default:
+      return null;
+  }
+}
 
 export interface WeatherWidgetProps {
   currentPreset?: WeatherPreset;
@@ -258,11 +583,34 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
 }) => {
   const { showToast } = useToast();
   const { language } = useLanguage();
-  const { cardStyle } = useTheme();
   const isEn = language === 'en';
+  const { cardStyle, isDark } = useTheme();
+  const { materialId, materialAppearance } = useMaterial();
   const activeStyleId = cardStyle || currentTheme || 'liquid-glass';
+  const activeAppearance: MaterialAppearance =
+    materialAppearance || (isDark ? 'dark' : 'light');
   const resolvedWeatherTheme = useMemo(() => resolveTheme(activeStyleId), [activeStyleId]);
   const weatherPresetCfg = resolvedWeatherTheme.componentPresets.weatherCard;
+  const materialWeather = useMemo(
+    () => resolveMaterialWeatherVisual(materialId, activeAppearance),
+    [materialId, activeAppearance]
+  );
+
+  const resolvedFontFamily = "'Play', sans-serif";
+  const resolvedLetterSpacing = materialWeather?.letterSpacing;
+  const resolvedTimeColor = materialWeather?.timeColor ?? weatherPresetCfg.timeColor;
+  const resolvedTempColor = materialWeather?.tempColor ?? weatherPresetCfg.tempColor;
+  const resolvedConditionColor =
+    materialWeather?.conditionColor ?? weatherPresetCfg.conditionColor;
+  const resolvedLocationTextColor =
+    materialWeather?.locationTextColor ?? weatherPresetCfg.locationTextColor;
+  const resolvedLocationIconColor =
+    materialWeather?.locationIconColor ?? weatherPresetCfg.locationIconColor;
+  const resolvedDatePrimaryColor =
+    materialWeather?.datePrimaryColor ?? weatherPresetCfg.datePrimaryColor;
+  const resolvedDateSecondaryColor =
+    materialWeather?.dateSecondaryColor ?? weatherPresetCfg.dateSecondaryColor;
+  const resolvedDividerColor = materialWeather?.dividerColor ?? weatherPresetCfg.dividerColor;
 
   const [now, setNow] = useState<Date>(() => new Date());
   const [snapshot, setSnapshot] = useState<DetailedWeatherSnapshot | null>(null);
@@ -485,13 +833,19 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
     isEn && rawLocation === 'Hồ Chí Minh' ? 'Ho Chi Minh City' : rawLocation;
 
   const { iconPalette } = weatherPresetCfg;
-  const getToneColor = (tone: WmoConditionMeta['tone']): string => {
-    if (tone === 'sun') return iconPalette.sunCoreStops[2] || '#F59E0B';
-    if (tone === 'rain') return iconPalette.rainDrops[1] || '#38BDF8';
-    if (tone === 'storm') return iconPalette.boltStops[1] || '#FACC15';
-    if (tone === 'night') return '#818CF8';
-    return iconPalette.cloudCoolStops[1] || '#60A5FA';
-  };
+  const getToneColor = useCallback(
+    (tone: WmoConditionMeta['tone']): string => {
+      if (materialWeather) {
+        return materialWeather.toneColors[tone];
+      }
+      if (tone === 'sun') return iconPalette.sunCoreStops[2] || '#F59E0B';
+      if (tone === 'rain') return iconPalette.rainDrops[1] || '#38BDF8';
+      if (tone === 'storm') return iconPalette.boltStops[1] || '#FACC15';
+      if (tone === 'night') return '#818CF8';
+      return iconPalette.cloudCoolStops[1] || '#60A5FA';
+    },
+    [materialWeather, iconPalette]
+  );
 
   const todayForecast = snapshot?.daily?.[0] || null;
 
@@ -661,7 +1015,7 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
         value: snapshot ? `${snapshot.updatedAt} (Open-Meteo)` : isEn ? 'Syncing...' : 'Đang đồng bộ...',
       },
     ];
-  }, [activeCode, displayTemp, fullConditionLabel, isEn, snapshot, todayForecast, wmoMeta.lucideIcon, wmoMeta.tone, iconPalette]);
+  }, [activeCode, displayTemp, fullConditionLabel, getToneColor, isEn, snapshot, todayForecast, wmoMeta.lucideIcon, wmoMeta.tone]);
 
   const handleOpenDetails = () => {
     onCycle?.();
@@ -703,6 +1057,12 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
                 : `${fullConditionLabel} (${displayTemp}°C) • ${displayLocation} • Nhấn xem chi tiết thời tiết`
             }
             data-theme-synced="true"
+            data-weather-material={materialId}
+            data-weather-appearance={activeAppearance}
+            style={{
+              fontFamily: resolvedFontFamily,
+              letterSpacing: resolvedLetterSpacing,
+            }}
             className="relative h-[38px] sm:h-[50px] px-2 sm:px-3.5 lg:px-4 py-1 sm:py-1.5 rounded-[var(--radius-widget,var(--radius-subcard,var(--radius-card,14px)))] flex items-center justify-between gap-2 sm:gap-2.5 lg:gap-3 cursor-pointer overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
           >
             {/* 1. BÊN TRÁI: ĐỒNG HỒ HH:MM (24H) — Ẩn khi collapseStage >= 2 */}
@@ -714,8 +1074,13 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
                 >
                   <span
                     suppressHydrationWarning
-                    style={{ color: weatherPresetCfg.timeColor }}
-                    className="typo-h3 font-mono font-bold leading-none tracking-tight tabular-nums"
+                    style={{
+                      color: resolvedTimeColor,
+                      fontFamily: resolvedFontFamily,
+                      fontWeight: materialWeather?.timeFontWeight ?? 700,
+                      letterSpacing: resolvedLetterSpacing,
+                    }}
+                    className="typo-h3 font-bold leading-none tracking-tight tabular-nums"
                   >
                     {dateInfo.timeStr}
                   </span>
@@ -725,27 +1090,47 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
                 <div
                   id="weather-divider-1"
                   className="relative z-10 w-[1px] sm:w-[1.5px] h-5 sm:h-8 rounded-full shrink-0 opacity-70"
-                  style={{ backgroundColor: weatherPresetCfg.dividerColor }}
+                  style={{ backgroundColor: resolvedDividerColor }}
                   aria-hidden="true"
                 />
               </>
             )}
 
-            {/* 2. Ở GIỮA: ICON THỜI TIẾT LUCIDE + NHIỆT ĐỘ + TRẠNG THÁI + KHU VỰC — Ẩn khi collapseStage >= 3 */}
+            {/* 2. Ở GIỮA: ICON THỜI TIẾT ĐỒNG BỘ CHẤT LIỆU + NHIỆT ĐỘ + TRẠNG THÁI + KHU VỰC */}
             <div
               id="weather-info-block"
               className="relative z-20 flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0 min-w-0"
             >
               <div
-                className="relative shrink-0 w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center"
+                id="weather-icon-badge"
+                className={`relative shrink-0 w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center transition-all duration-200 ${
+                  materialWeather?.badgeShapeClass ?? ''
+                }`}
                 data-weather-theme={activeStyleId}
+                data-weather-material={materialId}
+                style={
+                  materialWeather
+                    ? {
+                        background: materialWeather.badgeBg,
+                        border: materialWeather.badgeBorder,
+                        outline: materialWeather.badgeOutline,
+                        outlineOffset: materialWeather.badgeOutline ? '-2.5px' : undefined,
+                        boxShadow: materialWeather.badgeShadow,
+                      }
+                    : undefined
+                }
               >
                 <WebIcon
                   name={wmoMeta.lucideIcon}
-                  className="w-5 h-5 sm:w-6 sm:h-6 shrink-0"
+                  strokeWidth={materialWeather?.iconStrokeWidth ?? 2.2}
+                  className={
+                    materialWeather
+                      ? 'w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] shrink-0'
+                      : 'w-5 h-5 sm:w-6 sm:h-6 shrink-0'
+                  }
                   style={{
                     color: getToneColor(wmoMeta.tone),
-                    filter: iconPalette.glyphShadow,
+                    filter: materialWeather?.iconGlyphShadow ?? iconPalette.glyphShadow,
                   }}
                 />
               </div>
@@ -753,31 +1138,41 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
                 <div className="flex items-center gap-1 whitespace-nowrap">
                   <span
                     suppressHydrationWarning
-                    style={{ color: weatherPresetCfg.tempColor }}
-                    className="typo-h5 font-bold leading-none tracking-tight font-play tabular-nums"
+                    style={{
+                      color: resolvedTempColor,
+                      fontFamily: resolvedFontFamily,
+                      letterSpacing: resolvedLetterSpacing,
+                    }}
+                    className="typo-h5 font-bold leading-none tracking-tight tabular-nums"
                   >
                     {displayTemp}°C
                   </span>
                   <span
                     suppressHydrationWarning
-                    style={{ color: weatherPresetCfg.conditionColor }}
-                    className="inline typo-caption font-bold font-play leading-none whitespace-nowrap ml-0.5"
+                    style={{
+                      color: resolvedConditionColor,
+                      fontFamily: resolvedFontFamily,
+                      letterSpacing: resolvedLetterSpacing,
+                    }}
+                    className="inline typo-caption font-bold leading-none whitespace-nowrap ml-0.5"
                   >
                     {compactCondition}
                   </span>
                 </div>
                 <div
                   className="flex items-center gap-1 mt-0.5 min-w-0"
-                  style={{ color: weatherPresetCfg.locationTextColor }}
+                  style={{ color: resolvedLocationTextColor }}
                 >
                   <WebIcon
                     name="map-pin"
+                    strokeWidth={materialWeather?.iconStrokeWidth ?? 2.2}
                     className="w-3 h-3 shrink-0"
-                    style={{ color: weatherPresetCfg.locationIconColor }}
+                    style={{ color: resolvedLocationIconColor }}
                   />
                   <span
                     suppressHydrationWarning
-                    className="typo-label font-medium font-play leading-none truncate max-w-[92px] sm:max-w-[110px] lg:max-w-[140px]"
+                    style={{ fontFamily: resolvedFontFamily, letterSpacing: resolvedLetterSpacing }}
+                    className="typo-label font-medium leading-none truncate max-w-[92px] sm:max-w-[110px] lg:max-w-[140px]"
                   >
                     {displayLocation}
                   </span>
@@ -792,7 +1187,7 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
                 <div
                   id="weather-divider-2"
                   className="block relative z-10 w-[1.5px] h-6 sm:h-8 rounded-full shrink-0 opacity-70"
-                  style={{ backgroundColor: weatherPresetCfg.dividerColor }}
+                  style={{ backgroundColor: resolvedDividerColor }}
                   aria-hidden="true"
                 />
 
@@ -802,16 +1197,24 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
                 >
                   <span
                     suppressHydrationWarning
-                    style={{ color: weatherPresetCfg.datePrimaryColor }}
-                    className="typo-body-sm font-bold font-play whitespace-nowrap leading-none tracking-tight"
+                    style={{
+                      color: resolvedDatePrimaryColor,
+                      fontFamily: resolvedFontFamily,
+                      letterSpacing: resolvedLetterSpacing,
+                    }}
+                    className="typo-body-sm font-bold whitespace-nowrap leading-none tracking-tight"
                   >
                     <span className="hidden sm:inline">{dateInfo.dayName}</span>
                     <span className="inline sm:hidden">{dateInfo.shortDayName}</span>
                   </span>
                   <span
                     suppressHydrationWarning
-                    style={{ color: weatherPresetCfg.dateSecondaryColor }}
-                    className="typo-caption font-semibold whitespace-nowrap font-play leading-none tabular-nums"
+                    style={{
+                      color: resolvedDateSecondaryColor,
+                      fontFamily: resolvedFontFamily,
+                      letterSpacing: resolvedLetterSpacing,
+                    }}
+                    className="typo-caption font-semibold whitespace-nowrap leading-none tabular-nums"
                   >
                     <span className="xl:hidden">{dateInfo.compactDate}</span>
                     <span className="hidden xl:inline">{dateInfo.fullMonthDate}</span>
@@ -830,15 +1233,44 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
           onClose={() => setIsDetailsOpen(false)}
           title={isEn ? 'Detailed Weather Information' : 'Thông Tin Thời Tiết Chi Tiết'}
           icon={
-            <WebIcon
-              name={wmoMeta.lucideIcon}
-              className="w-5 h-5 shrink-0"
-              style={{ color: getToneColor(wmoMeta.tone) }}
-            />
+            <span
+              className={`w-7 h-7 flex items-center justify-center shrink-0 ${
+                materialWeather?.badgeShapeClass ?? ''
+              }`}
+              style={
+                materialWeather
+                  ? {
+                      background: materialWeather.badgeBg,
+                      border: materialWeather.badgeBorder,
+                      outline: materialWeather.badgeOutline,
+                      outlineOffset: materialWeather.badgeOutline ? '-2px' : undefined,
+                      boxShadow: materialWeather.badgeShadow,
+                    }
+                  : undefined
+              }
+            >
+              <WebIcon
+                name={wmoMeta.lucideIcon}
+                strokeWidth={materialWeather?.iconStrokeWidth ?? 2.2}
+                className={materialWeather ? 'w-4 h-4 shrink-0' : 'w-5 h-5 shrink-0'}
+                style={{
+                  color: getToneColor(wmoMeta.tone),
+                  filter: materialWeather?.iconGlyphShadow,
+                }}
+              />
+            </span>
           }
           maxWidth="2xl"
         >
-          <div className="font-play flex flex-col gap-5 p-4 sm:p-6">
+          <div
+            className="flex flex-col gap-5 p-4 sm:p-6"
+            data-weather-material={materialId}
+            data-weather-appearance={activeAppearance}
+            style={{
+              fontFamily: resolvedFontFamily,
+              letterSpacing: resolvedLetterSpacing,
+            }}
+          >
             {/* Tóm tắt nhanh khu vực & nút đồng bộ */}
             <div
               className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b"
@@ -846,46 +1278,76 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div
-                  className="w-12 h-12 rounded-[12px] flex items-center justify-center shrink-0 border"
-                  style={{
-                    background: 'var(--bg-subcard, var(--surface-tertiary-bg, transparent))',
-                    borderColor: 'var(--border-subcard, var(--border-color))',
-                  }}
+                  className={`w-12 h-12 flex items-center justify-center shrink-0 ${
+                    materialWeather?.badgeShapeClass ?? 'rounded-[12px] border'
+                  }`}
+                  style={
+                    materialWeather
+                      ? {
+                          background: materialWeather.badgeBg,
+                          border: materialWeather.badgeBorder,
+                          outline: materialWeather.badgeOutline,
+                          outlineOffset: materialWeather.badgeOutline ? '-3px' : undefined,
+                          boxShadow: materialWeather.badgeShadow,
+                        }
+                      : {
+                          background: 'var(--bg-subcard, var(--surface-tertiary-bg, transparent))',
+                          borderColor: 'var(--border-subcard, var(--border-color))',
+                        }
+                  }
                 >
                   <WebIcon
                     name={wmoMeta.lucideIcon}
+                    strokeWidth={materialWeather?.iconStrokeWidth ?? 2.2}
                     className="w-7 h-7 shrink-0"
-                    style={{ color: getToneColor(wmoMeta.tone) }}
+                    style={{
+                      color: getToneColor(wmoMeta.tone),
+                      filter: materialWeather?.iconGlyphShadow,
+                    }}
                   />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-baseline gap-2 flex-wrap">
                     <span
                       className="typo-h1 font-bold tabular-nums leading-none"
-                      style={{ color: 'var(--text-heading, var(--text-primary))' }}
+                      style={{ color: resolvedTempColor }}
                     >
                       {displayTemp}°C
                     </span>
                     <span
                       className="typo-body font-bold"
-                      style={{ color: 'var(--text-primary)' }}
+                      style={{ color: resolvedConditionColor }}
                     >
                       {fullConditionLabel}
                     </span>
                   </div>
                   <div
                     className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 typo-caption"
-                    style={{ color: 'var(--text-secondary)' }}
+                    style={{ color: resolvedDateSecondaryColor }}
                     suppressHydrationWarning
                   >
-                    <span className="inline-flex items-center gap-1 font-semibold" style={{ color: 'var(--text-primary)' }}>
-                      <WebIcon name="map-pin" className="w-3 h-3 shrink-0" />
+                    <span className="inline-flex items-center gap-1 font-semibold" style={{ color: resolvedLocationTextColor }}>
+                      <WebIcon
+                        name="map-pin"
+                        strokeWidth={materialWeather?.iconStrokeWidth ?? 2.2}
+                        className="w-3 h-3 shrink-0"
+                        style={{ color: resolvedLocationIconColor }}
+                      />
                       <span>{displayLocation}</span>
                     </span>
                     <span aria-hidden="true">·</span>
                     <span>{dateInfo.fullDateHeader}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="font-mono font-bold tabular-nums">{dateInfo.timeStr24Full}</span>
+                    <span
+                      className="font-bold tabular-nums"
+                      style={{
+                        color: resolvedTimeColor,
+                        fontFamily: resolvedFontFamily,
+                        fontWeight: materialWeather?.timeFontWeight ?? 700,
+                      }}
+                    >
+                      {dateInfo.timeStr24Full}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -985,8 +1447,8 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
                         style={{ borderColor: 'var(--border-subcard, var(--border-color))' }}
                       >
                         <span
-                          className="font-mono font-bold tabular-nums w-20 shrink-0"
-                          style={{ color: 'var(--text-primary)' }}
+                          className="font-bold tabular-nums w-20 shrink-0"
+                          style={{ color: resolvedTimeColor, fontFamily: resolvedFontFamily }}
                         >
                           {slot.timeLabel}
                         </span>
@@ -994,25 +1456,48 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
                           className="flex items-center gap-2 flex-1 min-w-0"
                           style={{ color: 'var(--text-secondary)' }}
                         >
-                          <WebIcon
-                            name={slotMeta.lucideIcon}
-                            className="w-4 h-4 shrink-0"
-                            style={{ color: getToneColor(slotMeta.tone) }}
-                          />
+                          <span
+                            className={`w-6 h-6 flex items-center justify-center shrink-0 ${
+                              materialWeather?.badgeShapeClass ?? ''
+                            }`}
+                            style={
+                              materialWeather
+                                ? {
+                                    background: materialWeather.badgeBg,
+                                    border: materialWeather.badgeBorder,
+                                    boxShadow: materialWeather.badgeShadow,
+                                  }
+                                : undefined
+                            }
+                          >
+                            <WebIcon
+                              name={slotMeta.lucideIcon}
+                              strokeWidth={materialWeather?.iconStrokeWidth ?? 2.2}
+                              className={materialWeather ? 'w-3.5 h-3.5 shrink-0' : 'w-4 h-4 shrink-0'}
+                              style={{
+                                color: getToneColor(slotMeta.tone),
+                                filter: materialWeather?.iconGlyphShadow,
+                              }}
+                            />
+                          </span>
                           <span className="truncate">
                             {isEn ? slotMeta.labelEn : slotMeta.labelVi}
                           </span>
                         </span>
                         <span
                           className="inline-flex items-center gap-1 typo-caption font-semibold tabular-nums w-14 justify-end shrink-0"
-                          style={{ color: '#0EA5E9' }}
+                          style={{ color: activeAppearance === 'light' ? '#0284C7' : '#38BDF8' }}
                         >
-                          <WebIcon name="droplet" className="w-3 h-3 shrink-0" />
+                          <WebIcon
+                            name="droplet"
+                            strokeWidth={materialWeather?.iconStrokeWidth ?? 2.2}
+                            className="w-3 h-3 shrink-0"
+                          />
                           <span>{slot.precipProb !== null ? `${slot.precipProb}%` : '—'}</span>
                         </span>
                         <span
                           className="font-bold tabular-nums w-12 text-right shrink-0"
-                          style={{ color: 'var(--text-heading, var(--text-primary))' }}
+                          style={{ color: resolvedTempColor }}
                         >
                           {slot.temp}°C
                         </span>
@@ -1049,7 +1534,7 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
                       >
                         <span
                           className="font-bold w-28 shrink-0 truncate"
-                          style={{ color: 'var(--text-primary)' }}
+                          style={{ color: resolvedDatePrimaryColor }}
                         >
                           {formatForecastDayLabel(day.dateIso, idx, isEn)}
                         </span>
@@ -1057,27 +1542,50 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
                           className="flex items-center gap-2 flex-1 min-w-0"
                           style={{ color: 'var(--text-secondary)' }}
                         >
-                          <WebIcon
-                            name={dayMeta.lucideIcon}
-                            className="w-4 h-4 shrink-0"
-                            style={{ color: getToneColor(dayMeta.tone) }}
-                          />
+                          <span
+                            className={`w-6 h-6 flex items-center justify-center shrink-0 ${
+                              materialWeather?.badgeShapeClass ?? ''
+                            }`}
+                            style={
+                              materialWeather
+                                ? {
+                                    background: materialWeather.badgeBg,
+                                    border: materialWeather.badgeBorder,
+                                    boxShadow: materialWeather.badgeShadow,
+                                  }
+                                : undefined
+                            }
+                          >
+                            <WebIcon
+                              name={dayMeta.lucideIcon}
+                              strokeWidth={materialWeather?.iconStrokeWidth ?? 2.2}
+                              className={materialWeather ? 'w-3.5 h-3.5 shrink-0' : 'w-4 h-4 shrink-0'}
+                              style={{
+                                color: getToneColor(dayMeta.tone),
+                                filter: materialWeather?.iconGlyphShadow,
+                              }}
+                            />
+                          </span>
                           <span className="truncate">
                             {isEn ? dayMeta.labelEn : dayMeta.labelVi}
                           </span>
                         </span>
                         <span
                           className="hidden sm:inline-flex items-center gap-1 typo-caption font-semibold tabular-nums w-14 justify-end shrink-0"
-                          style={{ color: '#0EA5E9' }}
+                          style={{ color: activeAppearance === 'light' ? '#0284C7' : '#38BDF8' }}
                         >
-                          <WebIcon name="droplet" className="w-3 h-3 shrink-0" />
+                          <WebIcon
+                            name="droplet"
+                            strokeWidth={materialWeather?.iconStrokeWidth ?? 2.2}
+                            className="w-3 h-3 shrink-0"
+                          />
                           <span>{day.precipProbMax !== null ? `${Math.round(day.precipProbMax)}%` : '—'}</span>
                         </span>
                         <span
                           className="font-bold tabular-nums w-24 text-right shrink-0"
-                          style={{ color: 'var(--text-heading, var(--text-primary))' }}
+                          style={{ color: resolvedTempColor }}
                         >
-                          <span style={{ color: 'var(--text-secondary)' }}>{day.tempMin}°</span>
+                          <span style={{ color: resolvedDateSecondaryColor }}>{day.tempMin}°</span>
                           <span className="mx-1 opacity-50">/</span>
                           <span>{day.tempMax}°C</span>
                         </span>

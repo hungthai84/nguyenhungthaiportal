@@ -1,6 +1,6 @@
 import type { CardEffectMode, CardStyleMode, WaveMotionMode } from './theme.types.ts';
 
-export const DEFAULT_CARD_STYLE: CardStyleMode = 'cowhide-leather';
+export const DEFAULT_CARD_STYLE: CardStyleMode = 'light-dong-son-bronze';
 export const DEFAULT_CORNER_RADIUS = 14;
 export const DEFAULT_WAVE_MOTION: WaveMotionMode = 'normal';
 export const DEFAULT_CARD_EFFECT: CardEffectMode = 'default';
@@ -92,6 +92,7 @@ export const LETTER_14_PALETTE_THEME_STYLES: CardStyleMode[] = [
   'soft-elevated-ui',
   'dark-soft-elevated-ui',
   'mica-fluent',
+  'dark-mica-fluent',
 ];
 
 export interface FlatColorToken {

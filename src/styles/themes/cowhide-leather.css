@@ -399,6 +399,20 @@ html[data-card-style="cowhide-leather"] .nht-timeline-container {
   outline-offset: -6px;
 }
 
+/* Project Card: keep cowhide stitch behind banner image (.project-card-banner sits at z-10) */
+html[data-card-style="cowhide-leather"] .project-card {
+  outline: none !important;
+}
+html[data-card-style="cowhide-leather"] .project-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1.5px dashed rgba(245, 222, 179, 0.62);
+  border-radius: calc(var(--radius-card, 14px) - 4px);
+  pointer-events: none;
+  z-index: 0;
+}
+
 html[data-card-style="cowhide-leather"] #horoscope-card-management-style,
 html[data-card-style="cowhide-leather"] #horoscope-card-management-style:hover,
 html[data-card-style="cowhide-leather"] #horoscope-card-career-portrait,
@@ -450,18 +464,6 @@ html[data-card-style="cowhide-leather"] #footer-ai-btn {
   color: #FFFFFF !important;
 }
 
-html[data-card-style="cowhide-leather"] #app-header nav button.nav-pill:hover,
-html[data-card-style="cowhide-leather"] #header-btn-hungthai-avatar:hover,
-html[data-card-style="cowhide-leather"] #footer-lang-btn:hover,
-html[data-card-style="cowhide-leather"] #footer-appearance-btn:hover,
-html[data-card-style="cowhide-leather"] #footer-theme-mode-btn:hover,
-html[data-card-style="cowhide-leather"] #footer-wallpaper-btn:hover,
-html[data-card-style="cowhide-leather"] #footer-pdf-btn:hover,
-html[data-card-style="cowhide-leather"] #footer-ai-btn:hover {
-  border-color: rgba(245, 222, 179, 0.72) !important;
-  outline-color: rgba(253, 230, 138, 0.85) !important;
-}
-
 html[data-card-style="cowhide-leather"] :is(
   #app-header nav button.nav-pill,
   #header-btn-hungthai-avatar,
@@ -471,7 +473,7 @@ html[data-card-style="cowhide-leather"] :is(
   #footer-wallpaper-btn,
   #footer-pdf-btn,
   #footer-ai-btn
-):is([aria-current="page"], [data-active="true"]) {
+):is(:hover, [aria-current="page"], [data-active="true"]) {
   background: linear-gradient(145deg, #BD7B3A 0%, #8C511B 52%, #A66528 100%) !important;
   border-color: rgba(253, 230, 138, 0.85) !important;
   outline-color: rgba(254, 243, 199, 0.92) !important;
@@ -489,7 +491,7 @@ html[data-card-style="cowhide-leather"] :is(
   #footer-wallpaper-btn,
   #footer-pdf-btn,
   #footer-ai-btn
-):not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-badge {
+):not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-badge {
   background: #FDE68A !important;
   background-color: #FDE68A !important;
   border: 1px dashed rgba(82, 46, 16, 0.62) !important;
@@ -506,7 +508,7 @@ html[data-card-style="cowhide-leather"] :is(
   #footer-wallpaper-btn,
   #footer-pdf-btn,
   #footer-ai-btn
-):is([aria-current="page"], [data-active="true"]) .nav-pill-icon-badge {
+):is(:hover, [aria-current="page"], [data-active="true"]) .nav-pill-icon-badge {
   background: linear-gradient(145deg, #7A4A20 0%, #4E2B10 100%) !important;
   border: 1px dashed rgba(253, 230, 138, 0.85) !important;
   --tw-ring-color: rgba(82, 46, 16, 0.92) !important;
@@ -515,13 +517,13 @@ html[data-card-style="cowhide-leather"] :is(
     0 2px 5px rgba(0, 0, 0, 0.4) !important;
 }
 
-html[data-card-style="cowhide-leather"] .nav-pill:not(#header-btn-hungthai-avatar):not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-badge svg,
-html[data-card-style="cowhide-leather"] .nav-pill:not(#header-btn-hungthai-avatar):not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-svg {
+html[data-card-style="cowhide-leather"] .nav-pill:not(#header-btn-hungthai-avatar):not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-badge svg,
+html[data-card-style="cowhide-leather"] .nav-pill:not(#header-btn-hungthai-avatar):not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-icon-svg {
   color: #3A1F0A !important;
 }
 
-html[data-card-style="cowhide-leather"] .nav-pill:is([aria-current="page"], [data-active="true"]) .nav-pill-icon-badge svg,
-html[data-card-style="cowhide-leather"] .nav-pill:is([aria-current="page"], [data-active="true"]) .nav-pill-icon-svg {
+html[data-card-style="cowhide-leather"] .nav-pill:is(:hover, [aria-current="page"], [data-active="true"]) .nav-pill-icon-badge svg,
+html[data-card-style="cowhide-leather"] .nav-pill:is(:hover, [aria-current="page"], [data-active="true"]) .nav-pill-icon-svg {
   color: #FFFFFF !important;
 }
 
@@ -529,7 +531,7 @@ html[data-card-style="cowhide-leather"] .nav-pill .nav-pill-title {
   color: #FDE68A !important;
 }
 
-html[data-card-style="cowhide-leather"] .nav-pill:is([aria-current="page"], [data-active="true"]) .nav-pill-title {
+html[data-card-style="cowhide-leather"] .nav-pill:is(:hover, [aria-current="page"], [data-active="true"]) .nav-pill-title {
   color: #FFFFFF !important;
 }
 
@@ -665,6 +667,8 @@ html[data-card-style="cowhide-leather"] #experience-responsibility-card,
 html[data-card-style="cowhide-leather"] #experience-achievement-card,
 html[data-card-style="cowhide-leather"] #experience-results-card,
 html[data-card-style="cowhide-leather"] #experience-commitments-card,
+html[data-card-style="cowhide-leather"] #experience-ecosystem-card,
+html[data-card-style="cowhide-leather"] #experience-pillars-card,
 html[data-card-style="cowhide-leather"] #experience-products-card,
 html[data-card-style="cowhide-leather"] #experience-memories-card {
   background: linear-gradient(145deg, rgba(122, 74, 32, 0.92) 0%, rgba(82, 46, 16, 0.96) 100%) !important;
@@ -1589,6 +1593,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is
 /* 6. ĐỒNG BỘ NÚT HEADER & FOOTER ĐẢM BẢO 100% TÔNG MÀU DA BÒ CỔ ĐIỂN */
 html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
   #header-pin-bars-btn,
+  #header-material-toggle-btn,
   #mobile-menu-trigger-btn,
   #mobile-floating-page-nav > div,
   #weather-widget-card,
@@ -1620,7 +1625,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is
   -webkit-backdrop-filter: none !important;
 }
 
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#app-header, #app-footer, #header-pin-btn-wrapper) .nav-pill .nav-pill-title {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#app-header, #app-footer, #header-pin-btn-wrapper, #header-left-material-area) .nav-pill .nav-pill-title {
   color: #FDE68A !important;
 }
 
@@ -1635,7 +1640,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35) !important;
 }
 
-html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#app-header, #app-footer, #header-pin-btn-wrapper) .nav-pill:not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(#app-header, #app-footer, #header-pin-btn-wrapper, #header-left-material-area) .nav-pill:not([aria-current="page"]):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
   color: #3A1F0A !important;
   stroke: #3A1F0A !important;
   fill: none !important;

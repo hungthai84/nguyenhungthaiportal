@@ -10,7 +10,12 @@
  * border radii, or page content.
  */
 
-export type BuiltInMaterialId = 'cowhide-leather';
+export type BuiltInMaterialId =
+  | 'dong-son-bronze'
+  | 'cowhide-leather'
+  | 'mica-fluent'
+  | 'bento'
+  | 'soft-plastic';
 
 /**
  * Extensible Material identifier.
@@ -49,6 +54,8 @@ export type MaterialSurfaceRole =
 export type MaterialCategory = 'optical' | 'ceramic-stone' | 'organic' | 'metallic' | 'textile' | 'matte';
 
 export type MaterialMediaAssetKey =
+  | 'dong-son-bronze-light'
+  | 'dong-son-bronze-dark'
   | 'liquid-glass-light'
   | 'liquid-glass-dark'
   | 'mica-fluent'

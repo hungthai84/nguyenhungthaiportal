@@ -8,6 +8,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/hooks/useTheme';
 import { resolveTheme } from '@/config/ui/themeResolver';
 import { cn } from '@/lib/utils';
+import { AudioHeadphoneNoticeModal } from '@/components/ui/AudioHeadphoneNoticeModal';
 import {
   enforceBgVideoAttributes,
   ensureBgVideoPlaying,
@@ -153,6 +154,7 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
   const [isVideo1Ready, setIsVideo1Ready] = useState<boolean>(Boolean(yt1Id));
   const [isPlayingIntro, setIsPlayingIntro] = useState<boolean>(false);
   const [isVideo2Ready, setIsVideo2Ready] = useState<boolean>(false);
+  const [isAudioNoticeOpen, setIsAudioNoticeOpen] = useState<boolean>(false);
   const [isAudioOn, setIsAudioOn] = useState<boolean>(!muteVideo1);
   const [isPosterError, setIsPosterError] = useState<boolean>(false);
 
@@ -1110,7 +1112,8 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
               if (isPlayingIntro) {
                 handleCancelIntro();
               } else {
-                handlePlayIntro();
+                warmUpVideo2();
+                setIsAudioNoticeOpen(true);
               }
             }}
             title={
@@ -1226,7 +1229,8 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
               onFocus={warmUpVideo2}
               onClick={(e) => {
                 e.stopPropagation();
-                handlePlayIntro();
+                warmUpVideo2();
+                setIsAudioNoticeOpen(true);
               }}
               style={{ paddingLeft: '8px', paddingRight: '12px', borderRadius: '999px' }}
               className="inline-flex items-center justify-center gap-2 min-h-[34px] pr-3 py-1 !rounded-[999px] rounded-[999px] bg-transparent text-current typo-button tracking-wide whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 font-play"
@@ -1264,6 +1268,16 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
           )}
         </div>
       )}
+
+      <AudioHeadphoneNoticeModal
+        isOpen={isAudioNoticeOpen}
+        context="video"
+        onConfirmWithAudio={() => {
+          setIsAudioNoticeOpen(false);
+          handlePlayIntro();
+        }}
+        onCancel={() => setIsAudioNoticeOpen(false)}
+      />
     </div>
   );
 };

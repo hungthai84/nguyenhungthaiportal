@@ -1,0 +1,517 @@
+/* ========================================================================= */
+/* MATERIAL: NHỰA DẺO CAO CẤP (SOFT MATTE ELASTOMERIC PLASTIC — SOFT UI)     */
+/* Tactile matte porcelain-grey plastic (#ECF0F6 Light / #1E2430 Dark)       */
+/* with soft extruded pillow shadows, recessed tracks/inputs, and vibrant    */
+/* Sky Blue, Cobalt, Magenta-Pink, Cyan-Teal & Mint Green accents.           */
+/* Zero !important, zero bare :root, zero brand/typography/radius mutations. */
+/* ========================================================================= */
+
+/* ------------------------------------------------------------------------- */
+/* LIGHT SOFT PLASTIC (MATTE PORCELAIN #ECF0F6 + SOFT EXTRUDED PILLOWS)      */
+/* ------------------------------------------------------------------------- */
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="light"] :is(
+  #app-header,
+  #app-footer,
+  #footer-nav-capsule,
+  #weather-widget-card,
+  #mobile-floating-page-nav > div,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  [id^="home-main-card-"],
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card.service-expanded-theme-sync,
+  #horoscope-page-shell .horoscope-bento-main-card,
+  #horoscope-card-1,
+  .horoscope-cosmic-universe .luopan-ring-surface,
+  [id^="letter-card-"]
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background:
+    radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.75) 0%, transparent 52%),
+    linear-gradient(145deg, #F5F7FB 0%, #EDF1F7 54%, #E4E9F2 100%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  outline: none;
+  box-shadow:
+    -8px -8px 18px rgba(255, 255, 255, 0.94),
+    8px 8px 20px rgba(174, 187, 206, 0.56),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.92),
+    inset -1px -1px 2px rgba(174, 187, 206, 0.24);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #2B3445;
+}
+
+/* Light Level 2 Soft Plastic Cards — Soft Extruded Matte Plastic Pillows */
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="light"] :is(
+  [data-section-card="true"],
+  [data-element-type="card"],
+  [data-ui="card"],
+  .bento-card,
+  .bento-item,
+  .bento-studio-card,
+  .glass-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .project-detail-section-card,
+  .education-card,
+  .education-course-card,
+  .exp-section-card,
+  .exp-bento-surface-card,
+  .exp-detail-card,
+  .exp-story-card,
+  #experience-job-detail-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .system-card-tile,
+  .drmario-v2-card,
+  .swot-quadrant-card,
+  .theme-preset-card,
+  .material-preset-card,
+  .wallpaper-grid-card,
+  .memory-flip-card-front,
+  .memory-flip-card-back,
+  .video-stage-surface,
+  [data-media-card="video"],
+  .home-hero-card,
+  #home-video-card,
+  #intro-video-card,
+  #experience-2026-video-card,
+  #bento-letter-video,
+  #interview-questions-card,
+  #systems-intro-video-stage,
+  #horoscope-page-shell .horoscope-bento-studio-card,
+  .theme-modal-card,
+  .horoscope-cosmic-universe .scroll-parchment,
+  .nht-bento-item,
+  #letter-career-journey-card
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):not(#project-detail-banner):not(#card-main-letter-content):not([data-multicolor-bento="true"]),
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="light"] #contact-hero-banner {
+  background: linear-gradient(145deg, #F7F9FC 0%, #EEF2F8 55%, #E6ECF4 100%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  outline: none;
+  box-shadow:
+    -6px -6px 14px rgba(255, 255, 255, 0.95),
+    6px 6px 16px rgba(174, 187, 206, 0.52),
+    inset 1px 1px 1.5px rgba(255, 255, 255, 0.90);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #2B3445;
+}
+
+/* Light Level 3 Subcards — Tactile Soft Plastic Pads & Recessed Wells */
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="light"] :is(
+  [data-subcard="true"],
+  [data-sub-card="true"],
+  .sub-card,
+  .nested-card,
+  [data-mini-card="true"],
+  .mini-card,
+  .metric-mini-card,
+  .sys-bento-subtile,
+  .edu-bento-subtile,
+  .service-bento-subtile,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .exp-inner-tile,
+  .exp-task-item,
+  .exp-quote-box,
+  .education-subcard,
+  .project-detail-subcard,
+  .about-stack-card,
+  .about-info-chip,
+  .about-triplet-item,
+  .theme-modal-subcard,
+  .subcard-drag-handle,
+  .horoscope-cosmic-universe .scroll-sync-block:not(.is-speaking),
+  .horoscope-cosmic-universe .compat-input-row,
+  .horoscope-cosmic-universe .compat-score-circle,
+  .nht-timeline-item,
+  [data-letter-pillar]
+):not(#card-main-letter-content):not([data-multicolor-bento="true"]):not(#pdf-page-container):not(#pdf-page-container *) {
+  background: linear-gradient(145deg, #F9FAFD 0%, #EFF3F9 100%);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  outline: none;
+  box-shadow:
+    -4px -4px 9px rgba(255, 255, 255, 0.92),
+    4px 4px 10px rgba(174, 187, 206, 0.46),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.88);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #2B3445;
+}
+
+/* Light Recessed Plastic Inputs, Search Wells & Tracks (matching reference image) */
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="light"] :is(
+  input,
+  textarea,
+  select
+):not([type="range"]):not([type="checkbox"]):not([type="radio"]) {
+  background: linear-gradient(145deg, #E3E8F1 0%, #F1F5FA 100%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 3px 3px 6px rgba(174, 187, 206, 0.58),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.94);
+  color: #2B3445;
+}
+
+/* Light Popups & Modals */
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="light"] body :is(
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  .spring-dropdown-menu,
+  .theme-popup,
+  .about-toast-card,
+  .banner-dropdown-menu
+) {
+  background: linear-gradient(145deg, #F7F9FC 0%, #EBF0F7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  outline: none;
+  box-shadow:
+    -10px -10px 24px rgba(255, 255, 255, 0.96),
+    12px 12px 28px rgba(160, 175, 198, 0.62),
+    inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #2B3445;
+}
+
+/* Light Soft Plastic Header & Footer Nav Pills */
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) {
+  background: linear-gradient(145deg, #F8FAFD 0%, #E9EEF6 100%);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  outline: none;
+  box-shadow:
+    -4px -4px 9px rgba(255, 255, 255, 0.94),
+    4px 4px 10px rgba(174, 187, 206, 0.50);
+  color: var(--nav-pill-accent, var(--btn-color));
+}
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) .nav-item-icon-wrap {
+  background: linear-gradient(145deg, #E5EAF3 0%, #F4F7FC 100%);
+  box-shadow:
+    inset 2px 2px 4px rgba(174, 187, 206, 0.48),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.92);
+  color: var(--nav-pill-accent, var(--btn-color));
+}
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
+  background: var(--nav-pill-active-bg, linear-gradient(135deg, #5B8DEF 0%, #4F46E5 100%));
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  outline: none;
+  color: var(--nav-pill-active-ink, #FFFFFF);
+  box-shadow:
+    -4px -4px 10px rgba(255, 255, 255, 0.90),
+    5px 5px 14px rgba(var(--nav-pill-rgb, 79, 125, 243), 0.38),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.45);
+}
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
+  background: rgba(255, 255, 255, 0.24);
+  color: var(--nav-pill-active-ink, #FFFFFF);
+}
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg, .nav-pill-title) {
+  color: var(--nav-pill-active-ink, #FFFFFF);
+  -webkit-text-fill-color: var(--nav-pill-active-ink, #FFFFFF);
+}
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
+  background: var(--nav-pill-active-ink, #FFFFFF);
+}
+
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="light"] #footer-nav-capsule {
+  border-radius: 999px;
+}
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="light"] #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn) {
+  background: linear-gradient(145deg, #F8FAFD 0%, #E8EDF5 100%);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow:
+    -3px -3px 7px rgba(255, 255, 255, 0.92),
+    3px 3px 8px rgba(174, 187, 206, 0.48);
+  color: #3B475C;
+}
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="light"] #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn):hover {
+  background: linear-gradient(135deg, #5B8DEF 0%, #4F46E5 100%);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+/* ------------------------------------------------------------------------- */
+/* DARK SOFT PLASTIC (MATTE GRAPHITE ELASTOMER #1E2430 / #272E3D)            */
+/* ------------------------------------------------------------------------- */
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="dark"] :is(
+  #app-header,
+  #app-footer,
+  #footer-nav-capsule,
+  #weather-widget-card,
+  #mobile-floating-page-nav > div,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  [id^="home-main-card-"],
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card.service-expanded-theme-sync,
+  #horoscope-page-shell .horoscope-bento-main-card,
+  #horoscope-card-1,
+  #horoscope-cards-track > .page-main-card,
+  #horoscope-cards-track > [data-main-card="true"],
+  #horoscope-cards-track > [id^="horoscope-card-"],
+  .horoscope-cosmic-universe .luopan-ring-surface,
+  [id^="letter-card-"]
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background:
+    radial-gradient(circle at 14% 12%, rgba(79, 125, 243, 0.08) 0%, transparent 50%),
+    linear-gradient(145deg, #272E3D 0%, #212734 54%, #1B202C 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  outline: none;
+  box-shadow:
+    -7px -7px 16px rgba(48, 57, 74, 0.68),
+    8px 8px 20px rgba(11, 14, 21, 0.82),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.08),
+    inset -1px -1px 2px rgba(9, 12, 18, 0.55);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #F1F5F9;
+}
+
+/* Dark Level 2 Soft Plastic Cards */
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="dark"] :is(
+  [data-section-card="true"],
+  [data-element-type="card"],
+  [data-ui="card"],
+  .bento-card,
+  .bento-item,
+  .bento-studio-card,
+  .glass-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .project-detail-section-card,
+  .education-card,
+  .education-course-card,
+  .exp-section-card,
+  .exp-bento-surface-card,
+  .exp-detail-card,
+  .exp-story-card,
+  #experience-job-detail-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .system-card-tile,
+  .drmario-v2-card,
+  .swot-quadrant-card,
+  .theme-preset-card,
+  .material-preset-card,
+  .wallpaper-grid-card,
+  .memory-flip-card-front,
+  .memory-flip-card-back,
+  .video-stage-surface,
+  [data-media-card="video"],
+  .home-hero-card,
+  #home-video-card,
+  #intro-video-card,
+  #experience-2026-video-card,
+  #bento-letter-video,
+  #interview-questions-card,
+  #systems-intro-video-stage,
+  #horoscope-page-shell .horoscope-bento-studio-card,
+  .theme-modal-card,
+  .horoscope-cosmic-universe .scroll-parchment,
+  .nht-bento-item,
+  #letter-career-journey-card
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):not(#project-detail-banner):not(#card-main-letter-content):not([data-multicolor-bento="true"]),
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="dark"] #contact-hero-banner {
+  background: linear-gradient(145deg, #293040 0%, #222836 55%, #1C222E 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  outline: none;
+  box-shadow:
+    -5px -5px 13px rgba(48, 57, 74, 0.62),
+    6px 6px 15px rgba(11, 14, 21, 0.76),
+    inset 1px 1px 1.5px rgba(255, 255, 255, 0.07);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #F1F5F9;
+}
+
+/* Dark Level 3 Subcards */
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="dark"] :is(
+  [data-subcard="true"],
+  [data-sub-card="true"],
+  .sub-card,
+  .nested-card,
+  [data-mini-card="true"],
+  .mini-card,
+  .metric-mini-card,
+  .about-info-chip,
+  .about-stack-card,
+  .about-triplet-item,
+  .theme-modal-subcard,
+  .service-bento-subtile,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .exp-inner-tile,
+  .exp-task-item,
+  .exp-quote-box,
+  .education-subcard,
+  .project-detail-subcard,
+  .edu-bento-subtile,
+  .sys-bento-subtile,
+  .subcard-drag-handle,
+  .horoscope-cosmic-universe .scroll-sync-block:not(.is-speaking),
+  .horoscope-cosmic-universe .compat-input-row,
+  .horoscope-cosmic-universe .compat-score-circle,
+  .nht-timeline-item,
+  [data-letter-pillar]
+):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
+  background: linear-gradient(145deg, #2D3546 0%, #232A38 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  outline: none;
+  box-shadow:
+    -3px -3px 8px rgba(48, 57, 74, 0.56),
+    4px 4px 10px rgba(11, 14, 21, 0.72),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.06);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #F1F5F9;
+}
+
+/* Dark Popups & Modals */
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="dark"] body :is(
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  .spring-dropdown-menu,
+  .theme-popup,
+  .about-toast-card,
+  .banner-dropdown-menu,
+  .subcard-reorder-toolbar
+) {
+  background: linear-gradient(145deg, #282F3E 0%, #1E2430 100%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  outline: none;
+  box-shadow:
+    -9px -9px 22px rgba(48, 57, 74, 0.70),
+    12px 12px 28px rgba(8, 10, 16, 0.90),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.10);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #F1F5F9;
+}
+
+/* Dark Soft Plastic Header & Footer Nav Pills */
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) {
+  background: linear-gradient(145deg, #2A3140 0%, #202633 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  outline: none;
+  box-shadow:
+    -3px -3px 8px rgba(48, 57, 74, 0.62),
+    4px 4px 10px rgba(10, 13, 20, 0.76);
+  color: var(--nav-pill-accent, var(--btn-light));
+}
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) .nav-item-icon-wrap {
+  background: linear-gradient(145deg, #1B202B 0%, #252C3A 100%);
+  box-shadow:
+    inset 2px 2px 4px rgba(10, 13, 20, 0.76),
+    inset -2px -2px 4px rgba(48, 57, 74, 0.50);
+  color: var(--nav-pill-accent, var(--btn-light));
+}
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
+  background: var(--nav-pill-active-bg, linear-gradient(135deg, #5B8DEF 0%, #4F46E5 100%));
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  outline: none;
+  color: var(--nav-pill-active-ink, #FFFFFF);
+  box-shadow:
+    -3px -3px 8px rgba(48, 57, 74, 0.55),
+    5px 5px 16px rgba(var(--nav-pill-rgb, 79, 125, 243), 0.45),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.25);
+}
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
+  background: rgba(255, 255, 255, 0.20);
+  color: var(--nav-pill-active-ink, #FFFFFF);
+}
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg, .nav-pill-title) {
+  color: var(--nav-pill-active-ink, #FFFFFF);
+  -webkit-text-fill-color: var(--nav-pill-active-ink, #FFFFFF);
+}
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
+  background: var(--nav-pill-active-ink, #FFFFFF);
+}
+
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="dark"] #footer-nav-capsule {
+  border-radius: 999px;
+}
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="dark"] #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn) {
+  background: linear-gradient(145deg, #2A3140 0%, #1F2532 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    -3px -3px 7px rgba(48, 57, 74, 0.58),
+    3px 3px 8px rgba(10, 13, 20, 0.74);
+  color: #E2E8F0;
+}
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="dark"] #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn):hover {
+  background: linear-gradient(135deg, #5B8DEF 0%, #4F46E5 100%);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Dark Soft Plastic Inputs & Textareas */
+html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="dark"] :is(
+  input,
+  textarea,
+  select
+):not([type="range"]):not([type="checkbox"]):not([type="radio"]) {
+  background: linear-gradient(145deg, #191E28 0%, #212734 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 3px 3px 6px rgba(10, 13, 20, 0.78),
+    inset -2px -2px 5px rgba(52, 62, 80, 0.52);
+  color: #F1F5F9;
+}

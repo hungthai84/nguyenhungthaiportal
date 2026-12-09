@@ -12,11 +12,18 @@ const HORIZONTAL_CONTAINER_SELECTOR =
 
 function findHorizontalScrollContainer(target: EventTarget | null): HTMLElement | null {
   if (!(target instanceof Element)) return null;
+  // Never hijack wheel events inside explicitly vertical-only or locked-no-horizontal containers
+  if (target.closest('[data-no-wheel-horizontal="true"]')) {
+    return null;
+  }
+  const verticalScrollEl = target.closest('[data-scrollable="true"]') as HTMLElement | null;
+  if (verticalScrollEl && verticalScrollEl.scrollHeight > verticalScrollEl.clientHeight + 2) {
+    return null;
+  }
   let el = target.closest(HORIZONTAL_CONTAINER_SELECTOR) as HTMLElement | null;
   while (el) {
     if (el.getAttribute('data-no-wheel-horizontal') === 'true') {
-      el = el.parentElement?.closest(HORIZONTAL_CONTAINER_SELECTOR) as HTMLElement | null;
-      continue;
+      return null;
     }
     if (el.scrollWidth > el.clientWidth + 2) {
       return el;

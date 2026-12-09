@@ -153,14 +153,14 @@ const FlipMemoryCard: React.FC<FlipMemoryCardProps> = React.memo(
 
         {/* Lớp nội dung + overlay chuyển màu 13 điểm dừng mượt */}
         <section className="memories-flip-description text-left">
-          {/* Hàng trên: Năm/Nhãn (khi mở rộng có thêm tiêu đề lớn & nút thu gọn) */}
+          {/* Hàng trên: Năm/Nhãn — ẩn mặc định để ảnh rõ nét, hiện khi rê chuột hoặc mở rộng */}
           <motion.div
             layout="position"
-            className="flex items-start justify-between gap-2 min-w-0"
+            className="memories-pin-hover-top flex items-start justify-between gap-2 min-w-0"
           >
             <div className="min-w-0 flex flex-col gap-1">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="px-2 py-0.5 rounded-full typo-badge font-mono font-bold bg-black/55 text-amber-300 backdrop-blur-sm border border-white/20">
+                <span className="px-2 py-0.5 rounded-full typo-badge font-mono font-bold bg-black/60 text-amber-300 backdrop-blur-sm border border-white/20">
                   {item.year}
                 </span>
                 {isExpanded && (
@@ -208,14 +208,25 @@ const FlipMemoryCard: React.FC<FlipMemoryCardProps> = React.memo(
             )}
           </motion.div>
 
-          {/* Chú thích chân thẻ kiểu Pinterest khi chưa mở rộng */}
-          <div className="memories-pin-collapsed-caption mt-auto pt-3 min-w-0 flex flex-col gap-0.5">
+          {/* Chi tiết chân thẻ chỉ hiện khi rê chuột vào ảnh (hover) */}
+          <div className="memories-pin-collapsed-caption mt-auto pt-3 min-w-0 flex flex-col gap-1">
             <h2 className="font-play font-bold text-white leading-snug drop-shadow-sm m-0 typo-body-sm line-clamp-2">
               {formatCardTitle(item.titleVi)}
             </h2>
-            <span className="typo-badge font-medium text-white/80 truncate">
-              {item.tagVi}
-            </span>
+            <div className="flex items-center gap-1.5 typo-badge font-medium text-white/85 min-w-0">
+              <span className="truncate">{item.tagVi}</span>
+              {item.locationVi && (
+                <>
+                  <span aria-hidden="true" className="opacity-60">·</span>
+                  <span className="truncate text-emerald-200">{item.locationVi}</span>
+                </>
+              )}
+            </div>
+            {item.descVi && (
+              <p className="typo-caption text-white/85 leading-snug line-clamp-2 m-0 drop-shadow-xs">
+                {item.descVi}
+              </p>
+            )}
           </div>
 
           {/* Phần chi tiết trượt lên (.details-view) chỉ hiện trên thẻ đang mở rộng */}

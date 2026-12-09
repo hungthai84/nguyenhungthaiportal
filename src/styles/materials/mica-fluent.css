@@ -1,0 +1,471 @@
+/* ========================================================================= */
+/* MATERIAL: MICA FLUENT (KÍNH MỜ FLUENT HIỆN ĐẠI — 14 SẮC MÀU WEBSITE)      */
+/* Modern translucent frosted Fluent Mica surfaces with luminous specular    */
+/* top edge, smooth blur across shells, cards, service cards, sub-cards,     */
+/* #footer-nav-capsule, and full 14-color spectrum on Header & Footer nav.   */
+/* ========================================================================= */
+
+/* ------------------------------------------------------------------------- */
+/* LIGHT MICA FLUENT                                                         */
+/* ------------------------------------------------------------------------- */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(
+  #app-header,
+  #app-footer,
+  #footer-nav-capsule,
+  #weather-widget-card,
+  #mobile-floating-page-nav > div,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  [id^="home-main-card-"],
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card.service-expanded-theme-sync,
+  #horoscope-page-shell .horoscope-bento-main-card,
+  #horoscope-card-1,
+  .horoscope-cosmic-universe .luopan-ring-surface,
+  [id^="letter-card-"]
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background: linear-gradient(148deg, rgba(255, 255, 255, 0.78) 0%, rgba(244, 248, 255, 0.68) 54%, rgba(238, 244, 255, 0.72) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  outline: none;
+  box-shadow:
+    0 12px 32px -8px rgba(15, 23, 42, 0.10),
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  color: #0F172A;
+}
+
+/* Light Level 2 Cards (Unified across ALL pages including Service Cards) */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(
+  [data-section-card="true"],
+  [data-element-type="card"],
+  [data-ui="card"],
+  .bento-card,
+  .bento-item,
+  .bento-studio-card,
+  .glass-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .project-detail-section-card,
+  .education-card,
+  .education-course-card,
+  .exp-section-card,
+  .exp-bento-surface-card,
+  .exp-detail-card,
+  .exp-story-card,
+  #experience-job-detail-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .system-card-tile,
+  .drmario-v2-card,
+  .swot-quadrant-card,
+  .theme-preset-card,
+  .material-preset-card,
+  .wallpaper-grid-card,
+  .memory-flip-card-front,
+  .memory-flip-card-back,
+  .video-stage-surface,
+  [data-media-card="video"],
+  .home-hero-card,
+  #home-video-card,
+  #intro-video-card,
+  #experience-2026-video-card,
+  #bento-letter-video,
+  #interview-questions-card,
+  #systems-intro-video-stage,
+  #horoscope-page-shell .horoscope-bento-studio-card,
+  .theme-modal-card,
+  .horoscope-cosmic-universe .scroll-parchment,
+  .nht-bento-item,
+  #letter-career-journey-card
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):not(#project-detail-banner):not(#card-main-letter-content):not([data-multicolor-bento="true"]),
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] #contact-hero-banner {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.80) 0%, rgba(246, 250, 255, 0.70) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  outline: none;
+  box-shadow:
+    0 8px 24px -6px rgba(15, 23, 42, 0.08),
+    0 1px 3px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  color: #0F172A;
+}
+
+/* Light Level 3 Subcards */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(
+  [data-subcard="true"],
+  [data-sub-card="true"],
+  .sub-card,
+  .nested-card,
+  [data-mini-card="true"],
+  .mini-card,
+  .metric-mini-card,
+  .sys-bento-subtile,
+  .edu-bento-subtile,
+  .service-bento-subtile,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .exp-inner-tile,
+  .exp-task-item,
+  .exp-quote-box,
+  .education-subcard,
+  .project-detail-subcard,
+  .about-stack-card,
+  .about-info-chip,
+  .about-triplet-item,
+  .theme-modal-subcard,
+  .subcard-drag-handle,
+  .horoscope-cosmic-universe .scroll-sync-block:not(.is-speaking),
+  .horoscope-cosmic-universe .compat-input-row,
+  .horoscope-cosmic-universe .compat-score-circle,
+  .nht-timeline-item,
+  [data-letter-pillar]
+):not(#card-main-letter-content):not([data-multicolor-bento="true"]):not(#pdf-page-container):not(#pdf-page-container *) {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(203, 213, 225, 0.62);
+  outline: none;
+  box-shadow:
+    0 3px 10px -3px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  color: #0F172A;
+}
+
+/* Light Popups & Modals */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] body :is(
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  .spring-dropdown-menu,
+  .theme-popup,
+  .about-toast-card,
+  .banner-dropdown-menu
+) {
+  background: rgba(252, 254, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  outline: none;
+  box-shadow:
+    0 18px 42px -10px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  color: #0F172A;
+}
+
+/* Light Mica Header & Footer Menu Icons — 14 Modern Colors with 1:1 Parity */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  outline: none;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    -4px 0 10px rgba(15, 23, 42, 0.08),
+    0 3px 10px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  color: var(--nav-pill-accent, var(--btn-color));
+}
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) .nav-item-icon-wrap {
+  background: color-mix(in srgb, var(--nav-pill-accent, var(--btn-color)) 14%, rgba(255, 255, 255, 0.85));
+  color: var(--nav-pill-accent, var(--btn-color));
+}
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
+  background: var(--nav-pill-active-bg, linear-gradient(135deg, var(--btn-light), var(--btn-color) 58%, var(--btn-dark)));
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  outline: none;
+  color: var(--nav-pill-active-ink, #FFFFFF);
+  box-shadow:
+    -3px 0 10px rgba(15, 23, 42, 0.10),
+    0 8px 22px -4px rgba(var(--nav-pill-rgb, var(--btn-rgb, 79, 70, 229)), 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
+  background: rgba(255, 255, 255, 0.24);
+  color: var(--nav-pill-active-ink, #FFFFFF);
+}
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg, .nav-pill-title) {
+  color: var(--nav-pill-active-ink, #FFFFFF);
+  -webkit-text-fill-color: var(--nav-pill-active-ink, #FFFFFF);
+}
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
+  background: var(--nav-pill-active-ink, #FFFFFF);
+}
+
+/* Light Mica #footer-nav-capsule & prev/next buttons */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] #footer-nav-capsule {
+  border-radius: 999px;
+}
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn) {
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(203, 213, 225, 0.64);
+  color: #1E293B;
+}
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn):hover {
+  background: var(--bg-button-primary, #4F46E5);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.56);
+}
+
+/* ------------------------------------------------------------------------- */
+/* DARK MICA FLUENT                                                          */
+/* ------------------------------------------------------------------------- */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
+  #app-header,
+  #app-footer,
+  #footer-nav-capsule,
+  #weather-widget-card,
+  #mobile-floating-page-nav > div,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  [id^="home-main-card-"],
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card.service-expanded-theme-sync,
+  #horoscope-page-shell .horoscope-bento-main-card,
+  #horoscope-card-1,
+  #horoscope-cards-track > .page-main-card,
+  #horoscope-cards-track > [data-main-card="true"],
+  #horoscope-cards-track > [id^="horoscope-card-"],
+  .horoscope-cosmic-universe .luopan-ring-surface,
+  [id^="letter-card-"]
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background: linear-gradient(148deg, rgba(24, 34, 58, 0.74) 0%, rgba(15, 23, 42, 0.68) 54%, rgba(20, 29, 52, 0.72) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  outline: none;
+  box-shadow:
+    0 18px 42px -10px rgba(2, 6, 23, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  color: #F8FAFC;
+}
+
+/* Dark Level 2 Cards (Unified across ALL pages including Service Cards) */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
+  [data-section-card="true"],
+  [data-element-type="card"],
+  [data-ui="card"],
+  .bento-card,
+  .bento-item,
+  .bento-studio-card,
+  .glass-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .project-detail-section-card,
+  .education-card,
+  .education-course-card,
+  .exp-section-card,
+  .exp-bento-surface-card,
+  .exp-detail-card,
+  .exp-story-card,
+  #experience-job-detail-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .system-card-tile,
+  .drmario-v2-card,
+  .swot-quadrant-card,
+  .theme-preset-card,
+  .material-preset-card,
+  .wallpaper-grid-card,
+  .memory-flip-card-front,
+  .memory-flip-card-back,
+  .video-stage-surface,
+  [data-media-card="video"],
+  .home-hero-card,
+  #home-video-card,
+  #intro-video-card,
+  #experience-2026-video-card,
+  #bento-letter-video,
+  #interview-questions-card,
+  #systems-intro-video-stage,
+  #horoscope-page-shell .horoscope-bento-studio-card,
+  .theme-modal-card,
+  .horoscope-cosmic-universe .scroll-parchment,
+  .nht-bento-item,
+  #letter-career-journey-card
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):not(#project-detail-banner):not(#card-main-letter-content):not([data-multicolor-bento="true"]),
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] #contact-hero-banner {
+  background: linear-gradient(150deg, rgba(30, 42, 70, 0.74) 0%, rgba(19, 28, 48, 0.68) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  outline: none;
+  box-shadow:
+    0 12px 28px -8px rgba(2, 6, 23, 0.54),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  color: #F8FAFC;
+}
+
+/* Dark Level 3 Subcards */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
+  [data-subcard="true"],
+  [data-sub-card="true"],
+  .sub-card,
+  .nested-card,
+  [data-mini-card="true"],
+  .mini-card,
+  .metric-mini-card,
+  .about-info-chip,
+  .about-stack-card,
+  .about-triplet-item,
+  .theme-modal-subcard,
+  .service-bento-subtile,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .exp-inner-tile,
+  .exp-task-item,
+  .exp-quote-box,
+  .education-subcard,
+  .project-detail-subcard,
+  .edu-bento-subtile,
+  .sys-bento-subtile,
+  .subcard-drag-handle,
+  .horoscope-cosmic-universe .scroll-sync-block:not(.is-speaking),
+  .horoscope-cosmic-universe .compat-input-row,
+  .horoscope-cosmic-universe .compat-score-circle,
+  .nht-timeline-item,
+  [data-letter-pillar]
+):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
+  background: rgba(24, 35, 60, 0.66);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  outline: none;
+  box-shadow:
+    0 6px 16px -4px rgba(2, 6, 23, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  color: #F8FAFC;
+}
+
+/* Dark Popups & Modals */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] body :is(
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  .spring-dropdown-menu,
+  .theme-popup,
+  .about-toast-card,
+  .banner-dropdown-menu,
+  .subcard-reorder-toolbar
+) {
+  background: rgba(18, 27, 48, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  outline: none;
+  box-shadow:
+    0 22px 48px -12px rgba(2, 6, 23, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  color: #F8FAFC;
+}
+
+/* Dark Mica Header & Footer Menu Icons — 14 Modern Colors with 1:1 Parity */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) {
+  background: rgba(24, 34, 58, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  outline: none;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    -4px 0 12px rgba(2, 6, 23, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: var(--nav-pill-accent, var(--btn-light));
+}
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) .nav-item-icon-wrap {
+  background: rgba(var(--nav-pill-rgb, var(--btn-rgb, 129, 140, 248)), 0.20);
+  color: var(--nav-pill-accent, var(--btn-light));
+}
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
+  background: var(--nav-pill-active-bg, linear-gradient(135deg, var(--btn-light), var(--btn-color) 58%, var(--btn-dark)));
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  outline: none;
+  color: var(--nav-pill-active-ink, #FFFFFF);
+  box-shadow:
+    -4px 0 12px rgba(2, 6, 23, 0.48),
+    0 8px 24px -4px rgba(var(--nav-pill-rgb, var(--btn-rgb, 129, 140, 248)), 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--nav-pill-active-ink, #FFFFFF);
+}
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg, .nav-pill-title) {
+  color: var(--nav-pill-active-ink, #FFFFFF);
+  -webkit-text-fill-color: var(--nav-pill-active-ink, #FFFFFF);
+}
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
+  background: var(--nav-pill-active-ink, #FFFFFF);
+}
+
+/* Dark Mica #footer-nav-capsule & prev/next buttons */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] #footer-nav-capsule {
+  border-radius: 999px;
+}
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn) {
+  background: rgba(30, 42, 70, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #E2E8F0;
+}
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn):hover {
+  background: var(--bg-button-primary, #6366F1);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.44);
+}

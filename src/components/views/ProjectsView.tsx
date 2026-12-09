@@ -177,9 +177,16 @@ html body #projects-page-container #projects-grid[data-view="list"] .u308-it .u3
   height: 100% !important;
   min-height: 136px !important;
   margin: 0 !important;
+  padding: 0 !important;
   aspect-ratio: 4 / 3 !important;
   border-radius: 12px !important;
   border-bottom: 0 !important;
+}
+html body #projects-page-container #projects-grid[data-view="list"] .u308-it .u308-ph .project-card-banner-frame {
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+  border-radius: 12px !important;
 }
 html body #projects-page-container #projects-grid[data-view="list"] .u308-it .u308-ph img,
 html body #projects-page-container #projects-grid[data-view="list"] .u308-it .u308-ph .project-card-banner-scrim {
@@ -1209,44 +1216,46 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
                   {/* 1. Ảnh bìa thẻ Dự án (.u308-ph cho FLIP morphing giữa Grid và List) */}
                   <div
                     data-media-card="image"
-                    className="project-card-banner u308-ph relative w-[calc(100%-4px)] m-[2px] mb-0 aspect-[16/10] overflow-hidden bg-[var(--surface-tertiary-bg,var(--bg-subcard))] shrink-0 p-0 box-border rounded-bl-none rounded-br-none border-0 border-b border-[var(--border-subcard)]"
+                    className="project-card-banner u308-ph relative z-10 w-full m-0 px-3 pt-3 pb-0 bg-transparent shrink-0 box-border border-0"
                   >
-                    <BlurUpImage
-                      src={bannerInfo.primaryUrl}
-                      fallbackSrc={
-                        bannerInfo.fallbackUrl ||
-                        'https://i.postimg.cc/fRLM4D4K/1-1-Xay-dung-Phong-Dich-vu-Khach-hang.webp'
-                      }
-                      alt={cleanedTitle}
-                      title={bannerInfo.imageName}
-                      priority={idx < 3 ? 'eager' : 'lazy'}
-                      variant="cover"
-                      className="w-full h-full object-cover object-center rounded-bl-none rounded-br-none block m-0 p-0"
-                    />
-                    <div
-                      className="project-card-banner-scrim absolute inset-0 pointer-events-none rounded-bl-none rounded-br-none"
-                      style={{
-                        background:
-                          'linear-gradient(180deg, rgba(15, 23, 42, 0.38) 0%, rgba(15, 23, 42, 0.04) 45%, rgba(15, 23, 42, 0.6) 100%)',
-                      }}
-                    />
-                    <span
-                      className="project-card-group-badge absolute top-2.5 left-2.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full typo-badge font-semibold text-white bg-slate-950/60 border border-white/25 backdrop-blur-md max-w-[64%] truncate pointer-events-none"
-                    >
-                      <span className="u050-dot" aria-hidden="true" />
-                      <WebIcon name="layers" className="w-3 h-3 shrink-0" style={{ color: '#38BDF8' }} />
-                      <span className="truncate">{parentGroup.fourWordTitle}</span>
-                    </span>
-                    <span
-                      className="project-card-code-badge education-year-badge banner-control-pill absolute top-2.5 right-2.5 z-20 typo-badge font-mono px-2.5 py-1 rounded-full inline-flex items-center gap-1 font-semibold"
-                    >
-                      <WebIcon name="folder" className="w-3 h-3 shrink-0" style={{ color: 'var(--text-link, var(--color-primary))' }} />
-                      <span>{proj.phase || 'Giai đoạn'}</span>
-                    </span>
+                    <div className="project-card-banner-frame relative w-full aspect-[16/10] overflow-hidden rounded-[10px] bg-[var(--surface-tertiary-bg,var(--bg-subcard))] border border-[var(--border-subcard)]">
+                      <BlurUpImage
+                        src={bannerInfo.primaryUrl}
+                        fallbackSrc={
+                          bannerInfo.fallbackUrl ||
+                          'https://i.postimg.cc/fRLM4D4K/1-1-Xay-dung-Phong-Dich-vu-Khach-hang.webp'
+                        }
+                        alt={cleanedTitle}
+                        title={bannerInfo.imageName}
+                        priority={idx < 3 ? 'eager' : 'lazy'}
+                        variant="cover"
+                        className="w-full h-full object-cover object-center rounded-[10px] block m-0 p-0"
+                      />
+                      <div
+                        className="project-card-banner-scrim absolute inset-0 pointer-events-none rounded-[10px]"
+                        style={{
+                          background:
+                            'linear-gradient(180deg, rgba(15, 23, 42, 0.38) 0%, rgba(15, 23, 42, 0.04) 45%, rgba(15, 23, 42, 0.6) 100%)',
+                        }}
+                      />
+                      <span
+                        className="project-card-group-badge absolute top-2.5 left-2.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full typo-badge font-semibold text-white bg-slate-950/60 border border-white/25 backdrop-blur-md max-w-[64%] truncate pointer-events-none"
+                      >
+                        <span className="u050-dot" aria-hidden="true" />
+                        <WebIcon name="layers" className="w-3 h-3 shrink-0" style={{ color: '#38BDF8' }} />
+                        <span className="truncate">{parentGroup.fourWordTitle}</span>
+                      </span>
+                      <span
+                        className="project-card-code-badge education-year-badge banner-control-pill absolute top-2.5 right-2.5 z-20 typo-badge font-mono px-2.5 py-1 rounded-full inline-flex items-center gap-1 font-semibold"
+                      >
+                        <WebIcon name="folder" className="w-3 h-3 shrink-0" style={{ color: 'var(--text-link, var(--color-primary))' }} />
+                        <span>{proj.phase || 'Giai đoạn'}</span>
+                      </span>
+                    </div>
                   </div>
 
                   {/* 2. Thân thẻ Dự án (.u308-tx cho hiệu ứng trượt chữ khi sang List) */}
-                  <div className="project-card-body project-card__content u308-tx flex-1 flex flex-col justify-between gap-[var(--space-subcard-gap,12px)] p-[var(--grid-cards-padding,var(--space-card-padding,16px))] min-w-0">
+                  <div className="project-card-body project-card__content u308-tx relative z-10 flex-1 flex flex-col justify-between gap-[var(--space-subcard-gap,12px)] p-[var(--grid-cards-padding,var(--space-card-padding,16px))] min-w-0">
                     <div className="min-w-0 flex flex-col gap-1.5">
                       <div className="card-header-sync w-full min-w-0 min-h-[2.85em]" style={{ color: cardColor }}>
                         <h3

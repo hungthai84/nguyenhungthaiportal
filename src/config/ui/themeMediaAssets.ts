@@ -1,3 +1,5 @@
+import wpDongSonBronzeLight from '@/assets/images/dong_son_bronze_light_1796823190347.jpg';
+import wpDongSonBronzeDark from '@/assets/images/dong_son_bronze_dark_1796823188280.jpg';
 import darkRainbowGlassWallpaper from '@/assets/images/wallpaper_dark_rainbow_glass_clean_1795175810945.jpg';
 import walnutWoodWallpaper from '@/assets/images/walnut_wood_grain_bg_1795551578186.jpg';
 import deepOceanWallpaper from '@/assets/images/wallpaper_deep_ocean_1795175773255.jpg';
@@ -16,6 +18,8 @@ import wpDarkMicaFluent from '@/assets/images/mica_fluent_bloom_dark_17967734558
 import type { ThemeBackgroundSpec, ThemeMediaAssetKey } from './theme.types';
 
 const MEDIA_URL_BY_KEY: Record<ThemeMediaAssetKey, string> = {
+  'dong-son-bronze-light': wpDongSonBronzeLight,
+  'dong-son-bronze-dark': wpDongSonBronzeDark,
   'dark-liquid-glass': darkRainbowGlassWallpaper,
   'walnut-wood': walnutWoodWallpaper,
   'deep-ocean': deepOceanWallpaper,

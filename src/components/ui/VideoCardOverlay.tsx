@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   AudioWaveform,
   Loader2,
@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useTheme } from '@/hooks/useTheme';
 import { cn } from '@/lib/utils';
+import { AudioHeadphoneNoticeModal } from '@/components/ui/AudioHeadphoneNoticeModal';
 
 interface MaterialControlTokens {
   capsuleBg: string;
@@ -207,6 +208,22 @@ export const VideoControlCapsule: React.FC<VideoControlCapsuleProps> = ({
   const { activeMaterial } = useTheme();
   const tokens = useMaterialControlTokens();
   const useUmsCssSurface = Boolean(activeMaterial && activeMaterial.id !== 'porcelain-ceramic');
+  const [isAudioNoticeOpen, setIsAudioNoticeOpen] = useState(false);
+
+  const handlePlayClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    onWarmUp?.();
+    setIsAudioNoticeOpen(true);
+  };
+
+  const handleConfirmVideoAudio = () => {
+    setIsAudioNoticeOpen(false);
+    const syntheticEvent = {
+      stopPropagation: () => {},
+      preventDefault: () => {},
+    } as React.MouseEvent<HTMLButtonElement>;
+    onPlaySecondary(syntheticEvent);
+  };
 
   return (
     <div
@@ -266,7 +283,7 @@ export const VideoControlCapsule: React.FC<VideoControlCapsuleProps> = ({
         <button
           id={playBtnId}
           type="button"
-          onClick={onPlaySecondary}
+          onClick={handlePlayClick}
           title={playTitle || primaryPlayLabel}
           aria-label={playTitle || primaryPlayLabel}
           style={{
@@ -324,6 +341,13 @@ export const VideoControlCapsule: React.FC<VideoControlCapsuleProps> = ({
           )}
         </button>
       )}
+
+      <AudioHeadphoneNoticeModal
+        isOpen={isAudioNoticeOpen}
+        context="video"
+        onConfirmWithAudio={handleConfirmVideoAudio}
+        onCancel={() => setIsAudioNoticeOpen(false)}
+      />
     </div>
   );
 };

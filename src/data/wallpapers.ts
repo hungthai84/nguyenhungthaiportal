@@ -11,6 +11,8 @@ const deepOceanWallpaper = getThemeMediaUrl('deep-ocean');
 const walnutWoodWallpaper = getThemeMediaUrl('walnut-wood');
 const wpFlatSoftUi = getThemeMediaUrl('flat-soft-ui');
 const wpDarkFlatSoftUi = getThemeMediaUrl('dark-flat-soft-ui');
+const dongSonBronzeLightWallpaper = getThemeMediaUrl('dong-son-bronze-light');
+const dongSonBronzeDarkWallpaper = getThemeMediaUrl('dong-son-bronze-dark');
 const cowhideLeatherWallpaper = getThemeMediaUrl('cowhide-leather');
 const cowhideLeatherDarkWallpaper = getThemeMediaUrl('cowhide-leather-dark');
 const micaFluentWallpaper = getThemeMediaUrl('mica-fluent');
@@ -95,7 +97,8 @@ export function getThemeBackgroundForMode(themeId: string, isDark: boolean): str
   const resolved = resolveTheme(themeId);
   const direct = THEME_BACKGROUND_CONFIGS[resolved.id];
   if (direct) return isDark ? direct.dark : direct.light;
-  const fallback = THEME_BACKGROUND_CONFIGS['liquid-glass'];
+  const fallback =
+    THEME_BACKGROUND_CONFIGS['dong-son-bronze'] || Object.values(THEME_BACKGROUND_CONFIGS)[0];
   return isDark ? fallback.dark : fallback.light;
 }
 
@@ -361,6 +364,38 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     },
     isCustom: false,
     createdAt: 1795400000008,
+  },
+  {
+    id: 'theme-bg-dong-son-bronze',
+    name: '☀️ Nền Trống Đồng Đông Sơn Cổ Tối (Giao diện riêng)',
+    type: 'image',
+    value: dongSonBronzeDarkWallpaper,
+    bg: `url('${dongSonBronzeDarkWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 22% 20%, rgba(226, 184, 87, 0.28) 0%, transparent 52%), linear-gradient(148deg, #1E1A11 0%, #14110B 55%, #0D0B07 100%)',
+      backgroundImage: `url('${dongSonBronzeDarkWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1796800000001,
+  },
+  {
+    id: 'theme-bg-light-dong-son-bronze',
+    name: '☀️ Nền Trống Đồng Đông Sơn Sáng (Giao diện riêng)',
+    type: 'image',
+    value: dongSonBronzeLightWallpaper,
+    bg: `url('${dongSonBronzeLightWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 18% 18%, rgba(184, 134, 11, 0.22) 0%, transparent 52%), linear-gradient(148deg, #F6EED9 0%, #E7D6B0 52%, #D7BE8A 100%)',
+      backgroundImage: `linear-gradient(148deg, rgba(246, 238, 217, 0.68) 0%, rgba(215, 190, 138, 0.56) 100%), url('${dongSonBronzeLightWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1796800000002,
   },
   {
     id: 'theme-bg-cowhide-leather',

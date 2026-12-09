@@ -114,12 +114,6 @@ const PAGE_ACCENT_MAP: Record<
     subEn: 'Wallpaper',
     keywords: 'hinh nen wallpaper background',
   },
-  15: {
-    color: '#6366F1',
-    subVi: 'Phong cách',
-    subEn: 'Interface',
-    keywords: 'giao dien theme hieu ung effect',
-  },
   16: {
     color: '#2563EB',
     subVi: 'Hồ sơ PDF',
@@ -933,18 +927,6 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                     </button>
                                   );
                                 })}
-                                <button
-                                  type="button"
-                                  onClick={() => handleSelectPageAndClose(15)}
-                                  className="w-full min-h-[38px] px-2.5 rounded-[10px] typo-caption font-bold text-[var(--color-primary)] flex items-center justify-between cursor-pointer hover:bg-[var(--bg-subcard)]"
-                                >
-                                  <span>
-                                    {isEn
-                                      ? 'Open full Theme settings'
-                                      : 'Mở trang Giao diện chi tiết'}
-                                  </span>
-                                  <WebIcon name="chevron-right" className="w-3.5 h-3.5 shrink-0" />
-                                </button>
                               </div>
                             )}
                           </div>

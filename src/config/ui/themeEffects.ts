@@ -58,6 +58,64 @@ export interface ThemeEffectDefinition {
 }
 
 export const THEME_EFFECT_DEFINITIONS: Record<ThemeEffectId, ThemeEffectDefinition> = Object.freeze({
+  'dong-son-bronze': {
+    id: 'dong-son-bronze',
+    surfaceKind: 'crafted',
+    nativeSurfaceDepth: 'depth',
+    defaultCardEffect: 'float',
+    isMatteNeu: false,
+    isBorderless: false,
+    paletteKind: 'family-spectrum',
+    blurDefault: '0px',
+    saturateDefault: '100%',
+    capabilities: {
+      blur: false,
+      glass: false,
+      shadow: true,
+      glow: false,
+      texture: true,
+      animation: true,
+      customization: true,
+    },
+    acousticLight: {
+      oscType: 'sine',
+      pitchScale: 0.92,
+      tapStartFreq: 540,
+      tapEndFreq: 310,
+      tapDur: 0.052,
+      popStartFreq: 420,
+      popEndFreq: 820,
+      chimeNotes: [587, 784, 1047],
+      flipNotes: [392, 587],
+    },
+    acousticDark: {
+      oscType: 'sine',
+      pitchScale: 0.80,
+      tapStartFreq: 460,
+      tapEndFreq: 240,
+      tapDur: 0.058,
+      popStartFreq: 360,
+      popEndFreq: 690,
+      chimeNotes: [494, 659, 880],
+      flipNotes: [330, 494],
+    },
+    footerAccents: {
+      light: {
+        langPillAccent: '#8B5E1A',
+        appearancePillAccent: '#8B5E1A',
+        wallpaperPillAccent: '#8B5E1A',
+        aiPillAccent: '#8B5E1A',
+        rightPillAccent: '#8B5E1A',
+      },
+      dark: {
+        langPillAccent: '#E2B857',
+        appearancePillAccent: '#E2B857',
+        wallpaperPillAccent: '#E2B857',
+        aiPillAccent: '#E2B857',
+        rightPillAccent: '#E2B857',
+      },
+    },
+  },
   'liquid-glass': {
     id: 'liquid-glass',
     surfaceKind: 'glass',
@@ -123,7 +181,7 @@ export const THEME_EFFECT_DEFINITIONS: Record<ThemeEffectId, ThemeEffectDefiniti
     defaultCardEffect: 'float',
     isMatteNeu: false,
     isBorderless: false,
-    paletteKind: 'letter-14',
+    paletteKind: 'family-spectrum',
     blurDefault: '0px',
     saturateDefault: '100%',
     capabilities: {
@@ -760,7 +818,7 @@ export function getThemeEffectDefinition(effectId?: ThemeEffectId | ActiveThemeF
   if (effectId && effectId in THEME_EFFECT_DEFINITIONS) {
     return THEME_EFFECT_DEFINITIONS[effectId as ThemeEffectId];
   }
-  return THEME_EFFECT_DEFINITIONS['cowhide-leather'];
+  return THEME_EFFECT_DEFINITIONS['dong-son-bronze'];
 }
 
 export function getThemeAcousticPreset(
@@ -795,6 +853,7 @@ export function getThemeFooterAccents(
   const base = def.footerAccents[scheme];
   if (
     paletteKind === 'letter-14' &&
+    def.id !== 'dong-son-bronze' &&
     def.id !== 'cowhide-leather' &&
     def.id !== 'walnut-wood' &&
     def.id !== 'deep-ocean' &&
@@ -895,6 +954,29 @@ function buildWeatherIconPaletteForEffect(
   mechanism: ThemeMechanismMode
 ): ThemeWeatherIconPalette {
   switch (effectId) {
+    case 'dong-son-bronze':
+      return {
+        sunCoreStops: ['#FFFDF2', '#F5D67B', '#C79634', '#7C5312'],
+        sunCoronaStop: isDark ? '#E2B857' : '#A87624',
+        sunStroke: '#F0CF7B',
+        cloudWarmStops: ['#FFFDF5', '#F3E5BF', '#C5A25A'],
+        cloudCoolStops: ['#F7F4EA', '#E5D8BA', '#C5A25A'],
+        boltStops: ['#FEF9C3', '#E2B857', '#8B5E1A'],
+        boltStroke: '#FFFDF2',
+        rainDrops: ['#F5D67B', '#C79634', '#8B5E1A'],
+        ambientGlow: isDark ? 'rgba(226, 184, 87, 0.36)' : 'rgba(139, 94, 26, 0.24)',
+        pedestalBg: isDark
+          ? 'linear-gradient(145deg, rgba(58, 46, 22, 0.94) 0%, rgba(28, 23, 12, 0.98) 100%)'
+          : 'linear-gradient(145deg, rgba(252, 247, 232, 0.96) 0%, rgba(235, 220, 182, 0.94) 100%)',
+        pedestalBorder: isDark
+          ? '1.5px solid rgba(226, 184, 87, 0.56)'
+          : '1.5px solid rgba(139, 94, 26, 0.42)',
+        pedestalShadow: isDark
+          ? '0 8px 18px -4px rgba(5, 4, 1, 0.72), 0 3px 6px rgba(0,0,0,0.48), inset 0 1.5px 2px rgba(240, 207, 123, 0.34)'
+          : '0 7px 14px -4px rgba(86, 62, 18, 0.24), 0 2px 5px rgba(86, 62, 18, 0.14), inset 0 1.5px 2px rgba(255, 252, 240, 0.94)',
+        glyphShadow: 'drop-shadow(0 5px 8px rgba(42, 30, 8, 0.44))',
+      };
+
     case 'cowhide-leather':
       return {
         sunCoreStops: ['#FFFBEB', '#FCD34D', '#D97706', '#92400E'],
@@ -1261,6 +1343,46 @@ export function buildThemeComponentPresets(
     : '0 0 10px rgba(79, 70, 229, 0.75)';
 
   switch (effectId) {
+    case 'dong-son-bronze': {
+      const bronzeBg = isDark
+        ? 'linear-gradient(135deg, #C79634 0%, #8B5E1A 55%, #5C3D0E 100%)'
+        : 'linear-gradient(135deg, #A87624 0%, #8B5E1A 55%, #5C3D0E 100%)';
+      const bronzeBorder = isDark ? 'rgba(226, 184, 87, 0.56)' : 'rgba(139, 94, 26, 0.46)';
+      const bronzeShadow = isDark
+        ? '0 6px 18px rgba(0, 0, 0, 0.58), inset 0 1px 1.5px rgba(240, 207, 123, 0.32)'
+        : '0 6px 14px rgba(86, 62, 18, 0.22), inset 0 1px 1px rgba(255, 252, 238, 0.88)';
+      buttons = {
+        ...buttons,
+        primaryBg: bronzeBg,
+        primaryText: '#FFFDF5',
+        primaryBorder: bronzeBorder,
+        primaryShadow: bronzeShadow,
+        secondaryBg: isDark ? 'rgba(34, 28, 16, 0.94)' : '#FBF6E8',
+        secondaryText: isDark ? '#FFF9E6' : '#3C2A0D',
+        secondaryBorder: bronzeBorder,
+      };
+      socialIconVariants = {
+        emailBg: bronzeBg,
+        phoneBg: bronzeBg,
+        linkedinBg: bronzeBg,
+        websiteBg: bronzeBg,
+        pdfBg: isDark
+          ? 'linear-gradient(135deg, #2D7A67 0%, #1B5244 100%)'
+          : 'linear-gradient(135deg, #1E6052 0%, #144339 100%)',
+        borderColor: bronzeBorder,
+        glowShadow: bronzeShadow,
+        iconColor: '#FFFDF5',
+      };
+      sparklineStroke = isDark ? '#E2B857' : '#8B5E1A';
+      starColor = isDark ? '#F0CF7B' : '#B8860B';
+      kpiBadgeBg = isDark ? '#2D7A67' : '#1E6052';
+      magneticCursorColor = isDark ? 'rgba(226, 184, 87, 0.92)' : 'rgba(139, 94, 26, 0.90)';
+      magneticCursorGlow = isDark
+        ? '0 0 10px rgba(226, 184, 87, 0.78)'
+        : '0 0 10px rgba(139, 94, 26, 0.65)';
+      break;
+    }
+
     case 'cowhide-leather': {
       const saddleBg = isDark
         ? 'linear-gradient(135deg, #8B5A2B 0%, #522E10 100%)'
@@ -2215,6 +2337,133 @@ export function buildThemeColorPalette(
       };
     }
 
+    case 'dong-son-bronze': {
+      if (!isDark) {
+        return {
+          background: {
+            pageBg: '#EFE7D4',
+            pageBgSecondary: '#E5D8BA',
+            pageBgGradient:
+              ctx?.fallbackGradient ||
+              'radial-gradient(circle at 20% 18%, rgba(184, 134, 11, 0.16) 0%, transparent 54%), radial-gradient(circle at 82% 24%, rgba(30, 96, 82, 0.10) 0%, transparent 52%), linear-gradient(148deg, #F6EED9 0%, #E7D6B0 52%, #D7BE8A 100%)',
+            pageOverlay: ctx?.overlayBg || 'rgba(246, 238, 217, 0.10)',
+            ambientColor: 'rgba(139, 94, 26, 0.14)',
+            wallpaperOverlay: 'rgba(246, 238, 217, 0.12)',
+          },
+          brand: {
+            primary: '#8B5E1A',
+            primaryHover: '#6F4A12',
+            primaryActive: '#56390C',
+            primarySoft: 'rgba(139, 94, 26, 0.14)',
+            primaryContrast: '#FFFDF5',
+            secondary: '#1E6052',
+            secondaryHover: '#164A3F',
+            secondarySoft: 'rgba(30, 96, 82, 0.14)',
+            secondaryContrast: '#FFFDF5',
+            accent: '#B8860B',
+            accentHover: '#9A6F07',
+            accentSoft: 'rgba(184, 134, 11, 0.18)',
+            accentContrast: '#FFFFFF',
+          },
+          surface: {
+            surface: '#FBF6E8',
+            surfaceSecondary: '#F4EBD3',
+            surfaceTertiary: '#EBE0C0',
+            surfaceElevated: '#FFFDF5',
+            surfaceNested: '#E5D5AE',
+            surfaceInteractive: '#FCF7EA',
+          },
+          text: {
+            textPrimary: '#281F10',
+            textHeading: '#1C150A',
+            textSecondary: '#514127',
+            textMuted: '#725D3A',
+            textInverse: '#FFFDF5',
+            textLink: '#8B5E1A',
+          },
+          border: {
+            border: 'rgba(139, 94, 26, 0.36)',
+            borderSubtle: 'rgba(139, 94, 26, 0.24)',
+            borderStrong: 'rgba(139, 94, 26, 0.54)',
+            borderFocus: '#8B5E1A',
+            divider: 'rgba(139, 94, 26, 0.20)',
+          },
+          interactive: {
+            buttonPrimary: 'linear-gradient(135deg, #A87624 0%, #8B5E1A 55%, #5C3D0E 100%)',
+            buttonPrimaryHover: 'linear-gradient(135deg, #94661C 0%, #6F4A12 55%, #4A3009 100%)',
+            buttonSecondary: '#EBE0C0',
+            tabActive: '#8B5E1A',
+            tabHover: 'rgba(139, 94, 26, 0.12)',
+            link: '#8B5E1A',
+            selection: 'rgba(139, 94, 26, 0.20)',
+            focusRing: '#8B5E1A',
+          },
+          status,
+        };
+      }
+      return {
+        background: {
+          pageBg: '#12100B',
+          pageBgSecondary: '#1B170F',
+          pageBgGradient:
+            ctx?.fallbackGradient ||
+            'radial-gradient(circle at 20% 18%, rgba(226, 184, 87, 0.16) 0%, transparent 54%), radial-gradient(circle at 82% 24%, rgba(79, 179, 152, 0.12) 0%, transparent 52%), linear-gradient(148deg, #1E1A11 0%, #14110B 52%, #0D0B07 100%)',
+          pageOverlay: ctx?.overlayBg || 'rgba(18, 16, 11, 0.20)',
+          ambientColor: 'rgba(226, 184, 87, 0.16)',
+          wallpaperOverlay: 'rgba(18, 16, 11, 0.26)',
+        },
+        brand: {
+          primary: '#E2B857',
+          primaryHover: '#F0CF7B',
+          primaryActive: '#C79634',
+          primarySoft: 'rgba(226, 184, 87, 0.16)',
+          primaryContrast: '#14110B',
+          secondary: '#4FB398',
+          secondaryHover: '#6ED1B6',
+          secondarySoft: 'rgba(79, 179, 152, 0.18)',
+          secondaryContrast: '#0C1814',
+          accent: '#F0CF7B',
+          accentHover: '#FCE4A6',
+          accentSoft: 'rgba(240, 207, 123, 0.18)',
+          accentContrast: '#14110B',
+        },
+        surface: {
+          surface: '#1F1B12',
+          surfaceSecondary: '#272216',
+          surfaceTertiary: '#2F281A',
+          surfaceElevated: '#38301F',
+          surfaceNested: '#17140D',
+          surfaceInteractive: '#312A1B',
+        },
+        text: {
+          textPrimary: '#F7EED7',
+          textHeading: '#FFF9E6',
+          textSecondary: '#D8C7A2',
+          textMuted: '#A9956D',
+          textInverse: '#14110B',
+          textLink: '#E2B857',
+        },
+        border: {
+          border: 'rgba(226, 184, 87, 0.36)',
+          borderSubtle: 'rgba(226, 184, 87, 0.24)',
+          borderStrong: 'rgba(226, 184, 87, 0.56)',
+          borderFocus: '#E2B857',
+          divider: 'rgba(226, 184, 87, 0.22)',
+        },
+        interactive: {
+          buttonPrimary: 'linear-gradient(135deg, #C79634 0%, #94661C 55%, #63420D 100%)',
+          buttonPrimaryHover: 'linear-gradient(135deg, #D9A842 0%, #A87624 55%, #754E10 100%)',
+          buttonSecondary: '#2F281A',
+          tabActive: '#E2B857',
+          tabHover: 'rgba(226, 184, 87, 0.14)',
+          link: '#E2B857',
+          selection: 'rgba(226, 184, 87, 0.24)',
+          focusRing: '#E2B857',
+        },
+        status,
+      };
+    }
+
     case 'cowhide-leather': {
       if (!isDark) {
         return {
@@ -2914,36 +3163,36 @@ export function buildThemeColorPalette(
       if (!isDark) {
         return {
           background: {
-            pageBg: '#EAF1FB',
-            pageBgSecondary: '#DFEAFA',
+            pageBg: '#EEF3FB',
+            pageBgSecondary: '#E3ECFA',
             pageBgGradient:
               ctx?.fallbackGradient ||
-              'radial-gradient(circle at 18% 18%, rgba(0, 120, 212, 0.16) 0%, transparent 48%), radial-gradient(circle at 82% 24%, rgba(79, 70, 229, 0.12) 0%, transparent 48%), linear-gradient(145deg, #EAF1FB 0%, #DFEAFA 52%, #D5E4F7 100%)',
+              'radial-gradient(circle at 18% 18%, rgba(79, 70, 229, 0.14) 0%, transparent 48%), radial-gradient(circle at 82% 24%, rgba(2, 132, 199, 0.14) 0%, transparent 48%), radial-gradient(circle at 52% 84%, rgba(219, 39, 119, 0.10) 0%, transparent 50%), linear-gradient(145deg, #EEF3FB 0%, #E3ECFA 52%, #DAE6F8 100%)',
             pageOverlay: ctx?.overlayBg || 'rgba(248, 251, 255, 0.08)',
-            ambientColor: 'rgba(0, 120, 212, 0.12)',
-            wallpaperOverlay: 'rgba(234, 241, 251, 0.10)',
+            ambientColor: 'rgba(79, 70, 229, 0.12)',
+            wallpaperOverlay: 'rgba(238, 243, 251, 0.10)',
           },
           brand: {
-            primary: '#0067C0',
-            primaryHover: '#005A9E',
-            primaryActive: '#004578',
-            primarySoft: 'rgba(0, 103, 192, 0.12)',
+            primary: '#4F46E5',
+            primaryHover: '#4338CA',
+            primaryActive: '#3730A3',
+            primarySoft: 'rgba(79, 70, 229, 0.12)',
             primaryContrast: '#FFFFFF',
-            secondary: '#4F46E5',
-            secondaryHover: '#4338CA',
-            secondarySoft: 'rgba(79, 70, 229, 0.12)',
+            secondary: '#0284C7',
+            secondaryHover: '#0369A1',
+            secondarySoft: 'rgba(2, 132, 199, 0.12)',
             secondaryContrast: '#FFFFFF',
-            accent: '#0284C7',
-            accentHover: '#0369A1',
-            accentSoft: 'rgba(2, 132, 199, 0.14)',
+            accent: '#DB2777',
+            accentHover: '#BE185D',
+            accentSoft: 'rgba(219, 39, 119, 0.14)',
             accentContrast: '#FFFFFF',
           },
           surface: {
-            surface: 'rgba(248, 251, 255, 0.84)',
-            surfaceSecondary: 'rgba(248, 251, 255, 0.72)',
-            surfaceTertiary: 'rgba(241, 246, 254, 0.76)',
-            surfaceElevated: 'rgba(255, 255, 255, 0.92)',
-            surfaceNested: 'rgba(255, 255, 255, 0.80)',
+            surface: 'rgba(255, 255, 255, 0.84)',
+            surfaceSecondary: 'rgba(248, 251, 255, 0.76)',
+            surfaceTertiary: 'rgba(241, 246, 254, 0.80)',
+            surfaceElevated: 'rgba(255, 255, 255, 0.94)',
+            surfaceNested: 'rgba(255, 255, 255, 0.82)',
             surfaceInteractive: 'rgba(255, 255, 255, 0.90)',
           },
           text: {
@@ -2952,24 +3201,24 @@ export function buildThemeColorPalette(
             textSecondary: '#334155',
             textMuted: '#475569',
             textInverse: '#FFFFFF',
-            textLink: '#0067C0',
+            textLink: '#4F46E5',
           },
           border: {
-            border: 'rgba(255, 255, 255, 0.76)',
-            borderSubtle: 'rgba(0, 103, 192, 0.16)',
-            borderStrong: 'rgba(0, 103, 192, 0.36)',
-            borderFocus: '#0067C0',
+            border: 'rgba(255, 255, 255, 0.80)',
+            borderSubtle: 'rgba(79, 70, 229, 0.16)',
+            borderStrong: 'rgba(79, 70, 229, 0.36)',
+            borderFocus: '#4F46E5',
             divider: 'rgba(15, 23, 42, 0.10)',
           },
           interactive: {
-            buttonPrimary: 'linear-gradient(135deg, #0078D4 0%, #2563EB 55%, #4F46E5 100%)',
-            buttonPrimaryHover: 'linear-gradient(135deg, #0067C0 0%, #1D4ED8 55%, #4338CA 100%)',
-            buttonSecondary: 'rgba(255, 255, 255, 0.82)',
-            tabActive: '#0067C0',
-            tabHover: 'rgba(0, 103, 192, 0.10)',
-            link: '#0067C0',
-            selection: 'rgba(0, 103, 192, 0.18)',
-            focusRing: '#0067C0',
+            buttonPrimary: 'linear-gradient(135deg, #4F46E5 0%, #2563EB 52%, #0891B2 100%)',
+            buttonPrimaryHover: 'linear-gradient(135deg, #4338CA 0%, #1D4ED8 52%, #0E7490 100%)',
+            buttonSecondary: 'rgba(255, 255, 255, 0.84)',
+            tabActive: '#4F46E5',
+            tabHover: 'rgba(79, 70, 229, 0.10)',
+            link: '#4F46E5',
+            selection: 'rgba(79, 70, 229, 0.18)',
+            focusRing: '#4F46E5',
           },
           status,
         };
@@ -2980,30 +3229,30 @@ export function buildThemeColorPalette(
           pageBgSecondary: '#11182B',
           pageBgGradient:
             ctx?.fallbackGradient ||
-            'radial-gradient(circle at 18% 18%, rgba(96, 205, 255, 0.18) 0%, transparent 48%), radial-gradient(circle at 82% 24%, rgba(129, 140, 248, 0.16) 0%, transparent 48%), linear-gradient(145deg, #0A0F1C 0%, #11182B 52%, #070B14 100%)',
+            'radial-gradient(circle at 18% 18%, rgba(129, 140, 248, 0.18) 0%, transparent 48%), radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.16) 0%, transparent 48%), radial-gradient(circle at 52% 84%, rgba(244, 114, 182, 0.12) 0%, transparent 50%), linear-gradient(145deg, #0A0F1C 0%, #11182B 52%, #070B14 100%)',
           pageOverlay: ctx?.overlayBg || 'rgba(10, 15, 28, 0.22)',
-          ambientColor: 'rgba(96, 205, 255, 0.16)',
+          ambientColor: 'rgba(129, 140, 248, 0.16)',
           wallpaperOverlay: 'rgba(10, 15, 28, 0.28)',
         },
         brand: {
-          primary: '#60CDFF',
-          primaryHover: '#93DEFF',
-          primaryActive: '#38BDF8',
-          primarySoft: 'rgba(96, 205, 255, 0.16)',
+          primary: '#818CF8',
+          primaryHover: '#A5B4FC',
+          primaryActive: '#6366F1',
+          primarySoft: 'rgba(129, 140, 248, 0.16)',
           primaryContrast: '#07111E',
-          secondary: '#818CF8',
-          secondaryHover: '#A5B4FC',
-          secondarySoft: 'rgba(129, 140, 248, 0.18)',
+          secondary: '#38BDF8',
+          secondaryHover: '#7DD3FC',
+          secondarySoft: 'rgba(56, 189, 248, 0.18)',
           secondaryContrast: '#07111E',
-          accent: '#38BDF8',
-          accentHover: '#7DD3FC',
-          accentSoft: 'rgba(56, 189, 248, 0.18)',
+          accent: '#F472B6',
+          accentHover: '#F9A8D4',
+          accentSoft: 'rgba(244, 114, 182, 0.18)',
           accentContrast: '#07111E',
         },
         surface: {
           surface: '#12192B',
           surfaceSecondary: 'rgba(17, 24, 42, 0.78)',
-          surfaceTertiary: 'rgba(24, 34, 58, 0.72)',
+          surfaceTertiary: 'rgba(24, 34, 58, 0.74)',
           surfaceElevated: '#1A243E',
           surfaceNested: 'rgba(14, 21, 38, 0.80)',
           surfaceInteractive: 'rgba(32, 44, 72, 0.84)',
@@ -3014,24 +3263,24 @@ export function buildThemeColorPalette(
           textSecondary: '#CBD5E1',
           textMuted: '#94A3B8',
           textInverse: '#07111E',
-          textLink: '#60CDFF',
+          textLink: '#818CF8',
         },
         border: {
           border: 'rgba(255, 255, 255, 0.16)',
-          borderSubtle: 'rgba(96, 205, 255, 0.20)',
-          borderStrong: 'rgba(96, 205, 255, 0.42)',
-          borderFocus: '#60CDFF',
+          borderSubtle: 'rgba(129, 140, 248, 0.20)',
+          borderStrong: 'rgba(129, 140, 248, 0.42)',
+          borderFocus: '#818CF8',
           divider: 'rgba(255, 255, 255, 0.14)',
         },
         interactive: {
-          buttonPrimary: 'linear-gradient(135deg, #60CDFF 0%, #38BDF8 55%, #818CF8 100%)',
-          buttonPrimaryHover: 'linear-gradient(135deg, #93DEFF 0%, #60CDFF 55%, #A5B4FC 100%)',
+          buttonPrimary: 'linear-gradient(135deg, #6366F1 0%, #2563EB 52%, #06B6D4 100%)',
+          buttonPrimaryHover: 'linear-gradient(135deg, #818CF8 0%, #3B82F6 52%, #22D3EE 100%)',
           buttonSecondary: 'rgba(24, 34, 58, 0.84)',
-          tabActive: '#60CDFF',
-          tabHover: 'rgba(96, 205, 255, 0.14)',
-          link: '#60CDFF',
-          selection: 'rgba(96, 205, 255, 0.24)',
-          focusRing: '#60CDFF',
+          tabActive: '#818CF8',
+          tabHover: 'rgba(129, 140, 248, 0.14)',
+          link: '#818CF8',
+          selection: 'rgba(129, 140, 248, 0.24)',
+          focusRing: '#818CF8',
         },
         status,
       };

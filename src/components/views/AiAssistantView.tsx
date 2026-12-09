@@ -462,7 +462,7 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
                     data-card-title="true"
                     style={{ fontWeight: 700, textTransform: 'none', fontStyle: 'normal', transform: 'none' }}
                   >
-                    {isEn ? 'AI Assistant Tri Nhan' : 'Trợ lý AI Trí Nhân'}
+                    {isEn ? 'Tri Nhan AI Assistant' : 'Trợ lý Trí Nhân'}
                   </h1>
                 </div>
                 <p

@@ -65,13 +65,13 @@ const DOMAIN_UI_META: Record<string, DomainUiMeta> = {
     illustrationSrc: 'https://i.postimg.cc/05cJC8p7/Vien-thong-di-dong.webp',
     fallbackIllustration: 'https://i.postimg.cc/05cJC8p7/Vien-thong-di-dong.webp',
     detailKpis: [
-      { icon: 'shield-check', value: '> 98%', label: 'SLA tiếp nhận cuộc gọi', labelEn: 'Call Answer SLA' },
-      { icon: 'smile', value: '96,5%', label: 'Chỉ số hài lòng (CSAT)', labelEn: 'Customer Satisfaction' },
-      { icon: 'trending-up', value: '-20%', valueEn: '-20%', label: 'Chi phí khiếu nại cước', labelEn: 'Dispute Handling Cost' },
-      { icon: 'users', value: '< 3%', label: 'Tỷ lệ nghỉ việc nhân sự', labelEn: 'Staff Attrition Rate' },
+      { icon: 'shield-check', value: '> 98%', label: 'SLA tiếp nhận cuộc gọi', labelEn: 'Call Answer SLA', percent: 98, trend: 'up' },
+      { icon: 'smile', value: '96,5%', label: 'Chỉ số hài lòng (CSAT)', labelEn: 'Customer Satisfaction', percent: 96.5, trend: 'up' },
+      { icon: 'trending-up', value: '-20%', valueEn: '-20%', label: 'Chi phí xử lý khiếu nại cước', labelEn: 'Dispute Handling Cost', percent: 80, trend: 'down' },
+      { icon: 'users', value: '< 3%', label: 'Kiểm soát tỷ lệ nghỉ việc', labelEn: 'Staff Attrition Control', percent: 94, trend: 'down' },
     ],
-    tags: ['#ContactCenter', '#VienThong', '#24x7Ops', '#QASOP'],
-    tagsEn: ['#ContactCenter', '#TelecomCX', '#24x7Ops', '#QASOP'],
+    tags: ['#ContactCenter', '#VienThong', '#24x7Ops', '#COPC'],
+    tagsEn: ['#ContactCenter', '#TelecomCX', '#24x7Ops', '#COPC'],
   },
   '02': {
     shortTitle: 'Thương mại điện tử',
@@ -85,13 +85,13 @@ const DOMAIN_UI_META: Record<string, DomainUiMeta> = {
     illustrationSrc: 'https://i.postimg.cc/FFDJx9jD/Thuong-mai-dien-tu.webp',
     fallbackIllustration: 'https://i.postimg.cc/FFDJx9jD/Thuong-mai-dien-tu.webp',
     detailKpis: [
-      { icon: 'clock', value: '< 30s', valueEn: '< 30s', label: 'Thời gian chờ kênh Chat', labelEn: 'Chat Queue Wait Time' },
-      { icon: 'smile', value: '96,5%', label: 'Chỉ số hài lòng (CSAT)', labelEn: 'CSAT Improvement' },
-      { icon: 'rotate-ccw', value: '-30%', label: 'Tỷ lệ hủy đơn chậm hỗ trợ', labelEn: 'Support-Delay Cancellations' },
-      { icon: 'trending-up', value: '-25%', label: 'Chi phí Cost-to-Serve', labelEn: 'Cost-to-Serve Savings' },
+      { icon: 'clock', value: '< 30s', valueEn: '< 30s', label: 'Thời gian chờ Chat', labelEn: 'Chat Queue Wait Time', percent: 96, trend: 'up' },
+      { icon: 'smile', value: '96,5%', label: 'CSAT (Tăng từ 88%)', labelEn: 'CSAT (Up from 88%)', percent: 96.5, trend: 'up' },
+      { icon: 'rotate-ccw', value: '-30%', label: 'Tỷ lệ hủy đơn do chậm hỗ trợ', labelEn: 'Support-Delay Cancellations', percent: 85, trend: 'down' },
+      { icon: 'trending-up', value: '-25%', label: 'Tiết kiệm Cost-to-Serve', labelEn: 'Cost-to-Serve Savings', percent: 82, trend: 'down' },
     ],
-    tags: ['#Omnichannel', '#MegaSale', '#FraudControl', '#DisputeOps'],
-    tagsEn: ['#Omnichannel', '#MegaSale', '#FraudControl', '#DisputeOps'],
+    tags: ['#Omnichannel', '#MegaSale', '#FraudControl', '#SellerCare'],
+    tagsEn: ['#Omnichannel', '#MegaSale', '#FraudControl', '#SellerCare'],
   },
   '03': {
     shortTitle: 'Tài chính bảo hiểm',
@@ -105,13 +105,13 @@ const DOMAIN_UI_META: Record<string, DomainUiMeta> = {
     illustrationSrc: 'https://i.postimg.cc/2y8LfJf1/Dich-vu-bao-hiem.webp',
     fallbackIllustration: 'https://i.postimg.cc/2y8LfJf1/Dich-vu-bao-hiem.webp',
     detailKpis: [
-      { icon: 'zap', value: '-45%', label: 'Rút ngắn thời gian xử lý', labelEn: 'Contract Cycle Time' },
-      { icon: 'shield-check', value: '> 92%', label: 'Giải quyết lần đầu (FCR)', labelEn: 'First Contact Resolution' },
-      { icon: 'heart-handshake', value: '+15%', label: 'Cải thiện duy trì hợp đồng', labelEn: 'Policy Retention Gain' },
-      { icon: 'award', value: '95%', label: 'Cam kết chất lượng (SLA)', labelEn: 'Service Level Agreement' },
+      { icon: 'zap', value: '-45%', label: 'Thời gian xử lý yêu cầu hợp đồng', labelEn: 'Contract Cycle Time', percent: 88, trend: 'down' },
+      { icon: 'shield-check', value: '> 92%', label: 'Giải quyết ngay lần đầu (FCR)', labelEn: 'First Contact Resolution', percent: 92, trend: 'up' },
+      { icon: 'heart-handshake', value: '+15%', label: 'Duy trì hợp đồng (Retention)', labelEn: 'Policy Retention Gain', percent: 85, trend: 'up' },
+      { icon: 'award', value: '95%', label: 'Cam kết chất lượng (SLA)', labelEn: 'Service Level Agreement', percent: 95, trend: 'up' },
     ],
-    tags: ['#FinanceQA', '#Compliance', '#BaoHiem', '#RiskControl'],
-    tagsEn: ['#FinanceQA', '#Compliance', '#InsuranceCX', '#RiskControl'],
+    tags: ['#InsuranceQA', '#Compliance', '#BCP247', '#LifeCRM'],
+    tagsEn: ['#InsuranceQA', '#Compliance', '#BCP247', '#LifeCRM'],
   },
   '04': {
     shortTitle: 'Thể thao điện tử',
@@ -125,13 +125,13 @@ const DOMAIN_UI_META: Record<string, DomainUiMeta> = {
     illustrationSrc: 'https://i.postimg.cc/cC4tNjNr/The-thao-dien-tu.webp',
     fallbackIllustration: 'https://i.postimg.cc/cC4tNjNr/The-thao-dien-tu.webp',
     detailKpis: [
-      { icon: 'users', value: '~130', label: 'Nhân sự Game Support', labelEn: 'Game Support & Fraud Team' },
-      { icon: 'activity', value: '> 50.000', label: 'Yêu cầu hỗ trợ mỗi ngày', labelEn: 'Daily Support Tickets' },
-      { icon: 'clock', value: '< 30s', valueEn: '< 30s', label: 'Phản hồi đầu Ticket/Chat', labelEn: 'First Response Time' },
-      { icon: 'smile', value: '96%', label: 'Chỉ số hài lòng người chơi', labelEn: 'Player CSAT Score' },
+      { icon: 'clock', value: '< 30s', valueEn: '< 30s', label: 'Phản hồi ban đầu Ticket/Chat', labelEn: 'First Response Time', percent: 97, trend: 'up' },
+      { icon: 'smile', value: '96%', label: 'Chỉ số hài lòng (CSAT)', labelEn: 'Player CSAT Score', percent: 96, trend: 'up' },
+      { icon: 'activity', value: '> 50K', label: 'Yêu cầu hỗ trợ/ngày', labelEn: 'Daily Support Tickets', percent: 95, trend: 'up' },
+      { icon: 'users', value: '~130', label: 'Quy mô nhân sự chuyên trách', labelEn: 'Game Support & Fraud Team', percent: 90, trend: 'up' },
     ],
-    tags: ['#GameSupport', '#AccountSecurity', '#CongDong', '#EsportsOps'],
-    tagsEn: ['#GameSupport', '#AccountSecurity', '#Community', '#EsportsOps'],
+    tags: ['#GameSupport', '#eSports', '#AntiCheat', '#GCafe'],
+    tagsEn: ['#GameSupport', '#eSports', '#AntiCheat', '#GCafe'],
   },
   '05': {
     shortTitle: 'Thanh toán ví điện',
@@ -145,13 +145,13 @@ const DOMAIN_UI_META: Record<string, DomainUiMeta> = {
     illustrationSrc: 'https://i.postimg.cc/zvtbDjJV/Thanh-toan-dien-tu.webp',
     fallbackIllustration: 'https://i.postimg.cc/zvtbDjJV/Thanh-toan-dien-tu.webp',
     detailKpis: [
-      { icon: 'zap', value: '48h → 90s', label: 'Tự động hoàn tiền bằng RPA', labelEn: 'Automated RPA Refund' },
-      { icon: 'smile', value: '98,2%', label: 'Chỉ số hài lòng (CSAT)', labelEn: 'Digital Finance CSAT' },
-      { icon: 'award', value: '98,6%', label: 'SLA BPO (>150 vị trí)', labelEn: 'BPO Operations SLA' },
-      { icon: 'shield-check', value: '-35%', label: 'Giảm tỷ lệ sự cố vận hành', labelEn: 'Incident Reduction' },
+      { icon: 'zap', value: '~90s', label: 'Hoàn tiền RPA (từ 48 giờ)', labelEn: 'Automated RPA Refund (from 48h)', percent: 98, trend: 'up' },
+      { icon: 'smile', value: '98,2%', label: 'Chỉ số hài lòng (CSAT)', labelEn: 'Digital Finance CSAT', percent: 98.2, trend: 'up' },
+      { icon: 'award', value: '98,6%', label: 'Cam kết chất lượng BPO (SLA)', labelEn: 'BPO Operations SLA', percent: 98.6, trend: 'up' },
+      { icon: 'shield-check', value: '-35%', label: 'Tỷ lệ sự cố vận hành', labelEn: 'Incident Reduction', percent: 86, trend: 'down' },
     ],
-    tags: ['#FintechOps', '#ViDienTu', '#ThanhToanSo', '#CoreBanking'],
-    tagsEn: ['#FintechOps', '#EWallet', '#DigitalPay', '#CoreBanking'],
+    tags: ['#FintechOps', '#EWallet', '#RPA90s', '#WarRoom'],
+    tagsEn: ['#FintechOps', '#EWallet', '#RPA90s', '#WarRoom'],
   },
   '06': {
     shortTitle: 'Xây dựng hệ thống',
@@ -165,13 +165,13 @@ const DOMAIN_UI_META: Record<string, DomainUiMeta> = {
     illustrationSrc: 'https://i.postimg.cc/L4NZVHzT/Xay-dung-he-thong.webp',
     fallbackIllustration: 'https://i.postimg.cc/L4NZVHzT/Xay-dung-he-thong.webp',
     detailKpis: [
-      { icon: 'layers', value: '10–150+', label: 'Quy mô Contact Center', labelEn: 'Contact Center Seats Built' },
-      { icon: 'clock', value: '-65%', label: 'Rút ngắn thời gian Onboarding', labelEn: 'Onboarding Time Saved' },
-      { icon: 'trending-up', value: '+40%', label: 'Cải thiện hiệu suất vận hành', labelEn: 'Operational Efficiency' },
-      { icon: 'award', value: 'Value Center', label: 'Chuyển đổi Cost → Value', labelEn: 'Cost-to-Value Shift' },
+      { icon: 'clock', value: '-65%', label: 'Thời gian đào tạo Onboarding', labelEn: 'Onboarding Time Saved', percent: 90, trend: 'down' },
+      { icon: 'trending-up', value: '+40%', label: 'Hiệu suất vận hành tổng thể', labelEn: 'Operational Efficiency', percent: 88, trend: 'up' },
+      { icon: 'layers', value: '10–150+', label: 'Quy mô Contact Center thiết lập', labelEn: 'Contact Center Seats Built', percent: 94, trend: 'up' },
+      { icon: 'award', value: '100%', label: 'Chuẩn hóa tài liệu SOP/KPI', labelEn: 'SOP/KPI Standardization', percent: 100, trend: 'up' },
     ],
-    tags: ['#CXStrategy', '#SOPMatrix', '#AICopilot', '#ValueCenter'],
-    tagsEn: ['#CXStrategy', '#SOPMatrix', '#AICopilot', '#ValueCenter'],
+    tags: ['#CXArchitecture', '#SOPMatrix', '#AICopilot', '#ValueCenter'],
+    tagsEn: ['#CXArchitecture', '#SOPMatrix', '#AICopilot', '#ValueCenter'],
   },
 };
 
@@ -1394,17 +1394,21 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                       driveServiceImg || domain.customIllustrationUrl || meta.illustrationSrc;
 
                     const accentColor =
-                      resolvedServicesTheme.familyId === 'walnut-wood' && resolvedServicesTheme.isDark
-                        ? '#F5C478'
-                        : resolvedServicesTheme.familyId === 'cowhide-leather' && resolvedServicesTheme.isDark
-                          ? '#E5B87E'
-                          : resolvedServicesTheme.familyId === 'deep-ocean' && resolvedServicesTheme.isDark
-                            ? '#38BDF8'
-                            : resolvedServicesTheme.familyId === 'mica-fluent' && !resolvedServicesTheme.isDark
-                              ? micaServiceAccents[idx % micaServiceAccents.length]
-                              : isDark
-                                ? meta.accentDark
-                                : meta.accentLight;
+                      resolvedServicesTheme.familyId === 'dong-son-bronze'
+                        ? resolvedServicesTheme.isDark
+                          ? '#E2B857'
+                          : '#8B5E1A'
+                        : resolvedServicesTheme.familyId === 'cowhide-leather'
+                          ? resolvedServicesTheme.isDark
+                            ? '#E5B87E'
+                            : '#8B4513'
+                          : resolvedServicesTheme.familyId === 'mica-fluent'
+                            ? resolvedServicesTheme.isDark
+                              ? meta.accentDark
+                              : micaServiceAccents[idx % micaServiceAccents.length]
+                            : isDark
+                              ? meta.accentDark
+                              : meta.accentLight;
                     const bentoTpl = isFlatSoftLight
                       ? DOMAIN_FLAT_LIGHT_TEMPLATES[domain.id] || DOMAIN_FLAT_LIGHT_TEMPLATES['01']
                       : DOMAIN_BENTO_TEMPLATES[domain.id] || DOMAIN_BENTO_TEMPLATES['01'];
@@ -1464,7 +1468,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                         data-service-slot={domain.id}
                         data-expanded={isSelectedCard ? 'true' : 'false'}
                         className={cn(
-                          'service-card-grid-slot relative w-full h-full min-h-[196px] sm:min-h-[216px]',
+                          'service-card-grid-slot relative w-full h-full min-h-0 self-stretch',
                           isSelectedCard && 'service-card-grid-slot--expanded'
                         )}
                       >
@@ -1633,7 +1637,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                           '--service-card-img-url': `url("${serviceImage}")`,
                         } as React.CSSProperties}
                         className={cn(
-                          'u420-t service-card domain-card service-theme-card bento-card bento-border group relative rounded-[var(--radius-card,14px)] p-[var(--grid-cards-padding,var(--space-card-padding,16px))] box-border w-full h-auto min-h-0 flex flex-col justify-between text-left cursor-pointer overflow-hidden card-bounce',
+                          'u420-t service-card domain-card service-theme-card bento-card bento-border group relative rounded-[var(--radius-card,14px)] p-[var(--grid-cards-padding,var(--space-card-padding,16px))] box-border w-full h-full min-h-0 flex flex-col justify-between gap-3 text-left cursor-pointer overflow-hidden card-bounce',
                           isOtherDimmed && 'service-card--sibling-hidden',
                           isFlipAnimating && 'service-card--flip-animating',
                           isFlatSoftLight
@@ -1644,19 +1648,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                             : 'service-card-theme-adaptive text-[var(--text-primary)]'
                         )}
                       >
-                        {/* Ambient Glowing Orb chỉ hiển thị trên Flat Soft UI hoặc nền kính trong suốt */}
-                        {(isFlatSoftLight || resolvedServicesTheme.effect.surfaceKind === 'glass') && (
-                          <div
-                            className={cn(
-                              'absolute -right-12 -top-12 w-48 h-48 rounded-full blur-3xl pointer-events-none',
-                              isFlatSoftLight
-                                ? cn('opacity-65', bentoTpl.orbClass)
-                                : 'opacity-25 bg-[var(--service-card-active-accent)]'
-                            )}
-                          />
-                        )}
-
-                        {/* 3-Part Flexible Card Body */}
+                        {/* 3-Part Content-Fit Card Body */}
                         <div className="service-card-body relative z-10 flex flex-col flex-1 min-h-0 justify-between gap-2.5 w-full min-w-0">
                           {/* TOP: Creator Studio Header (Icon + Title + Lucian #420 Hover SVG Badge) */}
                           <div className="flex flex-col gap-2 min-w-0 shrink-0">

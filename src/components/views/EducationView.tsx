@@ -5,6 +5,7 @@ import { WebIcon } from '@/components/ui/WebIcon';
 import { formatCardTitle } from '@/lib/utils';
 import { useLanguage } from '@/context/LanguageContext';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
+import { PageBannerCard } from '@/components/common/PageBannerCard';
 import { EducationReadingRoom } from './education/EducationReadingRoom';
 import {
   EDUCATION_COURSES,
@@ -222,16 +223,18 @@ export const EducationView: React.FC<EducationViewProps> = () => {
             id="education-main-scroll-viewport"
             className="main-card-scroll-viewport w-full max-w-full min-w-0 h-full flex-1 min-h-0 flex flex-col items-stretch justify-start overflow-hidden no-scrollbar box-border"
           >
-            <EducationReadingRoom
-              courses={EDUCATION_COURSES}
-              verificationMap={CREDENTIAL_VERIFICATION_MAP}
-              isEn={isEn}
-              disableEscapeKey={isLightboxOpen || Boolean(verifyingCourse)}
-              onDetailStateChange={setIsDetailOpen}
-              onNavigateSkillToSwot={handleNavigateSkillToSwot}
-              onOpenVerifyModal={handleOpenVerifyModal}
-              onOpenLightbox={handleOpenLightbox}
-            />
+            <div className="relative flex-1 min-h-0 w-full flex flex-col overflow-hidden">
+              <EducationReadingRoom
+                courses={EDUCATION_COURSES}
+                verificationMap={CREDENTIAL_VERIFICATION_MAP}
+                isEn={isEn}
+                disableEscapeKey={isLightboxOpen || Boolean(verifyingCourse)}
+                onDetailStateChange={setIsDetailOpen}
+                onNavigateSkillToSwot={handleNavigateSkillToSwot}
+                onOpenVerifyModal={handleOpenVerifyModal}
+                onOpenLightbox={handleOpenLightbox}
+              />
+            </div>
           </div>
         </div>
       </div>

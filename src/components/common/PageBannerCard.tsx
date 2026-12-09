@@ -63,7 +63,7 @@ export const PageBannerCard: React.FC<PageBannerCardProps> = React.memo(
         data-card-elevation="elevated"
         data-card-interaction="static"
         className={cn(
-          'banner-card hero-banner group w-full max-w-full rounded-[var(--radius-banner,14px)] overflow-hidden relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 px-3.5 py-2.5 sm:px-5 sm:py-3 z-20 transition-all duration-300 box-border text-left',
+          'banner-card hero-banner w-full max-w-full rounded-[var(--radius-banner,14px)] overflow-hidden relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 px-3.5 py-2.5 sm:px-5 sm:py-3 z-20 box-border text-left',
           className
         )}
       >

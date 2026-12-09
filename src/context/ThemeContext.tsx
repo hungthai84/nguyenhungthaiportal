@@ -110,8 +110,12 @@ import {
   FIXED_DESIGN_SYSTEM_DARK_STYLE,
   FIXED_DESIGN_SYSTEM_LIGHT_STYLE,
   MATERIAL_SYNC_EVENT,
+  getMaterialNativeAppearance,
 } from '../config/ui/materialTokens';
-import { mapLegacyThemeToMaterialId, resolveMaterial } from '../config/ui/materialResolver';
+import {
+  mapLegacyThemeToMaterialId,
+  resolveMaterial,
+} from '../config/ui/materialResolver';
 import {
   applyMaterialToDom,
   migrateMaterialFromLegacyStorage,
@@ -130,7 +134,11 @@ const MATERIAL_THEME_STYLE_PAIR: Record<
   string,
   { light: CardStyleMode; dark: CardStyleMode }
 > = {
+  'dong-son-bronze': { light: 'light-dong-son-bronze', dark: 'dong-son-bronze' },
   'cowhide-leather': { light: 'light-cowhide-leather', dark: 'cowhide-leather' },
+  'mica-fluent': { light: 'mica-fluent', dark: 'dark-mica-fluent' },
+  bento: { light: 'mica-fluent', dark: 'dark-mica-fluent' },
+  'soft-plastic': { light: 'mica-fluent', dark: 'dark-mica-fluent' },
 };
 
 function getThemeStyleForMaterial(matId: MaterialId, wantDark: boolean): CardStyleMode {
@@ -239,11 +247,13 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     materialId: MaterialId;
   } | null>(null);
   if (!initialBootRef.current) {
-    const schemeMode = readInitialColorSchemeMode();
-    const rawCardStyle = readInitialCardStyle(schemeMode);
-    const initialDark = resolveCardStyleDark(rawCardStyle);
-    const canonicalStyle = resolveFixedDesignSystemStyle(initialDark);
+    const rawSchemeMode = readInitialColorSchemeMode();
+    const rawCardStyle = readInitialCardStyle(rawSchemeMode);
     const migrated = migrateMaterialFromLegacyStorage();
+    const nativeAppearance = getMaterialNativeAppearance(migrated.materialId);
+    const initialDark = nativeAppearance === 'dark';
+    const schemeMode: ColorSchemeMode = initialDark ? 'dark' : 'light';
+    const canonicalStyle = getThemeStyleForMaterial(migrated.materialId, initialDark);
     initialBootRef.current = {
       schemeMode,
       rawCardStyle,
@@ -385,17 +395,20 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   );
 
   /**
-   * Independent UMS Material switcher.
-   * Strictly follows Section 7 rules:
-   * - Validates Material ID against Registry
-   * - Updates only materialId & Material DOM tokens
-   * - Syncs automatic theme-bg-* wallpaper to match the selected Material (preserving custom/'none' wallpapers)
-   * - Persists exclusively via materialRuntime & themePersistence
-   * - NEVER calls setCardStyle or mutates Appearance, Brand Colors, Radius, or Card Effect
+   * UMS Material switcher with native Light/Dark appearance mapping per material:
+   * - 'dong-son-bronze' -> Light ('light-dong-son-bronze')
+   * - 'cowhide-leather' -> Dark ('cowhide-leather')
+   * - 'mica-fluent'     -> Light ('mica-fluent')
+   * - 'bento'           -> Dark ('dark-mica-fluent')
    */
   const setMaterial = useCallback((id: MaterialId) => {
     if (!isValidMaterialId(id)) return;
-    if (materialIdRef.current === id) return;
+    const wantDark = getMaterialNativeAppearance(id) === 'dark';
+    const nextScheme: ColorSchemeMode = wantDark ? 'dark' : 'light';
+    const nextStyle = getThemeStyleForMaterial(id, wantDark);
+    if (materialIdRef.current === id && cardStyleRef.current === nextStyle) return;
+
+    triggerThemeCrossFade(560);
     triggerMaterialTransition();
     materialIdRef.current = id;
     setMaterialIdState(id);
@@ -403,15 +416,48 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     window.dispatchEvent(new CustomEvent(MATERIAL_SYNC_EVENT, { detail: id }));
 
     const currentWp = activeWallpaperRef.current;
-    if (currentWp?.id !== 'none') {
-      const wantDark = resolveCardStyleDark(cardStyleRef.current);
-      const nextWp = getDefaultWallpaperForMaterial(id, wantDark);
-      if (nextWp && nextWp.id !== currentWp?.id) {
-        persistActiveWallpaper(nextWp, { isManualCustom: false });
-        activeWallpaperRef.current = nextWp;
-        setActiveWallpaper(nextWp);
-        window.dispatchEvent(new CustomEvent(WALLPAPER_SYNC_EVENT, { detail: nextWp }));
-      }
+    const isManualCustomWp =
+      Boolean(currentWp?.id) &&
+      currentWp.id !== 'none' &&
+      !currentWp.id.startsWith('theme-bg-') &&
+      currentWp.id !== THEME_DEFAULT_WALLPAPER_ID[cardStyleRef.current];
+
+    const nextWp =
+      currentWp?.id === 'none' || isManualCustomWp
+        ? currentWp
+        : getDefaultWallpaperForMaterial(id, wantDark);
+
+    const nextDefaultEffect = THEME_CARD_SPECS[nextStyle]?.defaultCardEffect || DEFAULT_CARD_EFFECT;
+    const nextEffect = sanitizeCardEffect(cardEffectRef.current, nextStyle);
+    persistActiveThemeSelection({
+      themeId: nextStyle,
+      colorSchemeMode: nextScheme,
+      isDark: wantDark,
+      isManualSwitch: false,
+      hasCustomWallpaper: isManualCustomWp,
+      customSurfaceColor: customSurfaceColorRef.current,
+      customPrimaryColor: 'default',
+      cardEffect: nextEffect,
+      defaultCardEffect: nextDefaultEffect,
+      wallpaper: nextWp,
+    });
+    cardStyleRef.current = nextStyle;
+    setCardStyleState(nextStyle);
+    setColorSchemeModeState(nextScheme);
+    // Reset any previous custom primary override so the material's own dedicated or 14-color palette takes effect cleanly
+    if (customPrimaryColorRef.current !== 'default') {
+      customPrimaryColorRef.current = 'default';
+      setCustomPrimaryColorState('default');
+      window.dispatchEvent(new CustomEvent(CUSTOM_PRIMARY_COLOR_SYNC_EVENT, { detail: 'default' }));
+    }
+    window.dispatchEvent(new CustomEvent(CARD_STYLE_SYNC_EVENT, { detail: nextStyle }));
+    window.dispatchEvent(new CustomEvent(COLOR_SCHEME_MODE_SYNC_EVENT, { detail: nextScheme }));
+
+    if (nextWp && nextWp.id !== currentWp?.id) {
+      persistActiveWallpaper(nextWp, { isManualCustom: false });
+      activeWallpaperRef.current = nextWp;
+      setActiveWallpaper(nextWp);
+      window.dispatchEvent(new CustomEvent(WALLPAPER_SYNC_EVENT, { detail: nextWp }));
     }
   }, []);
 
@@ -564,7 +610,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
    */
   const applyAppearanceInternal = useCallback(
     (wantDark: boolean, schemeOverride?: ColorSchemeMode) => {
-      const normalized = resolveFixedDesignSystemStyle(wantDark);
+      const normalized = getThemeStyleForMaterial(materialIdRef.current, wantDark);
       if (cardStyleRef.current !== normalized) {
         triggerThemeCrossFade(560);
         triggerMaterialTransition();
@@ -647,7 +693,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     const checkTimeTheme = () => {
       const hour = new Date().getHours();
       const isNight = hour >= 18 || hour < 6;
-      const targetStyle = resolveFixedDesignSystemStyle(isNight);
+      const targetStyle = getThemeStyleForMaterial(materialIdRef.current, isNight);
       if (targetStyle !== cardStyleRef.current) {
         applyAppearanceInternal(isNight);
       }
@@ -781,7 +827,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     };
     const handleCardStyleSync = (e: Event) => {
       const nextStyle = normalizeCardStyle((e as CustomEvent<string>).detail);
-      const canonical = resolveFixedDesignSystemStyle(resolveCardStyleDark(nextStyle));
+      const canonical = getThemeStyleForMaterial(materialIdRef.current, resolveCardStyleDark(nextStyle));
       setCardStyleState((prev) => (prev === canonical ? prev : canonical));
     };
     const handleMaterialSync = (e: Event) => {
@@ -1009,7 +1055,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     }
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const syncWithSystem = (matchesDark: boolean) => {
-      const targetStyle = resolveFixedDesignSystemStyle(matchesDark);
+      const targetStyle = getThemeStyleForMaterial(materialIdRef.current, matchesDark);
       if (targetStyle !== cardStyleRef.current) {
         applyAppearanceInternal(matchesDark, 'system');
       }

@@ -170,7 +170,7 @@ describe('Global Card Design System — CSS Consolidation & Conflict Elimination
 });
 
 describe('Global Card Design System — Single Card Engine & All 18 Views Rollout', () => {
-  it('enforces opt-in 3D tilt defaults and canonical metadata contract in BentoCard.tsx & CardGrid.tsx', () => {
+  it('enforces opt-in 3D tilt defaults and canonical metadata contract in BentoCard.tsx', () => {
     const bentoTsx = readProjectFile('src/components/ui/BentoCard.tsx');
     assert.match(bentoTsx, /fxMode = 'minimal'/);
     assert.match(bentoTsx, /disableTilt = true/);
@@ -187,11 +187,6 @@ describe('Global Card Design System — Single Card Engine & All 18 Views Rollou
     assert.match(bentoTsx, /export const BentoCardSkeleton/);
     assert.match(bentoTsx, /export const BentoSubCard/);
     assert.match(bentoTsx, /export const BentoMiniCard/);
-
-    const gridTsx = readProjectFile('src/components/ui/CardGrid.tsx');
-    assert.match(gridTsx, /export const CardGrid/);
-    assert.match(gridTsx, /export const CardGridItem/);
-    assert.match(gridTsx, /global-card-grid/);
   });
 
   it('eliminates the parallel HoroscopeBentoCard engine by delegating to BentoCard', () => {
@@ -220,13 +215,10 @@ describe('Global Card Design System — Single Card Engine & All 18 Views Rollou
       'src/components/views/HoroscopeView.tsx',
       'src/components/views/MemoriesView.tsx',
       'src/components/views/SystemsView.tsx',
-      'src/components/views/InterfaceView.tsx',
       'src/components/views/ContactView.tsx',
       'src/components/views/AiAssistantView.tsx',
       'src/components/views/PdfView.tsx',
       'src/components/views/WallpaperView.tsx',
-      'src/components/views/systems/SystemBentoCard.tsx',
-      'src/components/views/interface/ThemePresetCard.tsx',
       'src/components/views/wallpaper/WallpaperGridCard.tsx',
     ];
 

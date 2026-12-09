@@ -39,7 +39,6 @@ import {
   resolveThemeFamilyId,
   resolveThemeForMechanism,
 } from './themeResolver.ts';
-import { resolveThemePreview } from './themePreview.ts';
 import {
   DEFAULT_UI_SEED_KEY,
   DEFAULT_OVERLAY_RESET_SEED_KEY,
@@ -216,15 +215,12 @@ test('themeResolver resolves 6-layer config, counterparts, mechanisms, backgroun
   for (const mode of ACTIVE_THEME_MODES) {
     const resolved = resolveTheme(mode);
     const config = resolveThemeCardConfig(mode);
-    const preview = resolveThemePreview(mode);
 
     assert.equal(resolved.id, mode);
     assert.equal(config.id, mode);
     assert.ok(resolved.effectId);
     assert.ok(resolved.acousticPreset.tapStartFreq > 0);
     assert.ok(resolved.footerAccents.langPillAccent);
-    assert.equal(preview.id, mode);
-    assert.ok(preview.sampleStyle);
 
     const toggled = resolveCounterpart(mode);
     assert.equal(isActiveCardStyle(toggled), true);
@@ -619,11 +615,6 @@ test('Extensibility test: Registering "Ocean Navy Glass Light" works end-to-end 
     assert.equal(resolveCounterpart(sampleId, true), 'cowhide-leather');
     assert.equal(resolveCounterpart(sampleId, false), sampleId);
 
-    const preview = resolveThemePreview(sampleId);
-    assert.equal(preview.id, sampleId);
-    assert.equal(preview.isMatteNeu, false);
-    assert.equal(preview.paletteKind, 'letter-14');
-
     // 4. Runtime applies attributes & dynamic runtime CSS variables cleanly
     const mockRoot = createMockDomElement();
     const mockBody = createMockDomElement();
@@ -902,23 +893,7 @@ test('Architecture Invariants: ONE THEME DOM ADAPTER & ONE STORAGE STRATEGY', ()
     'ThemeContext.tsx must not access localStorage directly; route through themePersistence.ts'
   );
 
-  // 2. InterfaceView must not read/write theme style keys directly
-  const interfaceViewSrc = fs.readFileSync(
-    path.join(rootDir, 'src/components/views/InterfaceView.tsx'),
-    'utf8'
-  );
-  assert.equal(
-    interfaceViewSrc.includes('VISUAL_THEME_MODE_STORAGE_KEY'),
-    false,
-    'InterfaceView.tsx must not directly write VISUAL_THEME_MODE_STORAGE_KEY'
-  );
-  assert.equal(
-    interfaceViewSrc.includes('LAST_STANDARD_CARD_STYLE_STORAGE_KEY'),
-    false,
-    'InterfaceView.tsx must not directly write LAST_STANDARD_CARD_STYLE_STORAGE_KEY'
-  );
-
-  // 3. Only themeRuntime.ts & themeBootScript.ts may mutate root theme identity attributes
+  // 2. Only themeRuntime.ts & themeBootScript.ts may mutate root theme identity attributes
   const walkTsFiles = (dir: string): string[] => {
     const results: string[] = [];
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -1082,15 +1057,19 @@ test('Dedicated Component Presets (buttons, weatherCard, circleStage) & External
   assert.equal(homeViewSrc.includes('isLeatherTheme'), false);
   assert.equal(homeViewSrc.includes('isOceanTheme'), false);
 
-  // 3. Verify Header pin button wrapper is placed outside <header id="app-header"> on the right
+  // 3. Verify Header pin button wrapper is placed inside <header id="app-header"> on the right
   const headerSrc = fs.readFileSync(path.join(rootDir, 'src/components/layout/Header.tsx'), 'utf8');
   assert.ok(
-    headerSrc.includes('data-element-parent="app-header-wrapper"'),
-    'Pin button wrapper must declare data-element-parent="app-header-wrapper" outside #app-header'
+    headerSrc.includes('data-element-parent="app-header"'),
+    'Pin button wrapper must declare data-element-parent="app-header" inside #app-header'
   );
   assert.ok(
-    /\{headerElement\}\s*\{pinButtonElement\}/.test(headerSrc),
-    'Pin button element must render as an external sibling after headerElement inside #app-header-wrapper'
+    headerSrc.includes('id="header-material-toggle-btn"'),
+    'Header left material switcher button must be rendered inside #app-header'
+  );
+  assert.ok(
+    headerSrc.includes('{pinButtonElement}\n    </header>'),
+    'Pin button element must render inside #app-header on the right'
   );
 
   // 4. Verify developer registration checklist note is present in theme.types.ts and themeRegistry.ts
@@ -1116,18 +1095,6 @@ test('Dynamic Website Color System & 48 Theme Palette Tokens normalize Cowhide L
         `Theme ${mode} missing required CSS variable ${cssVar}`
       );
     }
-
-    const preview = resolveThemePreview(mode);
-    assert.ok(preview.colorPalette, `${mode} preview missing colorPalette`);
-    assert.equal(preview.swatches.length, 5, `${mode} preview must have 5 Color Identity swatches`);
-    assert.deepEqual(
-      preview.swatches.map((s) => s.key),
-      ['background', 'surface', 'primary', 'secondary', 'accent']
-    );
-    assert.equal(preview.swatches[0].color, resolved.colorPalette.background.pageBg);
-    assert.equal(preview.swatches[2].color, resolved.colorPalette.brand.primary);
-    assert.equal(preview.swatches[3].color, resolved.colorPalette.brand.secondary);
-    assert.equal(preview.swatches[4].color, resolved.colorPalette.brand.accent);
   }
 
   // 2. Verify Cowhide Leather Light & Dark Color Identities are distinct and well-formed

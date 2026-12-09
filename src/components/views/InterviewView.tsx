@@ -616,7 +616,8 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
       data-element-type="container"
       data-element-page="interview"
       data-element-parent="global-content-viewport"
-      className="main-card relative w-full max-w-full min-w-0 h-full mx-0 flex-1 flex flex-row items-stretch justify-start p-0 gap-[15px] overflow-x-auto overflow-y-hidden no-scrollbar select-none text-[var(--text-primary)] font-play text-left rounded-none box-border"
+      data-no-wheel-horizontal="true"
+      className="main-card relative w-full max-w-full min-w-0 h-full mx-0 flex-1 flex flex-row items-stretch justify-start p-0 gap-[15px] overflow-hidden no-scrollbar select-none text-[var(--text-primary)] font-play text-left rounded-none box-border"
     >
       <div
         id="interview-cards-track"
@@ -894,24 +895,24 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
               className="pointer-events-none absolute inset-x-0 bottom-0 h-44 z-[5] bg-gradient-to-t from-black/85 via-black/45 to-transparent"
             />
 
-            {/* Nhãn trạng thái góc trên trái */}
-            <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20 pointer-events-none">
-              <VideoStatusBadge
-                id="interview-status-label"
-                isActiveSecondary={isPlayingVideo2}
-                label={
-                  isPlayingVideo2
-                    ? !isVideo2Ready
-                      ? language === 'en' ? 'Video 2 • Loading...' : 'Video 2 • Đang tải...'
-                      : isAudioOn
-                        ? language === 'en' ? 'Video 2 • Interviewing' : 'Video 2 • Đang phỏng vấn'
-                        : language === 'en' ? 'Video 2 • Muted' : 'Video 2 • Đang tắt âm'
-                    : isAudioOn
-                      ? language === 'en' ? 'Video 1 • Sound On' : 'Video 1 • Đang bật âm'
-                      : language === 'en' ? 'Video 1 • Standby' : 'Video 1 • Chế độ chờ'
-                }
-              />
-            </div>
+            {/* Nhãn trạng thái góc trên trái (ẩn khi Video 1 ở chế độ chờ) */}
+            {(isPlayingVideo2 || isAudioOn) && (
+              <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20 pointer-events-none">
+                <VideoStatusBadge
+                  id="interview-status-label"
+                  isActiveSecondary={isPlayingVideo2}
+                  label={
+                    isPlayingVideo2
+                      ? !isVideo2Ready
+                        ? language === 'en' ? 'Video 2 • Loading...' : 'Video 2 • Đang tải...'
+                        : isAudioOn
+                          ? language === 'en' ? 'Video 2 • Interviewing' : 'Video 2 • Đang phỏng vấn'
+                          : language === 'en' ? 'Video 2 • Muted' : 'Video 2 • Đang tắt âm'
+                      : language === 'en' ? 'Video 1 • Sound On' : 'Video 1 • Đang bật âm'
+                  }
+                />
+              </div>
+            )}
 
             {/* TIÊU ĐỀ & CÂU HỎI HIỆN TẠI TRONG CARD */}
             <div className="absolute bottom-[68px] sm:bottom-[76px] inset-x-0 px-5 sm:px-6 text-center pointer-events-none z-10">
@@ -923,7 +924,7 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
                 id="interview-hero-banner-title"
                 className="text-lg sm:text-2xl font-extrabold text-white tracking-tight drop-shadow-md m-0"
               >
-                {language === 'en' ? 'Interview Dialogue Video' : 'Phỏng vấn Nguyễn Hùng Thái'}
+                {language === 'en' ? 'Expert Interview Dialogue Video' : 'Phỏng vấn chuyên gia'}
               </h1>
               <p className="text-xs sm:text-sm text-slate-100/95 mt-0.5 sm:mt-1 max-w-xl mx-auto drop-shadow m-0 line-clamp-2">
                 {currentQ.questionVi.replace(/^Câu hỏi\s*\d+:\s*/, '')}
@@ -973,17 +974,21 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
             </span>
           </div>
 
-          {/* Nội dung câu hỏi, trả lời & trọng tâm — cùng nền thẻ Chi tiết trả lời, không hiệu ứng */}
+          {/* Nội dung câu hỏi, trả lời & trọng tâm — chia thành các sub-card đồng bộ chất liệu, chiều ngang bằng nhau & trượt dọc mượt */}
           <div
             id="interview-answers-body"
             data-scrollable="true"
             data-no-wheel-horizontal="true"
-            className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden glass-scrollbar flex flex-col divide-y divide-[var(--border-subcard,var(--pillar-divider))] bg-transparent border-0 shadow-none"
+            onWheel={(e) => e.stopPropagation()}
+            className="flex-1 min-h-0 w-full min-w-0 overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y glass-scrollbar flex flex-col items-stretch gap-2.5 py-0.5 pr-1 bg-transparent border-0 shadow-none"
           >
-            {/* Mục 1: Thời gian câu hỏi */}
+            {/* Sub-card 1: Thời gian câu hỏi */}
             <div
               id="interview-time-card"
-              className="interview-answer-flat-section py-2.5 flex items-center justify-between gap-2 flex-wrap shrink-0 bg-transparent border-0 shadow-none"
+              data-subcard="true"
+              data-sub-card="true"
+              data-card-level="3"
+              className="sub-card w-full min-w-0 max-w-full box-border rounded-[var(--radius-subcard,12px)] border border-[var(--border-subcard)] px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap shrink-0"
             >
               <div className="interview-time-heading subcard-header-sync typo-h4 flex items-center gap-2 text-sky-600 dark:text-sky-400">
                 <WebIcon name="clock" className="w-4 h-4 shrink-0" />
@@ -1003,10 +1008,13 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
               </div>
             </div>
 
-            {/* Mục 2: Câu hỏi */}
+            {/* Sub-card 2: Câu hỏi */}
             <div
               id="interview-asker-card"
-              className="interview-answer-flat-section py-3 flex flex-col gap-1.5 shrink-0 bg-transparent border-0 shadow-none"
+              data-subcard="true"
+              data-sub-card="true"
+              data-card-level="3"
+              className="sub-card w-full min-w-0 max-w-full box-border rounded-[var(--radius-subcard,12px)] border border-[var(--border-subcard)] p-3.5 flex flex-col gap-1.5 shrink-0"
             >
               <div className="interview-asker-heading subcard-header-sync typo-h4 flex items-center gap-2 flex-wrap text-indigo-600 dark:text-indigo-400">
                 <WebIcon name="circle-help" className="w-4 h-4 shrink-0" />
@@ -1022,10 +1030,13 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
               </h3>
             </div>
 
-            {/* Mục 3: Câu trả lời */}
+            {/* Sub-card 3: Câu trả lời */}
             <div
               id="interview-answerer-card"
-              className="interview-answer-flat-section py-3 flex flex-col gap-1.5 shrink-0 bg-transparent border-0 shadow-none"
+              data-subcard="true"
+              data-sub-card="true"
+              data-card-level="3"
+              className="sub-card w-full min-w-0 max-w-full box-border rounded-[var(--radius-subcard,12px)] border border-[var(--border-subcard)] p-3.5 flex flex-col gap-1.5 shrink-0"
             >
               <div className="interview-answerer-heading subcard-header-sync typo-h4 flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
                 <WebIcon name="user-round" className="w-4 h-4 shrink-0" />
@@ -1038,10 +1049,13 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
               </p>
             </div>
 
-            {/* Mục 4: Trọng tâm */}
+            {/* Sub-card 4: Trọng tâm */}
             <div
               id="interview-insights-card"
-              className="interview-answer-flat-section py-3 flex flex-col gap-1.5 shrink-0 bg-transparent border-0 shadow-none"
+              data-subcard="true"
+              data-sub-card="true"
+              data-card-level="3"
+              className="sub-card w-full min-w-0 max-w-full box-border rounded-[var(--radius-subcard,12px)] border border-[var(--border-subcard)] p-3.5 flex flex-col gap-1.5 shrink-0"
             >
               <div className="interview-insights-heading subcard-header-sync typo-h4 flex items-center gap-2 text-amber-700 dark:text-amber-400">
                 <WebIcon name="target" className="w-4 h-4 shrink-0" />

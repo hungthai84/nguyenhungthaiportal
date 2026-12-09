@@ -403,8 +403,8 @@ html[data-surface-depth="flat"] [data-card-level="4"] {
 
 .bento-card-subtitle {
   font-family: var(--font-family-heading, var(--font-primary, 'Play', sans-serif));
-  font-size: var(--fs-h4);
-  line-height: var(--lh-h4, 1.32);
+  font-size: var(--fs-body);
+  line-height: 1.45;
   font-weight: var(--fw-semibold, 700);
   letter-spacing: var(--ls-h4, -0.005em);
   color: var(--text-primary);

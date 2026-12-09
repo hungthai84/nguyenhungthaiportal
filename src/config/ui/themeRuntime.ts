@@ -543,7 +543,7 @@ export function applyGlobalCornerRadiusCssVariables(
   root.style.setProperty('--subcard-radius', subPx);
   root.style.setProperty('--radius-mini-card', miniPx);
   root.style.setProperty('--mini-card-radius', miniPx);
-  root.style.setProperty('--radius-banner', px);
+  root.style.setProperty('--radius-banner', '14px');
   root.style.setProperty('--radius-media', px);
   root.style.setProperty('--radius-video', px);
   root.style.setProperty('--radius-image', px);

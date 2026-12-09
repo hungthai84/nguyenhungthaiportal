@@ -82,8 +82,9 @@ html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appear
   .theme-modal-card,
   .horoscope-cosmic-universe .scroll-parchment,
   .nht-bento-item,
-  .nht-timeline-container
-):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):not(#project-detail-banner):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
+  #letter-career-journey-card
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):not(#project-detail-banner):not(#card-main-letter-content):not([data-multicolor-bento="true"]),
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] #contact-hero-banner {
   background-color: #F5E8D5;
   outline: 1px dashed var(--ums-edge-detail-color);
   outline-offset: -5px;
@@ -91,6 +92,20 @@ html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appear
     var(--ums-texture-pattern),
     var(--ums-section-bg);
   background-size: 6px 6px, auto;
+}
+
+/* Project Card: keep cowhide stitch behind banner image (.project-card-banner sits at z-10) */
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] .project-card {
+  outline: none;
+}
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] .project-card::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed var(--ums-edge-detail-color);
+  border-radius: calc(var(--radius-card, 14px) - 4px);
+  pointer-events: none;
+  z-index: 0;
 }
 
 html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] :is(
@@ -197,6 +212,7 @@ html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appear
   #mobile-floating-prev-btn,
   #mobile-floating-next-btn,
   #header-pin-bars-btn,
+  #header-material-toggle-btn,
   #mobile-menu-trigger-btn,
   #mobile-drawer-close-btn,
   .hsb-sign-plaque,
@@ -254,7 +270,7 @@ html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appear
   .horoscope-cosmic-universe .footer-btn,
   .horoscope-cosmic-universe .footer-status-pill,
   .horoscope-cosmic-universe .compat-preset-chip:not(.is-selected)
-):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"]) {
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"]) {
   background-image:
     var(--ums-ambient-light),
     var(--ums-texture-pattern),
@@ -377,12 +393,13 @@ html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appear
   #experience-2026-video-card,
   #bento-letter-video,
   .nht-bento-item,
-  .nht-timeline-container,
+  #letter-career-journey-card,
   #interview-questions-card,
   #systems-intro-video-stage,
   #horoscope-page-shell .horoscope-bento-studio-card,
   .horoscope-cosmic-universe .scroll-parchment
-):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):not(#project-detail-banner):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):not(#project-detail-banner):not(#card-main-letter-content):not([data-multicolor-bento="true"]),
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] #contact-hero-banner {
   background-color: #4D2B14;
   background-image:
     linear-gradient(148deg, rgba(110, 65, 29, 0.76) 0%, rgba(69, 38, 16, 0.84) 54%, rgba(88, 50, 21, 0.80) 100%),
@@ -397,6 +414,20 @@ html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appear
   color: #FFF8EC;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+}
+
+/* Dark Project Card: keep cowhide stitch behind banner image (.project-card-banner sits at z-10) */
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] .project-card {
+  outline: none;
+}
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] .project-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1.5px dashed var(--cowhide-dark-stitch);
+  border-radius: calc(var(--radius-card, 14px) - 4px);
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* 3. LEVEL 3 SUBCARDS & MINI CARDS */
@@ -427,7 +458,7 @@ html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appear
   .horoscope-cosmic-universe .compat-score-circle,
   .nht-timeline-item,
   [data-letter-pillar]
-):not(.skill-swot-subcard):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
+):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
   background-color: #391F0E;
   background-image:
     linear-gradient(148deg, rgba(78, 44, 19, 0.82) 0%, rgba(45, 24, 10, 0.90) 100%),
@@ -497,6 +528,7 @@ html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appear
   #mobile-floating-prev-btn,
   #mobile-floating-next-btn,
   #header-pin-bars-btn,
+  #header-material-toggle-btn,
   #mobile-menu-trigger-btn,
   #mobile-drawer-close-btn,
   .hsb-sign-plaque,
@@ -552,7 +584,7 @@ html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appear
   .horoscope-cosmic-universe .footer-btn,
   .horoscope-cosmic-universe .footer-status-pill,
   .horoscope-cosmic-universe .compat-preset-chip:not(.is-selected)
-):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"]) {
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"]) {
   background-color: #4A2913;
   background-image:
     linear-gradient(148deg, rgba(102, 59, 26, 0.82) 0%, rgba(62, 34, 14, 0.88) 55%, rgba(78, 44, 19, 0.84) 100%),
@@ -582,6 +614,7 @@ html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appear
   #footer-prev-btn,
   #footer-next-btn,
   #header-pin-bars-btn,
+  #header-material-toggle-btn,
   #mobile-menu-trigger-btn,
   .radial-contact-pill
 ):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) {
@@ -600,16 +633,10 @@ html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appear
 }
 
 html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] :is(
-  #app-footer #el-p0-div-112 .nav-item-btn,
-  #footer-lang-btn,
-  #footer-appearance-btn,
-  #footer-theme-mode-btn,
-  #footer-wallpaper-btn,
-  #footer-pdf-btn,
-  #footer-ai-btn,
   #footer-prev-btn,
   #footer-next-btn,
   #header-pin-bars-btn,
+  #header-material-toggle-btn,
   #mobile-menu-trigger-btn,
   .radial-contact-pill
 ):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, span, svg) {
@@ -617,8 +644,11 @@ html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appear
   -webkit-text-fill-color: #FFFFFF;
 }
 
-/* Header Menu Icon Active & Hover: title strictly matches circular icon frame background */
-html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] #app-header #header-center .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
+/* Header Menu Icon & Footer Right Group Active/Hover — 1:1 Identical Styling */
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
   --header-nav-circle-bg: #2B1406;
   background-color: #C88332;
   background-image:
@@ -627,48 +657,119 @@ html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appear
   color: var(--header-nav-circle-bg);
 }
 
-html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] #app-header #header-center .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
   background: var(--header-nav-circle-bg);
   color: #FFF8EC;
 }
 
-html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] #app-header #header-center .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg) {
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg) {
   color: #FFF8EC;
   -webkit-text-fill-color: #FFF8EC;
 }
 
-html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] #app-header #header-center .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-pill-title {
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-pill-title {
   color: var(--header-nav-circle-bg);
   -webkit-text-fill-color: var(--header-nav-circle-bg);
 }
 
-html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] #app-header #header-center .nav-item-btn:not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) {
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
+  background: #2B1406;
+}
+
+/* Light Cowhide Header & Footer Right Menu Icons — 1:1 Identical Resting, Hover & Active */
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) {
   --header-nav-circle-bg: #7A3B10;
 }
 
-html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] #app-header #header-center .nav-item-btn:not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) .nav-item-icon-wrap {
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) .nav-item-icon-wrap {
   background: var(--header-nav-circle-bg);
   color: #FFFDF8;
 }
 
-html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] #app-header #header-center .nav-item-btn:not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]):is(:hover, :focus-visible) .nav-pill-title {
-  color: var(--header-nav-circle-bg);
-  -webkit-text-fill-color: var(--header-nav-circle-bg);
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg) {
+  color: #FFFDF8;
+  -webkit-text-fill-color: #FFFDF8;
 }
 
-html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] #app-header #header-center .nav-item-btn:is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
   --header-nav-circle-bg: #FFF5E4;
+  background-color: #8B4513;
+  background-image:
+    var(--ums-ambient-light),
+    var(--ums-texture-pattern),
+    linear-gradient(135deg, #A45724 0%, #8B4513 54%, #6B320B 100%);
+  background-size: auto, 6px 6px, auto;
+  border-color: #E8CAA4;
+  outline: 1px dashed rgba(255, 248, 232, 0.80);
+  outline-offset: -3.5px;
+  color: var(--header-nav-circle-bg);
 }
 
-html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] #app-header #header-center .nav-item-btn:is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
   background: var(--header-nav-circle-bg);
   color: #6B320B;
 }
 
-html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] #app-header #header-center .nav-item-btn:is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-pill-title {
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg) {
+  color: #6B320B;
+  -webkit-text-fill-color: #6B320B;
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-pill-title {
   color: var(--header-nav-circle-bg);
   -webkit-text-fill-color: var(--header-nav-circle-bg);
 }
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
+  background: var(--header-nav-circle-bg);
+}
+
+/* Cowhide #footer-nav-capsule saddle-stitch ring & prev/next hover */
+html[data-ums="active"][data-material-id="cowhide-leather"] #footer-nav-capsule {
+  border-radius: 999px;
+}
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn):hover {
+  background: linear-gradient(135deg, #A45724 0%, #8B4513 100%);
+  color: #FFFDF8;
+  border-color: #E8CAA4;
+}
+
 
 /* 6. THEME LIST & LANGUAGE POPUP ROWS */
 html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] body #footer-theme-popup .footer-theme-appearance-bar {

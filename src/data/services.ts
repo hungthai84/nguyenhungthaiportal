@@ -19,6 +19,8 @@ export const SERVICES_DATA: DomainData[] = [
     titleEn: 'Telecommunications & Contact Center Operations',
     subtitle: 'Quản lý tổng đài, vận hành trung tâm CSKH, xử lý sự cố và chuẩn hóa quy trình phục vụ khách hàng 24/7.',
     subtitleEn: 'Call center management, 24/7 contact center operations, incident resolution, and customer service standardization.',
+    statusBadge: 'Đạt chuẩn SLA',
+    statusBadgeEn: 'SLA Verified',
     coreCompetency:
       'Quản lý tổng đài, vận hành trung tâm CSKH, xử lý sự cố và chuẩn hóa quy trình phục vụ khách hàng 24/7.',
     experienceAndScale:
@@ -32,6 +34,7 @@ export const SERVICES_DATA: DomainData[] = [
       'Chuẩn hóa toàn diện quy trình tiếp nhận – xử lý sự cố, nâng cao năng lực giải quyết ngay từ tuyến đầu và ổn định đội ngũ nhân sự gắn bó dài hạn.',
     techAndSystemsSummary:
       'Avaya Call Center, AICC System, Smart IVR, CRM Telecom, QA Call Scoring và SOP Matrix.',
+    techStack: ['Avaya Call Center', 'AICC System', 'Smart IVR', 'CRM Telecom', 'QA Call Scoring', 'SOP Matrix'],
     typicalRolesLine:
       'Trưởng phòng Chăm sóc Khách hàng | Giám sát Vận hành Contact Center | Quản trị Dịch vụ Viễn thông.',
     typicalEntitiesLabel: 'Doanh nghiệp tiêu biểu',
@@ -58,10 +61,10 @@ export const SERVICES_DATA: DomainData[] = [
       'Đào tạo tác phong tư vấn chuyên nghiệp và phát triển đội ngũ giám sát viên tuyến đầu.',
     ],
     scaleAndScope: [
-      { label: 'Quy mô nhân sự', content: '50 – 130+ chuyên viên tổng đài và giám sát viên theo ca.' },
-      { label: 'Sản lượng giao dịch', content: 'Trên 100.000 cuộc gọi và yêu cầu hỗ trợ mỗi tháng.' },
-      { label: 'Chế độ vận hành', content: 'Hệ thống trực chiến liên tục 24/7/365 không gián đoạn.' },
-      { label: 'Phạm vi thị trường', content: 'Khách hàng toàn quốc và cộng đồng kiều bào quốc tế (Mỹ, Canada).' },
+      { icon: 'users', label: 'Quy mô nhân sự', content: '50 – 130+ chuyên viên tổng đài và giám sát viên theo ca.' },
+      { icon: 'activity', label: 'Sản lượng giao dịch', content: 'Trên 100.000 cuộc gọi và yêu cầu hỗ trợ mỗi tháng.' },
+      { icon: 'shield', label: 'Chế độ vận hành', content: 'Hệ thống trực chiến liên tục 24/7/365 không gián đoạn.' },
+      { icon: 'globe', label: 'Phạm vi thị trường', content: 'Khách hàng toàn quốc và cộng đồng kiều bào quốc tế (Mỹ, Canada).' },
     ],
     operationalChallenges: [
       'Điều phối lưu lượng cuộc gọi tăng đột biến vào khung giờ cao điểm.',
@@ -128,6 +131,8 @@ export const SERVICES_DATA: DomainData[] = [
     titleEn: 'E-Commerce & Omnichannel Operations',
     subtitle: 'Quản trị trải nghiệm đa kênh, hỗ trợ người mua và người bán, tối ưu hành trình khách hàng và chất lượng dịch vụ.',
     subtitleEn: 'Omnichannel experience management, buyer and seller support, customer journey and service quality optimization.',
+    statusBadge: 'Omnichannel 24/7',
+    statusBadgeEn: 'Omnichannel 24/7',
     coreCompetency:
       'Quản trị trải nghiệm đa kênh, hỗ trợ người mua và người bán, tối ưu hành trình khách hàng và chất lượng dịch vụ.',
     experienceAndScale:
@@ -141,6 +146,7 @@ export const SERVICES_DATA: DomainData[] = [
       'Tối ưu hóa luồng phân loại hội thoại tự động, rút ngắn thời gian giải quyết tranh chấp hoàn tiền và nâng cao hiệu quả chi phí trên mỗi đơn hàng.',
     techAndSystemsSummary:
       'Zendesk Omnichannel, Shopee Admin CRM, Live Chat Auto-Router, Chatbot phân loại tự động và Power BI Dashboard.',
+    techStack: ['Zendesk Omnichannel', 'Shopee Admin CRM', 'Live Chat Auto-Router', 'AI Chatbot', 'Power BI Dashboard'],
     typicalRolesLine:
       'Customer Service Operations Manager | Quản trị Vận hành CSKH & Fraud.',
     typicalEntitiesLabel: 'Doanh nghiệp tiêu biểu',
@@ -166,10 +172,10 @@ export const SERVICES_DATA: DomainData[] = [
       'Chuẩn hóa chính sách bảo vệ người mua – người bán và quy trình đối soát vận chuyển.',
     ],
     scaleAndScope: [
-      { label: 'Đội ngũ vận hành', content: 'Trên 100 nhân sự CSKH đa kênh và chuyên viên kiểm soát Fraud.' },
-      { label: 'Hệ sinh thái phục vụ', content: 'Hàng triệu người mua, nhà bán hàng (Sellers) và đối tác 3PL.' },
-      { label: 'Năng lực cao điểm', content: 'Mở rộng linh hoạt công suất xử lý trong các chiến dịch Mega-Sale.' },
-      { label: 'Kênh tương tác', content: 'Tích hợp hợp nhất In-App Live Chat, Hotline, Email và Mạng xã hội.' },
+      { icon: 'users', label: 'Đội ngũ vận hành', content: 'Trên 100 nhân sự CSKH đa kênh và chuyên viên kiểm soát Fraud.' },
+      { icon: 'globe', label: 'Hệ sinh thái phục vụ', content: 'Hàng triệu người mua, nhà bán hàng (Sellers) và đối tác 3PL.' },
+      { icon: 'zap', label: 'Năng lực cao điểm', content: 'Mở rộng linh hoạt công suất xử lý trong các chiến dịch Mega-Sale.' },
+      { icon: 'message-circle', label: 'Kênh tương tác', content: 'Tích hợp hợp nhất In-App Live Chat, Hotline, Email và Mạng xã hội.' },
     ],
     operationalChallenges: [
       'Điều phối dịch vụ ba bên giữa Người mua – Người bán – Đơn vị vận chuyển.',
@@ -229,6 +235,8 @@ export const SERVICES_DATA: DomainData[] = [
     titleEn: 'Gaming & eSports Customer Support Operations',
     subtitle: 'Vận hành hệ thống hỗ trợ game thủ, quản lý cộng đồng, xử lý gian lận và phát triển dịch vụ cho nền tảng game trực tuyến.',
     subtitleEn: 'Gaming support operations, community management, fraud prevention, and online game service development.',
+    statusBadge: 'eSports Live 24/7',
+    statusBadgeEn: 'eSports Live 24/7',
     coreCompetency:
       'Vận hành hệ thống hỗ trợ game thủ, quản lý cộng đồng, xử lý gian lận và phát triển dịch vụ cho nền tảng game trực tuyến.',
     experienceAndScale:
@@ -242,6 +250,7 @@ export const SERVICES_DATA: DomainData[] = [
       'Xây dựng lá chắn bảo vệ tài khoản người chơi, củng cố niềm tin cộng đồng và gia tăng tỷ lệ gắn bó cũng như giá trị vòng đời game thủ (Retention & LTV).',
     techAndSystemsSummary:
       'Garena Customer Desk, công cụ quản lý GCafe, AI Ticket Classifier và hệ thống đào tạo trực tuyến CS Academy LMS.',
+    techStack: ['Garena Customer Desk', 'GCafe Tools', 'AI Ticket Classifier', 'CS Academy LMS'],
     typicalRolesLine:
       'Head of Game Customer Support & Operations | Quản trị Game Support, CSKH và Fraud.',
     typicalEntitiesLabel: 'Đơn vị, sản phẩm tiêu biểu',
@@ -267,10 +276,10 @@ export const SERVICES_DATA: DomainData[] = [
       'Chuẩn hóa chương trình đào tạo nghiệp vụ Game Master và chuyên viên hỗ trợ kỹ thuật.',
     ],
     scaleAndScope: [
-      { label: 'Quy mô tổ chức', content: 'Khoảng 130 nhân sự (hơn 80 chuyên viên Game Support, CSKH & Fraud).' },
-      { label: 'Công suất xử lý', content: 'Trên 50.000 ticket và phiên hỗ trợ trực tuyến mỗi ngày.' },
-      { label: 'Phạm vi cộng đồng', content: 'Hàng chục triệu tài khoản game thủ và mạng lưới phòng máy GCafe toàn quốc.' },
-      { label: 'Chế độ trực chiến', content: 'Theo sát lịch cập nhật máy chủ, sự kiện In-game và giải đấu eSports 24/7.' },
+      { icon: 'users', label: 'Quy mô tổ chức', content: 'Khoảng 130 nhân sự (hơn 80 chuyên viên Game Support, CSKH & Fraud).' },
+      { icon: 'zap', label: 'Công suất xử lý', content: 'Trên 50.000 ticket và phiên hỗ trợ trực tuyến mỗi ngày.' },
+      { icon: 'globe', label: 'Phạm vi cộng đồng', content: 'Hàng chục triệu tài khoản game thủ và mạng lưới phòng máy GCafe toàn quốc.' },
+      { icon: 'clock', label: 'Chế độ trực chiến', content: 'Theo sát lịch cập nhật máy chủ, sự kiện In-game và giải đấu eSports 24/7.' },
     ],
     operationalChallenges: [
       'Khắc phục sự cố tài khoản, khôi phục vật phẩm ảo và đối soát giao dịch nạp thẻ.',
@@ -329,6 +338,8 @@ export const SERVICES_DATA: DomainData[] = [
     titleEn: 'Insurance & Financial Quality Management',
     subtitle: 'Quản trị dịch vụ tài chính, bảo hiểm; kiểm soát chất lượng, chuẩn hóa quy trình và xây dựng niềm tin khách hàng.',
     subtitleEn: 'Financial and insurance service governance, quality control, process standardization, and trust building.',
+    statusBadge: 'Chuẩn tuân thủ BCP',
+    statusBadgeEn: 'BCP Compliant',
     coreCompetency:
       'Quản trị dịch vụ tài chính, bảo hiểm; kiểm soát chất lượng, chuẩn hóa quy trình và xây dựng niềm tin khách hàng.',
     experienceAndScale:
@@ -342,6 +353,7 @@ export const SERVICES_DATA: DomainData[] = [
       'Tối ưu hóa quy trình thẩm định – giải quyết quyền lợi bảo hiểm, nâng cao tính minh bạch trong tư vấn và củng cố niềm tin dài hạn của chủ hợp đồng.',
     techAndSystemsSummary:
       'Prudential Life CRM trên nền tảng AS400, VideoCall, Voice Recording, QA Monitoring và quy trình BCP.',
+    techStack: ['Prudential Life CRM', 'AS400 Core', 'e-KYC VideoCall', 'Voice Recording', 'QA Monitoring', 'BCP System'],
     typicalRolesLine:
       'Call Center Project & Quality Manager | Quản trị Chất lượng và Trải nghiệm Khách hàng.',
     typicalEntitiesLabel: 'Doanh nghiệp tiêu biểu',
@@ -367,10 +379,10 @@ export const SERVICES_DATA: DomainData[] = [
       'Xây dựng và diễn tập kịch bản Business Continuity Planning (BCP) đảm bảo hệ thống tổng đài luôn thông suốt.',
     ],
     scaleAndScope: [
-      { label: 'Cấu trúc đội ngũ', content: 'Quản lý 12 chuyên viên chất lượng trực tiếp & điều phối hơn 40 tư vấn viên Call Center.' },
-      { label: 'Danh mục quản lý', content: 'Hàng trăm nghìn hợp đồng bảo hiểm nhân thọ và hồ sơ yêu cầu quyền lợi.' },
-      { label: 'Chuẩn mực tuân thủ', content: 'Kiểm soát 100% tính minh bạch thông tin, bảo mật dữ liệu tài chính và định danh KYC.' },
-      { label: 'Cơ chế dự phòng', content: 'Vận hành mô hình BCP đa điểm bảo đảm dịch vụ không gián đoạn.' },
+      { icon: 'users', label: 'Cấu trúc đội ngũ', content: 'Quản lý 12 chuyên viên chất lượng trực tiếp & điều phối hơn 40 tư vấn viên Call Center.' },
+      { icon: 'folder', label: 'Danh mục quản lý', content: 'Hàng trăm nghìn hợp đồng bảo hiểm nhân thọ và hồ sơ yêu cầu quyền lợi.' },
+      { icon: 'lock', label: 'Chuẩn mực tuân thủ', content: 'Kiểm soát 100% tính minh bạch thông tin, bảo mật dữ liệu tài chính và định danh KYC.' },
+      { icon: 'refresh-cw', label: 'Cơ chế dự phòng', content: 'Vận hành mô hình BCP đa điểm bảo đảm dịch vụ không gián đoạn.' },
     ],
     operationalChallenges: [
       'Đảm bảo tính chính xác tuyệt đối và minh bạch pháp lý khi tư vấn điều khoản hợp đồng.',
@@ -424,6 +436,8 @@ export const SERVICES_DATA: DomainData[] = [
     titleEn: 'Fintech, E-Wallets & Digital Payment Operations',
     subtitle: 'Tối ưu vận hành dịch vụ thanh toán số, hỗ trợ giao dịch, xử lý khiếu nại và nâng cao trải nghiệm người dùng.',
     subtitleEn: 'Digital payment service optimization, transaction support, dispute handling, and user experience enhancement.',
+    statusBadge: 'RPA Hoàn tiền 90s',
+    statusBadgeEn: 'RPA 90s Refund',
     coreCompetency:
       'Tối ưu vận hành dịch vụ thanh toán số, hỗ trợ giao dịch, xử lý khiếu nại và nâng cao trải nghiệm người dùng.',
     experienceAndScale:
@@ -437,6 +451,7 @@ export const SERVICES_DATA: DomainData[] = [
       'Chuyển đổi quy trình tra soát thủ công sang tự động hóa thời gian thực, bảo vệ an toàn dòng tiền người dùng và tối ưu hiệu suất vận hành BPO.',
     techAndSystemsSummary:
       'MoMo Admin CRM, Finviet CRM, Core Banking, RPA Automation, AI Bot ứng dụng RAG và mô hình điều phối xử lý sự cố War-Room Crisis Management.',
+    techStack: ['MoMo Admin CRM', 'Finviet CRM', 'Core Banking', 'RPA Automation', 'AI Bot (RAG)', 'War-Room System'],
     typicalRolesLine:
       'Head of Customer Service | Operations Lead | Quản trị Vận hành Dịch vụ Tài chính số.',
     typicalEntitiesLabel: 'Doanh nghiệp tiêu biểu',
@@ -462,10 +477,10 @@ export const SERVICES_DATA: DomainData[] = [
       'Thiết lập cơ chế phản ứng nhanh War-Room xử lý sự cố kết nối ngân hàng và bảo vệ tài khoản người dùng.',
     ],
     scaleAndScope: [
-      { label: 'Nhân sự In-house', content: '60 – 120+ chuyên viên vận hành, tra soát tài chính và kiểm soát chất lượng.' },
-      { label: 'Quy mô đối tác BPO', content: 'Điều phối trên 150 bàn trực (seats) đa kênh theo chuẩn SLA tài chính số.' },
-      { label: 'Độ phủ người dùng', content: 'Phục vụ hệ sinh thái hàng chục triệu người dùng cá nhân và điểm chấp nhận thanh toán (Merchants).' },
-      { label: 'Kết nối liên thông', content: 'Đối soát thời gian thực với hệ thống NAPAS, Core Banking và hàng chục ngân hàng đối tác.' },
+      { icon: 'users', label: 'Nhân sự In-house', content: '60 – 120+ chuyên viên vận hành, tra soát tài chính và kiểm soát chất lượng.' },
+      { icon: 'headphones', label: 'Quy mô đối tác BPO', content: 'Điều phối trên 150 bàn trực (seats) đa kênh theo chuẩn SLA tài chính số.' },
+      { icon: 'globe', label: 'Độ phủ người dùng', content: 'Phục vụ hệ sinh thái hàng chục triệu người dùng cá nhân và điểm chấp nhận thanh toán (Merchants).' },
+      { icon: 'repeat', label: 'Kết nối liên thông', content: 'Đối soát thời gian thực với hệ thống NAPAS, Core Banking và hàng chục ngân hàng đối tác.' },
     ],
     operationalChallenges: [
       'Xử lý tra soát, đối soát và hoàn tiền cho các giao dịch tài chính số phát sinh lỗi.',
@@ -525,6 +540,8 @@ export const SERVICES_DATA: DomainData[] = [
     titleEn: 'Strategic CX Consulting & Contact Center System Architecture',
     subtitle: 'Thiết kế và phát triển CRM, Dashboard, KPI, SOP, AI Chatbot và tự động hóa nhằm tối ưu quản trị, nhân lực và hiệu quả vận hành.',
     subtitleEn: 'Design and development of CRM, Dashboard, KPI, SOP, AI Chatbots, and automation to optimize management and efficiency.',
+    statusBadge: 'Value Center 0-to-1',
+    statusBadgeEn: 'Value Center 0-to-1',
     coreCompetency:
       'Thiết kế và phát triển CRM, Dashboard, KPI, SOP, AI Chatbot và tự động hóa nhằm tối ưu quản trị, nhân lực và hiệu quả vận hành.',
     experienceAndScale:
@@ -538,6 +555,7 @@ export const SERVICES_DATA: DomainData[] = [
       'Chuyển đổi bộ phận CSKH từ mô hình trung tâm chi phí (Cost Center) thành trung tâm tạo giá trị (Value Center) đóng góp trực tiếp vào tăng trưởng và giữ chân khách hàng.',
     techAndSystemsSummary:
       'Zoho CRM, Salesforce CRM, AI Agent Copilot, Speech-to-Text Auto-QA, Notion SOP Matrix và các giải pháp tự động hóa quy trình.',
+    techStack: ['Zoho CRM', 'Salesforce CRM', 'AI Agent Copilot', 'Speech-to-Text Auto-QA', 'Notion SOP Matrix', 'Workflow Automation'],
     typicalRolesLine:
       'CX & Service System Consultant | Head of CX Strategy | Customer Service Transformation Lead.',
     typicalEntitiesLabel: 'Đơn vị, hệ sinh thái tiêu biểu',
@@ -563,10 +581,10 @@ export const SERVICES_DATA: DomainData[] = [
       'Tích hợp AI Agent Copilot, tự động hóa chấm điểm cuộc gọi và xây dựng chương trình Voice of Customer (VoC).',
     ],
     scaleAndScope: [
-      { label: 'Bề dày thực chiến', content: 'Hơn 22 năm kinh nghiệm kiến thiết và điều hành hệ thống dịch vụ đa ngành.' },
-      { label: 'Biên độ quy mô', content: 'Thiết lập linh hoạt các mô hình Contact Center từ 10 đến 150+ bàn trực.' },
-      { label: 'Phạm vi chuyển giao', content: 'Khảo sát, thiết kế tổ chức, xây dựng SOP/KPI, triển khai CRM và đào tạo đội ngũ.' },
-      { label: 'Định hướng giá trị', content: 'Kiến tạo mô hình Value Center giúp tối ưu chi phí và gia tăng vòng đời khách hàng.' },
+      { icon: 'award', label: 'Bề dày thực chiến', content: 'Hơn 22 năm kinh nghiệm kiến thiết và điều hành hệ thống dịch vụ đa ngành.' },
+      { icon: 'sliders', label: 'Biên độ quy mô', content: 'Thiết lập linh hoạt các mô hình Contact Center từ 10 đến 150+ bàn trực.' },
+      { icon: 'layers', label: 'Phạm vi chuyển giao', content: 'Khảo sát, thiết kế tổ chức, xây dựng SOP/KPI, triển khai CRM và đào tạo đội ngũ.' },
+      { icon: 'trending-up', label: 'Định hướng giá trị', content: 'Kiến tạo mô hình Value Center giúp tối ưu chi phí và gia tăng vòng đời khách hàng.' },
     ],
     operationalChallenges: [
       'Khảo sát hiện trạng, chẩn đoán điểm nghẽn và tái cấu trúc bộ máy CSKH.',

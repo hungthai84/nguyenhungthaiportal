@@ -315,6 +315,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
   // Card Video Giới Thiệu 2 lớp (Video 1: Chế độ chờ tự động phát, lặp · Video 2: Giới thiệu bản thân có tiếng)
   const video1Ref = useRef<HTMLVideoElement | null>(null);
   const introVideoCardRef = useRef<HTMLDivElement | null>(null);
+  const [syncedIntroVideoHeight, setSyncedIntroVideoHeight] = useState<number | null>(null);
   const video2Ref = useRef<HTMLVideoElement | null>(null);
   const isAboutVideoVisibleRef = useRef<boolean>(true);
   const [heroVideoPlaySrc, setHeroVideoPlaySrc] = useState<string>(ABOUT_INTRO_PLAYABLE_URL);
@@ -331,6 +332,50 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
   isVid1MutedRef.current = isVid1Muted;
   const isVid2MutedRef = useRef<boolean>(false);
   isVid2MutedRef.current = isVid2Muted;
+
+  const [activeMapMode, setActiveMapMode] = useState<'tam_tru' | 'cu_tru' | null>(null);
+
+  useEffect(() => {
+    const videoEl = introVideoCardRef.current;
+    if (!videoEl) return;
+
+    const measureVideoHeight = () => {
+      const h = Math.round(videoEl.getBoundingClientRect().height);
+      if (h > 0) {
+        setSyncedIntroVideoHeight((prev) => (prev === h ? prev : h));
+      }
+    };
+
+    let rafId: number | null = null;
+    const scheduleMeasure = () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        measureVideoHeight();
+      });
+    };
+
+    measureVideoHeight();
+    scheduleMeasure();
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(scheduleMeasure);
+      ro.observe(videoEl);
+      const introCard1 = document.getElementById('about-intro-card-1');
+      if (introCard1) ro.observe(introCard1);
+    }
+
+    window.addEventListener('resize', scheduleMeasure, { passive: true });
+    window.addEventListener('orientationchange', scheduleMeasure, { passive: true });
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener('resize', scheduleMeasure);
+      window.removeEventListener('orientationchange', scheduleMeasure);
+    };
+  }, [activeCardIndex, activeMapMode, carouselMetrics.cardWidth, carouselMetrics.containerWidth]);
 
   const attachHeroVideoRef = useCallback((el: HTMLVideoElement | null) => {
     video1Ref.current = el;
@@ -628,7 +673,6 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
   }, [handlePrevAboutCard, handleNextAboutCard]);
 
   // Bản đồ Cư trú / Tạm trú hiển thị trực tiếp bên trong Card Video (#intro-video-card)
-  const [activeMapMode, setActiveMapMode] = useState<'tam_tru' | 'cu_tru' | null>(null);
 
   const MAP_LOCATIONS = useMemo(
     () => ({
@@ -1044,19 +1088,26 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
             title={activeCardIndex !== 0 ? 'Nhấn để quay lại Thẻ chính Giới thiệu 1' : undefined}
             style={aboutMainCardStyle}
             className={cn(
-              'floating-glass-surface floating-surface--main bento-app-root relative z-10 shrink-0 flex flex-col justify-start overflow-x-hidden overflow-y-auto no-scrollbar font-play text-left text-[var(--text-primary)] antialiased selection:bg-purple-500 selection:text-white transition-opacity duration-200',
+              'floating-glass-surface floating-surface--main bento-app-root relative z-10 shrink-0 flex flex-col justify-start overflow-x-hidden overflow-y-auto md:overflow-hidden no-scrollbar font-play text-left text-[var(--text-primary)] antialiased selection:bg-purple-500 selection:text-white transition-opacity duration-200',
               activeCardIndex === 0 ? 'opacity-100' : 'cursor-pointer opacity-70 hover:opacity-95'
             )}
           >
             <div
               id="about-intro-grid-1"
+              style={
+                syncedIntroVideoHeight
+                  ? ({
+                      '--synced-intro-video-h': `${syncedIntroVideoHeight}px`,
+                    } as React.CSSProperties)
+                  : undefined
+              }
               className={cn(
-                'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 items-stretch content-stretch flex-1 w-full min-w-0 transition-all duration-500 opacity-100 scale-100',
+                'grid grid-cols-1 md:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] md:grid-rows-[minmax(0,1fr)] gap-3.5 items-stretch content-start md:items-stretch md:content-stretch md:h-full md:min-h-0 flex-1 w-full min-w-0 transition-all duration-500 opacity-100 scale-100',
                 activeCardIndex !== 0 && 'pointer-events-none select-none'
               )}
             >
                 {/* ------------------------------------------------------------------- */}
-                {/* THẺ 1: CARD VIDEO GIỚI THIỆU & BẢN ĐỒ (#intro-video-card)           */}
+                {/* THẺ 1: CARD VIDEO GIỚI THIỆU & BẢN ĐỒ (#intro-video-card - 70%)     */}
                 {/* ------------------------------------------------------------------- */}
                 <div
                   ref={introVideoCardRef}
@@ -1071,9 +1122,9 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-element-type="card"
                   data-element-page="about"
                   data-element-parent="about-intro-card-1"
-                  className="bento-card glass-card md:col-span-2 lg:col-span-6 relative flex flex-col rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 min-h-[260px] sm:min-h-[320px] lg:min-h-[380px] h-full min-w-0 overflow-hidden"
+                  className="bento-card glass-card relative flex flex-col rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 min-h-[260px] sm:min-h-[320px] md:min-h-0 md:h-full md:max-h-full h-auto self-start md:self-stretch min-w-0 overflow-hidden"
                 >
-                  <div className="relative flex-1 w-full h-full aspect-video min-h-[230px] sm:min-h-[280px] rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
+                  <div className="relative flex-1 w-full h-full aspect-video md:aspect-auto min-h-[230px] sm:min-h-[280px] md:min-h-0 rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
                     {/* VIDEO 1 (Mặc định: Autoplay, Muted, Loop) */}
                     <video
                       id="intro-vid-1"
@@ -1375,24 +1426,24 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                           className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none z-[5]"
                         />
 
-                        {/* Nhãn trạng thái góc trên trái */}
-                        <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20 pointer-events-none">
-                          <VideoStatusBadge
-                            id="intro-status-label"
-                            isActiveSecondary={isIntroVideo2Active}
-                            label={
-                              isIntroVideo2Active
-                                ? !isIntroVid2Ready
-                                  ? 'Video 2 • Đang tải...'
-                                  : isVid2Muted
-                                    ? 'Video 2 • Đang tắt âm'
-                                    : 'Video 2 • Đang giới thiệu'
-                                : isVid1Muted
-                                  ? 'Video 1 • Chế độ chờ'
+                        {/* Nhãn trạng thái góc trên trái (ẩn khi Video 1 ở chế độ chờ) */}
+                        {(isIntroVideo2Active || !isVid1Muted) && (
+                          <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20 pointer-events-none">
+                            <VideoStatusBadge
+                              id="intro-status-label"
+                              isActiveSecondary={isIntroVideo2Active}
+                              label={
+                                isIntroVideo2Active
+                                  ? !isIntroVid2Ready
+                                    ? 'Video 2 • Đang tải...'
+                                    : isVid2Muted
+                                      ? 'Video 2 • Đang tắt âm'
+                                      : 'Video 2 • Đang giới thiệu'
                                   : 'Video 1 • Đang bật âm'
-                            }
-                          />
-                        </div>
+                              }
+                            />
+                          </div>
+                        )}
 
                         {/* TIÊU ĐỀ & MÔ TẢ TRONG CARD */}
                         <div className="absolute bottom-[68px] sm:bottom-[76px] inset-x-0 px-5 sm:px-6 text-center pointer-events-none z-10">
@@ -1446,8 +1497,18 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   isDarkText={!isDark}
                   data-section-card="true"
                   data-card-surface={resolvedTheme.effect.surfaceKind}
+                  style={
+                    syncedIntroVideoHeight
+                      ? ({
+                          '--synced-intro-video-h': `${syncedIntroVideoHeight}px`,
+                          height: `${syncedIntroVideoHeight}px`,
+                          minHeight: `${syncedIntroVideoHeight}px`,
+                          maxHeight: `${syncedIntroVideoHeight}px`,
+                        } as React.CSSProperties)
+                      : undefined
+                  }
                   className={cn(
-                    'md:col-span-2 lg:col-span-6 flex flex-col justify-between gap-2.5',
+                    'flex flex-col justify-start gap-2.5 h-full self-stretch md:h-full md:min-h-0 md:max-h-full md:self-stretch min-h-0 overflow-hidden',
                     isFlatSoftUi
                       ? isDark
                         ? 'bg-gradient-to-br from-slate-800 via-gray-800 to-slate-900 text-white'
@@ -1478,7 +1539,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   <div
                     id="about-personal-bento-grid"
                     data-view-mode="bento-grid-card"
-                    className="about-info-grid about-personal-bento-grid flex-1 grid grid-cols-6 gap-2.5 w-full min-w-0 content-stretch items-stretch relative z-10"
+                    className="about-info-grid about-personal-bento-grid grid grid-cols-6 gap-2.5 w-full min-w-0 flex-1 min-h-0 overflow-y-auto overflow-x-hidden glass-scrollbar pr-0.5 content-start items-start relative z-10"
                   >
                     {personalBentoItems.map((item) => {
                       const IconComp = item.icon;
@@ -1533,7 +1594,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       );
 
                       const commonClass = cn(
-                        'about-info-chip about-bento-tile sub-card group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-3 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
+                        'about-info-chip about-bento-tile sub-card group/info-tile relative overflow-hidden flex flex-col justify-start gap-1.5 p-3 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 h-auto self-start transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
                         item.chipCls
                       );
 
@@ -1646,8 +1707,8 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   icon="user-round"
                   title={
                     language === 'en'
-                      ? 'Executive Profile · Nguyen Hung Thai'
-                      : 'Hồ Sơ Chuyên Gia · Nguyễn Hùng Thái'
+                      ? 'Executive Expert Career Profile'
+                      : 'Hồ sơ chuyên gia'
                   }
                   quote={
                     language === 'en'
@@ -1662,6 +1723,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                 />
 
                 {/* ------------------------------------------------------------------- */}
+
                 {/* THẺ 3: CARD GIỚI THIỆU BẢN THÂN CHUYÊN GIA                          */}
                 {/* ------------------------------------------------------------------- */}
                 <BentoCard
@@ -1678,7 +1740,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-section-card="true"
                   data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
-                    'md:col-span-1 lg:col-span-6 h-full min-h-0 flex flex-col justify-between gap-3 relative overflow-hidden',
+                    'md:col-span-1 lg:col-span-6 h-full min-h-0 self-stretch flex flex-col justify-start gap-3 relative overflow-hidden',
                     isFlatSoftUi
                       ? isDark
                         ? 'bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-900 text-white'
@@ -1762,7 +1824,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-section-card="true"
                   data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
-                    'md:col-span-1 lg:col-span-6 h-full min-h-0 flex flex-col justify-between gap-3 relative overflow-hidden',
+                    'md:col-span-1 lg:col-span-6 h-full min-h-0 self-stretch flex flex-col justify-start gap-3 relative overflow-hidden',
                     isFlatSoftUi
                       ? isDark
                         ? 'bg-gray-800/90 backdrop-blur-md text-white'
@@ -1792,7 +1854,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="about-triplet-grid flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 items-stretch min-w-0">
+                  <div className="about-triplet-grid flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 items-stretch content-stretch min-w-0">
                     {/* Pillar 1: Hiệu Quả */}
                     <div
                       data-pillar-slot="1"
@@ -1800,7 +1862,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       onMouseEnter={() => setHoveredPillarOrValue('pillar-1')}
                       onMouseLeave={() => setHoveredPillarOrValue(null)}
                       className={cn(
-                        'about-triplet-item h-full min-h-0 rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden min-w-0',
+                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-cyan-600/35 to-blue-900/55 border-cyan-400/30'
                           : 'bg-gradient-to-br from-cyan-50 to-sky-100/85 border-cyan-200',
@@ -1857,7 +1919,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       onMouseEnter={() => setHoveredPillarOrValue('pillar-2')}
                       onMouseLeave={() => setHoveredPillarOrValue(null)}
                       className={cn(
-                        'about-triplet-item h-full min-h-0 rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden min-w-0',
+                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-rose-600/35 via-pink-800/45 to-purple-900/55 border-rose-400/30'
                           : 'bg-gradient-to-br from-rose-50 to-pink-100/85 border-rose-200',
@@ -1914,7 +1976,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       onMouseEnter={() => setHoveredPillarOrValue('pillar-3')}
                       onMouseLeave={() => setHoveredPillarOrValue(null)}
                       className={cn(
-                        'about-triplet-item h-full min-h-0 rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden min-w-0',
+                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-emerald-600/35 to-teal-900/55 border-emerald-400/30'
                           : 'bg-gradient-to-br from-emerald-50 to-teal-100/85 border-emerald-200',
@@ -1983,7 +2045,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-section-card="true"
                   data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
-                    'md:col-span-1 lg:col-span-6 h-full min-h-0 flex flex-col justify-between gap-3 relative overflow-hidden',
+                    'md:col-span-1 lg:col-span-6 h-full min-h-0 self-stretch flex flex-col justify-start gap-3 relative overflow-hidden',
                     isFlatSoftUi
                       ? isDark
                         ? 'bg-gray-800/90 backdrop-blur-md text-white'
@@ -2013,7 +2075,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="about-triplet-grid flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 items-stretch min-w-0">
+                  <div className="about-triplet-grid flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 items-stretch content-stretch min-w-0">
                     {/* Core Value 1: Tận tâm trách nhiệm */}
                     <div
                       data-value-slot="1"
@@ -2024,7 +2086,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         showToast('Giá trị 01: Tận tâm trách nhiệm - Dốc trọn tâm sức', 'success')
                       }
                       className={cn(
-                        'about-triplet-item h-full min-h-0 rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden cursor-pointer min-w-0',
+                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden cursor-pointer min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-amber-500/35 via-orange-600/45 to-amber-950/60 border-amber-400/35'
                           : 'bg-gradient-to-br from-amber-50 to-orange-100/85 border-amber-200',
@@ -2085,7 +2147,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         showToast('Giá trị 02: Kịp Thời - Nhanh nhạy & Đúng lúc', 'success')
                       }
                       className={cn(
-                        'about-triplet-item h-full min-h-0 rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden cursor-pointer min-w-0',
+                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden cursor-pointer min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-pink-600/35 to-purple-900/55 border-pink-400/35'
                           : 'bg-gradient-to-br from-pink-50 to-fuchsia-100/85 border-pink-200',
@@ -2146,7 +2208,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         showToast('Giá trị 03: Đồng Cảm Chân Thành - Lắng nghe & Thấu cảm', 'success')
                       }
                       className={cn(
-                        'about-triplet-item h-full min-h-0 rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden cursor-pointer min-w-0',
+                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden cursor-pointer min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-violet-600/35 to-fuchsia-900/55 border-violet-400/35'
                           : 'bg-gradient-to-br from-violet-50 to-purple-100/85 border-violet-200',
@@ -2216,7 +2278,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-section-card="true"
                   data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
-                    'md:col-span-1 lg:col-span-6 h-full min-h-0 flex flex-col justify-between gap-3 relative overflow-hidden',
+                    'md:col-span-1 lg:col-span-6 h-full min-h-0 self-stretch flex flex-col justify-start gap-3 relative overflow-hidden',
                     isFlatSoftUi
                       ? isDark
                         ? 'bg-gradient-to-br from-violet-800 via-purple-900 to-slate-900 text-white'

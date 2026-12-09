@@ -139,8 +139,8 @@ const DrMarioPillTile: React.FC<DrMarioPillTileProps> = React.memo(
             className="absolute inset-0 flex flex-col items-center justify-center gap-1 p-2"
             style={{ background: meta.vibrantBg, color: leftTextColor }}
           >
-            <WebIcon name={meta.iconName} className="w-5 h-5 opacity-90" />
-            <span className="text-[10px] font-mono font-bold tracking-wider">
+            <WebIcon name={meta.iconName} className="w-7 h-7 opacity-90" />
+            <span className="text-xs font-mono font-bold tracking-wider">
               {sys.abbr}
             </span>
           </div>
@@ -206,11 +206,11 @@ const DrMarioPillTile: React.FC<DrMarioPillTileProps> = React.memo(
                     : 'Xem thử video'
               }
               className={cn(
-                'drmario-v2-play-btn absolute z-10 w-5 h-5 rounded-full flex items-center justify-center bg-slate-950/65 text-white hover:bg-slate-950/85 backdrop-blur-sm border border-white/25 shadow-sm transition-opacity duration-200 cursor-pointer shrink-0',
+                'drmario-v2-play-btn absolute z-10 w-7 h-7 rounded-full flex items-center justify-center bg-slate-950/65 text-white hover:bg-slate-950/85 backdrop-blur-sm border border-white/25 shadow-sm transition-opacity duration-200 cursor-pointer shrink-0',
                 isPinnedVideo ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'
               )}
             >
-              <WebIcon name={isVideoActive ? 'pause' : 'play'} className="w-2.5 h-2.5" />
+              <WebIcon name={isVideoActive ? 'pause' : 'play'} className="w-3.5 h-3.5" />
             </button>
           )}
         </div>
@@ -240,7 +240,7 @@ const DrMarioPillTile: React.FC<DrMarioPillTileProps> = React.memo(
             {displayDesc}
           </p>
 
-          <div className="drmario-v2-actions-row flex-wrap gap-1 pt-0.5">
+          <div className="drmario-v2-actions-row flex-wrap gap-2 pt-1">
             <button
               type="button"
               onClick={() => {
@@ -252,7 +252,7 @@ const DrMarioPillTile: React.FC<DrMarioPillTileProps> = React.memo(
             >
               <WebIcon
                 name={isSelected ? 'chevron-up' : 'info'}
-                className="w-2.5 h-2.5 shrink-0"
+                className="w-3.5 h-3.5 shrink-0"
               />
               <span>
                 {isSelected
@@ -272,7 +272,7 @@ const DrMarioPillTile: React.FC<DrMarioPillTileProps> = React.memo(
                 className="drmario-v2-action drmario-v2-action--primary"
               >
                 <span>{isEn ? 'Live' : 'Truy cập'}</span>
-                <WebIcon name="external-link" className="w-2.5 h-2.5 shrink-0" />
+                <WebIcon name="external-link" className="w-3.5 h-3.5 shrink-0" />
               </button>
             ) : (
               <button

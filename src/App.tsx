@@ -3,7 +3,6 @@ import { motion, MotionConfig, AnimatePresence } from 'motion/react';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { MobileTopBarAndFloatingNav } from './components/layout/MobileTopBarAndFloatingNav';
-import { HangingSignAndBulbWidget } from './components/layout/HangingSignAndBulbWidget';
 import { HomeView } from './components/views/HomeView';
 import { GlobalLoadingOverlay } from './components/common/GlobalLoadingOverlay';
 import { MaterialBackgroundTransition } from './components/layout/MaterialBackgroundTransition';
@@ -91,9 +90,6 @@ const WallpaperView = lazyWithRetry(() =>
 );
 const ContactView = lazyWithRetry(() =>
   import('./components/views/ContactView').then((m) => ({ default: m.ContactView }))
-);
-const InterfaceView = lazyWithRetry(() =>
-  import('./components/views/InterfaceView').then((m) => ({ default: m.InterfaceView }))
 );
 const PdfView = lazyWithRetry(() =>
   import('./components/views/PdfView').then((m) => ({ default: m.PdfView }))
@@ -903,8 +899,6 @@ export default function App() {
             onClose={handleCloseWallpaperView}
           />
         );
-      case 15:
-        return <InterfaceView onShowNotification={showNotification} />;
       case 16:
         return <PdfView onShowNotification={showNotification} onNavigateTab={handlePdfNavigateTab} />;
       default:
@@ -1293,11 +1287,6 @@ export default function App() {
           wallpaperCssStyle={wallpaperCssStyle}
         />
       </div>
-
-      {/* BẢNG HIỆU CHIỀU DỌC KÉO CHUÔNG ĐỔI GIAO DIỆN & BÓNG ĐÈN DÂY KÉO SÁNG/TỐI (Góc trên trái sát Header) */}
-      {currentTabIndex !== 16 && (
-        <HangingSignAndBulbWidget onShowNotification={showNotification} />
-      )}
 
       {/* HEADER: Top Zone 9% chiều cao, nội dung bên trong căn giữa tối đa 1200px (Ẩn khi xem Trang Tải PDF) */}
       {currentTabIndex !== 16 && (

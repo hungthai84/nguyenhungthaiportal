@@ -1,4 +1,8 @@
+@import "./materials/dong-son-bronze.css";
 @import "./materials/cowhide-leather.css";
+@import "./materials/mica-fluent.css";
+@import "./materials/bento.css";
+@import "./materials/soft-plastic.css";
 
 /* ========================================================================= */
 /* UNIVERSAL MATERIAL SYSTEM (UMS) — UNIFIED SEMANTIC SURFACE ENGINE         */
@@ -130,6 +134,7 @@ html[data-ums="active"][data-material-transitioning="true"] :is(
   #mobile-floating-prev-btn,
   #mobile-floating-next-btn,
   #header-pin-bars-btn,
+  #header-material-toggle-btn,
   #mobile-menu-trigger-btn,
   #mobile-drawer-close-btn,
   #mobile-menu-drawer-panel,
@@ -199,6 +204,7 @@ html[data-ums="active"][data-material-id] :is(
   #app-header,
   #app-footer,
   #header-pin-bars-btn,
+  #header-material-toggle-btn,
   #mobile-menu-trigger-btn,
   #mobile-floating-page-nav > div,
   #el-p0-div-16,
@@ -273,6 +279,7 @@ html[data-ums="active"][data-material-id] :is(
   .wallpaper-grid-card,
   .home-hero-card,
   #contact-info-container,
+  #contact-hero-banner,
   #horoscope-card-management-style,
   #horoscope-card-career-portrait,
   #horoscope-card-five-elements,
@@ -299,8 +306,11 @@ html[data-ums="active"][data-material-id] :is(
     .service-card,
     .domain-card,
     .system-card-tile,
-    .home-hero-card
-  ):not(#app-header):not(#app-footer):not(.page-main-card):not([data-main-card="true"]):not(.static-container):not([data-multicolor-bento="true"]):not(#card-main-letter-content):not(.banner-card):not(.hero-banner):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):hover {
+    .home-hero-card,
+    #contact-info-container,
+    #contact-hero-banner
+  ):not(#app-header):not(#app-footer):not(.page-main-card):not([data-main-card="true"]):not(.static-container):not([data-multicolor-bento="true"]):not(#card-main-letter-content):not(.banner-card):not(.hero-banner):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):hover,
+  html[data-ums="active"][data-material-id] #contact-hero-banner:hover {
     border-color: var(--ums-hover-border, var(--ums-section-border));
     box-shadow: var(--ums-section-shadow-hover, var(--shadow-card-hover));
   }
@@ -364,6 +374,7 @@ html[data-ums="active"][data-material-id] :is(
   #mobile-floating-prev-btn,
   #mobile-floating-next-btn,
   #header-pin-bars-btn,
+  #header-material-toggle-btn,
   #header-btn-hungthai-avatar,
   #mobile-menu-trigger-btn,
   #mobile-drawer-close-btn,
@@ -381,8 +392,9 @@ html[data-ums="active"][data-material-id] :is(
   .banner-control-pill,
   .subcard-reorder-btn,
   .theme-prev-next-btn,
-  .video-material-capsule
-):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]):not(.no-theme-btn) {
+  .video-material-capsule,
+  .video-material-capsule-icon-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]):not(.no-theme-btn) {
   background: var(--ums-navigation-bg, var(--ums-main-bg, var(--bg-card)));
   border-color: var(--ums-navigation-border, var(--border-card));
   box-shadow: var(--ums-navigation-shadow, var(--shadow-subcard));
@@ -435,7 +447,7 @@ html[data-ums="active"][data-material-id] :is(
   #mobile-menu-doc-download-pdf,
   #mobile-menu-doc-portfolio,
   #mobile-menu-doc-copy-contact
-):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"]):not(.no-theme-btn) {
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"]):not(.no-theme-btn) {
   background: var(--ums-button-bg, var(--ums-navigation-bg, var(--bg-card)));
   border-color: var(--ums-button-border, var(--ums-navigation-border, var(--border-card)));
   box-shadow: var(--ums-button-shadow, var(--ums-navigation-shadow, var(--shadow-subcard)));
@@ -670,6 +682,7 @@ html[data-ums="active"][data-material-blur-capable="false"] :is(
   #mobile-floating-prev-btn,
   #mobile-floating-next-btn,
   #header-pin-bars-btn,
+  #header-material-toggle-btn,
   #mobile-drawer-close-btn,
   .radial-contact-pill,
   .subcard-reorder-btn,
@@ -772,7 +785,7 @@ html[data-ums="active"] :is(
 /*    for all 10 UMS materials (Light & Dark) via navAccentResolver tokens.  */
 /* ------------------------------------------------------------------------- */
 
-/* 9A. Resting State: icon & title share exact --nav-pill-accent (except Light Cowhide header icon inside dark circle) */
+/* 9A. Resting State: icon & title share exact --nav-pill-accent (except Light Cowhide/Dong Son header icon inside dark circle) */
 html[data-ums="active"][data-material-id] body :is(
   #app-header #header-center .nav-item-btn,
   #app-footer #el-p0-div-112 .nav-item-btn,
@@ -781,7 +794,7 @@ html[data-ums="active"][data-material-id] body :is(
   #footer-wallpaper-btn,
   #footer-pdf-btn,
   #footer-ai-btn
-):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]):not(:hover) {
+):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]):not(:hover):not(:focus-visible) {
   color: var(--nav-pill-accent, var(--btn-color));
 }
 
@@ -793,26 +806,12 @@ html[data-ums="active"][data-material-id] body :is(
   #footer-wallpaper-btn,
   #footer-pdf-btn,
   #footer-ai-btn
-):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]):not(:hover) :is(.nav-pill-title) {
+):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]):not(:hover):not(:focus-visible) :is(.nav-pill-title) {
   color: var(--nav-pill-accent, var(--btn-color));
   -webkit-text-fill-color: var(--nav-pill-accent, var(--btn-color));
 }
 
-html[data-ums="active"][data-material-id] body :is(
-  #app-footer #el-p0-div-112 .nav-item-btn,
-  #footer-lang-btn,
-  #footer-appearance-btn,
-  #footer-wallpaper-btn,
-  #footer-pdf-btn,
-  #footer-ai-btn
-):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]):not(:hover) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, svg),
-html[data-ums="active"][data-material-id]:not([data-material-id="cowhide-leather"][data-material-appearance="light"]) body #app-header #header-center .nav-item-btn:not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]):not(:hover) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, svg) {
-  color: var(--nav-pill-accent, var(--btn-color));
-  -webkit-text-fill-color: var(--nav-pill-accent, var(--btn-color));
-}
-
-/* 9B. Hover State (surface-preserving materials): crisp border + synced icon & title accent */
-html[data-ums="active"][data-material-id]:not([data-material-id="mica-fluent"]):not([data-material-id="porcelain-ceramic"]):not([data-material-id="cowhide-leather"][data-material-appearance="dark"]) body :is(
+html[data-ums="active"][data-material-id]:not([data-material-id="cowhide-leather"][data-material-appearance="light"]):not([data-material-id="dong-son-bronze"][data-material-appearance="light"]) body :is(
   #app-header #header-center .nav-item-btn,
   #app-footer #el-p0-div-112 .nav-item-btn,
   #footer-lang-btn,
@@ -820,26 +819,13 @@ html[data-ums="active"][data-material-id]:not([data-material-id="mica-fluent"]):
   #footer-wallpaper-btn,
   #footer-pdf-btn,
   #footer-ai-btn
-):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]):is(:hover, :focus-visible) {
-  border-color: var(--nav-pill-accent, var(--ums-hover-border));
-  color: var(--nav-pill-accent, var(--btn-color));
-}
-
-html[data-ums="active"][data-material-id]:not([data-material-id="mica-fluent"]):not([data-material-id="porcelain-ceramic"]):not([data-material-id="cowhide-leather"][data-material-appearance="dark"]) body :is(
-  #app-header #header-center .nav-item-btn,
-  #app-footer #el-p0-div-112 .nav-item-btn,
-  #footer-lang-btn,
-  #footer-appearance-btn,
-  #footer-wallpaper-btn,
-  #footer-pdf-btn,
-  #footer-ai-btn
-):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]):is(:hover, :focus-visible) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, svg) {
+):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]):not(:hover):not(:focus-visible) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, svg) {
   color: var(--nav-pill-accent, var(--btn-color));
   -webkit-text-fill-color: var(--nav-pill-accent, var(--btn-color));
 }
 
-/* 9C. Active State (calibrated gradient fill + WCAG-verified icon & title ink) */
-html[data-ums="active"][data-material-id]:not([data-material-id="mica-fluent"]):not([data-material-id="porcelain-ceramic"]):not([data-material-id="cowhide-leather"][data-material-appearance="dark"]) body :is(
+/* 9B & 9C. Hover, Focus-Visible & Active State (identical calibrated fill + WCAG-verified icon & title ink; Mica Fluent uses full 14-color palette) */
+html[data-ums="active"][data-material-id]:not([data-material-id="cowhide-leather"]):not([data-material-id="dong-son-bronze"]) body :is(
   #app-header #header-center .nav-item-btn,
   #app-footer #el-p0-div-112 .nav-item-btn,
   #footer-lang-btn,
@@ -847,28 +833,886 @@ html[data-ums="active"][data-material-id]:not([data-material-id="mica-fluent"]):
   #footer-wallpaper-btn,
   #footer-pdf-btn,
   #footer-ai-btn
-):is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
   background: var(--nav-pill-active-bg, var(--bg-button-primary));
   color: var(--nav-pill-active-ink, #ffffff);
   border-color: rgba(255, 255, 255, 0.56);
 }
 
-html[data-ums="active"][data-material-id] body :is(
+html[data-ums="active"][data-material-id]:not([data-material-id="cowhide-leather"]):not([data-material-id="dong-son-bronze"]) body :is(
+  #app-header #header-center .nav-item-btn,
   #app-footer #el-p0-div-112 .nav-item-btn,
   #footer-lang-btn,
   #footer-appearance-btn,
   #footer-wallpaper-btn,
   #footer-pdf-btn,
   #footer-ai-btn
-):is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, svg),
-html[data-ums="active"][data-material-id]:not([data-material-id="cowhide-leather"]) body #app-header #header-center .nav-item-btn:is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, svg) {
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, svg) {
   color: var(--nav-pill-active-ink, #ffffff);
   -webkit-text-fill-color: var(--nav-pill-active-ink, #ffffff);
 }
 
-html[data-ums="active"][data-material-id] body :is(
+html[data-ums="active"][data-material-id]:not([data-material-id="cowhide-leather"][data-material-appearance="dark"]):not([data-material-id="dong-son-bronze"][data-material-appearance="dark"]) body :is(
   #app-header #header-center .nav-item-btn,
   #app-footer #el-p0-div-112 .nav-item-btn
-):is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
   background: var(--nav-pill-active-ink, #ffffff);
 }
+
+/* ------------------------------------------------------------------------- */
+/* 10. HEADER MATERIAL SWITCHER BUTTONS — AUTHENTIC PER-MATERIAL APPEARANCE  */
+/*     Each button visually renders its OWN material (Bronze, Leather, Mica) */
+/*     regardless of which material is currently active on the page.         */
+/* ------------------------------------------------------------------------- */
+html body #app-header #header-center #header-material-switcher-list[data-btn-style="pill-flat"] .header-material-slot {
+  margin-left: 0 !important;
+}
+
+html body #app-header #header-center #header-material-switcher-list[data-btn-style="pill-flat"] .header-material-pill-btn {
+  width: auto !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  padding: 0 14px 0 6px !important;
+  gap: 8px !important;
+  overflow: visible !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease !important;
+}
+
+html body #app-header #header-center #header-material-switcher-list[data-btn-style="pill-flat"] .header-material-pill-btn .nav-pill-title {
+  opacity: 1 !important;
+  visibility: visible !important;
+  max-width: none !important;
+  transform: none !important;
+  white-space: nowrap !important;
+}
+
+html body #app-header #header-center #header-material-switcher-list[data-btn-style="pill-flat"] .header-material-pill-btn .nav-item-icon-wrap {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  border-radius: 9999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+/* 10A. TRỐNG ĐỒNG ĐÔNG SƠN — Light & Dark authentic engraved antique bronze */
+html:not(.dark) body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="dong-son-bronze"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
+) {
+  background-color: #D8BA80 !important;
+  background-image:
+    linear-gradient(145deg, rgba(255, 246, 222, 0.28) 0%, rgba(226, 189, 120, 0.22) 52%, rgba(182, 134, 58, 0.36) 100%),
+    var(--material-preview-tex, none) !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center, center !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.5px solid #8B5E1A !important;
+  outline: 1px solid rgba(139, 94, 26, 0.48) !important;
+  outline-offset: -3.5px !important;
+  color: #241404 !important;
+  box-shadow:
+    0 3px 10px rgba(92, 62, 14, 0.26),
+    inset 0 1px 0 rgba(255, 249, 232, 0.85),
+    inset 0 -1.5px 3px rgba(92, 62, 14, 0.28) !important;
+}
+html:not(.dark) body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"] .nav-pill-title {
+  color: #241404 !important;
+  -webkit-text-fill-color: #241404 !important;
+  text-shadow: 0 1px 2px rgba(255, 248, 228, 0.88) !important;
+}
+html:not(.dark) body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="dong-son-bronze"] .nav-pill-icon-badge,
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"] .nav-item-icon-wrap
+) {
+  background: linear-gradient(145deg, #8B5E1A 0%, #58380A 100%) !important;
+  border: 1px solid rgba(255, 236, 190, 0.65) !important;
+  color: #FFF4D6 !important;
+}
+html:not(.dark) body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="dong-son-bronze"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"]
+) :is(.nav-pill-icon-svg, svg) {
+  color: #FFF4D6 !important;
+  -webkit-text-fill-color: #FFF4D6 !important;
+}
+
+html.dark body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="dong-son-bronze"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
+) {
+  background-color: #24190C !important;
+  background-image:
+    linear-gradient(145deg, rgba(64, 44, 16, 0.34) 0%, rgba(28, 20, 10, 0.42) 56%, rgba(16, 11, 5, 0.52) 100%),
+    var(--material-preview-tex, none) !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center, center !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.5px solid #D4A548 !important;
+  outline: 1px solid rgba(245, 214, 142, 0.46) !important;
+  outline-offset: -3.5px !important;
+  color: #FFF4D6 !important;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.54),
+    inset 0 1px 0 rgba(245, 214, 142, 0.40),
+    inset 0 -1.5px 3px rgba(0, 0, 0, 0.60) !important;
+}
+html.dark body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"] .nav-pill-title {
+  color: #FFF4D6 !important;
+  -webkit-text-fill-color: #FFF4D6 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.90) !important;
+}
+html.dark body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="dong-son-bronze"] .nav-pill-icon-badge,
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"] .nav-item-icon-wrap
+) {
+  background: linear-gradient(145deg, #DFAC4C 0%, #9E7223 100%) !important;
+  border: 1px solid rgba(255, 240, 200, 0.58) !important;
+  color: #1F1406 !important;
+}
+html.dark body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="dong-son-bronze"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"]
+) :is(.nav-pill-icon-svg, svg) {
+  color: #1F1406 !important;
+  -webkit-text-fill-color: #1F1406 !important;
+}
+
+/* 10B. DA BÒ THỦ CÔNG — Light & Dark authentic stitched pebbled cowhide leather */
+html:not(.dark) body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="cowhide-leather"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
+) {
+  background-color: #E3C9A4 !important;
+  background-image:
+    linear-gradient(145deg, rgba(252, 240, 222, 0.26) 0%, rgba(228, 198, 158, 0.22) 54%, rgba(196, 152, 102, 0.34) 100%),
+    var(--material-preview-tex, none) !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center, center !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.5px solid #8B4513 !important;
+  outline: 1.5px dashed rgba(120, 56, 12, 0.66) !important;
+  outline-offset: -4px !important;
+  color: #241105 !important;
+  box-shadow:
+    0 3px 10px rgba(92, 46, 14, 0.24),
+    inset 0 1px 0 rgba(255, 250, 240, 0.85) !important;
+}
+html:not(.dark) body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"] .nav-pill-title {
+  color: #241105 !important;
+  -webkit-text-fill-color: #241105 !important;
+  text-shadow: 0 1px 2px rgba(255, 247, 234, 0.88) !important;
+}
+html:not(.dark) body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="cowhide-leather"] .nav-pill-icon-badge,
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"] .nav-item-icon-wrap
+) {
+  background: linear-gradient(145deg, #8B4513 0%, #582808 100%) !important;
+  border: 1px solid rgba(253, 230, 188, 0.52) !important;
+  color: #FFF7ED !important;
+}
+html:not(.dark) body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="cowhide-leather"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"]
+) :is(.nav-pill-icon-svg, svg) {
+  color: #FFF7ED !important;
+  -webkit-text-fill-color: #FFF7ED !important;
+}
+
+html.dark body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="cowhide-leather"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
+) {
+  background-color: #4E2A0E !important;
+  background-image:
+    linear-gradient(145deg, rgba(112, 62, 24, 0.28) 0%, rgba(68, 36, 12, 0.34) 56%, rgba(42, 20, 6, 0.44) 100%),
+    var(--material-preview-tex, none) !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center, center !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.5px solid #C28346 !important;
+  outline: 1.5px dashed rgba(245, 222, 179, 0.72) !important;
+  outline-offset: -4px !important;
+  color: #FFF7ED !important;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 222, 178, 0.34) !important;
+}
+html.dark body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"] .nav-pill-title {
+  color: #FFF7ED !important;
+  -webkit-text-fill-color: #FFF7ED !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.90) !important;
+}
+html.dark body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="cowhide-leather"] .nav-pill-icon-badge,
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"] .nav-item-icon-wrap
+) {
+  background: linear-gradient(145deg, #D99B58 0%, #9E5E24 100%) !important;
+  border: 1px solid rgba(255, 240, 214, 0.54) !important;
+  color: #241205 !important;
+}
+html.dark body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="cowhide-leather"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"]
+) :is(.nav-pill-icon-svg, svg) {
+  color: #241205 !important;
+  -webkit-text-fill-color: #241205 !important;
+}
+
+/* 10C. MICA FLUENT — Light & Dark authentic translucent frosted Fluent glass */
+html:not(.dark) body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="mica-fluent"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
+) {
+  background-color: rgba(244, 249, 255, 0.62) !important;
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(224, 242, 254, 0.52) 52%,
+    rgba(243, 232, 255, 0.58) 100%
+  ) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.94) !important;
+  outline: none !important;
+  color: #0F172A !important;
+  box-shadow:
+    0 4px 16px rgba(15, 23, 42, 0.12),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 2px rgba(14, 165, 233, 0.14) !important;
+}
+html:not(.dark) body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"] .nav-pill-title {
+  color: #0F172A !important;
+  -webkit-text-fill-color: #0F172A !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85) !important;
+}
+html:not(.dark) body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="mica-fluent"] .nav-pill-icon-badge,
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"] .nav-item-icon-wrap
+) {
+  background: linear-gradient(135deg, #0078D4 0%, #6366F1 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  color: #FFFFFF !important;
+}
+html:not(.dark) body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="mica-fluent"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"]
+) :is(.nav-pill-icon-svg, svg) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+html.dark body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="mica-fluent"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
+) {
+  background-color: rgba(18, 28, 52, 0.56) !important;
+  background-image: linear-gradient(
+    135deg,
+    rgba(38, 60, 102, 0.62) 0%,
+    rgba(16, 26, 48, 0.52) 55%,
+    rgba(50, 40, 92, 0.58) 100%
+  ) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
+  outline: none !important;
+  color: #F8FAFC !important;
+  box-shadow:
+    0 4px 18px rgba(2, 6, 23, 0.48),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 2px rgba(96, 205, 255, 0.16) !important;
+}
+html.dark body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"] .nav-pill-title {
+  color: #F8FAFC !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+  text-shadow: 0 1px 3px rgba(2, 6, 23, 0.85) !important;
+}
+html.dark body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="mica-fluent"] .nav-pill-icon-badge,
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"] .nav-item-icon-wrap
+) {
+  background: linear-gradient(135deg, #60CDFF 0%, #818CF8 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  color: #07111E !important;
+}
+html.dark body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="mica-fluent"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"]
+) :is(.nav-pill-icon-svg, svg) {
+  color: #07111E !important;
+  -webkit-text-fill-color: #07111E !important;
+}
+
+/* 10D. BENTO SẮC MÀU — Light & Dark authentic modular Bento slate/purple/emerald pill */
+html:not(.dark) body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="bento"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
+) {
+  background-color: #FFFFFF !important;
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(245, 243, 255, 0.96) 54%,
+    rgba(236, 253, 245, 0.96) 100%
+  ) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.5px solid #C4B5FD !important;
+  outline: none !important;
+  color: #111827 !important;
+  box-shadow:
+    0 4px 14px rgba(124, 58, 237, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+html:not(.dark) body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"] .nav-pill-title {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  text-shadow: none !important;
+}
+html:not(.dark) body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="bento"] .nav-pill-icon-badge,
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"] .nav-item-icon-wrap
+) {
+  background: linear-gradient(135deg, #7C3AED 0%, #3730A3 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  color: #FFFFFF !important;
+}
+html:not(.dark) body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="bento"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"]
+) :is(.nav-pill-icon-svg, svg) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+html.dark body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="bento"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
+) {
+  background-color: #1F2937 !important;
+  background-image: linear-gradient(
+    135deg,
+    #1F2937 0%,
+    #312E81 58%,
+    #111827 100%
+  ) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.5px solid #8B5CF6 !important;
+  outline: none !important;
+  color: #F9FAFB !important;
+  box-shadow:
+    0 4px 16px rgba(3, 7, 18, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+html.dark body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"] .nav-pill-title {
+  color: #F9FAFB !important;
+  -webkit-text-fill-color: #F9FAFB !important;
+  text-shadow: 0 1px 3px rgba(3, 7, 18, 0.85) !important;
+}
+html.dark body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="bento"] .nav-pill-icon-badge,
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"] .nav-item-icon-wrap
+) {
+  background: linear-gradient(135deg, #8B5CF6 0%, #10B981 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  color: #FFFFFF !important;
+}
+html.dark body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="bento"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"]
+) :is(.nav-pill-icon-svg, svg) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* 10D-2. NHỰA DẺO CAO CẤP — Light & Dark authentic soft matte tactile plastic pill */
+html:not(.dark) body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="soft-plastic"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
+) {
+  background-color: #EEF2F8 !important;
+  background-image: linear-gradient(
+    145deg,
+    #F8FAFD 0%,
+    #EDF1F7 54%,
+    #E3E8F1 100%
+  ) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.94) !important;
+  outline: none !important;
+  color: #2B3445 !important;
+  box-shadow:
+    -4px -4px 9px rgba(255, 255, 255, 0.94),
+    4px 4px 11px rgba(174, 187, 206, 0.56),
+    inset 1px 1px 1.5px rgba(255, 255, 255, 0.92) !important;
+}
+html:not(.dark) body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"] .nav-pill-title {
+  color: #2B3445 !important;
+  -webkit-text-fill-color: #2B3445 !important;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+}
+html:not(.dark) body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="soft-plastic"] .nav-pill-icon-badge,
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"] .nav-item-icon-wrap
+) {
+  background: linear-gradient(135deg, #4F7DF3 0%, #E864C6 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.86) !important;
+  box-shadow:
+    -2px -2px 5px rgba(255, 255, 255, 0.9),
+    2px 2px 6px rgba(174, 187, 206, 0.52) !important;
+  color: #FFFFFF !important;
+}
+html:not(.dark) body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="soft-plastic"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"]
+) :is(.nav-pill-icon-svg, svg) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+html.dark body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="soft-plastic"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
+) {
+  background-color: #232936 !important;
+  background-image: linear-gradient(
+    145deg,
+    #2B3343 0%,
+    #222836 56%,
+    #1B202C 100%
+  ) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.10) !important;
+  outline: none !important;
+  color: #F1F5F9 !important;
+  box-shadow:
+    -3px -3px 8px rgba(48, 57, 74, 0.65),
+    4px 4px 12px rgba(10, 13, 20, 0.82),
+    inset 1px 1px 1.5px rgba(255, 255, 255, 0.08) !important;
+}
+html.dark body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"] .nav-pill-title {
+  color: #F1F5F9 !important;
+  -webkit-text-fill-color: #F1F5F9 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+}
+html.dark body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="soft-plastic"] .nav-pill-icon-badge,
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"] .nav-item-icon-wrap
+) {
+  background: linear-gradient(135deg, #4F7DF3 0%, #2DD4BF 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+}
+html.dark body #app-header :is(
+  #header-material-toggle-btn[data-preview-material="soft-plastic"],
+  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"]
+) :is(.nav-pill-icon-svg, svg) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* 10E. Active & 1st-Click Pending Confirmation states (2-click apply, no popup) */
+html body #app-header #header-center #header-material-switcher-list .header-material-pill-btn:hover {
+  transform: translateY(-1px) !important;
+}
+
+html body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-pending-apply="true"] {
+  transform: translateY(-1px) scale(1.035) !important;
+  box-shadow:
+    0 0 0 2.5px var(--color-primary, #D97706),
+    0 8px 20px rgba(0, 0, 0, 0.30) !important;
+}
+
+html body #app-header #header-center #header-material-switcher-list .header-material-pill-btn.is-active .nav-active-indicator {
+  opacity: 1 !important;
+  transform: translateX(-50%) scaleX(1) !important;
+  background: currentColor !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 11. SKILLS CARDS PEER SURFACE PARITY + EQUAL SWOT SUB-CARD WIDTH +        */
+/*     SUB-CARD HEADING = BODY TEXT SIZE (AUTHORITATIVE FINAL LAYER)         */
+/* ------------------------------------------------------------------------- */
+
+/* 11A. Strict equal 100% horizontal width for all sub-cards in S (Thế Mạnh Cốt Lõi), W, O, T */
+#skills-page-container #skills-swot-grid .swot-quadrant-card [id$="-content"] {
+  width: 100% !important;
+  min-width: 0 !important;
+  align-items: stretch !important;
+  box-sizing: border-box !important;
+}
+
+#skills-page-container #skills-swot-grid .swot-quadrant-card ul[id$="-list"] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#skills-page-container #skills-swot-grid .swot-quadrant-card .skill-swot-subcard,
+#skills-page-container #skills-swot-grid .swot-quadrant-card [id^="skill-item-"] {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+}
+
+/* 11B. Skills SWOT Level-2 & Level-3 exact peer surface parity across all materials */
+html[data-ums="active"][data-material-id] body #skills-page-container #skills-swot-grid .swot-quadrant-card {
+  border-color: var(--ums-section-border, var(--surface-secondary-border)) !important;
+  box-shadow: var(--ums-section-shadow, var(--surface-secondary-shadow)) !important;
+}
+
+html[data-ums="active"][data-material-id] body #skills-page-container #skills-swot-grid .skill-swot-subcard {
+  border-color: var(--ums-subcard-border, var(--surface-tertiary-border)) !important;
+  box-shadow: var(--ums-subcard-shadow, var(--shadow-subcard)) !important;
+}
+
+/* 11C. Sub-card titles/sub-headings strictly match sub-card body text size (var(--fs-body)) */
+html:root body :is(
+  [data-subcard-title],
+  .subcard-title,
+  .subcard-title-synced,
+  .subcard-subtitle-text,
+  .letter-subcard-title,
+  .subcard-header-sync :is(h2, h3, h4, h5, h6, span.card-title),
+  :is(
+    [data-subcard="true"],
+    [data-sub-card="true"],
+    .sub-card,
+    .nested-card,
+    .exp-detail-subcard,
+    .exp-bento-item-card,
+    .education-subcard,
+    .project-detail-subcard,
+    .skill-swot-subcard,
+    .service-bento-subtile,
+    .sys-bento-subtile,
+    .edu-bento-subtile
+  ) :is(h2, h3, h4, h5, h6, .typo-h3, .typo-h4, .typo-h5, .bento-card-subtitle)
+):not(#pdf-page-container *):not(.typo-caption):not(.typo-label):not(.typo-badge) {
+  font-size: var(--fs-body) !important;
+  line-height: 1.45 !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 12. DISABLE ALL MOUSE HOVER EFFECTS ON STANDARD BANNER CARDS +            */
+/*     EXACT SURFACE & HOVER EFFECT PARITY FOR #contact-hero-banner          */
+/* ------------------------------------------------------------------------- */
+
+/* 12A. Standard Banner Cards: zero mouse hover lift, shadow shift, border shift, scale, or brightness */
+html:root body :is(
+  .banner-card,
+  .hero-banner,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner
+):not(#contact-hero-banner),
+html:root body :is(
+  .banner-card,
+  .hero-banner,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner
+):not(#contact-hero-banner):hover,
+html:root[data-card-style] body :is(
+  .banner-card,
+  .hero-banner,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner
+):not(#contact-hero-banner):hover,
+html[data-ums="active"][data-material-id] body :is(
+  .banner-card,
+  .hero-banner,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner
+):not(#contact-hero-banner):hover {
+  transform: none !important;
+  filter: none !important;
+}
+
+html:root body :is(
+  .banner-card,
+  .hero-banner,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner
+):not(#contact-hero-banner):hover,
+html:root[data-card-style] body :is(
+  .banner-card,
+  .hero-banner,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner
+):not(#contact-hero-banner):hover {
+  box-shadow: var(--ums-section-shadow, var(--elev-banner-card, var(--shadow-card))) !important;
+  border-color: var(--ums-section-border, var(--surface-secondary-border, var(--border-card))) !important;
+}
+
+html:root body :is(
+  .banner-card,
+  .hero-banner,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner
+):not(#contact-hero-banner):hover :is(.project-detail-banner-media, .project-detail-banner-media img, .project-detail-banner-media video) {
+  transform: none !important;
+  filter: none !important;
+}
+
+/* 12B. #contact-hero-banner exact surface + hover effect parity with #contact-info-container (Google Calendar card) */
+html[data-ums="active"][data-material-id] body #contact-hero-banner {
+  border-color: var(--ums-section-border, var(--surface-secondary-border)) !important;
+  box-shadow: var(--ums-section-shadow, var(--surface-secondary-shadow)) !important;
+  transition:
+    transform var(--card-transition-duration, 260ms) var(--card-transition-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--card-transition-duration, 260ms) var(--card-transition-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color var(--card-transition-fast, 180ms) ease !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-ums="active"][data-material-id] body #contact-hero-banner:hover {
+    border-color: var(--ums-hover-border, var(--ums-section-border)) !important;
+    box-shadow: var(--ums-section-shadow-hover, var(--shadow-card-hover)) !important;
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+/* 13. INTERVIEW ANSWER DETAIL CARD (#interview-answers-card)                */
+/*     Equal 100% horizontal sub-card width + reliable vertical scrolling    */
+/* ------------------------------------------------------------------------- */
+#interview-answers-card {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  min-height: 0 !important;
+}
+
+#interview-answers-card #interview-answers-body {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: 100% !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior-y: contain !important;
+  touch-action: pan-y !important;
+  -webkit-overflow-scrolling: touch !important;
+  box-sizing: border-box !important;
+}
+
+#interview-answers-card #interview-answers-body > :is([data-subcard="true"], [data-sub-card="true"], .sub-card) {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  align-self: stretch !important;
+  flex: 0 0 auto !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 14. HOROSCOPE MAIN CARD HEIGHT PARITY WITH ALL OTHER MAIN CARDS           */
+/*     Locks exact 100% viewport-synced height at every window size & resize */
+/* ------------------------------------------------------------------------- */
+html:root body :is(#app-content-wrapper, #global-content-viewport) > .tab-content-host:has(#horoscope-card-1),
+html:root[data-card-style] body :is(#app-content-wrapper, #global-content-viewport) > .tab-content-host:has(#horoscope-card-1),
+html:root body #horoscope-page-root,
+html:root[data-card-style] body #horoscope-page-root,
+html:root body #horoscope-page-container,
+html:root[data-card-style] body #horoscope-page-container,
+html:root body #horoscope-cards-track,
+html:root[data-card-style] body #horoscope-cards-track {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  align-self: stretch !important;
+  flex: 1 1 0% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html:root body #horoscope-cards-track > #horoscope-card-1,
+html:root[data-card-style] body #horoscope-cards-track > #horoscope-card-1,
+html:root body #horoscope-card-1,
+html:root[data-card-style] body #horoscope-card-1 {
+  width: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px)))) !important;
+  max-width: var(--home-main-card-w, var(--header-synced-w, var(--main-card-target-w, 1200px))) !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  align-self: stretch !important;
+  flex: 0 0 auto !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 768px) {
+  html:root body #horoscope-cards-track > #horoscope-card-1,
+  html:root[data-card-style] body #horoscope-cards-track > #horoscope-card-1,
+  html:root body #horoscope-card-1,
+  html:root[data-card-style] body #horoscope-card-1 {
+    width: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px)))) !important;
+    max-width: var(--home-main-card-w, var(--header-synced-w, var(--main-card-target-w, 1200px))) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  html:root body #horoscope-page-root,
+  html:root[data-card-style] body #horoscope-page-root,
+  html:root body #horoscope-page-container,
+  html:root[data-card-style] body #horoscope-page-container,
+  html:root body #horoscope-cards-track,
+  html:root[data-card-style] body #horoscope-cards-track,
+  html:root body #horoscope-cards-track > #horoscope-card-1,
+  html:root[data-card-style] body #horoscope-cards-track > #horoscope-card-1,
+  html:root body #horoscope-card-1,
+  html:root[data-card-style] body #horoscope-card-1 {
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+  }
+}
+
+@media (max-width: 639px) {
+  html:root body #horoscope-cards-track > #horoscope-card-1,
+  html:root[data-card-style] body #horoscope-cards-track > #horoscope-card-1,
+  html:root body #horoscope-card-1,
+  html:root[data-card-style] body #horoscope-card-1 {
+    width: var(--home-main-card-w, calc(100vw - 16px)) !important;
+    max-width: var(--home-main-card-w, calc(100vw - 16px)) !important;
+  }
+}
+
+html:root body #horoscope-card-1 > .horoscope-cosmic-universe,
+html:root[data-card-style] body #horoscope-card-1 > .horoscope-cosmic-universe {
+  flex: 1 1 0% !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 15. ABOUT INTRO VIDEO MAX HEIGHT & PERSONAL INFO CARD EQUAL HEIGHT LOCK   */
+/*     Overrides global height:auto !important in index.css so #intro-video- */
+/*     card maximizes available height on md+ and #about-personal-info-card- */
+/*     right strictly matches its height at every viewport size & resize.   */
+/* ------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  html:root body #about-intro-card-1,
+  html:root[data-card-style] body #about-intro-card-1 {
+    overflow-y: hidden !important;
+  }
+
+  html:root body #about-intro-grid-1,
+  html:root[data-card-style] body #about-intro-grid-1 {
+    flex: 1 1 0% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    align-content: stretch !important;
+  }
+
+  html:root body #intro-video-card,
+  html:root[data-card-style] body #intro-video-card,
+  html:root body #about-personal-info-card-right,
+  html:root[data-card-style] body #about-personal-info-card-right {
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    align-self: stretch !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 767px) {
+  html:root body #about-personal-info-card-right,
+  html:root[data-card-style] body #about-personal-info-card-right {
+    height: var(--synced-intro-video-h, auto) !important;
+    min-height: var(--synced-intro-video-h, 0px) !important;
+    max-height: var(--synced-intro-video-h, none) !important;
+    align-self: stretch !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+}
+
+html:root body #about-personal-info-card-right .about-info-chip,
+html:root[data-card-style] body #about-personal-info-card-right .about-info-chip {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  align-self: start !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 16. HEADER & FOOTER BUTTON HOVER/FOCUS CLEAN PARITY GUARD                 */
+/* ------------------------------------------------------------------------- */
+html:root body #app-header #header-center :is(.nav-item-slot, .nav-item-btn),
+html:root body #app-footer #el-p0-div-112 :is(.nav-item-slot, .nav-item-btn) {
+  overflow: visible;
+}
+
+html:root body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-pill-title {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
+
+
+

@@ -7,8 +7,12 @@ import type {
 } from './theme.types.ts';
 
 export const BUILT_IN_ACTIVE_THEME_IDS: readonly BuiltInActiveCardStyleMode[] = Object.freeze([
+  'dong-son-bronze',
+  'light-dong-son-bronze',
   'cowhide-leather',
   'light-cowhide-leather',
+  'mica-fluent',
+  'dark-mica-fluent',
 ]);
 
 export const LEGACY_DELETED_THEME_IDS: readonly LegacyDeletedCardStyleMode[] = Object.freeze([
@@ -26,71 +30,75 @@ export const ACTIVE_THEME_MODES: ActiveCardStyleMode[] = [...BUILT_IN_ACTIVE_THE
 const ACTIVE_THEME_SET = new Set<string>(BUILT_IN_ACTIVE_THEME_IDS);
 
 export const DELETED_THEME_MIGRATION_MAP: Record<string, ActiveCardStyleMode> = Object.freeze({
-  'liquid-glass': 'light-cowhide-leather',
-  'dark-liquid-glass': 'cowhide-leather',
+  'trong-dong': 'dong-son-bronze',
+  'trong-dong-dong-son': 'dong-son-bronze',
+  'dark-dong-son-bronze': 'dong-son-bronze',
+  'dong-son-bronze-light': 'light-dong-son-bronze',
+  'dong-son-bronze-dark': 'dong-son-bronze',
+  'light-mica-fluent': 'mica-fluent',
+  'liquid-glass': 'mica-fluent',
+  'dark-liquid-glass': 'dark-mica-fluent',
   'walnut-wood': 'cowhide-leather',
   'light-walnut-wood': 'light-cowhide-leather',
-  'deep-ocean': 'cowhide-leather',
-  'light-deep-ocean': 'light-cowhide-leather',
-  'neumorphism-soft-ui': 'light-cowhide-leather',
-  'dark-neumorphism-soft-ui': 'cowhide-leather',
-  'flat-soft-ui': 'light-cowhide-leather',
-  'dark-flat-soft-ui': 'cowhide-leather',
-  'color-flat-soft-ui': 'light-cowhide-leather',
-  'soft-elevated-ui': 'light-cowhide-leather',
-  'dark-soft-elevated-ui': 'cowhide-leather',
-  'mica-fluent': 'light-cowhide-leather',
-  'dark-mica-fluent': 'cowhide-leather',
-  'porcelain-ceramic-light': 'light-cowhide-leather',
-  'porcelain-ceramic-dark': 'cowhide-leather',
-  'brushed-metal-light': 'light-cowhide-leather',
-  'brushed-metal-dark': 'cowhide-leather',
+  'deep-ocean': 'dark-mica-fluent',
+  'light-deep-ocean': 'mica-fluent',
+  'neumorphism-soft-ui': 'mica-fluent',
+  'dark-neumorphism-soft-ui': 'dark-mica-fluent',
+  'flat-soft-ui': 'mica-fluent',
+  'dark-flat-soft-ui': 'dark-mica-fluent',
+  'color-flat-soft-ui': 'mica-fluent',
+  'soft-elevated-ui': 'mica-fluent',
+  'dark-soft-elevated-ui': 'dark-mica-fluent',
+  'porcelain-ceramic-light': 'light-dong-son-bronze',
+  'porcelain-ceramic-dark': 'dong-son-bronze',
+  'brushed-metal-light': 'light-dong-son-bronze',
+  'brushed-metal-dark': 'dong-son-bronze',
   'velvet-fabric-light': 'light-cowhide-leather',
   'velvet-fabric-dark': 'cowhide-leather',
-  'marble-stone-light': 'light-cowhide-leather',
-  'marble-stone-dark': 'cowhide-leather',
-  'glassmorphism': 'cowhide-leather',
-  'light-glassmorphism': 'light-cowhide-leather',
-  'flat-ui': 'light-cowhide-leather',
-  'nexus-bento': 'cowhide-leather',
-  'light-nexus-bento': 'light-cowhide-leather',
-  'gradient-dopamine': 'light-cowhide-leather',
-  'frost-ice-neu': 'light-cowhide-leather',
-  'dark-frost-ice-neu': 'cowhide-leather',
-  'iridescent-liquid-glass': 'light-cowhide-leather',
-  'dark-iridescent-liquid-glass': 'cowhide-leather',
-  'soft-indigo-fintech': 'light-cowhide-leather',
-  'dark-soft-indigo-fintech': 'cowhide-leather',
-  'ice-blue-neu': 'light-cowhide-leather',
-  'dark-ice-blue-neu': 'cowhide-leather',
-  'glass-flat': 'light-cowhide-leather',
-  'rainbow-glass': 'light-cowhide-leather',
-  'dark-rainbow-glass': 'cowhide-leather',
-  'special-rainbow-glass': 'cowhide-leather',
+  'marble-stone-light': 'light-dong-son-bronze',
+  'marble-stone-dark': 'dong-son-bronze',
+  'glassmorphism': 'dark-mica-fluent',
+  'light-glassmorphism': 'mica-fluent',
+  'flat-ui': 'mica-fluent',
+  'nexus-bento': 'dark-mica-fluent',
+  'light-nexus-bento': 'mica-fluent',
+  'gradient-dopamine': 'mica-fluent',
+  'frost-ice-neu': 'mica-fluent',
+  'dark-frost-ice-neu': 'dark-mica-fluent',
+  'iridescent-liquid-glass': 'mica-fluent',
+  'dark-iridescent-liquid-glass': 'dark-mica-fluent',
+  'soft-indigo-fintech': 'mica-fluent',
+  'dark-soft-indigo-fintech': 'dark-mica-fluent',
+  'ice-blue-neu': 'mica-fluent',
+  'dark-ice-blue-neu': 'dark-mica-fluent',
+  'glass-flat': 'mica-fluent',
+  'rainbow-glass': 'mica-fluent',
+  'dark-rainbow-glass': 'dark-mica-fluent',
+  'special-rainbow-glass': 'dark-mica-fluent',
   'black-cowhide-leather': 'cowhide-leather',
   'dark-cowhide-leather': 'cowhide-leather',
-  'neumorphism-beyond': 'light-cowhide-leather',
-  'dark-neumorphism-beyond': 'cowhide-leather',
-  'multicolor-glass': 'light-cowhide-leather',
-  'dark-neon-glass': 'cowhide-leather',
-  'light-multicolor-glass': 'light-cowhide-leather',
-  'light-multicolor-glass-dark': 'cowhide-leather',
-  'light-multicolor-glass-color': 'light-cowhide-leather',
-  'porcelain-ceramic': 'light-cowhide-leather',
-  'light-porcelain-ceramic': 'light-cowhide-leather',
-  'dark-porcelain-ceramic': 'cowhide-leather',
-  'brushed-metal': 'light-cowhide-leather',
-  'light-brushed-metal': 'light-cowhide-leather',
-  'dark-brushed-metal': 'cowhide-leather',
+  'neumorphism-beyond': 'mica-fluent',
+  'dark-neumorphism-beyond': 'dark-mica-fluent',
+  'multicolor-glass': 'mica-fluent',
+  'dark-neon-glass': 'dark-mica-fluent',
+  'light-multicolor-glass': 'mica-fluent',
+  'light-multicolor-glass-dark': 'dark-mica-fluent',
+  'light-multicolor-glass-color': 'mica-fluent',
+  'porcelain-ceramic': 'light-dong-son-bronze',
+  'light-porcelain-ceramic': 'light-dong-son-bronze',
+  'dark-porcelain-ceramic': 'dong-son-bronze',
+  'brushed-metal': 'light-dong-son-bronze',
+  'light-brushed-metal': 'light-dong-son-bronze',
+  'dark-brushed-metal': 'dong-son-bronze',
   'velvet-fabric': 'light-cowhide-leather',
   'light-velvet-fabric': 'light-cowhide-leather',
   'dark-velvet-fabric': 'cowhide-leather',
-  'marble-stone': 'light-cowhide-leather',
-  'light-marble-stone': 'light-cowhide-leather',
-  'dark-marble-stone': 'cowhide-leather',
-  'soft-elevated': 'light-cowhide-leather',
-  'light-soft-elevated-ui': 'light-cowhide-leather',
-  'dark-soft-elevated': 'cowhide-leather',
+  'marble-stone': 'light-dong-son-bronze',
+  'light-marble-stone': 'light-dong-son-bronze',
+  'dark-marble-stone': 'dong-son-bronze',
+  'soft-elevated': 'mica-fluent',
+  'light-soft-elevated-ui': 'mica-fluent',
+  'dark-soft-elevated': 'dark-mica-fluent',
 });
 
 export const LEGACY_THEME_ALIASES = DELETED_THEME_MIGRATION_MAP;
@@ -121,14 +129,14 @@ export function getThemeStatus(raw: string | null | undefined): ThemeStatus {
 }
 
 export function migrateThemeId(raw: string | null | undefined): ActiveCardStyleMode {
-  if (!raw || typeof raw !== 'string') return 'cowhide-leather';
+  if (!raw || typeof raw !== 'string') return 'dong-son-bronze';
   const trimmed = raw.trim();
   if (ACTIVE_THEME_SET.has(trimmed)) {
     return trimmed as ActiveCardStyleMode;
   }
   if (trimmed in DELETED_THEME_MIGRATION_MAP) {
     const target = DELETED_THEME_MIGRATION_MAP[trimmed];
-    return ACTIVE_THEME_SET.has(target) ? target : 'cowhide-leather';
+    return ACTIVE_THEME_SET.has(target) ? target : 'dong-son-bronze';
   }
   const lower = trimmed.toLowerCase();
   if (ACTIVE_THEME_SET.has(lower)) {
@@ -136,17 +144,17 @@ export function migrateThemeId(raw: string | null | undefined): ActiveCardStyleM
   }
   if (lower in DELETED_THEME_MIGRATION_MAP) {
     const target = DELETED_THEME_MIGRATION_MAP[lower];
-    return ACTIVE_THEME_SET.has(target) ? target : 'cowhide-leather';
+    return ACTIVE_THEME_SET.has(target) ? target : 'dong-son-bronze';
   }
   if (lower.endsWith('-dark')) {
     const stripped = lower.slice(0, -5);
     if (ACTIVE_THEME_SET.has(stripped)) return stripped as ActiveCardStyleMode;
     if (stripped in DELETED_THEME_MIGRATION_MAP) {
       const target = DELETED_THEME_MIGRATION_MAP[stripped];
-      return ACTIVE_THEME_SET.has(target) ? target : 'cowhide-leather';
+      return ACTIVE_THEME_SET.has(target) ? target : 'dong-son-bronze';
     }
   }
-  return 'cowhide-leather';
+  return 'dong-son-bronze';
 }
 
 export function buildCardStyleModeRecord<T>(

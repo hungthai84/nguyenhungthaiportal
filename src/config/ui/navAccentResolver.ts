@@ -89,6 +89,14 @@ interface CraftedMaterialAccentPreset {
 }
 
 const CRAFTED_MATERIAL_ACCENTS: Record<string, CraftedMaterialAccentPreset> = {
+  'dong-son-bronze': {
+    lightAccent: '#8B5E1A',
+    darkAccent: '#E2B857',
+    lightActiveBg: 'linear-gradient(145deg, #B5822C 0%, #8B5E1A 55%, #5E3D0D 100%)',
+    darkActiveBg: 'linear-gradient(145deg, #C79634 0%, #94661C 55%, #63420D 100%)',
+    lightActiveInk: '#FFFDF5',
+    darkActiveInk: '#FFFDF5',
+  },
   'cowhide-leather': {
     lightAccent: '#8B4513',
     darkAccent: '#FDE68A',
@@ -212,23 +220,12 @@ function buildSpectrumSpec(
   lightHex: string,
   darkHex: string,
   isDark: boolean,
-  isMicaFluent: boolean
+  _isMicaFluent = false
 ): NavPillColorSpec {
   const accent = isDark ? darkHex : lightHex;
   const rgb = toRgbTriplet(accent);
 
-  if (isMicaFluent) {
-    return {
-      accent,
-      rgb,
-      activeBg: isDark
-        ? 'linear-gradient(135deg, #60CDFF 0%, #38BDF8 100%)'
-        : 'linear-gradient(135deg, #0078D4 0%, #0067C0 100%)',
-      activeInk: isDark ? '#07111E' : '#FFFFFF',
-    };
-  }
-
-  // Always build the active pill fill from the rich saturated base hex so white ink stays crisp in both Light & Dark modes
+  // Build active pill gradient from each page's distinct modern 14-color base hex so all 14 modern colors shine cleanly in both Light & Dark
   const lightStop = shiftHex(lightHex, 24);
   const darkStop = shiftHex(lightHex, -26);
   const activeBg = `linear-gradient(135deg, ${lightStop} 0%, ${lightHex} 55%, ${darkStop} 100%)`;
@@ -284,7 +281,7 @@ export function resolveEffectiveNavFamily(
 ): string {
   if (materialId) return materialId;
   if (cardStyle) return resolveTheme(cardStyle).familyId;
-  return 'cowhide-leather';
+  return 'dong-son-bronze';
 }
 
 export function resolveHeaderNavPillColors(params: {
@@ -345,34 +342,30 @@ export function resolveFooterRightPillColors(params: {
     };
   }
 
-  const isMica = effectiveFamily === 'mica-fluent';
-  const appearanceLight = isMica ? '#0067C0' : FOOTER_UTILITY_LIGHT_COLORS.appearance;
-  const appearanceDark = isMica ? '#60CDFF' : FOOTER_UTILITY_DARK_COLORS.appearance;
-
   const lang = buildSpectrumSpec(
     FOOTER_UTILITY_LIGHT_COLORS.lang,
     FOOTER_UTILITY_DARK_COLORS.lang,
-    isDark,
-    isMica
+    isDark
   );
-  const appearance = buildSpectrumSpec(appearanceLight, appearanceDark, isDark, isMica);
+  const appearance = buildSpectrumSpec(
+    FOOTER_UTILITY_LIGHT_COLORS.appearance,
+    FOOTER_UTILITY_DARK_COLORS.appearance,
+    isDark
+  );
   const wallpaper = buildSpectrumSpec(
     FOOTER_UTILITY_LIGHT_COLORS.wallpaper,
     FOOTER_UTILITY_DARK_COLORS.wallpaper,
-    isDark,
-    isMica
+    isDark
   );
   const pdf = buildSpectrumSpec(
     FOOTER_UTILITY_LIGHT_COLORS.pdf,
     FOOTER_UTILITY_DARK_COLORS.pdf,
-    isDark,
-    isMica
+    isDark
   );
   const ai = buildSpectrumSpec(
     FOOTER_UTILITY_LIGHT_COLORS.ai,
     FOOTER_UTILITY_DARK_COLORS.ai,
-    isDark,
-    isMica
+    isDark
   );
 
   const counterAccent =

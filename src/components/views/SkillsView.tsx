@@ -359,12 +359,12 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
           initial={{ opacity: 0, y: -15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="banner-card hero-banner group w-full max-w-full min-h-[156px] h-auto lg:h-[200px] lg:min-h-[200px] lg:max-h-[200px] mx-auto rounded-[var(--radius-banner,24px)] overflow-visible relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 p-[15px] z-30 transition-all duration-300"
+          className="banner-card hero-banner group w-full max-w-full min-h-[156px] h-auto lg:h-[200px] lg:min-h-[200px] lg:max-h-[200px] mx-auto rounded-[var(--radius-banner,14px)] overflow-visible relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 p-[15px] z-30 transition-all duration-300"
           style={{
             padding: "15px",
             width: "100%",
             maxWidth: "100%",
-            borderRadius: "var(--radius-banner, 24px)",
+            borderRadius: "var(--radius-banner, 14px)",
           }}
         >
           {/* Lớp nền video và gradient phủ */}
@@ -597,6 +597,7 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
                     data-element-name={quad.elementName}
                     data-element-type="card"
                     data-section-card="true"
+                    data-card-level="2"
                     data-element-page="skills"
                     data-swot={quad.key}
                     initial={{ opacity: 0, y: 15 }}
@@ -617,16 +618,10 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
                       outerColor={quad.outerColor}
                     />
 
-                    {/* Card Content Area */}
+                    {/* Card Content Area — symmetric horizontal padding so S, W, O, T sub-cards share strictly equal width */}
                     <div
                       id={`${quad.id}-content`}
-                      className={cn(
-                        "relative z-10 flex flex-col justify-start w-full h-full flex-1 min-w-0",
-                        quad.key === "S" && (isSelected ? "pr-8 sm:pr-12" : "pr-4 sm:pr-7"),
-                        quad.key === "W" && (isSelected ? "pl-8 sm:pl-12" : "pl-4 sm:pl-7"),
-                        quad.key === "O" && (isSelected ? "pr-8 sm:pr-12" : "pr-4 sm:pr-7"),
-                        quad.key === "T" && (isSelected ? "pl-8 sm:pl-12" : "pl-4 sm:pl-7")
-                      )}
+                      className="relative z-10 flex flex-col justify-start items-stretch w-full h-full flex-1 min-w-0 px-1 sm:px-2"
                     >
                       {/* Tiêu đề & phụ đề: Thêm icon trước tiêu đề, tiêu đề 4 chữ tiếng Việt (viết Hoa chữ đầu còn lại viết thường) */}
                       <div
@@ -686,7 +681,7 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
                       </div>
 
                       {/* Danh sách kỹ năng: Icon kỹ năng & Số thứ tự & "." & Tên kỹ năng & Thanh % & Số % & Accordion Disclosure */}
-                      <ul id={`${quad.id}-list`} className="flex flex-col flex-1 justify-start gap-2 list-none p-0 m-0">
+                      <ul id={`${quad.id}-list`} className="flex flex-col flex-1 w-full min-w-0 items-stretch justify-start gap-2 list-none p-0 m-0">
                         {quad.data.map((item, idx) => {
                           const skillIcon = getWebSkillIconName(item.iconName);
                           const formattedName = isVi ? (item.labelVi || '') : (item.labelEn || t(item.labelVi || ''));
@@ -710,6 +705,7 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
                               role="button"
                               tabIndex={0}
                               data-subcard="true"
+                              data-card-level="3"
                               data-swot={quad.key}
                               data-expanded={isExpanded ? "true" : "false"}
                               aria-expanded={isExpanded}
@@ -724,7 +720,7 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
                                 borderRadius: 'var(--radius-subcard, var(--radius-global, 14px))',
                               }}
                               className={cn(
-                                "skill-swot-subcard group/item relative z-10 flex flex-col gap-1.5 rounded-[var(--radius-subcard,var(--radius-global,14px))] p-2.5 transition-all duration-200 cursor-pointer select-none",
+                                "skill-swot-subcard sub-card group/item relative z-10 w-full min-w-0 max-w-full box-border flex flex-col gap-1.5 rounded-[var(--radius-subcard,var(--radius-global,14px))] p-2.5 transition-all duration-200 cursor-pointer select-none",
                                 "shadow-xs hover:shadow-md hover:-translate-y-0.5",
                                 highlightedSkillId === item.id && "ring-2 ring-cyan-500 scale-[1.01]"
                               )}

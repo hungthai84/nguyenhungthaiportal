@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { BentoCard } from '@/components/ui/BentoCard';
 import { SoundEngine } from '@/components/ui/SoundEngine';
+import { AudioHeadphoneNoticeModal } from '@/components/ui/AudioHeadphoneNoticeModal';
 import {
   enforceBgVideoAttributes,
   ensureBgVideoPlaying,
@@ -700,6 +701,7 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
   const [openPercent, setOpenPercent] = useState(0);
   const [activeChapter, setActiveChapter] = useState(0);
   const [isAbsorbingIntoBagua, setIsAbsorbingIntoBagua] = useState(false);
+  const [isAudioNoticeOpen, setIsAudioNoticeOpen] = useState(false);
 
   const [inputBirthYear, setInputBirthYear] = useState('1988');
   const compatToolRef = useRef<HTMLDivElement | null>(null);
@@ -883,9 +885,22 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
     if (isScrollOpen) return;
     SoundEngine.playBookOpen();
     setIsAbsorbingIntoBagua(false);
-    animateOpenPercent(100);
+    animateOpenPercent(100, () => {
+      window.setTimeout(() => {
+        setIsAudioNoticeOpen(true);
+      }, 120);
+    });
+  }, [isScrollOpen, animateOpenPercent]);
+
+  const handleConfirmOpenScrollWithAudio = useCallback(() => {
+    setIsAudioNoticeOpen(false);
     startThreeSecondCountdown();
-  }, [animateOpenPercent, isScrollOpen, startThreeSecondCountdown]);
+  }, [startThreeSecondCountdown]);
+
+  const handleConfirmOpenScrollMuted = useCallback(() => {
+    setIsAudioNoticeOpen(false);
+    stopAllNarration();
+  }, [stopAllNarration]);
 
   const handleCloseScrollByCord = useCallback(
     (e?: React.MouseEvent) => {
@@ -1097,18 +1112,15 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
     }`;
 
   return (
-    <div
-      id="horoscope-page-root"
-      className="page-root w-full h-full flex flex-col justify-start items-center p-0 m-0 overflow-hidden box-border"
-    >
+    <>
       <div
         id="horoscope-page-container"
-        className="page-container w-full h-full flex flex-col justify-start items-center p-0 m-0 overflow-hidden box-border"
+        data-element-name="Trang Tử Vi & Bát Quái"
+        data-element-type="container"
+        data-element-page="horoscope"
+        data-element-parent="global-content-viewport"
+        className="main-card relative w-full max-w-full min-w-0 h-full mx-0 flex-1 flex flex-row items-stretch justify-start p-0 gap-[15px] overflow-visible no-scrollbar font-play select-none text-left rounded-none box-border"
       >
-        <div
-          id="horoscope-cards-track"
-          className="page-cards-track w-full h-full flex flex-col justify-start items-center p-0 m-0 overflow-hidden box-border"
-        >
           <BentoCard
             id="horoscope-card-1"
             data-main-card="true"
@@ -1119,12 +1131,7 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
             data-card-surface="glass"
             data-card-elevation="floating"
             data-card-interaction="static"
-            level={1}
-            cardType="hero"
-            surface="glass"
-            elevation="floating"
-            interaction="static"
-            className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col justify-start items-stretch p-2 sm:p-3 gap-2.5 rounded-[var(--radius-global,var(--radius-main,14px))] overflow-hidden font-play select-none box-border w-full h-full"
+            className="page-main-card floating-glass-surface floating-surface--main relative mx-auto flex h-full min-h-0 max-h-full w-[var(--home-main-card-w,min(calc(100vw_-_32px),var(--main-card-target-w,1200px)))] max-w-full shrink-0 flex-col justify-start gap-0 overflow-hidden p-0 text-left font-play"
           >
             <div className={`horoscope-cosmic-universe ${isScrollOpen ? 'is-scroll-mode' : 'is-intro-mode'}`}>
               <style>{`
@@ -1245,8 +1252,9 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
                   z-index: 2;
                   width: 100%;
                   max-width: 1040px;
-                  min-height: 560px;
-                  flex: 1;
+                  min-height: 0;
+                  height: 100%;
+                  flex: 1 1 0%;
                   display: flex;
                   align-items: center;
                   justify-content: center;
@@ -1256,7 +1264,8 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
                   position: relative;
                   width: 100%;
                   max-width: 960px;
-                  min-height: 540px;
+                  min-height: 0;
+                  height: 100%;
                   display: flex;
                   flex-direction: column;
                   align-items: center;
@@ -1274,8 +1283,8 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
                 /* Nhịp thu phóng toàn cảnh La Kinh */
                 .horoscope-cosmic-universe .luopan-camera-rig {
                   position: relative;
-                  width: min(490px, 86vw, 64vh);
-                  height: min(490px, 86vw, 64vh);
+                  width: min(460px, 82vw, 56dvh);
+                  height: min(460px, 82vw, 56dvh);
                   display: flex;
                   align-items: center;
                   justify-content: center;
@@ -1292,14 +1301,8 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
                 }
 
                 @keyframes horoscopeLuopanCameraZoom {
-                  0%, 10% {
-                    transform: scale(1.08);
-                  }
-                  24%, 68% {
-                    transform: scale(0.92);
-                  }
-                  84%, 100% {
-                    transform: scale(1.08);
+                  0%, 100% {
+                    transform: scale(1);
                   }
                 }
 
@@ -1321,7 +1324,12 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
                   pointer-events: none;
                 }
 
-                /* Đĩa nền vòng xoay thứ 2 & thứ 3 đồng bộ trực tiếp với nền & chất liệu thẻ chính */
+                .horoscope-cosmic-universe .luopan-layer--core {
+                  z-index: 20;
+                  transform: translateZ(48px);
+                }
+
+                /* Đĩa nền vòng xoay thứ 2 & thứ 3 dạng vành khăn khoét rỗng tâm để luôn thấy hình tròn 1 bên trong */
                 .horoscope-cosmic-universe .luopan-ring-surface {
                   position: absolute;
                   top: 50%;
@@ -1339,71 +1347,78 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
                 .horoscope-cosmic-universe .luopan-ring-surface--mid {
                   width: 78.4%;
                   height: 78.4%;
+                  -webkit-mask-image: radial-gradient(circle, transparent 0%, transparent 76.5%, #000 77.5%, #000 100%);
+                  mask-image: radial-gradient(circle, transparent 0%, transparent 76.5%, #000 77.5%, #000 100%);
                 }
                 .horoscope-cosmic-universe .luopan-ring-surface--inner {
                   width: 59.2%;
                   height: 59.2%;
+                  -webkit-mask-image: radial-gradient(circle, transparent 0%, transparent 73%, #000 74%, #000 100%);
+                  mask-image: radial-gradient(circle, transparent 0%, transparent 73%, #000 74%, #000 100%);
                 }
 
-                /* Vành ngoài 64 Quẻ Dịch & Thước 360 Độ nghiêng 3D đa trục */
+                /* Vành 4, 3, 2 xoay quỹ đạo 3D mềm mại quanh tâm mà luôn giữ hình tròn 1 ở phía trước rõ nét */
                 .horoscope-cosmic-universe .luopan-gyro-outer {
+                  z-index: 4;
                   animation: horoscopeGyroOuterOrbit 20s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
                 }
                 .horoscope-cosmic-universe .luopan-gyro-mid {
+                  z-index: 6;
                   animation: horoscopeGyroMidOrbit 20s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
                 }
                 .horoscope-cosmic-universe .luopan-gyro-inner {
+                  z-index: 8;
                   animation: horoscopeGyroInnerOrbit 20s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
                 }
 
                 @keyframes horoscopeGyroOuterOrbit {
-                  0%, 26% {
-                    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+                  0%, 24% {
+                    transform: translateZ(-26px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
                   }
                   38% {
-                    transform: rotateX(68deg) rotateY(-24deg) rotateZ(75deg);
+                    transform: translateZ(-26px) rotateX(34deg) rotateY(-18deg) rotateZ(85deg);
                   }
                   50% {
-                    transform: rotateX(-64deg) rotateY(32deg) rotateZ(165deg);
+                    transform: translateZ(-26px) rotateX(-32deg) rotateY(22deg) rotateZ(175deg);
                   }
                   62% {
-                    transform: rotateX(58deg) rotateY(28deg) rotateZ(255deg);
+                    transform: translateZ(-26px) rotateX(30deg) rotateY(20deg) rotateZ(265deg);
                   }
-                  74%, 100% {
-                    transform: rotateX(0deg) rotateY(0deg) rotateZ(360deg);
+                  76%, 100% {
+                    transform: translateZ(-26px) rotateX(0deg) rotateY(0deg) rotateZ(360deg);
                   }
                 }
 
                 @keyframes horoscopeGyroMidOrbit {
-                  0%, 26% {
-                    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+                  0%, 24% {
+                    transform: translateZ(-18px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
                   }
                   38% {
-                    transform: rotateX(-62deg) rotateY(36deg) rotateZ(-90deg);
+                    transform: translateZ(-18px) rotateX(-30deg) rotateY(24deg) rotateZ(-95deg);
                   }
                   50% {
-                    transform: rotateX(66deg) rotateY(-28deg) rotateZ(-190deg);
+                    transform: translateZ(-18px) rotateX(32deg) rotateY(-20deg) rotateZ(-190deg);
                   }
                   62% {
-                    transform: rotateX(-55deg) rotateY(-34deg) rotateZ(-280deg);
+                    transform: translateZ(-18px) rotateX(-28deg) rotateY(-22deg) rotateZ(-285deg);
                   }
-                  74%, 100% {
-                    transform: rotateX(0deg) rotateY(0deg) rotateZ(-360deg);
+                  76%, 100% {
+                    transform: translateZ(-18px) rotateX(0deg) rotateY(0deg) rotateZ(-360deg);
                   }
                 }
 
                 @keyframes horoscopeGyroInnerOrbit {
-                  0%, 28% {
-                    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+                  0%, 26% {
+                    transform: translateZ(-10px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
                   }
                   42% {
-                    transform: rotateX(48deg) rotateY(42deg) rotateZ(120deg);
+                    transform: translateZ(-10px) rotateX(24deg) rotateY(24deg) rotateZ(120deg);
                   }
                   56% {
-                    transform: rotateX(-46deg) rotateY(-38deg) rotateZ(240deg);
+                    transform: translateZ(-10px) rotateX(-24deg) rotateY(-22deg) rotateZ(240deg);
                   }
-                  72%, 100% {
-                    transform: rotateX(0deg) rotateY(0deg) rotateZ(360deg);
+                  74%, 100% {
+                    transform: translateZ(-10px) rotateX(0deg) rotateY(0deg) rotateZ(360deg);
                   }
                 }
 
@@ -1470,7 +1485,9 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
                 .horoscope-cosmic-universe .scroll-frame-container {
                   position: relative;
                   width: 100%;
-                  height: 560px;
+                  height: min(560px, 100%);
+                  max-height: 100%;
+                  min-height: 0;
                   display: flex;
                   align-items: center;
                   justify-content: center;
@@ -1492,7 +1509,9 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
                 /* Chất liệu Quyển Trục đồng bộ theo Material & Theme đang chọn */
                 .horoscope-cosmic-universe .scroll-parchment {
                   position: relative;
-                  height: 514px;
+                  height: calc(100% - 46px);
+                  max-height: 514px;
+                  min-height: 0;
                   border-radius: 6px;
                   overflow: hidden;
                   display: flex;
@@ -1779,7 +1798,8 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
                 .horoscope-cosmic-universe .scroll-rod {
                   position: absolute;
                   top: 10px;
-                  height: 540px;
+                  height: calc(100% - 20px);
+                  max-height: 540px;
                   transform: translateX(-50%);
                   border-radius: 8px;
                   background: var(--scroll-rod-bg);
@@ -1992,10 +2012,12 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
                     padding: 12px 16px 10px;
                   }
                   .horoscope-cosmic-universe .scroll-parchment {
-                    height: 530px;
+                    height: calc(100% - 42px);
+                    max-height: 530px;
                   }
                   .horoscope-cosmic-universe .scroll-rod {
-                    height: 552px;
+                    height: calc(100% - 18px);
+                    max-height: 552px;
                   }
                 }
 
@@ -2237,7 +2259,7 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
                     </div>
 
                     {/* LỚP 4: Tâm Bát Quái Tiên Thiên & Thái Cực Âm Dương luôn hướng diện phát sáng */}
-                    <div className="luopan-layer">
+                    <div className="luopan-layer luopan-layer--core">
                       {/* Video MP4 nền động bên trong hình tròn Bát Quái */}
                       <div className="bagua-core-video-circle" aria-hidden="true">
                         <video
@@ -3143,9 +3165,16 @@ export const HoroscopeView: React.FC<HoroscopeViewProps> = () => {
               </div>
             </div>
           </BentoCard>
-        </div>
       </div>
-    </div>
+
+      <AudioHeadphoneNoticeModal
+        isOpen={isAudioNoticeOpen}
+        context="horoscope"
+        onConfirmWithAudio={handleConfirmOpenScrollWithAudio}
+        onConfirmMuted={handleConfirmOpenScrollMuted}
+        onCancel={() => setIsAudioNoticeOpen(false)}
+      />
+    </>
   );
 };
 

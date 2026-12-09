@@ -2895,7 +2895,7 @@ html:root:is(
   #interface-main-card button.cursor-pointer:not([aria-pressed="true"]):not([aria-selected="true"]):not([type="submit"]),
   #wallpaper-main-card button.cursor-pointer:not([aria-pressed="true"]):not([aria-selected="true"]):not([type="submit"]),
   #contact-main-card button.cursor-pointer:not([type="submit"])
-):not([disabled]):not(.no-theme-btn):not(.intro-pill-btn):not(.theme-swatch-btn):not([data-swatch="true"]):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"]) {
+):not(:hover):not(:focus-visible):not([disabled]):not(.no-theme-btn):not(.intro-pill-btn):not(.theme-swatch-btn):not([data-swatch="true"]):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"]) {
   opacity: 1 !important;
   background-color: #FFFFFF !important;
   background-image:
@@ -2960,7 +2960,7 @@ html:root:is(
   #interface-main-card button.cursor-pointer:not([aria-pressed="true"]):not([aria-selected="true"]):not([type="submit"]),
   #wallpaper-main-card button.cursor-pointer:not([aria-pressed="true"]):not([aria-selected="true"]):not([type="submit"]),
   #contact-main-card button.cursor-pointer:not([type="submit"])
-):not([disabled]):not(.no-theme-btn):not(.intro-pill-btn):not(.theme-swatch-btn):not([data-swatch="true"]):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"]) {
+):not(:hover):not(:focus-visible):not([disabled]):not(.no-theme-btn):not(.intro-pill-btn):not(.theme-swatch-btn):not([data-swatch="true"]):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"]) {
   opacity: 1 !important;
   background-color: #122343 !important;
   background-image:
@@ -3210,7 +3210,7 @@ html:root:is(
   #app-footer #footer-wallpaper-btn,
   #app-footer #footer-pdf-btn,
   #app-footer #footer-ai-btn
-):not(:hover):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, svg) {
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, svg) {
   color: var(--nav-pill-accent, #1D4ED8) !important;
   -webkit-text-fill-color: var(--nav-pill-accent, #1D4ED8) !important;
 }
@@ -3232,7 +3232,7 @@ html:root:is(
   #app-footer #footer-wallpaper-btn,
   #app-footer #footer-pdf-btn,
   #app-footer #footer-ai-btn
-):not(:hover):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, svg) {
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, svg) {
   color: var(--nav-pill-accent, #93C5FD) !important;
   -webkit-text-fill-color: var(--nav-pill-accent, #93C5FD) !important;
 }
@@ -3407,7 +3407,7 @@ html:root:is(
   #header-pin-bars-btn,
   #mobile-menu-trigger-btn,
   .radial-contact-pill
-):is(:hover, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-badge) {
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-badge) {
   background: rgba(255, 255, 255, 0.22) !important;
   box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.42) !important;
 }
@@ -3425,7 +3425,7 @@ html:root:is(
   #header-pin-bars-btn,
   #mobile-menu-trigger-btn,
   .radial-contact-pill
-):is(:hover, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
   color: #FFFFFF !important;
   stroke: #FFFFFF !important;
 }
@@ -3600,7 +3600,7 @@ html:root:is(
   .radial-contact-pill,
   .banner-control-pill,
   .project-card-btn-secondary
-):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) {
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) {
   opacity: 1 !important;
   background: rgba(255, 255, 255, 0.74) !important;
   background-color: rgba(255, 255, 255, 0.74) !important;
@@ -3636,7 +3636,7 @@ html:root:is(
   .radial-contact-pill,
   .banner-control-pill,
   .project-card-btn-secondary
-):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) {
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) {
   opacity: 1 !important;
   background: rgba(24, 34, 58, 0.74) !important;
   background-color: rgba(24, 34, 58, 0.74) !important;
@@ -3660,7 +3660,7 @@ html:root:is(
   #app-footer #footer-wallpaper-btn,
   #app-footer #footer-pdf-btn,
   #app-footer #footer-ai-btn
-):not(:hover):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, svg) {
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, svg) {
   color: var(--nav-pill-accent, #0067C0) !important;
   -webkit-text-fill-color: var(--nav-pill-accent, #0067C0) !important;
 }
@@ -3677,28 +3677,121 @@ html:root:is(
   #app-footer #footer-wallpaper-btn,
   #app-footer #footer-pdf-btn,
   #app-footer #footer-ai-btn
-):not(:hover):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, svg) {
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, svg) {
   color: var(--nav-pill-accent, #60CDFF) !important;
   -webkit-text-fill-color: var(--nav-pill-accent, #60CDFF) !important;
 }
 
-/* Hover === Active Fluent Azure (Light) & Fluent Sky (Dark) on Header, Footer, Pin & Mobile Menu */
+/* Header Menu Icons & Footer Right-Side Buttons in Mica Fluent preserve full 14-color semantic palette on Hover/Focus/Active */
 html:root:is(
   [data-card-style="mica-fluent"]:not([data-ums="active"]),
   [data-theme="mica-fluent"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
 ) body :is(
   #app-header #header-center .nav-item-btn,
-  #app-header #header-pin-bars-btn,
-  #header-pin-bars-btn,
-  #app-header #mobile-menu-trigger-btn,
-  #mobile-nav-menu-popup button.nav-pill,
   #app-footer #el-p0-div-112 .nav-item-btn,
   #app-footer #footer-lang-btn,
   #app-footer #footer-appearance-btn,
   #app-footer #footer-wallpaper-btn,
   #app-footer #footer-pdf-btn,
-  #app-footer #footer-ai-btn,
+  #app-footer #footer-ai-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) {
+  background: var(--nav-pill-active-bg, linear-gradient(135deg, #0078D4 0%, #0067C0 100%)) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  box-shadow:
+    -3px 0 10px rgba(15, 23, 42, 0.10),
+    0 8px 22px -4px rgba(var(--nav-pill-rgb, var(--btn-rgb, 0, 103, 192)), 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+  backdrop-filter: blur(20px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(165%) !important;
+  color: var(--nav-pill-active-ink, #FFFFFF) !important;
+  -webkit-text-fill-color: var(--nav-pill-active-ink, #FFFFFF) !important;
+}
+
+html:root:is(
+  [data-card-style="dark-mica-fluent"]:not([data-ums="active"]),
+  [data-theme="dark-mica-fluent"]:not([data-ums="active"]),
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-appearance-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) {
+  background: var(--nav-pill-active-bg, linear-gradient(135deg, #60CDFF 0%, #38BDF8 100%)) !important;
+  border-color: rgba(255, 255, 255, 0.48) !important;
+  box-shadow:
+    -4px 0 12px rgba(2, 6, 23, 0.48),
+    0 8px 24px -4px rgba(var(--nav-pill-rgb, var(--btn-rgb, 56, 189, 248)), 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  color: var(--nav-pill-active-ink, #FFFFFF) !important;
+  -webkit-text-fill-color: var(--nav-pill-active-ink, #FFFFFF) !important;
+}
+
+html:root:is(
+  [data-card-style="mica-fluent"]:not([data-ums="active"]),
+  [data-theme="mica-fluent"]:not([data-ums="active"]),
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"],
+  [data-card-style="dark-mica-fluent"]:not([data-ums="active"]),
+  [data-theme="dark-mica-fluent"]:not([data-ums="active"]),
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-appearance-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg, .nav-pill-title, span, svg) {
+  color: var(--nav-pill-active-ink, #FFFFFF) !important;
+  -webkit-text-fill-color: var(--nav-pill-active-ink, #FFFFFF) !important;
+}
+
+html:root:is(
+  [data-card-style="mica-fluent"]:not([data-ums="active"]),
+  [data-theme="mica-fluent"]:not([data-ums="active"]),
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"],
+  [data-card-style="dark-mica-fluent"]:not([data-ums="active"]),
+  [data-theme="dark-mica-fluent"]:not([data-ums="active"]),
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
+  background: rgba(255, 255, 255, 0.24) !important;
+  color: var(--nav-pill-active-ink, #FFFFFF) !important;
+}
+
+html:root:is(
+  [data-card-style="mica-fluent"]:not([data-ums="active"]),
+  [data-theme="mica-fluent"]:not([data-ums="active"]),
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"],
+  [data-card-style="dark-mica-fluent"]:not([data-ums="active"]),
+  [data-theme="dark-mica-fluent"]:not([data-ums="active"]),
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) .nav-active-indicator {
+  background: var(--nav-pill-active-ink, #FFFFFF) !important;
+}
+
+/* Hover === Active Fluent Azure (Light) & Fluent Sky (Dark) on Utility Controls (Pin, Mobile Menu, Interface CTA) */
+html:root:is(
+  [data-card-style="mica-fluent"]:not([data-ums="active"]),
+  [data-theme="mica-fluent"]:not([data-ums="active"]),
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
+) body :is(
+  #app-header #header-pin-bars-btn,
+  #header-pin-bars-btn,
+  #app-header #mobile-menu-trigger-btn,
+  #mobile-nav-menu-popup button.nav-pill,
   #app-footer #footer-theme-mode-btn,
   #footer-open-interface-page-btn
 ):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) {
@@ -3717,17 +3810,10 @@ html:root:is(
   [data-theme="mica-fluent"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
 ) body :is(
-  #app-header #header-center .nav-item-btn,
   #app-header #header-pin-bars-btn,
   #header-pin-bars-btn,
   #app-header #mobile-menu-trigger-btn,
   #mobile-nav-menu-popup button.nav-pill,
-  #app-footer #el-p0-div-112 .nav-item-btn,
-  #app-footer #footer-lang-btn,
-  #app-footer #footer-appearance-btn,
-  #app-footer #footer-wallpaper-btn,
-  #app-footer #footer-pdf-btn,
-  #app-footer #footer-ai-btn,
   #app-footer #footer-theme-mode-btn
 ):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, span, svg) {
   color: #FFFFFF !important;
@@ -3738,7 +3824,7 @@ html:root:is(
   [data-card-style="mica-fluent"]:not([data-ums="active"]),
   [data-theme="mica-fluent"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
-) body :is(#app-header, #app-footer, #header-pin-bars-btn, #mobile-menu-trigger-btn) :is(.nav-item-btn, #header-pin-bars-btn, #mobile-menu-trigger-btn):is(:hover, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-badge) {
+) body :is(#header-pin-bars-btn, #mobile-menu-trigger-btn):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-badge) {
   background: rgba(255, 255, 255, 0.22) !important;
 }
 
@@ -3747,17 +3833,10 @@ html:root:is(
   [data-theme="dark-mica-fluent"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
 ) body :is(
-  #app-header #header-center .nav-item-btn,
   #app-header #header-pin-bars-btn,
   #header-pin-bars-btn,
   #app-header #mobile-menu-trigger-btn,
   #mobile-nav-menu-popup button.nav-pill,
-  #app-footer #el-p0-div-112 .nav-item-btn,
-  #app-footer #footer-lang-btn,
-  #app-footer #footer-appearance-btn,
-  #app-footer #footer-wallpaper-btn,
-  #app-footer #footer-pdf-btn,
-  #app-footer #footer-ai-btn,
   #app-footer #footer-theme-mode-btn,
   #footer-open-interface-page-btn
 ):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) {
@@ -3776,17 +3855,10 @@ html:root:is(
   [data-theme="dark-mica-fluent"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
 ) body :is(
-  #app-header #header-center .nav-item-btn,
   #app-header #header-pin-bars-btn,
   #header-pin-bars-btn,
   #app-header #mobile-menu-trigger-btn,
   #mobile-nav-menu-popup button.nav-pill,
-  #app-footer #el-p0-div-112 .nav-item-btn,
-  #app-footer #footer-lang-btn,
-  #app-footer #footer-appearance-btn,
-  #app-footer #footer-wallpaper-btn,
-  #app-footer #footer-pdf-btn,
-  #app-footer #footer-ai-btn,
   #app-footer #footer-theme-mode-btn
 ):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, span, svg) {
   color: #07111E !important;
@@ -3797,7 +3869,7 @@ html:root:is(
   [data-card-style="dark-mica-fluent"]:not([data-ums="active"]),
   [data-theme="dark-mica-fluent"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
-) body :is(#app-header, #app-footer, #header-pin-bars-btn, #mobile-menu-trigger-btn) :is(.nav-item-btn, #header-pin-bars-btn, #mobile-menu-trigger-btn):is(:hover, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-badge) {
+) body :is(#header-pin-bars-btn, #mobile-menu-trigger-btn):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-badge) {
   background: rgba(7, 17, 30, 0.16) !important;
 }
 
@@ -4219,7 +4291,7 @@ html:root:is(
   #interface-main-card button.cursor-pointer:not([aria-pressed="true"]):not([aria-selected="true"]):not([type="submit"]),
   #wallpaper-main-card button.cursor-pointer:not([aria-pressed="true"]):not([aria-selected="true"]):not([type="submit"]),
   #contact-main-card button.cursor-pointer:not([type="submit"])
-):not([disabled]):not(.no-theme-btn):not(.intro-pill-btn):not(.theme-swatch-btn):not([data-swatch="true"]):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"]) {
+):not(:hover):not(:focus-visible):not([disabled]):not(.no-theme-btn):not(.intro-pill-btn):not(.theme-swatch-btn):not([data-swatch="true"]):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"]) {
   opacity: 1 !important;
   background-color: #4A2913 !important;
   background-image:
@@ -4341,7 +4413,7 @@ html:root:is(
   #app-footer #footer-pdf-btn,
   #app-footer #footer-ai-btn,
   .radial-contact-pill
-):not(:hover):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, span, svg) {
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, span, svg) {
   color: var(--nav-pill-accent, #FDE68A) !important;
   -webkit-text-fill-color: var(--nav-pill-accent, #FDE68A) !important;
 }
@@ -4394,7 +4466,7 @@ html:root:is(
   [data-card-style="cowhide-leather"]:not([data-ums="active"]),
   [data-theme="cowhide-leather"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"]
-) body :is(.radial-contact-pill, #app-header .nav-item-btn, #app-footer .nav-item-btn):is(:hover, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.radial-contact-icon-badge, .nav-item-icon-wrap, .nav-pill-icon-badge) {
+) body :is(.radial-contact-pill, #app-header .nav-item-btn, #app-footer .nav-item-btn):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.radial-contact-icon-badge, .nav-item-icon-wrap, .nav-pill-icon-badge) {
   background: rgba(58, 28, 8, 0.62) !important;
   border-color: rgba(255, 248, 220, 0.88) !important;
 }
@@ -4403,23 +4475,30 @@ html:root:is(
   [data-card-style="cowhide-leather"]:not([data-ums="active"]),
   [data-theme="cowhide-leather"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"]
-) body :is(.radial-contact-pill, #app-header .nav-item-btn, #app-footer .nav-item-btn):is(:hover, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.radial-contact-icon-badge svg, .nav-item-icon-wrap svg, .nav-pill-icon-badge svg, .nav-pill-icon-svg) {
+) body :is(.radial-contact-pill, #app-header .nav-item-btn, #app-footer .nav-item-btn):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.radial-contact-icon-badge svg, .nav-item-icon-wrap svg, .nav-pill-icon-badge svg, .nav-pill-icon-svg) {
   color: #FFFFFF !important;
   stroke: #FFFFFF !important;
 }
 
 /* ========================================================================= */
-/* HEADER MENU ICON BUTTONS (DARK & LIGHT COWHIDE LEATHER)                   */
-/* Active & Hover title (.nav-pill-title) STRICTLY matches the circular icon */
-/* frame background (.nav-item-icon-wrap) via --header-nav-circle-bg.        */
+/* HEADER MENU ICON & FOOTER RIGHT BUTTONS (DARK & LIGHT COWHIDE LEATHER)    */
+/* Active, Hover & Focus-Visible title (.nav-pill-title) STRICTLY matches    */
+/* the circular icon frame background (.nav-item-icon-wrap) 1:1.             */
 /* ========================================================================= */
 
-/* Dark Cowhide Leather — Header Menu Icon Active & Hover */
+/* Dark Cowhide Leather — Header Menu Icon & Footer Right Buttons Active, Hover & Focus-Visible */
 html:root:is(
   [data-card-style="cowhide-leather"]:not([data-ums="active"]),
   [data-theme="cowhide-leather"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"]
-) body #app-header #header-center .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
   --header-nav-circle-bg: #2B1406;
   background-color: #C88332 !important;
   background-image:
@@ -4436,7 +4515,14 @@ html:root:is(
   [data-card-style="cowhide-leather"]:not([data-ums="active"]),
   [data-theme="cowhide-leather"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"]
-) body #app-header #header-center .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
   background: var(--header-nav-circle-bg, #2B1406) !important;
   background-color: var(--header-nav-circle-bg, #2B1406) !important;
   background-image: none !important;
@@ -4447,7 +4533,31 @@ html:root:is(
   [data-card-style="cowhide-leather"]:not([data-ums="active"]),
   [data-theme="cowhide-leather"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"]
-) body #app-header #header-center .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-pill-title {
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg) {
+  color: #FFF8EC !important;
+  stroke: #FFF8EC !important;
+  -webkit-text-fill-color: #FFF8EC !important;
+}
+
+html:root:is(
+  [data-card-style="cowhide-leather"]:not([data-ums="active"]),
+  [data-theme="cowhide-leather"]:not([data-ums="active"]),
+  [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"]
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-pill-title {
   color: var(--header-nav-circle-bg, #2B1406) !important;
   -webkit-text-fill-color: var(--header-nav-circle-bg, #2B1406) !important;
 }
@@ -4456,17 +4566,31 @@ html:root:is(
   [data-card-style="cowhide-leather"]:not([data-ums="active"]),
   [data-theme="cowhide-leather"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"]
-) body #app-header #header-center .nav-item-btn:is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
   background: var(--header-nav-circle-bg, #2B1406) !important;
   box-shadow: none !important;
 }
 
-/* Light Cowhide Leather — Header Menu Icon Resting, Hover & Active */
+/* Light Cowhide Leather — Header Menu Icon & Footer Right Buttons Resting, Hover & Active */
 html:root:is(
   [data-card-style="light-cowhide-leather"]:not([data-ums="active"]),
   [data-theme="light-cowhide-leather"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"]
-) body #app-header #header-center .nav-item-btn {
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) {
   --header-nav-circle-bg: #7A3B10;
 }
 
@@ -4474,7 +4598,14 @@ html:root:is(
   [data-card-style="light-cowhide-leather"]:not([data-ums="active"]),
   [data-theme="light-cowhide-leather"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"]
-) body #app-header #header-center .nav-item-btn:not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) .nav-item-icon-wrap {
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) .nav-item-icon-wrap {
   background: var(--header-nav-circle-bg, #7A3B10) !important;
   background-color: var(--header-nav-circle-bg, #7A3B10) !important;
   border: 1px dashed rgba(255, 245, 228, 0.72) !important;
@@ -4485,7 +4616,14 @@ html:root:is(
   [data-card-style="light-cowhide-leather"]:not([data-ums="active"]),
   [data-theme="light-cowhide-leather"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"]
-) body #app-header #header-center .nav-item-btn:not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg) {
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg) {
   color: #FFFDF8 !important;
   stroke: #FFFDF8 !important;
   -webkit-text-fill-color: #FFFDF8 !important;
@@ -4495,24 +4633,39 @@ html:root:is(
   [data-card-style="light-cowhide-leather"]:not([data-ums="active"]),
   [data-theme="light-cowhide-leather"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"]
-) body #app-header #header-center .nav-item-btn:not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]):is(:hover, :focus-visible) .nav-pill-title {
-  color: var(--header-nav-circle-bg, #7A3B10) !important;
-  -webkit-text-fill-color: var(--header-nav-circle-bg, #7A3B10) !important;
-}
-
-html:root:is(
-  [data-card-style="light-cowhide-leather"]:not([data-ums="active"]),
-  [data-theme="light-cowhide-leather"]:not([data-ums="active"]),
-  [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"]
-) body #app-header #header-center .nav-item-btn:is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
   --header-nav-circle-bg: #FFF5E4;
+  background-color: #8B4513 !important;
+  background-image:
+    var(--ums-ambient-light, none),
+    var(--ums-texture-pattern, none),
+    linear-gradient(135deg, #A45724 0%, #8B4513 54%, #6B320B 100%) !important;
+  border-color: #E8CAA4 !important;
+  outline: 1px dashed rgba(255, 248, 232, 0.80) !important;
+  outline-offset: -3.5px !important;
+  color: var(--header-nav-circle-bg, #FFF5E4) !important;
+  -webkit-text-fill-color: var(--header-nav-circle-bg, #FFF5E4) !important;
 }
 
 html:root:is(
   [data-card-style="light-cowhide-leather"]:not([data-ums="active"]),
   [data-theme="light-cowhide-leather"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"]
-) body #app-header #header-center .nav-item-btn:is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
   background: var(--header-nav-circle-bg, #FFF5E4) !important;
   background-color: var(--header-nav-circle-bg, #FFF5E4) !important;
   border: 1px dashed rgba(107, 50, 11, 0.56) !important;
@@ -4523,7 +4676,14 @@ html:root:is(
   [data-card-style="light-cowhide-leather"]:not([data-ums="active"]),
   [data-theme="light-cowhide-leather"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"]
-) body #app-header #header-center .nav-item-btn:is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg) {
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg) {
   color: #6B320B !important;
   stroke: #6B320B !important;
   -webkit-text-fill-color: #6B320B !important;
@@ -4533,7 +4693,14 @@ html:root:is(
   [data-card-style="light-cowhide-leather"]:not([data-ums="active"]),
   [data-theme="light-cowhide-leather"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"]
-) body #app-header #header-center .nav-item-btn:is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-pill-title {
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-pill-title {
   color: var(--header-nav-circle-bg, #FFF5E4) !important;
   -webkit-text-fill-color: var(--header-nav-circle-bg, #FFF5E4) !important;
 }
@@ -4542,7 +4709,14 @@ html:root:is(
   [data-card-style="light-cowhide-leather"]:not([data-ums="active"]),
   [data-theme="light-cowhide-leather"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"]
-) body #app-header #header-center .nav-item-btn:is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
   background: var(--header-nav-circle-bg, #FFF5E4) !important;
 }
 

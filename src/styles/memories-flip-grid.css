@@ -146,38 +146,62 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  filter: contrast(1.03) saturate(1.04);
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease;
 }
 
 .memories-flip-article:not(.is-details):hover .memories-flip-media img {
   transform: scale(1.04);
-  filter: brightness(0.92);
+  filter: contrast(1.04) saturate(1.05) brightness(0.92);
 }
 
-/* Subtle Top & Bottom Legibility Scrims (Clean Pinterest Pin Look) */
+/* Hover-Only Legibility Scrim — completely invisible at rest so photos stay 100% clear & vivid */
 .memories-flip-top-scrim {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 1;
+  opacity: 0;
   background:
     linear-gradient(
       180deg,
-      rgba(10, 14, 26, 0.42) 0%,
-      rgba(10, 14, 26, 0) 32%,
-      rgba(10, 14, 26, 0.14) 64%,
-      rgba(10, 14, 26, 0.78) 100%
+      rgba(10, 14, 26, 0.38) 0%,
+      rgba(10, 14, 26, 0) 34%,
+      rgba(10, 14, 26, 0.22) 60%,
+      rgba(10, 14, 26, 0.84) 100%
     );
-  transition: opacity 0.35s ease;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.memories-flip-article:not(.is-details):is(:hover, :focus-within) .memories-flip-top-scrim {
+  opacity: 1;
 }
 
 .memories-flip-article.is-details .memories-flip-top-scrim {
+  opacity: 1;
   background: linear-gradient(
     180deg,
-    rgba(10, 14, 26, 0.64) 0%,
-    rgba(10, 14, 26, 0.24) 48%,
+    rgba(10, 14, 26, 0.62) 0%,
+    rgba(10, 14, 26, 0.22) 48%,
     rgba(10, 14, 26, 0) 100%
   );
+}
+
+/* Hover-Only Top Metadata & Quick Zoom Action (Hidden at rest on collapsed pins) */
+.memories-pin-hover-top {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    opacity 0.24s ease,
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.memories-flip-article:not(.is-details):is(:hover, :focus-within) .memories-pin-hover-top,
+.memories-flip-article.is-details .memories-pin-hover-top {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 /* Quick Pinterest Floating Action Pill on Hover (Collapsed Pins) */
@@ -226,9 +250,19 @@
   padding: clamp(0.95rem, 2.2vmin, 1.6rem);
 }
 
-/* Collapsed Pinterest Bottom Caption */
+/* Collapsed Bottom Caption & Preview — ONLY visible on hover / focus-within */
 .memories-pin-collapsed-caption {
-  transition: opacity 0.28s ease, transform 0.3s ease;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition:
+    opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.memories-flip-article:not(.is-details):is(:hover, :focus-within) .memories-pin-collapsed-caption {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .memories-flip-article.is-details .memories-pin-collapsed-caption {

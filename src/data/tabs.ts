@@ -28,7 +28,6 @@ export const TABS_DATA: TabItem[] = [
   { id: 12, name: "Liên hệ", nameEn: "Contact", shortTitleEn: "Contact", color: "#1E266D", textColor: "#ffffff", icon: "contact", quote: "Luôn luôn sẵn sàng lắng nghe và kết nối", quoteEn: "Always ready to listen and connect", data: null },
   { id: 13, name: "AI Hỗ Trợ", nameEn: "AI Support", shortTitleEn: "AI Support", color: "#0EA5E9", textColor: "#ffffff", icon: "bot", quote: "Trợ lý AI thông minh đồng hành giải đáp mọi thắc mắc 24/7", quoteEn: "Smart AI assistant answering your questions 24/7", data: null },
   { id: 14, name: "Hình nền", nameEn: "Wallpaper", shortTitleEn: "Wallpaper", color: "#EC4899", textColor: "#ffffff", icon: "image", quote: "Không gian trực quan mang đậm dấu ấn cá nhân ♡", quoteEn: "Visual space tailored with your personal signature ♡", data: { type: 'wallpaper' } },
-  { id: 15, name: "Giao diện", nameEn: "Interface", shortTitleEn: "Interface", color: "#6366F1", textColor: "#ffffff", icon: "palette", quote: "Tùy chỉnh phong cách hiển thị theo sở thích ♡", quoteEn: "Customize the display theme to match your preference ♡", data: { type: 'interface' } },
   { id: 16, name: "Tải PDF", nameEn: "Download PDF", shortTitleEn: "PDF CV", color: "#2563EB", textColor: "#ffffff", icon: "file-text", quote: "Hồ sơ năng lực và kinh nghiệm công tác bản chuẩn PDF ♡", quoteEn: "Official executive profile & career dossier in PDF format ♡", data: { type: 'pdf' } }
 ];
 

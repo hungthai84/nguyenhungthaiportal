@@ -196,6 +196,8 @@ export interface DomainData {
   titleEn: string;
   subtitle: string;
   subtitleEn: string;
+  statusBadge?: string;
+  statusBadgeEn?: string;
   professionalMessage?: string;
   coreCompetency?: string;
   experienceAndScale?: string;
@@ -203,6 +205,7 @@ export interface DomainData {
   operationalCapability?: string;
   keyResultsSummary?: string;
   techAndSystemsSummary?: string;
+  techStack?: string[];
   valueDelivered?: string;
   typicalRolesLine?: string;
   typicalEntitiesLabel?: string;
@@ -216,7 +219,7 @@ export interface DomainData {
   metrics: { label: string; value: string }[];
   details?: string[];
   experienceItems?: string[];
-  scaleAndScope?: { label: string; content: string }[];
+  scaleAndScope?: { label: string; content: string; icon?: string }[];
   operationalChallenges?: string[];
   techSolutions?: { name: string; desc: string }[];
   operationalResults?: { indicator: string; outcome: string }[];

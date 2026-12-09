@@ -3,6 +3,8 @@
  * Isolated from pure TypeScript registry/resolver modules so Node-based unit tests
  * (tsx --test) can import materialRegistry/materialResolver without image loader errors.
  */
+import dongSonBronzeLight from '@/assets/images/dong_son_bronze_light_1796823190347.jpg';
+import dongSonBronzeDark from '@/assets/images/dong_son_bronze_dark_1796823188280.jpg';
 import wpLiquidGlass from '@/assets/images/wp_liquid_glass_1795447886339.jpg';
 import darkRainbowGlassWallpaper from '@/assets/images/wallpaper_dark_rainbow_glass_clean_1795175810945.jpg';
 import wpMicaFluent from '@/assets/images/mica_fluent_bloom_light_1796773443442.jpg';
@@ -27,6 +29,8 @@ import wpDarkFlatSoftUi from '@/assets/images/wp_dark_flat_soft_ui_1795447886342
 import type { MaterialMediaAssetKey } from './material.types';
 
 export const MATERIAL_MEDIA_URL_BY_KEY: Record<MaterialMediaAssetKey, string> = {
+  'dong-son-bronze-light': dongSonBronzeLight,
+  'dong-son-bronze-dark': dongSonBronzeDark,
   'liquid-glass-light': wpLiquidGlass,
   'liquid-glass-dark': darkRainbowGlassWallpaper,
   'mica-fluent': wpMicaFluent,

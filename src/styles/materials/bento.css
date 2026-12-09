@@ -1,0 +1,611 @@
+/* ========================================================================= */
+/* MATERIAL: BENTO SẮC MÀU (CHẤT LIỆU BENTO MODULAR — GRAY 900/800/700      */
+/* + INDIGO-PURPLE, EMERALD-GREEN, AMBER-ORANGE, PINK-VIOLET, COBALT-BLUE)   */
+/* Zero !important, zero bare :root, zero brand/typography/radius mutations. */
+/* ========================================================================= */
+
+/* ------------------------------------------------------------------------- */
+/* LIGHT BENTO (CRISP WHITE + SOFT SLATE + PASTEL SPECTRUM EDGE WASHES)      */
+/* ------------------------------------------------------------------------- */
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] :is(
+  #app-header,
+  #app-footer,
+  #footer-nav-capsule,
+  #weather-widget-card,
+  #mobile-floating-page-nav > div,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  [id^="home-main-card-"],
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card.service-expanded-theme-sync,
+  #horoscope-page-shell .horoscope-bento-main-card,
+  #horoscope-card-1,
+  .horoscope-cosmic-universe .luopan-ring-surface,
+  [id^="letter-card-"]
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background:
+    radial-gradient(circle at 6% 12%, rgba(124, 58, 237, 0.06) 0%, transparent 42%),
+    radial-gradient(circle at 94% 88%, rgba(16, 185, 129, 0.05) 0%, transparent 44%),
+    linear-gradient(152deg, #FFFFFF 0%, #F9FAFB 58%, #F3F4F6 100%);
+  border: 1px solid #E5E7EB;
+  outline: none;
+  box-shadow:
+    0 12px 28px -8px rgba(17, 24, 39, 0.10),
+    0 4px 10px -4px rgba(17, 24, 39, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #111827;
+}
+
+/* Light Level 2 Bento Cards — Crisp Slate/White base + Multi-hue Bento washes */
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] :is(
+  [data-section-card="true"],
+  [data-element-type="card"],
+  [data-ui="card"],
+  .bento-card,
+  .bento-item,
+  .bento-studio-card,
+  .glass-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .project-detail-section-card,
+  .education-card,
+  .education-course-card,
+  .exp-section-card,
+  .exp-bento-surface-card,
+  .exp-detail-card,
+  .exp-story-card,
+  #experience-job-detail-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .system-card-tile,
+  .drmario-v2-card,
+  .swot-quadrant-card,
+  .theme-preset-card,
+  .material-preset-card,
+  .wallpaper-grid-card,
+  .memory-flip-card-front,
+  .memory-flip-card-back,
+  .video-stage-surface,
+  [data-media-card="video"],
+  .home-hero-card,
+  #home-video-card,
+  #intro-video-card,
+  #experience-2026-video-card,
+  #bento-letter-video,
+  #interview-questions-card,
+  #systems-intro-video-stage,
+  #horoscope-page-shell .horoscope-bento-studio-card,
+  .theme-modal-card,
+  .horoscope-cosmic-universe .scroll-parchment,
+  .nht-bento-item,
+  #letter-career-journey-card
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):not(#project-detail-banner):not(#card-main-letter-content):not([data-multicolor-bento="true"]),
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] #contact-hero-banner {
+  background:
+    radial-gradient(circle at 8% 8%, rgba(124, 58, 237, 0.06) 0%, transparent 50%),
+    linear-gradient(155deg, #FFFFFF 0%, #F9FAFB 100%);
+  border: 1px solid #E5E7EB;
+  outline: none;
+  box-shadow:
+    0 8px 20px -6px rgba(17, 24, 39, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #111827;
+}
+
+/* Light Level 2 Bento Spectrum Accents (Purple-Indigo, Emerald, Amber-Orange, Pink-Blue) */
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] :is(
+  [data-section-card="true"],
+  .bento-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .education-card,
+  .exp-section-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .swot-quadrant-card
+):nth-child(5n + 1):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not([data-multicolor-bento="true"]) {
+  background:
+    linear-gradient(145deg, rgba(124, 58, 237, 0.09) 0%, rgba(55, 48, 163, 0.06) 45%, #FFFFFF 100%);
+  border-color: rgba(124, 58, 237, 0.24);
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] :is(
+  [data-section-card="true"],
+  .bento-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .education-card,
+  .exp-section-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .swot-quadrant-card
+):nth-child(5n + 3):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not([data-multicolor-bento="true"]) {
+  background:
+    linear-gradient(145deg, rgba(34, 197, 94, 0.08) 0%, rgba(4, 120, 87, 0.05) 45%, #FFFFFF 100%);
+  border-color: rgba(16, 185, 129, 0.24);
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] :is(
+  [data-section-card="true"],
+  .bento-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .education-card,
+  .exp-section-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .swot-quadrant-card
+):nth-child(5n + 4):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not([data-multicolor-bento="true"]) {
+  background:
+    linear-gradient(145deg, rgba(250, 204, 21, 0.11) 0%, rgba(234, 88, 12, 0.06) 45%, #FFFFFF 100%);
+  border-color: rgba(245, 158, 11, 0.28);
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] :is(
+  [data-section-card="true"],
+  .bento-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .education-card,
+  .exp-section-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .swot-quadrant-card
+):nth-child(5n + 5):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not([data-multicolor-bento="true"]) {
+  background:
+    linear-gradient(145deg, rgba(236, 72, 153, 0.08) 0%, rgba(37, 99, 235, 0.06) 48%, #FFFFFF 100%);
+  border-color: rgba(236, 72, 153, 0.22);
+}
+
+/* Light Level 3 Subcards */
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] :is(
+  [data-subcard="true"],
+  [data-sub-card="true"],
+  .sub-card,
+  .nested-card,
+  [data-mini-card="true"],
+  .mini-card,
+  .metric-mini-card,
+  .sys-bento-subtile,
+  .edu-bento-subtile,
+  .service-bento-subtile,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .exp-inner-tile,
+  .exp-task-item,
+  .exp-quote-box,
+  .education-subcard,
+  .project-detail-subcard,
+  .about-stack-card,
+  .about-info-chip,
+  .about-triplet-item,
+  .theme-modal-subcard,
+  .subcard-drag-handle,
+  .horoscope-cosmic-universe .scroll-sync-block:not(.is-speaking),
+  .horoscope-cosmic-universe .compat-input-row,
+  .horoscope-cosmic-universe .compat-score-circle,
+  .nht-timeline-item,
+  [data-letter-pillar]
+):not(#card-main-letter-content):not([data-multicolor-bento="true"]):not(#pdf-page-container):not(#pdf-page-container *) {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  outline: none;
+  box-shadow:
+    0 3px 8px -2px rgba(17, 24, 39, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #111827;
+}
+
+/* Light Popups & Modals */
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] body :is(
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  .spring-dropdown-menu,
+  .theme-popup,
+  .about-toast-card,
+  .banner-dropdown-menu
+) {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  outline: none;
+  box-shadow:
+    0 20px 44px -12px rgba(17, 24, 39, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #111827;
+}
+
+/* Light Bento Header & Footer Nav Pills */
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  outline: none;
+  box-shadow:
+    -3px 0 8px rgba(17, 24, 39, 0.06),
+    0 3px 8px rgba(17, 24, 39, 0.05);
+  color: var(--nav-pill-accent, var(--btn-color));
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) .nav-item-icon-wrap {
+  background: #F3F4F6;
+  color: var(--nav-pill-accent, var(--btn-color));
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
+  background: var(--nav-pill-active-bg, linear-gradient(135deg, #7C3AED 0%, #3730A3 100%));
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  outline: none;
+  color: var(--nav-pill-active-ink, #FFFFFF);
+  box-shadow:
+    -3px 0 10px rgba(17, 24, 39, 0.08),
+    0 8px 20px -4px rgba(var(--nav-pill-rgb, 124, 58, 237), 0.36);
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--nav-pill-active-ink, #FFFFFF);
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg, .nav-pill-title) {
+  color: var(--nav-pill-active-ink, #FFFFFF);
+  -webkit-text-fill-color: var(--nav-pill-active-ink, #FFFFFF);
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
+  background: var(--nav-pill-active-ink, #FFFFFF);
+}
+
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] #footer-nav-capsule {
+  border-radius: 999px;
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn) {
+  background: #F3F4F6;
+  border: 1px solid #E5E7EB;
+  color: #1F2937;
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn):hover {
+  background: linear-gradient(135deg, #7C3AED 0%, #3730A3 100%);
+  color: #FFFFFF;
+  border-color: #7C3AED;
+}
+
+/* ------------------------------------------------------------------------- */
+/* DARK BENTO (GRAY-900 #111827 PAGE / GRAY-800 #1F2937 CARDS / #374151 SUB) */
+/* ------------------------------------------------------------------------- */
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] :is(
+  #app-header,
+  #app-footer,
+  #footer-nav-capsule,
+  #weather-widget-card,
+  #mobile-floating-page-nav > div,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  [id^="home-main-card-"],
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card.service-expanded-theme-sync,
+  #horoscope-page-shell .horoscope-bento-main-card,
+  #horoscope-card-1,
+  #horoscope-cards-track > .page-main-card,
+  #horoscope-cards-track > [data-main-card="true"],
+  #horoscope-cards-track > [id^="horoscope-card-"],
+  .horoscope-cosmic-universe .luopan-ring-surface,
+  [id^="letter-card-"]
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(124, 58, 237, 0.16) 0%, transparent 46%),
+    radial-gradient(circle at 88% 84%, rgba(55, 48, 163, 0.16) 0%, transparent 48%),
+    linear-gradient(150deg, #1F2937 0%, #171F2E 58%, #111827 100%);
+  border: 1px solid #374151;
+  outline: none;
+  box-shadow:
+    0 18px 42px -10px rgba(3, 7, 18, 0.72),
+    0 4px 12px -4px rgba(3, 7, 18, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #F9FAFB;
+}
+
+/* Dark Level 2 Bento Cards — #1F2937 Gray-800 base + Multi-hue Bento washes */
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] :is(
+  [data-section-card="true"],
+  [data-element-type="card"],
+  [data-ui="card"],
+  .bento-card,
+  .bento-item,
+  .bento-studio-card,
+  .glass-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .project-detail-section-card,
+  .education-card,
+  .education-course-card,
+  .exp-section-card,
+  .exp-bento-surface-card,
+  .exp-detail-card,
+  .exp-story-card,
+  #experience-job-detail-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .system-card-tile,
+  .drmario-v2-card,
+  .swot-quadrant-card,
+  .theme-preset-card,
+  .material-preset-card,
+  .wallpaper-grid-card,
+  .memory-flip-card-front,
+  .memory-flip-card-back,
+  .video-stage-surface,
+  [data-media-card="video"],
+  .home-hero-card,
+  #home-video-card,
+  #intro-video-card,
+  #experience-2026-video-card,
+  #bento-letter-video,
+  #interview-questions-card,
+  #systems-intro-video-stage,
+  #horoscope-page-shell .horoscope-bento-studio-card,
+  .theme-modal-card,
+  .horoscope-cosmic-universe .scroll-parchment,
+  .nht-bento-item,
+  #letter-career-journey-card
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):not(#project-detail-banner):not(#card-main-letter-content):not([data-multicolor-bento="true"]),
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] #contact-hero-banner {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.14) 0%, transparent 52%),
+    linear-gradient(152deg, #1F2937 0%, #19212F 100%);
+  border: 1px solid #374151;
+  outline: none;
+  box-shadow:
+    0 12px 26px -8px rgba(3, 7, 18, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #F9FAFB;
+}
+
+/* Dark Level 2 Bento Spectrum Accents (Purple-Indigo, Emerald, Amber-Orange, Pink-Blue) */
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] :is(
+  [data-section-card="true"],
+  .bento-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .education-card,
+  .exp-section-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .swot-quadrant-card
+):nth-child(5n + 1):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not([data-multicolor-bento="true"]) {
+  background:
+    linear-gradient(145deg, rgba(124, 58, 237, 0.30) 0%, rgba(55, 48, 163, 0.28) 46%, #1F2937 100%);
+  border-color: rgba(139, 92, 246, 0.42);
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] :is(
+  [data-section-card="true"],
+  .bento-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .education-card,
+  .exp-section-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .swot-quadrant-card
+):nth-child(5n + 3):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not([data-multicolor-bento="true"]) {
+  background:
+    linear-gradient(145deg, rgba(34, 197, 94, 0.24) 0%, rgba(4, 120, 87, 0.22) 48%, #1F2937 100%);
+  border-color: rgba(52, 211, 153, 0.36);
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] :is(
+  [data-section-card="true"],
+  .bento-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .education-card,
+  .exp-section-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .swot-quadrant-card
+):nth-child(5n + 4):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not([data-multicolor-bento="true"]) {
+  background:
+    linear-gradient(145deg, rgba(250, 204, 21, 0.20) 0%, rgba(234, 88, 12, 0.22) 48%, #1F2937 100%);
+  border-color: rgba(251, 146, 60, 0.36);
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] :is(
+  [data-section-card="true"],
+  .bento-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .education-card,
+  .exp-section-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .swot-quadrant-card
+):nth-child(5n + 5):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not([data-multicolor-bento="true"]) {
+  background:
+    linear-gradient(145deg, rgba(236, 72, 153, 0.22) 0%, rgba(37, 99, 235, 0.24) 50%, #1F2937 100%);
+  border-color: rgba(244, 114, 182, 0.36);
+}
+
+/* Dark Level 3 Subcards (bg-gray-700 #374151) */
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] :is(
+  [data-subcard="true"],
+  [data-sub-card="true"],
+  .sub-card,
+  .nested-card,
+  [data-mini-card="true"],
+  .mini-card,
+  .metric-mini-card,
+  .about-info-chip,
+  .about-stack-card,
+  .about-triplet-item,
+  .theme-modal-subcard,
+  .service-bento-subtile,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .exp-inner-tile,
+  .exp-task-item,
+  .exp-quote-box,
+  .education-subcard,
+  .project-detail-subcard,
+  .edu-bento-subtile,
+  .sys-bento-subtile,
+  .subcard-drag-handle,
+  .horoscope-cosmic-universe .scroll-sync-block:not(.is-speaking),
+  .horoscope-cosmic-universe .compat-input-row,
+  .horoscope-cosmic-universe .compat-score-circle,
+  .nht-timeline-item,
+  [data-letter-pillar]
+):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
+  background: #374151;
+  border: 1px solid #4B5563;
+  outline: none;
+  box-shadow:
+    0 6px 14px -4px rgba(3, 7, 18, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #F9FAFB;
+}
+
+/* Dark Popups & Modals */
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] body :is(
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  .spring-dropdown-menu,
+  .theme-popup,
+  .about-toast-card,
+  .banner-dropdown-menu,
+  .subcard-reorder-toolbar
+) {
+  background: #1F2937;
+  border: 1px solid #4B5563;
+  outline: none;
+  box-shadow:
+    0 24px 52px -12px rgba(3, 7, 18, 0.84),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #F9FAFB;
+}
+
+/* Dark Bento Header & Footer Nav Pills */
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) {
+  background: #1F2937;
+  border: 1px solid #374151;
+  outline: none;
+  box-shadow:
+    -3px 0 10px rgba(3, 7, 18, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--nav-pill-accent, var(--btn-light));
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):not(:hover):not(:focus-visible):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) .nav-item-icon-wrap {
+  background: #374151;
+  color: var(--nav-pill-accent, var(--btn-light));
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
+  background: var(--nav-pill-active-bg, linear-gradient(135deg, #7C3AED 0%, #3730A3 100%));
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  outline: none;
+  color: var(--nav-pill-active-ink, #FFFFFF);
+  box-shadow:
+    -3px 0 10px rgba(3, 7, 18, 0.48),
+    0 8px 24px -4px rgba(var(--nav-pill-rgb, 139, 92, 246), 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
+  background: rgba(255, 255, 255, 0.20);
+  color: var(--nav-pill-active-ink, #FFFFFF);
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg, .nav-pill-title) {
+  color: var(--nav-pill-active-ink, #FFFFFF);
+  -webkit-text-fill-color: var(--nav-pill-active-ink, #FFFFFF);
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
+  background: var(--nav-pill-active-ink, #FFFFFF);
+}
+
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] #footer-nav-capsule {
+  border-radius: 999px;
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn) {
+  background: #374151;
+  border: 1px solid #4B5563;
+  color: #F3F4F6;
+}
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] #footer-nav-capsule :is(#footer-prev-btn, #footer-next-btn):hover {
+  background: linear-gradient(135deg, #7C3AED 0%, #3730A3 100%);
+  color: #FFFFFF;
+  border-color: #8B5CF6;
+}
+
+/* Dark Bento Inputs & Textareas */
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] :is(input, textarea, select):not([type="range"]):not([type="checkbox"]):not([type="radio"]) {
+  background-color: #111827;
+  border: 1px solid #4B5563;
+  color: #F9FAFB;
+}

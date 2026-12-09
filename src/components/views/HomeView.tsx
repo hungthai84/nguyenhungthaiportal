@@ -751,7 +751,7 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                 initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full min-w-0 md:col-span-6 flex items-stretch justify-center order-1 md:order-2 py-0 sm:py-2"
+                className="w-full min-w-0 md:col-span-6 flex items-center justify-center order-1 md:order-2 py-1 sm:py-2"
               >
                 <div
                   ref={homeVideoCardRef}
@@ -766,9 +766,9 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                   data-element-type="card"
                   data-element-page="home"
                   data-element-parent="home-hero-stage-1"
-                  className="bento-card glass-card relative flex flex-col items-stretch justify-center w-full aspect-video min-h-[250px] sm:min-h-[320px] lg:min-h-[350px] mx-auto rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 overflow-hidden"
+                  className="bento-card glass-card relative flex flex-col items-center justify-center w-[256px] h-[256px] sm:w-[320px] sm:h-[320px] lg:w-[356px] lg:h-[356px] max-w-full aspect-square mx-auto !rounded-full rounded-full p-[5px] transition-all duration-300 overflow-hidden"
                 >
-                  <div className="relative flex-1 w-full h-full min-h-[240px] sm:min-h-[310px] lg:min-h-[340px] rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
+                  <div className="relative w-full h-full !rounded-full rounded-full overflow-hidden bg-slate-950">
                     {/* VIDEO 1 (Nền video mặc định: Autoplay, Muted, Loop vô tận) */}
                     <video
                       id="home-vid-1"
@@ -945,11 +945,11 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                     {/* Lớp phủ tương phản đáy để nổi bật chữ và nút */}
                     <div
                       aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none z-[5]"
+                      className="absolute inset-x-0 bottom-0 h-40 sm:h-44 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none z-[5]"
                     />
 
                     {/* Nhãn trạng thái gọn chuẩn giao diện */}
-                    <div className="absolute top-3.5 sm:top-4 inset-x-0 flex justify-center z-20 pointer-events-none px-3">
+                    <div className="absolute top-5 sm:top-6 inset-x-0 flex justify-center z-20 pointer-events-none px-8 sm:px-10">
                       <VideoStatusBadge
                         id="home-status-label"
                         isActiveSecondary={isHomeVideo2Active}
@@ -978,14 +978,14 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                     </div>
 
                     {/* TIÊU ĐỀ & MÔ TẢ TRONG CARD */}
-                    <div className="absolute bottom-[68px] sm:bottom-[76px] inset-x-0 px-5 sm:px-8 text-center pointer-events-none z-10">
-                      <p className="typo-badge font-semibold uppercase tracking-[0.14em] text-sky-200/95 drop-shadow m-0 mb-1">
+                    <div className="absolute bottom-[58px] sm:bottom-[66px] inset-x-0 px-8 sm:px-11 text-center pointer-events-none z-10">
+                      <p className="typo-badge font-semibold tracking-[0.06em] text-sky-200/95 drop-shadow m-0 mb-0.5">
                         {isEn ? 'Leadership Profile · Interactive Video' : 'Hồ Sơ Lãnh Đạo · Video Tương Tác'}
                       </p>
-                      <h3 className="text-lg sm:text-xl font-extrabold text-white tracking-tight drop-shadow-md m-0">
+                      <h3 className="text-base sm:text-lg font-extrabold text-white tracking-tight drop-shadow-md m-0">
                         {isEn ? 'Nguyen Hung Thai' : 'Nguyễn Hùng Thái'}
                       </h3>
-                      <p className="text-[11px] sm:text-xs text-slate-100/95 mt-0.5 max-w-[260px] sm:max-w-[290px] mx-auto drop-shadow m-0 line-clamp-2">
+                      <p className="text-[11px] sm:text-xs text-slate-100/95 mt-0.5 max-w-[210px] sm:max-w-[240px] mx-auto drop-shadow m-0 line-clamp-2">
                         {isEn
                           ? 'Leadership Presence · CX & Contact Center Operations'
                           : 'Phong Thái Lãnh Đạo · Vận Hành CSKH & Trải Nghiệm Khách Hàng'}
@@ -993,7 +993,7 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                     </div>
 
                     {/* CỤM NÚT ĐIỀU KHIỂN ĐỒNG BỘ CHẤT LIỆU Ở ĐÁY VIDEO */}
-                    <div className="absolute bottom-4 sm:bottom-5 inset-x-0 flex justify-center px-4 z-20">
+                    <div className="absolute bottom-3.5 sm:bottom-4 inset-x-0 flex justify-center px-4 z-20">
                       <VideoControlCapsule
                         groupId={isHomeVideo2Active ? 'home-btn-group-video-2' : 'home-btn-group-video-1'}
                         isSecondaryActive={isHomeVideo2Active}
@@ -1020,6 +1020,7 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                               ? 'Unmute Video 1'
                               : 'Bật âm thanh Video 1'
                         }
+                        circularIconOnlyPlay
                         onWarmUp={warmUpHomeVideo2}
                         onToggleMute={isHomeVideo2Active ? toggleHomeVid2Mute : toggleHomeVid1Mute}
                         onPlaySecondary={switchToHomeVideo2}

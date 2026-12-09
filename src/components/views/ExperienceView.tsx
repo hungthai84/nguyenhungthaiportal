@@ -2085,7 +2085,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent pointer-events-none" />
                         <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between gap-2 text-xs font-bold text-white drop-shadow pointer-events-none">
                           <span className="truncate">{operationCaptionText}</span>
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/65 border border-white/20 text-[11px] text-rose-200 shrink-0">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/65 border border-white/20 typo-badge text-rose-200 shrink-0">
                             <span>Vận hành</span>
                           </span>
                         </div>
@@ -2173,7 +2173,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                                   {activeMemoryPhoto?.title || operationCaptionText}
                                 </span>
                                 {photosList.length > 0 && (
-                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/65 border border-white/20 text-[11px] text-amber-200 shrink-0 tabular-nums">
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/65 border border-white/20 typo-badge text-amber-200 shrink-0 tabular-nums">
                                     <ZoomIn className="w-3 h-3" />
                                     <span>Phóng lớn</span>
                                   </span>

@@ -1,36 +1,364 @@
 /* ========================================================================= */
-/* MATERIAL: MICA FLUENT (KÍNH MỜ MICA FLUENT)                               */
-/* Layered frosted Mica translucency with smooth ambient diffusion.          */
+/* MATERIAL: MICA FLUENT (KÍNH MỜ MICA FLUENT — FULL UMS SURFACE SYNC)       */
+/* Layered frosted Acrylic Mica translucency paired with Azure/Sky glow      */
+/* across Header, Footer, Main Cards, L2/L3 Cards, Nav Icons, Contact List,  */
+/* Theme Switcher Popup, Pagination Capsule, Pin Button, Modals & Inputs.    */
 /* ========================================================================= */
 
-html[data-ums="active"][data-material-id="mica-fluent"] :is(
+/* 1. PRIMARY SHELLS: Header, Footer & Main Page Cards across all pages */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(
   #app-header,
   #app-footer,
+  [data-shell-surface="header"],
   [data-shell-surface="main"],
+  [data-shell-surface="footer"],
   .page-main-card,
-  [data-main-card="true"]
-):not(#pdf-page-container) {
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card.service-expanded-theme-sync,
+  #horoscope-page-shell .horoscope-bento-main-card
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background: rgba(248, 251, 255, 0.56);
   background-image:
     var(--ums-ambient-light),
-    var(--ums-main-bg);
+    linear-gradient(148deg, rgba(255, 255, 255, 0.68) 0%, rgba(240, 246, 255, 0.52) 100%);
+  border-color: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 14px 34px -8px rgba(15, 23, 42, 0.11),
+    0 6px 16px -4px rgba(0, 103, 192, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  color: #0F172A;
 }
 
-html[data-ums="active"][data-material-id="mica-fluent"] :is(
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
+  #app-header,
+  #app-footer,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card.service-expanded-theme-sync,
+  #horoscope-page-shell .horoscope-bento-main-card
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background: rgba(17, 24, 42, 0.58);
+  background-image:
+    var(--ums-ambient-light),
+    linear-gradient(148deg, rgba(24, 34, 58, 0.66) 0%, rgba(14, 20, 36, 0.56) 100%);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 16px 38px -8px rgba(2, 6, 23, 0.62),
+    0 8px 20px -6px rgba(56, 189, 248, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  color: #F8FAFC;
+}
+
+/* 2. LEVEL 2 SECTION, BENTO, HERO, PROJECT, SERVICE & VIDEO CARDS */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(
   [data-section-card="true"],
   .bento-card,
-  .glass-card
-):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not(#card-main-letter-content) {
+  .bento-item,
+  .bento-studio-card,
+  .glass-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .education-card,
+  .education-course-card,
+  .exp-section-card,
+  .exp-bento-surface-card,
+  .system-card-tile,
+  .drmario-v2-card,
+  .theme-preset-card,
+  .material-preset-card,
+  .wallpaper-grid-card,
+  .memory-flip-card-front,
+  .memory-flip-card-back,
+  .hero-banner,
+  .banner-card,
+  [data-media-card="video"],
+  #home-video-card,
+  #intro-video-card,
+  #bento-letter-video,
+  #interview-questions-card
+):not(.page-main-card):not([data-main-card="true"]):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
+  background: rgba(255, 255, 255, 0.68);
   background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, transparent 44%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(224, 238, 255, 0.06) 46%, transparent 100%),
     var(--ums-section-bg);
+  border-color: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  color: #0F172A;
 }
 
 html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
   [data-section-card="true"],
   .bento-card,
-  .glass-card
-):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not(#card-main-letter-content) {
+  .bento-item,
+  .bento-studio-card,
+  .glass-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .education-card,
+  .education-course-card,
+  .exp-section-card,
+  .exp-bento-surface-card,
+  .system-card-tile,
+  .drmario-v2-card,
+  .theme-preset-card,
+  .material-preset-card,
+  .wallpaper-grid-card,
+  .memory-flip-card-front,
+  .memory-flip-card-back,
+  .hero-banner,
+  .banner-card,
+  [data-media-card="video"],
+  #home-video-card,
+  #intro-video-card,
+  #bento-letter-video,
+  #interview-questions-card
+):not(.page-main-card):not([data-main-card="true"]):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
+  background: rgba(24, 34, 58, 0.66);
   background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 44%),
+    linear-gradient(180deg, rgba(96, 205, 255, 0.09) 0%, rgba(129, 140, 248, 0.03) 46%, transparent 100%),
     var(--ums-section-bg);
+  border-color: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  color: #F8FAFC;
+}
+
+/* 3. LEVEL 3 SUBCARDS & CHIPS */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(
+  [data-subcard="true"],
+  .sub-card,
+  .nested-card,
+  .skill-swot-subcard,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .exp-inner-tile,
+  .exp-task-item,
+  .exp-quote-box,
+  .education-subcard,
+  .project-detail-subcard
+):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  color: #0F172A;
+}
+
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
+  [data-subcard="true"],
+  .sub-card,
+  .nested-card,
+  .skill-swot-subcard,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .exp-inner-tile,
+  .exp-task-item,
+  .exp-quote-box,
+  .education-subcard,
+  .project-detail-subcard
+):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
+  background: rgba(34, 46, 76, 0.74);
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  color: #F8FAFC;
+}
+
+/* 4. NAVIGATION PILLS, FOOTER CAPSULE, CONTACT LIST, PIN & UTILITY BUTTONS */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  button.nav-pill,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #footer-theme-mode-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  #footer-nav-capsule,
+  #footer-prev-btn,
+  #footer-next-btn,
+  #weather-widget-card,
+  .radial-contact-pill,
+  .banner-control-pill,
+  .theme-capsule-btn,
+  .theme-prev-next-btn,
+  .project-card-btn-secondary
+):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) {
+  background: rgba(255, 255, 255, 0.74);
+  border-color: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  color: #0F172A;
+}
+
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  button.nav-pill,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #footer-theme-mode-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #mobile-floating-page-nav > div,
+  #footer-nav-capsule,
+  #footer-prev-btn,
+  #footer-next-btn,
+  #weather-widget-card,
+  .radial-contact-pill,
+  .banner-control-pill,
+  .theme-capsule-btn,
+  .theme-prev-next-btn,
+  .project-card-btn-secondary
+):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) {
+  background: rgba(24, 34, 58, 0.74);
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 6px 16px -4px rgba(2, 6, 23, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #F8FAFC;
+}
+
+/* Hover === Active parity for Header menu icons, Footer right buttons & Pin */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-theme-mode-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) {
+  background: linear-gradient(135deg, #0078D4 0%, #0067C0 100%);
+  border-color: rgba(255, 255, 255, 0.54);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px -6px rgba(0, 103, 192, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-theme-mode-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-pill-title, span, svg) {
+  color: #FFFFFF;
+}
+
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-theme-mode-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) {
+  background: linear-gradient(135deg, #60CDFF 0%, #38BDF8 100%);
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #07111E;
+  box-shadow: 0 10px 26px -6px rgba(56, 189, 248, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.44);
+}
+
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-theme-mode-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-pill-title, span, svg) {
+  color: #07111E;
+}
+
+/* 5. POPUPS, INTERFACE DROPDOWN LIST, MODALS & INPUTS */
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(
+  .spring-dropdown-menu,
+  .theme-popup,
+  .banner-dropdown-menu,
+  .theme-modal-card,
+  [role="dialog"],
+  [role="listbox"],
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel
+) {
+  background: rgba(248, 251, 255, 0.86);
+  border-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  color: #0F172A;
+}
+
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(
+  .spring-dropdown-menu,
+  .theme-popup,
+  .banner-dropdown-menu,
+  .theme-modal-card,
+  [role="dialog"],
+  [role="listbox"],
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel
+) {
+  background: rgba(17, 24, 42, 0.86);
+  border-color: rgba(96, 205, 255, 0.24);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  color: #F8FAFC;
+}
+
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"] :is(input, textarea, select):not([type="range"]):not([type="checkbox"]):not([type="radio"]) {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(0, 103, 192, 0.24);
+  color: #0F172A;
+}
+
+html[data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"] :is(input, textarea, select):not([type="range"]):not([type="checkbox"]):not([type="radio"]) {
+  background: rgba(14, 21, 38, 0.84);
+  border-color: rgba(96, 205, 255, 0.24);
+  color: #F8FAFC;
 }

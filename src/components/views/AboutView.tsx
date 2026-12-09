@@ -688,7 +688,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
     }
   }, []);
 
-  // Danh sách thông tin Cá nhân (Giữ nguyên 100% dữ liệu, nội dung sub card 1 dòng)
+  // Danh sách thông tin Cá nhân (Giữ nguyên 100% dữ liệu)
   const personalItems = useMemo(
     () => [
       {
@@ -713,7 +713,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         hint: 'info' as const,
         iconCls: isDark ? 'text-purple-300' : 'text-purple-700',
         chipCls: '',
-        chipSpan: 'half' as const,
+        chipSpan: 'featured-personal' as const,
         colSpan: 'col-span-1 sm:col-span-3',
         action: () => showToast('Tử vi: Giáp Tý Hải Trung Kim', 'info'),
       },
@@ -951,9 +951,10 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
           }
 
           #about-page-container .about-info-chip .about-chip-value {
-            white-space: nowrap !important;
-            overflow: hidden !important;
-            text-overflow: ellipsis !important;
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            overflow-wrap: break-word !important;
             display: block !important;
             max-width: 100% !important;
           }
@@ -1003,7 +1004,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
           className="page-cards-track flex flex-row flex-nowrap items-stretch gap-[10px] mx-auto h-full overflow-visible box-border"
         >
           {/* ===================================================================== */}
-          {/* CARD CHÍNH 1: VIEW CARD 2 CỘT (VIDEO / BẢN ĐỒ + THÔNG TIN CHI TIẾT)   */}
+          {/* CARD CHÍNH 1: VIEW RESPONSIVE GRID CARD (VIDEO / BẢN ĐỒ + THẺ LƯỚI)  */}
           {/* ===================================================================== */}
           <div
             id="about-intro-card-1"
@@ -1038,12 +1039,12 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
             <div
               id="about-intro-grid-1"
               className={cn(
-                'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 items-stretch w-full min-w-0 flex-1 transition-all duration-500 opacity-100 scale-100',
+                'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 items-stretch content-start w-full min-w-0 transition-all duration-500 opacity-100 scale-100',
                 activeCardIndex !== 0 && 'pointer-events-none select-none'
               )}
             >
                 {/* ------------------------------------------------------------------- */}
-                {/* THẺ 1 (CỘT 1): CARD VIDEO GIỚI THIỆU & BẢN ĐỒ (#intro-video-card)  */}
+                {/* THẺ 1: CARD VIDEO GIỚI THIỆU & BẢN ĐỒ (#intro-video-card)           */}
                 {/* ------------------------------------------------------------------- */}
                 <div
                   ref={introVideoCardRef}
@@ -1058,9 +1059,9 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-element-type="card"
                   data-element-page="about"
                   data-element-parent="about-intro-card-1"
-                  className="bento-card glass-card md:col-span-1 lg:col-span-6 relative flex flex-col rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 min-h-[270px] sm:min-h-[340px] h-full min-w-0 overflow-hidden"
+                  className="bento-card glass-card md:col-span-2 lg:col-span-7 relative flex flex-col rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 min-h-[240px] sm:min-h-[290px] lg:min-h-[300px] lg:max-h-[360px] h-full min-w-0 overflow-hidden"
                 >
-                  <div className="relative flex-1 w-full h-full aspect-video min-h-[260px] sm:min-h-[330px] rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
+                  <div className="relative flex-1 w-full h-full aspect-video min-h-[230px] sm:min-h-[280px] rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
                     {/* VIDEO 1 (Mặc định: Autoplay, Muted, Loop) */}
                     <video
                       id="intro-vid-1"
@@ -1421,7 +1422,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                 </div>
 
                 {/* ------------------------------------------------------------------- */}
-                {/* THẺ 2 (CỘT 2): CARD THÔNG TIN CHI TIẾT (CÁ NHÂN & LIÊN HỆ GỘP CHUNG) */}
+                {/* THẺ 2: CARD THÔNG TIN CÁ NHÂN (LƯỚI 5 THẺ CO GIÃN RESPONSIVE)       */}
                 {/* ------------------------------------------------------------------- */}
                 <BentoCard
                   id="about-personal-info-card-right"
@@ -1437,7 +1438,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-section-card="true"
                   data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
-                    'md:col-span-1 lg:col-span-6 flex flex-col justify-between gap-2',
+                    'md:col-span-2 lg:col-span-5 flex flex-col justify-between gap-2.5',
                     isFlatSoftUi
                       ? isDark
                         ? 'bg-gradient-to-br from-slate-800 via-gray-800 to-slate-900 text-white'
@@ -1460,12 +1461,12 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         data-card-title="true"
                         className="bento-unified-title card-title-synced font-bold leading-tight truncate m-0"
                       >
-                        Thông tin Cá nhân &amp; Liên hệ
+                        Thông tin Cá nhân
                       </h2>
                     </div>
                   </div>
 
-                  <div className="about-info-grid flex-1 grid grid-cols-1 sm:grid-cols-6 gap-2 w-full min-w-0 content-stretch items-stretch relative z-10 overflow-y-auto no-scrollbar">
+                  <div className="about-info-grid about-personal-grid flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full min-w-0 content-stretch items-stretch relative z-10">
                     {personalItems.map((item) => {
                       const IconComp = item.icon;
                       return (
@@ -1489,7 +1490,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                           data-chip-group="personal"
                           title={`${item.label}: ${item.value}`}
                           className={cn(
-                            'about-info-chip sub-card group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-2.5 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
+                            'about-info-chip sub-card group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-3 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
                             item.colSpan,
                             item.chipCls
                           )}
@@ -1515,13 +1516,61 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                               </span>
                             </div>
                           </div>
-                          <div className="relative z-10 about-chip-value font-bold leading-snug truncate whitespace-nowrap tabular-nums text-[var(--text-primary)]">
+                          <div className="relative z-10 about-chip-value font-bold leading-snug tabular-nums text-[var(--text-primary)]">
                             {item.value}
                           </div>
                         </div>
                       );
                     })}
+                  </div>
+                </BentoCard>
 
+                {/* ------------------------------------------------------------------- */}
+                {/* THẺ 3: CARD LIÊN HỆ & ĐỊA CHỈ (RESPONSIVE GRID CARD 3/2/1 CỘT)     */}
+                {/* ------------------------------------------------------------------- */}
+                <BentoCard
+                  id="about-contact-info-card"
+                  as="div"
+                  variant="info"
+                  cardType="info"
+                  elevation="elevated"
+                  surface={isFlatSoftUi ? (isDark ? 'gradient' : 'solid') : (resolvedTheme.effect.surfaceKind === 'glass' ? 'glass' : 'solid')}
+                  accent="cyan"
+                  disableTilt
+                  hasRipple={false}
+                  isDarkText={!isDark}
+                  data-section-card="true"
+                  data-card-surface={resolvedTheme.effect.surfaceKind}
+                  className={cn(
+                    'md:col-span-2 lg:col-span-12 flex flex-col justify-between gap-2.5',
+                    isFlatSoftUi
+                      ? isDark
+                        ? 'bg-gradient-to-br from-slate-800 via-gray-800 to-slate-900 text-white'
+                        : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+                      : 'text-[var(--text-primary)]'
+                  )}
+                >
+                  <div
+                    className="about-card-header flex items-center justify-between gap-2 pb-2 border-b shrink-0 min-w-0"
+                    style={{
+                      borderColor: 'var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.22)))',
+                    }}
+                  >
+                    <div
+                      className="card-header-sync flex items-center gap-2 min-w-0"
+                      data-card-accent="cyan"
+                    >
+                      <Globe className="w-5 h-5 shrink-0" />
+                      <h2
+                        data-card-title="true"
+                        className="bento-unified-title card-title-synced font-bold leading-tight truncate m-0"
+                      >
+                        Thông tin Liên hệ &amp; Địa chỉ
+                      </h2>
+                    </div>
+                  </div>
+
+                  <div className="about-info-grid about-contact-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 w-full min-w-0 content-stretch items-stretch relative z-10">
                     {contactItems.map((item) => {
                       const IconComp = item.icon;
                       const tileContent = (
@@ -1563,7 +1612,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                               />
                             ) : null}
                           </div>
-                          <div className="relative z-10 about-chip-value font-bold leading-snug truncate whitespace-nowrap tabular-nums text-[var(--text-primary)]">
+                          <div className="relative z-10 about-chip-value font-bold leading-snug tabular-nums text-[var(--text-primary)]">
                             {item.value}
                           </div>
                         </>
@@ -1586,8 +1635,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                             onClick={() => item.action?.()}
                             title={`${item.label}: ${item.value}`}
                             className={cn(
-                              'about-info-chip sub-card group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-2.5 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 no-underline transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
-                              item.colSpan,
+                              'about-info-chip sub-card group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-3 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 no-underline transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
                               item.chipCls
                             )}
                           >
@@ -1622,8 +1670,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                           }
                           title={`${item.label}: ${item.value} (Nhấn để xem Bản đồ bên Card Video)`}
                           className={cn(
-                            'about-info-chip sub-card group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-2.5 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
-                            item.colSpan,
+                            'about-info-chip sub-card group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-3 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
                             item.chipCls
                           )}
                         >

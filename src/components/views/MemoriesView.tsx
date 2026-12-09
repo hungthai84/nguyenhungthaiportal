@@ -130,10 +130,10 @@ const FlipMemoryCard: React.FC<FlipMemoryCardProps> = React.memo(
           >
             <div className="min-w-0 flex flex-col gap-1">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="px-2 py-0.5 rounded-full text-[10.5px] font-mono font-bold bg-black/55 text-amber-300 backdrop-blur-sm border border-white/20">
+                <span className="px-2 py-0.5 rounded-full typo-badge font-mono font-bold bg-black/55 text-amber-300 backdrop-blur-sm border border-white/20">
                   {item.year}
                 </span>
-                <span className="text-[10.5px] font-bold uppercase tracking-wider text-white/90 drop-shadow-xs truncate">
+                <span className="typo-overline font-bold uppercase tracking-wider text-white/90 drop-shadow-xs truncate">
                   {item.tagVi}
                 </span>
               </div>
@@ -142,8 +142,8 @@ const FlipMemoryCard: React.FC<FlipMemoryCardProps> = React.memo(
                 className={cn(
                   'font-play font-bold text-white leading-snug drop-shadow-sm m-0 transition-all duration-300',
                   isExpanded
-                    ? 'text-lg sm:text-xl line-clamp-2'
-                    : 'text-[14.5px] line-clamp-2'
+                    ? 'typo-h3 line-clamp-2'
+                    : 'typo-h5 line-clamp-2'
                 )}
               >
                 {formatCardTitle(item.titleVi)}
@@ -169,7 +169,7 @@ const FlipMemoryCard: React.FC<FlipMemoryCardProps> = React.memo(
 
           {/* Phần chi tiết trượt lên (.details-view) chỉ hiện trên thẻ đang mở 2x2 */}
           <div className="memories-flip-details-view flex flex-col gap-3 mt-auto pt-4">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] font-mono text-white/85">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 typo-caption font-mono text-white/85">
               {item.locationVi && (
                 <span className="inline-flex items-center gap-1">
                   <WebIcon name="location" className="w-3 h-3 text-emerald-300 shrink-0" />
@@ -190,7 +190,7 @@ const FlipMemoryCard: React.FC<FlipMemoryCardProps> = React.memo(
               )}
             </div>
 
-            <p className="text-[13.5px] sm:text-[14px] leading-relaxed text-white/95 line-clamp-4 m-0 drop-shadow-xs">
+            <p className="typo-body-sm leading-relaxed text-white/95 line-clamp-4 m-0 drop-shadow-xs">
               {item.descVi}
             </p>
 

@@ -62,6 +62,7 @@ export type MaterialMediaAssetKey =
   | 'liquid-glass-light'
   | 'liquid-glass-dark'
   | 'mica-fluent'
+  | 'mica-fluent-dark'
   | 'porcelain-ceramic-macro'
   | 'porcelain-ceramic-bg'
   | 'porcelain-ceramic-preview'

@@ -1,183 +1,196 @@
 /* ========================================================================= */
-/* THEME SYSTEM: DARK FROSTED MICA FLUENT (KÍNH MỜ PHÂN LỚP TỐI)            */
-/* Obsidian translucent Mica layers (blur 20px) + 10/14-Hue Night Spectrum   */
+/* THEME SYSTEM: DARK MICA FLUENT (KÍNH MỜ MICA FLUENT TỐI)                  */
+/* Unified Obsidian Sapphire Acrylic surfaces + Fluent Sky (#60CDFF)         */
+/* Synchronized across Header, Footer, Main Cards, L2/L3 Cards & Controls    */
 /* ========================================================================= */
 
 .card-dark-mica-fluent {
   position: relative;
   overflow: hidden;
-  background-color: rgba(20, 24, 38, 0.58);
-  -webkit-backdrop-filter: blur(20px) saturate(135%);
-  backdrop-filter: blur(20px) saturate(135%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(17, 24, 42, 0.56);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-card, 14px);
-  box-shadow: 0 14px 32px rgba(2, 6, 23, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  color: #f8fafc;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 12px 30px -6px rgba(2, 6, 23, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #F8FAFC;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.24s ease;
 }
 
 .card-dark-mica-fluent:hover {
   transform: translateY(-4px);
-  border-color: rgba(244, 114, 182, 0.38);
-  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.68), 0 0 20px rgba(139, 92, 246, 0.20);
+  border-color: rgba(96, 205, 255, 0.38);
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.68), 0 0 20px rgba(96, 205, 255, 0.16);
 }
 
 html[data-card-style="dark-mica-fluent"],
-html[data-card-style="dark-mica-fluent"] body,
 html[data-theme="dark-mica-fluent"] {
   color-scheme: dark;
 
-  --mica-c1: #FB923C;
-  --mica-c2: #FBBF24;
-  --mica-c3: #FDE047;
-  --mica-c4: #A3E635;
-  --mica-c5: #34D399;
-  --mica-c6: #22D3EE;
-  --mica-c7: #60A5FA;
-  --mica-c8: #C084FC;
-  --mica-c9: #F472B6;
-  --mica-c10: #FB7185;
+  --mica-c1: #38BDF8;
+  --mica-c2: #60CDFF;
+  --mica-c3: #0EA5E9;
+  --mica-c4: #34D399;
+  --mica-c5: #22D3EE;
+  --mica-c6: #60A5FA;
+  --mica-c7: #818CF8;
+  --mica-c8: #A5B4FC;
+  --mica-c9: #0284C7;
+  --mica-c10: #6366F1;
 
-  --color-bg: #0b0f1d;
-  --color-bg-soft: #14192d;
-  --color-surface: rgba(24, 28, 46, 0.56);
-  --color-surface-elevated: rgba(32, 38, 62, 0.68);
+  --color-bg: #0A0F1C;
+  --color-bg-soft: #11182B;
+  --color-surface: rgba(24, 34, 58, 0.62);
+  --color-surface-elevated: rgba(34, 46, 76, 0.74);
 
-  --color-heading: #f8fafc;
-  --color-text: #f1f5f9;
-  --color-text-secondary: #cbd5e1;
-  --color-text-muted: #94a3b8;
-  --color-text-inverse: #090d16;
+  --color-heading: #FFFFFF;
+  --color-text: #F8FAFC;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #94A3B8;
+  --color-text-inverse: #07111E;
 
-  --color-primary: #f472b6;
-  --color-secondary: #60a5fa;
-  --color-tertiary: #22d3ee;
-  --color-accent: #c084fc;
-  --color-focus-ring: #60a5fa;
+  --color-primary: #60CDFF;
+  --color-primary-rgb: 96, 205, 255;
+  --color-secondary: #818CF8;
+  --color-tertiary: #22D3EE;
+  --color-accent: #38BDF8;
+  --color-focus-ring: #60CDFF;
 
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-heading: #ffffff;
-  --text-link: #60a5fa;
-  --text-accent: #f472b6;
-  --text-input: #f8fafc;
-  --text-placeholder: #94a3b8;
-  --text-on-dark: #ffffff;
-  --text-button-primary: #ffffff;
-  --text-button-secondary: #f8fafc;
-  --text-badge: #f8fafc;
-  --text-highlight: #c084fc;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-heading: #FFFFFF;
+  --text-link: #60CDFF;
+  --text-accent: #60CDFF;
+  --text-input: #F8FAFC;
+  --text-placeholder: #94A3B8;
+  --text-on-dark: #FFFFFF;
+  --text-button-primary: #07111E;
+  --text-button-secondary: #F8FAFC;
+  --text-badge: #F8FAFC;
+  --text-highlight: #818CF8;
 
-  --app-bg-base: #0b0f1d;
+  --app-bg-base: #0A0F1C;
   --app-bg-gradient:
-    radial-gradient(circle at 12% 16%, rgba(251, 146, 60, 0.22) 0%, transparent 44%),
-    radial-gradient(circle at 38% 12%, rgba(253, 224, 71, 0.14) 0%, transparent 42%),
-    radial-gradient(circle at 66% 18%, rgba(52, 211, 153, 0.16) 0%, transparent 44%),
-    radial-gradient(circle at 88% 24%, rgba(34, 211, 238, 0.22) 0%, transparent 46%),
-    radial-gradient(circle at 82% 78%, rgba(96, 165, 250, 0.22) 0%, transparent 48%),
-    radial-gradient(circle at 52% 86%, rgba(192, 132, 252, 0.24) 0%, transparent 48%),
-    radial-gradient(circle at 18% 82%, rgba(244, 114, 182, 0.22) 0%, transparent 46%),
-    linear-gradient(145deg, #090d1a 0%, #12162b 48%, #10192d 100%);
+    radial-gradient(circle at 18% 18%, rgba(96, 205, 255, 0.18) 0%, transparent 48%),
+    radial-gradient(circle at 82% 24%, rgba(129, 140, 248, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 52% 84%, rgba(56, 189, 248, 0.14) 0%, transparent 50%),
+    linear-gradient(145deg, #0A0F1C 0%, #11182B 52%, #070B14 100%);
   --ambient-base-bg: var(--app-bg-gradient);
   --ambient-wallpaper-opacity: 0.96;
-  --ambient-depth-vignette: radial-gradient(circle at center, rgba(6, 8, 18, 0.16) 0%, rgba(4, 6, 14, 0.44) 100%);
+  --ambient-depth-vignette: radial-gradient(circle at center, rgba(6, 10, 20, 0.16) 0%, rgba(4, 7, 15, 0.44) 100%);
   --app-bg-depth-veil: var(--ambient-depth-vignette);
 
-  --liquid-specular-rim: rgba(255, 255, 255, 0.20);
-  --liquid-rim-soft: rgba(255, 255, 255, 0.12);
+  --liquid-specular-rim: rgba(255, 255, 255, 0.22);
+  --liquid-rim-soft: rgba(96, 205, 255, 0.14);
   --liquid-rim-inset: inset 0 1px 0 rgba(255, 255, 255, 0.16);
 
-  --bg-main: rgba(20, 24, 38, 0.56);
-  --bg-header: rgba(20, 24, 38, 0.56);
-  --bg-footer: rgba(20, 24, 38, 0.56);
-  --bg-card: rgba(24, 29, 46, 0.58);
-  --bg-card-hover: rgba(32, 39, 62, 0.72);
-  --bg-subcard: rgba(28, 34, 54, 0.56);
-  --bg-subcard-hover: rgba(38, 46, 72, 0.72);
-  --bg-nested-card: rgba(24, 29, 46, 0.62);
-  --bg-popup: rgba(15, 20, 36, 0.90);
-  --bg-dropdown: rgba(15, 20, 36, 0.92);
-  --bg-tooltip: rgba(8, 12, 24, 0.96);
-
-  --bg-nav-button-opaque: #171d31;
-  --bg-nav-pill: rgba(30, 36, 58, 0.66);
-  --bg-nav-pill-hover: rgba(44, 53, 84, 0.84);
-  --bg-nav-arrow: rgba(30, 36, 58, 0.74);
-  --border-nav-arrow: rgba(255, 255, 255, 0.18);
-  --bg-button-primary: linear-gradient(135deg, #F472B6 0%, #C084FC 52%, #60A5FA 100%);
-  --bg-button-secondary: rgba(30, 36, 58, 0.72);
-  --bg-button-hover: rgba(44, 53, 84, 0.86);
-
-  --bg-input: rgba(15, 20, 36, 0.76);
-  --bg-badge: rgba(30, 36, 58, 0.76);
-  --bg-highlight: rgba(244, 114, 182, 0.18);
-  --bg-banner: rgba(24, 29, 46, 0.58);
-  --bg-banner-pill: rgba(30, 36, 58, 0.76);
-  --bg-banner-cta: linear-gradient(135deg, #F472B6 0%, #C084FC 52%, #60A5FA 100%);
-  --text-banner-cta: #ffffff;
-  --bg-banner-input: rgba(15, 20, 36, 0.78);
-  --bg-nested-badge: rgba(30, 36, 58, 0.76);
-
-  --border-color: rgba(255, 255, 255, 0.16);
-  --border-card: rgba(255, 255, 255, 0.16);
-  --border-subcard: rgba(255, 255, 255, 0.18);
-  --border-input: rgba(96, 165, 250, 0.28);
-  --border-popup: rgba(255, 255, 255, 0.22);
-  --border-banner-pill: rgba(255, 255, 255, 0.20);
-  --border-banner-input: rgba(255, 255, 255, 0.20);
-
-  --bg-blur: 20px;
-  --glass-blur: 20px;
-  --blur-subcard: 20px;
-  --blur-nav-pill: 20px;
-  --blur-modal: 20px;
-  --glass-saturate: 135%;
-  --card-border-width: 1px;
-
-  --shadow-card: 0 12px 28px -6px rgba(2, 6, 23, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --shadow-card-hover: 0 18px 38px -6px rgba(2, 6, 23, 0.68), 0 0 20px rgba(192, 132, 252, 0.18);
-  --shadow-subcard: 0 8px 20px -4px rgba(2, 6, 23, 0.44);
-  --shadow-nav-pill: 0 6px 16px -4px rgba(2, 6, 23, 0.48);
-  --shadow-button: 0 10px 24px -6px rgba(244, 114, 182, 0.36);
-  --shadow-popup: 0 20px 44px rgba(2, 6, 23, 0.72);
-
   /* 3-Tier Layered Obsidian Frosted Mica Tokens (L1 Shell -> L2 Card -> L3 Subcard) */
-  --surface-primary-bg: rgba(16, 20, 34, 0.54);
-  --surface-primary-border: rgba(255, 255, 255, 0.16);
-  --surface-primary-shadow: var(--shadow-card);
-  --surface-header-shadow: var(--shadow-card);
-  --surface-footer-shadow: var(--shadow-card);
-  --shadow-header: var(--shadow-card);
-  --shadow-main-card: var(--shadow-card);
-  --shadow-footer: var(--shadow-card);
+  --surface-primary-bg: rgba(17, 24, 42, 0.56);
+  --surface-primary-border: rgba(255, 255, 255, 0.14);
+  --surface-primary-shadow:
+    0 0 30px -4px rgba(2, 6, 23, 0.60),
+    0 10px 26px -6px rgba(56, 189, 248, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --surface-header-shadow: var(--surface-primary-shadow);
+  --surface-footer-shadow: var(--surface-primary-shadow);
+  --shadow-header: var(--surface-primary-shadow);
+  --shadow-main-card: var(--surface-primary-shadow);
+  --shadow-footer: var(--surface-primary-shadow);
   --surface-primary-blur: 24px;
   --surface-primary-saturate: 150%;
 
-  --surface-secondary-bg: rgba(26, 32, 52, 0.62);
-  --surface-secondary-border: rgba(255, 255, 255, 0.20);
-  --surface-secondary-shadow: var(--shadow-card);
+  --surface-secondary-bg: rgba(24, 34, 58, 0.66);
+  --surface-secondary-border: rgba(255, 255, 255, 0.16);
+  --surface-secondary-shadow:
+    0 12px 28px -6px rgba(2, 6, 23, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
   --surface-secondary-blur: 18px;
-  --surface-secondary-saturate: 145%;
+  --surface-secondary-saturate: 148%;
 
-  --surface-tertiary-bg: rgba(38, 46, 72, 0.70);
-  --surface-tertiary-border: rgba(255, 255, 255, 0.24);
-  --surface-tertiary-shadow: var(--shadow-subcard);
+  --surface-tertiary-bg: rgba(34, 46, 76, 0.74);
+  --surface-tertiary-border: rgba(255, 255, 255, 0.18);
+  --surface-tertiary-shadow:
+    0 8px 18px -4px rgba(2, 6, 23, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
   --surface-tertiary-blur: 14px;
   --surface-tertiary-saturate: 140%;
 
-  --surface-nested-bg: rgba(44, 54, 84, 0.74);
-  --surface-nested-border: rgba(255, 255, 255, 0.26);
-  --surface-nested-shadow: var(--shadow-subcard);
+  --surface-nested-bg: rgba(38, 52, 84, 0.78);
+  --surface-nested-border: rgba(255, 255, 255, 0.20);
+  --surface-nested-shadow: var(--surface-tertiary-shadow);
   --surface-nested-blur: 12px;
   --surface-nested-saturate: 135%;
 
-  --surface-interactive-bg: rgba(30, 36, 58, 0.72);
-  --surface-interactive-hover: rgba(46, 56, 88, 0.88);
-  --surface-interactive-active: #F472B6;
-  --surface-interactive-border: rgba(255, 255, 255, 0.20);
-  --surface-interactive-shadow: var(--shadow-nav-pill);
+  --surface-interactive-bg: rgba(24, 34, 58, 0.74);
+  --surface-interactive-hover: rgba(38, 52, 88, 0.90);
+  --surface-interactive-active: #60CDFF;
+  --surface-interactive-border: rgba(255, 255, 255, 0.18);
+  --surface-interactive-shadow:
+    0 6px 16px -4px rgba(2, 6, 23, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
   --surface-interactive-blur: 16px;
+
+  --bg-main: var(--surface-primary-bg);
+  --bg-header: var(--surface-primary-bg);
+  --bg-footer: var(--surface-primary-bg);
+  --bg-card: var(--surface-secondary-bg);
+  --bg-card-hover: rgba(32, 44, 74, 0.78);
+  --bg-subcard: var(--surface-tertiary-bg);
+  --bg-subcard-hover: rgba(42, 56, 92, 0.84);
+  --bg-nested-card: rgba(34, 46, 76, 0.74);
+  --bg-popup: rgba(17, 24, 42, 0.92);
+  --bg-dropdown: rgba(17, 24, 42, 0.94);
+  --bg-tooltip: rgba(10, 15, 28, 0.96);
+
+  --bg-nav-button-opaque: #18223A;
+  --bg-nav-pill: rgba(24, 34, 58, 0.74);
+  --bg-nav-pill-hover: rgba(38, 52, 88, 0.90);
+  --bg-nav-arrow: rgba(24, 34, 58, 0.78);
+  --border-nav-arrow: rgba(255, 255, 255, 0.18);
+  --bg-button-primary: linear-gradient(135deg, #60CDFF 0%, #38BDF8 55%, #818CF8 100%);
+  --bg-button-secondary: rgba(28, 40, 68, 0.78);
+  --bg-button-hover: rgba(40, 56, 92, 0.90);
+
+  --bg-input: rgba(14, 21, 38, 0.84);
+  --bg-badge: rgba(28, 40, 68, 0.80);
+  --bg-highlight: rgba(96, 205, 255, 0.16);
+  --bg-banner: rgba(20, 28, 48, 0.62);
+  --bg-banner-pill: rgba(28, 40, 68, 0.80);
+  --bg-banner-cta: linear-gradient(135deg, #60CDFF 0%, #38BDF8 55%, #818CF8 100%);
+  --text-banner-cta: #07111E;
+  --bg-banner-input: rgba(14, 21, 38, 0.84);
+  --bg-nested-badge: rgba(28, 40, 68, 0.80);
+
+  --border-color: rgba(255, 255, 255, 0.14);
+  --border-card: rgba(255, 255, 255, 0.16);
+  --border-subcard: rgba(255, 255, 255, 0.18);
+  --border-input: rgba(96, 205, 255, 0.24);
+  --border-popup: rgba(96, 205, 255, 0.24);
+  --border-banner-pill: rgba(255, 255, 255, 0.18);
+  --border-banner-input: rgba(96, 205, 255, 0.24);
+
+  --bg-blur: 24px;
+  --glass-blur: 24px;
+  --blur-subcard: 14px;
+  --blur-nav-pill: 16px;
+  --blur-modal: 26px;
+  --glass-saturate: 150%;
+  --card-border-width: 1px;
+
+  --shadow-card: var(--surface-secondary-shadow);
+  --shadow-card-hover:
+    0 18px 38px -6px rgba(2, 6, 23, 0.68),
+    0 0 22px rgba(96, 205, 255, 0.16),
+    inset 0 1px 0 rgba(96, 205, 255, 0.24);
+  --shadow-subcard: var(--surface-tertiary-shadow);
+  --shadow-nav-pill: var(--surface-interactive-shadow);
+  --shadow-button: 0 10px 24px -6px rgba(56, 189, 248, 0.34);
+  --shadow-popup: 0 24px 52px rgba(2, 6, 23, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+  --shell-surface-bg: var(--surface-primary-bg);
+  --shell-surface-border: var(--surface-primary-border);
+  --shell-surface-shadow: var(--surface-primary-shadow);
 
   --radius-main: 14px;
   --radius-primary-surface: var(--radius-main, 14px);
@@ -194,20 +207,20 @@ html[data-theme="dark-mica-fluent"] {
   --radius-badge: 999px;
   --radius-input: 14px;
 
-  --text-header-title: #f8fafc;
-  --text-header-sub: #cbd5e1;
-  --text-nav-default: #f1f5f9;
-  --text-nav-active: #ffffff;
-  --text-nav-arrow: #f1f5f9;
-  --text-banner-pill: #f1f5f9;
-  --text-banner-input: #f8fafc;
-  --text-banner-placeholder: #94a3b8;
-  --pillar-heading: #f8fafc;
-  --pillar-body: #cbd5e1;
+  --text-header-title: #FFFFFF;
+  --text-header-sub: #CBD5E1;
+  --text-nav-default: #F8FAFC;
+  --text-nav-active: #07111E;
+  --text-nav-arrow: #F8FAFC;
+  --text-banner-pill: #F8FAFC;
+  --text-banner-input: #F8FAFC;
+  --text-banner-placeholder: #94A3B8;
+  --pillar-heading: #FFFFFF;
+  --pillar-body: #CBD5E1;
   --pillar-progress-track: rgba(255, 255, 255, 0.16);
 }
 
-/* 1. LAYER 1: SHELL, HEADER, FOOTER & MAIN CARDS (54% OBSIDIAN / BLUR 24px) */
+/* 1. LAYER 1: SHELL, HEADER, FOOTER & MAIN CARDS ACROSS ALL PAGES */
 html[data-card-style="dark-mica-fluent"] :is(
   #app-header,
   #app-header-container header,
@@ -215,6 +228,9 @@ html[data-card-style="dark-mica-fluent"] :is(
   #el-p0-div-98 footer,
   .page-main-card,
   .floating-glass-surface,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
   [data-main-card="true"]:not(#pdf-page-container),
   #home-main-card,
   [id^="home-main-card-"],
@@ -226,18 +242,21 @@ html[data-card-style="dark-mica-fluent"] :is(
   [id^="letter-card-"],
   #horoscope-card-1,
   #horoscope-cards-track > .page-main-card,
-  #horoscope-cards-track > [data-main-card="true"]
+  #horoscope-cards-track > [data-main-card="true"],
+  #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card.service-expanded-theme-sync,
+  #horoscope-page-shell .horoscope-bento-main-card
 ) {
-  background: var(--surface-primary-bg, rgba(16, 20, 34, 0.54)) !important;
-  background-color: var(--surface-primary-bg, rgba(16, 20, 34, 0.54)) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  box-shadow: 0 12px 30px -6px rgba(2, 6, 23, 0.56), 0 4px 12px -2px rgba(2, 6, 23, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  background: var(--surface-primary-bg, rgba(17, 24, 42, 0.56)) !important;
+  background-color: var(--surface-primary-bg, rgba(17, 24, 42, 0.56)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: var(--surface-primary-shadow) !important;
   backdrop-filter: blur(24px) saturate(150%) !important;
   -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
-  color: #f8fafc !important;
+  color: #F8FAFC !important;
 }
 
-/* 2. LAYER 2: CONTENT & BENTO CARDS (62% OBSIDIAN / BLUR 18px) */
+/* 2. LAYER 2: CONTENT & BENTO CARDS */
 html[data-card-style="dark-mica-fluent"] :is(
   [data-section-card="true"],
   [data-element-type="card"],
@@ -252,18 +271,23 @@ html[data-card-style="dark-mica-fluent"] :is(
   .domain-card,
   .service-card,
   .swot-quadrant-card,
+  .theme-preset-card,
+  .material-preset-card,
+  .wallpaper-grid-card,
+  .memory-flip-card-front,
+  .memory-flip-card-back,
   #home-stats-card,
   #home-intro-card,
   #home-capabilities-card,
   #home-achievements-card
-):not(.page-main-card):not([data-main-card="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#weather-card):not(#weather-widget-card):not(.weather-card):not(#app-header):not(#app-footer):not(#card-main-letter-content):not(#horoscope-card-1):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check) {
-  background: var(--surface-secondary-bg, rgba(26, 32, 52, 0.62)) !important;
-  background-color: var(--surface-secondary-bg, rgba(26, 32, 52, 0.62)) !important;
-  backdrop-filter: blur(18px) saturate(145%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+):not(.page-main-card):not([data-main-card="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#weather-card):not(#weather-widget-card):not(.weather-card):not(#app-header):not(#app-footer):not(#card-main-letter-content):not(#horoscope-card-1):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not([data-bento-styled="true"]) {
+  background: var(--surface-secondary-bg, rgba(24, 34, 58, 0.66)) !important;
+  background-color: var(--surface-secondary-bg, rgba(24, 34, 58, 0.66)) !important;
+  backdrop-filter: blur(18px) saturate(148%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(148%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
   box-shadow: var(--shadow-card) !important;
-  color: #f8fafc !important;
+  color: #F8FAFC !important;
   transition:
     transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
     backdrop-filter 240ms ease,
@@ -285,17 +309,20 @@ html[data-card-style="dark-mica-fluent"] :is(
     .project-detail-section-card,
     .domain-card,
     .service-card,
-    .swot-quadrant-card
-  ):not(.page-main-card):not([data-main-card="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#weather-card):not(#weather-widget-card):not(.weather-card):not(#app-header):not(#app-footer):not(#card-main-letter-content):not(#horoscope-card-1):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):hover {
-    background: rgba(34, 42, 68, 0.72) !important;
-    backdrop-filter: blur(22px) saturate(155%) !important;
-    -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
-    border-color: rgba(244, 114, 182, 0.38) !important;
+    .swot-quadrant-card,
+    .theme-preset-card,
+    .material-preset-card,
+    .wallpaper-grid-card
+  ):not(.page-main-card):not([data-main-card="true"]):not(.banner-card):not(.hero-banner):not([id$="-hero-banner"]):not(#weather-card):not(#weather-widget-card):not(.weather-card):not(#app-header):not(#app-footer):not(#card-main-letter-content):not(#horoscope-card-1):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not([data-bento-styled="true"]):hover {
+    background: rgba(32, 44, 74, 0.78) !important;
+    backdrop-filter: blur(22px) saturate(158%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(158%) !important;
+    border-color: rgba(96, 205, 255, 0.38) !important;
     box-shadow: var(--shadow-card-hover) !important;
   }
 }
 
-/* 3. LAYER 3: SUBCARDS & NESTED PANELS (70% OBSIDIAN / BLUR 14px) */
+/* 3. LAYER 3: SUBCARDS & NESTED PANELS */
 html[data-card-style="dark-mica-fluent"] :is(
   [data-subcard="true"],
   .sub-card,
@@ -303,6 +330,9 @@ html[data-card-style="dark-mica-fluent"] :is(
   .skill-swot-subcard,
   .exp-bento-item-card,
   .exp-detail-subcard,
+  .exp-inner-tile,
+  .exp-task-item,
+  .exp-quote-box,
   .education-subcard,
   .letter-subcard,
   .project-detail-subcard,
@@ -310,13 +340,13 @@ html[data-card-style="dark-mica-fluent"] :is(
   .experience-milestone-card,
   #experience-job-detail-card
 ) {
-  background: var(--surface-tertiary-bg, rgba(38, 46, 72, 0.70)) !important;
-  background-color: var(--surface-tertiary-bg, rgba(38, 46, 72, 0.70)) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  background: var(--surface-tertiary-bg, rgba(34, 46, 76, 0.74)) !important;
+  background-color: var(--surface-tertiary-bg, rgba(34, 46, 76, 0.74)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
   backdrop-filter: blur(14px) saturate(140%) !important;
   -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
   box-shadow: var(--shadow-subcard) !important;
-  color: #f8fafc !important;
+  color: #F8FAFC !important;
 }
 
 /* Banners */
@@ -332,65 +362,61 @@ html[data-card-style="dark-mica-fluent"] :is(
   #pdf-hero-banner,
   [id$="-hero-banner"]
 ) {
-  background: rgba(20, 25, 42, 0.56) !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: rgba(20, 28, 48, 0.62) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
   box-shadow: var(--shadow-card) !important;
-  backdrop-filter: blur(20px) saturate(145%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
-  color: #f8fafc !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  color: #F8FAFC !important;
 }
 
 html[data-card-style="dark-mica-fluent"] :is(.hero-banner, .banner-card, [id$="-hero-banner"]) .project-detail-banner-scrim {
-  background: linear-gradient(180deg, rgba(11, 15, 29, 0.62) 0%, rgba(11, 15, 29, 0.44) 100%) !important;
+  background: linear-gradient(180deg, rgba(10, 15, 28, 0.64) 0%, rgba(10, 15, 28, 0.44) 100%) !important;
   opacity: 1 !important;
 }
 
 /* Primary CTAs & Badges */
-html[data-card-style="dark-mica-fluent"] :is(.banner-primary-cta, .project-card-btn-primary, #ai-assistant-submit-button) {
-  background: linear-gradient(135deg, #F472B6 0%, #C084FC 52%, #60A5FA 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.24) !important;
-  color: #ffffff !important;
-  box-shadow: 0 10px 24px -6px rgba(244, 114, 182, 0.40) !important;
+html[data-card-style="dark-mica-fluent"] :is(.banner-primary-cta, .project-card-btn-primary, #home-hero-cta-primary, #ai-assistant-submit-button) {
+  background: linear-gradient(135deg, #60CDFF 0%, #38BDF8 55%, #818CF8 100%) !important;
+  border: 1px solid rgba(191, 219, 254, 0.42) !important;
+  color: #07111E !important;
+  box-shadow: 0 10px 24px -6px rgba(56, 189, 248, 0.36) !important;
 }
 
 html[data-card-style="dark-mica-fluent"] .project-card-order-badge {
-  background: linear-gradient(135deg, #60A5FA 0%, #C084FC 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.24) !important;
-  color: #ffffff !important;
+  background: linear-gradient(135deg, #60CDFF 0%, #818CF8 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #07111E !important;
 }
 
 html[data-card-style="dark-mica-fluent"] :is(.project-card-tag, .education-skill-chip, .project-detail-chip, .banner-count-pill) {
-  background: rgba(30, 36, 58, 0.78) !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  color: #f1f5f9 !important;
+  background: rgba(28, 40, 68, 0.80) !important;
+  border: 1px solid rgba(96, 205, 255, 0.22) !important;
+  color: #E2E8F0 !important;
 }
 
-/* 10-Color Night Spectrum Subtle Top Accents on Non-Service Grid Cards */
 html[data-card-style="dark-mica-fluent"] #services-cards-grid > .service-card-grid-slot,
 html[data-card-style="dark-mica-fluent"] #services-cards-grid > [data-service-slot] {
   border: none !important;
   border-top: none !important;
 }
-html[data-card-style="dark-mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 1):not([data-system-bento-studio="true"]) { border-top: 2px solid color-mix(in srgb, #FB923C 65%, rgba(255, 255, 255, 0.2)) !important; }
-html[data-card-style="dark-mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 2):not([data-system-bento-studio="true"]) { border-top: 2px solid color-mix(in srgb, #FBBF24 65%, rgba(255, 255, 255, 0.2)) !important; }
-html[data-card-style="dark-mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 3):not([data-system-bento-studio="true"]) { border-top: 2px solid color-mix(in srgb, #FDE047 65%, rgba(255, 255, 255, 0.2)) !important; }
-html[data-card-style="dark-mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 4):not([data-system-bento-studio="true"]) { border-top: 2px solid color-mix(in srgb, #A3E635 65%, rgba(255, 255, 255, 0.2)) !important; }
-html[data-card-style="dark-mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 5):not([data-system-bento-studio="true"]) { border-top: 2px solid color-mix(in srgb, #34D399 65%, rgba(255, 255, 255, 0.2)) !important; }
-html[data-card-style="dark-mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 6):not([data-system-bento-studio="true"]) { border-top: 2px solid color-mix(in srgb, #22D3EE 65%, rgba(255, 255, 255, 0.2)) !important; }
-html[data-card-style="dark-mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 7):not([data-system-bento-studio="true"]) { border-top: 2px solid color-mix(in srgb, #60A5FA 65%, rgba(255, 255, 255, 0.2)) !important; }
-html[data-card-style="dark-mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 8):not([data-system-bento-studio="true"]) { border-top: 2px solid color-mix(in srgb, #C084FC 65%, rgba(255, 255, 255, 0.2)) !important; }
-html[data-card-style="dark-mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 9):not([data-system-bento-studio="true"]) { border-top: 2px solid color-mix(in srgb, #F472B6 65%, rgba(255, 255, 255, 0.2)) !important; }
-html[data-card-style="dark-mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(10n + 10):not([data-system-bento-studio="true"]) { border-top: 2px solid color-mix(in srgb, #FB7185 65%, rgba(255, 255, 255, 0.2)) !important; }
+html[data-card-style="dark-mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(5n + 1):not([data-system-bento-studio="true"]) { border-top: 2px solid color-mix(in srgb, #60CDFF 65%, rgba(255, 255, 255, 0.2)) !important; }
+html[data-card-style="dark-mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(5n + 2):not([data-system-bento-studio="true"]) { border-top: 2px solid color-mix(in srgb, #38BDF8 65%, rgba(255, 255, 255, 0.2)) !important; }
+html[data-card-style="dark-mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(5n + 3):not([data-system-bento-studio="true"]) { border-top: 2px solid color-mix(in srgb, #818CF8 65%, rgba(255, 255, 255, 0.2)) !important; }
+html[data-card-style="dark-mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(5n + 4):not([data-system-bento-studio="true"]) { border-top: 2px solid color-mix(in srgb, #22D3EE 65%, rgba(255, 255, 255, 0.2)) !important; }
+html[data-card-style="dark-mica-fluent"] :is(#systems-cards-grid, #projects-grid, #education-courses-grid) > :nth-child(5n + 5):not([data-system-bento-studio="true"]) { border-top: 2px solid color-mix(in srgb, #34D399 65%, rgba(255, 255, 255, 0.2)) !important; }
 
 /* Footer Accent Pills */
 html[data-card-style="dark-mica-fluent"] #footer-lang-btn { --nav-pill-accent: #34D399; }
-html[data-card-style="dark-mica-fluent"] #footer-appearance-btn { --nav-pill-accent: #60A5FA; }
-html[data-card-style="dark-mica-fluent"] #footer-wallpaper-btn { --nav-pill-accent: #F472B6; }
-html[data-card-style="dark-mica-fluent"] #footer-pdf-btn { --nav-pill-accent: #60A5FA; }
+html[data-card-style="dark-mica-fluent"] #footer-appearance-btn { --nav-pill-accent: #60CDFF; }
+html[data-card-style="dark-mica-fluent"] #footer-wallpaper-btn { --nav-pill-accent: #38BDF8; }
+html[data-card-style="dark-mica-fluent"] #footer-pdf-btn { --nav-pill-accent: #818CF8; }
 html[data-card-style="dark-mica-fluent"] #footer-ai-btn { --nav-pill-accent: #22D3EE; }
 
-/* Nav Pills, Capsule & Controls */
+/* Nav Pills, Capsule, Contact List & Controls */
 html[data-card-style="dark-mica-fluent"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
   #app-header button.nav-pill,
   #app-footer button.nav-pill,
   #header-pin-bars-btn,
@@ -403,34 +429,98 @@ html[data-card-style="dark-mica-fluent"] :is(
   #footer-prev-btn,
   #footer-next-btn,
   #weather-widget-card,
+  .radial-contact-pill,
   .banner-control-pill,
   .nav-arrow-btn,
   .theme-prev-next-btn,
-  .theme-capsule-btn
-):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]) {
-  background: rgba(30, 36, 58, 0.72) !important;
-  border-color: rgba(255, 255, 255, 0.20) !important;
-  box-shadow: var(--shadow-nav-pill), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
-  backdrop-filter: blur(16px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
-  color: #f8fafc !important;
+  .theme-capsule-btn,
+  .project-card-btn-secondary
+):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) {
+  background: rgba(24, 34, 58, 0.74) !important;
+  background-color: rgba(24, 34, 58, 0.74) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: var(--shadow-nav-pill) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  color: #F8FAFC !important;
 }
 
 html[data-card-style="dark-mica-fluent"] :is(#footer-page-counter, #footer-page-icon) {
-  color: #f8fafc !important;
+  color: #F8FAFC !important;
 }
 
+/* Header & Footer Nav Icons + Utility Buttons + Pin: Hover === Active Fluent Sky */
 html[data-card-style="dark-mica-fluent"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
   #footer-lang-btn,
   #footer-appearance-btn,
   #footer-theme-mode-btn,
   #footer-wallpaper-btn,
   #footer-pdf-btn,
-  #footer-ai-btn
-):is(:hover, [aria-current="page"], [data-active="true"]) {
-  background: var(--nav-pill-accent, #F472B6) !important;
-  border-color: rgba(255, 255, 255, 0.34) !important;
-  color: #090d16 !important;
+  #footer-ai-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) {
+  background: linear-gradient(135deg, #60CDFF 0%, #38BDF8 100%) !important;
+  background-color: #60CDFF !important;
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  color: #07111E !important;
+  -webkit-text-fill-color: #07111E !important;
+  box-shadow:
+    0 10px 26px -6px rgba(56, 189, 248, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.46) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+}
+
+html[data-card-style="dark-mica-fluent"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-theme-mode-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-pill-title, span, svg) {
+  color: #07111E !important;
+  -webkit-text-fill-color: #07111E !important;
+}
+
+html[data-card-style="dark-mica-fluent"] :is(#app-header, #app-footer) .nav-item-btn:is(:hover, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap,
+html[data-card-style="dark-mica-fluent"] :is(#header-pin-bars-btn, #mobile-menu-trigger-btn):is(:hover, .is-active, [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) .nav-pill-icon-badge {
+  background: rgba(7, 17, 30, 0.16) !important;
+  color: #07111E !important;
+}
+
+/* Contact Menu Pills (.radial-contact-pill) */
+html[data-card-style="dark-mica-fluent"] .radial-contact-pill:is(:hover, [aria-current="page"], [data-active="true"]) {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--nav-pill-accent, #60CDFF) 24%, rgba(24, 34, 58, 0.90)), rgba(30, 44, 76, 0.88)) !important;
+  border-color: color-mix(in srgb, var(--nav-pill-accent, #60CDFF) 72%, rgba(255, 255, 255, 0.25)) !important;
+  backdrop-filter: blur(22px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+  box-shadow: 0 12px 26px -6px rgba(2, 6, 23, 0.62) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-card-style="dark-mica-fluent"] :is(
+    #footer-prev-btn,
+    #footer-next-btn,
+    #mobile-floating-prev-btn,
+    #mobile-floating-next-btn,
+    .banner-control-pill,
+    .nav-arrow-btn,
+    .theme-prev-next-btn,
+    .project-card-btn-secondary
+  ):hover {
+    background: rgba(38, 52, 88, 0.90) !important;
+    border-color: rgba(96, 205, 255, 0.44) !important;
+    color: #60CDFF !important;
+  }
 }
 
 /* Popups, Modals & Dropdowns */
@@ -447,38 +537,55 @@ html[data-card-style="dark-mica-fluent"] :is(
   #mobile-nav-menu-popup,
   #mobile-menu-drawer-panel
 ) {
-  background: rgba(15, 20, 36, 0.90) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  background: rgba(17, 24, 42, 0.86) !important;
+  border: 1px solid rgba(96, 205, 255, 0.24) !important;
   box-shadow: var(--shadow-popup) !important;
-  backdrop-filter: blur(22px) saturate(145%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(145%) !important;
-  color: #f8fafc !important;
+  backdrop-filter: blur(26px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(160%) !important;
+  color: #F8FAFC !important;
+}
+
+html[data-card-style="dark-mica-fluent"] :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option) {
+  background: rgba(24, 34, 58, 0.64) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+html[data-card-style="dark-mica-fluent"] :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option):hover {
+  background: rgba(38, 52, 88, 0.84) !important;
+  border-color: rgba(96, 205, 255, 0.36) !important;
+}
+
+html[data-card-style="dark-mica-fluent"] :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option)[data-selected="true"] {
+  background: rgba(96, 205, 255, 0.16) !important;
+  border-color: rgba(96, 205, 255, 0.46) !important;
 }
 
 /* Inputs & Focus */
 html[data-card-style="dark-mica-fluent"] :is(input, textarea, select):not([type="range"]):not([type="checkbox"]):not([type="radio"]) {
-  background: rgba(15, 20, 36, 0.78) !important;
-  border: 1px solid rgba(96, 165, 250, 0.28) !important;
-  color: #f8fafc !important;
+  background: rgba(14, 21, 38, 0.84) !important;
+  border: 1px solid rgba(96, 205, 255, 0.24) !important;
+  color: #F8FAFC !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
 }
 
 html[data-card-style="dark-mica-fluent"] :is(input, textarea, select):focus,
 html[data-card-style="dark-mica-fluent"] :is(button, a, input, [role="button"], [role="tab"]):focus-visible {
-  border-color: #60a5fa !important;
-  outline: 2px solid #60a5fa !important;
+  border-color: #60CDFF !important;
+  outline: 2px solid #60CDFF !important;
   outline-offset: 2px !important;
 }
 
 /* Video Play Buttons under Dark Mica Fluent */
 html[data-card-style="dark-mica-fluent"] .video-play-btn {
   --vp-backdrop: blur(14px);
-  --vp-border: rgba(255, 255, 255, 0.22);
-  --vp-text: #f8fafc;
+  --vp-border: rgba(96, 205, 255, 0.26);
+  --vp-text: #F8FAFC;
   --vp-specular: rgba(255, 255, 255, 0.28);
-  --vp-chase-a: #F472B6;
-  --vp-chase-b: #60A5FA;
+  --vp-chase-a: #60CDFF;
+  --vp-chase-b: #818CF8;
   --vp-shadow-ambient: 0 14px 28px -8px rgba(2, 6, 23, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  --vp-shadow-hover: 0 18px 36px -8px rgba(96, 165, 250, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  --vp-shadow-hover: 0 18px 36px -8px rgba(96, 205, 255, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.36);
 }

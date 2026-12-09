@@ -40,45 +40,47 @@ function useMaterialControlTokens(): MaterialControlTokens {
   if (activeMaterial?.id === 'porcelain-ceramic') {
     if (effectiveDark) {
       return {
-        capsuleBg: 'linear-gradient(145deg, #1A315B 0%, #10203E 60%, #0B162C 100%)',
-        capsuleBorder: '1.5px solid rgba(96, 165, 250, 0.55)',
+        capsuleBg:
+          'radial-gradient(120% 90% at 20% 15%, rgba(147, 197, 253, 0.20) 0%, transparent 64%), linear-gradient(148deg, #1B335E 0%, #102140 58%, #09142B 100%)',
+        capsuleBorder: '1px solid rgba(147, 197, 253, 0.28)',
         capsuleText: '#EFF5FF',
         capsuleShadow:
-          '0 12px 28px -6px rgba(2, 7, 18, 0.72), inset 0 0 0 1px rgba(191, 219, 254, 0.22), inset 0 -1px 0 rgba(226, 184, 107, 0.34)',
+          '0 14px 30px -6px rgba(2, 7, 18, 0.78), inset 2px 3px 6px rgba(191, 219, 254, 0.20), inset -3px -4px 8px rgba(2, 6, 18, 0.65)',
         capsuleBlur: 'none',
-        iconBtnBg: '#122548',
-        iconBtnBorder: '1px solid rgba(147, 197, 253, 0.42)',
+        iconBtnBg: 'linear-gradient(148deg, #1A325C 0%, #112242 100%)',
+        iconBtnBorder: '1px solid rgba(147, 197, 253, 0.26)',
         iconBtnText: '#93C5FD',
-        ctaBg: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
+        ctaBg: 'linear-gradient(145deg, #3B82F6 0%, #2563EB 50%, #1E40AF 100%)',
         ctaText: '#FFFFFF',
         stopBg: 'linear-gradient(135deg, #B45309 0%, #9F1239 100%)',
         stopText: '#FFFBEB',
-        dividerColor: 'rgba(147, 197, 253, 0.28)',
+        dividerColor: 'rgba(147, 197, 253, 0.22)',
         badgeBg: '#122343',
-        badgeBorder: '1px solid rgba(147, 197, 253, 0.44)',
+        badgeBorder: '1px solid rgba(147, 197, 253, 0.28)',
         badgeText: '#EFF5FF',
-        fallbackBg: 'linear-gradient(145deg, #192F56 0%, #112140 58%, #0B162C 100%)',
+        fallbackBg: 'linear-gradient(148deg, #1A315A 0%, #102140 58%, #09142B 100%)',
       };
     }
     return {
-      capsuleBg: 'linear-gradient(145deg, #FFFFFF 0%, #EDF4FF 58%, #E1ECFE 100%)',
-      capsuleBorder: '1.5px solid #8FB2E8',
+      capsuleBg:
+        'radial-gradient(120% 90% at 20% 15%, rgba(255, 255, 255, 0.98) 0%, transparent 64%), linear-gradient(148deg, #FFFFFF 0%, #F1F6FE 56%, #E2ECFB 100%)',
+      capsuleBorder: '1px solid rgba(255, 255, 255, 0.90)',
       capsuleText: '#102143',
       capsuleShadow:
-        '0 12px 26px -6px rgba(15, 38, 92, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(197, 155, 78, 0.34)',
+        '0 14px 28px -6px rgba(24, 54, 112, 0.22), inset 2px 3px 6px rgba(255, 255, 255, 0.96), inset -3px -4px 8px rgba(142, 170, 214, 0.28)',
       capsuleBlur: 'none',
-      iconBtnBg: '#E6F0FF',
-      iconBtnBorder: '1px solid rgba(29, 78, 216, 0.24)',
+      iconBtnBg: 'linear-gradient(148deg, #FFFFFF 0%, #EAF1FC 100%)',
+      iconBtnBorder: '1px solid rgba(255, 255, 255, 0.88)',
       iconBtnText: '#1D4ED8',
-      ctaBg: 'linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%)',
+      ctaBg: 'linear-gradient(145deg, #3B82F6 0%, #1D4ED8 54%, #1E3A8A 100%)',
       ctaText: '#FFFFFF',
       stopBg: 'linear-gradient(135deg, #C2410C 0%, #BE123C 100%)',
       stopText: '#FFFFFF',
-      dividerColor: 'rgba(29, 78, 216, 0.20)',
+      dividerColor: 'rgba(29, 78, 216, 0.16)',
       badgeBg: '#FFFFFF',
-      badgeBorder: '1px solid #8FB2E8',
+      badgeBorder: '1px solid rgba(255, 255, 255, 0.88)',
       badgeText: '#102143',
-      fallbackBg: 'linear-gradient(145deg, #F7FAFF 0%, #EBF2FE 100%)',
+      fallbackBg: 'linear-gradient(148deg, #FFFFFF 0%, #EDF4FF 100%)',
     };
   }
 
@@ -177,6 +179,7 @@ export interface VideoControlCapsuleProps {
   playBtnId?: string;
   playTitle?: string;
   stopTitle?: string;
+  circularIconOnlyPlay?: boolean;
   className?: string;
 }
 
@@ -198,6 +201,7 @@ export const VideoControlCapsule: React.FC<VideoControlCapsuleProps> = ({
   playBtnId,
   playTitle,
   stopTitle,
+  circularIconOnlyPlay = false,
   className,
 }) => {
   const tokens = useMaterialControlTokens();
@@ -254,16 +258,29 @@ export const VideoControlCapsule: React.FC<VideoControlCapsuleProps> = ({
           type="button"
           onClick={onPlaySecondary}
           title={playTitle || primaryPlayLabel}
+          aria-label={playTitle || primaryPlayLabel}
           style={{
             background: tokens.ctaBg,
             color: tokens.ctaText,
           }}
-          className="flex items-center gap-2 pr-3.5 sm:pr-4 pl-2 py-1.5 min-h-[36px] sm:min-h-[40px] rounded-full shadow-sm transition-transform duration-200 hover:brightness-105 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+          className={
+            circularIconOnlyPlay
+              ? 'w-9 h-9 sm:w-10 sm:h-10 rounded-full p-0 flex items-center justify-center shrink-0 shadow-sm transition-transform duration-200 hover:brightness-105 hover:scale-105 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400'
+              : 'flex items-center gap-2 pr-3.5 sm:pr-4 pl-2 py-1.5 min-h-[36px] sm:min-h-[40px] rounded-full shadow-sm transition-transform duration-200 hover:brightness-105 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400'
+          }
         >
-          <Play className="w-3.5 h-3.5 fill-current shrink-0" />
-          <span className="text-xs sm:text-sm font-bold tracking-wide whitespace-nowrap">
-            {primaryPlayLabel}
-          </span>
+          <Play
+            className={
+              circularIconOnlyPlay
+                ? 'w-4 h-4 fill-current shrink-0 translate-x-[1px]'
+                : 'w-3.5 h-3.5 fill-current shrink-0'
+            }
+          />
+          {!circularIconOnlyPlay && (
+            <span className="text-xs sm:text-sm font-bold tracking-wide whitespace-nowrap">
+              {primaryPlayLabel}
+            </span>
+          )}
         </button>
       ) : (
         <button
@@ -271,21 +288,30 @@ export const VideoControlCapsule: React.FC<VideoControlCapsuleProps> = ({
           type="button"
           onClick={onStopSecondary}
           title={stopTitle || secondaryStopLabel}
+          aria-label={stopTitle || secondaryStopLabel}
           style={{
             background: tokens.stopBg,
             color: tokens.stopText,
           }}
-          className="flex items-center gap-2 pr-3.5 sm:pr-4 pl-2 py-1.5 min-h-[36px] sm:min-h-[40px] rounded-full shadow-sm transition-transform duration-200 hover:brightness-105 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          className={
+            circularIconOnlyPlay
+              ? 'w-9 h-9 sm:w-10 sm:h-10 rounded-full p-0 flex items-center justify-center shrink-0 shadow-sm transition-transform duration-200 hover:brightness-105 hover:scale-105 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400'
+              : 'flex items-center gap-2 pr-3.5 sm:pr-4 pl-2 py-1.5 min-h-[36px] sm:min-h-[40px] rounded-full shadow-sm transition-transform duration-200 hover:brightness-105 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400'
+          }
         >
           {!isSecondaryReady ? (
-            <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
+            <Loader2 className={circularIconOnlyPlay ? 'w-4 h-4 animate-spin shrink-0' : 'w-3.5 h-3.5 animate-spin shrink-0'} />
           ) : (
-            <Square className="w-3 h-3 fill-current shrink-0" />
+            <Square className={circularIconOnlyPlay ? 'w-3.5 h-3.5 fill-current shrink-0' : 'w-3 h-3 fill-current shrink-0'} />
           )}
-          <span className="text-xs sm:text-sm font-bold tracking-wide whitespace-nowrap">
-            {!isSecondaryReady ? loadingLabel : secondaryStopLabel}
-          </span>
-          {isSecondaryReady && <AudioWaveform className="w-3.5 h-3.5 shrink-0 opacity-90" />}
+          {!circularIconOnlyPlay && (
+            <>
+              <span className="text-xs sm:text-sm font-bold tracking-wide whitespace-nowrap">
+                {!isSecondaryReady ? loadingLabel : secondaryStopLabel}
+              </span>
+              {isSecondaryReady && <AudioWaveform className="w-3.5 h-3.5 shrink-0 opacity-90" />}
+            </>
+          )}
         </button>
       )}
     </div>

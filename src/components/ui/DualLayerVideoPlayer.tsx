@@ -104,15 +104,15 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
       ? {
           ...baseCircleStage,
           videoCapsuleBg: effectiveDark
-            ? 'linear-gradient(145deg, #1A315B 0%, #10203E 60%, #0B162C 100%)'
-            : 'linear-gradient(145deg, #FFFFFF 0%, #EDF4FF 58%, #E1ECFE 100%)',
+            ? 'radial-gradient(120% 90% at 20% 15%, rgba(147, 197, 253, 0.20) 0%, transparent 64%), linear-gradient(148deg, #1B335E 0%, #102140 58%, #09142B 100%)'
+            : 'radial-gradient(120% 90% at 20% 15%, rgba(255, 255, 255, 0.98) 0%, transparent 64%), linear-gradient(148deg, #FFFFFF 0%, #F1F6FE 56%, #E2ECFB 100%)',
           videoCapsuleText: effectiveDark ? '#EFF5FF' : '#102143',
           videoCapsuleBorder: effectiveDark
-            ? '1.5px solid rgba(96, 165, 250, 0.55)'
-            : '1.5px solid #8FB2E8',
+            ? '1px solid rgba(147, 197, 253, 0.28)'
+            : '1px solid rgba(255, 255, 255, 0.90)',
           videoCapsuleShadow: effectiveDark
-            ? '0 10px 24px -4px rgba(2, 7, 18, 0.7), inset 0 0 0 1px rgba(191, 219, 254, 0.2)'
-            : '0 10px 22px -4px rgba(15, 38, 92, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.92)',
+            ? '0 12px 26px -4px rgba(2, 7, 18, 0.78), inset 2px 3px 6px rgba(191, 219, 254, 0.18), inset -3px -4px 8px rgba(2, 6, 18, 0.62)'
+            : '0 12px 24px -4px rgba(24, 54, 112, 0.22), inset 2px 3px 6px rgba(255, 255, 255, 0.96), inset -3px -4px 8px rgba(142, 170, 214, 0.28)',
         }
       : {
           ...baseCircleStage,

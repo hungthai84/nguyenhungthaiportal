@@ -645,101 +645,104 @@ html[data-card-style="dark-soft-elevated-ui"] {
   --tc-input-border: rgba(255, 255, 255, 0.16);
 }
 
-/* 8A. Mica Fluent Sáng (Windows 11 Acrylic Light) */
+/* 8A. Mica Fluent Sáng (Ice Porcelain Acrylic + Fluent Azure) */
 html[data-card-style="mica-fluent"] {
-  --tc-backdrop: blur(26px) saturate(150%);
-  --tc-card-backdrop: blur(24px) saturate(150%);
-  --elev-pill-rest: 0 2px 6px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.90);
-  --elev-pill-hover: 0 6px 14px -3px rgba(0, 103, 192, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.96);
-  --elev-pill-active: 0 3px 8px rgba(0, 103, 192, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --elev-nav-capsule: 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --elev-nav-btn-rest: 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --elev-nav-btn-hover: 0 6px 14px -2px rgba(0, 103, 192, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.96);
-  --elev-nav-btn-active: 0 2px 6px rgba(0, 103, 192, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --tc-backdrop: blur(24px) saturate(155%);
+  --tc-card-backdrop: blur(20px) saturate(150%);
+  --elev-pill-rest: 0 3px 8px -2px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --elev-pill-hover: 0 8px 18px -4px rgba(0, 103, 192, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --elev-pill-active: 0 4px 12px -2px rgba(0, 103, 192, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --elev-nav-capsule: 0 6px 14px -4px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --elev-nav-btn-rest: 0 2px 6px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --elev-nav-btn-hover: 0 7px 16px -3px rgba(0, 103, 192, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --elev-nav-btn-active: 0 3px 8px rgba(0, 103, 192, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.92);
   --elev-banner-card: 0 12px 28px -8px rgba(15, 23, 42, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --elev-banner-card-hover: 0 16px 36px -8px rgba(0, 103, 192, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.96);
-  --elev-card-l2: 0 8px 20px -6px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.90);
-  --elev-card-l2-hover: 0 12px 28px -6px rgba(0, 103, 192, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --elev-banner-card-hover: 0 18px 36px -8px rgba(0, 103, 192, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --elev-card-l2: 0 8px 22px -6px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --elev-card-l2-hover: 0 14px 30px -6px rgba(0, 103, 192, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   --elev-subcard-l1: 0 4px 12px -4px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.88);
-  --elev-subcard-l1-hover: 0 8px 18px -4px rgba(0, 103, 192, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.94);
-  --shell-elev-header: 0 8px 22px -6px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90);
-  --shell-elev-main: 0 10px 26px -6px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90);
-  --shell-elev-footer: 0 -8px 22px -6px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90);
-  --tc-capsule-bg: rgba(249, 250, 252, 0.82);
-  --tc-capsule-border: rgba(15, 23, 42, 0.10);
+  --elev-subcard-l1-hover: 0 8px 18px -4px rgba(0, 103, 192, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --shell-elev-header: 0 0 28px -4px rgba(15, 23, 42, 0.10), 0 10px 24px -6px rgba(0, 103, 192, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --shell-elev-main: 0 0 28px -4px rgba(15, 23, 42, 0.10), 0 10px 24px -6px rgba(0, 103, 192, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --shell-elev-footer: 0 0 28px -4px rgba(15, 23, 42, 0.10), 0 10px 24px -6px rgba(0, 103, 192, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --tc-capsule-bg: rgba(248, 251, 255, 0.72);
+  --tc-capsule-border: rgba(15, 23, 42, 0.11);
   --tc-capsule-shadow: var(--elev-nav-capsule);
-  --tc-btn-bg: rgba(255, 255, 255, 0.82);
-  --tc-btn-hover-bg: rgba(255, 255, 255, 0.96);
-  --tc-btn-border: rgba(15, 23, 42, 0.10);
-  --tc-btn-hover-border: rgba(0, 103, 192, 0.42);
+  --tc-btn-bg: rgba(248, 251, 255, 0.76);
+  --tc-btn-hover-bg: rgba(255, 255, 255, 0.94);
+  --tc-btn-border: rgba(15, 23, 42, 0.11);
+  --tc-btn-hover-border: rgba(0, 103, 192, 0.44);
   --tc-btn-shadow: var(--elev-pill-rest);
   --tc-btn-hover-shadow: var(--elev-pill-hover);
-  --tc-btn-text: #1B1B1F;
+  --tc-btn-text: #0F172A;
   --tc-btn-hover-text: #0067C0;
   --tc-cta-bg: linear-gradient(180deg, #0078D4 0%, #0067C0 100%);
-  --tc-cta-border: rgba(255, 255, 255, 0.24);
-  --tc-cta-shadow: 0 6px 16px -4px rgba(0, 103, 192, 0.40);
+  --tc-cta-border: rgba(255, 255, 255, 0.28);
+  --tc-cta-shadow: 0 6px 18px -4px rgba(0, 103, 192, 0.40);
   --tc-cta-text: #FFFFFF;
-  --tc-card-bg: rgba(251, 252, 254, 0.80);
-  --tc-card-border: rgba(15, 23, 42, 0.09);
+  --tc-card-bg: rgba(248, 251, 255, 0.64);
+  --tc-card-border: rgba(255, 255, 255, 0.78);
   --tc-card-shadow: var(--elev-card-l2);
   --tc-card-hover-shadow: var(--elev-card-l2-hover);
-  --tc-card-text: #1B1B1F;
-  --tc-circle-bg: rgba(251, 252, 254, 0.78);
-  --tc-circle-border: rgba(15, 23, 42, 0.12);
+  --tc-card-text: #0F172A;
+  --tc-circle-bg: rgba(248, 251, 255, 0.74);
+  --tc-circle-border: rgba(255, 255, 255, 0.82);
   --tc-circle-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.94);
-  --tc-modal-bg: rgba(249, 250, 252, 0.94);
+  --tc-modal-bg: rgba(248, 251, 255, 0.92);
   --tc-modal-border: rgba(15, 23, 42, 0.12);
   --tc-modal-shadow: 0 24px 52px -12px rgba(15, 23, 42, 0.18);
-  --tc-input-bg: rgba(255, 255, 255, 0.86);
+  --tc-input-bg: rgba(255, 255, 255, 0.84);
   --tc-input-border: rgba(15, 23, 42, 0.14);
 }
 
-/* 8B. Mica Fluent Tối (Windows 11 Acrylic Dark) */
+/* 8B. Mica Fluent Tối (Midnight Obsidian Acrylic + Fluent Sky) */
 html[data-card-style="dark-mica-fluent"] {
-  --tc-backdrop: blur(26px) saturate(150%);
-  --tc-card-backdrop: blur(24px) saturate(150%);
-  --elev-pill-rest: 0 4px 12px -2px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  --elev-pill-hover: 0 8px 18px -3px rgba(96, 205, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  --elev-pill-active: 0 6px 14px -2px rgba(96, 205, 255, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  --elev-nav-capsule: 0 8px 20px -4px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  --elev-nav-btn-rest: 0 3px 8px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  --elev-nav-btn-hover: 0 6px 16px -2px rgba(96, 205, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  --elev-nav-btn-active: 0 3px 8px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --elev-banner-card: 0 16px 36px -10px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  --elev-banner-card-hover: 0 22px 46px -10px rgba(96, 205, 255, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  --elev-card-l2: 0 12px 28px -8px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --elev-card-l2-hover: 0 18px 36px -8px rgba(96, 205, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  --elev-subcard-l1: 0 6px 16px -4px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  --elev-subcard-l1-hover: 0 10px 22px -4px rgba(96, 205, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --tc-capsule-bg: rgba(36, 36, 40, 0.84);
-  --tc-capsule-border: rgba(255, 255, 255, 0.11);
+  --tc-backdrop: blur(24px) saturate(150%);
+  --tc-card-backdrop: blur(18px) saturate(148%);
+  --elev-pill-rest: 0 4px 12px -2px rgba(2, 6, 23, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --elev-pill-hover: 0 8px 20px -3px rgba(96, 205, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --elev-pill-active: 0 6px 14px -2px rgba(96, 205, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  --elev-nav-capsule: 0 8px 20px -4px rgba(2, 6, 23, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --elev-nav-btn-rest: 0 3px 8px rgba(2, 6, 23, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --elev-nav-btn-hover: 0 6px 16px -2px rgba(96, 205, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --elev-nav-btn-active: 0 3px 8px rgba(2, 6, 23, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --elev-banner-card: 0 16px 36px -10px rgba(2, 6, 23, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --elev-banner-card-hover: 0 22px 46px -10px rgba(96, 205, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --elev-card-l2: 0 12px 28px -6px rgba(2, 6, 23, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --elev-card-l2-hover: 0 18px 38px -8px rgba(96, 205, 255, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --elev-subcard-l1: 0 8px 18px -4px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --elev-subcard-l1-hover: 0 12px 24px -4px rgba(96, 205, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shell-elev-header: 0 0 30px -4px rgba(2, 6, 23, 0.60), 0 10px 26px -6px rgba(56, 189, 248, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shell-elev-main: 0 0 30px -4px rgba(2, 6, 23, 0.60), 0 10px 26px -6px rgba(56, 189, 248, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shell-elev-footer: 0 0 30px -4px rgba(2, 6, 23, 0.60), 0 10px 26px -6px rgba(56, 189, 248, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --tc-capsule-bg: rgba(17, 24, 42, 0.72);
+  --tc-capsule-border: rgba(255, 255, 255, 0.14);
   --tc-capsule-shadow: var(--elev-nav-capsule);
-  --tc-btn-bg: rgba(44, 44, 50, 0.84);
-  --tc-btn-hover-bg: rgba(56, 56, 64, 0.92);
-  --tc-btn-border: rgba(255, 255, 255, 0.11);
-  --tc-btn-hover-border: rgba(96, 205, 255, 0.48);
+  --tc-btn-bg: rgba(24, 34, 58, 0.72);
+  --tc-btn-hover-bg: rgba(34, 48, 82, 0.88);
+  --tc-btn-border: rgba(255, 255, 255, 0.14);
+  --tc-btn-hover-border: rgba(96, 205, 255, 0.50);
   --tc-btn-shadow: var(--elev-pill-rest);
   --tc-btn-hover-shadow: var(--elev-pill-hover);
-  --tc-btn-text: #F3F4F6;
+  --tc-btn-text: #F8FAFC;
   --tc-btn-hover-text: #60CDFF;
   --tc-cta-bg: linear-gradient(180deg, #60CDFF 0%, #38BDF8 100%);
-  --tc-cta-border: rgba(255, 255, 255, 0.24);
+  --tc-cta-border: rgba(255, 255, 255, 0.28);
   --tc-cta-shadow: 0 8px 20px -4px rgba(96, 205, 255, 0.36);
-  --tc-cta-text: #0A141E;
-  --tc-card-bg: rgba(34, 34, 39, 0.82);
-  --tc-card-border: rgba(255, 255, 255, 0.10);
+  --tc-cta-text: #07111E;
+  --tc-card-bg: rgba(24, 34, 58, 0.66);
+  --tc-card-border: rgba(255, 255, 255, 0.16);
   --tc-card-shadow: var(--elev-card-l2);
   --tc-card-hover-shadow: var(--elev-card-l2-hover);
-  --tc-card-text: #F3F4F6;
-  --tc-circle-bg: rgba(34, 34, 39, 0.80);
-  --tc-circle-border: rgba(255, 255, 255, 0.14);
-  --tc-circle-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --tc-modal-bg: rgba(30, 30, 35, 0.95);
-  --tc-modal-border: rgba(255, 255, 255, 0.12);
-  --tc-modal-shadow: 0 28px 64px -14px rgba(0, 0, 0, 0.74);
-  --tc-input-bg: rgba(24, 24, 28, 0.82);
-  --tc-input-border: rgba(255, 255, 255, 0.14);
+  --tc-card-text: #F8FAFC;
+  --tc-circle-bg: rgba(24, 34, 58, 0.72);
+  --tc-circle-border: rgba(255, 255, 255, 0.16);
+  --tc-circle-shadow: 0 18px 42px -12px rgba(2, 6, 23, 0.64), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --tc-modal-bg: rgba(15, 23, 42, 0.92);
+  --tc-modal-border: rgba(255, 255, 255, 0.16);
+  --tc-modal-shadow: 0 28px 64px -14px rgba(2, 6, 23, 0.74);
+  --tc-input-bg: rgba(12, 18, 34, 0.80);
+  --tc-input-border: rgba(255, 255, 255, 0.16);
 }
 
 /* 9A. Thanh Hoa Men Sáng (Porcelain Ceramic Light — Zero Transparency) */
@@ -760,9 +763,9 @@ html[data-card-style="porcelain-ceramic-light"] {
   --elev-subcard-l1: inset 0 1px 1px rgba(255, 255, 255, 0.94), 0 5px 14px -4px rgba(30, 58, 138, 0.09);
   --elev-subcard-l1-hover: inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 9px 20px -4px rgba(29, 78, 216, 0.16);
   --shell-surface-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 14px 34px -10px rgba(30, 58, 138, 0.14), 0 4px 10px -3px rgba(30, 58, 138, 0.07);
-  --shell-elev-header: inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 12px 28px -8px rgba(30, 58, 138, 0.14);
-  --shell-elev-main: inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 14px 34px -10px rgba(30, 58, 138, 0.14);
-  --shell-elev-footer: inset 0 1.5px 1px rgba(255, 255, 255, 0.98), 0 -12px 28px -8px rgba(30, 58, 138, 0.14);
+  --shell-elev-header: var(--shell-surface-shadow);
+  --shell-elev-main: var(--shell-surface-shadow);
+  --shell-elev-footer: var(--shell-surface-shadow);
   --tc-capsule-bg: linear-gradient(160deg, #FFFFFF 0%, #EEF4FB 100%);
   --tc-capsule-border: rgba(37, 99, 235, 0.24);
   --tc-capsule-shadow: var(--elev-nav-capsule);
@@ -1529,6 +1532,104 @@ html:root body :is(
 }
 
 /* ------------------------------------------------------------------------- */
+/* 9C. STATIC HEADER LOCK ACROSS ALL 25 THEMES + UMS                         */
+/*     Zero elastic flex, tilt, scale, or hover jump on Header & its buttons */
+/* ------------------------------------------------------------------------- */
+html:root body :is(
+  #app-header,
+  #app-header-container,
+  #header-center,
+  .floating-surface--header,
+  [data-shell-surface="header"],
+  #app-header #header-center :is(ul, li, .nav-item-slot, .nav-item-btn, .nav-pill),
+  #app-header #mobile-menu-trigger-btn,
+  #header-pin-bars-btn
+),
+html:root[data-card-style] body :is(
+  #app-header,
+  #app-header-container,
+  #header-center,
+  .floating-surface--header,
+  [data-shell-surface="header"],
+  #app-header #header-center :is(ul, li, .nav-item-slot, .nav-item-btn, .nav-pill),
+  #app-header #mobile-menu-trigger-btn,
+  #header-pin-bars-btn
+),
+html:root[data-ums="active"] body :is(
+  #app-header,
+  #app-header-container,
+  #header-center,
+  .floating-surface--header,
+  [data-shell-surface="header"],
+  #app-header #header-center :is(ul, li, .nav-item-slot, .nav-item-btn, .nav-pill),
+  #app-header #mobile-menu-trigger-btn,
+  #header-pin-bars-btn
+),
+html:root body :is(
+  #app-header,
+  #app-header-container,
+  #header-center,
+  .floating-surface--header,
+  [data-shell-surface="header"],
+  #app-header #header-center :is(ul, li, .nav-item-slot, .nav-item-btn, .nav-pill),
+  #app-header #mobile-menu-trigger-btn,
+  #header-pin-bars-btn
+):is(:hover, :focus-within, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]),
+html:root[data-card-style] body :is(
+  #app-header,
+  #app-header-container,
+  #header-center,
+  .floating-surface--header,
+  [data-shell-surface="header"],
+  #app-header #header-center :is(ul, li, .nav-item-slot, .nav-item-btn, .nav-pill),
+  #app-header #mobile-menu-trigger-btn,
+  #header-pin-bars-btn
+):is(:hover, :focus-within, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]),
+html:root[data-ums="active"] body :is(
+  #app-header,
+  #app-header-container,
+  #header-center,
+  .floating-surface--header,
+  [data-shell-surface="header"],
+  #app-header #header-center :is(ul, li, .nav-item-slot, .nav-item-btn, .nav-pill),
+  #app-header #mobile-menu-trigger-btn,
+  #header-pin-bars-btn
+):is(:hover, :focus-within, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) {
+  animation: none !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+
+html:root body :is(#app-header, [data-shell-surface="header"]),
+html:root[data-card-style] body :is(#app-header, [data-shell-surface="header"]),
+html:root[data-ums="active"] body :is(#app-header, [data-shell-surface="header"]) {
+  transition: background 220ms ease, background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 9D. HOME CIRCULAR VIDEO CARD LOCK ACROSS ALL 25 THEMES + UMS              */
+/* ------------------------------------------------------------------------- */
+html:root body #home-video-card,
+html:root[data-card-style] body #home-video-card,
+html:root[data-ums="active"] body #home-video-card {
+  border-radius: 9999px !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 5px !important;
+}
+
+html:root body #home-video-card > div,
+html:root[data-card-style] body #home-video-card > div,
+html:root[data-ums="active"] body #home-video-card > div,
+html:root body #home-video-card video,
+html:root[data-card-style] body #home-video-card video,
+html:root[data-ums="active"] body #home-video-card video {
+  border-radius: 9999px !important;
+  -webkit-clip-path: circle(50% at 50% 50%) !important;
+  clip-path: circle(50% at 50% 50%) !important;
+  aspect-ratio: 1 / 1 !important;
+}
+
+/* ------------------------------------------------------------------------- */
 /* 10. GLOBAL SHADOW DEPTH CARD EFFECT (ALL CARDS ACROSS ALL PAGES & THEMES) */
 /* Reference progression: 0 4px 10px rgba(0,0,0,.1) -> 0 20px 40px (.2)      */
 /* Smooth 0.3s ease shadow & lift; preserves FLIP transforms & 25 themes     */
@@ -2016,9 +2117,9 @@ html:root[data-card-style] body #letter-main-card #letter-main-scroll-viewport::
 /* their parent card "Thông tin Cá nhân & Liên hệ" while keeping compact     */
 /* chip layout and Shadow Depth hover elevation intact.                      */
 /* ------------------------------------------------------------------------- */
-html:root body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html:root[data-card-style] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html.dark:root[data-card-style] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html:root[data-card-style] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background: var(--surface-secondary-bg, var(--surface-card-glass, var(--bg-card))) !important;
   border-width: var(--card-border-width, 1px) !important;
   border-style: solid !important;
@@ -2029,9 +2130,9 @@ html.dark:root[data-card-style] body #about-personal-info-card-right .about-info
 }
 
 /* Liquid Glass (Light & Dark) */
-html:root[data-card-style="liquid-glass"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html:root[data-card-style="dark-liquid-glass"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html.dark:root[data-card-style="dark-liquid-glass"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="liquid-glass"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html:root[data-card-style="dark-liquid-glass"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="dark-liquid-glass"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background: var(--lg-card-fill, var(--surface-secondary-bg)) !important;
   backdrop-filter: var(--lg-card-backdrop, blur(20px) saturate(165%)) !important;
   -webkit-backdrop-filter: var(--lg-card-backdrop, blur(20px) saturate(165%)) !important;
@@ -2039,8 +2140,8 @@ html.dark:root[data-card-style="dark-liquid-glass"] body #about-personal-info-ca
 }
 
 /* Cowhide Leather (Dark) */
-html:root[data-card-style="cowhide-leather"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html.dark:root[data-card-style="cowhide-leather"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="cowhide-leather"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="cowhide-leather"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background: linear-gradient(145deg, #8b5a2b 0%, #653a17 50%, #7a4a20 100%) !important;
   border: 2px solid #522E10 !important;
   outline: 1.5px dashed rgba(245, 222, 179, 0.52) !important;
@@ -2051,7 +2152,7 @@ html.dark:root[data-card-style="cowhide-leather"] body #about-personal-info-card
 }
 
 /* Light Cowhide Leather (Da Bò Kem Sáng) */
-html:root[data-card-style="light-cowhide-leather"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="light-cowhide-leather"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background-color: #F2E2CC !important;
   background-image:
     var(--leather-cream-grain),
@@ -2067,8 +2168,8 @@ html:root[data-card-style="light-cowhide-leather"] body #about-personal-info-car
 }
 
 /* Walnut Wood (Dark) */
-html:root[data-card-style="walnut-wood"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html.dark:root[data-card-style="walnut-wood"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="walnut-wood"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="walnut-wood"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background:
     repeating-linear-gradient(
       91deg,
@@ -2091,7 +2192,7 @@ html.dark:root[data-card-style="walnut-wood"] body #about-personal-info-card-rig
 }
 
 /* Light Walnut Wood */
-html:root[data-card-style="light-walnut-wood"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="light-walnut-wood"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background: linear-gradient(145deg, #FFFDF9 0%, #F5EBE0 54%, #EBDDD0 100%) !important;
   border: 1.5px solid #C8A682 !important;
   outline: 1px solid rgba(180, 83, 9, 0.20) !important;
@@ -2102,8 +2203,8 @@ html:root[data-card-style="light-walnut-wood"] body #about-personal-info-card-ri
 }
 
 /* Deep Ocean (Dark) */
-html:root[data-card-style="deep-ocean"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html.dark:root[data-card-style="deep-ocean"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="deep-ocean"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="deep-ocean"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background: rgba(14, 30, 60, 0.78) !important;
   backdrop-filter: blur(20px) saturate(145%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
@@ -2111,7 +2212,7 @@ html.dark:root[data-card-style="deep-ocean"] body #about-personal-info-card-righ
 }
 
 /* Light Deep Ocean */
-html:root[data-card-style="light-deep-ocean"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="light-deep-ocean"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background: linear-gradient(145deg, rgba(115, 191, 255, 0.42), rgba(55, 129, 252, 0.30), rgba(203, 233, 253, 0.32)) !important;
   backdrop-filter: blur(18px) saturate(160%) !important;
   -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
@@ -2120,7 +2221,7 @@ html:root[data-card-style="light-deep-ocean"] body #about-personal-info-card-rig
 }
 
 /* Neumorphism Soft UI (Light) */
-html:root[data-card-style="neumorphism-soft-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="neumorphism-soft-ui"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background: var(--neu-base, #e0e5ec) !important;
   border: none !important;
   backdrop-filter: none !important;
@@ -2129,10 +2230,10 @@ html:root[data-card-style="neumorphism-soft-ui"] body #about-personal-info-card-
 }
 
 /* Neumorphism Soft UI (Dark) */
-html:root[data-card-style="dark-neumorphism-soft-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html.dark:root[data-card-style="dark-neumorphism-soft-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html:root[data-card-style="neumorphism-soft-ui-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html.dark:root[data-card-style="neumorphism-soft-ui-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="dark-neumorphism-soft-ui"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="dark-neumorphism-soft-ui"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html:root[data-card-style="neumorphism-soft-ui-dark"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="neumorphism-soft-ui-dark"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background: #202633 !important;
   border: none !important;
   backdrop-filter: none !important;
@@ -2140,7 +2241,7 @@ html.dark:root[data-card-style="neumorphism-soft-ui-dark"] body #about-personal-
 }
 
 /* Flat Soft UI (Light) */
-html:root[data-card-style="flat-soft-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="flat-soft-ui"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background-color: #FDFCFA !important;
   background-image: radial-gradient(rgba(28, 25, 23, 0.015) 0.5px, transparent 0.5px) !important;
   background-size: 8px 8px !important;
@@ -2151,8 +2252,8 @@ html:root[data-card-style="flat-soft-ui"] body #about-personal-info-card-right .
 }
 
 /* Dark Flat Soft UI (matches parent bg-gradient-to-br from-slate-800 via-gray-800 to-slate-900) */
-html:root[data-card-style="dark-flat-soft-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html.dark:root[data-card-style="dark-flat-soft-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="dark-flat-soft-ui"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="dark-flat-soft-ui"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background: linear-gradient(135deg, #1e293b 0%, #1f2937 50%, #0f172a 100%) !important;
   border: 1px solid var(--surface-secondary-border, rgba(148, 163, 184, 0.18)) !important;
   backdrop-filter: none !important;
@@ -2161,8 +2262,8 @@ html.dark:root[data-card-style="dark-flat-soft-ui"] body #about-personal-info-ca
 }
 
 /* Color Flat Soft UI (inherits --flat-mod-accent from #about-personal-info-card-right) */
-html:root[data-card-style="color-flat-soft-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html.dark:root[data-card-style="color-flat-soft-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="color-flat-soft-ui"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="color-flat-soft-ui"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background: color-mix(in srgb, var(--flat-mod-accent, #5DC3C8) 13%, #111827) !important;
   border: 1px solid color-mix(in srgb, var(--flat-mod-accent, #5DC3C8) 44%, rgba(244, 247, 251, 0.14)) !important;
   backdrop-filter: none !important;
@@ -2170,7 +2271,7 @@ html.dark:root[data-card-style="color-flat-soft-ui"] body #about-personal-info-c
 }
 
 /* Soft Elevated UI (Light — parent is :nth-child(2) -> --se-glass-card-2) */
-html:root[data-card-style="soft-elevated-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="soft-elevated-ui"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background: var(--se-glass-card-2, var(--surface-secondary-bg)) !important;
   backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(160%) !important;
   -webkit-backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(160%) !important;
@@ -2179,8 +2280,8 @@ html:root[data-card-style="soft-elevated-ui"] body #about-personal-info-card-rig
 }
 
 /* Dark Soft Elevated UI */
-html:root[data-card-style="dark-soft-elevated-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html.dark:root[data-card-style="dark-soft-elevated-ui"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="dark-soft-elevated-ui"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="dark-soft-elevated-ui"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background: linear-gradient(145deg, rgba(26, 36, 56, 0.76) 0%, rgba(19, 27, 42, 0.68) 100%) !important;
   backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(160%) !important;
   -webkit-backdrop-filter: blur(var(--glass-card-blur, 16px)) saturate(160%) !important;
@@ -2189,43 +2290,51 @@ html.dark:root[data-card-style="dark-soft-elevated-ui"] body #about-personal-inf
 }
 
 /* Mica Fluent (Light & Dark) */
-html:root[data-card-style="mica-fluent"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
-  background: var(--surface-secondary-bg, rgba(255, 255, 255, 0.48)) !important;
-  backdrop-filter: blur(22px) saturate(155%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
-  border: 1px solid var(--surface-secondary-border, rgba(148, 163, 184, 0.28)) !important;
+html:root[data-card-style="mica-fluent"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
+  background: var(--surface-secondary-bg, rgba(255, 255, 255, 0.72)) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+  border: 1px solid var(--surface-secondary-border, rgba(255, 255, 255, 0.80)) !important;
 }
 
-html:root[data-card-style="dark-mica-fluent"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html.dark:root[data-card-style="dark-mica-fluent"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
-  background: var(--surface-secondary-bg, rgba(34, 42, 68, 0.72)) !important;
-  backdrop-filter: blur(22px) saturate(155%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
-  border: 1px solid var(--surface-secondary-border, rgba(148, 163, 184, 0.22)) !important;
+html:root[data-card-style="dark-mica-fluent"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="dark-mica-fluent"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
+  background: var(--surface-secondary-bg, rgba(24, 34, 58, 0.66)) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+  border: 1px solid var(--surface-secondary-border, rgba(255, 255, 255, 0.16)) !important;
 }
 
-/* Porcelain Ceramic (Light & Dark) */
-html:root[data-card-style="porcelain-ceramic-light"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
-  background: var(--surface-secondary-bg) !important;
-  border: 1.5px solid #BED2F3 !important;
-  outline: 1px solid rgba(29, 78, 216, 0.14) !important;
-  outline-offset: -4px !important;
+/* Porcelain Ceramic (Light & Dark) — Embossed Plain Glaze, Zero Inner Line Borders */
+html:root[data-card-style="porcelain-ceramic-light"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
+  background: var(--surface-tertiary-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.86) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow:
+    0 8px 18px -6px rgba(24, 54, 112, 0.14),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.96),
+    inset -3px -4px 8px rgba(142, 170, 214, 0.24) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-html:root[data-card-style="porcelain-ceramic-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html.dark:root[data-card-style="porcelain-ceramic-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
-  background: var(--surface-secondary-bg) !important;
-  border: 1.5px solid rgba(96, 165, 250, 0.30) !important;
-  outline: 1px solid rgba(226, 184, 107, 0.16) !important;
-  outline-offset: -4px !important;
+html:root[data-card-style="porcelain-ceramic-dark"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="porcelain-ceramic-dark"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
+  background: var(--surface-tertiary-bg) !important;
+  border: 1px solid rgba(147, 197, 253, 0.20) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow:
+    0 10px 22px -6px rgba(2, 6, 18, 0.66),
+    inset 2px 3px 6px rgba(191, 219, 254, 0.16),
+    inset -3px -4px 8px rgba(2, 6, 18, 0.60) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
 /* Brushed Metal (Light & Dark) */
-html:root[data-card-style="brushed-metal-light"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="brushed-metal-light"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background-color: #E7EBF1 !important;
   background-image: var(--metal-card-bg) !important;
   background-size: 100% 100%, 100% 100%, cover !important;
@@ -2237,8 +2346,8 @@ html:root[data-card-style="brushed-metal-light"] body #about-personal-info-card-
   color: #141920 !important;
 }
 
-html:root[data-card-style="brushed-metal-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html.dark:root[data-card-style="brushed-metal-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="brushed-metal-dark"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="brushed-metal-dark"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background-color: #191C22 !important;
   background-image: var(--metal-card-bg) !important;
   background-size: 100% 100%, 100% 100%, cover !important;
@@ -2251,7 +2360,7 @@ html.dark:root[data-card-style="brushed-metal-dark"] body #about-personal-info-c
 }
 
 /* Velvet Fabric (Light & Dark) */
-html:root[data-card-style="velvet-fabric-light"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="velvet-fabric-light"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background-color: #F3E4DC !important;
   background-image: var(--velvet-card-bg) !important;
   background-size: 100% 100%, 100% 100%, 100% 100%, cover !important;
@@ -2263,8 +2372,8 @@ html:root[data-card-style="velvet-fabric-light"] body #about-personal-info-card-
   color: #26141C !important;
 }
 
-html:root[data-card-style="velvet-fabric-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html.dark:root[data-card-style="velvet-fabric-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="velvet-fabric-dark"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="velvet-fabric-dark"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background-color: #301124 !important;
   background-image: var(--velvet-card-bg) !important;
   background-size: 100% 100%, 100% 100%, 100% 100%, cover !important;
@@ -2277,9 +2386,9 @@ html.dark:root[data-card-style="velvet-fabric-dark"] body #about-personal-info-c
 }
 
 /* Marble Stone (Light & Dark) */
-html:root[data-card-style="marble-stone-light"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html:root[data-card-style="marble-stone-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"],
-html.dark:root[data-card-style="marble-stone-dark"] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+html:root[data-card-style="marble-stone-light"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html:root[data-card-style="marble-stone-dark"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style="marble-stone-dark"] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background: var(--surface-secondary-bg) !important;
   border: 1.5px solid var(--surface-secondary-border) !important;
   backdrop-filter: none !important;
@@ -2287,47 +2396,45 @@ html.dark:root[data-card-style="marble-stone-dark"] body #about-personal-info-ca
 }
 
 /* Keep chip value text crisp and inherited from the mirrored parent surface */
-html:root[data-card-style] body #about-personal-info-card-right .about-info-chip[data-subcard="true"] .about-chip-value {
+html:root[data-card-style] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] .about-chip-value {
   color: inherit;
 }
 
 /* ------------------------------------------------------------------------- */
-/* 11. QINGHUA PORCELAIN CERAMIC — HEADER, FOOTER, CARDS, CAPSULE & BUTTONS  */
-/*     Beats late cascade button/card locks across Theme Mode & UMS Mode     */
+/* 11. PORCELAIN CERAMIC — 3D EMBOSSED GLAZED PORCELAIN (ZERO LINE BORDERS)  */
+/*     Plain unpatterned sculpted relief across Header, Footer, Main Cards,  */
+/*     Cards, Subcards, Menu Icons, Contact List, Popups, Pagination & Pin   */
 /* ------------------------------------------------------------------------- */
 
-/* A. Porcelain Ceramic SVG Pattern & Double-Rim Variables (UMS Safe Fallback) */
+/* A. Sculpted 3D Embossed Glazed Porcelain Relief Variables (Zero Line Borders) */
 html:root:is(
   [data-card-style="porcelain-ceramic-light"],
   [data-theme="porcelain-ceramic-light"],
   [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="light"]
 ) {
-  --qh-floral-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%231D4ED8' stroke-opacity='0.085' stroke-width='1.0'%3E%3Cellipse cx='80' cy='58' rx='6.8' ry='14.5'/%3E%3Cellipse cx='80' cy='102' rx='6.8' ry='14.5'/%3E%3Cellipse cx='58' cy='80' rx='14.5' ry='6.8'/%3E%3Cellipse cx='102' cy='80' rx='14.5' ry='6.8'/%3E%3Cellipse cx='64.5' cy='64.5' rx='6.2' ry='13.5' transform='rotate(-45 64.5 64.5)'/%3E%3Cellipse cx='95.5' cy='64.5' rx='6.2' ry='13.5' transform='rotate(45 95.5 64.5)'/%3E%3Cellipse cx='64.5' cy='95.5' rx='6.2' ry='13.5' transform='rotate(45 64.5 95.5)'/%3E%3Cellipse cx='95.5' cy='95.5' rx='6.2' ry='13.5' transform='rotate(-45 95.5 95.5)'/%3E%3Ccircle cx='80' cy='80' r='10.5' stroke-dasharray='2.2 2.2'/%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='160' cy='0' r='22'/%3E%3Ccircle cx='0' cy='160' r='22'/%3E%3Ccircle cx='160' cy='160' r='22'/%3E%3Cpath d='M62 62 C48 48 42 28 24 22 C36 34 38 48 22 46'/%3E%3Cpath d='M98 62 C112 48 118 28 136 22 C124 34 122 48 138 46'/%3E%3Cpath d='M62 98 C48 112 42 132 24 138 C36 126 38 112 22 114'/%3E%3Cpath d='M98 98 C112 112 118 132 136 138 C124 126 122 112 138 114'/%3E%3C/g%3E%3Ccircle cx='80' cy='80' r='2.8' fill='%23C59B4E' fill-opacity='0.22'/%3E%3C/svg%3E");
-  --qh-corner-lotus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%231D4ED8' stroke-opacity='0.16' stroke-width='1.05'%3E%3Ccircle cx='104' cy='36' r='28'/%3E%3Ccircle cx='104' cy='36' r='20' stroke-dasharray='2.5 2.5'/%3E%3Cellipse cx='104' cy='18' rx='5.2' ry='11'/%3E%3Cellipse cx='104' cy='54' rx='5.2' ry='11'/%3E%3Cellipse cx='86' cy='36' rx='11' ry='5.2'/%3E%3Cellipse cx='122' cy='36' rx='11' ry='5.2'/%3E%3Cpath d='M78 44 C56 48 44 64 36 88 C30 104 20 112 10 116'/%3E%3C/g%3E%3Ccircle cx='104' cy='36' r='4.2' fill='%23C59B4E' fill-opacity='0.28'/%3E%3C/svg%3E");
-  --qh-keyfret-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='8' viewBox='0 0 64 8'%3E%3Cpath d='M0 7.2 H64 M0 0.8 H64' fill='none' stroke='%231D4ED8' stroke-opacity='0.24' stroke-width='0.7'/%3E%3Cpath d='M2 6.2 H8 V1.8 H18 V5.0 H12 V3.4 H15 M22 6.2 H28 V1.8 H38 V5.0 H32 V3.4 H35 M42 6.2 H48 V1.8 H58 V5.0 H52 V3.4 H55' fill='none' stroke='%231D4ED8' stroke-opacity='0.34' stroke-width='0.95'/%3E%3Ccircle cx='20' cy='4' r='1.05' fill='%23C59B4E' fill-opacity='0.52'/%3E%3Ccircle cx='40' cy='4' r='1.05' fill='%23C59B4E' fill-opacity='0.52'/%3E%3Ccircle cx='61' cy='4' r='1.05' fill='%23C59B4E' fill-opacity='0.52'/%3E%3C/svg%3E");
-  --qh-scroll-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='9' viewBox='0 0 96 9'%3E%3Cpath d='M0 8.1 H96 M0 0.9 H96' fill='none' stroke='%231D4ED8' stroke-opacity='0.20' stroke-width='0.65'/%3E%3Cpath d='M0 4.8 C8 1.4 16 1.4 24 4.8 C32 8.0 40 8.0 48 4.8 C56 1.4 64 1.4 72 4.8 C80 8.0 88 8.0 96 4.8' fill='none' stroke='%231D4ED8' stroke-opacity='0.30' stroke-width='1.0'/%3E%3Ccircle cx='24' cy='4.5' r='1.2' fill='%23C59B4E' fill-opacity='0.48'/%3E%3Ccircle cx='72' cy='4.5' r='1.2' fill='%23C59B4E' fill-opacity='0.48'/%3E%3C/svg%3E");
-  --qh-side-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='64' viewBox='0 0 8 64'%3E%3Cpath d='M0.8 0 V64 M7.2 0 V64' fill='none' stroke='%231D4ED8' stroke-opacity='0.22' stroke-width='0.65'/%3E%3Cpath d='M1.8 2 V8 H6.2 V18 H3.0 V12 H4.6 V15 M1.8 22 V28 H6.2 V38 H3.0 V32 H4.6 V35 M1.8 42 V48 H6.2 V58 H3.0 V52 H4.6 V55' fill='none' stroke='%231D4ED8' stroke-opacity='0.32' stroke-width='0.9'/%3E%3Ccircle cx='4' cy='20' r='1.0' fill='%23C59B4E' fill-opacity='0.48'/%3E%3Ccircle cx='4' cy='40' r='1.0' fill='%23C59B4E' fill-opacity='0.48'/%3E%3Ccircle cx='4' cy='61' r='1.0' fill='%23C59B4E' fill-opacity='0.48'/%3E%3C/svg%3E");
   --qh-rim-shell:
-    0 0 26px -4px rgba(15, 38, 92, 0.14),
-    0 8px 18px -6px rgba(29, 78, 216, 0.12),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.92),
-    inset 0 0 0 2.5px rgba(29, 78, 216, 0.14),
-    inset 0 0 0 4px rgba(197, 155, 78, 0.24),
-    inset 0 2px 3px rgba(255, 255, 255, 0.98);
+    0 22px 46px -12px rgba(24, 54, 112, 0.19),
+    0 10px 22px -6px rgba(37, 99, 235, 0.10),
+    -6px -6px 16px rgba(255, 255, 255, 0.85),
+    inset 4px 5px 12px rgba(255, 255, 255, 0.98),
+    inset -5px -7px 16px rgba(142, 170, 214, 0.30);
   --qh-rim-card:
-    0 12px 26px -8px rgba(15, 38, 92, 0.13),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.92),
-    inset 0 0 0 2.5px rgba(29, 78, 216, 0.12),
-    inset 0 0 0 3.6px rgba(197, 155, 78, 0.20);
+    0 16px 34px -10px rgba(24, 54, 112, 0.17),
+    -4px -4px 12px rgba(255, 255, 255, 0.82),
+    inset 3px 4px 10px rgba(255, 255, 255, 0.96),
+    inset -4px -5px 13px rgba(142, 170, 214, 0.28);
+  --qh-rim-subcard:
+    0 8px 20px -6px rgba(24, 54, 112, 0.13),
+    inset 2px 3px 7px rgba(255, 255, 255, 0.94),
+    inset -3px -4px 9px rgba(146, 173, 215, 0.24);
   --qh-rim-btn:
-    0 4px 12px -4px rgba(15, 38, 92, 0.14),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.95),
-    inset 0 0 0 2.2px rgba(29, 78, 216, 0.16),
-    inset 0 -1px 0 rgba(197, 155, 78, 0.34);
+    0 8px 18px -5px rgba(24, 54, 112, 0.18),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.96),
+    inset -3px -4px 8px rgba(140, 168, 212, 0.30);
   --qh-rim-btn-active:
-    0 8px 20px -4px rgba(29, 78, 216, 0.36),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.42),
-    inset 0 0 0 2.4px rgba(197, 155, 78, 0.44);
+    0 12px 26px -5px rgba(29, 78, 216, 0.42),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.40),
+    inset -3px -4px 8px rgba(15, 36, 98, 0.42);
 }
 
 html:root:is(
@@ -2335,32 +2442,29 @@ html:root:is(
   [data-theme="porcelain-ceramic-dark"],
   [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
 ) {
-  --qh-floral-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%2360A5FA' stroke-opacity='0.11' stroke-width='1.0'%3E%3Cellipse cx='80' cy='58' rx='6.8' ry='14.5'/%3E%3Cellipse cx='80' cy='102' rx='6.8' ry='14.5'/%3E%3Cellipse cx='58' cy='80' rx='14.5' ry='6.8'/%3E%3Cellipse cx='102' cy='80' rx='14.5' ry='6.8'/%3E%3Cellipse cx='64.5' cy='64.5' rx='6.2' ry='13.5' transform='rotate(-45 64.5 64.5)'/%3E%3Cellipse cx='95.5' cy='64.5' rx='6.2' ry='13.5' transform='rotate(45 95.5 64.5)'/%3E%3Cellipse cx='64.5' cy='95.5' rx='6.2' ry='13.5' transform='rotate(45 64.5 95.5)'/%3E%3Cellipse cx='95.5' cy='95.5' rx='6.2' ry='13.5' transform='rotate(-45 95.5 95.5)'/%3E%3Ccircle cx='80' cy='80' r='10.5' stroke-dasharray='2.2 2.2'/%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='160' cy='0' r='22'/%3E%3Ccircle cx='0' cy='160' r='22'/%3E%3Ccircle cx='160' cy='160' r='22'/%3E%3Cpath d='M62 62 C48 48 42 28 24 22 C36 34 38 48 22 46'/%3E%3Cpath d='M98 62 C112 48 118 28 136 22 C124 34 122 48 138 46'/%3E%3Cpath d='M62 98 C48 112 42 132 24 138 C36 126 38 112 22 114'/%3E%3Cpath d='M98 98 C112 112 118 132 136 138 C124 126 122 112 138 114'/%3E%3C/g%3E%3Ccircle cx='80' cy='80' r='2.8' fill='%23E2B86B' fill-opacity='0.26'/%3E%3C/svg%3E");
-  --qh-corner-lotus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%2360A5FA' stroke-opacity='0.19' stroke-width='1.05'%3E%3Ccircle cx='104' cy='36' r='28'/%3E%3Ccircle cx='104' cy='36' r='20' stroke-dasharray='2.5 2.5'/%3E%3Cellipse cx='104' cy='18' rx='5.2' ry='11'/%3E%3Cellipse cx='104' cy='54' rx='5.2' ry='11'/%3E%3Cellipse cx='86' cy='36' rx='11' ry='5.2'/%3E%3Cellipse cx='122' cy='36' rx='11' ry='5.2'/%3E%3Cpath d='M78 44 C56 48 44 64 36 88 C30 104 20 112 10 116'/%3E%3C/g%3E%3Ccircle cx='104' cy='36' r='4.2' fill='%23E2B86B' fill-opacity='0.34'/%3E%3C/svg%3E");
-  --qh-keyfret-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='8' viewBox='0 0 64 8'%3E%3Cpath d='M0 7.2 H64 M0 0.8 H64' fill='none' stroke='%2393C5FD' stroke-opacity='0.26' stroke-width='0.7'/%3E%3Cpath d='M2 6.2 H8 V1.8 H18 V5.0 H12 V3.4 H15 M22 6.2 H28 V1.8 H38 V5.0 H32 V3.4 H35 M42 6.2 H48 V1.8 H58 V5.0 H52 V3.4 H55' fill='none' stroke='%2393C5FD' stroke-opacity='0.38' stroke-width='0.95'/%3E%3Ccircle cx='20' cy='4' r='1.05' fill='%23E2B86B' fill-opacity='0.58'/%3E%3Ccircle cx='40' cy='4' r='1.05' fill='%23E2B86B' fill-opacity='0.58'/%3E%3Ccircle cx='61' cy='4' r='1.05' fill='%23E2B86B' fill-opacity='0.58'/%3E%3C/svg%3E");
-  --qh-scroll-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='9' viewBox='0 0 96 9'%3E%3Cpath d='M0 8.1 H96 M0 0.9 H96' fill='none' stroke='%2393C5FD' stroke-opacity='0.22' stroke-width='0.65'/%3E%3Cpath d='M0 4.8 C8 1.4 16 1.4 24 4.8 C32 8.0 40 8.0 48 4.8 C56 1.4 64 1.4 72 4.8 C80 8.0 88 8.0 96 4.8' fill='none' stroke='%2393C5FD' stroke-opacity='0.34' stroke-width='1.0'/%3E%3Ccircle cx='24' cy='4.5' r='1.2' fill='%23E2B86B' fill-opacity='0.55'/%3E%3Ccircle cx='72' cy='4.5' r='1.2' fill='%23E2B86B' fill-opacity='0.55'/%3E%3C/svg%3E");
-  --qh-side-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='64' viewBox='0 0 8 64'%3E%3Cpath d='M0.8 0 V64 M7.2 0 V64' fill='none' stroke='%2393C5FD' stroke-opacity='0.24' stroke-width='0.65'/%3E%3Cpath d='M1.8 2 V8 H6.2 V18 H3.0 V12 H4.6 V15 M1.8 22 V28 H6.2 V38 H3.0 V32 H4.6 V35 M1.8 42 V48 H6.2 V58 H3.0 V52 H4.6 V55' fill='none' stroke='%2393C5FD' stroke-opacity='0.36' stroke-width='0.9'/%3E%3Ccircle cx='4' cy='20' r='1.0' fill='%23E2B86B' fill-opacity='0.56'/%3E%3Ccircle cx='4' cy='40' r='1.0' fill='%23E2B86B' fill-opacity='0.56'/%3E%3Ccircle cx='4' cy='61' r='1.0' fill='%23E2B86B' fill-opacity='0.56'/%3E%3C/svg%3E");
   --qh-rim-shell:
-    0 0 30px -4px rgba(2, 7, 18, 0.78),
-    0 10px 22px -6px rgba(59, 130, 246, 0.18),
-    inset 0 0 0 1px rgba(191, 219, 254, 0.22),
-    inset 0 0 0 2.5px rgba(96, 165, 250, 0.16),
-    inset 0 0 0 4px rgba(226, 184, 107, 0.24),
-    inset 0 1.5px 2px rgba(191, 219, 254, 0.20);
+    0 24px 52px -12px rgba(2, 6, 18, 0.86),
+    0 10px 24px -6px rgba(37, 99, 235, 0.22),
+    -4px -4px 14px rgba(96, 165, 250, 0.09),
+    inset 4px 5px 12px rgba(191, 219, 254, 0.18),
+    inset -6px -8px 18px rgba(2, 6, 18, 0.72);
   --qh-rim-card:
-    0 14px 30px -8px rgba(2, 7, 18, 0.68),
-    inset 0 0 0 1px rgba(191, 219, 254, 0.20),
-    inset 0 0 0 2.5px rgba(96, 165, 250, 0.14),
-    inset 0 0 0 3.6px rgba(226, 184, 107, 0.20);
+    0 18px 38px -10px rgba(2, 6, 18, 0.80),
+    -3px -3px 10px rgba(96, 165, 250, 0.08),
+    inset 3px 4px 10px rgba(191, 219, 254, 0.16),
+    inset -5px -6px 14px rgba(2, 6, 18, 0.68);
+  --qh-rim-subcard:
+    0 10px 22px -6px rgba(2, 6, 18, 0.65),
+    inset 2px 3px 7px rgba(191, 219, 254, 0.14),
+    inset -3px -5px 10px rgba(2, 6, 18, 0.62);
   --qh-rim-btn:
-    0 6px 16px -4px rgba(2, 7, 18, 0.64),
-    inset 0 0 0 1px rgba(191, 219, 254, 0.26),
-    inset 0 0 0 2.2px rgba(96, 165, 250, 0.18),
-    inset 0 -1px 0 rgba(226, 184, 107, 0.32);
+    0 8px 18px -4px rgba(2, 6, 18, 0.70),
+    inset 2px 3px 6px rgba(191, 219, 254, 0.18),
+    inset -3px -4px 8px rgba(2, 6, 18, 0.62);
   --qh-rim-btn-active:
-    0 8px 22px -4px rgba(37, 99, 235, 0.48),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.34),
-    inset 0 0 0 2.4px rgba(226, 184, 107, 0.46);
+    0 12px 28px -5px rgba(37, 99, 235, 0.52),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.36),
+    inset -3px -4px 8px rgba(10, 24, 68, 0.54);
 }
 
 /* B. Primary Shells: Header, Footer, Page Main Cards & Bento Detail Shells */
@@ -2381,26 +2485,21 @@ html:root:is(
   [id^="home-main-card-"],
   #about-intro-card-1,
   #about-intro-card-2,
+  #about-intro-grid-2,
   #experience-main-card #experience-bento-grid.exp-bento-detail-shell,
   #services-expanded-card.service-expanded-theme-sync,
   #horoscope-page-shell .horoscope-bento-main-card
 ):not(#pdf-page-container):not(#card-main-letter-content) {
   background-color: #FFFFFF !important;
   background-image:
-    radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.30) 36%, transparent 64%),
-    var(--qh-keyfret-band),
-    var(--qh-scroll-band),
-    var(--qh-side-band),
-    var(--qh-side-band),
-    var(--qh-corner-lotus),
-    var(--qh-floral-tile),
-    linear-gradient(145deg, #FFFFFF 0%, #F7FAFF 56%, #ECF3FE 100%) !important;
-  background-size: 100% 100%, 64px 8px, 96px 8px, 8px 64px, 8px 64px, 136px 136px, 160px 160px, 100% 100% !important;
-  background-position: center, top 2px left 0, bottom 2px left 0, left 2px top 0, right 2px top 0, top 8px right 10px, center, center !important;
-  background-repeat: no-repeat, repeat-x, repeat-x, repeat-y, repeat-y, no-repeat, repeat, no-repeat !important;
-  border: 1.5px solid #8FB2E8 !important;
-  outline: 1.5px solid rgba(29, 78, 216, 0.22) !important;
-  outline-offset: -6px !important;
+    radial-gradient(125% 95% at 18% 12%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.56) 38%, transparent 72%),
+    linear-gradient(148deg, #FFFFFF 0%, #F5F9FF 52%, #E4EEFC 100%) !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
   box-shadow: var(--qh-rim-shell) !important;
   color: #102143 !important;
   backdrop-filter: none !important;
@@ -2424,33 +2523,28 @@ html:root:is(
   [id^="home-main-card-"],
   #about-intro-card-1,
   #about-intro-card-2,
+  #about-intro-grid-2,
   #experience-main-card #experience-bento-grid.exp-bento-detail-shell,
   #services-expanded-card.service-expanded-theme-sync,
   #horoscope-page-shell .horoscope-bento-main-card
 ):not(#pdf-page-container):not(#card-main-letter-content) {
   background-color: #0F1D38 !important;
   background-image:
-    radial-gradient(circle at 16% 12%, rgba(96, 165, 250, 0.16) 0%, transparent 50%),
-    var(--qh-keyfret-band),
-    var(--qh-scroll-band),
-    var(--qh-side-band),
-    var(--qh-side-band),
-    var(--qh-corner-lotus),
-    var(--qh-floral-tile),
-    linear-gradient(145deg, #16294C 0%, #0F1D38 54%, #091326 100%) !important;
-  background-size: 100% 100%, 64px 8px, 96px 8px, 8px 64px, 8px 64px, 136px 136px, 160px 160px, 100% 100% !important;
-  background-position: center, top 2px left 0, bottom 2px left 0, left 2px top 0, right 2px top 0, top 8px right 10px, center, center !important;
-  background-repeat: no-repeat, repeat-x, repeat-x, repeat-y, repeat-y, no-repeat, repeat, no-repeat !important;
-  border: 1.5px solid rgba(96, 165, 250, 0.42) !important;
-  outline: 1.5px solid rgba(226, 184, 107, 0.24) !important;
-  outline-offset: -6px !important;
+    radial-gradient(125% 95% at 18% 12%, rgba(147, 197, 253, 0.22) 0%, rgba(59, 130, 246, 0.08) 42%, transparent 74%),
+    linear-gradient(148deg, #1A315A 0%, #102140 52%, #081226 100%) !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  border: 1px solid rgba(147, 197, 253, 0.24) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
   box-shadow: var(--qh-rim-shell) !important;
   color: #EFF5FF !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-/* C. Level-2 Cards, Bento Items, Pill v2 Cards & Detail Cards (Beats cards.css/index.css) */
+/* C. Level-2 Cards, Bento Items, Pill v2 Cards, Detail Cards & Circular Home Video Bezel */
 html:root:is(
   [data-card-style="porcelain-ceramic-light"],
   [data-theme="porcelain-ceramic-light"],
@@ -2482,22 +2576,19 @@ html:root:is(
   .memory-flip-card-back,
   .banner-card,
   .hero-banner,
+  #home-video-card,
   #horoscope-page-shell .horoscope-bento-studio-card
-):not(.page-main-card):not([data-main-card="true"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(#pdf-page-container):not(#pdf-page-container *):not([data-multicolor-bento="true"]):not(#card-main-letter-content):not([data-media-card="video"]):not(#home-video-card):not(#intro-video-card):not(#bento-letter-video) {
+):not(.page-main-card):not([data-main-card="true"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(#pdf-page-container):not(#pdf-page-container *):not([data-multicolor-bento="true"]):not(#card-main-letter-content):not(#intro-video-card):not(#bento-letter-video) {
   background-color: #FFFFFF !important;
   background-image:
-    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 52%),
-    var(--qh-scroll-band),
-    var(--qh-keyfret-band),
-    var(--qh-corner-lotus),
-    var(--qh-floral-tile),
-    linear-gradient(145deg, #FFFFFF 0%, #F6FAFF 58%, #EBF2FE 100%) !important;
-  background-size: 100% 100%, 96px 7px, 64px 6px, 116px 116px, 160px 160px, 100% 100% !important;
-  background-position: center, top 2px left 0, bottom 2px left 0, top 6px right 8px, center, center !important;
-  background-repeat: no-repeat, repeat-x, repeat-x, no-repeat, repeat, no-repeat !important;
-  border: 1.5px solid #9EBCEB !important;
-  outline: 1px solid rgba(29, 78, 216, 0.18) !important;
-  outline-offset: -5px !important;
+    radial-gradient(120% 90% at 18% 12%, rgba(255, 255, 255, 0.98) 0%, transparent 62%),
+    linear-gradient(148deg, #FFFFFF 0%, #F5F9FF 54%, #E6EFFC 100%) !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
   box-shadow: var(--qh-rim-card) !important;
   color: #102143 !important;
   backdrop-filter: none !important;
@@ -2535,22 +2626,19 @@ html:root:is(
   .memory-flip-card-back,
   .banner-card,
   .hero-banner,
+  #home-video-card,
   #horoscope-page-shell .horoscope-bento-studio-card
-):not(.page-main-card):not([data-main-card="true"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(#pdf-page-container):not(#pdf-page-container *):not([data-multicolor-bento="true"]):not(#card-main-letter-content):not([data-media-card="video"]):not(#home-video-card):not(#intro-video-card):not(#bento-letter-video) {
+):not(.page-main-card):not([data-main-card="true"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(#pdf-page-container):not(#pdf-page-container *):not([data-multicolor-bento="true"]):not(#card-main-letter-content):not(#intro-video-card):not(#bento-letter-video) {
   background-color: #112140 !important;
   background-image:
-    radial-gradient(circle at 18% 12%, rgba(96, 165, 250, 0.12) 0%, transparent 50%),
-    var(--qh-scroll-band),
-    var(--qh-keyfret-band),
-    var(--qh-corner-lotus),
-    var(--qh-floral-tile),
-    linear-gradient(145deg, #192F56 0%, #112140 58%, #0B162C 100%) !important;
-  background-size: 100% 100%, 96px 7px, 64px 6px, 116px 116px, 160px 160px, 100% 100% !important;
-  background-position: center, top 2px left 0, bottom 2px left 0, top 6px right 8px, center, center !important;
-  background-repeat: no-repeat, repeat-x, repeat-x, no-repeat, repeat, no-repeat !important;
-  border: 1.5px solid rgba(96, 165, 250, 0.36) !important;
-  outline: 1px solid rgba(226, 184, 107, 0.22) !important;
-  outline-offset: -5px !important;
+    radial-gradient(120% 90% at 18% 12%, rgba(147, 197, 253, 0.20) 0%, transparent 62%),
+    linear-gradient(148deg, #1B335E 0%, #112242 54%, #09142B 100%) !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  border: 1px solid rgba(147, 197, 253, 0.22) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
   box-shadow: var(--qh-rim-card) !important;
   color: #EFF5FF !important;
   backdrop-filter: none !important;
@@ -2577,19 +2665,15 @@ html:root:is(
 ):not(#pdf-page-container):not(#pdf-page-container *):not([data-multicolor-bento="true"]):not(#card-main-letter-content) {
   background-color: #F4F8FF !important;
   background-image:
-    var(--qh-scroll-band),
-    var(--qh-floral-tile),
-    linear-gradient(145deg, #F7FAFF 0%, #EBF2FE 100%) !important;
-  background-size: 96px 6px, 160px 160px, 100% 100% !important;
-  background-position: top 1px left 0, center, center !important;
-  background-repeat: repeat-x, repeat, no-repeat !important;
-  border: 1px solid #AEC8F0 !important;
-  outline: 1px solid rgba(29, 78, 216, 0.10) !important;
-  outline-offset: -3.5px !important;
-  box-shadow:
-    0 6px 14px -4px rgba(15, 38, 92, 0.09),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.88),
-    inset 0 0 0 2.2px rgba(29, 78, 216, 0.10) !important;
+    radial-gradient(120% 90% at 20% 14%, rgba(255, 255, 255, 0.94) 0%, transparent 64%),
+    linear-gradient(148deg, #FAFBFD 0%, #EDF3FC 56%, #E2ECFA 100%) !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  border: 1px solid rgba(255, 255, 255, 0.84) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: var(--qh-rim-subcard) !important;
   color: #102143 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -2614,26 +2698,21 @@ html:root:is(
 ):not(#pdf-page-container):not(#pdf-page-container *):not([data-multicolor-bento="true"]):not(#card-main-letter-content) {
   background-color: #0E1B33 !important;
   background-image:
-    var(--qh-scroll-band),
-    var(--qh-floral-tile),
-    linear-gradient(145deg, #15284A 0%, #0E1B33 100%) !important;
-  background-size: 96px 6px, 160px 160px, 100% 100% !important;
-  background-position: top 1px left 0, center, center !important;
-  background-repeat: repeat-x, repeat, no-repeat !important;
-  border: 1px solid rgba(96, 165, 250, 0.30) !important;
-  outline: 1px solid rgba(226, 184, 107, 0.14) !important;
-  outline-offset: -3.5px !important;
-  box-shadow:
-    0 8px 18px -6px rgba(2, 7, 18, 0.56),
-    inset 0 0 0 1px rgba(191, 219, 254, 0.16),
-    inset 0 0 0 2.2px rgba(96, 165, 250, 0.12) !important;
+    radial-gradient(120% 90% at 20% 14%, rgba(147, 197, 253, 0.15) 0%, transparent 62%),
+    linear-gradient(148deg, #162B50 0%, #0E1D39 100%) !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  border: 1px solid rgba(147, 197, 253, 0.18) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: var(--qh-rim-subcard) !important;
   color: #EFF5FF !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-/* E. Header Nav Buttons, Footer Pagination Capsule, Footer Utility Buttons & Page Controls */
-/*    High double-ID specificity beats index.css:14721 so buttons showcase Porcelain Glaze  */
+/* E. Header Nav Buttons, Footer Pagination Capsule, Footer Utility Buttons, Contact List & Pin */
 html:root:is(
   [data-card-style="porcelain-ceramic-light"],
   [data-theme="porcelain-ceramic-light"],
@@ -2642,6 +2721,7 @@ html:root:is(
   #app-header #header-center .nav-item-btn,
   #app-header #header-pin-bars-btn,
   #app-header #mobile-menu-trigger-btn,
+  #header-pin-bars-btn,
   #mobile-nav-menu-popup button.nav-pill,
   #mobile-menu-drawer-panel button:not([aria-current="page"]),
   #app-footer #footer-nav-capsule,
@@ -2679,16 +2759,18 @@ html:root:is(
   #interface-main-card button.cursor-pointer:not([aria-pressed="true"]):not([aria-selected="true"]):not([type="submit"]),
   #wallpaper-main-card button.cursor-pointer:not([aria-pressed="true"]):not([aria-selected="true"]):not([type="submit"]),
   #contact-main-card button.cursor-pointer:not([type="submit"])
-):not([disabled]):not(.no-theme-btn):not(.intro-pill-btn):not(.theme-swatch-btn):not([data-swatch="true"]):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]) {
+):not([disabled]):not(.no-theme-btn):not(.intro-pill-btn):not(.theme-swatch-btn):not([data-swatch="true"]):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"]) {
   opacity: 1 !important;
   background-color: #FFFFFF !important;
   background-image:
-    var(--qh-scroll-band),
-    linear-gradient(145deg, #FFFFFF 0%, #EDF4FF 58%, #E1ECFE 100%) !important;
-  background-size: 96px 5px, 100% 100% !important;
-  background-position: top 1px left 0, center !important;
-  background-repeat: repeat-x, no-repeat !important;
-  border: 1.5px solid #8FB2E8 !important;
+    radial-gradient(120% 90% at 20% 15%, rgba(255, 255, 255, 0.98) 0%, transparent 64%),
+    linear-gradient(148deg, #FFFFFF 0%, #EDF3FD 56%, #E1EBFA 100%) !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  border: 1px solid rgba(255, 255, 255, 0.90) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
   box-shadow: var(--qh-rim-btn) !important;
   color: #102143 !important;
   backdrop-filter: none !important;
@@ -2703,6 +2785,7 @@ html:root:is(
   #app-header #header-center .nav-item-btn,
   #app-header #header-pin-bars-btn,
   #app-header #mobile-menu-trigger-btn,
+  #header-pin-bars-btn,
   #mobile-nav-menu-popup button.nav-pill,
   #mobile-menu-drawer-panel button:not([aria-current="page"]),
   #app-footer #footer-nav-capsule,
@@ -2740,37 +2823,56 @@ html:root:is(
   #interface-main-card button.cursor-pointer:not([aria-pressed="true"]):not([aria-selected="true"]):not([type="submit"]),
   #wallpaper-main-card button.cursor-pointer:not([aria-pressed="true"]):not([aria-selected="true"]):not([type="submit"]),
   #contact-main-card button.cursor-pointer:not([type="submit"])
-):not([disabled]):not(.no-theme-btn):not(.intro-pill-btn):not(.theme-swatch-btn):not([data-swatch="true"]):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]) {
+):not([disabled]):not(.no-theme-btn):not(.intro-pill-btn):not(.theme-swatch-btn):not([data-swatch="true"]):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"]) {
   opacity: 1 !important;
   background-color: #122343 !important;
   background-image:
-    var(--qh-scroll-band),
-    linear-gradient(145deg, #1A315B 0%, #10203E 60%, #0B162C 100%) !important;
-  background-size: 96px 5px, 100% 100% !important;
-  background-position: top 1px left 0, center !important;
-  background-repeat: repeat-x, no-repeat !important;
-  border: 1.5px solid rgba(96, 165, 250, 0.40) !important;
+    radial-gradient(120% 90% at 20% 15%, rgba(147, 197, 253, 0.18) 0%, transparent 64%),
+    linear-gradient(148deg, #1C3561 0%, #102140 58%, #09142B 100%) !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  border: 1px solid rgba(147, 197, 253, 0.24) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
   box-shadow: var(--qh-rim-btn) !important;
   color: #EFF5FF !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-/* Footer Pagination Capsule keyfret + scroll border lines & high-contrast counter */
+/* Ensure Contact List rest labels stay crisp dark/light porcelain ink */
+html:root:is(
+  [data-card-style="porcelain-ceramic-light"],
+  [data-theme="porcelain-ceramic-light"],
+  [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="light"]
+) body .radial-contact-pill:not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-title {
+  color: #102143 !important;
+  -webkit-text-fill-color: #102143 !important;
+}
+
+html:root:is(
+  [data-card-style="porcelain-ceramic-dark"],
+  [data-theme="porcelain-ceramic-dark"],
+  [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
+) body .radial-contact-pill:not(:hover):not([aria-current="page"]):not([data-active="true"]) .nav-pill-title {
+  color: #EFF5FF !important;
+  -webkit-text-fill-color: #EFF5FF !important;
+}
+
+/* Footer Pagination Capsule embossed relief without outline lines */
 html:root:is(
   [data-card-style="porcelain-ceramic-light"],
   [data-theme="porcelain-ceramic-light"],
   [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="light"]
 ) body :is(#app-footer #footer-nav-capsule, #mobile-floating-page-nav > div) {
   background-image:
-    var(--qh-keyfret-band),
-    var(--qh-scroll-band),
-    linear-gradient(145deg, #FFFFFF 0%, #EDF4FF 100%) !important;
-  background-size: 64px 5px, 96px 5px, 100% 100% !important;
-  background-position: top 1px left 0, bottom 1px left 0, center !important;
-  background-repeat: repeat-x, repeat-x, no-repeat !important;
-  outline: 1px solid rgba(197, 155, 78, 0.36) !important;
-  outline-offset: -3.5px !important;
+    radial-gradient(120% 90% at 20% 15%, rgba(255, 255, 255, 0.98) 0%, transparent 64%),
+    linear-gradient(148deg, #FFFFFF 0%, #EBF2FE 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.90) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: var(--qh-rim-btn) !important;
 }
 
 html:root:is(
@@ -2779,14 +2881,12 @@ html:root:is(
   [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
 ) body :is(#app-footer #footer-nav-capsule, #mobile-floating-page-nav > div) {
   background-image:
-    var(--qh-keyfret-band),
-    var(--qh-scroll-band),
-    linear-gradient(145deg, #192F56 0%, #0F1D38 100%) !important;
-  background-size: 64px 5px, 96px 5px, 100% 100% !important;
-  background-position: top 1px left 0, bottom 1px left 0, center !important;
-  background-repeat: repeat-x, repeat-x, no-repeat !important;
-  outline: 1px solid rgba(226, 184, 107, 0.36) !important;
-  outline-offset: -3.5px !important;
+    radial-gradient(120% 90% at 20% 15%, rgba(147, 197, 253, 0.18) 0%, transparent 64%),
+    linear-gradient(148deg, #1A315A 0%, #0E1D39 100%) !important;
+  border: 1px solid rgba(147, 197, 253, 0.24) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: var(--qh-rim-btn) !important;
 }
 
 html:root:is(
@@ -2813,104 +2913,7 @@ html:root:is(
   color: #EFF5FF !important;
 }
 
-/* Hover state for Header, Footer, Pagination & Interactive Porcelain Buttons */
-@media (hover: hover) and (pointer: fine) {
-  html:root:is(
-    [data-card-style="porcelain-ceramic-light"],
-    [data-theme="porcelain-ceramic-light"],
-    [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="light"]
-  ) body :is(
-    #app-header #header-center .nav-item-btn,
-    #app-header #header-pin-bars-btn,
-    #app-header #mobile-menu-trigger-btn,
-    #mobile-nav-menu-popup button.nav-pill,
-    #app-footer #footer-nav-capsule #footer-prev-btn,
-    #app-footer #footer-nav-capsule #footer-next-btn,
-    #app-footer #el-p0-div-112 .nav-item-btn,
-    #app-footer #footer-lang-btn,
-    #app-footer #footer-appearance-btn,
-    #app-footer #footer-wallpaper-btn,
-    #app-footer #footer-pdf-btn,
-    #app-footer #footer-ai-btn,
-    #app-footer #footer-theme-mode-btn,
-    #el-p0-div-109 #weather-widget-card,
-    .radial-contact-pill,
-    .banner-control-pill,
-    .theme-prev-next-btn,
-    .theme-back-to-top-btn,
-    .nav-arrow-btn,
-    .project-card-btn-secondary,
-    .memories-flip-action-btn,
-    .u050-btn,
-    .edu-wood-nav-btn,
-    .exp-btn-cyan,
-    #home-hero-cta-secondary,
-    #app-content-wrapper button:is([role="tab"], [aria-pressed="false"], .filter-pill-btn, .view-toggle-btn),
-    #interface-main-card button.cursor-pointer,
-    #wallpaper-main-card button.cursor-pointer,
-    #contact-main-card button.cursor-pointer
-  ):hover:not([disabled]):not(.no-theme-btn):not(.intro-pill-btn):not(.theme-swatch-btn):not([data-swatch="true"]):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]) {
-    background-image:
-      var(--qh-scroll-band),
-      linear-gradient(145deg, #FFFFFF 0%, #DFEBFE 100%) !important;
-    border-color: #1D4ED8 !important;
-    color: #0A1633 !important;
-    box-shadow:
-      0 8px 18px -4px rgba(29, 78, 216, 0.22),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.96),
-      inset 0 0 0 2.4px rgba(29, 78, 216, 0.22),
-      inset 0 -1px 0 rgba(197, 155, 78, 0.44) !important;
-  }
-
-  html:root:is(
-    [data-card-style="porcelain-ceramic-dark"],
-    [data-theme="porcelain-ceramic-dark"],
-    [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
-  ) body :is(
-    #app-header #header-center .nav-item-btn,
-    #app-header #header-pin-bars-btn,
-    #app-header #mobile-menu-trigger-btn,
-    #mobile-nav-menu-popup button.nav-pill,
-    #app-footer #footer-nav-capsule #footer-prev-btn,
-    #app-footer #footer-nav-capsule #footer-next-btn,
-    #app-footer #el-p0-div-112 .nav-item-btn,
-    #app-footer #footer-lang-btn,
-    #app-footer #footer-appearance-btn,
-    #app-footer #footer-wallpaper-btn,
-    #app-footer #footer-pdf-btn,
-    #app-footer #footer-ai-btn,
-    #app-footer #footer-theme-mode-btn,
-    #el-p0-div-109 #weather-widget-card,
-    .radial-contact-pill,
-    .banner-control-pill,
-    .theme-prev-next-btn,
-    .theme-back-to-top-btn,
-    .nav-arrow-btn,
-    .project-card-btn-secondary,
-    .memories-flip-action-btn,
-    .u050-btn,
-    .edu-wood-nav-btn,
-    .exp-btn-cyan,
-    #home-hero-cta-secondary,
-    #app-content-wrapper button:is([role="tab"], [aria-pressed="false"], .filter-pill-btn, .view-toggle-btn),
-    #interface-main-card button.cursor-pointer,
-    #wallpaper-main-card button.cursor-pointer,
-    #contact-main-card button.cursor-pointer
-  ):hover:not([disabled]):not(.no-theme-btn):not(.intro-pill-btn):not(.theme-swatch-btn):not([data-swatch="true"]):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]) {
-    background-image:
-      var(--qh-scroll-band),
-      linear-gradient(145deg, #213D70 0%, #14274A 100%) !important;
-    border-color: #60A5FA !important;
-    color: #FFFFFF !important;
-    box-shadow:
-      0 8px 20px -4px rgba(59, 130, 246, 0.34),
-      inset 0 0 0 1px rgba(191, 219, 254, 0.34),
-      inset 0 0 0 2.4px rgba(96, 165, 250, 0.28),
-      inset 0 -1px 0 rgba(226, 184, 107, 0.46) !important;
-  }
-}
-
-/* Active & Primary CTA State — Imperial Qinghua Cobalt Glaze + Gold Inner Rim */
+/* Hover === Active Imperial Cobalt Embossed Glaze for Header menu icons, Footer right buttons, Pin & Contact pills */
 html:root:is(
   [data-card-style="porcelain-ceramic-light"],
   [data-theme="porcelain-ceramic-light"],
@@ -2919,42 +2922,140 @@ html:root:is(
   [data-theme="porcelain-ceramic-dark"],
   [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
 ) body :is(
-  #app-header #header-center .nav-item-btn:is(.is-active, [aria-current="page"], [data-active="true"]),
-  #app-header #header-pin-bars-btn:is(.is-active, [data-active="true"], [aria-pressed="true"]),
-  #app-header #mobile-menu-trigger-btn:is(.is-active, [data-active="true"], [aria-expanded="true"]),
-  #mobile-nav-menu-popup button.nav-pill:is(.is-active, [aria-current="page"], [data-active="true"]),
-  #mobile-menu-drawer-panel button:is(.is-active, [aria-current="page"], [data-active="true"]),
-  #app-footer #el-p0-div-112 .nav-item-btn:is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]),
-  #app-footer #footer-lang-btn:is(.is-active, [data-active="true"], [aria-expanded="true"]),
-  #app-footer #footer-appearance-btn:is(.is-active, [data-active="true"], [aria-expanded="true"]),
-  #app-footer #footer-wallpaper-btn:is(.is-active, [aria-current="page"], [data-active="true"]),
-  #app-footer #footer-pdf-btn:is(.is-active, [aria-current="page"], [data-active="true"]),
-  #app-footer #footer-ai-btn:is(.is-active, [aria-current="page"], [data-active="true"]),
-  #app-footer #footer-theme-mode-btn:is(.is-active, [data-active="true"], [aria-expanded="true"]),
-  #app-footer #footer-open-interface-page-btn,
-  .radial-contact-pill:is(.is-active, [data-active="true"], [aria-expanded="true"]),
+  #app-header #header-center .nav-item-btn,
+  #app-header #header-pin-bars-btn,
+  #header-pin-bars-btn,
+  #app-header #mobile-menu-trigger-btn,
+  #mobile-nav-menu-popup button.nav-pill,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-appearance-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn,
+  #app-footer #footer-theme-mode-btn,
+  #footer-open-interface-page-btn,
+  .radial-contact-pill,
   .banner-primary-cta,
   .project-card-btn-primary,
   #home-hero-cta-primary,
   #app-content-wrapper button[type="submit"]:not(.no-theme-btn):not([disabled]),
   #app-content-wrapper button:is([role="tab"][aria-selected="true"], [aria-pressed="true"]):not(.no-theme-btn):not(.theme-swatch-btn):not([data-swatch="true"])
-) {
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"], .banner-primary-cta, .project-card-btn-primary, #home-hero-cta-primary) {
   opacity: 1 !important;
   background-color: #1D4ED8 !important;
   background-image:
-    var(--qh-scroll-band),
-    linear-gradient(135deg, #2563EB 0%, #1D4ED8 54%, #1E3A8A 100%) !important;
-  background-size: 96px 5px, 100% 100% !important;
-  background-position: top 1px left 0, center !important;
-  background-repeat: repeat-x, no-repeat !important;
-  border: 1.5px solid #93C5FD !important;
+    radial-gradient(120% 85% at 22% 14%, rgba(255, 255, 255, 0.34) 0%, transparent 60%),
+    linear-gradient(145deg, #3B82F6 0%, #2563EB 50%, #1E40AF 100%) !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  border: 1px solid rgba(191, 219, 254, 0.62) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
   box-shadow: var(--qh-rim-btn-active) !important;
   color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-/* Keep icon wrappers & SVGs crisp inside active vs resting Header/Footer Porcelain buttons */
+html:root:is(
+  [data-card-style="porcelain-ceramic-light"],
+  [data-theme="porcelain-ceramic-light"],
+  [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="light"],
+  [data-card-style="porcelain-ceramic-dark"],
+  [data-theme="porcelain-ceramic-dark"],
+  [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-header #header-pin-bars-btn,
+  #header-pin-bars-btn,
+  #app-header #mobile-menu-trigger-btn,
+  #mobile-nav-menu-popup button.nav-pill,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-appearance-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn,
+  #app-footer #footer-theme-mode-btn,
+  .radial-contact-pill
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-pill-title, span, svg) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Secondary porcelain pagination/arrow hover (non-menu buttons) */
+@media (hover: hover) and (pointer: fine) {
+  html:root:is(
+    [data-card-style="porcelain-ceramic-light"],
+    [data-theme="porcelain-ceramic-light"],
+    [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="light"]
+  ) body :is(
+    #app-footer #footer-nav-capsule #footer-prev-btn,
+    #app-footer #footer-nav-capsule #footer-next-btn,
+    #mobile-floating-page-nav #mobile-floating-prev-btn,
+    #mobile-floating-page-nav #mobile-floating-next-btn,
+    #el-p0-div-109 #weather-widget-card,
+    .banner-control-pill,
+    .theme-prev-next-btn,
+    .theme-back-to-top-btn,
+    .nav-arrow-btn,
+    .project-card-btn-secondary,
+    .memories-flip-action-btn,
+    .u050-btn,
+    .edu-wood-nav-btn,
+    .exp-btn-cyan,
+    #home-hero-cta-secondary
+  ):hover:not([disabled]):not(.no-theme-btn) {
+    background-image:
+      radial-gradient(120% 90% at 20% 15%, rgba(255, 255, 255, 1) 0%, transparent 64%),
+      linear-gradient(148deg, #FFFFFF 0%, #DFEBFE 100%) !important;
+    border-color: rgba(147, 197, 253, 0.72) !important;
+    outline: none !important;
+    color: #1E3A8A !important;
+    box-shadow:
+      0 10px 22px -5px rgba(29, 78, 216, 0.24),
+      inset 2px 3px 6px rgba(255, 255, 255, 0.98),
+      inset -3px -4px 8px rgba(140, 168, 212, 0.34) !important;
+  }
+
+  html:root:is(
+    [data-card-style="porcelain-ceramic-dark"],
+    [data-theme="porcelain-ceramic-dark"],
+    [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
+  ) body :is(
+    #app-footer #footer-nav-capsule #footer-prev-btn,
+    #app-footer #footer-nav-capsule #footer-next-btn,
+    #mobile-floating-page-nav #mobile-floating-prev-btn,
+    #mobile-floating-page-nav #mobile-floating-next-btn,
+    #el-p0-div-109 #weather-widget-card,
+    .banner-control-pill,
+    .theme-prev-next-btn,
+    .theme-back-to-top-btn,
+    .nav-arrow-btn,
+    .project-card-btn-secondary,
+    .memories-flip-action-btn,
+    .u050-btn,
+    .edu-wood-nav-btn,
+    .exp-btn-cyan,
+    #home-hero-cta-secondary
+  ):hover:not([disabled]):not(.no-theme-btn) {
+    background-image:
+      radial-gradient(120% 90% at 20% 15%, rgba(147, 197, 253, 0.26) 0%, transparent 64%),
+      linear-gradient(148deg, #213D70 0%, #14274A 100%) !important;
+    border-color: rgba(147, 197, 253, 0.44) !important;
+    outline: none !important;
+    color: #FFFFFF !important;
+    box-shadow:
+      0 10px 24px -5px rgba(59, 130, 246, 0.34),
+      inset 2px 3px 6px rgba(191, 219, 254, 0.24),
+      inset -3px -4px 8px rgba(2, 6, 18, 0.64) !important;
+  }
+}
+
+/* Keep icon wrappers & SVGs crisp inside active/hovered vs resting Header/Footer Porcelain buttons */
 html:root:is(
   [data-card-style="porcelain-ceramic-light"],
   [data-theme="porcelain-ceramic-light"],
@@ -2962,6 +3063,7 @@ html:root:is(
 ) body :is(
   #app-header #header-center .nav-item-btn,
   #app-header #header-pin-bars-btn,
+  #header-pin-bars-btn,
   #app-header #mobile-menu-trigger-btn,
   #app-footer #footer-nav-capsule #footer-prev-btn,
   #app-footer #footer-nav-capsule #footer-next-btn,
@@ -2971,7 +3073,7 @@ html:root:is(
   #app-footer #footer-wallpaper-btn,
   #app-footer #footer-pdf-btn,
   #app-footer #footer-ai-btn
-):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) svg {
+):not(:hover):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) svg {
   color: #1E3A8A !important;
 }
 
@@ -2982,6 +3084,7 @@ html:root:is(
 ) body :is(
   #app-header #header-center .nav-item-btn,
   #app-header #header-pin-bars-btn,
+  #header-pin-bars-btn,
   #app-header #mobile-menu-trigger-btn,
   #app-footer #footer-nav-capsule #footer-prev-btn,
   #app-footer #footer-nav-capsule #footer-next-btn,
@@ -2991,30 +3094,11 @@ html:root:is(
   #app-footer #footer-wallpaper-btn,
   #app-footer #footer-pdf-btn,
   #app-footer #footer-ai-btn
-):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) svg {
+):not(:hover):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) svg {
   color: #BFDBFE !important;
 }
 
-html:root:is(
-  [data-card-style="porcelain-ceramic-light"],
-  [data-theme="porcelain-ceramic-light"],
-  [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="light"],
-  [data-card-style="porcelain-ceramic-dark"],
-  [data-theme="porcelain-ceramic-dark"],
-  [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
-) body :is(
-  #app-header .nav-item-btn,
-  #app-footer .nav-item-btn,
-  #app-footer #footer-wallpaper-btn,
-  #app-footer #footer-pdf-btn,
-  #app-footer #footer-ai-btn,
-  #app-footer #footer-lang-btn,
-  #app-footer #footer-appearance-btn
-):is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(span, svg) {
-  color: #FFFFFF !important;
-}
-
-/* F. Popups, Modals & Dropdowns in both Theme Mode & UMS Porcelain Mode */
+/* F. Popups, Theme/Lang Dropdown Rows, Modals & Drawers in Porcelain Mode */
 html:root:is(
   [data-card-style="porcelain-ceramic-light"],
   [data-theme="porcelain-ceramic-light"],
@@ -3034,17 +3118,14 @@ html:root:is(
 ) {
   background-color: #FFFFFF !important;
   background-image:
-    var(--qh-keyfret-band),
-    var(--qh-scroll-band),
-    var(--qh-corner-lotus),
-    var(--qh-floral-tile),
-    linear-gradient(145deg, #FFFFFF 0%, #F0F6FF 100%) !important;
-  background-size: 64px 7px, 96px 7px, 120px 120px, 160px 160px, 100% 100% !important;
-  background-position: top 2px left 0, bottom 2px left 0, top 6px right 8px, center, center !important;
-  background-repeat: repeat-x, repeat-x, no-repeat, repeat, no-repeat !important;
-  border: 1.5px solid #8FB2E8 !important;
-  outline: 1px solid rgba(29, 78, 216, 0.18) !important;
-  outline-offset: -5px !important;
+    radial-gradient(120% 90% at 18% 12%, rgba(255, 255, 255, 0.98) 0%, transparent 62%),
+    linear-gradient(148deg, #FFFFFF 0%, #EDF4FE 100%) !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
   box-shadow: var(--qh-rim-card) !important;
   color: #102143 !important;
   backdrop-filter: none !important;
@@ -3070,40 +3151,44 @@ html:root:is(
 ) {
   background-color: #0F1D38 !important;
   background-image:
-    var(--qh-keyfret-band),
-    var(--qh-scroll-band),
-    var(--qh-corner-lotus),
-    var(--qh-floral-tile),
-    linear-gradient(145deg, #16294C 0%, #0D1930 100%) !important;
-  background-size: 64px 7px, 96px 7px, 120px 120px, 160px 160px, 100% 100% !important;
-  background-position: top 2px left 0, bottom 2px left 0, top 6px right 8px, center, center !important;
-  background-repeat: repeat-x, repeat-x, no-repeat, repeat, no-repeat !important;
-  border: 1.5px solid rgba(96, 165, 250, 0.40) !important;
-  outline: 1px solid rgba(226, 184, 107, 0.22) !important;
-  outline-offset: -5px !important;
+    radial-gradient(120% 90% at 18% 12%, rgba(147, 197, 253, 0.20) 0%, transparent 62%),
+    linear-gradient(148deg, #182E54 0%, #0D1930 100%) !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  border: 1px solid rgba(147, 197, 253, 0.26) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
   box-shadow: var(--qh-rim-card) !important;
   color: #EFF5FF !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-/* Header & Footer nav icon circle glaze in both Theme Mode & UMS Porcelain Mode */
 html:root:is(
   [data-card-style="porcelain-ceramic-light"],
   [data-theme="porcelain-ceramic-light"],
   [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="light"]
-) body :is(#app-header, #app-footer) .nav-item-btn:not(.is-active):not([aria-current="page"]) .nav-item-icon-wrap {
-  background: rgba(29, 78, 216, 0.09) !important;
-  box-shadow: inset 0 1px 1px #FFFFFF, inset 0 0 0 1px rgba(29, 78, 216, 0.14) !important;
+) body :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option) {
+  background-color: #FFFFFF !important;
+  background-image: linear-gradient(148deg, #FFFFFF 0%, #EDF4FE 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  outline: none !important;
+  box-shadow: var(--qh-rim-btn) !important;
+  color: #102143 !important;
 }
 
 html:root:is(
   [data-card-style="porcelain-ceramic-dark"],
   [data-theme="porcelain-ceramic-dark"],
   [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
-) body :is(#app-header, #app-footer) .nav-item-btn:not(.is-active):not([aria-current="page"]) .nav-item-icon-wrap {
-  background: rgba(96, 165, 250, 0.16) !important;
-  box-shadow: inset 0 1px 1px rgba(191, 219, 254, 0.24), inset 0 0 0 1px rgba(96, 165, 250, 0.24) !important;
+) body :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option) {
+  background-color: #132548 !important;
+  background-image: linear-gradient(148deg, #1B335E 0%, #102140 100%) !important;
+  border: 1px solid rgba(147, 197, 253, 0.22) !important;
+  outline: none !important;
+  box-shadow: var(--qh-rim-btn) !important;
+  color: #EFF5FF !important;
 }
 
 html:root:is(
@@ -3113,9 +3198,97 @@ html:root:is(
   [data-card-style="porcelain-ceramic-dark"],
   [data-theme="porcelain-ceramic-dark"],
   [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
-) body :is(#app-header, #app-footer) .nav-item-btn:is(.is-active, [aria-current="page"]) .nav-item-icon-wrap {
+) body :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option):is(:hover, [data-selected="true"]) {
+  background-color: #1D4ED8 !important;
+  background-image: linear-gradient(145deg, #3B82F6 0%, #2563EB 50%, #1E40AF 100%) !important;
+  border-color: rgba(147, 197, 253, 0.58) !important;
+  box-shadow: var(--qh-rim-btn-active) !important;
+  color: #FFFFFF !important;
+}
+
+html:root:is(
+  [data-card-style="porcelain-ceramic-light"],
+  [data-theme="porcelain-ceramic-light"],
+  [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="light"],
+  [data-card-style="porcelain-ceramic-dark"],
+  [data-theme="porcelain-ceramic-dark"],
+  [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
+) body :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option):is(:hover, [data-selected="true"]) :is(span, svg) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Header, Footer & Contact nav icon circle glaze in both Theme Mode & UMS Porcelain Mode */
+html:root:is(
+  [data-card-style="porcelain-ceramic-light"],
+  [data-theme="porcelain-ceramic-light"],
+  [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="light"]
+) body :is(#app-header, #app-footer, .radial-contact-pill:not(:hover):not([data-active="true"])) :is(.nav-item-icon-wrap, .nav-pill-icon-badge) {
+  background: rgba(29, 78, 216, 0.09) !important;
+  box-shadow: inset 1px 1px 2px #FFFFFF, inset -1px -1px 2px rgba(140, 168, 212, 0.28) !important;
+}
+
+html:root:is(
+  [data-card-style="porcelain-ceramic-dark"],
+  [data-theme="porcelain-ceramic-dark"],
+  [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
+) body :is(#app-header, #app-footer, .radial-contact-pill:not(:hover):not([data-active="true"])) :is(.nav-item-icon-wrap, .nav-pill-icon-badge) {
+  background: rgba(96, 165, 250, 0.16) !important;
+  box-shadow: inset 1px 1px 2px rgba(191, 219, 254, 0.24), inset -1px -1px 2px rgba(2, 6, 18, 0.50) !important;
+}
+
+html:root:is(
+  [data-card-style="porcelain-ceramic-light"],
+  [data-theme="porcelain-ceramic-light"],
+  [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="light"]
+) body .radial-contact-pill:not(:hover):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
+  color: #1D4ED8 !important;
+  stroke: #1D4ED8 !important;
+}
+
+html:root:is(
+  [data-card-style="porcelain-ceramic-dark"],
+  [data-theme="porcelain-ceramic-dark"],
+  [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
+) body .radial-contact-pill:not(:hover):not([data-active="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
+  color: #BFDBFE !important;
+  stroke: #BFDBFE !important;
+}
+
+html:root:is(
+  [data-card-style="porcelain-ceramic-light"],
+  [data-theme="porcelain-ceramic-light"],
+  [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="light"],
+  [data-card-style="porcelain-ceramic-dark"],
+  [data-theme="porcelain-ceramic-dark"],
+  [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
+) body :is(
+  #app-header .nav-item-btn,
+  #app-footer .nav-item-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  .radial-contact-pill
+):is(:hover, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-badge) {
   background: rgba(255, 255, 255, 0.22) !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42) !important;
+  box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.42) !important;
+}
+
+html:root:is(
+  [data-card-style="porcelain-ceramic-light"],
+  [data-theme="porcelain-ceramic-light"],
+  [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="light"],
+  [data-card-style="porcelain-ceramic-dark"],
+  [data-theme="porcelain-ceramic-dark"],
+  [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
+) body :is(
+  #app-header .nav-item-btn,
+  #app-footer .nav-item-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  .radial-contact-pill
+):is(:hover, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-pill-icon-badge svg, .nav-pill-icon-svg) {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
 }
 
 /* G. Porcelain Glaze Wallpaper Overlay & Ambient Canvas (when wallpaper = 'none') */
@@ -3124,7 +3297,7 @@ html:root:is(
   [data-theme="porcelain-ceramic-light"],
   [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="light"]
 ) {
-  --theme-bg-overlay: linear-gradient(145deg, rgba(244, 248, 255, 0.12) 0%, rgba(235, 242, 254, 0.06) 100%) !important;
+  --theme-bg-overlay: linear-gradient(145deg, rgba(244, 248, 255, 0.10) 0%, rgba(235, 242, 254, 0.04) 100%) !important;
 }
 
 html:root:is(
@@ -3132,7 +3305,7 @@ html:root:is(
   [data-theme="porcelain-ceramic-dark"],
   [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
 ) {
-  --theme-bg-overlay: linear-gradient(145deg, rgba(7, 16, 34, 0.16) 0%, rgba(15, 29, 56, 0.08) 100%) !important;
+  --theme-bg-overlay: linear-gradient(145deg, rgba(7, 16, 34, 0.14) 0%, rgba(15, 29, 56, 0.06) 100%) !important;
 }
 
 html:root:is(
@@ -3143,13 +3316,10 @@ html:root:is(
   background-color: #EDF3FE !important;
   background-image:
     radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.24) 44%, transparent 72%),
-    var(--qh-keyfret-band),
-    var(--qh-scroll-band),
-    var(--qh-floral-tile),
     linear-gradient(145deg, #F6FAFF 0%, #EAF2FE 52%, #DFEBFC 100%) !important;
-  background-size: 100% 100%, 64px 8px, 96px 8px, 160px 160px, 100% 100% !important;
-  background-position: center, top 4px left 0, bottom 4px left 0, center, center !important;
-  background-repeat: no-repeat, repeat-x, repeat-x, repeat, no-repeat !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
 }
 
 html:root:is(
@@ -3160,13 +3330,433 @@ html:root:is(
   background-color: #071022 !important;
   background-image:
     radial-gradient(circle at 20% 18%, rgba(59, 130, 246, 0.18) 0%, transparent 56%),
-    var(--qh-keyfret-band),
-    var(--qh-scroll-band),
-    var(--qh-floral-tile),
     linear-gradient(145deg, #09142A 0%, #102040 52%, #050B18 100%) !important;
-  background-size: 100% 100%, 64px 8px, 96px 8px, 160px 160px, 100% 100% !important;
-  background-position: center, top 4px left 0, bottom 4px left 0, center, center !important;
-  background-repeat: no-repeat, repeat-x, repeat-x, repeat, no-repeat !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 11B. MICA FLUENT — FULL FROSTED ACRYLIC PARITY ACROSS ALL COMPONENTS      */
+/*      Theme Mode (mica-fluent / dark-mica-fluent) + UMS (mica-fluent)      */
+/* ------------------------------------------------------------------------- */
+
+/* Shells: Header, Footer & Main Cards */
+html:root:is(
+  [data-card-style="mica-fluent"],
+  [data-theme="mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
+) body :is(
+  #app-header,
+  #app-footer,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  [id^="home-main-card-"],
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #experience-main-card #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card.service-expanded-theme-sync,
+  #horoscope-page-shell .horoscope-bento-main-card
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background: rgba(248, 251, 255, 0.56) !important;
+  background-color: rgba(248, 251, 255, 0.56) !important;
+  border: 1px solid rgba(255, 255, 255, 0.76) !important;
+  box-shadow:
+    0 14px 34px -8px rgba(15, 23, 42, 0.11),
+    0 6px 16px -4px rgba(0, 103, 192, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.90) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  color: #0F172A !important;
+}
+
+html:root:is(
+  [data-card-style="dark-mica-fluent"],
+  [data-theme="dark-mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+) body :is(
+  #app-header,
+  #app-footer,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  [id^="home-main-card-"],
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #experience-main-card #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card.service-expanded-theme-sync,
+  #horoscope-page-shell .horoscope-bento-main-card
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background: rgba(17, 24, 42, 0.58) !important;
+  background-color: rgba(17, 24, 42, 0.58) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    0 16px 38px -8px rgba(2, 6, 23, 0.62),
+    0 8px 20px -6px rgba(56, 189, 248, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(24px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(155%) !important;
+  color: #F8FAFC !important;
+}
+
+/* Circular Home Video Frame & Level-2 Cards in Mica Fluent */
+html:root:is(
+  [data-card-style="mica-fluent"],
+  [data-theme="mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
+) body :is(#home-video-card, #el-p0-div-109 #weather-widget-card, #app-footer #footer-nav-capsule, #mobile-floating-page-nav > div) {
+  background: rgba(248, 251, 255, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.84) !important;
+  box-shadow: 0 10px 26px -6px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(20px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(155%) !important;
+  color: #0F172A !important;
+}
+
+html:root:is(
+  [data-card-style="dark-mica-fluent"],
+  [data-theme="dark-mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+) body :is(#home-video-card, #el-p0-div-109 #weather-widget-card, #app-footer #footer-nav-capsule, #mobile-floating-page-nav > div) {
+  background: rgba(24, 34, 58, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 12px 28px -6px rgba(2, 6, 23, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+  color: #F8FAFC !important;
+}
+
+/* Resting Header menu icons, Footer right buttons, Pagination prev/next, Pin, Mobile Trigger & Contact Pills */
+html:root:is(
+  [data-card-style="mica-fluent"],
+  [data-theme="mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-header #header-pin-bars-btn,
+  #header-pin-bars-btn,
+  #app-header #mobile-menu-trigger-btn,
+  #mobile-nav-menu-popup button.nav-pill,
+  #mobile-menu-drawer-panel button:not([aria-current="page"]),
+  #app-footer #footer-nav-capsule #footer-prev-btn,
+  #app-footer #footer-nav-capsule #footer-next-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-appearance-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn,
+  #app-footer #footer-theme-mode-btn,
+  #mobile-floating-page-nav #mobile-floating-prev-btn,
+  #mobile-floating-page-nav #mobile-floating-next-btn,
+  .radial-contact-pill,
+  .banner-control-pill,
+  .project-card-btn-secondary
+):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) {
+  opacity: 1 !important;
+  background: rgba(255, 255, 255, 0.74) !important;
+  background-color: rgba(255, 255, 255, 0.74) !important;
+  border: 1px solid rgba(255, 255, 255, 0.86) !important;
+  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(18px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(155%) !important;
+  color: #0F172A !important;
+}
+
+html:root:is(
+  [data-card-style="dark-mica-fluent"],
+  [data-theme="dark-mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-header #header-pin-bars-btn,
+  #header-pin-bars-btn,
+  #app-header #mobile-menu-trigger-btn,
+  #mobile-nav-menu-popup button.nav-pill,
+  #mobile-menu-drawer-panel button:not([aria-current="page"]),
+  #app-footer #footer-nav-capsule #footer-prev-btn,
+  #app-footer #footer-nav-capsule #footer-next-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-appearance-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn,
+  #app-footer #footer-theme-mode-btn,
+  #mobile-floating-page-nav #mobile-floating-prev-btn,
+  #mobile-floating-page-nav #mobile-floating-next-btn,
+  .radial-contact-pill,
+  .banner-control-pill,
+  .project-card-btn-secondary
+):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]) {
+  opacity: 1 !important;
+  background: rgba(24, 34, 58, 0.74) !important;
+  background-color: rgba(24, 34, 58, 0.74) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 6px 16px -4px rgba(2, 6, 23, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  color: #F8FAFC !important;
+}
+
+/* Hover === Active Fluent Azure (Light) & Fluent Sky (Dark) on Header, Footer, Pin & Mobile Menu */
+html:root:is(
+  [data-card-style="mica-fluent"],
+  [data-theme="mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-header #header-pin-bars-btn,
+  #header-pin-bars-btn,
+  #app-header #mobile-menu-trigger-btn,
+  #mobile-nav-menu-popup button.nav-pill,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-appearance-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn,
+  #app-footer #footer-theme-mode-btn,
+  #footer-open-interface-page-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) {
+  background: linear-gradient(135deg, #0078D4 0%, #0067C0 100%) !important;
+  background-color: #0067C0 !important;
+  border-color: rgba(255, 255, 255, 0.56) !important;
+  box-shadow: 0 10px 24px -6px rgba(0, 103, 192, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
+  backdrop-filter: blur(20px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(165%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+html:root:is(
+  [data-card-style="mica-fluent"],
+  [data-theme="mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-header #header-pin-bars-btn,
+  #header-pin-bars-btn,
+  #app-header #mobile-menu-trigger-btn,
+  #mobile-nav-menu-popup button.nav-pill,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-appearance-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn,
+  #app-footer #footer-theme-mode-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-pill-title, span, svg) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+html:root:is(
+  [data-card-style="mica-fluent"],
+  [data-theme="mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
+) body :is(#app-header, #app-footer, #header-pin-bars-btn, #mobile-menu-trigger-btn) :is(.nav-item-btn, #header-pin-bars-btn, #mobile-menu-trigger-btn):is(:hover, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-badge) {
+  background: rgba(255, 255, 255, 0.22) !important;
+}
+
+html:root:is(
+  [data-card-style="dark-mica-fluent"],
+  [data-theme="dark-mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-header #header-pin-bars-btn,
+  #header-pin-bars-btn,
+  #app-header #mobile-menu-trigger-btn,
+  #mobile-nav-menu-popup button.nav-pill,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-appearance-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn,
+  #app-footer #footer-theme-mode-btn,
+  #footer-open-interface-page-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) {
+  background: linear-gradient(135deg, #60CDFF 0%, #38BDF8 100%) !important;
+  background-color: #60CDFF !important;
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  box-shadow: 0 10px 26px -6px rgba(56, 189, 248, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.46) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  color: #07111E !important;
+  -webkit-text-fill-color: #07111E !important;
+}
+
+html:root:is(
+  [data-card-style="dark-mica-fluent"],
+  [data-theme="dark-mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+) body :is(
+  #app-header #header-center .nav-item-btn,
+  #app-header #header-pin-bars-btn,
+  #header-pin-bars-btn,
+  #app-header #mobile-menu-trigger-btn,
+  #mobile-nav-menu-popup button.nav-pill,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #app-footer #footer-lang-btn,
+  #app-footer #footer-appearance-btn,
+  #app-footer #footer-wallpaper-btn,
+  #app-footer #footer-pdf-btn,
+  #app-footer #footer-ai-btn,
+  #app-footer #footer-theme-mode-btn
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-pill-title, span, svg) {
+  color: #07111E !important;
+  -webkit-text-fill-color: #07111E !important;
+}
+
+html:root:is(
+  [data-card-style="dark-mica-fluent"],
+  [data-theme="dark-mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+) body :is(#app-header, #app-footer, #header-pin-bars-btn, #mobile-menu-trigger-btn) :is(.nav-item-btn, #header-pin-bars-btn, #mobile-menu-trigger-btn):is(:hover, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-badge) {
+  background: rgba(7, 17, 30, 0.16) !important;
+}
+
+/* Contact List Pills (.radial-contact-pill) in Mica Fluent */
+html:root:is(
+  [data-card-style="mica-fluent"],
+  [data-theme="mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
+) body .radial-contact-pill:is(:hover, [aria-current="page"], [data-active="true"]) {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--nav-pill-accent, #0067C0) 20%, rgba(255, 255, 255, 0.90)), rgba(240, 247, 255, 0.86)) !important;
+  border-color: color-mix(in srgb, var(--nav-pill-accent, #0067C0) 68%, rgba(255, 255, 255, 0.86)) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+}
+
+html:root:is(
+  [data-card-style="dark-mica-fluent"],
+  [data-theme="dark-mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+) body .radial-contact-pill:is(:hover, [aria-current="page"], [data-active="true"]) {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--nav-pill-accent, #60CDFF) 24%, rgba(24, 34, 58, 0.90)), rgba(30, 44, 76, 0.88)) !important;
+  border-color: color-mix(in srgb, var(--nav-pill-accent, #60CDFF) 72%, rgba(255, 255, 255, 0.25)) !important;
+  backdrop-filter: blur(22px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+}
+
+/* Theme List Popup, Language Popup, Modals & Drawers in Mica Fluent */
+html:root:is(
+  [data-card-style="mica-fluent"],
+  [data-theme="mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
+) body :is(
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  .theme-modal-card,
+  .spring-dropdown-menu,
+  .theme-popup,
+  .banner-dropdown-menu,
+  [role="dialog"],
+  [role="listbox"]
+) {
+  background: rgba(248, 251, 255, 0.86) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 22px 46px -10px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(26px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+  color: #0F172A !important;
+}
+
+html:root:is(
+  [data-card-style="dark-mica-fluent"],
+  [data-theme="dark-mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+) body :is(
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  .theme-modal-card,
+  .spring-dropdown-menu,
+  .theme-popup,
+  .banner-dropdown-menu,
+  [role="dialog"],
+  [role="listbox"]
+) {
+  background: rgba(17, 24, 42, 0.86) !important;
+  border: 1px solid rgba(96, 205, 255, 0.24) !important;
+  box-shadow: 0 24px 52px rgba(2, 6, 23, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(26px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(160%) !important;
+  color: #F8FAFC !important;
+}
+
+html:root:is(
+  [data-card-style="mica-fluent"],
+  [data-theme="mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
+) body :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option) {
+  background: rgba(255, 255, 255, 0.56) !important;
+  border: 1px solid rgba(255, 255, 255, 0.74) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+html:root:is(
+  [data-card-style="mica-fluent"],
+  [data-theme="mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
+) body :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option):hover {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(0, 103, 192, 0.34) !important;
+}
+
+html:root:is(
+  [data-card-style="mica-fluent"],
+  [data-theme="mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
+) body :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option)[data-selected="true"] {
+  background: rgba(0, 103, 192, 0.14) !important;
+  border-color: rgba(0, 103, 192, 0.44) !important;
+}
+
+html:root:is(
+  [data-card-style="dark-mica-fluent"],
+  [data-theme="dark-mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+) body :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option) {
+  background: rgba(24, 34, 58, 0.64) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+html:root:is(
+  [data-card-style="dark-mica-fluent"],
+  [data-theme="dark-mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+) body :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option):hover {
+  background: rgba(38, 52, 88, 0.84) !important;
+  border-color: rgba(96, 205, 255, 0.36) !important;
+}
+
+html:root:is(
+  [data-card-style="dark-mica-fluent"],
+  [data-theme="dark-mica-fluent"],
+  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+) body :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option)[data-selected="true"] {
+  background: rgba(96, 205, 255, 0.16) !important;
+  border-color: rgba(96, 205, 255, 0.46) !important;
 }
 
 /* ------------------------------------------------------------------------- */

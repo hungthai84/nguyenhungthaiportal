@@ -59,6 +59,7 @@ article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multico
 .system-item:not(#app-header):not(#app-footer),
 #about-unified-bento-card,
 #about-personal-info-card-right,
+#about-contact-info-card,
 #about-career-goal-card,
 #about-operating-pillars-card,
 #about-core-values-card,
@@ -129,7 +130,7 @@ article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multico
   min-height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
-  border-radius: 14px !important;
+  border-radius: var(--radius-card-inner, 10px) !important;
   overflow: hidden !important;
 }
 
@@ -202,6 +203,7 @@ article:not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):no
 .system-item:not(#app-header):not(#app-footer):hover,
 #about-unified-bento-card:hover,
 #about-personal-info-card-right:hover,
+#about-contact-info-card:hover,
 #about-career-goal-card:hover,
 #about-operating-pillars-card:hover,
 #about-core-values-card:hover,
@@ -3807,25 +3809,45 @@ html[data-card-style="walnut-wood"] #skills-languages-section [id^="skills-langu
   color: #F5C478 !important;
 }
 
-/* Frosted Mica Effect surface & subcard styling for Systems modal/expanded, Detail panels & Languages */
+/* Frosted Mica Fluent surface & subcard styling for Systems modal/expanded, Detail panels & Languages */
 html[data-card-style="mica-fluent"] :is([id^="services-detail-panel-"], #services-expanded-card, #systems-expanded-card, [id^="system-expanded-card-"], [id^="system-detail-modal-"], #skills-languages-section) {
-  background: rgba(255, 255, 255, 0.30) !important;
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
-  box-shadow: 0px 4px 7px 2px rgba(0, 0, 0, 0.09) !important;
-  color: #1C0708 !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
+  background: rgba(248, 251, 255, 0.64) !important;
+  border: 1px solid rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
+  color: #0F172A !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
 }
 
 html[data-card-style="mica-fluent"] :is([id^="services-detail-panel-"], #services-expanded-card, #systems-expanded-card, [id^="system-expanded-card-"], [id^="system-detail-modal-"]) [data-subcard="true"]:not([data-multicolor-bento="true"]):not([data-bento-styled="true"]),
 html[data-card-style="mica-fluent"] #skills-languages-section [id^="skills-language-card-"],
 html[data-card-style="mica-fluent"] #el-p3-div-90 {
-  background: rgba(255, 255, 255, 0.30) !important;
-  border: 1px solid rgba(255, 255, 255, 0.38) !important;
-  box-shadow: 0px 4px 7px 2px rgba(0, 0, 0, 0.09) !important;
-  color: #1C0708 !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
+  background: rgba(255, 255, 255, 0.76) !important;
+  border: 1px solid rgba(255, 255, 255, 0.84) !important;
+  box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.90) !important;
+  color: #0F172A !important;
+  backdrop-filter: blur(16px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
+}
+
+html[data-card-style="dark-mica-fluent"] :is([id^="services-detail-panel-"], #services-expanded-card, #systems-expanded-card, [id^="system-expanded-card-"], [id^="system-detail-modal-"], #skills-languages-section) {
+  background: rgba(24, 34, 58, 0.70) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 14px 30px -8px rgba(2, 6, 23, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  color: #F8FAFC !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+}
+
+html[data-card-style="dark-mica-fluent"] :is([id^="services-detail-panel-"], #services-expanded-card, #systems-expanded-card, [id^="system-expanded-card-"], [id^="system-detail-modal-"]) [data-subcard="true"]:not([data-multicolor-bento="true"]):not([data-bento-styled="true"]),
+html[data-card-style="dark-mica-fluent"] #skills-languages-section [id^="skills-language-card-"],
+html[data-card-style="dark-mica-fluent"] #el-p3-div-90 {
+  background: rgba(34, 46, 76, 0.74) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 8px 18px -4px rgba(2, 6, 23, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  color: #F8FAFC !important;
+  backdrop-filter: blur(16px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
 }
 html.dark #skills-languages-section #skills-language-card-vi :is(.skills-lang-title, .skills-lang-ring-arc) {
   color: #FB7185 !important;
@@ -5315,31 +5337,57 @@ html[data-card-style="deep-ocean"] .video-play-btn--letter {
   --vp-text: #FFFFFF;
 }
 
-/* --- Theme 15: Mica Fluent (Kính Mica Phẳng) --- */
+/* --- Theme 15: Mica Fluent (Kính Mờ Mica Fluent Sáng & Tối) --- */
 html[data-card-style="mica-fluent"] .video-play-btn {
-  --vp-backdrop: blur(12px);
-  --vp-border: rgba(255, 255, 255, 0.48);
-  --vp-text: #1C0708;
-  --vp-specular: rgba(255, 255, 255, 0.72);
-  --vp-chase-a: #E84118;
-  --vp-chase-b: #525A65;
-  --vp-shadow-ambient: 0 14px 28px -8px rgba(0, 0, 0, 0.30);
-  --vp-shadow-hover: 0 18px 36px -8px rgba(0, 0, 0, 0.44);
-  --vp-sound-bg: rgba(232, 65, 24, 0.12);
-  --vp-sound-border: rgba(232, 65, 24, 0.30);
-  --vp-sound-hover: rgba(232, 65, 24, 0.22);
+  --vp-backdrop: blur(18px) saturate(155%);
+  --vp-border: rgba(255, 255, 255, 0.78);
+  --vp-text: #0F172A;
+  --vp-specular: rgba(255, 255, 255, 0.88);
+  --vp-chase-a: #0067C0;
+  --vp-chase-b: #4F46E5;
+  --vp-shadow-ambient: 0 12px 26px -6px rgba(15, 23, 42, 0.16);
+  --vp-shadow-hover: 0 16px 34px -6px rgba(0, 103, 192, 0.24);
+  --vp-sound-bg: rgba(0, 103, 192, 0.12);
+  --vp-sound-border: rgba(0, 103, 192, 0.32);
+  --vp-sound-hover: rgba(0, 103, 192, 0.22);
 }
 html[data-card-style="mica-fluent"] .video-play-btn--home,
 html[data-card-style="mica-fluent"] .video-play-btn--about,
 html[data-card-style="mica-fluent"] .video-play-btn--interview,
 html[data-card-style="mica-fluent"] .video-play-btn--systems {
-  --vp-bg: hsla(0, 0%, 98%, 0.78);
-  --vp-bg-hover: hsla(0, 0%, 99%, 0.92);
+  --vp-bg: rgba(248, 251, 255, 0.82);
+  --vp-bg-hover: rgba(255, 255, 255, 0.96);
 }
 html[data-card-style="mica-fluent"] .video-play-btn--letter {
-  --vp-bg: #E84118;
-  --vp-bg-hover: #C23616;
-  --vp-text: #FDFDFD;
+  --vp-bg: linear-gradient(135deg, #0078D4 0%, #0067C0 100%);
+  --vp-bg-hover: linear-gradient(135deg, #0067C0 0%, #005A9E 100%);
+  --vp-text: #FFFFFF;
+}
+
+html[data-card-style="dark-mica-fluent"] .video-play-btn {
+  --vp-backdrop: blur(18px) saturate(150%);
+  --vp-border: rgba(255, 255, 255, 0.20);
+  --vp-text: #F8FAFC;
+  --vp-specular: rgba(255, 255, 255, 0.24);
+  --vp-chase-a: #60CDFF;
+  --vp-chase-b: #818CF8;
+  --vp-shadow-ambient: 0 14px 28px -8px rgba(2, 6, 23, 0.56);
+  --vp-shadow-hover: 0 18px 36px -8px rgba(96, 205, 255, 0.24);
+  --vp-sound-bg: rgba(96, 205, 255, 0.14);
+  --vp-sound-border: rgba(96, 205, 255, 0.34);
+  --vp-sound-hover: rgba(96, 205, 255, 0.24);
+}
+html[data-card-style="dark-mica-fluent"] .video-play-btn--home,
+html[data-card-style="dark-mica-fluent"] .video-play-btn--about,
+html[data-card-style="dark-mica-fluent"] .video-play-btn--interview,
+html[data-card-style="dark-mica-fluent"] .video-play-btn--systems {
+  --vp-bg: rgba(24, 34, 58, 0.78);
+  --vp-bg-hover: rgba(34, 48, 82, 0.92);
+}
+html[data-card-style="dark-mica-fluent"] .video-play-btn--letter {
+  --vp-bg: linear-gradient(135deg, #60CDFF 0%, #38BDF8 100%);
+  --vp-bg-hover: linear-gradient(135deg, #7DD3FC 0%, #60CDFF 100%);
+  --vp-text: #07111E;
 }
 
 /* --- Theme 15: Flat Soft UI (Sáng & Tối) --- */
@@ -7120,7 +7168,7 @@ html:is([data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"], [
 }
 
 /* Sub-cards inside "Thông tin Cá nhân & Liên hệ" mirror parent L2 card surface */
-#about-personal-info-card-right .about-info-chip[data-subcard="true"] {
+:is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background: var(--surface-secondary-bg, var(--surface-card-glass, var(--bg-card)));
   border-color: var(--surface-secondary-border, var(--border-card));
   backdrop-filter: blur(var(--surface-secondary-blur, var(--card-blur, 18px))) saturate(var(--surface-secondary-saturate, var(--card-saturate, 160%)));
@@ -7128,7 +7176,7 @@ html:is([data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"], [
   color: var(--text-primary);
 }
 
-#about-personal-info-card-right .about-info-chip[data-subcard="true"]:hover {
+:is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"]:hover {
   border-color: var(--border-card-hover, var(--surface-secondary-border, var(--border-card)));
 }
 

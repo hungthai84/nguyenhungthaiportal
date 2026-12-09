@@ -682,6 +682,17 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
       }
     };
     if (introState === 'revealed') {
+      if (isLetterVideo2ActiveRef.current) {
+        const v2 = letterVideo2Ref.current;
+        if (v2 && !v2.getAttribute('src')) {
+          v2.src = letterVid2PlaySrc;
+        }
+      } else {
+        const v1 = letterVideo1Ref.current;
+        if (v1 && !v1.getAttribute('src')) {
+          v1.src = letterVid1PlaySrc;
+        }
+      }
       resumeActiveLetterVideo();
     }
     document.addEventListener('visibilitychange', resumeActiveLetterVideo);
@@ -695,10 +706,15 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
       window.removeEventListener('pageshow', resumeActiveLetterVideo);
       window.removeEventListener('pointerdown', resumeActiveLetterVideo);
       window.removeEventListener('touchstart', resumeActiveLetterVideo);
+    };
+  }, [introState, letterVid1PlaySrc, letterVid2PlaySrc]);
+
+  useEffect(() => {
+    return () => {
       resetVideoElement(letterVideo1Ref.current);
       resetVideoElement(letterVideo2Ref.current);
     };
-  }, [introState]);
+  }, []);
 
   useEffect(() => {
     const syncVideoHeightToHero = () => {
@@ -710,7 +726,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
       }
       const measured = Math.round(heroEl.getBoundingClientRect().height);
       if (measured > 100) {
-        const clamped = Math.max(255, Math.min(340, measured));
+        const clamped = Math.max(300, Math.min(360, measured));
         setHeroCardHeight((prev) => (prev === clamped ? prev : clamped));
       }
     };
@@ -2033,10 +2049,10 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                         }
                         className={cn(
                           'bento-card glass-card relative flex flex-col w-full rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 min-w-0 overflow-hidden',
-                          !heroCardHeight && 'aspect-video min-h-[260px] sm:min-h-[300px]'
+                          !heroCardHeight && 'aspect-video min-h-[260px] sm:min-h-[300px] lg:min-h-[300px] lg:max-h-[360px]'
                         )}
                       >
-                        <div className="relative flex-1 w-full h-full rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
+                        <div className="relative flex-1 w-full h-full aspect-video min-h-[250px] sm:min-h-[290px] rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
                           {/* VIDEO 1 (Mặc định: Autoplay, Muted, Loop) */}
                           <video
                             id="letter-vid-1"
@@ -2254,11 +2270,11 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                           {/* Lớp phủ tương phản đáy để nổi bật chữ và nút */}
                           <div
                             aria-hidden="true"
-                            className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none z-[5]"
+                            className="absolute inset-x-0 bottom-0 h-40 sm:h-44 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none z-[5]"
                           />
 
                           {/* Nhãn trạng thái góc trên trái */}
-                          <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 pointer-events-none">
+                          <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20 pointer-events-none">
                             <VideoStatusBadge
                               id="letter-status-label"
                               isActiveSecondary={isLetterVideo2Active}
@@ -2277,8 +2293,8 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                           </div>
 
                           {/* TIÊU ĐỀ & MÔ TẢ TRONG CARD */}
-                          <div className="absolute bottom-16 sm:bottom-[74px] inset-x-0 px-5 text-center pointer-events-none z-10">
-                            <p className="typo-badge font-semibold uppercase tracking-[0.14em] text-sky-200/95 drop-shadow m-0 mb-1">
+                          <div className="absolute bottom-[68px] sm:bottom-[76px] inset-x-0 px-4 sm:px-5 text-center pointer-events-none z-10">
+                            <p className="typo-badge font-semibold tracking-[0.08em] text-sky-200/95 drop-shadow m-0 mb-1">
                               Thư Ngỏ · Interactive Letter
                             </p>
                             <h3 className="text-lg sm:text-2xl font-extrabold text-white tracking-tight drop-shadow-md m-0">
@@ -2290,7 +2306,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                           </div>
 
                           {/* CỤM NÚT ĐIỀU KHIỂN ĐỒNG BỘ CHẤT LIỆU Ở ĐÁY VIDEO */}
-                          <div className="absolute bottom-3.5 sm:bottom-5 inset-x-0 flex justify-center px-4 z-20">
+                          <div className="absolute bottom-4 sm:bottom-5 inset-x-0 flex justify-center px-4 z-20">
                             <VideoControlCapsule
                               groupId={isLetterVideo2Active ? 'letter-btn-group-video-2' : 'letter-btn-group-video-1'}
                               isSecondaryActive={isLetterVideo2Active}

@@ -497,7 +497,7 @@ html:is([data-card-style="walnut-wood"], [data-card-style="light-walnut-wood"]) 
   }
 }
 
-/* 4C. MICA FLUENT (Sáng & Tối) — Warm Tactile Acrylic Halo & Coral-Rose Hover Lift */
+/* 4C. MICA FLUENT (Sáng & Tối) — Fluent Azure & Sky Acrylic Halo Hover Lift */
 html:is([data-card-style="mica-fluent"], [data-card-style="dark-mica-fluent"]) :where(
   button,
   a[role="button"],
@@ -512,8 +512,28 @@ html:is([data-card-style="mica-fluent"], [data-card-style="dark-mica-fluent"]) :
 ):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([disabled])::before {
   background: radial-gradient(
     96px circle at var(--btn-mx, 50%) var(--btn-my, 50%),
-    rgba(234, 26, 127, 0.18) 0%,
-    rgba(255, 255, 255, 0.30) 48%,
+    rgba(0, 120, 212, 0.18) 0%,
+    rgba(255, 255, 255, 0.34) 48%,
+    transparent 80%
+  );
+}
+
+html[data-card-style="dark-mica-fluent"] :where(
+  button,
+  a[role="button"],
+  .nav-pill,
+  .banner-control-pill,
+  .theme-capsule-btn,
+  .radial-contact-pill,
+  .education-skill-chip,
+  .edu-bento-action-btn,
+  .sys-bento-action-btn,
+  [data-element-type="button"]
+):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([disabled])::before {
+  background: radial-gradient(
+    96px circle at var(--btn-mx, 50%) var(--btn-my, 50%),
+    rgba(96, 205, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.14) 48%,
     transparent 80%
   );
 }
@@ -530,13 +550,13 @@ html:is([data-card-style="mica-fluent"], [data-card-style="dark-mica-fluent"]) :
     112deg,
     transparent 20%,
     rgba(255, 255, 255, 0.45) 48%,
-    rgba(234, 26, 127, 0.16) 64%,
+    rgba(0, 120, 212, 0.16) 64%,
     transparent 85%
   );
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html:is([data-card-style="mica-fluent"], [data-card-style="dark-mica-fluent"]) :where(
+  html[data-card-style="mica-fluent"] :where(
     button,
     a[role="button"],
     .nav-pill,
@@ -548,11 +568,28 @@ html:is([data-card-style="mica-fluent"], [data-card-style="dark-mica-fluent"]) :
     .sys-bento-action-btn,
     [data-element-type="button"]
   ):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([disabled]):hover {
-    transform: translate3d(0, -1px, 0) !important;
-    border-color: rgba(234, 26, 127, 0.48) !important;
+    border-color: rgba(0, 103, 192, 0.44) !important;
     box-shadow:
-      0 14px 28px -8px rgba(0, 0, 0, 0.30),
-      0 0 0 1px rgba(255, 255, 255, 0.35) !important;
+      0 12px 24px -8px rgba(0, 103, 192, 0.22),
+      0 0 0 1px rgba(255, 255, 255, 0.72) !important;
+  }
+
+  html[data-card-style="dark-mica-fluent"] :where(
+    button,
+    a[role="button"],
+    .nav-pill,
+    .banner-control-pill,
+    .theme-capsule-btn,
+    .radial-contact-pill,
+    .education-skill-chip,
+    .edu-bento-action-btn,
+    .sys-bento-action-btn,
+    [data-element-type="button"]
+  ):not(#el-p0-div-16 [role="tab"]):not(.u306-ic):not(li.skill-swot-subcard):not(.ai-mascot-btn):not(.plant-widget-btn):not(.no-theme-btn):not(.video-play-btn):not([disabled]):hover {
+    border-color: rgba(96, 205, 255, 0.50) !important;
+    box-shadow:
+      0 14px 28px -8px rgba(2, 6, 23, 0.56),
+      0 0 0 1px rgba(96, 205, 255, 0.24) !important;
   }
 }
 
@@ -1278,9 +1315,9 @@ html:root:is(
 }
 
 /* ========================================================================= */
-/* 8. HEADER & FOOTER MENU BUTTONS: 0% TRANSPARENCY / 100% OPAQUE SOLID SURFACE */
+/* 8. HEADER & FOOTER MENU BUTTONS: OPAQUE FALLBACK FOR NON-TRANSLUCENT UI   */
 /* ========================================================================= */
-html:root body :is(
+html:root:not([data-card-style="mica-fluent"]):not([data-card-style="dark-mica-fluent"]):not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="deep-ocean"]):not([data-card-style="light-deep-ocean"]):not([data-card-style="soft-elevated-ui"]):not([data-card-style="dark-soft-elevated-ui"]):not([data-card-style="porcelain-ceramic-light"]):not([data-card-style="porcelain-ceramic-dark"]):not([data-material-id="mica-fluent"]):not([data-material-id="porcelain-ceramic"]):not([data-material-id="liquid-glass"]) body :is(
   #app-header [data-btn-style="pill-flat"] .nav-item-btn,
   #app-footer [data-btn-style="pill-flat"] .nav-item-btn,
   #footer-lang-btn,
@@ -1300,14 +1337,7 @@ html:root body :is(
   opacity: 1 !important;
 }
 
-html:root body :is(
-  #app-header [data-btn-style="pill-flat"] .nav-item-btn:hover,
-  #app-footer [data-btn-style="pill-flat"] .nav-item-btn:hover,
-  #footer-lang-btn:hover,
-  #footer-appearance-btn:hover,
-  #footer-wallpaper-btn:hover,
-  #footer-pdf-btn:hover,
-  #footer-ai-btn:hover,
+html:root:not([data-card-style="mica-fluent"]):not([data-card-style="dark-mica-fluent"]):not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="deep-ocean"]):not([data-card-style="light-deep-ocean"]):not([data-card-style="soft-elevated-ui"]):not([data-card-style="dark-soft-elevated-ui"]):not([data-card-style="porcelain-ceramic-light"]):not([data-card-style="porcelain-ceramic-dark"]):not([data-material-id="mica-fluent"]):not([data-material-id="porcelain-ceramic"]):not([data-material-id="liquid-glass"]) body :is(
   #header-pin-bars-btn:hover,
   #mobile-menu-trigger-btn:hover,
   #footer-prev-btn:hover,

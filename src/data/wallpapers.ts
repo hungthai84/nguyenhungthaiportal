@@ -13,6 +13,7 @@ const wpFlatSoftUi = getThemeMediaUrl('flat-soft-ui');
 const wpDarkFlatSoftUi = getThemeMediaUrl('dark-flat-soft-ui');
 const cowhideLeatherWallpaper = getThemeMediaUrl('cowhide-leather');
 const micaFluentWallpaper = getThemeMediaUrl('mica-fluent');
+const micaFluentDarkWallpaper = getThemeMediaUrl('dark-mica-fluent');
 const porcelainCeramicWallpaper = getThemeMediaUrl('porcelain-ceramic');
 const porcelainCeramicDarkWallpaper = getThemeMediaUrl('porcelain-ceramic-dark');
 const brushedMetalWallpaper = getThemeMediaUrl('brushed-metal');
@@ -426,13 +427,13 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
   },
   {
     id: 'theme-bg-mica-fluent',
-    name: '🪟 Nền Kính Mờ Acrylic Sáng (Giao diện riêng)',
+    name: '🪟 Nền Kính Mờ Mica Fluent Sáng (Giao diện riêng)',
     type: 'image',
     value: micaFluentWallpaper,
     bg: `url('${micaFluentWallpaper}') center/cover no-repeat`,
     previewStyle: {
       background:
-        'radial-gradient(circle at 18% 16%, rgba(56, 189, 248, 0.20) 0%, transparent 50%), linear-gradient(145deg, #EEF4FB 0%, #E2ECF8 55%, #D8E5F4 100%)',
+        'radial-gradient(circle at 20% 18%, rgba(0, 120, 212, 0.22) 0%, transparent 52%), linear-gradient(145deg, #EAF1FB 0%, #DFEAFA 55%, #D5E4F7 100%)',
       backgroundImage: `url('${micaFluentWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
@@ -442,14 +443,14 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
   },
   {
     id: 'theme-bg-dark-mica-fluent',
-    name: '🪟 Nền Kính Mờ Acrylic Đêm (Giao diện riêng)',
+    name: '🪟 Nền Kính Mờ Mica Fluent Đêm (Giao diện riêng)',
     type: 'image',
-    value: micaFluentWallpaper,
-    bg: `url('${micaFluentWallpaper}') center/cover no-repeat`,
+    value: micaFluentDarkWallpaper,
+    bg: `url('${micaFluentDarkWallpaper}') center/cover no-repeat`,
     previewStyle: {
       background:
-        'radial-gradient(circle at 18% 16%, rgba(56, 189, 248, 0.22) 0%, transparent 50%), linear-gradient(145deg, #0D131F 0%, #131C2E 55%, #0A0F19 100%)',
-      backgroundImage: `linear-gradient(145deg, rgba(11, 16, 27, 0.72) 0%, rgba(15, 23, 42, 0.78) 100%), url('${micaFluentWallpaper}')`,
+        'radial-gradient(circle at 20% 18%, rgba(96, 205, 255, 0.24) 0%, transparent 52%), linear-gradient(145deg, #0A0F1C 0%, #11182B 55%, #070B14 100%)',
+      backgroundImage: `url('${micaFluentDarkWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
@@ -671,13 +672,13 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
   },
   {
     id: 'theme-bg-porcelain-ceramic-light',
-    name: '🏺 Nền Gốm Sứ Thanh Hoa Men Lam Trắng (Giao diện riêng)',
+    name: '🏺 Nền Gốm Sứ Thanh Hoa Trơn Sáng (Giao diện riêng)',
     type: 'image',
     value: porcelainCeramicWallpaper,
     bg: `url('${porcelainCeramicWallpaper}') center/cover no-repeat`,
     previewStyle: {
       background:
-        'radial-gradient(circle at 16% 18%, rgba(29, 78, 216, 0.14) 0%, transparent 52%), linear-gradient(145deg, #F4F8FF 0%, #EBF2FE 52%, #E1ECFC 100%)',
+        'linear-gradient(145deg, #F4F8FF 0%, #EBF2FE 52%, #E1ECFC 100%)',
       backgroundImage: `url('${porcelainCeramicWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
@@ -687,13 +688,13 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
   },
   {
     id: 'theme-bg-porcelain-ceramic-dark',
-    name: '🏺 Nền Gốm Sứ Thanh Hoa Men Lam Đêm (Giao diện riêng)',
+    name: '🏺 Nền Gốm Sứ Thanh Hoa Trơn Đêm (Giao diện riêng)',
     type: 'image',
     value: porcelainCeramicDarkWallpaper,
     bg: `url('${porcelainCeramicDarkWallpaper}') center/cover no-repeat`,
     previewStyle: {
       background:
-        'radial-gradient(circle at 18% 18%, rgba(96, 165, 250, 0.22) 0%, transparent 52%), linear-gradient(145deg, #071022 0%, #0F1D38 52%, #050B18 100%)',
+        'linear-gradient(145deg, #071022 0%, #0F1D38 52%, #050B18 100%)',
       backgroundImage: `url('${porcelainCeramicDarkWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',

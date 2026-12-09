@@ -199,6 +199,7 @@ export type ThemeMediaAssetKey =
   | 'dark-flat-soft-ui'
   | 'liquid-glass'
   | 'mica-fluent'
+  | 'dark-mica-fluent'
   | 'cowhide-leather'
   | 'porcelain-ceramic'
   | 'porcelain-ceramic-dark'

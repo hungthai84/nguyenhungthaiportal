@@ -504,7 +504,7 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
               >
                 <WebIcon name="user-round" className="w-14 h-14 text-white/90 mb-2" />
                 <span className="font-play font-bold text-3xl tracking-wider text-white">NHT</span>
-                <span className="text-[11px] font-semibold tracking-widest uppercase text-sky-100/90 mt-1">
+                <span className="typo-overline font-semibold tracking-widest uppercase text-sky-100/90 mt-1">
                   CX Operations
                 </span>
               </div>

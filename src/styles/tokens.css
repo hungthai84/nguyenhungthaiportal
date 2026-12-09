@@ -1836,54 +1836,54 @@ html[data-card-style="dark-flat-soft-ui"],
   --pill-counter-color: #818CF8;
 }
 
-/* 15. FROSTED MICA EFFECT (KÍNH MỜ PHÂN LỚP · 10-COLOR SPECTRUM) */
+/* 15. FROSTED MICA EFFECT (KÍNH MỜ MICA FLUENT SÁNG · ICE PORCELAIN AZURE) */
 html[data-card-style="mica-fluent"],
 [data-theme="mica-fluent"] {
-  --color-primary: #EA1A7F;
-  --color-secondary: #5274FF;
-  --color-accent: #FF7C17;
-  --color-focus-ring: #5274FF;
-  --color-bg: #E8E2DC;
-  --color-surface: rgba(255, 255, 255, 0.30);
-  --color-surface-elevated: rgba(255, 255, 255, 0.42);
-  --color-heading: #1C0708;
-  --color-text: #1C0708;
-  --color-text-secondary: #4A4A4A;
-  --text-primary: #1C0708;
-  --text-secondary: #4A4A4A;
-  --text-muted: #5C534F;
-  --text-link: #5274FF;
-  --bg-card: rgba(255, 255, 255, 0.30);
-  --bg-subcard: rgba(255, 255, 255, 0.30);
-  --border-card: rgba(255, 255, 255, 0.38);
-  --border-subcard: rgba(255, 255, 255, 0.42);
-  --nav-pill-accent: #EA1A7F;
-  --pill-bg: rgba(255, 255, 255, 0.38);
-  --pill-bg-hover: rgba(255, 255, 255, 0.56);
-  --pill-border: rgba(255, 255, 255, 0.48);
-  --pill-border-hover: color-mix(in srgb, var(--nav-pill-accent, #EA1A7F) 44%, rgba(255, 255, 255, 0.65));
-  --pill-text: #1C0708;
-  --pill-title-color: #1C0708;
-  --pill-shadow: 0px 4px 7px 2px rgba(0, 0, 0, 0.09);
-  --pill-shadow-hover: 0px 6px 14px 2px rgba(82, 116, 255, 0.18);
+  --color-primary: #0067C0;
+  --color-secondary: #4F46E5;
+  --color-accent: #0284C7;
+  --color-focus-ring: #0067C0;
+  --color-bg: #EAF1FB;
+  --color-surface: rgba(248, 251, 255, 0.54);
+  --color-surface-elevated: rgba(255, 255, 255, 0.78);
+  --color-heading: #091124;
+  --color-text: #0F172A;
+  --color-text-secondary: #334155;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-link: #0067C0;
+  --bg-card: rgba(248, 251, 255, 0.64);
+  --bg-subcard: rgba(255, 255, 255, 0.76);
+  --border-card: rgba(255, 255, 255, 0.78);
+  --border-subcard: rgba(255, 255, 255, 0.84);
+  --nav-pill-accent: #0067C0;
+  --pill-bg: rgba(248, 251, 255, 0.72);
+  --pill-bg-hover: rgba(255, 255, 255, 0.92);
+  --pill-border: rgba(15, 23, 42, 0.11);
+  --pill-border-hover: color-mix(in srgb, var(--nav-pill-accent, #0067C0) 44%, rgba(255, 255, 255, 0.75));
+  --pill-text: #0F172A;
+  --pill-title-color: #0F172A;
+  --pill-shadow: 0 3px 10px -2px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --pill-shadow-hover: 0 8px 18px -4px rgba(0, 103, 192, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.96);
   --pill-blur: 20px;
-  --pill-divider: rgba(28, 7, 8, 0.16);
-  --pill-badge-bg: var(--nav-pill-accent, #EA1A7F);
-  --pill-badge-border: rgba(255, 255, 255, 0.48);
-  --pill-badge-icon: #FDFDFD;
-  --pill-badge-shadow: 0 2px 7px color-mix(in srgb, var(--nav-pill-accent, #EA1A7F) 32%, transparent);
-  --pill-active-bg: var(--nav-pill-accent, #EA1A7F);
-  --pill-active-border: rgba(255, 255, 255, 0.48);
-  --pill-active-text: #FDFDFD;
-  --pill-active-shadow: 0 8px 20px -4px color-mix(in srgb, var(--nav-pill-accent, #EA1A7F) 44%, transparent);
+  --pill-divider: rgba(15, 23, 42, 0.14);
+  --pill-badge-bg: var(--nav-pill-accent, #0067C0);
+  --pill-badge-border: rgba(255, 255, 255, 0.68);
+  --pill-badge-icon: #FFFFFF;
+  --pill-badge-shadow: 0 2px 7px color-mix(in srgb, var(--nav-pill-accent, #0067C0) 32%, transparent);
+  --pill-active-bg: var(--nav-pill-accent, #0067C0);
+  --pill-active-border: rgba(255, 255, 255, 0.42);
+  --pill-active-text: #FFFFFF;
+  --pill-active-shadow: 0 8px 20px -4px color-mix(in srgb, var(--nav-pill-accent, #0067C0) 42%, transparent);
   --pill-active-divider: rgba(255, 255, 255, 0.48);
   --pill-active-badge-bg: rgba(255, 255, 255, 0.24);
   --pill-active-badge-icon: #FFFFFF;
-  --pill-arrow-bg: rgba(255, 255, 255, 0.48);
-  --pill-arrow-hover: rgba(255, 255, 255, 0.72);
-  --pill-arrow-border: rgba(255, 255, 255, 0.48);
-  --pill-arrow-text: #5274FF;
-  --pill-counter-color: #1C0708;
+  --pill-arrow-bg: rgba(248, 251, 255, 0.78);
+  --pill-arrow-hover: rgba(255, 255, 255, 0.95);
+  --pill-arrow-border: rgba(15, 23, 42, 0.11);
+  --pill-arrow-text: #0067C0;
+  --pill-counter-color: #0F172A;
 }
 
 @media (max-width: 1023px) {

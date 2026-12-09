@@ -297,20 +297,25 @@ html:not([data-surface-depth="flat"]) :is(
   }
 
   html[data-card-style="porcelain-ceramic-light"] :is([data-section-card="true"], .bento-card, .education-course-card, .service-card, .domain-card, .home-hero-card):not(.page-main-card):not([data-main-card="true"]):hover {
-    border-color: rgba(29, 78, 216, 0.56) !important;
-    outline-color: rgba(29, 78, 216, 0.34) !important;
+    border-color: rgba(255, 255, 255, 0.96) !important;
+    outline: none !important;
+    outline-offset: 0 !important;
     box-shadow:
-      0 14px 30px -8px rgba(29, 78, 216, 0.20),
-      var(--qinghua-rim-card, var(--surface-secondary-shadow)) !important;
+      0 22px 42px -10px rgba(24, 54, 112, 0.22),
+      -5px -5px 14px rgba(255, 255, 255, 0.90),
+      inset 4px 5px 12px rgba(255, 255, 255, 1),
+      inset -5px -6px 15px rgba(132, 162, 208, 0.32) !important;
   }
 
   html[data-card-style="porcelain-ceramic-dark"] :is([data-section-card="true"], .bento-card, .education-course-card, .service-card, .domain-card, .home-hero-card):not(.page-main-card):not([data-main-card="true"]):hover {
-    border-color: rgba(96, 165, 250, 0.62) !important;
-    outline-color: rgba(226, 184, 107, 0.38) !important;
+    border-color: rgba(147, 197, 253, 0.38) !important;
+    outline: none !important;
+    outline-offset: 0 !important;
     box-shadow:
-      0 16px 34px -8px rgba(2, 7, 18, 0.78),
-      0 0 22px -4px rgba(59, 130, 246, 0.24),
-      var(--qinghua-rim-card, var(--surface-secondary-shadow)) !important;
+      0 24px 46px -10px rgba(2, 6, 18, 0.88),
+      0 0 24px -6px rgba(59, 130, 246, 0.24),
+      inset 4px 5px 12px rgba(191, 219, 254, 0.22),
+      inset -5px -6px 15px rgba(2, 6, 18, 0.74) !important;
   }
 
   html[data-card-style="brushed-metal-light"] :is([data-section-card="true"], .bento-card, .education-course-card, .service-card, .domain-card, .home-hero-card):not(.page-main-card):not([data-main-card="true"]):hover {

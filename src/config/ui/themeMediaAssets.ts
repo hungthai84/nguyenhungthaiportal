@@ -4,13 +4,14 @@ import deepOceanWallpaper from '@/assets/images/wallpaper_deep_ocean_17951757732
 import wpFlatSoftUi from '@/assets/images/wp_flat_soft_ui_1795447887016.jpg';
 import wpDarkFlatSoftUi from '@/assets/images/wp_dark_flat_soft_ui_1795447886342.jpg';
 import wpLiquidGlass from '@/assets/images/wp_liquid_glass_1795447886339.jpg';
-import wpPorcelainCeramicLight from '@/assets/images/qinghua_wallpaper_light_1796769189237.jpg';
-import wpPorcelainCeramicDark from '@/assets/images/qinghua_wallpaper_dark_1796769189361.jpg';
+import wpPorcelainCeramicLight from '@/assets/images/porcelain_glaze_light_1796774963873.jpg';
+import wpPorcelainCeramicDark from '@/assets/images/porcelain_glaze_dark_1796774964649.jpg';
 import wpBrushedMetal from '@/assets/images/wp_brushed_metal_1796588915857.jpg';
 import wpVelvetFabric from '@/assets/images/wp_velvet_fabric_1796588917854.jpg';
 import wpMarbleStone from '@/assets/images/wp_marble_stone_1796588918840.jpg';
 import wpCowhideLeather from '@/assets/images/wp_cowhide_leather_1796588920336.jpg';
-import wpMicaFluent from '@/assets/images/wp_mica_fluent_1796588919668.jpg';
+import wpMicaFluent from '@/assets/images/mica_fluent_bloom_light_1796773443442.jpg';
+import wpDarkMicaFluent from '@/assets/images/mica_fluent_bloom_dark_1796773455825.jpg';
 import type { ThemeBackgroundSpec, ThemeMediaAssetKey } from './theme.types';
 
 const MEDIA_URL_BY_KEY: Record<ThemeMediaAssetKey, string> = {
@@ -21,6 +22,7 @@ const MEDIA_URL_BY_KEY: Record<ThemeMediaAssetKey, string> = {
   'dark-flat-soft-ui': wpDarkFlatSoftUi,
   'liquid-glass': wpLiquidGlass,
   'mica-fluent': wpMicaFluent,
+  'dark-mica-fluent': wpDarkMicaFluent,
   'cowhide-leather': wpCowhideLeather,
   'porcelain-ceramic': wpPorcelainCeramicLight,
   'porcelain-ceramic-dark': wpPorcelainCeramicDark,

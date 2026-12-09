@@ -383,77 +383,77 @@ function createLiquidGlassDark(): MaterialAppearancePreset {
 
 function createMicaFluentLight(): MaterialAppearancePreset {
   const shadowShell =
-    '0 0 24px -4px rgba(15, 23, 42, 0.09), 0 8px 20px -6px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.82)';
+    '0 0 28px -4px rgba(15, 23, 42, 0.10), 0 10px 24px -6px rgba(0, 103, 192, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.88)';
   const shadowCard =
-    '0 8px 22px -6px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.85)';
+    '0 10px 24px -6px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.88)';
   const shadowCardHover =
-    '0 14px 30px -8px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.94)';
+    '0 16px 32px -8px rgba(0, 103, 192, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.96)';
   const shadowSubcard =
-    '0 4px 12px -4px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.80)';
+    '0 4px 12px -4px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.84)';
   const shadowSubcardHover =
-    '0 8px 18px -4px rgba(15, 23, 42, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.90)';
+    '0 8px 18px -4px rgba(0, 103, 192, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92)';
   const shadowFloating =
-    '0 20px 44px -10px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.92)';
+    '0 22px 46px -10px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.94)';
 
   return {
-    baseColor: 'rgba(248, 250, 252, 0.66)',
-    tintColor: 'rgba(241, 245, 249, 0.34)',
-    overlayColor: 'linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(241, 245, 249, 0.18) 100%)',
-    borderColor: 'rgba(255, 255, 255, 0.66)',
-    edgeDetailColor: 'rgba(255, 255, 255, 0.86)',
+    baseColor: 'rgba(248, 251, 255, 0.64)',
+    tintColor: 'rgba(224, 238, 255, 0.34)',
+    overlayColor: 'linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(232, 242, 255, 0.18) 100%)',
+    borderColor: 'rgba(255, 255, 255, 0.72)',
+    edgeDetailColor: 'rgba(255, 255, 255, 0.90)',
     supportsBlur: true,
-    defaultBlur: '26px',
-    defaultSaturation: '150%',
-    surfaceOpacity: 0.68,
+    defaultBlur: '24px',
+    defaultSaturation: '155%',
+    surfaceOpacity: 0.64,
     embossStyle: 'subtle-bevel',
-    previewSwatches: ['#F8FAFC', '#E2E8F0', '#CBD5E1'],
+    previewSwatches: ['#F8FBFF', '#0067C0', '#4F46E5'],
     previewBackground:
-      'linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(241, 245, 249, 0.62) 100%)',
-    previewBorder: 'rgba(255, 255, 255, 0.72)',
+      'linear-gradient(155deg, rgba(255, 255, 255, 0.80) 0%, rgba(234, 241, 251, 0.66) 100%)',
+    previewBorder: 'rgba(255, 255, 255, 0.76)',
     surfaces: buildSurfaceHierarchy({
-      pageBg: 'rgba(244, 246, 250, 0.38)',
-      headerBg: 'rgba(250, 252, 255, 0.56)',
-      mainBg: 'rgba(250, 252, 255, 0.56)',
+      pageBg: 'rgba(234, 241, 251, 0.42)',
+      headerBg: 'rgba(248, 251, 255, 0.54)',
+      mainBg: 'rgba(248, 251, 255, 0.54)',
       sectionBg: 'rgba(255, 255, 255, 0.68)',
-      subcardBg: 'rgba(255, 255, 255, 0.78)',
-      miniBg: 'rgba(255, 255, 255, 0.84)',
-      navBg: 'rgba(255, 255, 255, 0.72)',
+      subcardBg: 'rgba(255, 255, 255, 0.80)',
+      miniBg: 'rgba(255, 255, 255, 0.86)',
+      navBg: 'rgba(255, 255, 255, 0.76)',
       buttonBg: 'rgba(255, 255, 255, 0.78)',
-      inputBg: 'rgba(255, 255, 255, 0.84)',
-      modalBg: 'rgba(252, 253, 255, 0.88)',
-      popupBg: 'rgba(252, 253, 255, 0.90)',
-      tooltipBg: 'rgba(255, 255, 255, 0.94)',
-      tint: 'rgba(241, 245, 249, 0.25)',
-      borderShell: 'rgba(255, 255, 255, 0.66)',
-      borderSection: 'rgba(255, 255, 255, 0.72)',
-      borderSubcard: 'rgba(148, 163, 184, 0.22)',
-      borderInput: 'rgba(148, 163, 184, 0.30)',
-      borderFloating: 'rgba(255, 255, 255, 0.82)',
+      inputBg: 'rgba(255, 255, 255, 0.86)',
+      modalBg: 'rgba(248, 251, 255, 0.90)',
+      popupBg: 'rgba(248, 251, 255, 0.92)',
+      tooltipBg: 'rgba(255, 255, 255, 0.96)',
+      tint: 'rgba(224, 238, 255, 0.24)',
+      borderShell: 'rgba(255, 255, 255, 0.72)',
+      borderSection: 'rgba(255, 255, 255, 0.78)',
+      borderSubcard: 'rgba(148, 163, 184, 0.24)',
+      borderInput: 'rgba(0, 103, 192, 0.24)',
+      borderFloating: 'rgba(255, 255, 255, 0.86)',
       shadowShell,
       shadowCard,
       shadowCardHover,
       shadowSubcard,
       shadowSubcardHover,
       shadowFloating,
-      blurShell: '26px',
-      blurCard: '20px',
+      blurShell: '24px',
+      blurCard: '18px',
       blurSubcard: '14px',
-      blurFloating: '28px',
-      saturation: '150%',
-      highlightShell: 'inset 0 1px 0 rgba(255, 255, 255, 0.85)',
-      highlightCard: 'inset 0 1px 0 rgba(255, 255, 255, 0.88)',
-      highlightSubcard: 'inset 0 1px 0 rgba(255, 255, 255, 0.82)',
+      blurFloating: '26px',
+      saturation: '155%',
+      highlightShell: 'inset 0 1px 0 rgba(255, 255, 255, 0.88)',
+      highlightCard: 'inset 0 1px 0 rgba(255, 255, 255, 0.90)',
+      highlightSubcard: 'inset 0 1px 0 rgba(255, 255, 255, 0.84)',
       baseTexOpacity: 0.14,
     }),
     lighting: {
-      ambientGradient: 'linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, transparent 50%)',
-      rimHighlight: 'rgba(255, 255, 255, 0.85)',
-      innerDepth: 'inset 0 -1px 0 rgba(148, 163, 184, 0.14)',
+      ambientGradient: 'linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, transparent 50%)',
+      rimHighlight: 'rgba(255, 255, 255, 0.88)',
+      innerDepth: 'inset 0 -1px 0 rgba(0, 103, 192, 0.10)',
       glossLevel: 'satin',
     },
     reflection: {
-      sheenGradient: 'linear-gradient(160deg, rgba(255, 255, 255, 0.38) 0%, transparent 45%)',
-      insetReflection: 'inset 0 1px 0 rgba(255, 255, 255, 0.84)',
+      sheenGradient: 'linear-gradient(160deg, rgba(255, 255, 255, 0.42) 0%, transparent 45%)',
+      insetReflection: 'inset 0 1px 0 rgba(255, 255, 255, 0.88)',
       sheenOpacity: 0.34,
     },
     shadow: {
@@ -466,7 +466,7 @@ function createMicaFluentLight(): MaterialAppearancePreset {
     },
     texture: {
       cssPattern:
-        'radial-gradient(rgba(15, 23, 42, 0.03) 0.75px, transparent 0.75px), linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, transparent 100%)',
+        'radial-gradient(rgba(15, 23, 42, 0.025) 0.75px, transparent 0.75px), linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, transparent 100%)',
       imageAssetKey: 'mica-fluent',
       size: 'cover',
       position: 'center',
@@ -475,8 +475,8 @@ function createMicaFluentLight(): MaterialAppearancePreset {
       opacity: 0.14,
     },
     interaction: {
-      hoverBorderColor: 'rgba(255, 255, 255, 0.92)',
-      hoverSurfaceOverlay: 'rgba(255, 255, 255, 0.22)',
+      hoverBorderColor: 'rgba(0, 103, 192, 0.42)',
+      hoverSurfaceOverlay: 'rgba(255, 255, 255, 0.24)',
       activeInsetShadow: 'inset 0 1px 3px rgba(15, 23, 42, 0.10)',
       hoverSheenOpacity: 0.48,
     },
@@ -485,77 +485,77 @@ function createMicaFluentLight(): MaterialAppearancePreset {
 
 function createMicaFluentDark(): MaterialAppearancePreset {
   const shadowShell =
-    '0 0 28px -4px rgba(2, 6, 23, 0.56), 0 10px 24px -6px rgba(2, 6, 23, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14)';
+    '0 0 30px -4px rgba(2, 6, 23, 0.60), 0 10px 26px -6px rgba(56, 189, 248, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.16)';
   const shadowCard =
-    '0 10px 26px -6px rgba(2, 6, 23, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12)';
+    '0 10px 26px -6px rgba(2, 6, 23, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.14)';
   const shadowCardHover =
-    '0 16px 34px -8px rgba(2, 6, 23, 0.64), inset 0 1px 0 rgba(255, 255, 255, 0.20)';
+    '0 16px 34px -8px rgba(2, 6, 23, 0.66), inset 0 1px 0 rgba(96, 205, 255, 0.26)';
   const shadowSubcard =
-    '0 6px 14px -4px rgba(2, 6, 23, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.10)';
+    '0 6px 14px -4px rgba(2, 6, 23, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.12)';
   const shadowSubcardHover =
-    '0 10px 20px -4px rgba(2, 6, 23, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16)';
+    '0 10px 20px -4px rgba(2, 6, 23, 0.50), inset 0 1px 0 rgba(96, 205, 255, 0.20)';
   const shadowFloating =
-    '0 24px 54px -10px rgba(2, 6, 23, 0.76), inset 0 1px 0 rgba(255, 255, 255, 0.18)';
+    '0 24px 54px -10px rgba(2, 6, 23, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.20)';
 
   return {
-    baseColor: 'rgba(24, 30, 44, 0.72)',
-    tintColor: 'rgba(30, 41, 59, 0.38)',
-    overlayColor: 'linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 23, 42, 0.18) 100%)',
+    baseColor: 'rgba(17, 24, 42, 0.68)',
+    tintColor: 'rgba(30, 48, 82, 0.34)',
+    overlayColor: 'linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(10, 15, 28, 0.20) 100%)',
     borderColor: 'rgba(255, 255, 255, 0.14)',
-    edgeDetailColor: 'rgba(255, 255, 255, 0.22)',
+    edgeDetailColor: 'rgba(96, 205, 255, 0.26)',
     supportsBlur: true,
-    defaultBlur: '26px',
-    defaultSaturation: '140%',
-    surfaceOpacity: 0.74,
+    defaultBlur: '24px',
+    defaultSaturation: '150%',
+    surfaceOpacity: 0.68,
     embossStyle: 'subtle-bevel',
-    previewSwatches: ['#273142', '#1C2433', '#131924'],
+    previewSwatches: ['#12192B', '#60CDFF', '#818CF8'],
     previewBackground:
-      'linear-gradient(155deg, rgba(39, 49, 66, 0.78) 0%, rgba(24, 30, 44, 0.68) 100%)',
-    previewBorder: 'rgba(255, 255, 255, 0.16)',
+      'linear-gradient(155deg, rgba(24, 34, 58, 0.80) 0%, rgba(17, 24, 42, 0.70) 100%)',
+    previewBorder: 'rgba(96, 205, 255, 0.24)',
     surfaces: buildSurfaceHierarchy({
-      pageBg: 'rgba(15, 20, 30, 0.42)',
-      headerBg: 'rgba(26, 33, 48, 0.64)',
-      mainBg: 'rgba(26, 33, 48, 0.64)',
-      sectionBg: 'rgba(32, 41, 58, 0.74)',
-      subcardBg: 'rgba(38, 48, 68, 0.80)',
-      miniBg: 'rgba(42, 53, 74, 0.84)',
-      navBg: 'rgba(34, 43, 62, 0.76)',
-      buttonBg: 'rgba(38, 48, 68, 0.80)',
-      inputBg: 'rgba(20, 26, 39, 0.82)',
-      modalBg: 'rgba(24, 31, 46, 0.90)',
-      popupBg: 'rgba(26, 34, 50, 0.92)',
-      tooltipBg: 'rgba(18, 24, 36, 0.96)',
-      tint: 'rgba(255, 255, 255, 0.04)',
+      pageBg: 'rgba(10, 15, 28, 0.44)',
+      headerBg: 'rgba(17, 24, 42, 0.56)',
+      mainBg: 'rgba(17, 24, 42, 0.56)',
+      sectionBg: 'rgba(24, 34, 58, 0.66)',
+      subcardBg: 'rgba(34, 46, 76, 0.74)',
+      miniBg: 'rgba(38, 52, 84, 0.80)',
+      navBg: 'rgba(26, 36, 62, 0.74)',
+      buttonBg: 'rgba(32, 44, 72, 0.76)',
+      inputBg: 'rgba(14, 21, 38, 0.84)',
+      modalBg: 'rgba(17, 24, 42, 0.90)',
+      popupBg: 'rgba(20, 28, 48, 0.92)',
+      tooltipBg: 'rgba(14, 21, 38, 0.96)',
+      tint: 'rgba(96, 205, 255, 0.05)',
       borderShell: 'rgba(255, 255, 255, 0.14)',
-      borderSection: 'rgba(255, 255, 255, 0.12)',
-      borderSubcard: 'rgba(255, 255, 255, 0.10)',
-      borderInput: 'rgba(255, 255, 255, 0.16)',
-      borderFloating: 'rgba(255, 255, 255, 0.20)',
+      borderSection: 'rgba(255, 255, 255, 0.13)',
+      borderSubcard: 'rgba(255, 255, 255, 0.11)',
+      borderInput: 'rgba(96, 205, 255, 0.24)',
+      borderFloating: 'rgba(96, 205, 255, 0.26)',
       shadowShell,
       shadowCard,
       shadowCardHover,
       shadowSubcard,
       shadowSubcardHover,
       shadowFloating,
-      blurShell: '26px',
-      blurCard: '20px',
+      blurShell: '24px',
+      blurCard: '18px',
       blurSubcard: '14px',
-      blurFloating: '28px',
-      saturation: '140%',
-      highlightShell: 'inset 0 1px 0 rgba(255, 255, 255, 0.14)',
-      highlightCard: 'inset 0 1px 0 rgba(255, 255, 255, 0.12)',
-      highlightSubcard: 'inset 0 1px 0 rgba(255, 255, 255, 0.09)',
+      blurFloating: '26px',
+      saturation: '150%',
+      highlightShell: 'inset 0 1px 0 rgba(255, 255, 255, 0.16)',
+      highlightCard: 'inset 0 1px 0 rgba(255, 255, 255, 0.14)',
+      highlightSubcard: 'inset 0 1px 0 rgba(255, 255, 255, 0.10)',
       baseTexOpacity: 0.14,
     }),
     lighting: {
-      ambientGradient: 'linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, transparent 50%)',
+      ambientGradient: 'linear-gradient(180deg, rgba(96, 205, 255, 0.08) 0%, transparent 50%)',
       rimHighlight: 'rgba(255, 255, 255, 0.18)',
-      innerDepth: 'inset 0 -1px 0 rgba(2, 6, 23, 0.38)',
+      innerDepth: 'inset 0 -1px 0 rgba(2, 6, 23, 0.42)',
       glossLevel: 'satin',
     },
     reflection: {
       sheenGradient: 'linear-gradient(160deg, rgba(255, 255, 255, 0.10) 0%, transparent 45%)',
-      insetReflection: 'inset 0 1px 0 rgba(255, 255, 255, 0.14)',
+      insetReflection: 'inset 0 1px 0 rgba(255, 255, 255, 0.16)',
       sheenOpacity: 0.26,
     },
     shadow: {
@@ -568,8 +568,8 @@ function createMicaFluentDark(): MaterialAppearancePreset {
     },
     texture: {
       cssPattern:
-        'radial-gradient(rgba(255, 255, 255, 0.04) 0.75px, transparent 0.75px), linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, transparent 100%)',
-      imageAssetKey: 'mica-fluent',
+        'radial-gradient(rgba(255, 255, 255, 0.04) 0.75px, transparent 0.75px), linear-gradient(180deg, rgba(96, 205, 255, 0.06) 0%, transparent 100%)',
+      imageAssetKey: 'mica-fluent-dark',
       size: 'cover',
       position: 'center',
       repeat: 'no-repeat',
@@ -577,9 +577,9 @@ function createMicaFluentDark(): MaterialAppearancePreset {
       opacity: 0.12,
     },
     interaction: {
-      hoverBorderColor: 'rgba(255, 255, 255, 0.28)',
-      hoverSurfaceOverlay: 'rgba(255, 255, 255, 0.06)',
-      activeInsetShadow: 'inset 0 2px 5px rgba(2, 6, 23, 0.42)',
+      hoverBorderColor: 'rgba(96, 205, 255, 0.38)',
+      hoverSurfaceOverlay: 'rgba(96, 205, 255, 0.06)',
+      activeInsetShadow: 'inset 0 2px 5px rgba(2, 6, 23, 0.44)',
       hoverSheenOpacity: 0.4,
     },
   };
@@ -587,56 +587,56 @@ function createMicaFluentDark(): MaterialAppearancePreset {
 
 function createPorcelainLight(): MaterialAppearancePreset {
   const shadowShell =
-    '0 0 26px -4px rgba(15, 38, 92, 0.12), 0 8px 18px -6px rgba(29, 78, 216, 0.09), inset 0 2px 3px rgba(255, 255, 255, 0.98), inset 0 -1px 2px rgba(29, 78, 216, 0.12)';
+    '0 22px 46px -12px rgba(24, 54, 112, 0.19), 0 10px 22px -6px rgba(37, 99, 235, 0.10), -6px -6px 16px rgba(255, 255, 255, 0.85), inset 4px 5px 12px rgba(255, 255, 255, 0.98), inset -5px -7px 16px rgba(142, 170, 214, 0.30)';
   const shadowCard =
-    '0 12px 26px -8px rgba(15, 38, 92, 0.11), inset 0 1.5px 2px rgba(255, 255, 255, 0.96), inset 0 -1px 2px rgba(29, 78, 216, 0.09)';
+    '0 16px 34px -10px rgba(24, 54, 112, 0.17), -4px -4px 12px rgba(255, 255, 255, 0.82), inset 3px 4px 10px rgba(255, 255, 255, 0.96), inset -4px -5px 13px rgba(142, 170, 214, 0.28)';
   const shadowCardHover =
-    '0 18px 34px -8px rgba(15, 38, 92, 0.16), inset 0 2px 3px rgba(255, 255, 255, 1), inset 0 -1px 2px rgba(29, 78, 216, 0.14)';
+    '0 22px 42px -10px rgba(24, 54, 112, 0.22), -5px -5px 14px rgba(255, 255, 255, 0.90), inset 4px 5px 12px rgba(255, 255, 255, 1), inset -5px -6px 15px rgba(132, 162, 208, 0.32)';
   const shadowSubcard =
-    '0 5px 14px -4px rgba(15, 38, 92, 0.07), inset 0 1px 1.5px rgba(255, 255, 255, 0.92)';
+    '0 8px 20px -6px rgba(24, 54, 112, 0.13), inset 2px 3px 7px rgba(255, 255, 255, 0.94), inset -3px -4px 9px rgba(146, 173, 215, 0.24)';
   const shadowSubcardHover =
-    '0 9px 18px -4px rgba(15, 38, 92, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.96)';
+    '0 12px 26px -6px rgba(24, 54, 112, 0.18), inset 3px 4px 9px rgba(255, 255, 255, 0.98), inset -4px -5px 11px rgba(138, 168, 212, 0.28)';
   const shadowFloating =
-    '0 24px 48px -10px rgba(15, 38, 92, 0.20), inset 0 2px 3px rgba(255, 255, 255, 0.98)';
+    '0 26px 54px -12px rgba(24, 54, 112, 0.24), inset 4px 5px 12px rgba(255, 255, 255, 0.98), inset -5px -7px 16px rgba(142, 170, 214, 0.28)';
   const glazeShell =
-    'radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.35) 38%, transparent 66%), radial-gradient(circle at 88% 86%, rgba(29, 78, 216, 0.07) 0%, transparent 56%), linear-gradient(145deg, #FFFFFF 0%, #F7FAFF 56%, #ECF3FE 100%)';
+    'linear-gradient(148deg, #FFFFFF 0%, #F5F9FF 50%, #E4EEFC 100%)';
 
-  const qinghuaPatternLight =
-    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%231D4ED8' stroke-opacity='0.34' stroke-width='1.05'%3E%3Cellipse cx='80' cy='58' rx='7' ry='15'/%3E%3Cellipse cx='80' cy='102' rx='7' ry='15'/%3E%3Cellipse cx='58' cy='80' rx='15' ry='7'/%3E%3Cellipse cx='102' cy='80' rx='15' ry='7'/%3E%3Cellipse cx='64.5' cy='64.5' rx='6.5' ry='14' transform='rotate(-45 64.5 64.5)'/%3E%3Cellipse cx='95.5' cy='64.5' rx='6.5' ry='14' transform='rotate(45 95.5 64.5)'/%3E%3Cellipse cx='64.5' cy='95.5' rx='6.5' ry='14' transform='rotate(45 64.5 95.5)'/%3E%3Cellipse cx='95.5' cy='95.5' rx='6.5' ry='14' transform='rotate(-45 95.5 95.5)'/%3E%3Ccircle cx='80' cy='80' r='11' stroke-dasharray='2.2 2.2'/%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='160' cy='0' r='22'/%3E%3Ccircle cx='0' cy='160' r='22'/%3E%3Ccircle cx='160' cy='160' r='22'/%3E%3Ccircle cx='0' cy='0' r='12' stroke-dasharray='2 2'/%3E%3Ccircle cx='160' cy='0' r='12' stroke-dasharray='2 2'/%3E%3Ccircle cx='0' cy='160' r='12' stroke-dasharray='2 2'/%3E%3Ccircle cx='160' cy='160' r='12' stroke-dasharray='2 2'/%3E%3Cpath d='M62 62 C48 48 42 28 24 22 C36 34 38 48 22 46'/%3E%3Cpath d='M98 62 C112 48 118 28 136 22 C124 34 122 48 138 46'/%3E%3Cpath d='M62 98 C48 112 42 132 24 138 C36 126 38 112 22 114'/%3E%3Cpath d='M98 98 C112 112 118 132 136 138 C124 126 122 112 138 114'/%3E%3C/g%3E%3Cg fill='%231D4ED8' fill-opacity='0.14'%3E%3Ccircle cx='80' cy='80' r='7'/%3E%3Ccircle cx='80' cy='16' r='2.4'/%3E%3Ccircle cx='80' cy='144' r='2.4'/%3E%3Ccircle cx='16' cy='80' r='2.4'/%3E%3Ccircle cx='144' cy='80' r='2.4'/%3E%3C/g%3E%3Cg fill='%23C59B4E' fill-opacity='0.48'%3E%3Ccircle cx='80' cy='80' r='3'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='160' cy='0' r='4'/%3E%3Ccircle cx='0' cy='160' r='4'/%3E%3Ccircle cx='160' cy='160' r='4'/%3E%3C/g%3E%3C/svg%3E\")";
+  const plainGlazeSheenLight =
+    'radial-gradient(125% 95% at 18% 12%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.45) 42%, transparent 74%), linear-gradient(148deg, rgba(255, 255, 255, 0.65) 0%, rgba(219, 232, 251, 0.22) 100%)';
 
   return {
-    baseColor: '#F7FAFF',
-    tintColor: 'rgba(29, 78, 216, 0.04)',
-    overlayColor: 'linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, transparent 55%)',
-    borderColor: '#B8CEF0',
-    edgeDetailColor: 'rgba(29, 78, 216, 0.28)',
+    baseColor: '#F5F9FF',
+    tintColor: 'rgba(29, 78, 216, 0.025)',
+    overlayColor: 'radial-gradient(120% 90% at 18% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 62%)',
+    borderColor: 'rgba(255, 255, 255, 0.92)',
+    edgeDetailColor: 'rgba(29, 78, 216, 0.22)',
     supportsBlur: false,
     defaultBlur: '0px',
     defaultSaturation: '100%',
     surfaceOpacity: 1,
     embossStyle: 'glazed-rim',
-    previewSwatches: ['#FFFFFF', '#1D4ED8', '#C59B4E'],
+    previewSwatches: ['#FFFFFF', '#1D4ED8', '#D7E5F9'],
     previewBackground: glazeShell,
-    previewBorder: '#B8CEF0',
+    previewBorder: 'rgba(255, 255, 255, 0.92)',
     surfaces: buildSurfaceHierarchy({
-      pageBg: '#F2F6FD',
+      pageBg: '#EEF4FD',
       headerBg: glazeShell,
       mainBg: glazeShell,
-      sectionBg: 'radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.98) 0%, transparent 52%), linear-gradient(145deg, #FFFFFF 0%, #F8FBFF 58%, #EEF4FE 100%)',
-      subcardBg: 'linear-gradient(145deg, #F6FAFF 0%, #EBF2FC 100%)',
-      miniBg: '#F0F5FE',
-      navBg: 'linear-gradient(145deg, #FFFFFF 0%, #EDF4FF 100%)',
-      buttonBg: 'linear-gradient(145deg, #FFFFFF 0%, #EDF4FF 100%)',
-      inputBg: '#FFFFFF',
-      modalBg: 'linear-gradient(145deg, #FFFFFF 0%, #F4F8FF 100%)',
-      popupBg: 'linear-gradient(145deg, #FFFFFF 0%, #F4F8FF 100%)',
+      sectionBg: 'linear-gradient(148deg, #FFFFFF 0%, #F5F9FF 54%, #E6EFFC 100%)',
+      subcardBg: 'linear-gradient(148deg, #FAFBFD 0%, #EDF3FC 55%, #E2ECFA 100%)',
+      miniBg: '#EFF5FE',
+      navBg: 'linear-gradient(148deg, #FFFFFF 0%, #EBF2FE 100%)',
+      buttonBg: 'linear-gradient(148deg, #FFFFFF 0%, #E8F0FC 100%)',
+      inputBg: '#F8FBFF',
+      modalBg: 'linear-gradient(148deg, #FFFFFF 0%, #EDF4FE 100%)',
+      popupBg: 'linear-gradient(148deg, #FFFFFF 0%, #EDF4FE 100%)',
       tooltipBg: '#F8FBFF',
-      tint: 'rgba(29, 78, 216, 0.03)',
-      borderShell: '#B8CEF0',
-      borderSection: '#C2D5F3',
-      borderSubcard: '#CCDDF6',
-      borderInput: '#AEC6EC',
-      borderFloating: '#B6CCF0',
+      tint: 'rgba(29, 78, 216, 0.02)',
+      borderShell: 'rgba(255, 255, 255, 0.92)',
+      borderSection: 'rgba(255, 255, 255, 0.88)',
+      borderSubcard: 'rgba(255, 255, 255, 0.84)',
+      borderInput: 'rgba(182, 206, 240, 0.65)',
+      borderFloating: 'rgba(255, 255, 255, 0.92)',
       shadowShell,
       shadowCard,
       shadowCardHover,
@@ -648,21 +648,21 @@ function createPorcelainLight(): MaterialAppearancePreset {
       blurSubcard: '0px',
       blurFloating: '0px',
       saturation: '100%',
-      highlightShell: 'inset 0 2px 3px rgba(255, 255, 255, 0.98)',
-      highlightCard: 'inset 0 1.5px 2px rgba(255, 255, 255, 0.95)',
-      highlightSubcard: 'inset 0 1px 1.5px rgba(255, 255, 255, 0.90)',
-      baseTexOpacity: 0.18,
+      highlightShell: 'inset 4px 5px 12px rgba(255, 255, 255, 0.98)',
+      highlightCard: 'inset 3px 4px 10px rgba(255, 255, 255, 0.96)',
+      highlightSubcard: 'inset 2px 3px 7px rgba(255, 255, 255, 0.94)',
+      baseTexOpacity: 0.06,
     }),
     lighting: {
-      ambientGradient: 'radial-gradient(circle at 15% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 54%)',
+      ambientGradient: 'radial-gradient(125% 95% at 18% 12%, rgba(255, 255, 255, 0.92) 0%, transparent 64%)',
       rimHighlight: 'rgba(255, 255, 255, 0.98)',
-      innerDepth: 'inset 0 -1px 2px rgba(29, 78, 216, 0.12)',
+      innerDepth: 'inset -4px -5px 14px rgba(142, 170, 214, 0.28)',
       glossLevel: 'glazed',
     },
     reflection: {
-      sheenGradient: 'linear-gradient(125deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 48%)',
-      insetReflection: 'inset 0 2px 3px rgba(255, 255, 255, 0.98), inset 0 -1px 2px rgba(29, 78, 216, 0.14)',
-      sheenOpacity: 0.52,
+      sheenGradient: 'linear-gradient(125deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 50%)',
+      insetReflection: 'inset 3px 4px 10px rgba(255, 255, 255, 0.96), inset -4px -5px 12px rgba(142, 170, 214, 0.26)',
+      sheenOpacity: 0.50,
     },
     shadow: {
       shell: shadowShell,
@@ -673,75 +673,75 @@ function createPorcelainLight(): MaterialAppearancePreset {
       floating: shadowFloating,
     },
     texture: {
-      cssPattern: qinghuaPatternLight,
+      cssPattern: plainGlazeSheenLight,
       imageAssetKey: 'porcelain-ceramic-macro',
-      size: '160px 160px',
+      size: 'cover',
       position: 'center',
-      repeat: 'repeat',
-      blendMode: 'multiply',
-      opacity: 0.18,
+      repeat: 'no-repeat',
+      blendMode: 'soft-light',
+      opacity: 0.08,
     },
     interaction: {
-      hoverBorderColor: '#8FB2E8',
-      hoverSurfaceOverlay: 'rgba(255, 255, 255, 0.25)',
+      hoverBorderColor: '#1D4ED8',
+      hoverSurfaceOverlay: 'rgba(255, 255, 255, 0.24)',
       activeInsetShadow: 'inset 0 2px 4px rgba(15, 38, 92, 0.10)',
-      hoverSheenOpacity: 0.68,
+      hoverSheenOpacity: 0.62,
     },
   };
 }
 
 function createPorcelainDark(): MaterialAppearancePreset {
   const shadowShell =
-    '0 0 30px -4px rgba(2, 7, 18, 0.76), 0 10px 22px -6px rgba(37, 99, 235, 0.16), inset 0 1.5px 2px rgba(191, 219, 254, 0.18), inset 0 -1px 2px rgba(147, 197, 253, 0.10)';
+    '0 24px 52px -12px rgba(2, 6, 18, 0.86), 0 10px 24px -6px rgba(37, 99, 235, 0.22), -4px -4px 14px rgba(96, 165, 250, 0.09), inset 4px 5px 12px rgba(191, 219, 254, 0.18), inset -6px -8px 18px rgba(2, 6, 18, 0.72)';
   const shadowCard =
-    '0 14px 28px -8px rgba(2, 7, 18, 0.68), inset 0 1px 2px rgba(191, 219, 254, 0.14)';
+    '0 18px 38px -10px rgba(2, 6, 18, 0.80), -3px -3px 10px rgba(96, 165, 250, 0.08), inset 3px 4px 10px rgba(191, 219, 254, 0.16), inset -5px -6px 14px rgba(2, 6, 18, 0.68)';
   const shadowCardHover =
-    '0 20px 38px -8px rgba(2, 7, 18, 0.78), inset 0 1.5px 2px rgba(191, 219, 254, 0.24)';
+    '0 24px 46px -10px rgba(2, 6, 18, 0.88), 0 0 24px -6px rgba(59, 130, 246, 0.24), inset 4px 5px 12px rgba(191, 219, 254, 0.22), inset -5px -6px 15px rgba(2, 6, 18, 0.74)';
   const shadowSubcard =
-    '0 8px 16px -6px rgba(2, 7, 18, 0.56), inset 0 1px 1px rgba(191, 219, 254, 0.11)';
+    '0 10px 22px -6px rgba(2, 6, 18, 0.65), inset 2px 3px 7px rgba(191, 219, 254, 0.14), inset -3px -5px 10px rgba(2, 6, 18, 0.62)';
   const shadowSubcardHover =
-    '0 12px 22px -6px rgba(2, 7, 18, 0.66), inset 0 1px 1.5px rgba(191, 219, 254, 0.18)';
+    '0 14px 28px -6px rgba(2, 6, 18, 0.74), inset 3px 4px 9px rgba(191, 219, 254, 0.20), inset -4px -5px 12px rgba(2, 6, 18, 0.68)';
   const shadowFloating =
-    '0 26px 56px -12px rgba(2, 7, 18, 0.84), inset 0 1.5px 2px rgba(191, 219, 254, 0.20)';
+    '0 28px 58px -12px rgba(2, 6, 18, 0.88), inset 4px 5px 12px rgba(191, 219, 254, 0.20), inset -5px -7px 16px rgba(2, 6, 18, 0.74)';
   const glazeDark =
-    'radial-gradient(circle at 16% 12%, rgba(147, 197, 253, 0.14) 0%, transparent 48%), linear-gradient(145deg, #16294C 0%, #0F1D38 56%, #091326 100%)';
+    'linear-gradient(148deg, #1A315A 0%, #102140 52%, #081226 100%)';
 
-  const qinghuaPatternDark =
-    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%2360A5FA' stroke-opacity='0.38' stroke-width='1.05'%3E%3Cellipse cx='80' cy='58' rx='7' ry='15'/%3E%3Cellipse cx='80' cy='102' rx='7' ry='15'/%3E%3Cellipse cx='58' cy='80' rx='15' ry='7'/%3E%3Cellipse cx='102' cy='80' rx='15' ry='7'/%3E%3Cellipse cx='64.5' cy='64.5' rx='6.5' ry='14' transform='rotate(-45 64.5 64.5)'/%3E%3Cellipse cx='95.5' cy='64.5' rx='6.5' ry='14' transform='rotate(45 95.5 64.5)'/%3E%3Cellipse cx='64.5' cy='95.5' rx='6.5' ry='14' transform='rotate(45 64.5 95.5)'/%3E%3Cellipse cx='95.5' cy='95.5' rx='6.5' ry='14' transform='rotate(-45 95.5 95.5)'/%3E%3Ccircle cx='80' cy='80' r='11' stroke-dasharray='2.2 2.2'/%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='160' cy='0' r='22'/%3E%3Ccircle cx='0' cy='160' r='22'/%3E%3Ccircle cx='160' cy='160' r='22'/%3E%3Ccircle cx='0' cy='0' r='12' stroke-dasharray='2 2'/%3E%3Ccircle cx='160' cy='0' r='12' stroke-dasharray='2 2'/%3E%3Ccircle cx='0' cy='160' r='12' stroke-dasharray='2 2'/%3E%3Ccircle cx='160' cy='160' r='12' stroke-dasharray='2 2'/%3E%3Cpath d='M62 62 C48 48 42 28 24 22 C36 34 38 48 22 46'/%3E%3Cpath d='M98 62 C112 48 118 28 136 22 C124 34 122 48 138 46'/%3E%3Cpath d='M62 98 C48 112 42 132 24 138 C36 126 38 112 22 114'/%3E%3Cpath d='M98 98 C112 112 118 132 136 138 C124 126 122 112 138 114'/%3E%3C/g%3E%3Cg fill='%2360A5FA' fill-opacity='0.14'%3E%3Ccircle cx='80' cy='80' r='7'/%3E%3Ccircle cx='80' cy='16' r='2.4'/%3E%3Ccircle cx='80' cy='144' r='2.4'/%3E%3Ccircle cx='16' cy='80' r='2.4'/%3E%3Ccircle cx='144' cy='80' r='2.4'/%3E%3C/g%3E%3Cg fill='%23E2B86B' fill-opacity='0.52'%3E%3Ccircle cx='80' cy='80' r='3'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='160' cy='0' r='4'/%3E%3Ccircle cx='0' cy='160' r='4'/%3E%3Ccircle cx='160' cy='160' r='4'/%3E%3C/g%3E%3C/svg%3E\")";
+  const plainGlazeSheenDark =
+    'radial-gradient(125% 95% at 18% 12%, rgba(147, 197, 253, 0.22) 0%, rgba(59, 130, 246, 0.08) 42%, transparent 74%), linear-gradient(148deg, rgba(191, 219, 254, 0.12) 0%, rgba(6, 14, 31, 0.30) 100%)';
 
   return {
     baseColor: '#0F1D38',
-    tintColor: 'rgba(96, 165, 250, 0.08)',
-    overlayColor: 'linear-gradient(135deg, rgba(191, 219, 254, 0.10) 0%, transparent 52%)',
-    borderColor: 'rgba(147, 197, 253, 0.28)',
-    edgeDetailColor: 'rgba(147, 197, 253, 0.36)',
+    tintColor: 'rgba(96, 165, 250, 0.05)',
+    overlayColor: 'radial-gradient(120% 90% at 18% 12%, rgba(147, 197, 253, 0.16) 0%, transparent 60%)',
+    borderColor: 'rgba(147, 197, 253, 0.24)',
+    edgeDetailColor: 'rgba(96, 165, 250, 0.26)',
     supportsBlur: false,
     defaultBlur: '0px',
     defaultSaturation: '100%',
     surfaceOpacity: 1,
     embossStyle: 'glazed-rim',
-    previewSwatches: ['#0F1D38', '#60A5FA', '#E2B86B'],
+    previewSwatches: ['#0F1D38', '#60A5FA', '#1B335E'],
     previewBackground: glazeDark,
-    previewBorder: 'rgba(147, 197, 253, 0.30)',
+    previewBorder: 'rgba(147, 197, 253, 0.24)',
     surfaces: buildSurfaceHierarchy({
-      pageBg: '#081124',
+      pageBg: '#071022',
       headerBg: glazeDark,
       mainBg: glazeDark,
-      sectionBg: 'linear-gradient(145deg, #192E54 0%, #112140 58%, #0B162C 100%)',
-      subcardBg: 'linear-gradient(145deg, #15284A 0%, #0E1B33 100%)',
+      sectionBg: 'linear-gradient(148deg, #1B335E 0%, #112242 54%, #09142B 100%)',
+      subcardBg: 'linear-gradient(148deg, #162B50 0%, #0E1D39 100%)',
       miniBg: '#122240',
-      navBg: 'linear-gradient(145deg, #182C51 0%, #101F3B 100%)',
-      buttonBg: 'linear-gradient(145deg, #1B315A 0%, #122343 100%)',
+      navBg: 'linear-gradient(148deg, #192F56 0%, #0F1E3A 100%)',
+      buttonBg: 'linear-gradient(148deg, #1C3561 0%, #112242 100%)',
       inputBg: '#0C172D',
-      modalBg: 'linear-gradient(145deg, #16294C 0%, #0D1930 100%)',
-      popupBg: 'linear-gradient(145deg, #16294C 0%, #0D1930 100%)',
+      modalBg: 'linear-gradient(148deg, #182E54 0%, #0D1930 100%)',
+      popupBg: 'linear-gradient(148deg, #182E54 0%, #0D1930 100%)',
       tooltipBg: '#0A1428',
-      tint: 'rgba(96, 165, 250, 0.06)',
-      borderShell: 'rgba(147, 197, 253, 0.30)',
-      borderSection: 'rgba(147, 197, 253, 0.24)',
+      tint: 'rgba(96, 165, 250, 0.05)',
+      borderShell: 'rgba(147, 197, 253, 0.24)',
+      borderSection: 'rgba(147, 197, 253, 0.22)',
       borderSubcard: 'rgba(147, 197, 253, 0.18)',
-      borderInput: 'rgba(147, 197, 253, 0.28)',
-      borderFloating: 'rgba(147, 197, 253, 0.34)',
+      borderInput: 'rgba(96, 165, 250, 0.30)',
+      borderFloating: 'rgba(147, 197, 253, 0.26)',
       shadowShell,
       shadowCard,
       shadowCardHover,
@@ -753,20 +753,20 @@ function createPorcelainDark(): MaterialAppearancePreset {
       blurSubcard: '0px',
       blurFloating: '0px',
       saturation: '100%',
-      highlightShell: 'inset 0 1.5px 2px rgba(191, 219, 254, 0.18)',
-      highlightCard: 'inset 0 1px 2px rgba(191, 219, 254, 0.14)',
-      highlightSubcard: 'inset 0 1px 1px rgba(191, 219, 254, 0.10)',
-      baseTexOpacity: 0.2,
+      highlightShell: 'inset 4px 5px 12px rgba(191, 219, 254, 0.18)',
+      highlightCard: 'inset 3px 4px 10px rgba(191, 219, 254, 0.16)',
+      highlightSubcard: 'inset 2px 3px 7px rgba(191, 219, 254, 0.14)',
+      baseTexOpacity: 0.06,
     }),
     lighting: {
-      ambientGradient: 'radial-gradient(circle at 16% 12%, rgba(191, 219, 254, 0.14) 0%, transparent 50%)',
-      rimHighlight: 'rgba(191, 219, 254, 0.22)',
-      innerDepth: 'inset 0 -1px 2px rgba(2, 7, 18, 0.56)',
+      ambientGradient: 'radial-gradient(125% 95% at 18% 12%, rgba(147, 197, 253, 0.20) 0%, transparent 60%)',
+      rimHighlight: 'rgba(191, 219, 254, 0.24)',
+      innerDepth: 'inset -5px -6px 14px rgba(2, 6, 18, 0.68)',
       glossLevel: 'glazed',
     },
     reflection: {
-      sheenGradient: 'linear-gradient(125deg, rgba(191, 219, 254, 0.14) 0%, transparent 48%)',
-      insetReflection: 'inset 0 1.5px 2px rgba(191, 219, 254, 0.18)',
+      sheenGradient: 'linear-gradient(125deg, rgba(191, 219, 254, 0.18) 0%, transparent 50%)',
+      insetReflection: 'inset 3px 4px 10px rgba(191, 219, 254, 0.18), inset -4px -5px 12px rgba(2, 6, 18, 0.62)',
       sheenOpacity: 0.42,
     },
     shadow: {
@@ -778,19 +778,19 @@ function createPorcelainDark(): MaterialAppearancePreset {
       floating: shadowFloating,
     },
     texture: {
-      cssPattern: qinghuaPatternDark,
+      cssPattern: plainGlazeSheenDark,
       imageAssetKey: 'porcelain-ceramic-bg',
-      size: '160px 160px',
+      size: 'cover',
       position: 'center',
-      repeat: 'repeat',
+      repeat: 'no-repeat',
       blendMode: 'screen',
-      opacity: 0.22,
+      opacity: 0.08,
     },
     interaction: {
-      hoverBorderColor: 'rgba(191, 219, 254, 0.48)',
+      hoverBorderColor: 'rgba(191, 219, 254, 0.56)',
       hoverSurfaceOverlay: 'rgba(147, 197, 253, 0.06)',
       activeInsetShadow: 'inset 0 2px 5px rgba(2, 7, 18, 0.55)',
-      hoverSheenOpacity: 0.55,
+      hoverSheenOpacity: 0.52,
     },
   };
 }
@@ -2265,14 +2265,15 @@ const BUILT_IN_MATERIAL_PRESETS: Record<BuiltInMaterialId, MaterialPreset> = {
     shortLabelVi: 'Mica Fluent',
     shortLabelEn: 'Mica Fluent',
     descriptionVi:
-      'Bề mặt Mica mờ phân lớp mịn, hòa sắc nền dịu nhẹ với độ bão hòa cân bằng và viền ánh sáng tinh tế.',
+      'Bề mặt kính mờ Mica Fluent bán trong suốt đồng bộ cùng ánh sáng xanh Azure và nền Acrylic phân lớp mịn.',
     descriptionEn:
-      'Layered translucent Mica surfaces with smooth frosted diffusion, balanced saturation, and subtle edge luminance.',
+      'Layered translucent Mica Fluent Acrylic surfaces with Azure luminescence, smooth frosted diffusion, and high readability.',
     category: 'optical',
     icon: 'layers',
     previewAssetKey: 'mica-fluent',
-    traitsVi: ['Mờ phân lớp', 'Ánh sáng dịu', 'Dễ đọc cao'],
-    traitsEn: ['Layered Frost', 'Soft Diffusion', 'High Clarity'],
+    previewAssetKeyDark: 'mica-fluent-dark',
+    traitsVi: ['Mờ phân lớp', 'Ánh sáng Azure', 'Dễ đọc cao'],
+    traitsEn: ['Layered Frost', 'Azure Luminance', 'High Clarity'],
     isTranslucent: true,
     light: createMicaFluentLight(),
     dark: createMicaFluentDark(),
@@ -2284,15 +2285,15 @@ const BUILT_IN_MATERIAL_PRESETS: Record<BuiltInMaterialId, MaterialPreset> = {
     shortLabelVi: 'Gốm Sứ',
     shortLabelEn: 'Porcelain',
     descriptionVi:
-      'Bề mặt men sứ bóng mịn trang trí hoa văn liên hoa dây leo Thanh Hoa men lam tinh xảo cùng viền chỉ vàng gốm sứ.',
+      'Bề mặt men gốm sứ Thanh Hoa trơn mịn không hoa văn kết hợp đường line viền thẳng men lam Cobalt và chỉ vàng tinh giản.',
     descriptionEn:
-      'Fine glazed Qinghua porcelain etched with cobalt lotus scrollwork, kiln-gold rim filigree, and smooth ceramic depth.',
+      'Pure unpatterned glazed Qinghua porcelain surfaces framed by crisp straight cobalt and kiln-gold architectural border lines.',
     category: 'ceramic-stone',
     icon: 'sparkles',
     previewAssetKey: 'porcelain-ceramic-preview',
     previewAssetKeyDark: 'porcelain-ceramic-bg',
-    traitsVi: ['Hoa văn Thanh Hoa', 'Men sứ bóng', 'Chỉ vàng men lam'],
-    traitsEn: ['Qinghua Floral', 'Glazed Finish', 'Cobalt & Gold'],
+    traitsVi: ['Men sứ trơn', 'Line viền thẳng', 'Men lam & vàng'],
+    traitsEn: ['Plain Glaze', 'Straight Lines', 'Cobalt & Gold'],
     isTranslucent: false,
     light: createPorcelainLight(),
     dark: createPorcelainDark(),

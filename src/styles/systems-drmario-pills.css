@@ -488,11 +488,21 @@ html:is(
   [data-card-style="dark-mica-fluent"],
   [data-card-style="neumorphism-soft-ui-dark"]
 ) #systems-page-container #systems-pill-cards-grid .drmario-v2-card {
-  --pill-bg: linear-gradient(165deg, rgba(24, 34, 54, 0.94) 0%, rgba(15, 23, 42, 0.97) 100%);
-  --pill-text: #f8fafc;
-  --pill-muted: #cbd5e1;
-  --pill-border: rgba(255, 255, 255, 0.16);
-  --pill-btn-bg: rgba(255, 255, 255, 0.09);
+  --pill-bg: linear-gradient(165deg, rgba(24, 34, 58, 0.92) 0%, rgba(10, 15, 28, 0.96) 100%);
+  --pill-text: #F8FAFC;
+  --pill-muted: #CBD5E1;
+  --pill-border: rgba(96, 205, 255, 0.22);
+  --pill-btn-bg: rgba(96, 205, 255, 0.12);
+}
+
+html[data-card-style="mica-fluent"] #systems-page-container #systems-pill-cards-grid .drmario-v2-card {
+  --pill-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.86) 0%, rgba(234, 241, 251, 0.76) 100%);
+  --pill-text: #0F172A;
+  --pill-muted: #334155;
+  --pill-border: rgba(0, 103, 192, 0.18);
+  --pill-btn-bg: rgba(0, 103, 192, 0.10);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
 }
 
 html[data-card-style="liquid-glass"] #systems-page-container #systems-pill-cards-grid .drmario-v2-card {

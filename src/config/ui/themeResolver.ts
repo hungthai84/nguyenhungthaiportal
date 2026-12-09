@@ -390,7 +390,7 @@ export function resolveThemeConfig(input: ThemeResolutionInput = {}): ResolvedTh
   const familyDef = THEME_FAMILY_DEFINITIONS.find((f) => f.id === entry.config.familyId);
 
   // Layer 2: Family & Effect defaults
-  const effectId: ThemeEffectId = entry.effectId || familyDef?.defaultEffectId || 'liquid-glass';
+  const effectId: ThemeEffectId = entry.effectId || familyDef?.defaultEffectId || 'cowhide-leather';
   const effect = getThemeEffectDefinition(effectId);
   const capabilities: ThemeCapabilities = {
     ...effect.capabilities,
@@ -676,10 +676,10 @@ export function resolveThemeFamilyId(rawFamily: string | null | undefined): Acti
   if (!rawFamily || typeof rawFamily !== 'string') return null;
   const normalized = rawFamily.trim().toLowerCase();
   if (normalized === 'glassmorphism' || normalized === 'iridescent-liquid-glass') {
-    return 'liquid-glass';
+    return 'cowhide-leather';
   }
   if (normalized === 'frost-ice-neu') {
-    return 'flat-soft-ui';
+    return 'cowhide-leather';
   }
   const match = THEME_FAMILY_DEFINITIONS.find((f) => f.id === normalized);
   return match ? match.id : null;

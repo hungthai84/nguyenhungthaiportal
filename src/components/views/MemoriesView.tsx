@@ -45,9 +45,13 @@ const FLIP_LAYOUT_TRANSITION = {
   },
 };
 
+/* Curated Pinterest waterfall row spans (8px track units) before natural ratio measurement */
+const PINTEREST_DEFAULT_SPANS = [36, 25, 42, 29, 38, 27, 34, 44, 31, 37, 26, 40];
+
 /**
- * Thẻ kỷ niệm áp dụng bố cục Flip Expandable Grid:
- * - Click vào thẻ để phóng to mượt 2x2 (FLIP layout transition), hiển thị lớp màu chuyển mượt
+ * Thẻ kỷ niệm bố cục Pinterest Masonry Waterfall kết hợp hiệu ứng FLIP click phóng lớn:
+ * - Tự điều chỉnh chiều cao theo tỷ lệ tự nhiên của từng bức ảnh (kiểu Pinterest)
+ * - Click vào thẻ để phóng to mượt 2 cột (FLIP layout transition), hiển thị lớp màu chuyển mượt
  *   cùng phần mô tả trượt lên (.details-view)
  * - Hỗ trợ "Đưa lên đầu" (Move to top) và mở Lightbox xem toàn màn hình
  * - Giữ nguyên 100% dữ liệu MEMORIES_DATA
@@ -66,9 +70,32 @@ const FlipMemoryCard: React.FC<FlipMemoryCardProps> = React.memo(
     onOpenLightbox,
   }) => {
     const idStr = String(item.id);
-    const toneIndex = Math.abs(
+    const idHash = Math.abs(
       idStr.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0)
-    ) % 6;
+    );
+    const toneIndex = idHash % 6;
+    const defaultSpan = PINTEREST_DEFAULT_SPANS[(idHash + index) % PINTEREST_DEFAULT_SPANS.length];
+    const [pinRowSpan, setPinRowSpan] = useState<number>(defaultSpan);
+    const articleRef = useRef<HTMLElement | null>(null);
+
+    const handleImageLoad = useCallback(
+      (e: React.SyntheticEvent<HTMLImageElement>) => {
+        const img = e.currentTarget;
+        if (!img.naturalWidth || !img.naturalHeight) return;
+        const rawRatio = img.naturalHeight / img.naturalWidth;
+        // Giữ nhịp Pinterest sinh động (từ ảnh ngang 4:3 tới ảnh dọc 2:3)
+        const clampedRatio = Math.max(0.72, Math.min(1.52, rawRatio));
+        const colW = articleRef.current?.clientWidth || 235;
+        // Bù nhịp đa dạng nhẹ cho các ảnh cùng tỷ lệ ngang để bố cục luôn so le tự nhiên như Pinterest
+        const staggerJitter = rawRatio >= 0.85 && rawRatio <= 1.15 ? ((idHash % 3) - 1) * 2 : 0;
+        const computedSpan = Math.max(
+          22,
+          Math.min(50, Math.round((colW * clampedRatio + 14) / 8) + staggerJitter)
+        );
+        setPinRowSpan(computedSpan);
+      },
+      [idHash]
+    );
 
     const handleCardClick = () => {
       if (isExpanded) return;
@@ -78,6 +105,7 @@ const FlipMemoryCard: React.FC<FlipMemoryCardProps> = React.memo(
 
     return (
       <motion.article
+        ref={articleRef}
         layout
         transition={FLIP_LAYOUT_TRANSITION}
         initial={{ opacity: 0, y: 24 }}
@@ -101,6 +129,7 @@ const FlipMemoryCard: React.FC<FlipMemoryCardProps> = React.memo(
             onCollapse();
           }
         }}
+        style={{ '--pin-row-span': String(pinRowSpan) } as React.CSSProperties}
         className={cn(
           'memories-flip-article group',
           isExpanded && 'is-details'
@@ -112,45 +141,43 @@ const FlipMemoryCard: React.FC<FlipMemoryCardProps> = React.memo(
             src={item.imageUrl}
             fallbackSrc="https://i.postimg.cc/zBnjzm2t/Khong-bang-cap.png"
             alt={item.titleVi}
-            priority={index < 6 ? 'eager' : 'lazy'}
+            priority={index < 8 ? 'eager' : 'lazy'}
             variant="cover"
+            onLoad={handleImageLoad}
             className="w-full h-full object-cover"
           />
         </div>
 
-        {/* Lớp nền tối nhẹ phía trên giúp tiêu đề luôn rõ nét */}
+        {/* Lớp nền tối nhẹ giúp tiêu đề rõ nét trên nền ảnh */}
         <div className="memories-flip-top-scrim" aria-hidden="true" />
 
         {/* Lớp nội dung + overlay chuyển màu 13 điểm dừng mượt */}
         <section className="memories-flip-description text-left">
-          {/* Hàng trên: Tiêu đề + Năm + Nút thu gọn khi đang mở */}
+          {/* Hàng trên: Năm/Nhãn (khi mở rộng có thêm tiêu đề lớn & nút thu gọn) */}
           <motion.div
             layout="position"
-            className="flex items-start justify-between gap-2.5 min-w-0"
+            className="flex items-start justify-between gap-2 min-w-0"
           >
             <div className="min-w-0 flex flex-col gap-1">
               <div className="flex items-center gap-1.5 flex-wrap">
                 <span className="px-2 py-0.5 rounded-full typo-badge font-mono font-bold bg-black/55 text-amber-300 backdrop-blur-sm border border-white/20">
                   {item.year}
                 </span>
-                <span className="typo-overline font-bold uppercase tracking-wider text-white/90 drop-shadow-xs truncate">
-                  {item.tagVi}
-                </span>
+                {isExpanded && (
+                  <span className="typo-overline font-bold uppercase tracking-wider text-white/90 drop-shadow-xs truncate">
+                    {item.tagVi}
+                  </span>
+                )}
               </div>
 
-              <h2
-                className={cn(
-                  'font-play font-bold text-white leading-snug drop-shadow-sm m-0 transition-all duration-300',
-                  isExpanded
-                    ? 'typo-h3 line-clamp-2'
-                    : 'typo-h5 line-clamp-2'
-                )}
-              >
-                {formatCardTitle(item.titleVi)}
-              </h2>
+              {isExpanded && (
+                <h2 className="font-play font-bold text-white leading-snug drop-shadow-sm m-0 typo-h3 line-clamp-2">
+                  {formatCardTitle(item.titleVi)}
+                </h2>
+              )}
             </div>
 
-            {isExpanded && (
+            {isExpanded ? (
               <button
                 type="button"
                 onClick={(e) => {
@@ -164,10 +191,34 @@ const FlipMemoryCard: React.FC<FlipMemoryCardProps> = React.memo(
               >
                 <WebIcon name="cancel" className="w-4 h-4" />
               </button>
+            ) : (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  SoundEngine.playTap();
+                  onOpenLightbox(index);
+                }}
+                aria-label={isEn ? 'Open full photo' : 'Xem ảnh toàn màn hình'}
+                title={isEn ? 'Full View' : 'Xem ảnh lớn'}
+                className="memories-pin-quick-zoom w-7 h-7 rounded-full bg-black/60 hover:bg-black/85 text-white border border-white/25 flex items-center justify-center shrink-0 cursor-pointer backdrop-blur-sm"
+              >
+                <WebIcon name="maximize" className="w-3.5 h-3.5" />
+              </button>
             )}
           </motion.div>
 
-          {/* Phần chi tiết trượt lên (.details-view) chỉ hiện trên thẻ đang mở 2x2 */}
+          {/* Chú thích chân thẻ kiểu Pinterest khi chưa mở rộng */}
+          <div className="memories-pin-collapsed-caption mt-auto pt-3 min-w-0 flex flex-col gap-0.5">
+            <h2 className="font-play font-bold text-white leading-snug drop-shadow-sm m-0 typo-body-sm line-clamp-2">
+              {formatCardTitle(item.titleVi)}
+            </h2>
+            <span className="typo-badge font-medium text-white/80 truncate">
+              {item.tagVi}
+            </span>
+          </div>
+
+          {/* Phần chi tiết trượt lên (.details-view) chỉ hiện trên thẻ đang mở rộng */}
           <div className="memories-flip-details-view flex flex-col gap-3 mt-auto pt-4">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 typo-caption font-mono text-white/85">
               {item.locationVi && (
@@ -877,7 +928,7 @@ export const MemoriesView: React.FC<MemoriesViewProps> = ({ currentTheme = 'liqu
                     className={`px-3 py-1 rounded-full typo-button flex items-center gap-1.5 transition-all cursor-pointer border ${
                       isSlideshowPlaying
                         ? 'bg-emerald-600 text-white border-emerald-500 shadow ring-2 ring-emerald-400/50'
-                        : 'bg-[#111827]/85 text-[#E2E8F0] border-white/20 hover:text-white'
+                        : 'ums-surface-btn text-[var(--text-primary)] border-[var(--border-subcard)]'
                     }`}
                   >
                     {isSlideshowPlaying ? (
@@ -894,7 +945,7 @@ export const MemoriesView: React.FC<MemoriesViewProps> = ({ currentTheme = 'liqu
                     type="button"
                     onClick={handleShareLink}
                     title={isEn ? 'Copy photo URL' : 'Sao chép link ảnh'}
-                    className="p-2 rounded-full bg-[#111827]/80 hover:bg-[#1F2937] text-white transition-colors border border-white/20 cursor-pointer"
+                    className="ums-surface-btn p-2 rounded-full transition-colors border cursor-pointer"
                   >
                     <WebIcon name="share" className="w-4 h-4" />
                   </button>
@@ -907,7 +958,7 @@ export const MemoriesView: React.FC<MemoriesViewProps> = ({ currentTheme = 'liqu
                       setIsSlideshowPlaying(false);
                     }}
                     title="Đóng (Phím Esc)"
-                    className="p-2 rounded-full bg-[#111827]/80 hover:bg-rose-600 text-white transition-colors border border-white/20 cursor-pointer font-bold"
+                    className="theme-modal-close p-2 rounded-full transition-colors border cursor-pointer font-bold"
                   >
                     <WebIcon name="cancel" className="w-5 h-5 stroke-[2.5]" />
                   </button>

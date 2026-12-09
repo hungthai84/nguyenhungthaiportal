@@ -77,7 +77,7 @@ export function resolveThemePreview(
 ): ResolvedThemePreview {
   const rawId = typeof presetOrId === 'string' ? presetOrId : presetOrId.id;
   const activeId = migrateThemeId(rawId);
-  const entry = ACTIVE_THEME_REGISTRY[activeId] || ACTIVE_THEME_REGISTRY['liquid-glass'];
+  const entry = ACTIVE_THEME_REGISTRY[activeId] || ACTIVE_THEME_REGISTRY['cowhide-leather'];
   const preset = typeof presetOrId === 'string' ? entry.config : presetOrId;
   const effectDef = getThemeEffectDefinition(entry.effectId || preset.familyId);
   const overrides = PREVIEW_STYLE_OVERRIDES[activeId];

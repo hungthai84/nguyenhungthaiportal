@@ -40,11 +40,11 @@
   width: 100%;
   padding: var(--card-padding, 16px);
   border-radius: var(--card-radius, var(--radius-card, 14px)) !important;
-  border: 1px solid var(--border-subcard, rgba(148, 163, 184, 0.24)) !important;
-  background: var(--surface-secondary-bg, var(--bg-card)) !important;
-  box-shadow: var(--shadow-card, 0 8px 24px rgba(15, 23, 42, 0.08)) !important;
-  backdrop-filter: blur(var(--surface-secondary-blur, 14px)) saturate(var(--surface-secondary-saturate, 130%));
-  -webkit-backdrop-filter: blur(var(--surface-secondary-blur, 14px)) saturate(var(--surface-secondary-saturate, 130%));
+  border: 1px solid var(--ums-section-border, var(--border-subcard, rgba(148, 163, 184, 0.24)));
+  background: var(--ums-section-bg, var(--surface-secondary-bg, var(--bg-card)));
+  box-shadow: var(--ums-section-shadow, var(--shadow-card, 0 8px 24px rgba(15, 23, 42, 0.08)));
+  backdrop-filter: var(--ums-section-backdrop, blur(var(--surface-secondary-blur, 14px)) saturate(var(--surface-secondary-saturate, 130%)));
+  -webkit-backdrop-filter: var(--ums-section-backdrop, blur(var(--surface-secondary-blur, 14px)) saturate(var(--surface-secondary-saturate, 130%)));
   color: var(--text-primary);
   overflow: hidden;
   transition:
@@ -87,8 +87,8 @@ html:is(
   opacity: 0.85;
 }
 
-html.dark .sys-bento-tile,
-html:is(
+html:not([data-ums="active"]).dark .sys-bento-tile,
+html:not([data-ums="active"]):is(
   [data-theme-mode="dark"],
   [data-card-style="deep-ocean"],
   [data-card-style="dark-liquid-glass"],
@@ -98,7 +98,7 @@ html:is(
   border-color: var(--border-subcard, rgba(148, 163, 184, 0.2)) !important;
 }
 
-html[data-card-style="cowhide-leather"] .sys-bento-tile {
+html:not([data-ums="active"])[data-card-style="cowhide-leather"] .sys-bento-tile {
   background: linear-gradient(145deg, #8B5A2B 0%, #653A17 52%, #7A4A20 100%) !important;
   border: 2px solid #522E10 !important;
   outline: 1.5px dashed rgba(245, 222, 179, 0.50) !important;
@@ -108,7 +108,7 @@ html[data-card-style="cowhide-leather"] .sys-bento-tile {
   -webkit-backdrop-filter: none !important;
 }
 
-html[data-card-style="light-cowhide-leather"] .sys-bento-tile {
+html:not([data-ums="active"])[data-card-style="light-cowhide-leather"] .sys-bento-tile {
   background: linear-gradient(145deg, #FDF7EE 0%, #F5E6CF 54%, #EDD6B4 100%) !important;
   border: 2px solid #B67D43 !important;
   outline: 1.5px dashed rgba(120, 62, 18, 0.38) !important;
@@ -118,7 +118,7 @@ html[data-card-style="light-cowhide-leather"] .sys-bento-tile {
   -webkit-backdrop-filter: none !important;
 }
 
-html[data-card-style="walnut-wood"] .sys-bento-tile {
+html:not([data-ums="active"])[data-card-style="walnut-wood"] .sys-bento-tile {
   background: linear-gradient(145deg, #3A2214 0%, #2A190F 52%, #1B1009 100%) !important;
   border: 1.5px solid #4E2F1B !important;
   outline: 1px solid rgba(245, 196, 120, 0.24);
@@ -128,7 +128,7 @@ html[data-card-style="walnut-wood"] .sys-bento-tile {
   -webkit-backdrop-filter: none !important;
 }
 
-html[data-card-style="mica-fluent"] .sys-bento-tile {
+html:not([data-ums="active"])[data-card-style="mica-fluent"] .sys-bento-tile {
   background: rgba(248, 251, 255, 0.64) !important;
   border: 1px solid rgba(255, 255, 255, 0.78) !important;
   box-shadow:
@@ -140,7 +140,7 @@ html[data-card-style="mica-fluent"] .sys-bento-tile {
   -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
 }
 
-html[data-card-style="dark-mica-fluent"] .sys-bento-tile {
+html:not([data-ums="active"])[data-card-style="dark-mica-fluent"] .sys-bento-tile {
   background: rgba(24, 34, 58, 0.66) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   box-shadow:
@@ -168,16 +168,16 @@ html[data-card-style="dark-mica-fluent"] .sys-bento-tile {
   width: 100%;
   min-width: 0;
   border-radius: var(--subcard-radius, var(--radius-subcard, 11px));
-  border: 1px solid var(--border-subcard, rgba(148, 163, 184, 0.22));
-  background: var(--bg-subcard, rgba(255, 255, 255, 0.55));
+  border: 1px solid var(--ums-subcard-border, var(--border-subcard, rgba(148, 163, 184, 0.22)));
+  background: var(--ums-subcard-bg, var(--bg-subcard, rgba(255, 255, 255, 0.55)));
   transition:
     transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 200ms ease,
     background-color 200ms ease;
 }
 
-html.dark .sys-bento-subtile,
-html:is(
+html:not([data-ums="active"]).dark .sys-bento-subtile,
+html:not([data-ums="active"]):is(
   [data-theme-mode="dark"],
   [data-card-style="deep-ocean"],
   [data-card-style="dark-liquid-glass"],
@@ -186,7 +186,7 @@ html:is(
   background: var(--bg-subcard, rgba(15, 23, 42, 0.46));
 }
 
-html[data-card-style="cowhide-leather"] .sys-bento-subtile {
+html:not([data-ums="active"])[data-card-style="cowhide-leather"] .sys-bento-subtile {
   background: rgba(58, 32, 11, 0.80) !important;
   border: 1px solid rgba(245, 222, 179, 0.34) !important;
   outline: 1px dashed rgba(245, 222, 179, 0.34);
@@ -194,7 +194,7 @@ html[data-card-style="cowhide-leather"] .sys-bento-subtile {
   color: #ffffff !important;
 }
 
-html[data-card-style="light-cowhide-leather"] .sys-bento-subtile {
+html:not([data-ums="active"])[data-card-style="light-cowhide-leather"] .sys-bento-subtile {
   background: linear-gradient(145deg, #FFFBF5 0%, #F5E6CF 100%) !important;
   border: 1px solid #C6925C !important;
   outline: 1px dashed rgba(120, 62, 18, 0.28);
@@ -202,13 +202,13 @@ html[data-card-style="light-cowhide-leather"] .sys-bento-subtile {
   color: #2B1709 !important;
 }
 
-html[data-card-style="walnut-wood"] .sys-bento-subtile {
+html:not([data-ums="active"])[data-card-style="walnut-wood"] .sys-bento-subtile {
   background: rgba(27, 16, 9, 0.84) !important;
   border-color: rgba(245, 196, 120, 0.24) !important;
   color: #FFFBF4 !important;
 }
 
-html[data-card-style="mica-fluent"] .sys-bento-subtile {
+html:not([data-ums="active"])[data-card-style="mica-fluent"] .sys-bento-subtile {
   background: rgba(255, 255, 255, 0.76) !important;
   border: 1px solid rgba(255, 255, 255, 0.84) !important;
   box-shadow:
@@ -219,7 +219,7 @@ html[data-card-style="mica-fluent"] .sys-bento-subtile {
   -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
 }
 
-html[data-card-style="dark-mica-fluent"] .sys-bento-subtile {
+html:not([data-ums="active"])[data-card-style="dark-mica-fluent"] .sys-bento-subtile {
   background: rgba(34, 46, 76, 0.74) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   box-shadow:
@@ -575,26 +575,26 @@ html:root[data-card-style] body #systems-page-container #systems-cards-grid .sys
 }
 
 /* ========================================================================= */
-/* COWHIDE LEATHER (DARK & LIGHT): AUTHENTIC STITCHED LEATHER SYSTEM CARDS   */
+/* COWHIDE LEATHER (DARK & LIGHT): UNIFIED LEVEL-02 SYSTEM CARDS             */
 /* ========================================================================= */
 html:root[data-card-style="cowhide-leather"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"],
 html.dark:root[data-card-style="cowhide-leather"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"] {
-  background:
-    radial-gradient(rgba(255, 224, 182, 0.04) 1px, transparent 1px),
-    linear-gradient(145deg, #8B5A2B 0%, #653A17 52%, #7A4A20 100%) !important;
+  background-color: #4D2B14 !important;
   background-image:
-    radial-gradient(rgba(255, 224, 182, 0.04) 1px, transparent 1px),
-    linear-gradient(145deg, #8B5A2B 0%, #653A17 52%, #7A4A20 100%) !important;
-  background-size: 6px 6px, 100% 100% !important;
-  border: 2px solid #522E10 !important;
-  border-top: 2px solid #522E10 !important;
-  outline: 1.5px dashed rgba(245, 222, 179, 0.54) !important;
+    linear-gradient(148deg, rgba(110, 65, 29, 0.76) 0%, rgba(69, 38, 16, 0.84) 54%, rgba(88, 50, 21, 0.80) 100%),
+    url("../assets/images/cowhide_leather_dark_texture_1796783177305.jpg") !important;
+  background-size: 100% 100%, 360px auto !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, repeat !important;
+  border: 1.5px solid #3D210E !important;
+  border-top: 1.5px solid #3D210E !important;
+  outline: 1.5px dashed rgba(245, 222, 179, 0.62) !important;
   outline-offset: -6px !important;
-  color: #FFFFFF !important;
+  color: #FFF8EC !important;
   box-shadow:
-    0 14px 30px -6px rgba(0, 0, 0, 0.50),
-    inset 0 2px 4px rgba(255, 220, 180, 0.24),
-    inset 0 -3px 6px rgba(0, 0, 0, 0.54) !important;
+    0 16px 34px -10px rgba(8, 3, 1, 0.72),
+    inset 0 1.5px 2.5px rgba(255, 224, 182, 0.22),
+    inset 0 -3px 6px rgba(10, 4, 1, 0.58) !important;
 }
 
 html:root[data-card-style="cowhide-leather"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:hover,
@@ -633,22 +633,19 @@ html:root[data-card-style="cowhide-leather"] body #systems-page-container #syste
 }
 
 html:root[data-card-style="light-cowhide-leather"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"] {
-  background:
-    radial-gradient(rgba(139, 90, 43, 0.04) 1px, transparent 1px),
-    linear-gradient(145deg, #FDF7EE 0%, #F5E6CF 54%, #EDD6B4 100%) !important;
+  background-color: #F5E8D5 !important;
   background-image:
-    radial-gradient(rgba(139, 90, 43, 0.04) 1px, transparent 1px),
-    linear-gradient(145deg, #FDF7EE 0%, #F5E6CF 54%, #EDD6B4 100%) !important;
-  background-size: 6px 6px, 100% 100% !important;
-  border: 2px solid #B67D43 !important;
-  border-top: 2px solid #B67D43 !important;
-  outline: 1.5px dashed rgba(120, 62, 18, 0.38) !important;
+    var(--leather-cream-grain, radial-gradient(rgba(139, 90, 43, 0.04) 1px, transparent 1px)),
+    linear-gradient(148deg, #FFFBF3 0%, #F5E8D5 54%, #EAD4B5 100%) !important;
+  background-size: 160px 160px, 100% 100% !important;
+  background-position: center, center !important;
+  background-repeat: repeat, no-repeat !important;
+  border: 2px solid #B6895B !important;
+  border-top: 2px solid #B6895B !important;
+  outline: 1.5px dashed rgba(139, 69, 19, 0.38) !important;
   outline-offset: -6px !important;
-  color: #2B1709 !important;
-  box-shadow:
-    0 12px 26px -6px rgba(92, 50, 16, 0.14),
-    inset 0 2px 3px rgba(255, 255, 255, 0.85),
-    inset 0 -2px 5px rgba(139, 90, 43, 0.14) !important;
+  color: #2A180C !important;
+  box-shadow: var(--shadow-card) !important;
 }
 
 html:root[data-card-style="light-cowhide-leather"] body #systems-page-container #systems-cards-grid .sys-bento-studio-card[data-system-bento-studio="true"]:hover {

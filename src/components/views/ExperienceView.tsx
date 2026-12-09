@@ -22,6 +22,19 @@ import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/context/LanguageContext';
 import { resolveTheme } from '@/config/ui/themeResolver';
 import { useDraggableCard } from '@/hooks/useDraggableCard';
+import { useSubcardLayout } from '@/hooks/useSubcardLayout';
+import { SubcardReorderToolbar, SubcardDragHandle } from '@/components/ui/SubcardReorderControls';
+
+const EXP_SUBCARD_DEFAULT_ORDER = [
+  'banner',
+  'general',
+  'responsibility',
+  'media',
+  'achievement',
+  'results',
+] as const;
+
+type ExpSubcardKey = (typeof EXP_SUBCARD_DEFAULT_ORDER)[number];
 
 import {
   VideoControlCapsule,
@@ -264,6 +277,12 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
   const [expVid1Error, setExpVid1Error] = useState<boolean>(false);
   const [isExpVid1Muted, setIsExpVid1Muted] = useState<boolean>(true);
   const [isExpVid2Muted, setIsExpVid2Muted] = useState<boolean>(false);
+  const [expVid1PlaySrc, setExpVid1PlaySrc] = useState<string>(() =>
+    normalizePlayableMp4Src(activeMilestone.videoCard?.idleUrl)
+  );
+  const [expVid2PlaySrc, setExpVid2PlaySrc] = useState<string>(() =>
+    normalizePlayableMp4Src(activeMilestone.videoCard?.playUrl)
+  );
   const expVideo1Ref = useRef<HTMLVideoElement | null>(null);
   const expVideo2Ref = useRef<HTMLVideoElement | null>(null);
   const isExpCardVisibleRef = useRef<boolean>(true);
@@ -275,6 +294,8 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
     setIsExpVid1Ready(false);
     setIsExpVid2Ready(false);
     setExpVid1Error(false);
+    setExpVid1PlaySrc(normalizePlayableMp4Src(activeMilestone.videoCard?.idleUrl));
+    setExpVid2PlaySrc(normalizePlayableMp4Src(activeMilestone.videoCard?.playUrl));
     if (expVideo2Ref.current) {
       expVideo2Ref.current.pause();
       try {
@@ -283,7 +304,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
         // Ignore seek errors on unmounted/unloaded media
       }
     }
-  }, [activeKey, showJobCard]);
+  }, [activeKey, activeMilestone.videoCard?.idleUrl, activeMilestone.videoCard?.playUrl, showJobCard]);
 
   const retryExpVideo1 = useCallback(() => {
     SoundEngine.playTap();
@@ -292,7 +313,9 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
     setIsExpVid1Ready(false);
     if (v1 && activeMilestone.videoCard) {
       resetMp4FallbackState(v1);
-      v1.src = activeMilestone.videoCard.idleUrl;
+      const cleanSrc = normalizePlayableMp4Src(activeMilestone.videoCard.idleUrl);
+      setExpVid1PlaySrc(cleanSrc);
+      v1.src = cleanSrc;
       try {
         v1.load();
       } catch {
@@ -330,7 +353,11 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
       if (v2.error || v2.networkState === 3) {
         resetMp4FallbackState(v2);
         setIsExpVid2Ready(false);
-        if (activeMilestone.videoCard) v2.src = activeMilestone.videoCard.playUrl;
+        if (activeMilestone.videoCard) {
+          const cleanSrc = normalizePlayableMp4Src(activeMilestone.videoCard.playUrl);
+          setExpVid2PlaySrc(cleanSrc);
+          v2.src = cleanSrc;
+        }
       } else if (v2.readyState >= 2) {
         setIsExpVid2Ready(true);
       }
@@ -406,6 +433,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
         muted: isExpVid1Muted,
         autoplay: !isExpVideo2Active,
         loop: true,
+        onFallbackSrc: (nextSrc) => setExpVid1PlaySrc(nextSrc),
       });
       if (!recovered) setExpVid1Error(true);
     });
@@ -952,6 +980,43 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
     return Array.from(derived);
   };
 
+  const expSubcardLayout = useSubcardLayout<ExpSubcardKey>({
+    storageKey: `hungthai_exp_subcards_order_v1_${activeKey}`,
+    defaultOrder: EXP_SUBCARD_DEFAULT_ORDER,
+  });
+  const useExpOrderedFlow = expSubcardLayout.isCustomLayout || expSubcardLayout.isReorderMode;
+
+  const getExpCardStyle = (key: ExpSubcardKey, defaultCol?: string, defaultRow?: string): React.CSSProperties => {
+    const style: Record<string, string | number> = {};
+    if (useExpOrderedFlow) {
+      style.order = expSubcardLayout.order.indexOf(key);
+      if (defaultCol && defaultCol.includes('span')) {
+        style['--col'] = defaultCol.replace(/^\d+\s*\/\s*/, '');
+      }
+      if (defaultRow && defaultRow.includes('span')) {
+        style['--row'] = defaultRow.replace(/^\d+\s*\/\s*/, '');
+      }
+    } else {
+      if (defaultCol) style['--col'] = defaultCol;
+      if (defaultRow) style['--row'] = defaultRow;
+    }
+    return style as React.CSSProperties;
+  };
+
+  const renderExpDragHandle = (key: ExpSubcardKey) => {
+    if (!expSubcardLayout.isReorderMode) return null;
+    const idx = expSubcardLayout.order.indexOf(key);
+    return (
+      <SubcardDragHandle
+        isEn={isEn}
+        index={idx}
+        total={expSubcardLayout.order.length}
+        onMovePrev={() => expSubcardLayout.shiftItem(key, -1)}
+        onMoveNext={() => expSubcardLayout.shiftItem(key, 1)}
+      />
+    );
+  };
+
   return (
     <div
       id="experience-page-container"
@@ -1054,6 +1119,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
         >
           {/* VÙNG HIỂN THỊ HÀNH TRÌNH SỰ NGHIỆP (THẺ STORY 360°) */}
           <div className="relative w-full flex-1 flex flex-col min-h-0 h-full rounded-[inherit]">
+            <div className="relative w-full flex-1 min-h-0 flex flex-col">
             <ExperienceStoryGalleryView
               roadmapCards={roadmapCards.map((card) => {
                 const milestone = EXPERIENCE_MILESTONES[card.key];
@@ -1085,6 +1151,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
               isDarkLeather={isDarkLeather}
               isBrownLeather={isBrownLeather}
             />
+            </div>
           </div>
         </motion.div>
       </div>
@@ -1470,18 +1537,42 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0 ml-auto">
+                <div className="flex flex-wrap items-center gap-2 shrink-0 ml-auto">
+                  <SubcardReorderToolbar
+                    isEn={isEn}
+                    isReorderMode={expSubcardLayout.isReorderMode}
+                    isDirty={expSubcardLayout.isDirty}
+                    isCustomLayout={expSubcardLayout.isCustomLayout}
+                    saveNotice={expSubcardLayout.saveNotice}
+                    onStartReorder={() => expSubcardLayout.setIsReorderMode(true)}
+                    onSave={() => {
+                      expSubcardLayout.saveLayout(
+                        isEn ? 'Saved job layout!' : 'Đã lưu bố cục sub-card!'
+                      );
+                      showToast(
+                        isEn
+                          ? 'Saved job detail subcard positions.'
+                          : 'Đã lưu vị trí các sub-card chi tiết công việc.'
+                      );
+                    }}
+                    onCancel={expSubcardLayout.cancelReorder}
+                    onReset={() => {
+                      expSubcardLayout.resetLayout(
+                        isEn ? 'Restored default' : 'Đã đặt lại mặc định'
+                      );
+                    }}
+                  />
                   <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-black/25 border border-white/10">
                     <button
                       type="button"
                       onClick={() => handleStepMilestone(-1)}
                       aria-label={isEn ? 'Previous milestone' : 'Cột mốc trước'}
                       title={isEn ? 'Previous milestone' : 'Cột mốc trước'}
-                      className="w-9 h-9 rounded-lg flex items-center justify-center text-gray-200 hover:bg-white/10 transition-colors cursor-pointer"
+                      className="ums-surface-btn w-9 h-9 rounded-lg border flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <WebIcon name="chevron-left" className="w-4 h-4" />
                     </button>
-                    <span className="px-2 text-xs font-mono font-bold tabular-nums text-gray-200 whitespace-nowrap">
+                    <span className="px-2 text-xs font-mono font-bold tabular-nums text-[var(--text-primary)] whitespace-nowrap">
                       {currentMilestoneIdx + 1}/{roadmapCards.length}
                     </span>
                     <button
@@ -1489,7 +1580,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                       onClick={() => handleStepMilestone(1)}
                       aria-label={isEn ? 'Next milestone' : 'Cột mốc tiếp theo'}
                       title={isEn ? 'Next milestone' : 'Cột mốc tiếp theo'}
-                      className="w-9 h-9 rounded-lg flex items-center justify-center text-gray-200 hover:bg-white/10 transition-colors cursor-pointer"
+                      className="ums-surface-btn w-9 h-9 rounded-lg border flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <WebIcon name="chevron-right" className="w-4 h-4" />
                     </button>
@@ -1499,7 +1590,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                     onClick={handleCloseJobCard}
                     aria-label={isEn ? 'Close milestone details' : 'Đóng chi tiết công việc'}
                     title={isEn ? 'Back to timeline' : 'Quay lại hành trình sự nghiệp'}
-                    className="h-10 px-3.5 rounded-xl inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="theme-modal-close ums-surface-btn h-10 px-3.5 rounded-xl inline-flex items-center gap-1.5 border text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <WebIcon name="cancel" className="w-4 h-4 shrink-0" />
                     <span>{isEn ? 'Close' : 'Đóng'}</span>
@@ -1519,14 +1610,19 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                 {/* BENTO ITEM 1 (--row: span 2 | Col 1, Rows 1-2): 02. GIỚI THIỆU HÀNH TRÌNH & TRIẾT LÝ */}
                 <div
                   id="experience-banner-card"
-                  style={{ '--row': 'span 2' } as React.CSSProperties}
+                  {...expSubcardLayout.getDragProps('banner')}
+                  style={getExpCardStyle('banner', undefined, 'span 2')}
                   className="exp-bento-grid-item exp-bento-card exp-section-card exp-section-card--purple h-full min-w-0 flex flex-col justify-between gap-3.5 bg-gradient-to-br from-purple-950/60 via-indigo-950/60 to-slate-900/70 border border-purple-500/25 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                 >
+                  {renderExpDragHandle('banner')}
                   <div>
                     <div className="flex items-center gap-2 mb-2.5">
+                      <span className="text-xs font-mono font-bold tabular-nums text-purple-200 shrink-0">
+                        02.
+                      </span>
                       <Compass className="w-4 h-4 text-purple-300 shrink-0" />
                       <span className="text-xs font-bold tracking-wide text-purple-200">
-                        02. Giới thiệu hành trình
+                        Giới thiệu hành trình
                       </span>
                     </div>
                     {(activeMilestone.highlightText || activeMilestone.cardDescription) && (
@@ -1543,13 +1639,13 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                           >
                             <div
                               className={cn(
-                                'text-xs font-bold mb-1',
+                                'subcard-subtitle-text typo-body font-bold mb-1',
                                 introPillarColors[idx % introPillarColors.length]
                               )}
                             >
                               {item.title}
                             </div>
-                            <p className="text-xs text-gray-200 leading-relaxed m-0">
+                            <p className="subcard-body-text text-gray-200 leading-relaxed m-0">
                               {item.desc}
                             </p>
                           </div>
@@ -1562,14 +1658,14 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                     className="exp-quote-box bg-gradient-to-r from-amber-500/15 via-rose-500/15 to-purple-500/15 border border-amber-400/30 rounded-xl p-3.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                      <span className="typo-caption font-bold text-amber-300">
+                      <span className="subcard-subtitle-text typo-body font-bold text-amber-300">
                         Triết lý vận hành
                       </span>
                       <span className="typo-caption text-gray-300">
                         {activeMilestone.roleTitle} · {activeMilestone.cardYearLabel}
                       </span>
                     </div>
-                    <blockquote className="text-xs sm:text-sm italic font-bold text-white leading-relaxed m-0">
+                    <blockquote className="typo-body italic font-bold text-white leading-relaxed m-0">
                       “{philosophyText}”
                     </blockquote>
                   </div>
@@ -1578,14 +1674,20 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                 {/* BENTO ITEM 2 (auto | Col 2, Row 1): 01. THÔNG TIN DOANH NGHIỆP */}
                 <div
                   id="experience-general-info-card"
+                  {...expSubcardLayout.getDragProps('general')}
+                  style={getExpCardStyle('general')}
                   className="exp-bento-grid-item exp-bento-card exp-section-card exp-section-card--rose h-full min-w-0 flex flex-col justify-between gap-3.5 bg-gradient-to-br from-rose-900/50 via-red-950/50 to-slate-900/70 border border-rose-500/25 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                 >
+                  {renderExpDragHandle('general')}
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <div className="flex items-center gap-2">
+                        <span className="text-xs font-mono font-bold tabular-nums text-rose-200 shrink-0">
+                          01.
+                        </span>
                         <Briefcase className="w-4 h-4 text-amber-300 shrink-0" />
                         <span className="text-xs font-bold tracking-wide text-rose-200">
-                          01. Thông tin doanh nghiệp
+                          Thông tin doanh nghiệp
                         </span>
                       </div>
                       <span className="typo-caption font-semibold text-amber-200 tabular-nums">
@@ -1677,14 +1779,19 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                 {/* BENTO ITEM 3 (--row: span 2 | Col 3, Rows 1-2): 04. DANH SÁCH CÔNG VIỆC */}
                 <div
                   id="experience-responsibility-card"
-                  style={{ '--row': 'span 2' } as React.CSSProperties}
+                  {...expSubcardLayout.getDragProps('responsibility')}
+                  style={getExpCardStyle('responsibility', undefined, 'span 2')}
                   className="exp-bento-grid-item exp-bento-card exp-section-card exp-section-card--dark h-full min-w-0 flex flex-col justify-start gap-3 bg-black/35 border border-white/15 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                 >
+                  {renderExpDragHandle('responsibility')}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
+                      <span className="text-xs font-mono font-bold tabular-nums text-amber-200 shrink-0">
+                        04.
+                      </span>
                       <CheckCircle2 className="w-4 h-4 text-amber-300 shrink-0" />
                       <span className="text-xs font-bold tracking-wide text-amber-200">
-                        04. Danh sách công việc
+                        Danh sách công việc
                       </span>
                     </div>
                     <span className="typo-caption font-semibold text-amber-200 tabular-nums">
@@ -1741,14 +1848,20 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                 {/* BENTO ITEM 4 (auto | Col 1, Row 3): 05. DANH SÁCH DỰ ÁN */}
                 <div
                   id="experience-achievement-card"
+                  {...expSubcardLayout.getDragProps('achievement')}
+                  style={getExpCardStyle('achievement')}
                   className="exp-bento-grid-item exp-bento-card exp-section-card exp-section-card--dark h-full min-w-0 flex flex-col justify-between gap-3 bg-black/35 border border-white/15 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                 >
+                  {renderExpDragHandle('achievement')}
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-xs font-mono font-bold tabular-nums text-cyan-200 shrink-0">
+                          05.
+                        </span>
                         <Folder className="w-4 h-4 text-cyan-300 shrink-0" />
                         <span className="text-xs font-bold tracking-wide text-cyan-200 truncate">
-                          05. Danh sách dự án
+                          Danh sách dự án
                         </span>
                       </div>
                       <button
@@ -1788,7 +1901,8 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                   <div
                     ref={expVideoCardRef}
                     id="experience-2026-video-card"
-                    style={{ '--col': '2', '--row': '2 / span 2' } as React.CSSProperties}
+                    {...expSubcardLayout.getDragProps('media')}
+                    style={getExpCardStyle('media', '2', '2 / span 2')}
                     data-section-card="true"
                     data-media-card="video"
                     data-card-level="2"
@@ -1797,12 +1911,13 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                     data-card-elevation="elevated"
                     className="exp-bento-grid-item bento-card glass-card exp-bento-card relative flex flex-col rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 min-h-[360px] h-full min-w-0 overflow-hidden"
                   >
+                    {renderExpDragHandle('media')}
                     <div className="relative flex-1 w-full h-full min-h-[350px] rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
                       {/* VIDEO 1 (Mặc định: Autoplay, Muted, Loop) */}
                       <video
                         id="exp-2026-vid-1"
                         ref={expVideo1Ref}
-                        src={activeMilestone.videoCard.idleUrl}
+                        src={expVid1PlaySrc || normalizePlayableMp4Src(activeMilestone.videoCard.idleUrl)}
                         autoPlay
                         muted={isExpVid1Muted}
                         loop
@@ -1855,13 +1970,12 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                           });
                         }}
                         onStalled={(e) => {
-                          if (e.currentTarget.readyState < 2 && activeMilestone.videoCard) {
-                            const recovered = tryRecoverMp4VideoError(e.currentTarget, activeMilestone.videoCard.idleUrl, {
+                          if (!isExpVideo2Active && e.currentTarget.readyState >= 2 && e.currentTarget.paused) {
+                            ensureBgVideoPlaying(e.currentTarget, {
                               muted: isExpVid1Muted,
-                              autoplay: !isExpVideo2Active,
+                              autoplay: true,
                               loop: true,
                             });
-                            if (!recovered) setExpVid1Error(true);
                           }
                         }}
                         onPause={(e) => {
@@ -1880,6 +1994,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                               muted: isExpVid1Muted,
                               autoplay: !isExpVideo2Active,
                               loop: true,
+                              onFallbackSrc: (nextSrc) => setExpVid1PlaySrc(nextSrc),
                             });
                             if (!recovered) setExpVid1Error(true);
                           }
@@ -1896,12 +2011,12 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                       <video
                         id="exp-2026-vid-2"
                         ref={expVideo2Ref}
-                        src={activeMilestone.videoCard.playUrl}
+                        src={expVid2PlaySrc || normalizePlayableMp4Src(activeMilestone.videoCard.playUrl)}
                         autoPlay={isExpVideo2Active}
                         loop
                         muted={isExpVid2Muted}
                         playsInline
-                        preload="metadata"
+                        preload={isExpVideo2Active ? 'auto' : 'none'}
                         controls={false}
                         disablePictureInPicture
                         controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
@@ -1959,8 +2074,8 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                           });
                         }}
                         onStalled={(e) => {
-                          if (isExpVideo2Active && e.currentTarget.readyState < 2 && activeMilestone.videoCard) {
-                            tryRecoverMp4VideoError(e.currentTarget, activeMilestone.videoCard.playUrl, {
+                          if (isExpVideo2Active && e.currentTarget.readyState >= 2 && e.currentTarget.paused) {
+                            ensureBgVideoPlaying(e.currentTarget, {
                               muted: isExpVid2Muted,
                               autoplay: true,
                               loop: true,
@@ -1981,6 +2096,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                               muted: isExpVid2Muted,
                               autoplay: isExpVideo2Active,
                               loop: true,
+                              onFallbackSrc: (nextSrc) => setExpVid2PlaySrc(nextSrc),
                             });
                             if (!recovered && isExpVideo2Active) {
                               stopAndReturnToExpVideo1();
@@ -2060,9 +2176,11 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                 ) : (
                   <div
                     id="experience-memories-card"
-                    style={{ '--col': '2', '--row': '2 / span 2' } as React.CSSProperties}
+                    {...expSubcardLayout.getDragProps('media')}
+                    style={getExpCardStyle('media', '2', '2 / span 2')}
                     className="exp-bento-grid-item exp-bento-card exp-section-card exp-section-card--media h-full min-w-0 flex flex-col justify-between gap-3.5 bg-gradient-to-br from-rose-950/65 via-slate-900/80 to-indigo-950/75 border border-amber-400/30 rounded-2xl p-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                   >
+                    {renderExpDragHandle('media')}
                     {/* Phần trên: Hình ảnh vận hành & CSKH */}
                     <div id="experience-info-card" className="flex flex-col gap-2 min-w-0">
                       <div className="flex items-center justify-between gap-2 shrink-0">
@@ -2223,15 +2341,21 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                 {/* BENTO ITEM 6 (auto | Col 3, Row 3): 06. KẾT QUẢ ĐẠT ĐƯỢC & 03. CAM KẾT CHẤT LƯỢNG */}
                 <div
                   id="experience-results-card"
+                  {...expSubcardLayout.getDragProps('results')}
+                  style={getExpCardStyle('results')}
                   className="exp-bento-grid-item exp-bento-card exp-section-card exp-section-card--kpi h-full min-w-0 flex flex-col justify-between gap-3 bg-gradient-to-r from-indigo-950/75 via-purple-950/75 to-rose-950/75 border border-white/15 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                 >
+                  {renderExpDragHandle('results')}
                   {kpisList.length > 0 && (
                     <div className="flex flex-col gap-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
+                          <span className="text-xs font-mono font-bold tabular-nums text-emerald-200 shrink-0">
+                            06.
+                          </span>
                           <TrendingUp className="w-4 h-4 text-emerald-300 shrink-0" />
                           <span className="text-xs font-bold tracking-wide text-emerald-200">
-                            06. Kết quả đạt được
+                            Kết quả đạt được
                           </span>
                         </div>
                         <span className="typo-caption font-semibold text-emerald-200 tabular-nums">
@@ -2288,9 +2412,12 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
+                        <span className="text-xs font-mono font-bold tabular-nums text-emerald-200 shrink-0">
+                          03.
+                        </span>
                         <ShieldCheck className="w-4 h-4 text-emerald-300 shrink-0" />
                         <span className="text-xs font-bold tracking-wide text-emerald-200">
-                          03. Cam kết chất lượng
+                          Cam kết chất lượng
                         </span>
                       </div>
                       <span className="typo-caption font-semibold text-emerald-200 tabular-nums">
@@ -2307,13 +2434,13 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                           >
                             <div
                               className={cn(
-                                'text-xs font-bold',
+                                'subcard-subtitle-text typo-body font-bold',
                                 cIdx % 2 === 0 ? 'text-amber-300' : 'text-cyan-300'
                               )}
                             >
                               {heading}
                             </div>
-                            <p className="text-xs text-gray-200 leading-relaxed m-0">
+                            <p className="subcard-body-text text-gray-200 leading-relaxed m-0">
                               {body}
                             </p>
                           </div>

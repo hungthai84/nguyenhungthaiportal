@@ -9,6 +9,7 @@ import type { MaterialCategory, MaterialId } from '@/config/ui/material.types';
 import { useLanguage } from '@/context/LanguageContext';
 import { MaterialGallery } from '@/components/materials/MaterialGallery';
 import { MaterialSettings } from '@/components/materials/MaterialSettings';
+import { NavigationSoundSettings } from '@/components/ui/NavigationSoundSettings';
 
 const MATERIAL_STUDIO_PREFS_KEY = 'hungthai_material_studio_prefs_v1';
 
@@ -27,12 +28,7 @@ const CATEGORY_OPTIONS: ReadonlyArray<{
   labelEn: string;
 }> = [
   { id: 'all', icon: 'grid', labelVi: 'Tất cả', labelEn: 'All' },
-  { id: 'optical', icon: 'droplets', labelVi: 'Quang học', labelEn: 'Optical' },
-  { id: 'ceramic-stone', icon: 'gem', labelVi: 'Gốm & Đá', labelEn: 'Ceramic & Stone' },
-  { id: 'organic', icon: 'layers', labelVi: 'Da & Gỗ', labelEn: 'Leather & Wood' },
-  { id: 'metallic', icon: 'sparkles', labelVi: 'Kim loại & Gương', labelEn: 'Metal & Mirror' },
-  { id: 'textile', icon: 'feather', labelVi: 'Vải nhung', labelEn: 'Textile' },
-  { id: 'matte', icon: 'circle', labelVi: 'Êm mịn', labelEn: 'Soft Matte' },
+  { id: 'organic', icon: 'briefcase', labelVi: 'Da Bò Thủ Công', labelEn: 'Cowhide Leather' },
 ];
 
 function readMaterialStudioPrefs(): MaterialStudioPrefs {
@@ -456,6 +452,20 @@ export const InterfaceView: React.FC<InterfaceViewProps> = React.memo(({ onShowN
                   </button>
 
                   <button
+                    id="interface-nav-sound-jump-btn"
+                    type="button"
+                    onClick={() => {
+                      SoundEngine.playNavGroupPreview('headerNav');
+                      const el = document.getElementById('navigation-sound-studio');
+                      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
+                    className="banner-control-pill h-9 inline-flex items-center gap-1.5 px-3 py-0 rounded-full border typo-button font-bold cursor-pointer transition-all whitespace-nowrap shrink-0"
+                  >
+                    <WebIcon name="volume-2" className="w-3.5 h-3.5 shrink-0" />
+                    <span>{isEn ? 'Nav Sounds' : 'Âm thanh ĐH'}</span>
+                  </button>
+
+                  <button
                     id="interface-settings-toggle-btn"
                     type="button"
                     aria-pressed={isSettingsOpen}
@@ -493,6 +503,9 @@ export const InterfaceView: React.FC<InterfaceViewProps> = React.memo(({ onShowN
               onSelectMaterial={handleSelectMaterial}
               onResetCategory={() => setCategoryFilter('all')}
             />
+
+            {/* Per-group Navigation Button Sound Studio */}
+            <NavigationSoundSettings isEn={isEn} onShowNotification={onShowNotification} />
           </div>
         </div>
       </div>

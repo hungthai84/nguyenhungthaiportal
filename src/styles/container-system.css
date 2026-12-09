@@ -119,20 +119,20 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   overflow: hidden !important;
 }
 
-/* Subcard & Chip adaptation inside #about-personal-info-card-right (5 Personal Cards) */
+/* Unified Bento Grid Card inside #about-personal-info-card-right (11 interlocking tiles, zero orphan gaps) */
 @container about-info-panel (max-width: 299px) {
   #about-personal-info-card-right {
     padding: 12px !important;
     gap: 8px !important;
   }
 
-  #about-personal-info-card-right .about-info-grid {
+  #about-personal-info-card-right .about-personal-bento-grid {
     grid-template-columns: minmax(0, 1fr) !important;
     grid-auto-rows: max-content !important;
     gap: 8px !important;
   }
 
-  #about-personal-info-card-right .about-info-chip {
+  #about-personal-info-card-right .about-bento-tile {
     grid-column: 1 / -1 !important;
     order: 0 !important;
     min-height: 0 !important;
@@ -140,51 +140,51 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   }
 }
 
-@container about-info-panel (min-width: 300px) and (max-width: 539px) {
-  #about-personal-info-card-right .about-info-grid {
+@container about-info-panel (min-width: 300px) and (max-width: 439px) {
+  #about-personal-info-card-right .about-personal-bento-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     grid-auto-rows: minmax(max-content, 1fr) !important;
     align-items: stretch !important;
     gap: 8px !important;
   }
 
-  #about-personal-info-card-right .about-info-chip {
+  #about-personal-info-card-right .about-bento-tile {
     padding: 9px 11px !important;
+    order: var(--bento-mobile-order, 0) !important;
   }
 
-  #about-personal-info-card-right .about-info-chip[data-chip-span="half"],
-  #about-personal-info-card-right .about-info-chip[data-chip-span="third"],
-  #about-personal-info-card-right .about-info-chip[data-chip-span="third-last"] {
-    grid-column: span 1 / span 1 !important;
-    order: 1 !important;
-  }
-
-  #about-personal-info-card-right .about-info-chip[data-chip-span="featured-personal"] {
+  #about-personal-info-card-right .about-bento-tile[data-bento-span="4"] {
     grid-column: 1 / -1 !important;
-    order: 2 !important;
+  }
+
+  #about-personal-info-card-right .about-bento-tile[data-bento-span="3"],
+  #about-personal-info-card-right .about-bento-tile[data-bento-span="2"] {
+    grid-column: span 1 / span 1 !important;
   }
 }
 
-@container about-info-panel (min-width: 540px) {
-  #about-personal-info-card-right .about-info-grid {
+@container about-info-panel (min-width: 440px) {
+  #about-personal-info-card-right .about-personal-bento-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
     grid-auto-rows: minmax(max-content, 1fr) !important;
     align-items: stretch !important;
-    gap: 10px !important;
+    gap: 9px !important;
   }
 
-  #about-personal-info-card-right .about-info-chip {
+  #about-personal-info-card-right .about-bento-tile {
     padding: 10px 12px !important;
     order: 0 !important;
   }
 
-  #about-personal-info-card-right .about-info-chip[data-chip-span="half"],
-  #about-personal-info-card-right .about-info-chip[data-chip-span="featured-personal"] {
+  #about-personal-info-card-right .about-bento-tile[data-bento-span="4"] {
+    grid-column: span 4 / span 4 !important;
+  }
+
+  #about-personal-info-card-right .about-bento-tile[data-bento-span="3"] {
     grid-column: span 3 / span 3 !important;
   }
 
-  #about-personal-info-card-right .about-info-chip[data-chip-span="third"],
-  #about-personal-info-card-right .about-info-chip[data-chip-span="third-last"] {
+  #about-personal-info-card-right .about-bento-tile[data-bento-span="2"] {
     grid-column: span 2 / span 2 !important;
   }
 }
@@ -945,6 +945,12 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
     align-content: start !important;
   }
 
+  #about-intro-card-2-scroll-viewport > #about-hero-banner {
+    order: 0 !important;
+    grid-column: 1 / -1 !important;
+    height: auto !important;
+  }
+
   #about-intro-grid-2 > #about-career-goal-card,
   #about-intro-card-2-scroll-viewport > #about-career-goal-card {
     order: 1 !important;
@@ -1146,27 +1152,36 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   #about-intro-card-2-scroll-viewport {
     display: grid !important;
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
-    grid-auto-rows: minmax(min-content, 1fr) !important;
+    grid-auto-rows: minmax(min-content, auto) !important;
     align-items: stretch !important;
     align-content: start !important;
+  }
+
+  #about-intro-card-2-scroll-viewport > #about-hero-banner {
+    order: 0 !important;
+    grid-column: 1 / -1 !important;
+    height: auto !important;
   }
 
   html #about-intro-grid-1 {
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
     min-height: 0 !important;
     height: auto !important;
-    flex: 0 0 auto !important;
-    align-content: start !important;
+    flex: 1 0 auto !important;
+    align-items: stretch !important;
+    align-content: stretch !important;
   }
 
   html #about-intro-grid-1 > #intro-video-card {
-    grid-column: span 7 / span 7 !important;
-    min-height: clamp(270px, 36vh, 340px) !important;
+    grid-column: span 6 / span 6 !important;
+    min-height: clamp(320px, 44vh, 460px) !important;
+    height: 100% !important;
   }
 
   html #about-intro-grid-1 > #about-personal-info-card-right {
-    grid-column: span 5 / span 5 !important;
+    grid-column: span 6 / span 6 !important;
     min-height: 0 !important;
+    height: 100% !important;
   }
 
   html #about-intro-grid-1 > #about-contact-info-card {
@@ -1341,27 +1356,36 @@ html [data-main-card="true"][data-detail-open="true"][data-detail-overlay="true"
   #about-intro-card-2-scroll-viewport {
     display: grid !important;
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
-    grid-auto-rows: minmax(min-content, 1fr) !important;
+    grid-auto-rows: minmax(min-content, auto) !important;
     align-items: stretch !important;
     align-content: start !important;
+  }
+
+  #about-intro-card-2-scroll-viewport > #about-hero-banner {
+    order: 0 !important;
+    grid-column: 1 / -1 !important;
+    height: auto !important;
   }
 
   html #about-intro-grid-1 {
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
     min-height: 0 !important;
     height: auto !important;
-    flex: 0 0 auto !important;
-    align-content: start !important;
+    flex: 1 0 auto !important;
+    align-items: stretch !important;
+    align-content: stretch !important;
   }
 
   html #about-intro-grid-1 > #intro-video-card {
-    grid-column: span 7 / span 7 !important;
-    min-height: clamp(280px, 36vh, 350px) !important;
+    grid-column: span 6 / span 6 !important;
+    min-height: clamp(340px, 46vh, 520px) !important;
+    height: 100% !important;
   }
 
   html #about-intro-grid-1 > #about-personal-info-card-right {
-    grid-column: span 5 / span 5 !important;
+    grid-column: span 6 / span 6 !important;
     min-height: 0 !important;
+    height: 100% !important;
   }
 
   html #about-intro-grid-1 > #about-contact-info-card {

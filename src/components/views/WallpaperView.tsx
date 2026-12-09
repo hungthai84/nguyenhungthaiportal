@@ -1082,7 +1082,7 @@ export const WallpaperView: React.FC<WallpaperViewProps> = ({
                   id="wallpaper-upload-local-media-btn"
                   type="button"
                   onClick={() => localMediaInputRef.current?.click()}
-                  className="px-4 py-2 rounded-full typo-button border border-[var(--border-subcard)] text-[var(--text-primary)] hover:border-[var(--color-primary)] transition cursor-pointer inline-flex items-center gap-1.5"
+                  className="ums-surface-btn px-4 py-2 rounded-full typo-button border border-[var(--border-subcard)] text-[var(--text-primary)] hover:border-[var(--color-primary)] transition cursor-pointer inline-flex items-center gap-1.5"
                 >
                   <WebIcon name="upload" className="w-3.5 h-3.5 text-[var(--color-primary)]" />
                   <span>{isEn ? 'Upload from Device' : 'Tải ảnh/video từ máy'}</span>

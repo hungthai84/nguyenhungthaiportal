@@ -12,6 +12,7 @@ const walnutWoodWallpaper = getThemeMediaUrl('walnut-wood');
 const wpFlatSoftUi = getThemeMediaUrl('flat-soft-ui');
 const wpDarkFlatSoftUi = getThemeMediaUrl('dark-flat-soft-ui');
 const cowhideLeatherWallpaper = getThemeMediaUrl('cowhide-leather');
+const cowhideLeatherDarkWallpaper = getThemeMediaUrl('cowhide-leather-dark');
 const micaFluentWallpaper = getThemeMediaUrl('mica-fluent');
 const micaFluentDarkWallpaper = getThemeMediaUrl('dark-mica-fluent');
 const porcelainCeramicWallpaper = getThemeMediaUrl('porcelain-ceramic');
@@ -363,14 +364,14 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
   },
   {
     id: 'theme-bg-cowhide-leather',
-    name: '💼 Nền Da Bò Thủ Công Tối (Giao diện riêng)',
+    name: '💼 Nền Da Bò Thủ Công Tối Khâu Chỉ (Giao diện riêng)',
     type: 'image',
-    value: cowhideLeatherWallpaper,
-    bg: `url('${cowhideLeatherWallpaper}') center/cover no-repeat`,
+    value: cowhideLeatherDarkWallpaper,
+    bg: `url('${cowhideLeatherDarkWallpaper}') center/cover no-repeat`,
     previewStyle: {
       background:
-        'radial-gradient(circle at 22% 20%, rgba(180, 115, 58, 0.34) 0%, transparent 52%), linear-gradient(145deg, #2D180A 0%, #1C0E05 55%, #3A1F0D 100%)',
-      backgroundImage: `url('${cowhideLeatherWallpaper}')`,
+        'radial-gradient(circle at 22% 20%, rgba(180, 115, 58, 0.30) 0%, transparent 52%), linear-gradient(145deg, #2D180A 0%, #1C0E05 55%, #3A1F0D 100%)',
+      backgroundImage: `url('${cowhideLeatherDarkWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },

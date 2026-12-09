@@ -10,17 +10,7 @@
  * border radii, or page content.
  */
 
-export type BuiltInMaterialId =
-  | 'liquid-glass'
-  | 'mica-fluent'
-  | 'porcelain-ceramic'
-  | 'cowhide-leather'
-  | 'walnut-wood'
-  | 'brushed-metal'
-  | 'velvet-fabric'
-  | 'marble-stone'
-  | 'mirror-reflective'
-  | 'soft-touch';
+export type BuiltInMaterialId = 'cowhide-leather';
 
 /**
  * Extensible Material identifier.
@@ -67,6 +57,8 @@ export type MaterialMediaAssetKey =
   | 'porcelain-ceramic-bg'
   | 'porcelain-ceramic-preview'
   | 'cowhide-leather'
+  | 'cowhide-leather-dark'
+  | 'cowhide-leather-dark-macro'
   | 'walnut-wood-macro'
   | 'walnut-wood-bg'
   | 'brushed-metal-light'

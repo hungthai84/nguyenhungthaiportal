@@ -50,7 +50,7 @@ export interface StorageLike {
 
 export const THEME_STORAGE_KEY = 'hungthai_theme_storage_v3';
 export const THEME_STORAGE_VERSION = 3;
-export const DEFAULT_UI_SEED_KEY = 'hungthai_default_ui_seed_v2026_liquid_glass_wp32_v6';
+export const DEFAULT_UI_SEED_KEY = 'hungthai_default_ui_seed_v2026_cowhide_leather_only_v1';
 export const DEFAULT_OVERLAY_RESET_SEED_KEY = 'hungthai_overlay_reset_0px_0pct_v3';
 export const ACTIVE_WALLPAPER_STORAGE_KEY_REF = 'hungthai_active_wallpaper_v2';
 
@@ -634,7 +634,7 @@ export function migrateThemeStorage(
     if (savedStyle) {
       activeThemeId = migrateThemeId(savedStyle);
     } else if (storage.getItem(VISUAL_THEME_MODE_STORAGE_KEY) === 'neumorphism') {
-      activeThemeId = 'flat-soft-ui';
+      activeThemeId = 'light-cowhide-leather';
     }
 
     const savedScheme = storage.getItem(COLOR_SCHEME_MODE_STORAGE_KEY);

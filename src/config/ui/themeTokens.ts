@@ -1,6 +1,6 @@
 import type { CardEffectMode, CardStyleMode, WaveMotionMode } from './theme.types.ts';
 
-export const DEFAULT_CARD_STYLE: CardStyleMode = 'liquid-glass';
+export const DEFAULT_CARD_STYLE: CardStyleMode = 'cowhide-leather';
 export const DEFAULT_CORNER_RADIUS = 14;
 export const DEFAULT_WAVE_MOTION: WaveMotionMode = 'normal';
 export const DEFAULT_CARD_EFFECT: CardEffectMode = 'default';

@@ -177,12 +177,7 @@ export const SampleQuestionDropdown: React.FC<SampleQuestionDropdownProps> = ({
               setSearchTerm('');
               setViewStep('categories');
             }}
-            className="px-3 py-1.5 rounded-full typo-badge font-semibold flex items-center gap-1.5 border cursor-pointer shrink-0 transition hover:opacity-85"
-            style={{
-              background: 'var(--bg-button-secondary, var(--bg-subcard))',
-              borderColor: 'var(--border-subcard, var(--border-color))',
-              color: 'var(--color-primary)',
-            }}
+            className="ums-surface-btn px-3 py-1.5 rounded-full typo-badge font-semibold flex items-center gap-1.5 border border-[var(--border-subcard,var(--border-color))] bg-[var(--bg-button-secondary,var(--bg-subcard))] text-[var(--color-primary)] cursor-pointer shrink-0 transition hover:opacity-85"
           >
             <WebIcon name="chevron-left" className="w-3.5 h-3.5" />
             <span>{isEn ? 'All Categories' : 'Quay lại Danh mục'}</span>
@@ -255,12 +250,7 @@ export const SampleQuestionDropdown: React.FC<SampleQuestionDropdownProps> = ({
             <button
               type="button"
               onClick={() => onConfirmDraftAction('append')}
-              className="px-3 py-1 rounded-full typo-badge font-semibold border cursor-pointer transition hover:opacity-90"
-              style={{
-                background: 'var(--bg-button-secondary, transparent)',
-                borderColor: 'var(--border-subcard, var(--border-color))',
-                color: 'var(--text-primary)',
-              }}
+              className="ums-surface-btn px-3 py-1 rounded-full typo-badge font-semibold border border-[var(--border-subcard,var(--border-color))] bg-[var(--bg-button-secondary,transparent)] text-[var(--text-primary)] cursor-pointer transition hover:opacity-90"
             >
               {isEn ? 'Append' : 'Chèn nối tiếp'}
             </button>

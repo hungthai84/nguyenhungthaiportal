@@ -136,11 +136,11 @@ const DrMarioPillTile: React.FC<DrMarioPillTileProps> = React.memo(
           {/* Fallback visual mesh if illustration fails to load */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 p-3"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-1 p-2"
             style={{ background: meta.vibrantBg, color: leftTextColor }}
           >
-            <WebIcon name={meta.iconName} className="w-7 h-7 opacity-90" />
-            <span className="typo-badge font-mono font-bold tracking-wider">
+            <WebIcon name={meta.iconName} className="w-5 h-5 opacity-90" />
+            <span className="text-[10px] font-mono font-bold tracking-wider">
               {sys.abbr}
             </span>
           </div>
@@ -206,11 +206,11 @@ const DrMarioPillTile: React.FC<DrMarioPillTileProps> = React.memo(
                     : 'Xem thử video'
               }
               className={cn(
-                'drmario-v2-play-btn absolute z-10 w-7 h-7 rounded-full flex items-center justify-center bg-slate-950/65 text-white hover:bg-slate-950/85 backdrop-blur-sm border border-white/25 shadow-sm transition-opacity duration-200 cursor-pointer shrink-0',
+                'drmario-v2-play-btn absolute z-10 w-5 h-5 rounded-full flex items-center justify-center bg-slate-950/65 text-white hover:bg-slate-950/85 backdrop-blur-sm border border-white/25 shadow-sm transition-opacity duration-200 cursor-pointer shrink-0',
                 isPinnedVideo ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'
               )}
             >
-              <WebIcon name={isVideoActive ? 'pause' : 'play'} className="w-3 h-3" />
+              <WebIcon name={isVideoActive ? 'pause' : 'play'} className="w-2.5 h-2.5" />
             </button>
           )}
         </div>
@@ -218,7 +218,7 @@ const DrMarioPillTile: React.FC<DrMarioPillTileProps> = React.memo(
         {/* 50% CONTENT HALF (.card-text) */}
         <div className="card-text">
           <div
-            className="drmario-v2-meta-row gap-1.5 typo-badge font-mono font-bold tracking-wide"
+            className="drmario-v2-meta-row gap-1 font-mono font-bold tracking-wide"
             style={{ color: meta.cardTheme }}
           >
             <span className="shrink-0">
@@ -229,18 +229,18 @@ const DrMarioPillTile: React.FC<DrMarioPillTileProps> = React.memo(
           </div>
 
           <h3
-            className="typo-h5 font-play font-bold leading-snug tracking-tight line-clamp-2 max-w-full"
+            className="font-play font-bold leading-tight tracking-tight line-clamp-2 max-w-full"
             style={{ color: 'var(--pill-text)' }}
             title={displayName}
           >
             {displayName}
           </h3>
 
-          <p className="typo-caption line-clamp-2 max-w-full" title={displayDesc}>
+          <p className="line-clamp-2 max-w-full" title={displayDesc}>
             {displayDesc}
           </p>
 
-          <div className="drmario-v2-actions-row flex-wrap gap-1.5 pt-1">
+          <div className="drmario-v2-actions-row flex-wrap gap-1 pt-0.5">
             <button
               type="button"
               onClick={() => {
@@ -252,7 +252,7 @@ const DrMarioPillTile: React.FC<DrMarioPillTileProps> = React.memo(
             >
               <WebIcon
                 name={isSelected ? 'chevron-up' : 'info'}
-                className="w-3 h-3 shrink-0"
+                className="w-2.5 h-2.5 shrink-0"
               />
               <span>
                 {isSelected
@@ -272,7 +272,7 @@ const DrMarioPillTile: React.FC<DrMarioPillTileProps> = React.memo(
                 className="drmario-v2-action drmario-v2-action--primary"
               >
                 <span>{isEn ? 'Live' : 'Truy cập'}</span>
-                <WebIcon name="external-link" className="w-3 h-3 shrink-0" />
+                <WebIcon name="external-link" className="w-2.5 h-2.5 shrink-0" />
               </button>
             ) : (
               <button
@@ -399,7 +399,7 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
                         setSelectedSystemId(null);
                       }}
                       aria-label={isEn ? 'Close details' : 'Đóng chi tiết'}
-                      className="w-7 h-7 rounded-full flex items-center justify-center border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                      className="theme-modal-close w-7 h-7 rounded-full flex items-center justify-center border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                     >
                       <WebIcon name="cancel" className="w-3.5 h-3.5" />
                     </button>
@@ -487,7 +487,7 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
                           key={connId}
                           type="button"
                           onClick={() => handleJumpToSystem(connId)}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full typo-badge font-mono font-bold border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-primary)] hover:border-[var(--color-primary)] transition-colors cursor-pointer"
+                          className="ums-surface-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full typo-badge font-mono font-bold border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-primary)] hover:border-[var(--color-primary)] transition-colors cursor-pointer"
                         >
                           <span>{targetSys.abbr}</span>
                         </button>

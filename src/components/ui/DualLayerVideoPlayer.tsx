@@ -969,7 +969,7 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
             loop
             muted={!(isPlayingIntro && isAudioOn)}
             playsInline
-            preload="metadata"
+            preload={isPlayingIntro ? 'auto' : 'none'}
             controls={false}
             disablePictureInPicture
             controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"

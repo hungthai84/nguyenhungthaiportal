@@ -4,6 +4,143 @@ import type { ThemeAcousticPreset } from '@/config/ui/themeEffects';
 
 type ThemeAcousticProfile = ThemeAcousticPreset;
 
+export type NavSoundGroupId =
+  | 'headerNav'
+  | 'footerPagination'
+  | 'footerUtility'
+  | 'contactMenu'
+  | 'pinToggle'
+  | 'mobileAndPopup';
+
+export type NavSoundPresetId =
+  | 'marimba'
+  | 'glide'
+  | 'crystal'
+  | 'harp'
+  | 'latch'
+  | 'velvet'
+  | 'bamboo'
+  | 'off';
+
+export type NavSoundPrefsMap = Record<NavSoundGroupId, NavSoundPresetId>;
+
+export const NAV_SOUND_PREFS_STORAGE_KEY = 'hungthai_nav_sound_prefs_v1';
+export const NAV_SOUND_PREFS_EVENT = 'hungthai:nav-sound-prefs-changed';
+
+export const DEFAULT_NAV_SOUND_PREFS: NavSoundPrefsMap = {
+  headerNav: 'marimba',
+  footerPagination: 'glide',
+  footerUtility: 'crystal',
+  contactMenu: 'harp',
+  pinToggle: 'latch',
+  mobileAndPopup: 'velvet',
+};
+
+export interface NavSoundGroupMeta {
+  id: NavSoundGroupId;
+  icon: string;
+  labelVi: string;
+  labelEn: string;
+  descVi: string;
+  descEn: string;
+  defaultPreset: NavSoundPresetId;
+}
+
+export interface NavSoundPresetMeta {
+  id: NavSoundPresetId;
+  labelVi: string;
+  labelEn: string;
+}
+
+export const NAV_SOUND_GROUPS: ReadonlyArray<NavSoundGroupMeta> = [
+  {
+    id: 'headerNav',
+    icon: 'compass',
+    labelVi: 'Menu điều hướng đầu trang',
+    labelEn: 'Header Main Navigation',
+    descVi: 'Các nút chuyển mục trên thanh Header & danh sách trang',
+    descEn: 'Top header page tabs and drawer page links',
+    defaultPreset: 'marimba',
+  },
+  {
+    id: 'footerPagination',
+    icon: 'arrow-left-right',
+    labelVi: 'Nút chuyển trang Trước / Sau',
+    labelEn: 'Prev / Next Page Buttons',
+    descVi: 'Nút lùi/tiến trang ở Footer và cụm nổi trên di động',
+    descEn: 'Footer pagination arrows and mobile floating page nav',
+    defaultPreset: 'glide',
+  },
+  {
+    id: 'footerUtility',
+    icon: 'sliders',
+    labelVi: 'Nhóm tiện ích Footer',
+    labelEn: 'Footer Utility Bar',
+    descVi: 'Nút Ngôn ngữ, Giao diện, Hình nền, Tải PDF và Trợ lý AI',
+    descEn: 'Language, Appearance, Wallpaper, PDF export, and AI tools',
+    defaultPreset: 'crystal',
+  },
+  {
+    id: 'contactMenu',
+    icon: 'phone',
+    labelVi: 'Nút Liên hệ & Danh sách kênh',
+    labelEn: 'Contact & Radial Channels',
+    descVi: 'Nút Liên hệ, vòng xoay kênh kết nối và sao chép nhanh',
+    descEn: 'Contact pill, radial channel menu, and quick copy',
+    defaultPreset: 'harp',
+  },
+  {
+    id: 'pinToggle',
+    icon: 'pin',
+    labelVi: 'Nút Ghim / Tự ẩn Header',
+    labelEn: 'Header Pin / Auto-hide',
+    descVi: 'Khóa ghim thanh tiêu đề hoặc chuyển sang tự động ẩn',
+    descEn: 'Locking or unlocking the sticky top header bar',
+    defaultPreset: 'latch',
+  },
+  {
+    id: 'mobileAndPopup',
+    icon: 'menu',
+    labelVi: 'Menu mở rộng & Bảng chọn nhanh',
+    labelEn: 'Menu Drawer & Quick Popups',
+    descVi: 'Mở/đóng menu di động và xác nhận mục trong popup',
+    descEn: 'Mobile drawer open/close and quick popup selections',
+    defaultPreset: 'velvet',
+  },
+];
+
+export const NAV_SOUND_PRESETS: ReadonlyArray<NavSoundPresetMeta> = [
+  { id: 'marimba', labelVi: 'Marimba Ngũ Cung', labelEn: 'Pentatonic Marimba' },
+  { id: 'glide', labelVi: 'Lướt Sóng Điều Hướng', labelEn: 'Directional Glide' },
+  { id: 'crystal', labelVi: 'Pha Lê Ngân', labelEn: 'Crystal Shimmer' },
+  { id: 'harp', labelVi: 'Đàn Hạc Gảy', labelEn: 'Plucked Harp' },
+  { id: 'latch', labelVi: 'Chốt Cơ Học', labelEn: 'Mechanical Latch' },
+  { id: 'velvet', labelVi: 'Nhung Lụa Êm', labelEn: 'Velvet Air' },
+  { id: 'bamboo', labelVi: 'Trúc Gõ Mộc', labelEn: 'Bamboo Woodblock' },
+  { id: 'off', labelVi: 'Tắt nhóm này', labelEn: 'Mute Group' },
+];
+
+const VALID_NAV_PRESETS = new Set<NavSoundPresetId>(NAV_SOUND_PRESETS.map((p) => p.id));
+
+function readStoredNavSoundPrefs(): NavSoundPrefsMap {
+  if (typeof window === 'undefined') return { ...DEFAULT_NAV_SOUND_PREFS };
+  try {
+    const raw = window.localStorage.getItem(NAV_SOUND_PREFS_STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_NAV_SOUND_PREFS };
+    const parsed = JSON.parse(raw) as Partial<Record<NavSoundGroupId, string>>;
+    const next: NavSoundPrefsMap = { ...DEFAULT_NAV_SOUND_PREFS };
+    (Object.keys(DEFAULT_NAV_SOUND_PREFS) as NavSoundGroupId[]).forEach((groupId) => {
+      const candidate = parsed?.[groupId] as NavSoundPresetId | undefined;
+      if (candidate && VALID_NAV_PRESETS.has(candidate)) {
+        next[groupId] = candidate;
+      }
+    });
+    return next;
+  } catch {
+    return { ...DEFAULT_NAV_SOUND_PREFS };
+  }
+}
+
 class SoundEngineClass {
   private ctx: AudioContext | null = null;
   private noiseBuffer: AudioBuffer | null = null;
@@ -13,6 +150,7 @@ class SoundEngineClass {
   private activeThemeMode: string = 'liquid-glass';
   private activeAcousticProfile: ThemeAcousticProfile = resolveTheme('liquid-glass').acousticPreset;
   private globalMuted: boolean = getSavedMutedPref(false);
+  private navSoundPrefs: NavSoundPrefsMap = readStoredNavSoundPrefs();
 
   constructor() {
     if (typeof window !== 'undefined') {
@@ -689,98 +827,434 @@ class SoundEngineClass {
     } catch {}
   }
 
-  playHeaderNavSound() {
+  getNavSoundPrefs(): NavSoundPrefsMap {
+    return { ...this.navSoundPrefs };
+  }
+
+  setNavGroupSoundPreset(group: NavSoundGroupId, preset: NavSoundPresetId): NavSoundPrefsMap {
+    if (!VALID_NAV_PRESETS.has(preset)) return this.getNavSoundPrefs();
+    this.navSoundPrefs = {
+      ...this.navSoundPrefs,
+      [group]: preset,
+    };
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(
+          NAV_SOUND_PREFS_STORAGE_KEY,
+          JSON.stringify(this.navSoundPrefs)
+        );
+      } catch {}
+      window.dispatchEvent(
+        new CustomEvent(NAV_SOUND_PREFS_EVENT, { detail: { ...this.navSoundPrefs } })
+      );
+    }
+    return this.getNavSoundPrefs();
+  }
+
+  resetNavSoundPrefs(): NavSoundPrefsMap {
+    this.navSoundPrefs = { ...DEFAULT_NAV_SOUND_PREFS };
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.removeItem(NAV_SOUND_PREFS_STORAGE_KEY);
+      } catch {}
+      window.dispatchEvent(
+        new CustomEvent(NAV_SOUND_PREFS_EVENT, { detail: { ...this.navSoundPrefs } })
+      );
+    }
+    return this.getNavSoundPrefs();
+  }
+
+  playNavGroupPreview(group: NavSoundGroupId, overridePreset?: NavSoundPresetId) {
+    const preset = overridePreset ?? this.navSoundPrefs[group] ?? DEFAULT_NAV_SOUND_PREFS[group];
+    if (preset === 'off') return;
+    switch (group) {
+      case 'headerNav':
+        this.playNavPresetEngine(preset, { variantIndex: 2, direction: 'up' });
+        break;
+      case 'footerPagination':
+        this.playNavPresetEngine(preset, { variantIndex: 1, direction: 'up' });
+        break;
+      case 'footerUtility':
+        this.playNavPresetEngine(preset, { variantIndex: 1, direction: 'up' });
+        break;
+      case 'contactMenu':
+        this.playNavPresetEngine(preset, { variantIndex: 0, direction: 'up' });
+        break;
+      case 'pinToggle':
+        this.playNavPresetEngine(preset, { variantIndex: 0, direction: 'up' });
+        break;
+      case 'mobileAndPopup':
+        this.playNavPresetEngine(preset, { variantIndex: 2, direction: 'up' });
+        break;
+    }
+  }
+
+  private playNavPresetEngine(
+    preset: NavSoundPresetId,
+    options: { variantIndex?: number; direction?: 'up' | 'down' } = {}
+  ) {
     try {
-      if (!this.canPlaySound()) return;
+      if (preset === 'off' || !this.canPlaySound()) return;
       const ctx = this.getContext();
       if (!ctx) return;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(660, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.08);
-      gain.gain.setValueAtTime(0.09, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.08);
+      const t = ctx.currentTime;
+      const scale = this.getActiveAcousticProfile().pitchScale;
+      const variant = Math.abs(options.variantIndex ?? 0);
+      const isUp = options.direction !== 'down';
+
+      if (preset === 'marimba') {
+        const pentatonic = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+        const baseFreq = pentatonic[variant % pentatonic.length] * scale;
+
+        const osc1 = ctx.createOscillator();
+        const gain1 = ctx.createGain();
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(baseFreq, t);
+        osc1.frequency.exponentialRampToValueAtTime(
+          isUp ? baseFreq * 1.06 : Math.max(140, baseFreq * 0.94),
+          t + 0.085
+        );
+        gain1.gain.setValueAtTime(0.001, t);
+        gain1.gain.linearRampToValueAtTime(0.095, t + 0.006);
+        gain1.gain.exponentialRampToValueAtTime(0.001, t + 0.095);
+        osc1.connect(gain1);
+        gain1.connect(ctx.destination);
+        osc1.start(t);
+        osc1.stop(t + 0.1);
+
+        const osc2 = ctx.createOscillator();
+        const gain2 = ctx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(baseFreq * 1.5, t + 0.015);
+        gain2.gain.setValueAtTime(0.001, t + 0.015);
+        gain2.gain.linearRampToValueAtTime(0.04, t + 0.024);
+        gain2.gain.exponentialRampToValueAtTime(0.001, t + 0.095);
+        osc2.connect(gain2);
+        gain2.connect(ctx.destination);
+        osc2.start(t + 0.015);
+        osc2.stop(t + 0.1);
+        return;
+      }
+
+      if (preset === 'glide') {
+        const pitchShift = 1 + (variant % 4) * 0.04;
+        const notes = isUp
+          ? [420 * scale * pitchShift, 590 * scale * pitchShift]
+          : [560 * scale * pitchShift, 380 * scale * pitchShift];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          const start = t + idx * 0.036;
+          osc.frequency.setValueAtTime(freq, start);
+          osc.frequency.exponentialRampToValueAtTime(
+            isUp ? freq * 1.12 : Math.max(120, freq * 0.9),
+            start + 0.065
+          );
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.09, start + 0.007);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.075);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.08);
+        });
+        return;
+      }
+
+      if (preset === 'crystal') {
+        const palettes: Array<{ type: OscillatorType; notes: number[]; step: number; dur: number; vol: number }> = [
+          { type: 'sine', notes: [698.46, 880.0], step: 0.034, dur: 0.095, vol: 0.08 },
+          { type: 'triangle', notes: [523.25, 659.25, 783.99], step: 0.028, dur: 0.11, vol: 0.075 },
+          { type: 'sine', notes: [587.33, 880.0, 1174.66], step: 0.032, dur: 0.12, vol: 0.07 },
+          { type: 'triangle', notes: [493.88, 392.0], step: 0.03, dur: 0.085, vol: 0.085 },
+          { type: 'sine', notes: [739.99, 1108.73, 1479.98], step: 0.03, dur: 0.13, vol: 0.068 },
+        ];
+        const cfg = palettes[variant % palettes.length];
+        const orderedNotes = isUp ? cfg.notes : [...cfg.notes].reverse();
+        orderedNotes.forEach((rawFreq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const start = t + i * cfg.step;
+          osc.type = cfg.type;
+          osc.frequency.setValueAtTime(rawFreq * scale, start);
+          osc.frequency.exponentialRampToValueAtTime(rawFreq * scale * 1.04, start + cfg.dur);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(cfg.vol, start + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + cfg.dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + cfg.dur + 0.01);
+        });
+        return;
+      }
+
+      if (preset === 'harp') {
+        const basePool = [523.25, 587.33, 659.25, 783.99, 880.0];
+        const root = basePool[variant % basePool.length] * scale;
+        const chord = isUp ? [root, root * 1.25, root * 1.5] : [root * 1.5, root * 1.25, root];
+        chord.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const start = t + idx * 0.026;
+          osc.type = idx === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(idx === 0 ? 0.085 : 0.055, start + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.14);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.15);
+        });
+        return;
+      }
+
+      if (preset === 'latch') {
+        const pitchShift = 1 + (variant % 3) * 0.05;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime((isUp ? 310 : 520) * scale * pitchShift, t);
+        osc.frequency.exponentialRampToValueAtTime((isUp ? 590 : 280) * scale * pitchShift, t + 0.065);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.11, t + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.08);
+
+        const tick = ctx.createOscillator();
+        const tickGain = ctx.createGain();
+        tick.type = 'sine';
+        tick.frequency.setValueAtTime((isUp ? 1180 : 820) * scale * pitchShift, t + 0.032);
+        tickGain.gain.setValueAtTime(0.001, t + 0.032);
+        tickGain.gain.linearRampToValueAtTime(0.055, t + 0.038);
+        tickGain.gain.exponentialRampToValueAtTime(0.001, t + 0.078);
+        tick.connect(tickGain);
+        tickGain.connect(ctx.destination);
+        tick.start(t + 0.032);
+        tick.stop(t + 0.085);
+        return;
+      }
+
+      if (preset === 'velvet') {
+        const pitchShift = 1 + (variant % 4) * 0.045;
+        const notes = isUp
+          ? [440 * scale * pitchShift, 659.25 * scale * pitchShift]
+          : [587.33 * scale * pitchShift, 392.0 * scale * pitchShift];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const start = t + idx * 0.03;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.08, start + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.1);
+        });
+        return;
+      }
+
+      if (preset === 'bamboo') {
+        const bambooScale = [392.0, 440.0, 523.25, 587.33, 659.25];
+        const base = bambooScale[variant % bambooScale.length] * scale * (isUp ? 1.06 : 0.92);
+
+        const body = ctx.createOscillator();
+        const bodyGain = ctx.createGain();
+        body.type = 'triangle';
+        body.frequency.setValueAtTime(base * 1.25, t);
+        body.frequency.exponentialRampToValueAtTime(base * 0.72, t + 0.048);
+        bodyGain.gain.setValueAtTime(0.001, t);
+        bodyGain.gain.linearRampToValueAtTime(0.115, t + 0.004);
+        bodyGain.gain.exponentialRampToValueAtTime(0.001, t + 0.056);
+        body.connect(bodyGain);
+        bodyGain.connect(ctx.destination);
+        body.start(t);
+        body.stop(t + 0.062);
+
+        const knock = ctx.createOscillator();
+        const knockGain = ctx.createGain();
+        knock.type = 'sine';
+        knock.frequency.setValueAtTime(base * 2.15, t + 0.012);
+        knockGain.gain.setValueAtTime(0.001, t + 0.012);
+        knockGain.gain.linearRampToValueAtTime(0.045, t + 0.016);
+        knockGain.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
+        knock.connect(knockGain);
+        knockGain.connect(ctx.destination);
+        knock.start(t + 0.012);
+        knock.stop(t + 0.072);
+      }
     } catch {}
   }
 
-  playFooterNavSound() {
+  /**
+   * Group 1: Header main navigation buttons (default: Pentatonic Marimba)
+   */
+  playHeaderNavSound(pageId?: number) {
+    const now = Date.now();
+    if (now - this.lastTapTime < 40) return;
+    this.lastTapTime = now;
+    this.playNavPresetEngine(this.navSoundPrefs.headerNav, {
+      variantIndex: typeof pageId === 'number' ? pageId : 2,
+      direction: 'up',
+    });
+  }
+
+  /**
+   * Group 2: Footer & Mobile pagination prev/next buttons (default: Directional Glide)
+   */
+  playFooterNavSound(direction: 'prev' | 'next' = 'next') {
+    const now = Date.now();
+    if (now - this.lastFlipTime < 45) return;
+    this.lastFlipTime = now;
+    this.playNavPresetEngine(this.navSoundPrefs.footerPagination, {
+      variantIndex: direction === 'next' ? 1 : 0,
+      direction: direction === 'next' ? 'up' : 'down',
+    });
+  }
+
+  /**
+   * Group 3: Footer utility buttons (default: Crystal Shimmer with per-tool voicing)
+   */
+  playFooterUtilitySound(
+    kind: 'lang' | 'appearance' | 'wallpaper' | 'pdf' | 'ai' = 'appearance'
+  ) {
+    const now = Date.now();
+    if (now - this.lastTapTime < 40) return;
+    this.lastTapTime = now;
+    const kindIndexMap: Record<'lang' | 'appearance' | 'wallpaper' | 'pdf' | 'ai', number> = {
+      lang: 0,
+      appearance: 1,
+      wallpaper: 2,
+      pdf: 3,
+      ai: 4,
+    };
+    this.playNavPresetEngine(this.navSoundPrefs.footerUtility, {
+      variantIndex: kindIndexMap[kind] ?? 1,
+      direction: 'up',
+    });
+  }
+
+  /**
+   * Group 4: Contact & Radial Contact Menu buttons (default: Plucked Harp)
+   */
+  playContactNavSound(itemIndex?: number) {
+    this.playNavPresetEngine(this.navSoundPrefs.contactMenu, {
+      variantIndex: typeof itemIndex === 'number' ? itemIndex : 0,
+      direction: 'up',
+    });
+  }
+
+  /**
+   * Group 5: Header Pin / Auto-hide toggle button (default: Mechanical Latch)
+   */
+  playPinButtonSound(willPin?: boolean) {
+    this.playNavPresetEngine(this.navSoundPrefs.pinToggle, {
+      variantIndex: willPin === false ? 1 : 0,
+      direction: willPin === false ? 'down' : 'up',
+    });
+  }
+
+  /**
+   * Group 6: Mobile menu drawer / trigger button (default: Velvet Air)
+   */
+  playMobileMenuSound(willOpen: boolean = true) {
+    this.playNavPresetEngine(this.navSoundPrefs.mobileAndPopup, {
+      variantIndex: willOpen ? 1 : 0,
+      direction: willOpen ? 'up' : 'down',
+    });
+  }
+
+  /**
+   * Group 6b: Theme / Language popup option confirmation (uses mobileAndPopup group preset)
+   */
+  playPopupOptionSound() {
+    this.playNavPresetEngine(this.navSoundPrefs.mobileAndPopup, {
+      variantIndex: 3,
+      direction: 'up',
+    });
+  }
+
+  /**
+   * Small brass bell chime when pulling the vertical signboard cord to switch theme/material
+   */
+  playBrassBellRing() {
     try {
       if (!this.canPlaySound()) return;
       const ctx = this.getContext();
       if (!ctx) return;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(440, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(587.33, ctx.currentTime + 0.09);
-      gain.gain.setValueAtTime(0.1, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.09);
+      const t = ctx.currentTime;
+
+      // Metallic bell partials (fundamental + minor 10th + 2nd octave + bright shimmer)
+      const partials = [
+        { freq: 1567.98, gain: 0.085, dur: 0.72 },
+        { freq: 2349.32, gain: 0.048, dur: 0.56 },
+        { freq: 3135.96, gain: 0.032, dur: 0.42 },
+        { freq: 4434.92, gain: 0.018, dur: 0.28 },
+      ];
+
+      partials.forEach((p, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = idx === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(p.freq, t);
+        osc.frequency.exponentialRampToValueAtTime(p.freq * 0.996, t + p.dur);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(p.gain, t + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t + p.dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + p.dur + 0.02);
+      });
     } catch {}
   }
 
-  playFooterUtilitySound() {
+  /**
+   * Crisp mechanical pull-chain lamp switch click when toggling Light (off) <-> Dark (on)
+   */
+  playPullChainClick(turningBulbOn: boolean) {
     try {
       if (!this.canPlaySound()) return;
       const ctx = this.getContext();
       if (!ctx) return;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(784, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(1046.5, ctx.currentTime + 0.1);
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.1);
-    } catch {}
-  }
+      const t = ctx.currentTime;
 
-  playContactNavSound() {
-    try {
-      if (!this.canPlaySound()) return;
-      const ctx = this.getContext();
-      if (!ctx) return;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.09);
-      gain.gain.setValueAtTime(0.1, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.09);
-    } catch {}
-  }
+      // Stage 1: Mechanical pull tick
+      const osc1 = ctx.createOscillator();
+      const gain1 = ctx.createGain();
+      osc1.type = 'triangle';
+      osc1.frequency.setValueAtTime(turningBulbOn ? 1120 : 880, t);
+      osc1.frequency.exponentialRampToValueAtTime(340, t + 0.022);
+      gain1.gain.setValueAtTime(0.001, t);
+      gain1.gain.linearRampToValueAtTime(0.11, t + 0.003);
+      gain1.gain.exponentialRampToValueAtTime(0.001, t + 0.026);
+      osc1.connect(gain1);
+      gain1.connect(ctx.destination);
+      osc1.start(t);
+      osc1.stop(t + 0.03);
 
-  playPinButtonSound() {
-    try {
-      if (!this.canPlaySound()) return;
-      const ctx = this.getContext();
-      if (!ctx) return;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(392, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(523.25, ctx.currentTime + 0.07);
-      gain.gain.setValueAtTime(0.1, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.07);
+      // Stage 2: Spring switch snap (higher crisp ping when bulb turns ON, softer settle when OFF)
+      const snapStart = t + 0.052;
+      const osc2 = ctx.createOscillator();
+      const gain2 = ctx.createGain();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(turningBulbOn ? 1480 : 620, snapStart);
+      osc2.frequency.exponentialRampToValueAtTime(turningBulbOn ? 980 : 380, snapStart + 0.045);
+      gain2.gain.setValueAtTime(0.001, snapStart);
+      gain2.gain.linearRampToValueAtTime(0.095, snapStart + 0.004);
+      gain2.gain.exponentialRampToValueAtTime(0.001, snapStart + 0.052);
+      osc2.connect(gain2);
+      gain2.connect(ctx.destination);
+      osc2.start(snapStart);
+      osc2.stop(snapStart + 0.06);
     } catch {}
   }
 }

@@ -760,7 +760,7 @@ export function getThemeEffectDefinition(effectId?: ThemeEffectId | ActiveThemeF
   if (effectId && effectId in THEME_EFFECT_DEFINITIONS) {
     return THEME_EFFECT_DEFINITIONS[effectId as ThemeEffectId];
   }
-  return THEME_EFFECT_DEFINITIONS['liquid-glass'];
+  return THEME_EFFECT_DEFINITIONS['cowhide-leather'];
 }
 
 export function getThemeAcousticPreset(

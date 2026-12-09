@@ -130,16 +130,7 @@ const MATERIAL_THEME_STYLE_PAIR: Record<
   string,
   { light: CardStyleMode; dark: CardStyleMode }
 > = {
-  'liquid-glass': { light: 'liquid-glass', dark: 'dark-liquid-glass' },
-  'mica-fluent': { light: 'mica-fluent', dark: 'dark-mica-fluent' },
-  'porcelain-ceramic': { light: 'porcelain-ceramic-light', dark: 'porcelain-ceramic-dark' },
   'cowhide-leather': { light: 'light-cowhide-leather', dark: 'cowhide-leather' },
-  'walnut-wood': { light: 'light-walnut-wood', dark: 'walnut-wood' },
-  'brushed-metal': { light: 'brushed-metal-light', dark: 'brushed-metal-dark' },
-  'velvet-fabric': { light: 'velvet-fabric-light', dark: 'velvet-fabric-dark' },
-  'marble-stone': { light: 'marble-stone-light', dark: 'marble-stone-dark' },
-  'mirror-reflective': { light: 'brushed-metal-light', dark: 'brushed-metal-dark' },
-  'soft-touch': { light: 'flat-soft-ui', dark: 'dark-flat-soft-ui' },
 };
 
 function getThemeStyleForMaterial(matId: MaterialId, wantDark: boolean): CardStyleMode {

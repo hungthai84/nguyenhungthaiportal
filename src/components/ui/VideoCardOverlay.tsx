@@ -204,7 +204,9 @@ export const VideoControlCapsule: React.FC<VideoControlCapsuleProps> = ({
   circularIconOnlyPlay = false,
   className,
 }) => {
+  const { activeMaterial } = useTheme();
   const tokens = useMaterialControlTokens();
+  const useUmsCssSurface = Boolean(activeMaterial && activeMaterial.id !== 'porcelain-ceramic');
 
   return (
     <div
@@ -212,16 +214,20 @@ export const VideoControlCapsule: React.FC<VideoControlCapsuleProps> = ({
       onMouseEnter={onWarmUp}
       onFocus={onWarmUp}
       onTouchStart={onWarmUp}
-      style={{
-        background: tokens.capsuleBg,
-        border: tokens.capsuleBorder,
-        color: tokens.capsuleText,
-        boxShadow: tokens.capsuleShadow,
-        backdropFilter: tokens.capsuleBlur,
-        WebkitBackdropFilter: tokens.capsuleBlur,
-      }}
+      style={
+        useUmsCssSurface
+          ? { color: tokens.capsuleText }
+          : {
+              background: tokens.capsuleBg,
+              border: tokens.capsuleBorder,
+              color: tokens.capsuleText,
+              boxShadow: tokens.capsuleShadow,
+              backdropFilter: tokens.capsuleBlur,
+              WebkitBackdropFilter: tokens.capsuleBlur,
+            }
+      }
       className={cn(
-        'video-material-capsule relative inline-flex items-center gap-1 rounded-full p-1 transition-transform duration-200 hover:scale-[1.02] max-w-full',
+        'video-material-capsule relative inline-flex items-center gap-1 rounded-full border p-1 transition-transform duration-200 hover:scale-[1.02] max-w-full',
         className
       )}
     >
@@ -232,12 +238,16 @@ export const VideoControlCapsule: React.FC<VideoControlCapsuleProps> = ({
         title={isMuted ? unmuteLabel : muteLabel}
         aria-label={isMuted ? unmuteLabel : muteLabel}
         aria-pressed={!isMuted}
-        style={{
-          background: tokens.iconBtnBg,
-          border: tokens.iconBtnBorder,
-          color: tokens.iconBtnText,
-        }}
-        className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+        style={
+          useUmsCssSurface
+            ? { color: tokens.iconBtnText }
+            : {
+                background: tokens.iconBtnBg,
+                border: tokens.iconBtnBorder,
+                color: tokens.iconBtnText,
+              }
+        }
+        className="video-material-capsule-icon-btn ums-surface-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center shrink-0 transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
       >
         {isMuted ? (
           <VolumeX className="w-4 h-4 shrink-0" />

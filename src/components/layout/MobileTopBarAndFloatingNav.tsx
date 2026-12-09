@@ -371,7 +371,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
     CARD_EFFECT_PRESETS.find((e) => e.id === cardEffect) || CARD_EFFECT_PRESETS[0];
 
   const handleToggleLightDarkQuick = () => {
-    SoundEngine.playGlassChime();
+    SoundEngine.playFooterUtilitySound('appearance');
     const activeGroup =
       CARD_STYLE_GROUPS.find(
         (g) => g.lightMode === cardStyle || g.darkMode === cardStyle || g.defaultMode === cardStyle
@@ -398,13 +398,13 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
   };
 
   const handleSelectPageAndClose = (pageId: number) => {
-    SoundEngine.playPageSpecificSound(pageId);
+    SoundEngine.playHeaderNavSound(pageId);
     onSelectPage(pageId);
     closeDrawer();
   };
 
   const handleOpenWeatherForecast = () => {
-    SoundEngine.playTap();
+    SoundEngine.playPopupOptionSound();
     closeDrawer();
     window.setTimeout(() => {
       const mobileWeatherTrigger = document.querySelector<HTMLElement>(
@@ -415,7 +415,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
   };
 
   const handleDownloadPdf = () => {
-    SoundEngine.playTap();
+    SoundEngine.playFooterUtilitySound('pdf');
     closeDrawer();
     if (currentTabIndex === 16) {
       window.dispatchEvent(new CustomEvent('app:export-pdf'));
@@ -428,7 +428,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
   };
 
   const handleCopyContact = async () => {
-    SoundEngine.playGlassChime();
+    SoundEngine.playContactNavSound(0);
     try {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(CONTACT_COPY_PAYLOAD);
@@ -504,9 +504,9 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
   const handleMobileFloatingPrev = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!effectiveHasPrev) return;
+    SoundEngine.playFooterNavSound('prev');
     if (isInPrimaryList) {
       const targetTab = MOBILE_PRIMARY_PAGE_ORDER[primaryPos - 1];
-      SoundEngine.playPageFlip();
       onSelectPage(targetTab);
     } else {
       onNavigatePage(-1);
@@ -516,9 +516,9 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
   const handleMobileFloatingNext = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!effectiveHasNext) return;
+    SoundEngine.playFooterNavSound('next');
     if (isInPrimaryList) {
       const targetTab = MOBILE_PRIMARY_PAGE_ORDER[primaryPos + 1];
-      SoundEngine.playPageFlip();
       onSelectPage(targetTab);
     } else {
       onNavigatePage(1);
@@ -543,7 +543,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
           aria-controls="mobile-menu-drawer-panel"
           aria-label={isEn ? 'Open category menu' : 'Mở menu danh mục'}
           onClick={() => {
-            SoundEngine.playTap();
+            SoundEngine.playMobileMenuSound(!isOpen);
             setIsOpen((prev) => !prev);
           }}
           style={glassSurfaceStyle}
@@ -639,7 +639,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                         id="mobile-drawer-close-btn"
                         type="button"
                         onClick={() => {
-                          SoundEngine.playTap();
+                          SoundEngine.playMobileMenuSound(false);
                           closeDrawer();
                         }}
                         aria-label={isEn ? 'Close menu' : 'Đóng menu'}
@@ -717,7 +717,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                             <button
                               type="button"
                               onClick={() => {
-                                SoundEngine.playPageFlip();
+                                SoundEngine.playFooterNavSound('prev');
                                 onBackToTop();
                                 closeDrawer();
                               }}
@@ -855,7 +855,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                               <button
                                 type="button"
                                 onClick={() => {
-                                  SoundEngine.playGlassChime();
+                                  SoundEngine.playPopupOptionSound();
                                   setColorSchemeMode('system');
                                 }}
                                 aria-pressed={colorSchemeMode === 'system'}
@@ -882,7 +882,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                               <button
                                 type="button"
                                 onClick={() => {
-                                  SoundEngine.playTap();
+                                  SoundEngine.playPopupOptionSound();
                                   setShowThemePicker((prev) => !prev);
                                 }}
                                 aria-expanded={showThemePicker}
@@ -916,7 +916,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                         const target =
                                           isDark && darkMode ? darkMode : lightMode;
                                         if (target) {
-                                          SoundEngine.playGlassChime();
+                                          SoundEngine.playPopupOptionSound();
                                           setCardStyle(target);
                                         }
                                       }}
@@ -956,7 +956,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                             <button
                               type="button"
                               onClick={() => {
-                                SoundEngine.playTap();
+                                SoundEngine.playPopupOptionSound();
                                 setShowEffectPicker((prev) => !prev);
                               }}
                               aria-expanded={showEffectPicker}
@@ -997,7 +997,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                       key={preset.id}
                                       type="button"
                                       onClick={() => {
-                                        SoundEngine.playGlassChime();
+                                        SoundEngine.playPopupOptionSound();
                                         setCardEffect(preset.id);
                                       }}
                                       className={`min-h-[36px] px-2.5 py-1 rounded-full border typo-badge font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
@@ -1096,7 +1096,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                   <button
                                     type="button"
                                     onClick={() => {
-                                      SoundEngine.playGlassChime();
+                                      SoundEngine.playFooterUtilitySound('lang');
                                       setLanguageMode('vi');
                                     }}
                                     className={`px-2 py-1 rounded-full typo-badge font-bold cursor-pointer ${
@@ -1110,7 +1110,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
                                   <button
                                     type="button"
                                     onClick={() => {
-                                      SoundEngine.playGlassChime();
+                                      SoundEngine.playFooterUtilitySound('lang');
                                       setLanguageMode('en');
                                     }}
                                     className={`px-2 py-1 rounded-full typo-badge font-bold cursor-pointer ${

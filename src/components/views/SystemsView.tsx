@@ -459,13 +459,15 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
                           className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                         />
                         <input
+                          id="systems-compact-search-input"
                           type="text"
                           value={searchQuery}
                           onChange={(e) => {
                             setSearchQuery(e.target.value);
                           }}
                           placeholder={isEn ? 'Search systems...' : 'Tìm hệ thống...'}
-                          className="banner-search-input h-9 w-full pl-8 pr-7 py-0 rounded-full typo-input font-play focus:outline-none"
+                          aria-label={isEn ? 'Search systems' : 'Tìm kiếm hệ thống'}
+                          className="banner-search-input h-9 w-full pl-8 pr-7 py-0 rounded-full typo-input font-normal font-play focus:outline-none"
                         />
                         {searchQuery && (
                           <button
@@ -813,7 +815,7 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
                       }}
                     placeholder={isEn ? 'Search systems...' : 'Tìm hệ thống...'}
                     aria-label={isEn ? 'Search systems' : 'Tìm kiếm hệ thống'}
-                    className="banner-search-input h-9 w-full pl-8 pr-7 py-0 rounded-full typo-body font-normal font-play focus:outline-none"
+                    className="banner-search-input h-9 w-full pl-8 pr-7 py-0 rounded-full typo-input font-normal font-play focus:outline-none"
                   />
                   {searchQuery && (
                     <button

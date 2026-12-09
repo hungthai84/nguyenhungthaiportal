@@ -250,7 +250,7 @@ export function validateThemeEntry(
   }
 
   const familyDef = knownFamilies.find((f) => f.id === familyId);
-  const resolvedEffectId = entry.effectId || familyDef?.defaultEffectId || 'liquid-glass';
+  const resolvedEffectId = entry.effectId || familyDef?.defaultEffectId || 'cowhide-leather';
   if (entry.effectId && !(entry.effectId in THEME_EFFECT_DEFINITIONS)) {
     errors.push(`Theme "${id}" references unknown effectId "${entry.effectId}"`);
   }
@@ -654,16 +654,16 @@ export function registerValidatedThemeFamily(
 export function validateThemeRegistry(): ThemeValidationResult {
   const errors: string[] = [];
 
-  if (ACTIVE_THEME_MODES.length < 15) {
-    errors.push(`Expected at least 15 active themes in ACTIVE_THEME_MODES, found ${ACTIVE_THEME_MODES.length}`);
+  if (ACTIVE_THEME_MODES.length < 1) {
+    errors.push(`Expected at least 1 active theme in ACTIVE_THEME_MODES, found ${ACTIVE_THEME_MODES.length}`);
   }
   if (UNIFIED_INTERFACE_THEMES.length !== ACTIVE_THEME_MODES.length) {
     errors.push(
       `Mismatch between UNIFIED_INTERFACE_THEMES (${UNIFIED_INTERFACE_THEMES.length}) and ACTIVE_THEME_MODES (${ACTIVE_THEME_MODES.length})`
     );
   }
-  if (THEME_FAMILY_DEFINITIONS.length < 7) {
-    errors.push(`Expected at least 7 theme families in THEME_FAMILY_DEFINITIONS, found ${THEME_FAMILY_DEFINITIONS.length}`);
+  if (THEME_FAMILY_DEFINITIONS.length < 1) {
+    errors.push(`Expected at least 1 theme family in THEME_FAMILY_DEFINITIONS, found ${THEME_FAMILY_DEFINITIONS.length}`);
   }
   const expectedShellModes = ACTIVE_THEME_MODES.length + LEGACY_DELETED_THEME_IDS.length;
   if (ALL_THEME_STYLE_MODES.length !== expectedShellModes) {

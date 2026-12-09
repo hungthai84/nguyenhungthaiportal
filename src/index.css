@@ -6,23 +6,8 @@
 @import "./styles/base.css";
 @import "./styles/layout.css";
 @import "./styles/cards.css";
-@import "./styles/themes/liquid-glass.css";
 @import "./styles/themes/cowhide-leather.css";
 @import "./styles/themes/light-cowhide-leather.css";
-@import "./styles/themes/walnut-wood.css";
-@import "./styles/themes/light-walnut-wood.css";
-@import "./styles/themes/deep-ocean.css";
-@import "./styles/themes/light-deep-ocean.css";
-@import "./styles/themes/neumorphism-soft-ui.css";
-@import "./styles/themes/neumorphism-soft-ui-dark.css";
-@import "./styles/themes/flat-soft-ui.css";
-@import "./styles/themes/soft-elevated-ui.css";
-@import "./styles/themes/mica-fluent.css";
-@import "./styles/themes/dark-mica-fluent.css";
-@import "./styles/themes/porcelain-ceramic.css";
-@import "./styles/themes/brushed-metal.css";
-@import "./styles/themes/velvet-fabric.css";
-@import "./styles/themes/marble-stone.css";
 @import "./styles/runtime-theme.css";
 @import "./styles/layers.css";
 @import "./styles/container-system.css";
@@ -2053,8 +2038,9 @@ html :is(
   #contact-hero-banner,
   #ai-assistant-hero-banner,
   #pdf-hero-banner,
+  #project-detail-banner,
   [id$="-hero-banner"]
-):not(#project-detail-banner),
+),
 html[data-card-style] :is(
   .hero-banner,
   .banner-card,
@@ -2063,27 +2049,17 @@ html[data-card-style] :is(
   #contact-hero-banner,
   #ai-assistant-hero-banner,
   #pdf-hero-banner,
+  #project-detail-banner,
   [id$="-hero-banner"]
-):not(#project-detail-banner) {
+) {
   border-radius: var(--radius-banner, var(--radius-card, 14px)) !important;
   background: var(--banner-transparent-bg, rgba(255, 255, 255, 0.10)) !important;
+  background-image: none !important;
   border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--banner-border, var(--border-color))) !important;
   outline: var(--outline-card, var(--banner-outline, none));
   outline-offset: var(--outline-offset-card, var(--banner-outline-offset, -6px));
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, outline-color 220ms ease, background 220ms ease !important;
-}
-
-html #project-detail-banner,
-html[data-card-style] #project-detail-banner {
-  border-radius: var(--radius-card, 14px) !important;
-  background: var(--surface-secondary-bg, var(--bg-card)) !important;
-  border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-color)) !important;
-  outline: var(--outline-card, none);
-  outline-offset: var(--outline-offset-card, -6px);
-  backdrop-filter: blur(var(--surface-secondary-blur, 18px)) saturate(var(--surface-secondary-saturate, 134%)) !important;
-  -webkit-backdrop-filter: blur(var(--surface-secondary-blur, 18px)) saturate(var(--surface-secondary-saturate, 134%)) !important;
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, outline-color 220ms ease, background 220ms ease !important;
 }
 
@@ -2154,7 +2130,7 @@ html #interview-questions-card .interview-video-viewport,
 html #interview-questions-card .project-detail-banner-media,
 html #interview-questions-card .project-detail-banner-media :is(img, video),
 html #interview-questions-card .project-detail-banner-scrim {
-  border-radius: calc(var(--radius-card, 14px) - 2px) !important;
+  border-radius: var(--radius-card-inner, 10px) !important;
 }
 
 html .project-detail-banner-media :is(img, video),
@@ -2449,16 +2425,36 @@ html[data-card-style] .project-detail-banner-media iframe,
   display: block;
 }
 
+/* Đồng nhất màu nền tất cả Banner Card với thẻ Học Vấn & Chứng Chỉ Chuyên Môn (#education-hero-banner):
+   Ẩn lớp scrim phủ tối khi banner không có media ảnh/video thật bên dưới. */
 html :is(
   .hero-banner,
   .banner-card,
+  [data-element-type="banner-card"],
   #project-detail-banner,
   #contact-hero-banner,
   #ai-assistant-hero-banner,
   #pdf-hero-banner,
   #interview-questions-card,
   [id$="-hero-banner"]
-) .project-detail-banner-scrim {
+):not(:has(.project-detail-banner-media :is(img, video))) .project-detail-banner-scrim {
+  display: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  opacity: 0 !important;
+}
+
+html :is(
+  .hero-banner,
+  .banner-card,
+  [data-element-type="banner-card"],
+  #project-detail-banner,
+  #contact-hero-banner,
+  #ai-assistant-hero-banner,
+  #pdf-hero-banner,
+  #interview-questions-card,
+  [id$="-hero-banner"]
+):has(.project-detail-banner-media :is(img, video)) .project-detail-banner-scrim {
   position: absolute !important;
   inset: 0 !important;
   top: 0 !important;
@@ -2469,18 +2465,16 @@ html :is(
   height: 100% !important;
   border-radius: var(--radius-banner, 14px) !important;
   overflow: hidden !important;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.28) 0%, rgba(15, 23, 42, 0.06) 48%, rgba(15, 23, 42, 0.22) 100%) !important;
+  background: var(--banner-transparent-bg, rgba(242, 226, 204, 0.28)) !important;
   opacity: 1 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-html.dark :is(.hero-banner, .banner-card, #project-detail-banner, #contact-hero-banner, #ai-assistant-hero-banner, #pdf-hero-banner, #interview-questions-card, [id$="-hero-banner"]) .project-detail-banner-scrim,
-html[data-card-style*="dark"] :is(.hero-banner, .banner-card, #project-detail-banner, #contact-hero-banner, #ai-assistant-hero-banner, #pdf-hero-banner, #interview-questions-card, [id$="-hero-banner"]) .project-detail-banner-scrim,
-html[data-card-style="cowhide-leather"] :is(.hero-banner, .banner-card, #project-detail-banner, #contact-hero-banner, #ai-assistant-hero-banner, #pdf-hero-banner, #interview-questions-card, [id$="-hero-banner"]) .project-detail-banner-scrim,
-html[data-card-style="walnut-wood"] :is(.hero-banner, .banner-card, #project-detail-banner, #contact-hero-banner, #ai-assistant-hero-banner, #pdf-hero-banner, #interview-questions-card, [id$="-hero-banner"]) .project-detail-banner-scrim,
-html[data-card-style="deep-ocean"] :is(.hero-banner, .banner-card, #project-detail-banner, #contact-hero-banner, #ai-assistant-hero-banner, #pdf-hero-banner, #interview-questions-card, [id$="-hero-banner"]) .project-detail-banner-scrim {
-  background: linear-gradient(180deg, rgba(8, 13, 28, 0.36) 0%, rgba(8, 13, 28, 0.12) 48%, rgba(8, 13, 28, 0.28) 100%) !important;
+html.dark :is(.hero-banner, .banner-card, [data-element-type="banner-card"], #project-detail-banner, #contact-hero-banner, #ai-assistant-hero-banner, #pdf-hero-banner, #interview-questions-card, [id$="-hero-banner"]):has(.project-detail-banner-media :is(img, video)) .project-detail-banner-scrim,
+html[data-card-style*="dark"] :is(.hero-banner, .banner-card, [data-element-type="banner-card"], #project-detail-banner, #contact-hero-banner, #ai-assistant-hero-banner, #pdf-hero-banner, #interview-questions-card, [id$="-hero-banner"]):has(.project-detail-banner-media :is(img, video)) .project-detail-banner-scrim,
+html[data-card-style="cowhide-leather"] :is(.hero-banner, .banner-card, [data-element-type="banner-card"], #project-detail-banner, #contact-hero-banner, #ai-assistant-hero-banner, #pdf-hero-banner, #interview-questions-card, [id$="-hero-banner"]):has(.project-detail-banner-media :is(img, video)) .project-detail-banner-scrim {
+  background: var(--banner-transparent-bg, rgba(101, 58, 23, 0.16)) !important;
   opacity: 1 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -2521,7 +2515,6 @@ html :is(
   #project-detail-banner,
   #contact-hero-banner,
   #ai-assistant-hero-banner,
-  #interview-questions-card,
   [id$="-hero-banner"]
 ) :is(.card-header-sync, p.font-italianno, p.font-handwriting, p.font-moon-dance, .banner-quote) {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(248, 250, 252, 0.66) 100%) !important;
@@ -4743,14 +4736,24 @@ html:root body :is(
   line-height: var(--lh-input, 1.45) !important;
 }
 
-/* Project banner search input & placeholder font size matches Grid view switcher title (12px) */
-html:root body #projects-hero-banner :is(
+/* Project & Systems banner search input & placeholder font size matches Grid view switcher title (12px) */
+html:root body :is(#projects-hero-banner, #systems-hero-banner) :is(
   #projects-search-input,
   #projects-search-input::placeholder,
   #projects-compact-search-input,
   #projects-compact-search-input::placeholder,
+  #systems-search-input,
+  #systems-search-input::placeholder,
+  #systems-compact-search-input,
+  #systems-compact-search-input::placeholder,
   .banner-search-input,
   .banner-search-input::placeholder
+),
+html:root body :is(
+  #projects-compact-search-input,
+  #projects-compact-search-input::placeholder,
+  #systems-compact-search-input,
+  #systems-compact-search-input::placeholder
 ) {
   font-size: 12px !important;
   line-height: 1.35 !important;
@@ -9880,7 +9883,7 @@ html:root[data-card-style] body :is(
   line-height: var(--lh-h5, 1.35) !important;
 }
 
-/* 3. NỘI DUNG BODY CHÍNH CHO CẢ CARD VÀ SUB-CARD: var(--fs-body) */
+/* 3. NỘI DUNG BODY CHÍNH & PHỤ ĐỀ CÙNG CẤP CHO CẢ CARD VÀ SUB-CARD: var(--fs-body) */
 html:root body :is(
   [data-section-card="true"],
   .bento-card,
@@ -9899,6 +9902,9 @@ html:root body :is(
   p,
   .card-body-text,
   .subcard-body-text,
+  .subcard-subtitle-text,
+  .about-triplet-subtitle,
+  .pillar-sub,
   .pillar-body,
   .typo-body,
   .typo-body-sm
@@ -9921,12 +9927,48 @@ html:root[data-card-style] body :is(
   p,
   .card-body-text,
   .subcard-body-text,
+  .subcard-subtitle-text,
+  .about-triplet-subtitle,
+  .pillar-sub,
   .pillar-body,
   .typo-body,
   .typo-body-sm
 ):not(.banner-quote):not(.motto-quote-text):not(.typo-kpi):not(.font-italianno):not(.font-handwriting):not(.typo-caption):not(.typo-label):not(.typo-badge):not(.badge):not(.chip):not(#pdf-page-container *) {
   font-size: var(--fs-body) !important;
   line-height: var(--lh-body, 1.6) !important;
+}
+
+/* 3b. Dòng phụ đề đậm trong subcard: giữ đúng cùng kích thước var(--fs-body) với mô tả, line-height gọn hơn */
+html:root body :is(
+  [data-section-card="true"],
+  .bento-card,
+  .glass-card,
+  .page-main-card,
+  [data-main-card="true"],
+  [data-subcard="true"],
+  .sub-card,
+  .exp-detail-subcard,
+  .education-subcard,
+  .project-detail-subcard,
+  .service-card,
+  .system-card
+) :is(.subcard-subtitle-text, .about-triplet-subtitle, .pillar-sub):not(#pdf-page-container *),
+html:root[data-card-style] body :is(
+  [data-section-card="true"],
+  .bento-card,
+  .glass-card,
+  .page-main-card,
+  [data-main-card="true"],
+  [data-subcard="true"],
+  .sub-card,
+  .exp-detail-subcard,
+  .education-subcard,
+  .project-detail-subcard,
+  .service-card,
+  .system-card
+) :is(.subcard-subtitle-text, .about-triplet-subtitle, .pillar-sub):not(#pdf-page-container *) {
+  font-size: var(--fs-body) !important;
+  line-height: 1.45 !important;
 }
 
 /* 5. PHỤ ĐỀ / CHÚ THÍCH (CAPTION): var(--fs-caption) */
@@ -9944,7 +9986,6 @@ html:root body :is(
   .service-card,
   .system-card
 ) :is(
-  .pillar-sub,
   .typo-caption,
   .card-caption,
   .subcard-caption
@@ -9963,7 +10004,6 @@ html:root[data-card-style] body :is(
   .service-card,
   .system-card
 ) :is(
-  .pillar-sub,
   .typo-caption,
   .card-caption,
   .subcard-caption
@@ -14709,6 +14749,24 @@ html:root body :is(
     transition: none !important;
     scale: none !important;
   }
+}
+
+/* ========================================================================= */
+/* GLOBAL SPAN ELEMENTS — NO BORDER, TRANSPARENT BACKGROUND                  */
+/* Preserves structural icon frames (.nav-item-icon-wrap / icon-badge),      */
+/* aria-hidden dividers/dots, bookshelf spines, hanging sign, and swatches.  */
+/* ========================================================================= */
+html:root body span:not([aria-hidden="true"]):not(.nav-item-icon-wrap):not(.nav-pill-icon-badge):not(.radial-contact-icon-badge):not(.nav-pill-divider):not(.edu-room-spine):not(.edu-room-mark):not([class*="hsb-"]):not([data-swatch="true"]):not([class*="u420-"]):not([class*="u270-"]):not(#pdf-page-container *):not(#xray-inspector-root *),
+html:root[data-card-style] body span:not([aria-hidden="true"]):not(.nav-item-icon-wrap):not(.nav-pill-icon-badge):not(.radial-contact-icon-badge):not(.nav-pill-divider):not(.edu-room-spine):not(.edu-room-mark):not([class*="hsb-"]):not([data-swatch="true"]):not([class*="u420-"]):not([class*="u270-"]):not(#pdf-page-container *):not(#xray-inspector-root *),
+html.dark:root[data-card-style] body span:not([aria-hidden="true"]):not(.nav-item-icon-wrap):not(.nav-pill-icon-badge):not(.radial-contact-icon-badge):not(.nav-pill-divider):not(.edu-room-spine):not(.edu-room-mark):not([class*="hsb-"]):not([data-swatch="true"]):not([class*="u420-"]):not([class*="u270-"]):not(#pdf-page-container *):not(#xray-inspector-root *) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 /* End of index.css */

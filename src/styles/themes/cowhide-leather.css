@@ -201,15 +201,16 @@ html.dark[data-card-style="cowhide-leather"] {
   --ambient-wave-3: rgba(180, 83, 9, 0.12);
   --ambient-wave-opacity: var(--app-bg-shape-opacity);
   --ambient-depth-veil: var(--app-bg-depth-veil);
-  --ambient-wallpaper-opacity: 0.68;
+  --ambient-wallpaper-opacity: 0.92;
   --ambient-main-glow: 0 0 68px -10px rgba(245, 158, 11, 0.22), 0 0 112px -18px rgba(180, 83, 9, 0.18);
-  --ambient-edge-border: rgba(245, 222, 179, 0.36);
+  --ambient-edge-border: rgba(245, 222, 179, 0.42);
 
   /* 4-Tier Surface Tokens (Authentic Full-Grain Handcrafted Cowhide Leather) */
   --lg-clear-backdrop: none;
+  --cowhide-dark-tex: url("../../assets/images/cowhide_leather_dark_texture_1796783177305.jpg");
   --surface-primary-bg:
-    radial-gradient(rgba(255, 224, 182, 0.045) 1px, transparent 1px),
-    linear-gradient(145deg, #7A4A20 0%, #522E10 52%, #653A17 100%);
+    linear-gradient(148deg, rgba(84, 48, 22, 0.78) 0%, rgba(50, 27, 12, 0.86) 54%, rgba(64, 36, 16, 0.82) 100%),
+    url("../../assets/images/cowhide_leather_dark_texture_1796783177305.jpg");
   --surface-primary-border: #3D210B;
   --surface-primary-border-hover: rgba(245, 222, 179, 0.56);
   --surface-primary-outline-hover: rgba(253, 230, 138, 0.82);
@@ -264,6 +265,9 @@ html.dark[data-card-style="cowhide-leather"] {
 html[data-card-style="cowhide-leather"] :is(
   #app-header,
   #app-footer,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
   .page-main-card,
   [data-main-card="true"],
   [id$="-main-card"],
@@ -276,17 +280,21 @@ html[data-card-style="cowhide-leather"] :is(
   #about-intro-card-2,
   #about-intro-grid-2,
   #experience-main-card,
+  #experience-bento-grid.exp-bento-detail-shell,
   #education-main-card,
   #skills-main-card,
   #service-main-card,
   #services-main-card,
+  #services-expanded-card.service-expanded-theme-sync,
   #systems-main-card,
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
+  #horoscope-page-shell .horoscope-bento-main-card,
   #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
+  .horoscope-cosmic-universe .luopan-ring-surface,
   #pdf-page-container,
   #contact-main-card,
   #ai-assistant-main-card,
@@ -295,14 +303,19 @@ html[data-card-style="cowhide-leather"] :is(
   #memories-main-card,
   [id^="letter-card-"]
 ) {
-  background: var(--surface-primary-bg) !important;
-  background-size: 6px 6px, 100% 100% !important;
-  border: 2px solid #3D210B !important;
-  color: #FFFFFF !important;
+  background-color: #3E2210 !important;
+  background-image:
+    linear-gradient(148deg, rgba(84, 48, 22, 0.78) 0%, rgba(50, 27, 12, 0.86) 54%, rgba(64, 36, 16, 0.82) 100%),
+    url("../../assets/images/cowhide_leather_dark_texture_1796783177305.jpg") !important;
+  background-size: 100% 100%, 420px auto !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, repeat !important;
+  border: 2px solid #2E170A !important;
+  color: #FFF8EC !important;
   box-shadow: var(--layer-l1-shadow, var(--elevation-primary-surface)) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  outline: 1.5px dashed rgba(245, 222, 179, 0.56) !important;
+  outline: 1.5px dashed rgba(245, 222, 179, 0.62) !important;
   outline-offset: -6px !important;
 }
 
@@ -367,15 +380,23 @@ html[data-card-style="cowhide-leather"] #home-stats-card,
 html[data-card-style="cowhide-leather"] #home-intro-card,
 html[data-card-style="cowhide-leather"] #home-capabilities-card,
 html[data-card-style="cowhide-leather"] #home-achievements-card,
-html[data-card-style="cowhide-leather"] #bento-letter-video {
-  background: linear-gradient(145deg, #8b5a2b 0%, #653a17 50%, #7a4a20 100%) !important;
-  border: 2px solid #522E10 !important;
+html[data-card-style="cowhide-leather"] #bento-letter-video,
+html[data-card-style="cowhide-leather"] .nht-bento-item,
+html[data-card-style="cowhide-leather"] .nht-timeline-container {
+  background-color: #4D2B14 !important;
+  background-image:
+    linear-gradient(148deg, rgba(110, 65, 29, 0.76) 0%, rgba(69, 38, 16, 0.84) 54%, rgba(88, 50, 21, 0.80) 100%),
+    url("../../assets/images/cowhide_leather_dark_texture_1796783177305.jpg") !important;
+  background-size: 100% 100%, 360px auto !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, repeat !important;
+  border: 1.5px solid #3D210E !important;
   box-shadow: var(--shadow-card) !important;
-  color: #FFFFFF !important;
+  color: #FFF8EC !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  outline: 1.5px dashed rgba(245, 222, 179, 0.52);
-  outline-offset: -7px;
+  outline: 1.5px dashed rgba(245, 222, 179, 0.62);
+  outline-offset: -6px;
 }
 
 html[data-card-style="cowhide-leather"] #horoscope-card-management-style,
@@ -579,9 +600,13 @@ html[data-card-style="cowhide-leather"] #footer-lang-popup button > div > div:fi
 
 html[data-card-style="cowhide-leather"] #footer-nav-capsule #footer-prev-btn,
 html[data-card-style="cowhide-leather"] #footer-nav-capsule #footer-next-btn {
-  background: rgba(255, 255, 255, 0.92) !important;
-  border: 1px solid rgba(245, 222, 179, 0.55) !important;
-  color: #3A1F0A !important;
+  background: linear-gradient(148deg, rgba(102, 59, 26, 0.84) 0%, rgba(56, 30, 12, 0.90) 100%),
+    url("../../assets/images/cowhide_leather_dark_texture_1796783177305.jpg") !important;
+  background-size: 100% 100%, 240px auto !important;
+  border: 1.5px solid #3B200C !important;
+  outline: 1px dashed rgba(245, 222, 179, 0.65) !important;
+  outline-offset: -3.5px !important;
+  color: #FDE68A !important;
 }
 
 html[data-card-style="cowhide-leather"] #footer-nav-capsule #footer-page-counter,
@@ -1063,8 +1088,11 @@ html[data-card-style="cowhide-leather"] .hero-banner .rounded-full[class*="font-
 html[data-card-style="cowhide-leather"] .banner-card .rounded-full[class*="font-mono"],
 html[data-card-style="cowhide-leather"] .hero-banner button span.rounded-full,
 html[data-card-style="cowhide-leather"] .banner-card button span.rounded-full {
-  background: #3D210B !important;
-  border: 1px solid rgba(245, 222, 179, 0.48) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
   color: #FDE68A !important;
 }
 
@@ -1145,10 +1173,10 @@ html[data-card-style="cowhide-leather"] #project-detail-banner,
 html[data-card-style="cowhide-leather"] .project-detail-banner-inner,
 html[data-card-style="cowhide-leather"] #contact-hero-banner,
 html[data-card-style="cowhide-leather"] #ai-assistant-hero-banner,
-html[data-card-style="cowhide-leather"] #interview-questions-card,
 html[data-card-style="cowhide-leather"] #pdf-hero-banner,
 html[data-card-style="cowhide-leather"] [id$="-hero-banner"] {
   background: var(--banner-transparent-bg, rgba(101, 58, 23, 0.10)) !important;
+  background-image: none !important;
   border: 2px solid #522E10 !important;
   box-shadow: var(--shadow-card) !important;
   color: #FFFFFF !important;
@@ -1170,9 +1198,17 @@ html[data-card-style="cowhide-leather"] .project-detail-section-card {
 }
 
 html[data-card-style="cowhide-leather"] #interview-questions-card {
+  background-color: #4D2B14 !important;
+  background-image:
+    linear-gradient(148deg, rgba(110, 65, 29, 0.76) 0%, rgba(69, 38, 16, 0.84) 54%, rgba(88, 50, 21, 0.80) 100%),
+    url("../../assets/images/cowhide_leather_dark_texture_1796783177305.jpg") !important;
+  background-size: 100% 100%, 360px auto !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, repeat !important;
   border: 2px solid #522E10 !important;
   outline: 1.5px dashed rgba(245, 222, 179, 0.52);
   outline-offset: -7px;
+  box-shadow: var(--shadow-card) !important;
 }
 
 html[data-card-style="cowhide-leather"] .hero-banner .project-detail-banner-media img,
@@ -1199,15 +1235,14 @@ html[data-card-style="cowhide-leather"] [id$="-hero-banner"]:hover .project-deta
   opacity: 1 !important;
 }
 
-html[data-card-style="cowhide-leather"] .hero-banner .project-detail-banner-scrim,
-html[data-card-style="cowhide-leather"] .banner-card .project-detail-banner-scrim,
-html[data-card-style="cowhide-leather"] #project-detail-banner .project-detail-banner-scrim,
-html[data-card-style="cowhide-leather"] #contact-hero-banner .project-detail-banner-scrim,
-html[data-card-style="cowhide-leather"] #ai-assistant-hero-banner .project-detail-banner-scrim,
-html[data-card-style="cowhide-leather"] #interview-questions-card .project-detail-banner-scrim,
-html[data-card-style="cowhide-leather"] #pdf-hero-banner .project-detail-banner-scrim,
-html[data-card-style="cowhide-leather"] [id$="-hero-banner"] .project-detail-banner-scrim {
-  background: rgba(101, 58, 23, 0.10) !important;
+html[data-card-style="cowhide-leather"] :is(.hero-banner, .banner-card, [data-element-type="banner-card"], #project-detail-banner, #contact-hero-banner, #ai-assistant-hero-banner, #interview-questions-card, #pdf-hero-banner, [id$="-hero-banner"]):not(:has(.project-detail-banner-media :is(img, video))) .project-detail-banner-scrim {
+  display: none !important;
+  background: transparent !important;
+  opacity: 0 !important;
+}
+
+html[data-card-style="cowhide-leather"] :is(.hero-banner, .banner-card, [data-element-type="banner-card"], #project-detail-banner, #contact-hero-banner, #ai-assistant-hero-banner, #interview-questions-card, #pdf-hero-banner, [id$="-hero-banner"]):has(.project-detail-banner-media :is(img, video)) .project-detail-banner-scrim {
+  background: var(--banner-transparent-bg, rgba(101, 58, 23, 0.10)) !important;
   opacity: 1 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -1217,13 +1252,21 @@ html[data-card-style="cowhide-leather"] .project-detail-subcard,
 html[data-card-style="cowhide-leather"] .education-subcard,
 html[data-card-style="cowhide-leather"] .letter-subcard,
 html[data-card-style="cowhide-leather"] .letter-header-subcard,
-html[data-card-style="cowhide-leather"] .letter-footer-subcard {
-  background: linear-gradient(145deg, rgba(102, 58, 22, 0.94) 0%, rgba(58, 32, 11, 0.97) 100%) !important;
-  border: 1.5px solid #522E10 !important;
-  outline: 1px dashed rgba(245, 222, 179, 0.45);
-  outline-offset: -5px;
+html[data-card-style="cowhide-leather"] .letter-footer-subcard,
+html[data-card-style="cowhide-leather"] .nht-timeline-item,
+html[data-card-style="cowhide-leather"] [data-letter-pillar] {
+  background-color: #391F0E !important;
+  background-image:
+    linear-gradient(148deg, rgba(80, 45, 20, 0.82) 0%, rgba(46, 24, 10, 0.90) 100%),
+    url("../../assets/images/cowhide_leather_dark_texture_1796783177305.jpg") !important;
+  background-size: 100% 100%, 300px auto !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, repeat !important;
+  border: 1.5px solid #3D210E !important;
+  outline: 1px dashed rgba(245, 222, 179, 0.48);
+  outline-offset: -4.5px;
   box-shadow: var(--shadow-subcard) !important;
-  color: #FFFFFF !important;
+  color: #FFF8EC !important;
 }
 
 html[data-card-style="cowhide-leather"] .project-detail-subcard *:not(.subcard-title-synced):not(.card-title-synced):not([data-subcard-title]):not([data-card-title]):not(.subcard-header-sync):not(.subcard-header-sync *):not(.card-header-sync):not(.card-header-sync *):not(svg):not(.web-icon),
@@ -1232,10 +1275,7 @@ html[data-card-style="cowhide-leather"] .letter-subcard *:not(.subcard-title-syn
   color: #FFFFFF;
 }
 
-html[data-card-style="cowhide-leather"] .project-detail-chip,
-html[data-card-style="cowhide-leather"] .education-skill-chip,
-html[data-card-style="cowhide-leather"] .project-card-tag,
-html[data-card-style="cowhide-leather"] .project-card-order-badge {
+html[data-card-style="cowhide-leather"] :is(.project-detail-chip, .education-skill-chip, .project-card-tag, .project-card-order-badge):not(span) {
   background: #3D210B !important;
   border: 1px dashed rgba(245, 222, 179, 0.50) !important;
   color: #FDE68A !important;
@@ -1455,25 +1495,34 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is
   color: #E4E4E7 !important;
 }
 
-/* 4. CHUYỂN TOÀN BỘ NHÃN / BADGE / TAG VỀ MÀU DA BÒ MỘC */
+/* 4. CHUYỂN NHÃN / CHIP DẠNG KHỐI (KHÔNG ÁP DỤNG CHO SPAN & TEXT INLINE) VỀ MÀU DA BÒ MỘC */
 html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
-  .typo-badge,
-  .typo-label,
   .project-detail-chip,
   .education-skill-chip,
   .project-card-tag,
   .project-card-order-badge,
   .service-card-tag,
   .system-card-tag,
-  .milestone-badge,
-  [class*="badge"]:not(.nav-pill-icon-badge),
-  [class*="chip"],
-  [class*="tag"]:not(nav):not(header):not(footer):not(main)
-) {
+  .milestone-badge
+):not(span):not(p) {
   background: #3D210B !important;
   background-color: #3D210B !important;
   border: 1px dashed rgba(245, 222, 179, 0.45) !important;
   color: #FDE68A !important;
+}
+
+html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
+  span,
+  p.typo-badge,
+  p.typo-label,
+  #interview-time-badge
+):not([aria-hidden="true"]):not(.nav-item-icon-wrap):not(.nav-pill-icon-badge):not(.radial-contact-icon-badge):not(.nav-pill-divider):not(.edu-room-spine):not(.edu-room-mark):not([class*="hsb-"]):not([data-swatch="true"]):not([class*="u420-"]):not([class*="u270-"]):not(#pdf-page-container *):not(#xray-inspector-root *) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 /* 5. LOẠI BỎ TRIỆT ĐỂ CÁC LỚP TIỆN ÍCH ĐA SẮC (BLUE, GREEN, PURPLE, ROSE, ETC.) */

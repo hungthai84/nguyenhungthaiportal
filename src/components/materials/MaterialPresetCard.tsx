@@ -198,7 +198,11 @@ export const MaterialPresetCard: React.FC<MaterialPresetCardProps> = React.memo(
               e.stopPropagation();
               onSelect(preset.id);
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full typo-button font-bold cursor-pointer transition-all shrink-0 border"
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full typo-button font-bold cursor-pointer transition-all shrink-0 border ${
+              isActive
+                ? 'border-transparent'
+                : 'ums-surface-btn bg-[var(--bg-button-secondary)] text-[var(--text-primary)] border-[var(--border-subcard)]'
+            }`}
             style={
               isActive
                 ? {
@@ -206,11 +210,7 @@ export const MaterialPresetCard: React.FC<MaterialPresetCardProps> = React.memo(
                     color: 'var(--text-button-primary, #FFFFFF)',
                     borderColor: 'transparent',
                   }
-                : {
-                    background: 'var(--bg-button-secondary)',
-                    color: 'var(--text-primary)',
-                    borderColor: 'var(--border-subcard)',
-                  }
+                : undefined
             }
           >
             <WebIcon name={isActive ? 'check' : 'sparkles'} className="w-3.5 h-3.5 shrink-0" />

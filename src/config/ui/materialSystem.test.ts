@@ -118,9 +118,9 @@ function createMockDomPair(): {
   };
 }
 
-test('1. Material Registry: contains all 10 curated materials with complete metadata, 12 surface roles, and supports dynamic extensibility', () => {
+test('1. Material Registry: contains Cowhide Leather as default material with complete metadata, 12 surface roles, and supports dynamic extensibility', () => {
   const presets = getAllMaterialPresets();
-  assert.equal(presets.length, 10, 'Expected exactly 10 built-in materials');
+  assert.equal(presets.length, 1, 'Expected Cowhide Leather as the sole built-in material');
 
   for (const id of BUILT_IN_MATERIAL_IDS) {
     const preset = getMaterialPreset(id);
@@ -137,12 +137,12 @@ test('1. Material Registry: contains all 10 curated materials with complete meta
 
   const registryReport = validateMaterialRegistry();
   assert.equal(registryReport.valid, true, registryReport.errors.join('; '));
-  assert.equal(registryReport.count, 10);
+  assert.equal(registryReport.count, 1);
 
   // Extensibility check: register a new custom material ("carbon-fiber") dynamically without touching core code
-  const baseMetal = getMaterialPreset('brushed-metal')!;
+  const baseLeather = getMaterialPreset('cowhide-leather')!;
   const customPreset: MaterialPreset = {
-    ...baseMetal,
+    ...baseLeather,
     id: 'carbon-fiber',
     nameVi: 'Sợi Carbon',
     nameEn: 'Carbon Fiber',
@@ -155,14 +155,14 @@ test('1. Material Registry: contains all 10 curated materials with complete meta
   try {
     registerMaterialPreset(customPreset);
     assert.equal(isValidMaterialId('carbon-fiber'), true);
-    assert.equal(getAllMaterialPresets().length, 11);
+    assert.equal(getAllMaterialPresets().length, 2);
     const resolvedCustom = resolveMaterial('carbon-fiber', 'dark');
     assert.equal(resolvedCustom.id, 'carbon-fiber');
     assert.equal(resolvedCustom.appearance, 'dark');
   } finally {
     const removed = unregisterMaterialPreset('carbon-fiber');
     assert.equal(removed, true);
-    assert.equal(getAllMaterialPresets().length, 10);
+    assert.equal(getAllMaterialPresets().length, 1);
     assert.equal(isValidMaterialId('carbon-fiber'), false);
   }
 });
@@ -181,7 +181,7 @@ test('2. Material ID Validation: accepts all registered IDs and safely sanitizes
   assert.equal(isValidMaterialId(12345), false);
 
   assert.equal(sanitizeMaterialId('not-a-material'), DEFAULT_MATERIAL_ID);
-  assert.equal(sanitizeMaterialId('   ', 'walnut-wood'), 'walnut-wood');
+  assert.equal(sanitizeMaterialId('   ', 'cowhide-leather'), 'cowhide-leather');
   assert.equal(sanitizeMaterialId(undefined), DEFAULT_MATERIAL_ID);
 });
 
@@ -246,20 +246,20 @@ test('5. Material Persistence: saves and restores independently via hungthai_mat
   const storage = createMemoryStorage();
   assert.equal(readStoredMaterialId(storage), null);
 
-  assert.equal(persistMaterialId('mirror-reflective', storage), true);
-  assert.equal(storage.getItem(MATERIAL_STORAGE_KEY), 'mirror-reflective');
-  assert.equal(readStoredMaterialId(storage), 'mirror-reflective');
+  assert.equal(persistMaterialId('cowhide-leather', storage), true);
+  assert.equal(storage.getItem(MATERIAL_STORAGE_KEY), 'cowhide-leather');
+  assert.equal(readStoredMaterialId(storage), 'cowhide-leather');
 
   // Must refuse to overwrite storage with invalid Material ID
   assert.equal(persistMaterialId('corrupted-id', storage), false);
-  assert.equal(readStoredMaterialId(storage), 'mirror-reflective');
+  assert.equal(readStoredMaterialId(storage), 'cowhide-leather');
 
   // Corrupted storage value safely returns null and sanitizes cleanly
   storage.setItem(MATERIAL_STORAGE_KEY, 'invalid-material-value');
   assert.equal(readStoredMaterialId(storage), null);
 });
 
-test('6. Material Migration: non-destructively migrates legacy theme storage & deleted aliases while preserving all other user keys', () => {
+test('6. Material Migration: non-destructively migrates legacy theme storage & deleted aliases to cowhide-leather while preserving all other user keys', () => {
   // Case A: Migrating from hungthai_theme_storage_v3
   const v3Payload = JSON.stringify({
     version: THEME_STORAGE_VERSION,
@@ -275,10 +275,10 @@ test('6. Material Migration: non-destructively migrates legacy theme storage & d
   ]);
 
   const resultA = migrateMaterialFromLegacyStorage(storageA);
-  assert.equal(resultA.materialId, 'porcelain-ceramic');
+  assert.equal(resultA.materialId, 'cowhide-leather');
   assert.equal(resultA.migrated, true);
   assert.equal(resultA.source, 'v3-storage');
-  assert.equal(storageA.getItem(MATERIAL_STORAGE_KEY), 'porcelain-ceramic');
+  assert.equal(storageA.getItem(MATERIAL_STORAGE_KEY), 'cowhide-leather');
   // Legacy & unrelated keys MUST NOT be deleted or overwritten
   assert.equal(storageA.getItem(THEME_STORAGE_KEY), v3Payload);
   assert.equal(storageA.getItem('hungthai_about_view_mode'), 'bento');
@@ -293,20 +293,20 @@ test('6. Material Migration: non-destructively migrates legacy theme storage & d
 
   // Case C: Existing independent hungthai_material_id_v1 always takes precedence over legacy keys
   const storageC = createMemoryStorage([
-    [MATERIAL_STORAGE_KEY, 'velvet-fabric'],
+    [MATERIAL_STORAGE_KEY, 'cowhide-leather'],
     [CARD_STYLE_STORAGE_KEY, 'walnut-wood'],
   ]);
   const resultC = migrateMaterialFromLegacyStorage(storageC);
-  assert.equal(resultC.materialId, 'velvet-fabric');
+  assert.equal(resultC.materialId, 'cowhide-leather');
   assert.equal(resultC.migrated, false);
   assert.equal(resultC.source, 'material-storage');
 
-  // Case D: Legacy alias mapping table accuracy
-  assert.equal(mapLegacyThemeToMaterialId('glassmorphism'), 'liquid-glass');
-  assert.equal(mapLegacyThemeToMaterialId('frost-ice-neu'), 'soft-touch');
-  assert.equal(mapLegacyThemeToMaterialId('light-walnut-wood'), 'walnut-wood');
-  assert.equal(mapLegacyThemeToMaterialId('brushed-metal-dark'), 'brushed-metal');
-  assert.equal(mapLegacyThemeToMaterialId('marble-stone-light'), 'marble-stone');
+  // Case D: Legacy alias mapping table migrates all removed styles to cowhide-leather
+  assert.equal(mapLegacyThemeToMaterialId('glassmorphism'), 'cowhide-leather');
+  assert.equal(mapLegacyThemeToMaterialId('frost-ice-neu'), 'cowhide-leather');
+  assert.equal(mapLegacyThemeToMaterialId('light-walnut-wood'), 'cowhide-leather');
+  assert.equal(mapLegacyThemeToMaterialId('brushed-metal-dark'), 'cowhide-leather');
+  assert.equal(mapLegacyThemeToMaterialId('marble-stone-light'), 'cowhide-leather');
   assert.equal(mapLegacyThemeToMaterialId('unknown-legacy'), DEFAULT_MATERIAL_ID);
 });
 
@@ -451,24 +451,24 @@ test('10. Boot Script Zero-FOUC Restoration: restores Material & Appearance from
 
   // Case A: Explicit hungthai_material_id_v1 + Dark scheme
   const bootA = runWithStore([
-    [MATERIAL_STORAGE_KEY, 'mirror-reflective'],
-    [payload.storageKeys.style, 'dark-liquid-glass'],
+    [MATERIAL_STORAGE_KEY, 'cowhide-leather'],
+    [payload.storageKeys.style, 'cowhide-leather'],
     [payload.storageKeys.scheme, 'dark'],
   ]);
   assert.equal(bootA.attrs['data-ums'], 'active');
-  assert.equal(bootA.attrs['data-material-id'], 'mirror-reflective');
+  assert.equal(bootA.attrs['data-material-id'], 'cowhide-leather');
   assert.equal(bootA.attrs['data-material-appearance'], 'dark');
   assert.equal(bootA.attrs['data-material-blur-capable'], 'false');
   assert.equal(bootA.classes.has('dark'), true);
 
-  // Case B: Legacy storage without hungthai_material_id_v1 falls back via legacyMaterialMap
+  // Case B: Legacy storage without hungthai_material_id_v1 falls back via legacyMaterialMap to cowhide-leather
   const bootB = runWithStore([
     [payload.storageKeys.style, 'walnut-wood'],
     [payload.storageKeys.scheme, 'dark'],
     ['hungthai_custom_note', 'keep-me'],
   ]);
   assert.equal(bootB.attrs['data-ums'], 'active');
-  assert.equal(bootB.attrs['data-material-id'], 'walnut-wood');
+  assert.equal(bootB.attrs['data-material-id'], 'cowhide-leather');
   assert.equal(bootB.attrs['data-material-appearance'], 'dark');
   assert.equal(bootB.store.get('hungthai_custom_note'), 'keep-me');
 });

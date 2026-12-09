@@ -6,7 +6,11 @@ import { WebIcon } from '../ui/WebIcon';
 import { SpringDropdownMenu, SpringTick, useSpringDropdownHighlight } from '../ui/SpringDropdown';
 import { useTheme, useMaterial } from '@/hooks/useTheme';
 import type { MaterialId } from '@/config/ui/material.types';
-import { resolveTheme } from '@/config/ui/themeResolver';
+import {
+  resolveEffectiveNavFamily,
+  resolveFooterRightPillColors,
+  toNavPillCssVars,
+} from '@/config/ui/navAccentResolver';
 import { useLanguage, LanguagePreference } from '@/context/LanguageContext';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { cn } from '@/lib/utils';
@@ -37,6 +41,23 @@ const FooterComponent: React.FC<FooterProps> = ({
   const [viewportWidth, setViewportWidth] = useState<number>(
     typeof window !== 'undefined' ? window.innerWidth : 1280
   );
+  // Ẩn lũy tiến theo va chạm thực tế:
+  // weatherCollapseStage: 0=đầy đủ -> 1=ẩn Thứ ngày tháng năm -> 2=ẩn tiếp Thời gian -> 3=ẩn tiếp Thời tiết
+  // rightIconsOnly: ẩn tiêu đề nút bên phải (chỉ hiện icon) khi cụm nút phải bị tràn lấn sang đối tượng khác
+  const [weatherCollapseStage, setWeatherCollapseStage] = useState<0 | 1 | 2 | 3>(0);
+  const [rightIconsOnly, setRightIconsOnly] = useState<boolean>(false);
+  const footerRowRef = useRef<HTMLDivElement>(null);
+  const centerCapsuleRef = useRef<HTMLDivElement>(null);
+  const rightPillsRef = useRef<HTMLDivElement>(null);
+  const footerMetricsRef = useRef({
+    weatherFullW: 392,
+    weatherNoDateW: 262,
+    weatherOnlyW: 168,
+    dateDeltaW: 130,
+    timeDeltaW: 94,
+    rightFullW: 358,
+    rightIconsW: 214,
+  });
   const themeMenuRef = useRef<HTMLDivElement>(null);
   const langMenuRef = useRef<HTMLDivElement>(null);
   const themePopupRef = useRef<HTMLDivElement>(null);
@@ -93,7 +114,7 @@ const FooterComponent: React.FC<FooterProps> = ({
   const isEn = language === 'en';
 
   const handleSelectLanguageMode = (mode: LanguagePreference) => {
-    SoundEngine.playGlassChime();
+    SoundEngine.playPopupOptionSound();
     setLanguageMode(mode);
     setIsLangMenuOpen(false);
     setHoveredRightBtn(null);
@@ -107,6 +128,7 @@ const FooterComponent: React.FC<FooterProps> = ({
   };
 
   const handleWallpaperClick = () => {
+    SoundEngine.playFooterUtilitySound('wallpaper');
     setIsLangMenuOpen(false);
     setIsThemeMenuOpen(false);
     setHoveredRightBtn(null);
@@ -122,7 +144,7 @@ const FooterComponent: React.FC<FooterProps> = ({
   };
 
   const handleOpenAppearancePage = () => {
-    SoundEngine.playGlassChime();
+    SoundEngine.playFooterUtilitySound('appearance');
     setIsLangMenuOpen(false);
     setIsThemeMenuOpen(false);
     setHoveredRightBtn(null);
@@ -135,6 +157,7 @@ const FooterComponent: React.FC<FooterProps> = ({
   };
 
   const handleOpenPdfClick = () => {
+    SoundEngine.playFooterUtilitySound('pdf');
     setIsLangMenuOpen(false);
     setIsThemeMenuOpen(false);
     setHoveredRightBtn(null);
@@ -143,23 +166,20 @@ const FooterComponent: React.FC<FooterProps> = ({
     if (onOpenPdf) {
       onOpenPdf();
     } else {
-      SoundEngine.playPageSpecificSound(16);
       _onSelectTab(16);
     }
   };
 
-  const { cardStyle, isDark, toggleLightDark } = useTheme();
+  const { cardStyle, isDark, toggleLightDark, customPrimaryColor } = useTheme();
   const { materialId, activeMaterial, materials, setMaterial } = useMaterial();
-  const resolvedFooterTheme = resolveTheme(cardStyle);
-  const {
-    langPillAccent,
-    appearancePillAccent,
-    wallpaperPillAccent,
-    pdfPillAccent: resolvedPdfPillAccent,
-    aiPillAccent,
-    rightPillAccent,
-  } = resolvedFooterTheme.footerAccents;
-  const pdfPillAccent = resolvedPdfPillAccent || rightPillAccent;
+  const effectiveFooterFamily = resolveEffectiveNavFamily(materialId, cardStyle);
+  const footerRightColors = resolveFooterRightPillColors({
+    materialId,
+    cardStyle,
+    isDark,
+    customPrimaryColor,
+  });
+  const rightPillAccent = footerRightColors.counterAccent;
 
   // Theo dõi chiều rộng viewport tối ưu bằng requestAnimationFrame (không gây layout thrashing khi đổi trang)
   useEffect(() => {
@@ -183,10 +203,172 @@ const FooterComponent: React.FC<FooterProps> = ({
 
   const isCompactMobile = viewportWidth < 768;
   const isSmallMobile = viewportWidth < 640;
+
+  // Đo kích thước thực tế từng thành phần trong Footer để CHỈ ẩn khi các đối tượng thực sự tràn lấn nhau
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const evaluateFooterFit = () => {
+      const rowEl = footerRowRef.current;
+      if (!rowEl) return;
+
+      const rowW = Math.floor(rowEl.clientWidth);
+      if (rowW <= 0) return;
+
+      const metrics = footerMetricsRef.current;
+
+      // 1. Cập nhật số đo thực tế từ DOM hiện đang hiển thị (không đo khi đang hover bung rộng)
+      const cardEl = document.getElementById('weather-widget-card');
+      if (cardEl) {
+        const cardW = Math.ceil(cardEl.getBoundingClientRect().width);
+        const dateEl = document.getElementById('weather-date-block');
+        const div2El = document.getElementById('weather-divider-2');
+        const timeEl = document.getElementById('weather-time-block');
+        const div1El = document.getElementById('weather-divider-1');
+        const infoEl = document.getElementById('weather-info-block');
+        const cardStyleComp = window.getComputedStyle(cardEl);
+        const colGap = parseFloat(cardStyleComp.columnGap || cardStyleComp.gap || '10') || 10;
+
+        if (dateEl) {
+          const dW = Math.ceil(
+            dateEl.getBoundingClientRect().width +
+              (div2El ? div2El.getBoundingClientRect().width : 2) +
+              colGap * 2
+          );
+          if (dW > 40) metrics.dateDeltaW = dW;
+        }
+        if (timeEl) {
+          const tW = Math.ceil(
+            timeEl.getBoundingClientRect().width +
+              (div1El ? div1El.getBoundingClientRect().width : 2) +
+              colGap * 2
+          );
+          if (tW > 36) metrics.timeDeltaW = tW;
+        }
+        if (cardW > 40) {
+          if (weatherCollapseStage === 0) {
+            metrics.weatherFullW = cardW;
+            metrics.weatherNoDateW = Math.max(120, cardW - metrics.dateDeltaW);
+            metrics.weatherOnlyW = Math.max(96, metrics.weatherNoDateW - metrics.timeDeltaW);
+          } else if (weatherCollapseStage === 1) {
+            metrics.weatherNoDateW = cardW;
+            metrics.weatherFullW = cardW + metrics.dateDeltaW;
+            metrics.weatherOnlyW = Math.max(96, cardW - metrics.timeDeltaW);
+          } else if (weatherCollapseStage === 2) {
+            metrics.weatherOnlyW = cardW;
+            metrics.weatherNoDateW = cardW + metrics.timeDeltaW;
+            metrics.weatherFullW = metrics.weatherNoDateW + metrics.dateDeltaW;
+          }
+        } else if (infoEl) {
+          const infoW = Math.ceil(infoEl.getBoundingClientRect().width) + 28;
+          if (infoW > 70) metrics.weatherOnlyW = infoW;
+        }
+      }
+
+      const rightEl = rightPillsRef.current;
+      if (rightEl) {
+        const measuredRightW = Math.ceil(rightEl.getBoundingClientRect().width);
+        if (!rightIconsOnly && hoveredRightBtn === null && focusedRightBtn === null && measuredRightW >= 220) {
+          metrics.rightFullW = measuredRightW;
+        } else if (rightIconsOnly && measuredRightW >= 150) {
+          metrics.rightIconsW = measuredRightW;
+        }
+      }
+
+      const centerEl = centerCapsuleRef.current;
+      const centerW = centerEl
+        ? Math.ceil(centerEl.getBoundingClientRect().width)
+        : viewportWidth < 640
+          ? 100
+          : 176;
+
+      // 2. Tính toán ngưỡng tràn lấn thực tế (có vùng đệm chống nhấp nháy 10px khi mở rộng lại)
+      const GAP_SAFETY = 12;
+      const HYST = 10;
+      const isCenteredMode = viewportWidth >= 768;
+
+      let nextStage: 0 | 1 | 2 | 3 = 0;
+      let nextRightIconsOnly = false;
+
+      if (isCenteredMode) {
+        // Trên >= 768px: cụm phân trang nằm chính giữa -> Trái và Phải mỗi bên có (rowW - centerW)/2 - GAP_SAFETY
+        const sideAvail = Math.floor((rowW - centerW) / 2) - GAP_SAFETY;
+
+        // Cụm nút bên phải: chỉ ẩn tiêu đề khi chiều rộng đầy đủ thực sự lấn vào thanh phân trang giữa
+        const rightThreshold = metrics.rightFullW + (rightIconsOnly ? HYST : 0);
+        nextRightIconsOnly = rightThreshold > sideAvail;
+
+        // Card thời tiết bên trái: ẩn từ từ đúng thứ tự:
+        // 1) Ẩn thứ ngày tháng năm -> 2) Ẩn tiếp thời gian -> 3) Ẩn tiếp thời tiết
+        if (metrics.weatherFullW + (weatherCollapseStage > 0 ? HYST : 0) <= sideAvail) {
+          nextStage = 0;
+        } else if (metrics.weatherNoDateW + (weatherCollapseStage > 1 ? HYST : 0) <= sideAvail) {
+          nextStage = 1;
+        } else if (metrics.weatherOnlyW + (weatherCollapseStage > 2 ? HYST : 0) <= sideAvail) {
+          nextStage = 2;
+        } else {
+          nextStage = 3;
+        }
+      } else {
+        // Trên < 768px: 3 cụm nằm chung 1 hàng flex -> kiểm tra tổng chiều rộng so với rowW
+        const gap3 = 16;
+        const gap2 = 10;
+        const rFull = metrics.rightFullW + (rightIconsOnly ? HYST : 0);
+
+        if (metrics.weatherFullW + (weatherCollapseStage > 0 ? HYST : 0) + centerW + rFull + gap3 <= rowW) {
+          nextStage = 0;
+          nextRightIconsOnly = false;
+        } else if (metrics.weatherNoDateW + (weatherCollapseStage > 1 ? HYST : 0) + centerW + rFull + gap3 <= rowW) {
+          nextStage = 1;
+          nextRightIconsOnly = false;
+        } else if (metrics.weatherOnlyW + (weatherCollapseStage > 2 ? HYST : 0) + centerW + rFull + gap3 <= rowW) {
+          nextStage = 2;
+          nextRightIconsOnly = false;
+        } else if (centerW + rFull + gap2 <= rowW) {
+          nextStage = 3;
+          nextRightIconsOnly = false;
+        } else {
+          nextStage = 3;
+          nextRightIconsOnly = true;
+        }
+      }
+
+      setWeatherCollapseStage((prev) => (prev !== nextStage ? nextStage : prev));
+      setRightIconsOnly((prev) => (prev !== nextRightIconsOnly ? nextRightIconsOnly : prev));
+    };
+
+    let rafId: number | null = null;
+    const scheduleEval = () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        evaluateFooterFit();
+      });
+    };
+
+    scheduleEval();
+
+    let ro: ResizeObserver | null = null;
+    if (footerRowRef.current && typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(scheduleEval);
+      ro.observe(footerRowRef.current);
+    }
+    window.addEventListener('resize', scheduleEval, { passive: true });
+    window.addEventListener('orientationchange', scheduleEval, { passive: true });
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener('resize', scheduleEval);
+      window.removeEventListener('orientationchange', scheduleEval);
+    };
+  }, [viewportWidth, weatherCollapseStage, rightIconsOnly, hoveredRightBtn, focusedRightBtn, language]);
+
   const activeHoverOrFocusRightIndex =
     hoveredRightBtn !== null ? hoveredRightBtn : focusedRightBtn;
-  // Chỉ tạm ẩn thanh trang ở giữa trên tablet/desktop hẹp (640px–1199px) khi hover/focus bung nút phải; desktop rộng >= 1200px luôn giữ hiển thị
+  // Chỉ tạm ẩn thanh trang ở giữa khi nút phải đang ở dạng bung tiêu đề (chưa icon-only) và hover bị lấn vào giữa
   const hideCenterNavCapsule =
+    !rightIconsOnly &&
     !isSmallMobile &&
     viewportWidth < 1200 &&
     (hoveredRightBtn !== null || focusedRightBtn !== null);
@@ -194,11 +376,8 @@ const FooterComponent: React.FC<FooterProps> = ({
   const handleRightBtnPointerEnter = (index: number, e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return;
     setHoveredRightBtn(index);
-    if (index === 0) SoundEngine.playPageSpecificSound(12);
-    else if (index === 1) SoundEngine.playPageSpecificSound(15);
-    else if (index === 2) SoundEngine.playPageSpecificSound(14);
-    else if (index === 3) SoundEngine.playPageSpecificSound(16);
-    else if (index === 4) SoundEngine.playPageSpecificSound(13);
+    const kindMap = ['lang', 'appearance', 'wallpaper', 'pdf', 'ai'] as const;
+    SoundEngine.playFooterUtilitySound(kindMap[index] || 'appearance');
   };
 
   const handleRightBtnPointerLeave = (index: number, e: React.PointerEvent<HTMLDivElement>) => {
@@ -232,12 +411,13 @@ const FooterComponent: React.FC<FooterProps> = ({
       inert={!isLangMenuOpen}
       data-state={isLangMenuOpen ? 'open' : 'closed'}
       data-placement={mobilePlacement ? 'mobile' : 'desktop'}
+      data-element-name="Danh sách chọn ngôn ngữ Footer"
+      data-element-type="card"
+      data-element-page="global"
+      data-card-level="2"
+      data-card-surface="glass"
+      data-card-elevation="floating"
       ref={langPopupRef}
-      style={{
-        background: 'var(--bg-popup, var(--bg-card, #ffffff))',
-        borderColor: 'var(--border-popup, var(--border-card, var(--border-color)))',
-        boxShadow: 'var(--shadow-popup, var(--shadow-card))',
-      }}
       className={`theme-popup border absolute bottom-[calc(100%+10px)] ${
         mobilePlacement
           ? 'left-1/2 -translate-x-1/2 right-auto w-[min(288px,calc(100vw-24px))]'
@@ -299,7 +479,7 @@ const FooterComponent: React.FC<FooterProps> = ({
           ? targetPreset.nameEn
           : targetPreset.nameVi
         : nextId;
-      SoundEngine.playGlassChime();
+      SoundEngine.playPopupOptionSound();
       setMaterial(nextId);
       setIsThemeMenuOpen(false);
       setHoveredRightBtn(null);
@@ -313,7 +493,7 @@ const FooterComponent: React.FC<FooterProps> = ({
     };
 
     const applyAppearanceFromPopup = (wantDark: boolean) => {
-      SoundEngine.playGlassChime();
+      SoundEngine.playPopupOptionSound();
       toggleLightDark(wantDark);
       onShowNotification(
         isEn
@@ -327,15 +507,16 @@ const FooterComponent: React.FC<FooterProps> = ({
         id="footer-theme-popup"
         role="listbox"
         aria-label={isEn ? 'Select Material & Appearance' : 'Chọn Chất Liệu & Chế Độ Sáng/Tối'}
+        data-element-name="Thanh điều hướng Footer chính"
+        data-element-type="card"
+        data-element-page="global"
+        data-card-level="2"
+        data-card-surface="glass"
+        data-card-elevation="floating"
         ref={themePopupRef}
         placement="up"
         origin={mobilePlacement ? '50% 100%' : '100% 100%'}
         itemSelector=".footer-theme-group-row"
-        style={{
-          background: 'var(--bg-popup, var(--bg-card, #ffffff))',
-          borderColor: 'var(--border-popup, var(--border-card, var(--border-color)))',
-          boxShadow: 'var(--shadow-popup, var(--shadow-card))',
-        }}
         className={`theme-popup absolute bottom-[calc(100%+10px)] ${
           mobilePlacement
             ? 'left-1/2 -translate-x-1/2 right-auto w-[min(348px,calc(100vw-24px))] max-w-[calc(100vw-24px)]'
@@ -347,12 +528,7 @@ const FooterComponent: React.FC<FooterProps> = ({
             id="footer-open-interface-page-btn"
             type="button"
             onClick={handleOpenAppearancePage}
-            className="w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-[12px] border cursor-pointer transition-all hover:opacity-95 active:scale-[0.99]"
-            style={{
-              background: 'var(--bg-button-primary)',
-              borderColor: 'color-mix(in srgb, var(--color-primary, #6366F1) 45%, transparent)',
-              color: 'var(--text-button-primary, #FFFFFF)',
-            }}
+            className="footer-theme-studio-cta w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-[12px] border cursor-pointer transition-all hover:opacity-95 active:scale-[0.99]"
           >
             <span className="flex items-center gap-2 min-w-0">
               <WebIcon name="layers" className="w-4 h-4 shrink-0" />
@@ -367,40 +543,24 @@ const FooterComponent: React.FC<FooterProps> = ({
           <div
             role="group"
             aria-label={isEn ? 'Light / Dark Mode' : 'Chế độ Sáng / Tối'}
-            className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[12px] border"
-            style={{
-              background: 'var(--bg-subcard)',
-              borderColor: 'var(--border-subcard)',
-            }}
+            data-sub-card="true"
+            className="footer-theme-appearance-bar flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[12px] border"
           >
-            <span className="typo-badge font-bold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
+            <span className="footer-theme-appearance-label typo-badge font-bold uppercase tracking-wider">
               {isEn ? 'Appearance' : 'Sáng / Tối'}
             </span>
-            <div
-              className="inline-flex items-center gap-0.5 p-0.5 rounded-full border shrink-0"
-              style={{
-                background: 'var(--bg-card)',
-                borderColor: 'var(--border-subcard)',
-              }}
-            >
+            <div className="footer-theme-appearance-pill inline-flex items-center gap-0.5 p-0.5 rounded-full border shrink-0">
               <button
                 type="button"
                 aria-pressed={!isDark}
+                data-active={!isDark ? 'true' : 'false'}
                 onClick={(e) => {
                   e.stopPropagation();
                   applyAppearanceFromPopup(false);
                 }}
-                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full typo-badge font-bold cursor-pointer whitespace-nowrap ${
+                className={`footer-theme-appearance-btn inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-transparent typo-badge font-bold cursor-pointer whitespace-nowrap transition-all ${
                   !isDark ? '' : 'opacity-75'
                 }`}
-                style={
-                  !isDark
-                    ? {
-                        background: 'var(--bg-button-primary)',
-                        color: 'var(--text-button-primary, #FFFFFF)',
-                      }
-                    : { color: 'var(--text-secondary)' }
-                }
               >
                 <WebIcon name="sun" className="w-3 h-3 shrink-0" />
                 <span>{isEn ? 'Light' : 'Sáng'}</span>
@@ -408,21 +568,14 @@ const FooterComponent: React.FC<FooterProps> = ({
               <button
                 type="button"
                 aria-pressed={isDark}
+                data-active={isDark ? 'true' : 'false'}
                 onClick={(e) => {
                   e.stopPropagation();
                   applyAppearanceFromPopup(true);
                 }}
-                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full typo-badge font-bold cursor-pointer whitespace-nowrap ${
+                className={`footer-theme-appearance-btn inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-transparent typo-badge font-bold cursor-pointer whitespace-nowrap transition-all ${
                   isDark ? '' : 'opacity-75'
                 }`}
-                style={
-                  isDark
-                    ? {
-                        background: 'var(--bg-button-primary)',
-                        color: 'var(--text-button-primary, #FFFFFF)',
-                      }
-                    : { color: 'var(--text-secondary)' }
-                }
               >
                 <WebIcon name="moon" className="w-3 h-3 shrink-0" />
                 <span>{isEn ? 'Dark' : 'Tối'}</span>
@@ -436,9 +589,6 @@ const FooterComponent: React.FC<FooterProps> = ({
             const isSelected = materialId === preset.id;
             const title = isEn ? preset.nameEn : preset.nameVi;
             const shortTrait = isEn ? preset.shortLabelEn : preset.shortLabelVi;
-            const itemColor = isSelected
-              ? 'var(--text-link, var(--color-primary))'
-              : 'var(--text-primary)';
             const swatches = isDark ? preset.dark.previewSwatches : preset.light.previewSwatches;
 
             return (
@@ -449,34 +599,19 @@ const FooterComponent: React.FC<FooterProps> = ({
                 aria-selected={isSelected}
                 data-selected={isSelected ? 'true' : undefined}
                 onClick={() => applyMaterialFromPopup(preset.id)}
-                className="footer-theme-group-row w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[12px] border border-transparent bg-transparent shadow-none min-w-0 cursor-pointer text-left"
-                style={{
-                  background: isSelected
-                    ? 'color-mix(in srgb, var(--color-primary) 10%, transparent)'
-                    : 'transparent',
-                  borderColor: isSelected
-                    ? 'color-mix(in srgb, var(--color-primary) 32%, transparent)'
-                    : 'transparent',
-                  boxShadow: 'none',
-                }}
+                className="footer-theme-group-row w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[12px] border min-w-0 cursor-pointer text-left transition-all"
               >
                 <div className="flex items-center gap-2 min-w-0 flex-1">
                   <WebIcon
                     name={preset.icon || 'layers'}
-                    className="w-4 h-4 shrink-0"
-                    style={{ color: itemColor, strokeWidth: 2.3 }}
+                    className="footer-theme-row-icon w-4 h-4 shrink-0"
+                    style={{ strokeWidth: 2.3 }}
                   />
                   <div className="flex flex-col min-w-0 flex-1">
-                    <span
-                      className="typo-body-sm font-bold truncate min-w-0"
-                      style={{ color: itemColor }}
-                    >
+                    <span className="footer-theme-row-title typo-body-sm font-bold truncate min-w-0">
                       {title}
                     </span>
-                    <span
-                      className="typo-badge truncate opacity-80"
-                      style={{ color: 'var(--text-muted)' }}
-                    >
+                    <span className="footer-theme-row-sub typo-badge truncate opacity-80">
                       {shortTrait}
                     </span>
                   </div>
@@ -518,19 +653,27 @@ const FooterComponent: React.FC<FooterProps> = ({
       className="floating-glass-surface floating-surface--footer mx-auto my-0 w-full h-full min-h-full max-h-full box-border flex flex-nowrap items-center justify-between py-[5px] px-2.5 sm:px-6 lg:px-[45px] z-50 relative flex-1 overflow-visible pointer-events-auto"
     >
       <div
+        ref={footerRowRef}
         className="w-full h-full relative flex flex-nowrap items-center justify-between gap-1 sm:gap-2 md:gap-0 overflow-visible"
       >
-      {/* Area 1: Weather Widget */}
+      {/* Area 1: Weather Widget (ẩn lũy tiến theo va chạm thực tế: Thứ/Ngày -> Giờ -> Thời tiết) */}
       <div
         id="el-p0-div-109"
-        className="w-auto md:max-w-[calc(50%-92px)] h-auto flex items-center justify-start gap-2 min-w-0 relative z-10 shrink-0"
+        data-weather-collapse-stage={weatherCollapseStage}
+        className={cn(
+          'w-auto h-auto items-center justify-start gap-2 min-w-0 relative z-10 shrink-0',
+          weatherCollapseStage >= 3 ? 'hidden' : 'flex'
+        )}
         style={{
           paddingRight: '0px',
           paddingBottom: '0px',
           paddingTop: '0px',
         }}
       >
-        <WeatherWidget onShowNotification={onShowNotification} />
+        <WeatherWidget
+          onShowNotification={onShowNotification}
+          collapseStage={weatherCollapseStage}
+        />
       </div>
 
       {/* Area 2: Navigation Capsule centered on md+, responsive flow on <md */}
@@ -542,6 +685,7 @@ const FooterComponent: React.FC<FooterProps> = ({
         }`}
       >
         <div
+          ref={centerCapsuleRef}
           id="footer-nav-capsule"
           role="group"
           aria-label={isEn ? 'Page Navigation' : 'Điều hướng trang'}
@@ -602,6 +746,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                   aria-label={prevTitle}
                   onClick={(e) => {
                     e.stopPropagation();
+                    SoundEngine.playFooterNavSound('prev');
                     onNavigate(-1);
                   }}
                   title={prevTitle}
@@ -646,6 +791,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                   aria-label={nextTitle}
                   onClick={(e) => {
                     e.stopPropagation();
+                    SoundEngine.playFooterNavSound('next');
                     onNavigate(1);
                   }}
                   title={nextTitle}
@@ -667,6 +813,7 @@ const FooterComponent: React.FC<FooterProps> = ({
       <div
         id="el-p0-div-112"
         data-theme-synced="true"
+        data-right-icons-only={rightIconsOnly ? 'true' : 'false'}
         onPointerLeave={(e) => {
           if (e.pointerType === 'mouse') setHoveredRightBtn(null);
         }}
@@ -675,14 +822,16 @@ const FooterComponent: React.FC<FooterProps> = ({
             setFocusedRightBtn(null);
           }
         }}
-        className="w-auto md:max-w-[calc(50%-88px)] h-auto flex items-center justify-end overflow-visible md:pl-2 min-w-0 relative z-20 shrink-0"
+        className="w-auto h-auto flex items-center justify-end overflow-visible md:pl-2 min-w-0 relative z-20 shrink-0"
       >
         <div
+          ref={rightPillsRef}
           id="el-p0-div-113"
           data-btn-style="pill-flat"
-          data-theme-family={resolvedFooterTheme.familyId}
+          data-theme-family={effectiveFooterFamily}
+          data-right-icons-only={rightIconsOnly ? 'true' : 'false'}
           className={`relative flex flex-nowrap items-center justify-end py-0 overflow-visible ${
-            isSmallMobile ? 'gap-[3px]' : ''
+            rightIconsOnly ? 'gap-1.5' : ''
           }`}
         >
           {/* Button 0: Ngôn Ngữ */}
@@ -708,7 +857,7 @@ const FooterComponent: React.FC<FooterProps> = ({
               onFocus={() => setFocusedRightBtn(0)}
               onClick={(e) => {
                 if (e.detail > 0) e.currentTarget.blur();
-                SoundEngine.playTap();
+                SoundEngine.playFooterUtilitySound('lang');
                 setIsThemeMenuOpen(false);
                 setIsLangMenuOpen((prev) => !prev);
               }}
@@ -718,11 +867,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                   : `Ngôn ngữ: ${activeLangTitle} (${activeLangSub})`
               }
               aria-expanded={isLangMenuOpen}
-              style={
-                {
-                  '--nav-pill-accent': langPillAccent,
-                } as React.CSSProperties
-              }
+              style={toNavPillCssVars(footerRightColors.lang) as React.CSSProperties}
               className={cn('nav-item-btn', isLangMenuOpen && 'is-active')}
             >
               <span className="nav-item-icon-wrap" aria-hidden="true">
@@ -733,7 +878,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                   className="nav-pill-icon-svg w-[19px] h-[19px] shrink-0 block"
                 />
               </span>
-              {!isSmallMobile && (
+              {!rightIconsOnly && (
                 <span
                   data-no-translate="true"
                   className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate"
@@ -769,7 +914,7 @@ const FooterComponent: React.FC<FooterProps> = ({
               onFocus={() => setFocusedRightBtn(1)}
               onClick={(e) => {
                 if (e.detail > 0) e.currentTarget.blur();
-                SoundEngine.playTap();
+                SoundEngine.playFooterUtilitySound('appearance');
                 setIsLangMenuOpen(false);
                 setIsThemeMenuOpen((prev) => !prev);
               }}
@@ -779,11 +924,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                   : `Chất liệu: ${activeMaterial.preset.nameVi} (${isDark ? 'Tối' : 'Sáng'})`
               }
               aria-expanded={isThemeMenuOpen}
-              style={
-                {
-                  '--nav-pill-accent': appearancePillAccent,
-                } as React.CSSProperties
-              }
+              style={toNavPillCssVars(footerRightColors.appearance) as React.CSSProperties}
               className={cn(
                 'nav-item-btn',
                 (currentTabIndex === 15 || isThemeMenuOpen) && 'is-active'
@@ -797,7 +938,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                   className="nav-pill-icon-svg w-[19px] h-[19px] shrink-0 block"
                 />
               </span>
-              {!isSmallMobile && (
+              {!rightIconsOnly && (
                 <span className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate">
                   {isEn ? 'Theme' : 'Giao Diện'}
                 </span>
@@ -830,11 +971,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                 handleWallpaperClick();
               }}
               title={isEn ? 'Wallpaper (Customize)' : 'Hình Nền (Tùy chỉnh)'}
-              style={
-                {
-                  '--nav-pill-accent': wallpaperPillAccent,
-                } as React.CSSProperties
-              }
+              style={toNavPillCssVars(footerRightColors.wallpaper) as React.CSSProperties}
               className={cn('nav-item-btn', currentTabIndex === 14 && 'is-active')}
             >
               <span className="nav-item-icon-wrap" aria-hidden="true">
@@ -845,7 +982,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                   className="nav-pill-icon-svg w-[19px] h-[19px] shrink-0 block"
                 />
               </span>
-              {!isSmallMobile && (
+              {!rightIconsOnly && (
                 <span className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate">
                   {isEn ? 'Wallpaper' : 'Hình Nền'}
                 </span>
@@ -879,11 +1016,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                 handleOpenPdfClick();
               }}
               title={isEn ? 'Download PDF CV' : 'Tải PDF hồ sơ năng lực'}
-              style={
-                {
-                  '--nav-pill-accent': pdfPillAccent,
-                } as React.CSSProperties
-              }
+              style={toNavPillCssVars(footerRightColors.pdf) as React.CSSProperties}
               className={cn('nav-item-btn', currentTabIndex === 16 && 'is-active')}
             >
               <span className="nav-item-icon-wrap" aria-hidden="true">
@@ -894,7 +1027,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                   className="nav-pill-icon-svg w-[19px] h-[19px] shrink-0 block"
                 />
               </span>
-              {!isSmallMobile && (
+              {!rightIconsOnly && (
                 <span className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate">
                   {isEn ? 'PDF CV' : 'Tải PDF'}
                 </span>
@@ -924,7 +1057,7 @@ const FooterComponent: React.FC<FooterProps> = ({
               aria-label={isEn ? 'Open AI Tri Nhan (24/7 Support)' : 'Mở AI Trí Nhân (Hỗ trợ 24/7)'}
               onFocus={() => setFocusedRightBtn(4)}
               onClick={(e) => {
-                SoundEngine.playTap();
+                SoundEngine.playFooterUtilitySound('ai');
                 setIsLangMenuOpen(false);
                 setIsThemeMenuOpen(false);
                 setHoveredRightBtn(null);
@@ -933,11 +1066,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                 onOpenAiAssistant();
               }}
               title={isEn ? 'AI Tri Nhan (24/7 Support)' : 'AI Trí Nhân (Hỗ trợ 24/7)'}
-              style={
-                {
-                  '--nav-pill-accent': aiPillAccent,
-                } as React.CSSProperties
-              }
+              style={toNavPillCssVars(footerRightColors.ai) as React.CSSProperties}
               className={cn('nav-item-btn', currentTabIndex === 13 && 'is-active')}
             >
               <span className="nav-item-icon-wrap" aria-hidden="true">
@@ -948,7 +1077,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                   className="nav-pill-icon-svg w-[19px] h-[19px] shrink-0 block"
                 />
               </span>
-              {!isSmallMobile && (
+              {!rightIconsOnly && (
                 <span className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate">
                   {isEn ? 'AI Tri Nhan' : 'AI Trí Nhân'}
                 </span>

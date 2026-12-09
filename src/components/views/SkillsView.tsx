@@ -740,20 +740,20 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
                             >
                               <div className="flex flex-nowrap items-start sm:items-center justify-between gap-2 w-full min-w-0 bg-transparent">
                                 <div className="flex items-start sm:items-center gap-1.5 sm:gap-2 min-w-0 flex-1 bg-transparent">
-                                  {/* 1. Icon kỹ năng */}
+                                  {/* 1. Số thứ tự & "." */}
+                                  <span
+                                    className="swot-skill-index typo-body font-mono font-bold tabular-nums shrink-0 text-left mt-0.5 sm:mt-0 bg-transparent"
+                                    style={{ color: 'var(--swot-accent)' }}
+                                  >
+                                    {idx + 1}.
+                                  </span>
+
+                                  {/* 2. Icon kỹ năng */}
                                   <WebIcon
                                     name={skillIcon}
                                     className="swot-skill-icon w-4 h-4 shrink-0 mt-0.5 sm:mt-0 bg-transparent border-0 p-0 shadow-none"
                                     style={{ color: 'var(--swot-accent)' }}
                                   />
-
-                                  {/* 2. Số thứ tự & "." */}
-                                  <span
-                                    className="swot-skill-index typo-caption font-mono font-bold shrink-0 text-left mt-0.5 sm:mt-0 bg-transparent"
-                                    style={{ color: 'var(--swot-accent)' }}
-                                  >
-                                    {idx + 1}.
-                                  </span>
 
                                   {/* 3. Tên kỹ năng: Luôn hiển thị đầy đủ, tự xuống dòng khi hẹp */}
                                   <span
@@ -817,10 +817,10 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
                                       style={{ background: 'transparent', backgroundColor: 'transparent', boxShadow: 'none' }}
                                     >
                                       <div className="flex-1 min-w-0">
-                                        <span className="swot-skill-disclosure-label typo-label font-mono tracking-wide block opacity-85 mb-0.5">
+                                        <span className="swot-skill-disclosure-label subcard-subtitle-text typo-body font-bold tracking-wide block opacity-90 mb-0.5">
                                           {isVi ? "Mô tả kỹ năng thực chiến" : "Practical Skill Description"}
                                         </span>
-                                        <p className="swot-skill-disclosure-text typo-body-sm text-[var(--text-primary)]">
+                                        <p className="swot-skill-disclosure-text subcard-body-text typo-body text-[var(--text-primary)]">
                                           {itemDesc}
                                         </p>
                                       </div>

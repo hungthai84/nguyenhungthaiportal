@@ -3,6 +3,7 @@ import { motion, MotionConfig, AnimatePresence } from 'motion/react';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { MobileTopBarAndFloatingNav } from './components/layout/MobileTopBarAndFloatingNav';
+import { HangingSignAndBulbWidget } from './components/layout/HangingSignAndBulbWidget';
 import { HomeView } from './components/views/HomeView';
 import { GlobalLoadingOverlay } from './components/common/GlobalLoadingOverlay';
 import { MaterialBackgroundTransition } from './components/layout/MaterialBackgroundTransition';
@@ -28,6 +29,7 @@ import {
   tryRecoverMp4VideoError,
 } from './utils/videoPlayback';
 import { lazyWithRetry } from './utils/lazyWithRetry';
+import { startBannerQuoteAutoContrastObserver } from './utils/bannerQuoteAutoContrast';
 
 const AnimatedSceneWallpaper = lazyWithRetry(() =>
   import('./components/backgrounds/AnimatedSceneWallpaper').then((m) => ({
@@ -268,6 +270,11 @@ export default function App() {
 
   useGlobalHorizontalScroll();
   useDesktopMomentumScroll();
+
+  // Tự động đánh giá độ sáng/màu môi trường xung quanh cho toàn bộ câu nói hay (.banner-quote)
+  useEffect(() => {
+    return startBannerQuoteAutoContrastObserver();
+  }, []);
 
   // Phát âm thanh click nhẹ khi bấm trên toàn ứng dụng (không tạo hiệu ứng lún nút)
   useEffect(() => {
@@ -1286,6 +1293,11 @@ export default function App() {
           wallpaperCssStyle={wallpaperCssStyle}
         />
       </div>
+
+      {/* BẢNG HIỆU CHIỀU DỌC KÉO CHUÔNG ĐỔI GIAO DIỆN & BÓNG ĐÈN DÂY KÉO SÁNG/TỐI (Góc trên trái sát Header) */}
+      {currentTabIndex !== 16 && (
+        <HangingSignAndBulbWidget onShowNotification={showNotification} />
+      )}
 
       {/* HEADER: Top Zone 9% chiều cao, nội dung bên trong căn giữa tối đa 1200px (Ẩn khi xem Trang Tải PDF) */}
       {currentTabIndex !== 16 && (

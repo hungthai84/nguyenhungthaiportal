@@ -23,11 +23,9 @@ export function enforceBgVideoAttributes(
   options: BgVideoOptions = {}
 ): void {
   if (!el) return;
-  const src = (el.src || el.getAttribute('src') || '').toLowerCase();
-  const isScena = src.includes('cdn.scena.ai');
   const muted = options.muted ?? true;
-  const autoplay = isScena ? true : (options.autoplay ?? true);
-  const loop = isScena ? true : (options.loop ?? true);
+  const autoplay = options.autoplay ?? true;
+  const loop = options.loop ?? true;
 
   if (el.defaultMuted !== muted) el.defaultMuted = muted;
   if (el.muted !== muted) el.muted = muted;
@@ -71,10 +69,8 @@ export function ensureBgVideoPlaying(
   options: PlayBgVideoOptions = {}
 ): void {
   if (!el) return;
-  const src = (el.src || el.getAttribute('src') || '').toLowerCase();
-  const isScena = src.includes('cdn.scena.ai');
-  const autoplay = isScena ? true : (options.autoplay ?? true);
-  const loop = isScena ? true : (options.loop ?? true);
+  const autoplay = options.autoplay ?? true;
+  const loop = options.loop ?? true;
   const muted = options.muted ?? true;
 
   enforceBgVideoAttributes(el, { muted, autoplay, loop });
@@ -128,13 +124,11 @@ export function restartBgVideoLoop(
   options: PlayBgVideoOptions = {}
 ): void {
   if (!el) return;
-  const src = (el.src || el.getAttribute('src') || '').toLowerCase();
-  const isScena = src.includes('cdn.scena.ai');
-  const loop = isScena ? true : (options.loop ?? true);
+  const loop = options.loop ?? true;
   if (!loop) return;
   enforceBgVideoAttributes(el, {
     muted: options.muted ?? true,
-    autoplay: isScena ? true : (options.autoplay ?? true),
+    autoplay: options.autoplay ?? true,
     loop: true,
   });
   try {
@@ -186,24 +180,69 @@ export function observeVideoVisibility(
 }
 
 /**
- * Starts a watchdog timer for an HTML5 <video> element that fires `onStalled`
- * if the stream fails to decode at least `HAVE_CURRENT_DATA` (`readyState >= 2`)
- * within `timeoutMs`.
+ * Starts a progress-aware watchdog timer for an HTML5 <video> element that fires `onStalled`
+ * only if the stream fails to decode at least `HAVE_CURRENT_DATA` (`readyState >= 2`)
+ * AND stops making download progress for `timeoutMs` (default 11s, safe for large/tail-moov MP4s).
  */
 export function startVideoStallWatchdog(
   el: HTMLVideoElement | null,
   onStalled: () => void,
-  timeoutMs: number = 4800
+  timeoutMs: number = 11000
 ): () => void {
   if (!el || typeof window === 'undefined') return () => {};
   if (el.readyState >= 2) return () => {};
 
-  const timer = window.setTimeout(() => {
-    if (!el.isConnected || el.readyState >= 2) return;
-    onStalled();
-  }, timeoutMs);
+  let timer: number | null = null;
+  let disposed = false;
 
-  return () => window.clearTimeout(timer);
+  const clearTimer = () => {
+    if (timer !== null) {
+      window.clearTimeout(timer);
+      timer = null;
+    }
+  };
+
+  const schedule = (delay: number) => {
+    clearTimer();
+    if (disposed) return;
+    timer = window.setTimeout(() => {
+      timer = null;
+      if (disposed || !el.isConnected || el.readyState >= 2) return;
+      onStalled();
+    }, delay);
+  };
+
+  const handleProgress = () => {
+    if (disposed) return;
+    if (el.readyState >= 2) {
+      clearTimer();
+      return;
+    }
+    // Reset countdown while bytes/metadata are actively flowing
+    schedule(timeoutMs);
+  };
+
+  const handleReady = () => {
+    clearTimer();
+  };
+
+  el.addEventListener('progress', handleProgress);
+  el.addEventListener('loadedmetadata', handleProgress);
+  el.addEventListener('loadeddata', handleReady);
+  el.addEventListener('canplay', handleReady);
+  el.addEventListener('playing', handleReady);
+
+  schedule(timeoutMs);
+
+  return () => {
+    disposed = true;
+    clearTimer();
+    el.removeEventListener('progress', handleProgress);
+    el.removeEventListener('loadedmetadata', handleProgress);
+    el.removeEventListener('loadeddata', handleReady);
+    el.removeEventListener('canplay', handleReady);
+    el.removeEventListener('playing', handleReady);
+  };
 }
 
 /**
@@ -277,13 +316,14 @@ export function resetMp4FallbackState(el: HTMLVideoElement | null): void {
   if (!el) return;
   delete el.dataset.mp4FallbackStage;
   delete el.dataset.mp4BaseSrc;
+  delete el.dataset.mp4LastRecoverAt;
 }
 
 /**
- * Automatically recovers a failing HTML5 <video> element by falling back from
- * direct CDN URL -> same-origin /api/media/mp4 range proxy -> one cache-busted retry.
- * Pass `onFallbackSrc` when the `<video>` binds React `src={state}` so re-renders
- * preserve the fallback URL instead of reverting to the failing CDN URL.
+ * Automatically recovers a failing HTML5 <video> element by falling back from:
+ *   Stage 1 (direct CDN) -> Stage 2 (same-origin /api/media/mp4 range proxy) ->
+ *   Stage 3 (clean direct CDN cache-busted retry in case proxy is unavailable/404 on static hosts).
+ * Includes a 2200ms cooldown so rapid duplicate error events never burn all recovery stages at once.
  */
 export function tryRecoverMp4VideoError(
   el: HTMLVideoElement | null,
@@ -291,19 +331,30 @@ export function tryRecoverMp4VideoError(
   playOptions: RecoverMp4Options = { muted: true, autoplay: true, loop: true }
 ): boolean {
   if (!el) return false;
-  const sourceCandidate = (rawSrc || el.getAttribute('src') || el.currentSrc || '').trim();
+  const sourceCandidate = normalizePlayableMp4Src(
+    rawSrc || el.dataset.mp4BaseSrc || el.getAttribute('src') || el.currentSrc || ''
+  );
   if (!sourceCandidate) return false;
 
   // Reset fallback stage automatically whenever the underlying source URL changes
   if (el.dataset.mp4BaseSrc && el.dataset.mp4BaseSrc !== sourceCandidate) {
     delete el.dataset.mp4FallbackStage;
+    delete el.dataset.mp4LastRecoverAt;
   }
   el.dataset.mp4BaseSrc = sourceCandidate;
+
+  // Cooldown guard: ignore duplicate recovery triggers fired within 2.2s for an already-loading stage
+  const now = Date.now();
+  const lastRecoverAt = Number(el.dataset.mp4LastRecoverAt || 0);
+  if (lastRecoverAt > 0 && now - lastRecoverAt < 2200 && !el.error) {
+    return true;
+  }
 
   const currentStage = el.dataset.mp4FallbackStage || 'direct';
 
   const applyFallbackSrc = (nextSrc: string, nextStage: 'proxy' | 'reloaded') => {
     el.dataset.mp4FallbackStage = nextStage;
+    el.dataset.mp4LastRecoverAt = String(Date.now());
     if (playOptions.onFallbackSrc) {
       playOptions.onFallbackSrc(nextSrc);
     }
@@ -329,11 +380,14 @@ export function tryRecoverMp4VideoError(
     }
   }
 
-  // Stage 2 -> Stage 3: one clean cache-busted reload attempt on transient network/range drop
+  // Stage 2 -> Stage 3: clean cache-busted direct CDN retry (also recovers when /api/media/mp4 is 404 on static hosting)
   if (currentStage !== 'reloaded') {
-    const currentAttr = (el.getAttribute('src') || sourceCandidate).trim();
-    if (currentAttr && !currentAttr.startsWith('blob:') && !currentAttr.startsWith('data:')) {
-      const cleanBase = currentAttr.replace(/([?&])_r=\d+(&|$)/, (_, sep, trail) =>
+    const retryBase =
+      !sourceCandidate.startsWith('blob:') && !sourceCandidate.startsWith('data:')
+        ? sourceCandidate
+        : (el.getAttribute('src') || '').trim();
+    if (retryBase && !retryBase.startsWith('blob:') && !retryBase.startsWith('data:')) {
+      const cleanBase = retryBase.replace(/([?&])_r=\d+(&|$)/, (_, sep, trail) =>
         trail === '&' ? sep : ''
       );
       const sep = cleanBase.includes('?') ? '&' : '?';

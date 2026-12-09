@@ -23,6 +23,7 @@ import {
   resetMp4FallbackState,
   resetVideoElement,
   restartBgVideoLoop,
+  startVideoStallWatchdog,
   tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
 
@@ -52,7 +53,7 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
 }) => {
   const { language } = useLanguage();
   const isEn = language === 'en';
-  const { cardStyle } = useTheme();
+  const { cardStyle, activeMaterial } = useTheme();
   const prefersReducedMotion = useReducedMotion();
 
   const effectiveCardStyle = cardStyle || currentTheme;
@@ -312,29 +313,35 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
     }
   }, []);
 
-  // Watchdog: if direct CDN stalls before first frame arrives, fall back to same-origin /api/media/mp4 range proxy
+  // Progress-aware watchdog: only fall back to proxy if no bytes arrive and first frame hasn't decoded
   useEffect(() => {
     if (isHomeVid1Ready || homeVid1Error) return;
-    const timer = window.setTimeout(() => {
-      const v1 = homeVideo1Ref.current;
-      if (!v1 || v1.readyState >= 2) return;
-      if (v1.dataset.mp4FallbackStage !== 'reloaded') {
-        recoverHomeVideo1(v1);
-      }
-    }, 4500);
-    return () => window.clearTimeout(timer);
+    return startVideoStallWatchdog(
+      homeVideo1Ref.current,
+      () => {
+        const v1 = homeVideo1Ref.current;
+        if (!v1 || v1.readyState >= 2) return;
+        if (v1.dataset.mp4FallbackStage !== 'reloaded') {
+          recoverHomeVideo1(v1);
+        }
+      },
+      11000
+    );
   }, [homeVid1Error, homeVideo1PlaySrc, isHomeVid1Ready, recoverHomeVideo1]);
 
   useEffect(() => {
     if (!isHomeVideo2Active || isHomeVid2Ready || homeVid2Error) return;
-    const timer = window.setTimeout(() => {
-      const v2 = homeVideo2Ref.current;
-      if (!v2 || v2.readyState >= 2 || !isHomeVideo2ActiveRef.current) return;
-      if (v2.dataset.mp4FallbackStage !== 'reloaded') {
-        recoverHomeVideo2(v2);
-      }
-    }, 5500);
-    return () => window.clearTimeout(timer);
+    return startVideoStallWatchdog(
+      homeVideo2Ref.current,
+      () => {
+        const v2 = homeVideo2Ref.current;
+        if (!v2 || v2.readyState >= 2 || !isHomeVideo2ActiveRef.current) return;
+        if (v2.dataset.mp4FallbackStage !== 'reloaded') {
+          recoverHomeVideo2(v2);
+        }
+      },
+      12000
+    );
   }, [homeVid2Error, homeVideo2PlaySrc, isHomeVid2Ready, isHomeVideo2Active, recoverHomeVideo2]);
 
   useEffect(() => {
@@ -535,10 +542,25 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
     minHeight: '0px',
     maxHeight: '100%',
     margin: '0 auto',
-    padding: 'var(--main-card-padding, clamp(12px, 1.5vw, 20px))',
-    gap: 'clamp(10px, 1.2vw, 15px)',
+    padding: 'var(--main-card-padding, clamp(16px, 2vw, 28px))',
+    gap: 'clamp(12px, 1.4vw, 18px)',
     borderRadius: 'var(--radius-global, var(--radius-main, 14px))',
   };
+
+  const homeKeyHighlights = [
+    {
+      value: '22+',
+      label: isEn ? 'Years Leadership' : 'Năm Điều Hành',
+    },
+    {
+      value: '500+',
+      label: isEn ? 'Agents Scaled' : 'Nhân Sự CSKH',
+    },
+    {
+      value: '99.2%',
+      label: isEn ? 'SLA & CX Standard' : 'Chuẩn SLA & CX',
+    },
+  ];
 
   return (
     <div
@@ -593,7 +615,7 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
           data-element-page="home"
           data-element-parent="home-cards-track"
           style={mainCardInlineStyle}
-          className="page-main-card floating-glass-surface floating-surface--main home-screen-main-card relative shrink-0 flex flex-col justify-center items-center overflow-hidden select-none font-play box-border opacity-100"
+          className="page-main-card floating-glass-surface floating-surface--main home-screen-main-card relative shrink-0 flex flex-col justify-start items-stretch overflow-hidden select-none font-play box-border opacity-100"
         >
           <div
             id="home-hero-stage-1"
@@ -611,11 +633,11 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
               WebkitBackdropFilter: 'none',
             }}
           >
-            <div className="relative z-10 w-full my-auto grid grid-cols-1 md:grid-cols-12 items-center gap-3 sm:gap-5 lg:gap-6 px-3 py-2 sm:px-6 sm:py-4 lg:px-8 lg:py-4">
-              {/* Cột Trái: Tiêu đề, mô tả, nút CTA & liên kết */}
-              <div className="md:col-span-6 flex flex-col justify-center items-start gap-2.5 sm:gap-5 min-w-0 order-2 md:order-1">
+            <div className="relative z-10 w-full max-w-[1120px] mx-auto my-auto grid grid-cols-1 md:grid-cols-12 items-center gap-4 sm:gap-6 lg:gap-10 px-1 py-1 sm:px-4 sm:py-3 lg:px-6 lg:py-4">
+              {/* Cột Trái (7/12): Tiêu đề, mô tả, chỉ số nổi bật, nút CTA & liên kết */}
+              <div className="md:col-span-7 flex flex-col justify-center items-center text-center md:items-start md:text-left gap-3 sm:gap-4 lg:gap-5 min-w-0 order-2 md:order-1">
                 <div
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border typo-badge font-semibold"
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border typo-badge font-semibold"
                   style={{
                     background: circleStage.badgeBg,
                     borderColor: circleStage.badgeBorder,
@@ -632,12 +654,12 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
 
                 <h1
                   id="home-hero-heading"
-                  className="font-play font-extrabold tracking-tight leading-[1.12] typo-h1 max-w-xl"
+                  className="font-play font-extrabold tracking-tight leading-[1.12] typo-h1 max-w-2xl"
                   style={{ color: 'var(--text-heading, var(--text-primary))' }}
                 >
                   <span className="block">Nguyễn Hùng Thái</span>
                   <span
-                    className="block mt-0.5 typo-h2 font-bold"
+                    className="block mt-1 typo-h2 font-bold"
                     style={{ color: 'var(--text-link, var(--color-primary))' }}
                   >
                     {isEn
@@ -647,7 +669,7 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                 </h1>
 
                 <p
-                  className="typo-body leading-relaxed max-w-lg font-medium"
+                  className="typo-body leading-relaxed max-w-xl font-medium"
                   style={{ color: 'var(--text-secondary)' }}
                 >
                   {isEn
@@ -655,7 +677,31 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                     : 'Hơn 22 năm kinh nghiệm thực chiến kiến tạo, chuẩn hóa quy trình và điều hành hệ thống tổng đài đa kênh quy mô lớn tại các doanh nghiệp hàng đầu. Hiệu quả – Nhân văn – Bền vững.'}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
+                {/* Dải 3 chỉ số năng lực cốt lõi cân bằng thị giác với cột video */}
+                <div className="w-full max-w-xl grid grid-cols-3 gap-2 sm:gap-3 pt-0.5">
+                  {homeKeyHighlights.map((stat) => (
+                    <div
+                      key={stat.value}
+                      data-sub-card="true"
+                      className="sub-card rounded-[var(--radius-subcard,12px)] px-2.5 py-2 sm:px-3.5 sm:py-2.5 border flex flex-col items-center md:items-start justify-center gap-0.5 min-w-0"
+                    >
+                      <span
+                        className="typo-h4 font-extrabold leading-tight tabular-nums"
+                        style={{ color: 'var(--text-link, var(--color-primary))' }}
+                      >
+                        {stat.value}
+                      </span>
+                      <span
+                        className="typo-caption font-semibold leading-tight truncate max-w-full"
+                        style={{ color: 'var(--text-secondary)' }}
+                      >
+                        {stat.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="w-full max-w-xl flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3.5 pt-1">
                   <button
                     id="home-hero-cta-primary"
                     type="button"
@@ -667,10 +713,10 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                       borderColor: btnPresets.primaryBorder,
                       boxShadow: btnPresets.primaryShadow,
                     }}
-                    className="w-full sm:w-[190px] min-w-[185px] h-[48px] min-h-[48px] px-4 py-2.5 rounded-[var(--radius-global,14px)] font-extrabold typo-button hover:brightness-105 hover:-translate-y-0.5 transition-all duration-200 inline-flex items-center justify-center gap-2 cursor-pointer border"
+                    className="flex-1 sm:flex-none sm:w-[196px] min-w-[150px] h-[46px] sm:h-[48px] px-4 py-2.5 rounded-[var(--radius-global,14px)] font-extrabold typo-button hover:brightness-105 hover:-translate-y-0.5 transition-all duration-200 inline-flex items-center justify-center gap-2 cursor-pointer border"
                   >
                     <WebIcon name="user-round" strokeWidth={2.6} className="w-4 h-4 shrink-0" />
-                    <span className="font-extrabold">{isEn ? 'Explore Profile' : 'Hồ Sơ Năng Lực'}</span>
+                    <span className="font-extrabold whitespace-nowrap">{isEn ? 'Explore Profile' : 'Hồ Sơ Năng Lực'}</span>
                   </button>
 
                   <button
@@ -678,30 +724,34 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                     type="button"
                     onClick={handleQuickNavigateContact}
                     onMouseEnter={() => SoundEngine.playTap()}
-                    style={{
-                      background: btnPresets.secondaryBg,
-                      color: btnPresets.secondaryText,
-                      borderColor: btnPresets.secondaryBorder,
-                      boxShadow: btnPresets.secondaryShadow,
-                    }}
-                    className="w-full sm:w-[190px] min-w-[185px] h-[48px] min-h-[48px] px-4 py-2.5 rounded-[var(--radius-global,14px)] border font-extrabold typo-button hover:-translate-y-0.5 transition-all duration-200 inline-flex items-center justify-center gap-2 cursor-pointer"
+                    style={
+                      activeMaterial
+                        ? undefined
+                        : {
+                            background: btnPresets.secondaryBg,
+                            color: btnPresets.secondaryText,
+                            borderColor: btnPresets.secondaryBorder,
+                            boxShadow: btnPresets.secondaryShadow,
+                          }
+                    }
+                    className="ums-surface-btn flex-1 sm:flex-none sm:w-[196px] min-w-[150px] h-[46px] sm:h-[48px] px-4 py-2.5 rounded-[var(--radius-global,14px)] border font-extrabold typo-button hover:-translate-y-0.5 transition-all duration-200 inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <WebIcon
                       name="mail"
                       strokeWidth={2.6}
                       className="w-4 h-4 shrink-0"
                     />
-                    <span className="font-extrabold">{isEn ? 'Contact & Booking' : 'Liên Hệ Ngay'}</span>
+                    <span className="font-extrabold whitespace-nowrap">{isEn ? 'Contact & Booking' : 'Liên Hệ Ngay'}</span>
                   </button>
                 </div>
 
                 <div
-                  className="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-3 sm:pt-5"
+                  className="flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-3.5 pt-1 sm:pt-2"
                   aria-label={isEn ? 'Quick contact links' : 'Kênh kết nối nhanh'}
                 >
                   {contactSocialLinks.map((item) => {
                     const sharedClasses =
-                      'w-9 h-9 rounded-full inline-flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 cursor-pointer border';
+                      'w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 cursor-pointer border';
                     const itemStyle: React.CSSProperties = {
                       background: item.gradient,
                       borderColor: item.borderColor,
@@ -723,7 +773,7 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                           className={sharedClasses}
                           style={itemStyle}
                         >
-                          <WebIcon name={item.icon} className="w-[17px] h-[17px] text-current" />
+                          <WebIcon name={item.icon} className="w-[18px] h-[18px] text-current" />
                         </a>
                       );
                     }
@@ -739,19 +789,19 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                         className={sharedClasses}
                         style={itemStyle}
                       >
-                        <WebIcon name={item.icon} className="w-[17px] h-[17px] text-current" />
+                        <WebIcon name={item.icon} className="w-[18px] h-[18px] text-current" />
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Cột Phải: Card Video Trang Chủ tương tác 2 lớp (#home-video-card) */}
+              {/* Cột Phải (5/12): Card Video Trang Chủ tương tác 2 lớp co giãn tỷ lệ hài hòa với thẻ chính */}
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full min-w-0 md:col-span-6 flex items-center justify-center order-1 md:order-2 py-1 sm:py-2"
+                className="w-full min-w-0 md:col-span-5 flex items-center justify-center order-1 md:order-2 py-0.5 sm:py-1"
               >
                 <div
                   ref={homeVideoCardRef}
@@ -766,7 +816,7 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                   data-element-type="card"
                   data-element-page="home"
                   data-element-parent="home-hero-stage-1"
-                  className="bento-card glass-card relative flex flex-col items-center justify-center w-[256px] h-[256px] sm:w-[320px] sm:h-[320px] lg:w-[356px] lg:h-[356px] max-w-full aspect-square mx-auto !rounded-full rounded-full p-[5px] transition-all duration-300 overflow-hidden"
+                  className="bento-card glass-card relative flex flex-col items-center justify-center w-[min(220px,60vw,30dvh)] h-[min(220px,60vw,30dvh)] sm:w-[min(286px,40vw,42dvh)] sm:h-[min(286px,40vw,42dvh)] lg:w-[clamp(312px,30vw,min(392px,48dvh))] lg:h-[clamp(312px,30vw,min(392px,48dvh))] max-w-full aspect-square mx-auto !rounded-full rounded-full p-[6px] transition-all duration-300 overflow-hidden"
                 >
                   <div className="relative w-full h-full !rounded-full rounded-full overflow-hidden bg-slate-950">
                     {/* VIDEO 1 (Nền video mặc định: Autoplay, Muted, Loop vô tận) */}
@@ -833,8 +883,12 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                         });
                       }}
                       onStalled={(e) => {
-                        if (e.currentTarget.readyState < 2) {
-                          recoverHomeVideo1(e.currentTarget);
+                        if (!isHomeVideo2ActiveRef.current && e.currentTarget.readyState >= 2 && e.currentTarget.paused) {
+                          ensureBgVideoPlaying(e.currentTarget, {
+                            muted: isHomeVid1MutedRef.current,
+                            autoplay: true,
+                            loop: true,
+                          });
                         }
                       }}
                       onEnded={(e) => {
@@ -865,7 +919,7 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                       loop
                       muted={isHomeVid2Muted}
                       playsInline
-                      preload="metadata"
+                      preload={isHomeVideo2Active ? 'auto' : 'none'}
                       controls={false}
                       disablePictureInPicture
                       controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
@@ -906,8 +960,8 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                         });
                       }}
                       onStalled={(e) => {
-                        if (isHomeVideo2ActiveRef.current && e.currentTarget.readyState < 2) {
-                          recoverHomeVideo2(e.currentTarget);
+                        if (isHomeVideo2ActiveRef.current && e.currentTarget.readyState >= 2 && e.currentTarget.paused) {
+                          tryStartHomeVideo2(e.currentTarget, isHomeVid2MutedRef.current);
                         }
                       }}
                       onEnded={(e) => {
@@ -978,14 +1032,14 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                     </div>
 
                     {/* TIÊU ĐỀ & MÔ TẢ TRONG CARD */}
-                    <div className="absolute bottom-[58px] sm:bottom-[66px] inset-x-0 px-8 sm:px-11 text-center pointer-events-none z-10">
+                    <div className="absolute bottom-[54px] sm:bottom-[64px] inset-x-0 px-7 sm:px-10 text-center pointer-events-none z-10">
                       <p className="typo-badge font-semibold tracking-[0.06em] text-sky-200/95 drop-shadow m-0 mb-0.5">
                         {isEn ? 'Leadership Profile · Interactive Video' : 'Hồ Sơ Lãnh Đạo · Video Tương Tác'}
                       </p>
-                      <h3 className="text-base sm:text-lg font-extrabold text-white tracking-tight drop-shadow-md m-0">
+                      <h3 className="typo-h4 font-extrabold text-white tracking-tight drop-shadow-md m-0">
                         {isEn ? 'Nguyen Hung Thai' : 'Nguyễn Hùng Thái'}
                       </h3>
-                      <p className="text-[11px] sm:text-xs text-slate-100/95 mt-0.5 max-w-[210px] sm:max-w-[240px] mx-auto drop-shadow m-0 line-clamp-2">
+                      <p className="typo-caption text-slate-100/95 mt-0.5 max-w-[200px] sm:max-w-[248px] mx-auto drop-shadow m-0 line-clamp-2">
                         {isEn
                           ? 'Leadership Presence · CX & Contact Center Operations'
                           : 'Phong Thái Lãnh Đạo · Vận Hành CSKH & Trải Nghiệm Khách Hàng'}

@@ -927,8 +927,8 @@ html:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-ui"])
 /* ABSOLUTE FORCE OVERRIDES (LAST LOADED STYLESHEET IN APP)                  */
 /* ========================================================================= */
 
-/* 1. INTERVIEW BANNER QUOTE: CHÌM VÀO BANNER, KHÔNG ĐÓNG KHUNG, KHÔNG VIỀN  */
-html:root body :is(#interview-questions-card, [id$="-hero-banner"], .hero-banner) :is(.banner-quote, p.banner-quote, #interview-banner-quote) {
+/* 1. BANNER QUOTE AUTO-CONTRAST: CHÌM VÀO BANNER, TỰ ĐÁNH GIÁ MÔI TRƯỜNG XUNG QUANH */
+html:root body :is(#interview-questions-card, [id$="-hero-banner"], .hero-banner, .banner-card, [data-element-type="banner-card"]) :is(.banner-quote, p.banner-quote, #interview-banner-quote) {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -939,8 +939,10 @@ html:root body :is(#interview-questions-card, [id$="-hero-banner"], .hero-banner
   -webkit-backdrop-filter: none !important;
   border-radius: 0 !important;
   padding: 0 !important;
-  color: #FFFFFF !important;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92), 0 4px 14px rgba(0, 0, 0, 0.75), 0 0 2px rgba(0, 0, 0, 0.96) !important;
+  color: var(--banner-quote-auto-color, var(--text-primary)) !important;
+  -webkit-text-fill-color: var(--banner-quote-auto-color, var(--text-primary)) !important;
+  text-shadow: var(--banner-quote-auto-shadow, none) !important;
+  transition: color 240ms ease, text-shadow 240ms ease !important;
 }
 
 /* 2. PROJECT CARDS: STATIC SHADOW WITHOUT HOVER EFFECTS */
@@ -1317,7 +1319,7 @@ html:root:is(
 /* ========================================================================= */
 /* 8. HEADER & FOOTER MENU BUTTONS: OPAQUE FALLBACK FOR NON-TRANSLUCENT UI   */
 /* ========================================================================= */
-html:root:not([data-card-style="mica-fluent"]):not([data-card-style="dark-mica-fluent"]):not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="deep-ocean"]):not([data-card-style="light-deep-ocean"]):not([data-card-style="soft-elevated-ui"]):not([data-card-style="dark-soft-elevated-ui"]):not([data-card-style="porcelain-ceramic-light"]):not([data-card-style="porcelain-ceramic-dark"]):not([data-material-id="mica-fluent"]):not([data-material-id="porcelain-ceramic"]):not([data-material-id="liquid-glass"]) body :is(
+html:root:not([data-card-style="mica-fluent"]):not([data-card-style="dark-mica-fluent"]):not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="deep-ocean"]):not([data-card-style="light-deep-ocean"]):not([data-card-style="soft-elevated-ui"]):not([data-card-style="dark-soft-elevated-ui"]):not([data-card-style="porcelain-ceramic-light"]):not([data-card-style="porcelain-ceramic-dark"]):not([data-card-style="cowhide-leather"]):not([data-material-id="mica-fluent"]):not([data-material-id="porcelain-ceramic"]):not([data-material-id="liquid-glass"]):not([data-material-id="cowhide-leather"]) body :is(
   #app-header [data-btn-style="pill-flat"] .nav-item-btn,
   #app-footer [data-btn-style="pill-flat"] .nav-item-btn,
   #footer-lang-btn,
@@ -1330,14 +1332,14 @@ html:root:not([data-card-style="mica-fluent"]):not([data-card-style="dark-mica-f
   #footer-prev-btn,
   #footer-next-btn,
   .radial-contact-pill
-) {
+):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) {
   background-color: var(--ums-button-bg, var(--ums-navigation-bg, var(--bg-card))) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   opacity: 1 !important;
 }
 
-html:root:not([data-card-style="mica-fluent"]):not([data-card-style="dark-mica-fluent"]):not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="deep-ocean"]):not([data-card-style="light-deep-ocean"]):not([data-card-style="soft-elevated-ui"]):not([data-card-style="dark-soft-elevated-ui"]):not([data-card-style="porcelain-ceramic-light"]):not([data-card-style="porcelain-ceramic-dark"]):not([data-material-id="mica-fluent"]):not([data-material-id="porcelain-ceramic"]):not([data-material-id="liquid-glass"]) body :is(
+html:root:not([data-card-style="mica-fluent"]):not([data-card-style="dark-mica-fluent"]):not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="deep-ocean"]):not([data-card-style="light-deep-ocean"]):not([data-card-style="soft-elevated-ui"]):not([data-card-style="dark-soft-elevated-ui"]):not([data-card-style="porcelain-ceramic-light"]):not([data-card-style="porcelain-ceramic-dark"]):not([data-card-style="cowhide-leather"]):not([data-material-id="mica-fluent"]):not([data-material-id="porcelain-ceramic"]):not([data-material-id="liquid-glass"]):not([data-material-id="cowhide-leather"]) body :is(
   #header-pin-bars-btn:hover,
   #mobile-menu-trigger-btn:hover,
   #footer-prev-btn:hover,

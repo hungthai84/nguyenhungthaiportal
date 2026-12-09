@@ -8,12 +8,12 @@ import { SoundEngine } from '@/components/ui/SoundEngine';
 import { useLanguage } from '@/context/LanguageContext';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { cn } from '@/lib/utils';
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme, useMaterial } from '@/hooks/useTheme';
 import {
-  LETTER_14_DARK_HEXES,
-  LETTER_14_LIGHT_HEXES,
-} from '@/config/ui/themeDefaults';
-import { resolveTheme } from '@/config/ui/themeResolver';
+  resolveEffectiveNavFamily,
+  resolveHeaderNavPillColors,
+  toNavPillCssVars,
+} from '@/config/ui/navAccentResolver';
 import { RadialContactMenu } from '@/components/layout/RadialContactMenu';
 
 export interface HeaderProps {
@@ -270,23 +270,6 @@ const PAGE_FOOTER_STYLE_MAP: Record<number, HeaderButtonStyle> = {
   },
 };
 
-const HEADER_14_COLORS: Record<number, string> = {
-  0: '#4F46E5',  // Trang chủ
-  1: '#3861EB',  // Thư ngỏ
-  2: '#2875E8',  // Cá nhân
-  3: '#168FC6',  // Học vấn
-  6: '#169C9B',  // Kỹ năng
-  5: '#239E86',  // Kinh nghiệm
-  8: '#2D9C6B',  // Năng lực
-  4: '#80A329',  // Dịch vụ
-  7: '#D39A20',  // Dự án
-  9: '#E58A22',  // Phỏng vấn
-  10: '#EC672D', // Định hướng
-  11: '#E43B62', // Kỷ niệm
-  16: '#DC3F84', // Tài liệu
-  12: '#A33BC5', // Liên hệ
-};
-
 const HIDDEN_HEADER_PAGE_IDS = [13, 14, 15, 16];
 const HEADER_ORDER_IDS = [0, 1, 2, 3, 6, 4, 5, 7, 8, 9, 10, 11, 12];
 
@@ -332,12 +315,10 @@ export const Header: React.FC<HeaderProps> = React.memo(({
   );
   const headerPages = [...orderedPages, ...extraPages];
 
-  const { cardStyle, isDark } = useTheme();
+  const { cardStyle, isDark, customPrimaryColor } = useTheme();
+  const { materialId } = useMaterial();
   void currentTheme;
-  const resolvedHeaderTheme = resolveTheme(cardStyle);
-  const headerFamilyId = resolvedHeaderTheme.familyId;
-  const isLetter14PaletteTheme = resolvedHeaderTheme.paletteKind === 'letter-14';
-  const activeLetter14Palette = isDark ? LETTER_14_DARK_HEXES : LETTER_14_LIGHT_HEXES;
+  const headerFamilyId = resolveEffectiveNavFamily(materialId, cardStyle);
 
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -368,32 +349,17 @@ export const Header: React.FC<HeaderProps> = React.memo(({
     setMounted(true);
   }, []);
 
-  const resolvePillAccent = (pageId: number, paletteIndex: number) => {
-    switch (headerFamilyId) {
-      case 'cowhide-leather':
-        return isDark ? '#E5B87E' : '#9A5B25';
-      case 'walnut-wood':
-        return isDark ? '#F5C478' : '#8B4E1D';
-      case 'deep-ocean':
-        return isDark ? '#38BDF8' : '#0B4DC8';
-      case 'porcelain-ceramic':
-        return isDark ? '#7DD3FC' : '#1D4ED8';
-      case 'brushed-metal':
-        return isDark ? '#CBD5E1' : '#3B526B';
-      case 'velvet-fabric':
-        return isDark ? '#F3CFA8' : '#9E3B68';
-      case 'marble-stone':
-        return isDark ? '#E5C687' : '#9A6B2F';
-      default:
-        break;
-    }
-    if (HEADER_14_COLORS[pageId]) return HEADER_14_COLORS[pageId];
-    const styleCfg = PAGE_FOOTER_STYLE_MAP[pageId] || PAGE_FOOTER_STYLE_MAP[0];
-    if (isLetter14PaletteTheme) {
-      return activeLetter14Palette[paletteIndex % activeLetter14Palette.length];
-    }
-    return (isDark ? styleCfg.darkAccentColor : styleCfg.accentColor) || '#4F46E5';
-  };
+  const resolvePillColors = (pageId: number) =>
+    resolveHeaderNavPillColors({
+      pageId,
+      materialId,
+      cardStyle,
+      isDark,
+      customPrimaryColor,
+    });
+
+  const resolvePillAccent = (pageId: number, _paletteIndex?: number) =>
+    resolvePillColors(pageId).accent;
 
   useLayoutEffect(() => {
     const syncViewportState = () => {
@@ -479,13 +445,15 @@ export const Header: React.FC<HeaderProps> = React.memo(({
       if (!activeEl) return;
 
       const isScrollable = nav.scrollWidth > nav.clientWidth + 4;
-      if (isScrollable || viewportWidth < 1024) {
+      if (isScrollable) {
         const navRect = nav.getBoundingClientRect();
         const btnRect = activeEl.getBoundingClientRect();
         const btnCenter = btnRect.left - navRect.left + nav.scrollLeft + btnRect.width / 2;
         const maxScroll = Math.max(0, nav.scrollWidth - nav.clientWidth);
         const targetScrollLeft = Math.max(0, Math.min(maxScroll, btnCenter - nav.clientWidth / 2));
         nav.scrollTo({ left: targetScrollLeft, behavior: 'auto' });
+      } else if (nav.scrollLeft !== 0) {
+        nav.scrollTo({ left: 0, behavior: 'auto' });
       }
     });
 
@@ -518,10 +486,11 @@ export const Header: React.FC<HeaderProps> = React.memo(({
         pillBtnRefs.current[total - 1]?.focus();
       } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        SoundEngine.playPageSpecificSound(pageId);
         if (pageId === 12) {
+          SoundEngine.playContactNavSound(0);
           setIsContactMenuOpen((prev) => !prev);
         } else {
+          SoundEngine.playHeaderNavSound(pageId);
           setIsContactMenuOpen(false);
           onSelectPage(pageId);
         }
@@ -608,7 +577,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                     type="button"
                     aria-label={language === 'en' ? 'Close menu' : 'Đóng danh mục'}
                     onClick={() => {
-                      SoundEngine.playTap();
+                      SoundEngine.playMobileMenuSound(false);
                       setIsMobileMenuOpen(false);
                     }}
                     className="w-7 h-7 rounded-full inline-flex items-center justify-center cursor-pointer transition-opacity hover:opacity-80"
@@ -640,14 +609,14 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                         aria-current={isSelected ? 'page' : undefined}
                         data-active={isSelected ? 'true' : 'false'}
                         onClick={() => {
-                          SoundEngine.playPageSpecificSound(page.id);
+                          SoundEngine.playHeaderNavSound(page.id);
                           onSelectPage(page.id);
                           setIsMobileMenuOpen(false);
                         }}
                         className="nav-pill relative w-full inline-flex items-center rounded-[999px] gap-[8px] cursor-pointer border px-2 sm:px-3 py-1 sm:py-1.5 text-left"
                         style={
                           {
-                            '--nav-pill-accent': resolvePillAccent(page.id, index),
+                            ...toNavPillCssVars(resolvePillColors(page.id)),
                             minHeight: viewportWidth < 640 ? '36px' : '50px',
                           } as React.CSSProperties
                         }
@@ -688,14 +657,14 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                         aria-current={isContactSelected ? 'page' : undefined}
                         data-active={isContactSelected ? 'true' : 'false'}
                         onClick={() => {
-                          SoundEngine.playPageSpecificSound(12);
+                          SoundEngine.playContactNavSound(0);
                           onSelectPage(12);
                           setIsMobileMenuOpen(false);
                         }}
                         className="nav-pill relative w-full inline-flex items-center rounded-[999px] gap-[8px] cursor-pointer border px-2 sm:px-3 py-1 sm:py-1.5 text-left"
                         style={
                           {
-                            '--nav-pill-accent': resolvePillAccent(12, contactIdx),
+                            ...toNavPillCssVars(resolvePillColors(12)),
                             minHeight: viewportWidth < 640 ? '36px' : '50px',
                           } as React.CSSProperties
                         }
@@ -745,12 +714,11 @@ export const Header: React.FC<HeaderProps> = React.memo(({
       data-card-elevation="floating"
       data-card-interaction="static"
       className={cn(
-        'floating-glass-surface floating-surface--header relative mx-auto flex h-full min-w-0 w-[var(--home-main-card-w,var(--header-synced-w,calc(100vw_-_16px)))] max-w-[var(--home-main-card-w,var(--header-synced-w,calc(100vw_-_16px)))] sm:w-[var(--home-main-card-w,var(--header-synced-w,min(calc(100vw_-_32px),var(--main-card-target-w,1200px))))] sm:max-w-[var(--home-main-card-w,var(--header-synced-w,var(--main-card-target-w,1200px)))] md:w-[var(--home-main-card-w,var(--header-synced-w,min(calc(100vw_-_32px),var(--main-card-target-w,1200px))))] md:max-w-[var(--home-main-card-w,var(--header-synced-w,var(--main-card-target-w,1200px)))] shrink-0 items-center px-2.5 py-[5px] sm:px-6 lg:px-[45px]',
-        isCompactMobile ? 'justify-start' : 'justify-center',
+        'floating-glass-surface floating-surface--header relative mx-auto flex h-full min-w-0 w-[var(--home-main-card-w,var(--header-synced-w,calc(100vw_-_16px)))] max-w-[var(--home-main-card-w,var(--header-synced-w,calc(100vw_-_16px)))] sm:w-[var(--home-main-card-w,var(--header-synced-w,min(calc(100vw_-_32px),var(--main-card-target-w,1200px))))] sm:max-w-[var(--home-main-card-w,var(--header-synced-w,var(--main-card-target-w,1200px)))] md:w-[var(--home-main-card-w,var(--header-synced-w,min(calc(100vw_-_32px),var(--main-card-target-w,1200px))))] md:max-w-[var(--home-main-card-w,var(--header-synced-w,var(--main-card-target-w,1200px)))] shrink-0 items-center justify-center px-2.5 py-[5px] sm:px-4 lg:px-[45px]',
         isMobileMenuOpen || isContactMenuOpen ? 'z-[99999]' : 'z-20'
       )}
     >
-      {/* Khu vực Menu chính: Mobile thu gọn thành thanh danh mục bên góc trái trên; Desktop giữ xếp chồng pill */}
+      {/* Khu vực Menu chính: Luôn căn giữa Header ở mọi kích thước màn hình */}
       <nav
         ref={navRef}
         id="header-center"
@@ -769,12 +737,12 @@ export const Header: React.FC<HeaderProps> = React.memo(({
         className={cn(
           'flex-1 min-w-0 h-full flex items-center z-10 py-0 my-auto bg-transparent relative flex-nowrap',
           isCompactMobile
-            ? 'justify-start overflow-visible px-0'
-            : 'justify-start lg:justify-center overflow-x-auto overflow-y-visible horizontal-scroll-smooth px-1.5'
+            ? 'justify-center overflow-visible px-0'
+            : 'justify-start overflow-x-auto overflow-y-visible horizontal-scroll-smooth px-1.5'
         )}
       >
         {isCompactMobile ? (
-          <div className="relative inline-flex items-center justify-start max-w-full my-auto">
+          <div className="relative inline-flex items-center justify-center mx-auto max-w-full my-auto">
             <button
               ref={mobileTriggerRef}
               id="mobile-menu-trigger-btn"
@@ -785,13 +753,13 @@ export const Header: React.FC<HeaderProps> = React.memo(({
               data-active={isMobileMenuOpen ? 'true' : 'false'}
               onClick={(e) => {
                 if (e.detail > 0) e.currentTarget.blur();
-                SoundEngine.playTap();
+                SoundEngine.playMobileMenuSound(!isMobileMenuOpen);
                 setIsMobileMenuOpen((prev) => !prev);
               }}
               className="nav-pill relative z-10 inline-flex items-center rounded-[999px] gap-[8px] cursor-pointer border max-w-full"
               style={
                 {
-                  '--nav-pill-accent': mobileTriggerAccent,
+                  ...toNavPillCssVars(resolvePillColors(currentPage)),
                   width: 'auto',
                   maxWidth: '100%',
                   height: viewportWidth < 640 ? '36px' : '50px',
@@ -834,7 +802,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
           <ul
             data-btn-style="pill-flat"
             data-theme-family={headerFamilyId}
-            className="m-0 flex list-none flex-nowrap items-center p-0 shrink-0"
+            className="mx-auto my-0 flex list-none flex-nowrap items-center justify-center p-0 shrink-0"
           >
             {headerPages.map((page: any, index: number) => {
               const navKey = NAV_KEY_BY_PAGE_ID[page.id] || 'home';
@@ -898,19 +866,18 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                     onKeyDown={handleNavKeyDown(index, page.id)}
                     onClick={(e) => {
                       if (e.detail > 0) e.currentTarget.blur();
-                      SoundEngine.playPageSpecificSound(page.id);
                       if (isContactBtn) {
+                        SoundEngine.playContactNavSound(0);
                         setIsContactMenuOpen((prev) => !prev);
                       } else {
+                        SoundEngine.playHeaderNavSound(page.id);
                         setIsContactMenuOpen(false);
                         onSelectPage(page.id);
                       }
                     }}
                     title={`${pageTitle}${pageSub ? ` · ${pageSub}` : ''}`}
                     style={
-                      {
-                        '--nav-pill-accent': resolvePillAccent(page.id, index),
-                      } as React.CSSProperties
+                      toNavPillCssVars(resolvePillColors(page.id)) as React.CSSProperties
                     }
                     className={cn('nav-item-btn', isSelected && 'is-active')}
                   >
@@ -961,7 +928,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
         onClick={(e) => {
           e.stopPropagation();
           if (e.detail > 0) e.currentTarget.blur();
-          SoundEngine.playSelect();
+          SoundEngine.playPinButtonSound(!isBarsPinned);
           onTogglePinBars();
         }}
         title={

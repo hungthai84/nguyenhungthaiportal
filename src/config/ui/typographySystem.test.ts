@@ -199,7 +199,7 @@ test('Bento CSS & all Theme CSS files have zero hardcoded font sizes or independ
 
   const themesDir = path.join(rootDir, 'src/styles/themes');
   const themeCssFiles = fs.readdirSync(themesDir).filter((f) => f.endsWith('.css'));
-  assert.ok(themeCssFiles.length >= 10);
+  assert.ok(themeCssFiles.length >= 2);
 
   for (const file of themeCssFiles) {
     const raw = fs.readFileSync(path.join(themesDir, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');

@@ -15,6 +15,13 @@ export interface WeatherWidgetProps {
   onCycle?: () => void;
   currentTheme?: SiteTheme;
   onShowNotification?: (msg: string) => void;
+  /**
+   * 0 = Đầy đủ (Thời gian + Thời tiết + Thứ ngày tháng năm)
+   * 1 = Ẩn Thứ ngày tháng năm
+   * 2 = Ẩn tiếp Thời gian (chỉ còn Thời tiết)
+   * 3 = Ẩn toàn bộ card thời tiết
+   */
+  collapseStage?: 0 | 1 | 2 | 3;
 }
 
 interface HourlyForecastItem {
@@ -247,6 +254,7 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
   onCycle,
   onShowNotification,
   currentTheme,
+  collapseStage = 0,
 }) => {
   const { showToast } = useToast();
   const { language } = useLanguage();
@@ -661,133 +669,159 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({
     setIsDetailsOpen(true);
   };
 
+  const showDate = collapseStage < 1;
+  const showTime = collapseStage < 2;
+  const showWeather = collapseStage < 3;
+
   return (
     <>
-      <div className="flex items-center gap-1.5 shrink-0 select-none">
-        <div
-          id="weather-widget-card"
-          role="button"
-          tabIndex={0}
-          data-element-type="card"
-          data-weather-card="true"
-          onClick={handleOpenDetails}
-          onKeyDown={(e) => {
-            if (e.target !== e.currentTarget) return;
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              handleOpenDetails();
-            }
-          }}
-          aria-label={
-            isEn
-              ? `Weather ${fullConditionLabel} ${displayTemp}°C in ${displayLocation}, ${dateInfo.fullDateHeader} at ${dateInfo.timeStr}. Click to view full weather list`
-              : `Thời tiết ${fullConditionLabel} ${displayTemp}°C tại ${displayLocation}, ${dateInfo.fullDateHeader}, ${dateInfo.timeStr}. Nhấn để xem danh sách thông tin thời tiết đầy đủ`
-          }
-          title={
-            isEn
-              ? `${fullConditionLabel} (${displayTemp}°C) • ${displayLocation} • Click for full weather details`
-              : `${fullConditionLabel} (${displayTemp}°C) • ${displayLocation} • Nhấn xem chi tiết thời tiết`
-          }
-          data-theme-synced="true"
-          className="relative h-[36px] sm:h-[50px] px-1.5 sm:px-3.5 lg:px-4 py-1 sm:py-1.5 rounded-[var(--radius-widget,var(--radius-subcard,var(--radius-card,14px)))] flex items-center justify-between gap-1 sm:gap-2.5 lg:gap-3 cursor-pointer overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
-        >
-          {/* 1. BÊN TRÁI: ĐỒNG HỒ HH:MM (24H) */}
-          <div className="relative z-20 flex flex-col items-start justify-center shrink-0">
-            <span
-              suppressHydrationWarning
-              style={{ color: weatherPresetCfg.timeColor }}
-              className="typo-h3 font-mono font-bold leading-none tracking-tight tabular-nums"
-            >
-              {dateInfo.timeStr}
-            </span>
-          </div>
-
-          {/* VÁCH NGĂN 1 */}
+      {showWeather && (
+        <div className="flex items-center gap-1.5 shrink-0 select-none">
           <div
-            className="relative z-10 w-[1px] sm:w-[1.5px] h-5 sm:h-8 rounded-full shrink-0 opacity-70"
-            style={{ backgroundColor: weatherPresetCfg.dividerColor }}
-            aria-hidden="true"
-          />
+            id="weather-widget-card"
+            role="button"
+            tabIndex={0}
+            data-element-type="card"
+            data-weather-card="true"
+            data-collapse-stage={collapseStage}
+            onClick={handleOpenDetails}
+            onKeyDown={(e) => {
+              if (e.target !== e.currentTarget) return;
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleOpenDetails();
+              }
+            }}
+            aria-label={
+              isEn
+                ? `Weather ${fullConditionLabel} ${displayTemp}°C in ${displayLocation}, ${dateInfo.fullDateHeader} at ${dateInfo.timeStr}. Click to view full weather list`
+                : `Thời tiết ${fullConditionLabel} ${displayTemp}°C tại ${displayLocation}, ${dateInfo.fullDateHeader}, ${dateInfo.timeStr}. Nhấn để xem danh sách thông tin thời tiết đầy đủ`
+            }
+            title={
+              isEn
+                ? `${fullConditionLabel} (${displayTemp}°C) • ${displayLocation} • Click for full weather details`
+                : `${fullConditionLabel} (${displayTemp}°C) • ${displayLocation} • Nhấn xem chi tiết thời tiết`
+            }
+            data-theme-synced="true"
+            className="relative h-[38px] sm:h-[50px] px-2 sm:px-3.5 lg:px-4 py-1 sm:py-1.5 rounded-[var(--radius-widget,var(--radius-subcard,var(--radius-card,14px)))] flex items-center justify-between gap-2 sm:gap-2.5 lg:gap-3 cursor-pointer overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+          >
+            {/* 1. BÊN TRÁI: ĐỒNG HỒ HH:MM (24H) — Ẩn khi collapseStage >= 2 */}
+            {showTime && (
+              <>
+                <div
+                  id="weather-time-block"
+                  className="relative z-20 flex flex-col items-start justify-center shrink-0"
+                >
+                  <span
+                    suppressHydrationWarning
+                    style={{ color: weatherPresetCfg.timeColor }}
+                    className="typo-h3 font-mono font-bold leading-none tracking-tight tabular-nums"
+                  >
+                    {dateInfo.timeStr}
+                  </span>
+                </div>
 
-          {/* 2. Ở GIỮA: ICON THỜI TIẾT LUCIDE + NHIỆT ĐỘ + TRẠNG THÁI + KHU VỰC */}
-          <div className="relative z-20 flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0 min-w-0">
+                {/* VÁCH NGĂN 1 */}
+                <div
+                  id="weather-divider-1"
+                  className="relative z-10 w-[1px] sm:w-[1.5px] h-5 sm:h-8 rounded-full shrink-0 opacity-70"
+                  style={{ backgroundColor: weatherPresetCfg.dividerColor }}
+                  aria-hidden="true"
+                />
+              </>
+            )}
+
+            {/* 2. Ở GIỮA: ICON THỜI TIẾT LUCIDE + NHIỆT ĐỘ + TRẠNG THÁI + KHU VỰC — Ẩn khi collapseStage >= 3 */}
             <div
-              className="relative shrink-0 w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center"
-              data-weather-theme={activeStyleId}
+              id="weather-info-block"
+              className="relative z-20 flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0 min-w-0"
             >
-              <WebIcon
-                name={wmoMeta.lucideIcon}
-                className="w-5 h-5 sm:w-6 sm:h-6 shrink-0"
-                style={{
-                  color: getToneColor(wmoMeta.tone),
-                  filter: iconPalette.glyphShadow,
-                }}
-              />
-            </div>
-            <div className="flex flex-col justify-center leading-tight text-left min-w-0">
-              <div className="flex items-center gap-1 whitespace-nowrap">
-                <span
-                  suppressHydrationWarning
-                  style={{ color: weatherPresetCfg.tempColor }}
-                  className="typo-h5 font-bold leading-none tracking-tight font-play tabular-nums"
-                >
-                  {displayTemp}°C
-                </span>
-                <span
-                  suppressHydrationWarning
-                  style={{ color: weatherPresetCfg.conditionColor }}
-                  className="hidden sm:inline typo-caption font-bold font-play leading-none whitespace-nowrap ml-0.5"
-                >
-                  {compactCondition}
-                </span>
-              </div>
               <div
-                className="hidden sm:flex items-center gap-1 mt-0.5 min-w-0"
-                style={{ color: weatherPresetCfg.locationTextColor }}
+                className="relative shrink-0 w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center"
+                data-weather-theme={activeStyleId}
               >
                 <WebIcon
-                  name="map-pin"
-                  className="w-3 h-3 shrink-0"
-                  style={{ color: weatherPresetCfg.locationIconColor }}
+                  name={wmoMeta.lucideIcon}
+                  className="w-5 h-5 sm:w-6 sm:h-6 shrink-0"
+                  style={{
+                    color: getToneColor(wmoMeta.tone),
+                    filter: iconPalette.glyphShadow,
+                  }}
                 />
-                <span
-                  suppressHydrationWarning
-                  className="typo-label font-medium font-play leading-none truncate max-w-[92px] sm:max-w-[110px] lg:max-w-[140px]"
+              </div>
+              <div className="flex flex-col justify-center leading-tight text-left min-w-0">
+                <div className="flex items-center gap-1 whitespace-nowrap">
+                  <span
+                    suppressHydrationWarning
+                    style={{ color: weatherPresetCfg.tempColor }}
+                    className="typo-h5 font-bold leading-none tracking-tight font-play tabular-nums"
+                  >
+                    {displayTemp}°C
+                  </span>
+                  <span
+                    suppressHydrationWarning
+                    style={{ color: weatherPresetCfg.conditionColor }}
+                    className="inline typo-caption font-bold font-play leading-none whitespace-nowrap ml-0.5"
+                  >
+                    {compactCondition}
+                  </span>
+                </div>
+                <div
+                  className="flex items-center gap-1 mt-0.5 min-w-0"
+                  style={{ color: weatherPresetCfg.locationTextColor }}
                 >
-                  {displayLocation}
-                </span>
+                  <WebIcon
+                    name="map-pin"
+                    className="w-3 h-3 shrink-0"
+                    style={{ color: weatherPresetCfg.locationIconColor }}
+                  />
+                  <span
+                    suppressHydrationWarning
+                    className="typo-label font-medium font-play leading-none truncate max-w-[92px] sm:max-w-[110px] lg:max-w-[140px]"
+                  >
+                    {displayLocation}
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* VÁCH NGĂN 2 */}
-          <div
-            className="hidden sm:block relative z-10 w-[1.5px] h-8 rounded-full shrink-0 opacity-70"
-            style={{ backgroundColor: weatherPresetCfg.dividerColor }}
-            aria-hidden="true"
-          />
+            {/* 3. BÊN PHẢI: THỨ, NGÀY THÁNG NĂM — Ẩn đầu tiên khi collapseStage >= 1 */}
+            {showDate && (
+              <>
+                {/* VÁCH NGĂN 2 */}
+                <div
+                  id="weather-divider-2"
+                  className="block relative z-10 w-[1.5px] h-6 sm:h-8 rounded-full shrink-0 opacity-70"
+                  style={{ backgroundColor: weatherPresetCfg.dividerColor }}
+                  aria-hidden="true"
+                />
 
-          {/* 3. BÊN PHẢI: THỨ, NGÀY THÁNG NĂM */}
-          <div className="hidden sm:flex relative z-20 flex-col items-start justify-center gap-0.5 shrink-0 text-left leading-tight">
-            <span
-              suppressHydrationWarning
-              style={{ color: weatherPresetCfg.datePrimaryColor }}
-              className="typo-body-sm font-bold font-play whitespace-nowrap leading-none tracking-tight"
-            >
-              <span className="hidden sm:inline">{dateInfo.dayName}</span>
-              <span className="inline sm:hidden">{dateInfo.shortDayName}</span>
-            </span>
-            <span
-              suppressHydrationWarning
-              style={{ color: weatherPresetCfg.dateSecondaryColor }}
-              className="typo-caption font-semibold whitespace-nowrap font-play leading-none tabular-nums"
-            >
-              <span className="xl:hidden">{dateInfo.compactDate}</span>
-              <span className="hidden xl:inline">{dateInfo.fullMonthDate}</span>
-            </span>
+                <div
+                  id="weather-date-block"
+                  className="flex relative z-20 flex-col items-start justify-center gap-0.5 shrink-0 text-left leading-tight"
+                >
+                  <span
+                    suppressHydrationWarning
+                    style={{ color: weatherPresetCfg.datePrimaryColor }}
+                    className="typo-body-sm font-bold font-play whitespace-nowrap leading-none tracking-tight"
+                  >
+                    <span className="hidden sm:inline">{dateInfo.dayName}</span>
+                    <span className="inline sm:hidden">{dateInfo.shortDayName}</span>
+                  </span>
+                  <span
+                    suppressHydrationWarning
+                    style={{ color: weatherPresetCfg.dateSecondaryColor }}
+                    className="typo-caption font-semibold whitespace-nowrap font-play leading-none tabular-nums"
+                  >
+                    <span className="xl:hidden">{dateInfo.compactDate}</span>
+                    <span className="hidden xl:inline">{dateInfo.fullMonthDate}</span>
+                  </span>
+                </div>
+              </>
+            )}
           </div>
         </div>
-      </div>
+      )}
 
       {/* DANH SÁCH THÔNG TIN THỜI TIẾT ĐẦY ĐỦ */}
       {isDetailsOpen && (

@@ -57,7 +57,7 @@ export const MaterialGallery: React.FC<MaterialGalleryProps> = React.memo(
         id="material-studio-gallery"
         aria-label={isEn ? 'Material Library Grid' : 'Thư viện Chất Liệu Bề Mặt'}
         className={`w-full grid gap-[15px] ${
-          gridCols === 1 ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'
+          gridCols === 1 || materials.length <= 1 ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'
         }`}
       >
         {materials.map((preset) => (

@@ -294,8 +294,8 @@ export const VideoBanner: React.FC<VideoBannerProps> = React.memo(
               enforceVideoAttributes(e.currentTarget);
             }}
             onStalled={(e) => {
-              if (e.currentTarget.readyState < 2) {
-                handleStreamError(e);
+              if (e.currentTarget.readyState >= 2 && e.currentTarget.paused) {
+                tryAutoPlay(e.currentTarget);
               }
             }}
             onEnded={(e) => {

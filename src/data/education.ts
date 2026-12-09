@@ -53,7 +53,7 @@ export const EDUCATION_COURSES: EducationCourse[] = [
     courseImg: 'https://i.postimg.cc/4dt8YHyc/Thiet-ke-website.png',
     certImg: 'https://i.postimg.cc/4dt8YHyc/Thiet-ke-website.png',
     image: 'https://i.postimg.cc/4dt8YHyc/Thiet-ke-website.png',
-    accentColor: '#2563EB',
+    accentColor: '#0284C7',
   },
   {
     id: 2,
@@ -77,7 +77,7 @@ export const EDUCATION_COURSES: EducationCourse[] = [
     courseImg: 'https://i.postimg.cc/LsGC439m/Phan-tich-du-lieu.png',
     certImg: 'https://i.postimg.cc/LsGC439m/Phan-tich-du-lieu.png',
     image: 'https://i.postimg.cc/LsGC439m/Phan-tich-du-lieu.png',
-    accentColor: '#06B6D4',
+    accentColor: '#E8544E',
   },
   {
     id: 3,
@@ -101,7 +101,7 @@ export const EDUCATION_COURSES: EducationCourse[] = [
     courseImg: 'https://i.postimg.cc/YSTn2zr9/Quan-ly-cap-cao.png',
     certImg: 'https://i.postimg.cc/YSTn2zr9/Quan-ly-cap-cao.png',
     image: 'https://i.postimg.cc/YSTn2zr9/Quan-ly-cap-cao.png',
-    accentColor: '#E11D48',
+    accentColor: '#F97316',
   },
   {
     id: 4,
@@ -125,7 +125,7 @@ export const EDUCATION_COURSES: EducationCourse[] = [
     courseImg: 'https://i.postimg.cc/767B5Jhf/Quan-ly-rui-ro.png',
     certImg: 'https://i.postimg.cc/767B5Jhf/Quan-ly-rui-ro.png',
     image: 'https://i.postimg.cc/767B5Jhf/Quan-ly-rui-ro.png',
-    accentColor: '#10B981',
+    accentColor: '#1E3A5F',
   },
   {
     id: 5,
@@ -149,7 +149,7 @@ export const EDUCATION_COURSES: EducationCourse[] = [
     courseImg: 'https://i.postimg.cc/NMTNK2FM/Quan-ly-du-an.png',
     certImg: 'https://i.postimg.cc/NMTNK2FM/Quan-ly-du-an.png',
     image: 'https://i.postimg.cc/NMTNK2FM/Quan-ly-du-an.png',
-    accentColor: '#8B5CF6',
+    accentColor: '#1976D2',
   },
   {
     id: 6,
@@ -173,7 +173,7 @@ export const EDUCATION_COURSES: EducationCourse[] = [
     courseImg: 'https://i.postimg.cc/25gcj7kb/Quan-ly-cap-trung.png',
     certImg: 'https://i.postimg.cc/25gcj7kb/Quan-ly-cap-trung.png',
     image: 'https://i.postimg.cc/25gcj7kb/Quan-ly-cap-trung.png',
-    accentColor: '#F59E0B',
+    accentColor: '#C62828',
   },
   {
     id: 7,
@@ -197,7 +197,7 @@ export const EDUCATION_COURSES: EducationCourse[] = [
     courseImg: 'https://i.postimg.cc/TPB72JdG/Dao-tao.png',
     certImg: 'https://i.postimg.cc/TPB72JdG/Dao-tao.png',
     image: 'https://i.postimg.cc/TPB72JdG/Dao-tao.png',
-    accentColor: '#EC4899',
+    accentColor: '#0F9D88',
   },
   {
     id: 8,
@@ -221,7 +221,7 @@ export const EDUCATION_COURSES: EducationCourse[] = [
     courseImg: 'https://i.postimg.cc/qRnmN6q3/Thuyet-trinh.png',
     certImg: 'https://i.postimg.cc/qRnmN6q3/Thuyet-trinh.png',
     image: 'https://i.postimg.cc/qRnmN6q3/Thuyet-trinh.png',
-    accentColor: '#6366F1',
+    accentColor: '#D9962B',
   },
   {
     id: 9,
@@ -245,7 +245,7 @@ export const EDUCATION_COURSES: EducationCourse[] = [
     courseImg: 'https://i.postimg.cc/1zbCRrmR/Phong-van.png',
     certImg: 'https://i.postimg.cc/1zbCRrmR/Phong-van.png',
     image: 'https://i.postimg.cc/1zbCRrmR/Phong-van.png',
-    accentColor: '#14B8A6',
+    accentColor: '#1B3A5C',
   },
   {
     id: 10,
@@ -269,7 +269,7 @@ export const EDUCATION_COURSES: EducationCourse[] = [
     courseImg: '',
     certImg: '',
     image: '',
-    accentColor: '#84CC16',
+    accentColor: '#E8544E',
   },
   {
     id: 11,
@@ -293,7 +293,7 @@ export const EDUCATION_COURSES: EducationCourse[] = [
     courseImg: 'https://i.postimg.cc/rp7nyNVL/Cu-nhan-CNTT.png',
     certImg: 'https://i.postimg.cc/rp7nyNVL/Cu-nhan-CNTT.png',
     image: 'https://i.postimg.cc/rp7nyNVL/Cu-nhan-CNTT.png',
-    accentColor: '#1E3A8A',
+    accentColor: '#3B5BDB',
   },
   {
     id: 12,
@@ -317,7 +317,7 @@ export const EDUCATION_COURSES: EducationCourse[] = [
     courseImg: 'https://i.postimg.cc/0NhW50kR/MCSA.png',
     certImg: 'https://i.postimg.cc/0NhW50kR/MCSA.png',
     image: 'https://i.postimg.cc/0NhW50kR/MCSA.png',
-    accentColor: '#F97316',
+    accentColor: '#1565C0',
   },
   {
     id: 13,
@@ -341,7 +341,7 @@ export const EDUCATION_COURSES: EducationCourse[] = [
     courseImg: 'https://i.postimg.cc/vmCq8tYR/CCNA.png',
     certImg: 'https://i.postimg.cc/vmCq8tYR/CCNA.png',
     image: 'https://i.postimg.cc/vmCq8tYR/CCNA.png',
-    accentColor: '#D946EF',
+    accentColor: '#0284C7',
   },
   {
     id: 14,
@@ -365,7 +365,7 @@ export const EDUCATION_COURSES: EducationCourse[] = [
     courseImg: 'https://i.postimg.cc/gJRMxLjX/Tong-dai-vien-Mobifone.png',
     certImg: 'https://i.postimg.cc/gJRMxLjX/Tong-dai-vien-Mobifone.png',
     image: 'https://i.postimg.cc/gJRMxLjX/Tong-dai-vien-Mobifone.png',
-    accentColor: '#475569',
+    accentColor: '#0EA5E9',
   }
 ];
 

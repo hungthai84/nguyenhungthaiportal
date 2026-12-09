@@ -11,27 +11,18 @@ export const MATERIAL_STORAGE_KEY = 'hungthai_material_id_v1';
 export const MATERIAL_SYNC_EVENT = 'hungthai-material-sync';
 
 /** Default Material ID when no valid preference or legacy migration exists */
-export const DEFAULT_MATERIAL_ID: BuiltInMaterialId = 'liquid-glass';
+export const DEFAULT_MATERIAL_ID: BuiltInMaterialId = 'cowhide-leather';
 
 /** Canonical Fixed Design System base cardStyle IDs (Light & Dark) */
-export const FIXED_DESIGN_SYSTEM_LIGHT_STYLE = 'liquid-glass' as const;
-export const FIXED_DESIGN_SYSTEM_DARK_STYLE = 'dark-liquid-glass' as const;
+export const FIXED_DESIGN_SYSTEM_LIGHT_STYLE = 'light-cowhide-leather' as const;
+export const FIXED_DESIGN_SYSTEM_DARK_STYLE = 'cowhide-leather' as const;
 
 /** GPU-safe smooth transition duration when switching Materials (crossfade + sheen sweep) */
 export const MATERIAL_TRANSITION_DURATION_MS = 560;
 
-/** All 10 built-in curated Materials */
+/** Curated built-in Material (Handcrafted Cowhide Leather — Light & Dark) */
 export const BUILT_IN_MATERIAL_IDS: readonly BuiltInMaterialId[] = [
-  'liquid-glass',
-  'mica-fluent',
-  'porcelain-ceramic',
   'cowhide-leather',
-  'walnut-wood',
-  'brushed-metal',
-  'velvet-fabric',
-  'marble-stone',
-  'mirror-reflective',
-  'soft-touch',
 ] as const;
 
 /** All 12 required Surface Hierarchy Roles */

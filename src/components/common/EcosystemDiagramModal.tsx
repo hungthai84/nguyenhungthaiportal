@@ -1223,9 +1223,9 @@ export const EcosystemDiagramModal: React.FC<EcosystemDiagramModalProps> = ({
 
 
 
-            /* Dark Cowhide Leather inside Ecosystem Diagram Modal */
-            html:is([data-card-style="cowhide-leather"]) #ecosystem-diagram-modal .glass-flat,
-            html:is([data-card-style="cowhide-leather"]) #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {
+            /* Dark Cowhide Leather (legacy fallback) inside Ecosystem Diagram Modal */
+            html:not([data-ums="active"]):is([data-card-style="cowhide-leather"]) #ecosystem-diagram-modal .glass-flat,
+            html:not([data-ums="active"]):is([data-card-style="cowhide-leather"]) #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {
               background: var(--surface-secondary-bg, linear-gradient(145deg, rgba(122, 74, 32, 0.94) 0%, rgba(82, 46, 16, 0.97) 100%)) !important;
               border: 1.5px solid var(--surface-secondary-border, #522E10) !important;
               outline: 1px dashed rgba(245, 222, 179, 0.45);
@@ -1233,18 +1233,38 @@ export const EcosystemDiagramModal: React.FC<EcosystemDiagramModalProps> = ({
               box-shadow: var(--elevation-primary-surface, 0 10px 24px rgba(0, 0, 0, 0.45)) !important;
               color: #FFF8EE !important;
             }
-            html:is([data-card-style="cowhide-leather"]) #ecosystem-diagram-modal :is(.glass-flat, .theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-slate-700, .text-slate-600) {
+            /* Unified UMS Material System inside Ecosystem Diagram Modal (all 10 materials, Light & Dark) */
+            html[data-ums="active"] #ecosystem-diagram-modal .glass-flat,
+            html[data-ums="active"] #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {
+              background: var(--ums-section-bg, var(--surface-secondary-bg, var(--bg-card))) !important;
+              border: 1px solid var(--ums-section-border, var(--border-card)) !important;
+              box-shadow: var(--ums-section-shadow, var(--shadow-card)) !important;
+              backdrop-filter: var(--ums-section-backdrop, none) !important;
+              -webkit-backdrop-filter: var(--ums-section-backdrop, none) !important;
+              color: var(--text-primary) !important;
+            }
+            html[data-ums="active"] #ecosystem-diagram-modal :is(.glass-flat, .theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-slate-700, .text-slate-600) {
+              color: var(--text-primary) !important;
+            }
+            html[data-ums="active"] #ecosystem-diagram-modal :is(.bg-white, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-slate-50, .bg-slate-100) {
+              background: var(--ums-subcard-bg, var(--bg-subcard)) !important;
+              border-color: var(--ums-subcard-border, var(--border-subcard)) !important;
+              color: var(--text-primary) !important;
+            }
+
+            /* Legacy fallback when UMS is inactive */
+            html:not([data-ums="active"]):is([data-card-style="cowhide-leather"]) #ecosystem-diagram-modal :is(.glass-flat, .theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-slate-700, .text-slate-600) {
               color: #FFF8EE !important;
             }
-            html:is([data-card-style="cowhide-leather"]) #ecosystem-diagram-modal :is(.bg-white, .bg-white\\/90, .bg-white\\/85, .bg-white\\/80, .bg-slate-50, .bg-slate-100) {
+            html:not([data-ums="active"]):is([data-card-style="cowhide-leather"]) #ecosystem-diagram-modal :is(.bg-white, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-slate-50, .bg-slate-100) {
               background-color: var(--surface-tertiary-bg, rgba(61, 33, 11, 0.85)) !important;
               border-color: rgba(245, 222, 179, 0.35) !important;
               color: #FDE68A !important;
             }
 
-            /* Walnut Wood Grain (Vân Gỗ Óc Chó) inside Ecosystem Diagram Modal */
-            html[data-card-style="walnut-wood"] #ecosystem-diagram-modal .glass-flat,
-            html[data-card-style="walnut-wood"] #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {
+            /* Walnut Wood Grain (legacy fallback) inside Ecosystem Diagram Modal */
+            html:not([data-ums="active"])[data-card-style="walnut-wood"] #ecosystem-diagram-modal .glass-flat,
+            html:not([data-ums="active"])[data-card-style="walnut-wood"] #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {
               background: linear-gradient(145deg, rgba(58, 34, 20, 0.96) 0%, rgba(27, 16, 9, 0.98) 100%) !important;
               border: 1.5px solid #4E2F1B !important;
               outline: 1px solid rgba(245, 196, 120, 0.28);
@@ -1252,35 +1272,35 @@ export const EcosystemDiagramModal: React.FC<EcosystemDiagramModalProps> = ({
               box-shadow: var(--elevation-primary-surface, 0 12px 26px rgba(10, 5, 2, 0.62)) !important;
               color: #FFFBF4 !important;
             }
-            html[data-card-style="walnut-wood"] #ecosystem-diagram-modal :is(.glass-flat, .theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-slate-700, .text-slate-600) {
+            html:not([data-ums="active"])[data-card-style="walnut-wood"] #ecosystem-diagram-modal :is(.glass-flat, .theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-slate-700, .text-slate-600) {
               color: #FFFBF4 !important;
             }
-            html[data-card-style="walnut-wood"] #ecosystem-diagram-modal :is(.bg-white, .bg-white\\/90, .bg-white\\/85, .bg-white\\/80, .bg-slate-50, .bg-slate-100) {
+            html:not([data-ums="active"])[data-card-style="walnut-wood"] #ecosystem-diagram-modal :is(.bg-white, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-slate-50, .bg-slate-100) {
               background-color: rgba(42, 25, 15, 0.92) !important;
               border-color: rgba(245, 196, 120, 0.36) !important;
               color: #F5C478 !important;
             }
 
-            /* Dark Themes (all current & future dark themes except bespoke leather/wood overrides above) */
-            html:is(.dark, [data-theme-appearance="dark"], [data-theme-mode="dark"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #ecosystem-diagram-modal .glass-flat,
-            html:is(.dark, [data-theme-appearance="dark"], [data-theme-mode="dark"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {
+            /* Dark Themes (legacy fallback) */
+            html:not([data-ums="active"]):is(.dark, [data-theme-appearance="dark"], [data-theme-mode="dark"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #ecosystem-diagram-modal .glass-flat,
+            html:not([data-ums="active"]):is(.dark, [data-theme-appearance="dark"], [data-theme-mode="dark"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {
               background: var(--surface-secondary-bg, var(--bg-card)) !important;
               border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card)) !important;
               box-shadow: var(--surface-secondary-shadow, var(--shadow-card)) !important;
               color: var(--text-primary) !important;
             }
-            html:is(.dark, [data-theme-appearance="dark"], [data-theme-mode="dark"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #ecosystem-diagram-modal :is(.glass-flat, .theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-slate-700, .text-slate-600) {
+            html:not([data-ums="active"]):is(.dark, [data-theme-appearance="dark"], [data-theme-mode="dark"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #ecosystem-diagram-modal :is(.glass-flat, .theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-slate-700, .text-slate-600) {
               color: var(--text-primary) !important;
             }
-            html:is(.dark, [data-theme-appearance="dark"], [data-theme-mode="dark"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #ecosystem-diagram-modal :is(.bg-white, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-slate-50, .bg-slate-100) {
+            html:not([data-ums="active"]):is(.dark, [data-theme-appearance="dark"], [data-theme-mode="dark"]):not([data-card-style="cowhide-leather"]):not([data-card-style="walnut-wood"]) #ecosystem-diagram-modal :is(.bg-white, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-slate-50, .bg-slate-100) {
               background-color: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
               border-color: var(--surface-tertiary-border, var(--border-subcard)) !important;
               color: var(--text-primary) !important;
             }
 
-            /* Light Material & Glass Themes (all current & future light themes except liquid-glass default glass-flat) */
-            html:is([data-theme-appearance="light"], [data-theme-mode="light"]):not([data-card-style="liquid-glass"]):not([data-card-style="flat-soft-ui"]) #ecosystem-diagram-modal .glass-flat,
-            html:is([data-theme-appearance="light"], [data-theme-mode="light"]):not([data-card-style="liquid-glass"]):not([data-card-style="flat-soft-ui"]) #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {
+            /* Light Material & Glass Themes (legacy fallback) */
+            html:not([data-ums="active"]):is([data-theme-appearance="light"], [data-theme-mode="light"]):not([data-card-style="liquid-glass"]):not([data-card-style="flat-soft-ui"]) #ecosystem-diagram-modal .glass-flat,
+            html:not([data-ums="active"]):is([data-theme-appearance="light"], [data-theme-mode="light"]):not([data-card-style="liquid-glass"]):not([data-card-style="flat-soft-ui"]) #ecosystem-diagram-modal :is(.theme-sdp, .theme-crm, .theme-csc, .theme-clp, .theme-pos, .theme-erp, .theme-hrm, .theme-bpm, .theme-okr, .theme-lms, .theme-ai, .theme-bi) {
               background: var(--surface-secondary-bg, var(--bg-card)) !important;
               border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card)) !important;
               box-shadow: var(--surface-secondary-shadow, var(--shadow-card)) !important;
@@ -1348,26 +1368,36 @@ export const EcosystemDiagramModal: React.FC<EcosystemDiagramModalProps> = ({
                         <div className="grid grid-cols-2 gap-1.5 typo-label">
                           <button
                             type="button"
+                            aria-pressed={showHubLines}
                             onClick={() => setShowHubLines(prev => !prev)}
                             style={
                               showHubLines
                                 ? { background: 'var(--bg-button-primary)', color: 'var(--text-button-primary, #FFFFFF)' }
-                                : { background: 'var(--bg-button-secondary)', color: 'var(--text-secondary)' }
+                                : undefined
                             }
-                            className="px-2 py-1.5 rounded-[14px] font-bold shadow-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                            className={`px-2 py-1.5 rounded-[14px] font-bold shadow-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer border ${
+                              showHubLines
+                                ? 'border-transparent'
+                                : 'ums-surface-btn bg-[var(--bg-button-secondary)] border-[var(--border-subcard)] text-[var(--text-secondary)]'
+                            }`}
                           >
                             <span>{showHubLines ? 'Line vào SDP' : 'Line vào SDP (Tắt)'}</span>
                           </button>
 
                           <button
                             type="button"
+                            aria-pressed={showInterSystemLines}
                             onClick={() => setShowInterSystemLines(prev => !prev)}
                             style={
                               showInterSystemLines
                                 ? { background: 'var(--bg-button-primary)', color: 'var(--text-button-primary, #FFFFFF)' }
-                                : { background: 'var(--bg-button-secondary)', color: 'var(--text-secondary)' }
+                                : undefined
                             }
-                            className="px-2 py-1.5 rounded-[14px] font-bold shadow-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                            className={`px-2 py-1.5 rounded-[14px] font-bold shadow-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer border ${
+                              showInterSystemLines
+                                ? 'border-transparent'
+                                : 'ums-surface-btn bg-[var(--bg-button-secondary)] border-[var(--border-subcard)] text-[var(--text-secondary)]'
+                            }`}
                           >
                             <span>{showInterSystemLines ? 'Line Liên Hệ Thống' : 'Line Liên HT (Tắt)'}</span>
                           </button>

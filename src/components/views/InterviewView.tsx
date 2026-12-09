@@ -59,24 +59,27 @@ const INTERVIEW_VIDEO_SHARED_STYLE: React.CSSProperties = {
 const INTERVIEW_VIDEO_SHARED_CLASS =
   'absolute inset-0 w-full h-full min-w-full min-h-full object-cover rounded-[inherit] banner-video-sharp select-none pointer-events-none transition-opacity duration-300';
 
+const INTERVIEW_VIDEO_1_PLAYABLE_URL = normalizePlayableMp4Src(INTERVIEW_VIDEO_1_STREAM_URL);
+const INTERVIEW_VIDEO_2_PLAYABLE_URL = normalizePlayableMp4Src(INTERVIEW_VIDEO_2_STREAM_URL);
+
 export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'liquid-glass' }) => {
   const { showToast } = useToast();
   const { language } = useLanguage();
   const interviewCardRef = useRef<HTMLDivElement | null>(null);
   const video1Ref = useRef<HTMLVideoElement | null>(null);
   const video2Ref = useRef<HTMLVideoElement | null>(null);
-  const hasInitializedRef = useRef<boolean>(false);
   const video1StageRef = useRef<InterviewStreamStage>('primary');
   const video2StageRef = useRef<InterviewStreamStage>('primary');
   const isPlayingVideo2Ref = useRef<boolean>(false);
   const isAudioOnRef = useRef<boolean>(false);
   const pendingSeekSecRef = useRef<number | null>(null);
-  const shouldResetVideo2StartRef = useRef<boolean>(false);
   const isInterviewCardVisibleRef = useRef<boolean>(true);
 
   const [currentQIdx, setCurrentQIdx] = useState<number>(0);
   const [video1Stage, setVideo1Stage] = useState<InterviewStreamStage>('primary');
   const [video2Stage, setVideo2Stage] = useState<InterviewStreamStage>('primary');
+  const [video1PlaySrc, setVideo1PlaySrc] = useState<string>(INTERVIEW_VIDEO_1_PLAYABLE_URL);
+  const [video2PlaySrc, setVideo2PlaySrc] = useState<string>(INTERVIEW_VIDEO_2_PLAYABLE_URL);
   const [isPlayingVideo2, setIsPlayingVideo2] = useState<boolean>(false);
   const [isVid1Ready, setIsVid1Ready] = useState<boolean>(false);
   const [isVideo2Ready, setIsVideo2Ready] = useState<boolean>(false);
@@ -103,41 +106,40 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
   const tryStartVideo1 = useCallback(
     (el: HTMLVideoElement | null, audioOn: boolean) => {
       if (!el) return;
-      enforceVideoAttributes(el, !audioOn, true);
-      const playPromise = el.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          if (audioOn && !isPlayingVideo2Ref.current) {
+      ensureBgVideoPlaying(el, {
+        muted: !audioOn,
+        autoplay: true,
+        loop: true,
+        allowMutedFallback: true,
+        onMutedFallback: () => {
+          if (!isPlayingVideo2Ref.current) {
             isAudioOnRef.current = false;
             setIsAudioOn(false);
-            enforceVideoAttributes(el, true, true);
-            el.play().catch(() => {});
           }
-        });
-      }
+        },
+      });
     },
-    [enforceVideoAttributes]
+    []
   );
 
   const tryStartVideo2 = useCallback(
     (el: HTMLVideoElement | null, audioOn: boolean) => {
       if (!el) return;
-      enforceVideoAttributes(el, !audioOn, true);
-      const playPromise = el.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch((err) => {
-          if (!isPlayingVideo2Ref.current) return;
-          if (err && err.name === 'NotAllowedError' && audioOn) {
+      ensureBgVideoPlaying(el, {
+        muted: !audioOn,
+        autoplay: true,
+        loop: true,
+        allowMutedFallback: true,
+        onMutedFallback: () => {
+          if (isPlayingVideo2Ref.current) {
             isAudioOnRef.current = false;
             setIsAudioOn(false);
-            enforceVideoAttributes(el, true, true);
-            el.play().catch(() => {});
             showToast('Trình duyệt tạm chặn âm thanh tự động — bấm biểu tượng loa để bật tiếng.');
           }
-        });
-      }
+        },
+      });
     },
-    [enforceVideoAttributes, showToast]
+    [showToast]
   );
 
   const loadVideo1 = useCallback(
@@ -146,10 +148,14 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
       setVideo1Stage(stage);
       if (stage === 'iframe') return;
 
+      const nextSrc = getVideo1StreamUrl(stage);
+      setVideo1PlaySrc(nextSrc);
+
       const video = video1Ref.current;
       if (!video) return;
 
-      video.src = getVideo1StreamUrl(stage);
+      resetMp4FallbackState(video);
+      video.src = nextSrc;
       video.preload = 'auto';
       const shouldAudioOn = !isPlayingVideo2Ref.current && isAudioOnRef.current;
       enforceVideoAttributes(video, !shouldAudioOn, true);
@@ -169,12 +175,15 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
     SoundEngine.playTap();
     setVid1Error(false);
     setIsVid1Ready(false);
-    loadVideo1(video1StageRef.current);
+    loadVideo1('primary');
   }, [loadVideo1]);
 
   const warmUpVideo2 = useCallback(() => {
     const v2 = video2Ref.current;
     if (!v2) return;
+    if (!v2.getAttribute('src')) {
+      v2.src = video2PlaySrc;
+    }
     if (v2.preload !== 'auto') v2.preload = 'auto';
     if (v2.readyState === 0 && (v2.networkState === 0 || v2.networkState === 3)) {
       try {
@@ -183,7 +192,7 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
         // Ignore
       }
     }
-  }, []);
+  }, [video2PlaySrc]);
 
   useEffect(() => {
     if (isVid1Ready || vid1Error || video1StageRef.current === 'iframe') return;
@@ -191,14 +200,42 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
       const v1 = video1Ref.current;
       if (!v1 || v1.readyState >= 2) return;
       const audioOn = !isPlayingVideo2Ref.current && isAudioOnRef.current;
-      const recovered = tryRecoverMp4VideoError(v1, getVideo1StreamUrl(video1StageRef.current), {
+      const recovered = tryRecoverMp4VideoError(v1, INTERVIEW_VIDEO_1_STREAM_URL, {
         muted: !audioOn,
         autoplay: !isPlayingVideo2Ref.current,
         loop: true,
+        onFallbackSrc: (nextSrc) => setVideo1PlaySrc(nextSrc),
       });
       if (!recovered) setVid1Error(true);
     });
-  }, [getVideo1StreamUrl, isVid1Ready, vid1Error]);
+  }, [isVid1Ready, vid1Error, video1PlaySrc]);
+
+  useEffect(() => {
+    if (!isPlayingVideo2 || isVideo2Ready || video2StageRef.current === 'iframe') return;
+    return startVideoStallWatchdog(
+      video2Ref.current,
+      () => {
+        const v2 = video2Ref.current;
+        if (!v2 || v2.readyState >= 2 || !isPlayingVideo2Ref.current) return;
+        const recovered = tryRecoverMp4VideoError(v2, INTERVIEW_VIDEO_2_STREAM_URL, {
+          muted: !isAudioOnRef.current,
+          autoplay: true,
+          loop: true,
+          onFallbackSrc: (nextSrc) => setVideo2PlaySrc(nextSrc),
+        });
+        if (!recovered && isPlayingVideo2Ref.current) {
+          isPlayingVideo2Ref.current = false;
+          isAudioOnRef.current = false;
+          setIsPlayingVideo2(false);
+          setIsVideo2Ready(false);
+          setIsAudioOn(false);
+          tryStartVideo1(video1Ref.current, false);
+          showToast('Video phỏng vấn 2 tải quá lâu — đã quay lại Video 1.');
+        }
+      },
+      14000
+    );
+  }, [isPlayingVideo2, isVideo2Ready, showToast, tryStartVideo1, video2PlaySrc]);
 
   useEffect(() => {
     return observeVideoVisibility(interviewCardRef.current, (visible) => {
@@ -237,10 +274,14 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
       setVideo2Stage(stage);
       if (stage === 'iframe') return;
 
+      const nextSrc = getVideo2StreamUrl(stage);
+      setVideo2PlaySrc(nextSrc);
+
       const video = video2Ref.current;
       if (!video) return;
 
-      video.src = getVideo2StreamUrl(stage);
+      resetMp4FallbackState(video);
+      video.src = nextSrc;
       video.preload = shouldPlayImmediately ? 'auto' : 'metadata';
       const shouldAudioOn = isPlayingVideo2Ref.current && isAudioOnRef.current;
       enforceVideoAttributes(video, !shouldAudioOn, shouldPlayImmediately);
@@ -256,18 +297,42 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
     [enforceVideoAttributes, getVideo2StreamUrl, tryStartVideo2]
   );
 
-  // Khởi tạo Video 1 làm nền mặc định (tắt tiếng, vòng lặp) và gắn sẵn nguồn cho Video 2 (preload metadata)
+  // Khởi động Video 1 an toàn với React StrictMode (luôn đảm bảo src và autoplay sau mỗi lần mount)
   useEffect(() => {
-    if (hasInitializedRef.current) return;
-    hasInitializedRef.current = true;
-    loadVideo1('primary');
-    const v2 = video2Ref.current;
-    if (v2) {
-      v2.src = getVideo2StreamUrl('primary');
-      v2.preload = 'metadata';
-      enforceVideoAttributes(v2, true, false);
+    const v1 = video1Ref.current;
+    if (v1 && video1StageRef.current !== 'iframe') {
+      if (!v1.getAttribute('src')) {
+        v1.src = video1PlaySrc;
+      }
+      v1.preload = 'auto';
+      const audioOn = !isPlayingVideo2Ref.current && isAudioOnRef.current;
+      enforceVideoAttributes(v1, !audioOn, !isPlayingVideo2Ref.current);
+      if (v1.readyState >= 2) {
+        setIsVid1Ready(true);
+        setVid1Error(false);
+      } else if (v1.readyState === 0) {
+        try {
+          v1.load();
+        } catch {
+          // Ignore
+        }
+      }
+      if (!isPlayingVideo2Ref.current) {
+        tryStartVideo1(v1, audioOn);
+      }
     }
-  }, [enforceVideoAttributes, getVideo2StreamUrl, loadVideo1]);
+
+    const v2 = video2Ref.current;
+    if (v2 && video2StageRef.current !== 'iframe') {
+      if (!v2.getAttribute('src')) {
+        v2.src = video2PlaySrc;
+      }
+      if (!isPlayingVideo2Ref.current) {
+        v2.preload = 'metadata';
+        enforceVideoAttributes(v2, true, false);
+      }
+    }
+  }, [enforceVideoAttributes, tryStartVideo1, video1PlaySrc, video2PlaySrc]);
 
   // Tự động tiếp tục phát khi quay lại tab hoặc chạm lần đầu trên thiết bị di động
   useEffect(() => {
@@ -300,17 +365,15 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
   }, [tryStartVideo1, tryStartVideo2]);
 
   const handlePlayVideo2 = useCallback(() => {
+    SoundEngine.playTap();
     isPlayingVideo2Ref.current = true;
     isAudioOnRef.current = true;
-    shouldResetVideo2StartRef.current = true;
     setIsPlayingVideo2(true);
     setIsAudioOn(true);
-    setIsVideo2Ready(false);
     setVideo2PlayNonce((prev) => prev + 1);
     pendingSeekSecRef.current = null;
 
     if (video2StageRef.current === 'iframe') {
-      shouldResetVideo2StartRef.current = false;
       setIsVideo2Ready(true);
       const v1 = video1Ref.current;
       if (v1 && !v1.paused) {
@@ -322,43 +385,46 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
 
     const v2 = video2Ref.current;
     if (v2) {
-      const targetSrc = getVideo2StreamUrl(video2StageRef.current);
-      if (!v2.src || (INTERVIEW_VIDEO_2_ID ? !v2.src.includes(INTERVIEW_VIDEO_2_ID) && v2.src !== targetSrc : v2.src !== targetSrc)) {
-        v2.src = targetSrc;
-      }
       v2.preload = 'auto';
-      enforceVideoAttributes(v2, false, true);
-      if (v2.readyState >= 1 && v2.currentTime > 0.08) {
+      const needsReload = !v2.getAttribute('src') || v2.error || v2.networkState === 3;
+      if (needsReload) {
+        resetMp4FallbackState(v2);
+        setIsVideo2Ready(false);
+        setVideo2PlaySrc(INTERVIEW_VIDEO_2_PLAYABLE_URL);
+        v2.src = INTERVIEW_VIDEO_2_PLAYABLE_URL;
         try {
-          v2.pause();
+          v2.load();
         } catch {
           // Ignore
         }
+      } else if (v2.readyState >= 2) {
+        setIsVideo2Ready(true);
+        const v1 = video1Ref.current;
+        if (v1 && !v1.paused) {
+          v1.pause();
+        }
+      } else {
+        setIsVideo2Ready(false);
+      }
+
+      if (v2.readyState >= 1) {
         try {
           v2.currentTime = 0;
         } catch {
-          shouldResetVideo2StartRef.current = false;
-          tryStartVideo2(v2, true);
+          // Ignore seek exception
         }
-      } else {
-        if (v2.readyState >= 1) {
-          try {
-            v2.currentTime = 0;
-          } catch {
-            // Ignore seek exception
-          }
-        }
-        tryStartVideo2(v2, true);
       }
+      enforceVideoAttributes(v2, false, true);
+      tryStartVideo2(v2, true);
     }
 
     showToast('Đang phát Video 2 phỏng vấn (mở âm thanh)');
-  }, [enforceVideoAttributes, getVideo2StreamUrl, showToast, tryStartVideo2]);
+  }, [enforceVideoAttributes, showToast, tryStartVideo2]);
 
   const handleCancelVideo2 = useCallback(() => {
+    SoundEngine.playTap();
     isPlayingVideo2Ref.current = false;
     isAudioOnRef.current = false;
-    shouldResetVideo2StartRef.current = false;
     pendingSeekSecRef.current = null;
     setIsPlayingVideo2(false);
     setIsVideo2Ready(false);
@@ -431,7 +497,6 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
       const q = INTERVIEW_QUESTIONS[clamped];
 
       if (isPlayingVideo2Ref.current && video2StageRef.current !== 'iframe') {
-        shouldResetVideo2StartRef.current = false;
         const v2 = video2Ref.current;
         if (v2) {
           if (v2.readyState >= 1) {
@@ -493,11 +558,15 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
         muted: !audioOn,
         autoplay: !isPlayingVideo2Ref.current,
         loop: true,
+        onFallbackSrc: (nextSrc) => setVideo1PlaySrc(nextSrc),
       })
     ) {
       return;
     }
-    if (!INTERVIEW_VIDEO_1_ID) return;
+    if (!INTERVIEW_VIDEO_1_ID) {
+      setVid1Error(true);
+      return;
+    }
     if (video1StageRef.current === 'primary') {
       loadVideo1('alt');
     } else if (video1StageRef.current === 'alt') {
@@ -512,11 +581,18 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
         muted: !isAudioOnRef.current,
         autoplay: isPlayingVideo2Ref.current,
         loop: true,
+        onFallbackSrc: (nextSrc) => setVideo2PlaySrc(nextSrc),
       })
     ) {
       return;
     }
-    if (!INTERVIEW_VIDEO_2_ID) return;
+    if (!INTERVIEW_VIDEO_2_ID) {
+      if (isPlayingVideo2Ref.current) {
+        handleCancelVideo2();
+        showToast('Không thể tải Video 2 lúc này — đã quay lại Video 1.');
+      }
+      return;
+    }
     if (video2StageRef.current === 'primary') {
       loadVideo2('alt', isPlayingVideo2Ref.current);
     } else if (video2StageRef.current === 'alt') {
@@ -564,12 +640,12 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
           data-element-type="card"
           data-element-page="interview"
           data-element-parent="interview-cards-track"
-          className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col p-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] gap-0 justify-start select-none text-[var(--text-primary)] overflow-hidden font-play text-left box-border"
+          className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col p-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] gap-[12px] justify-start select-none text-[var(--text-primary)] overflow-hidden font-play text-left box-border"
         >
       {/* Main Content Row: Video + Answer Detail always on 1 row & equal height at all sizes */}
       <div
         id="interview-main-content"
-        className="w-full max-w-full min-w-0 flex-1 min-h-full h-full flex flex-col lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:grid-rows-[minmax(0,1fr)] items-stretch gap-[15px] overflow-hidden bg-transparent border-0 shadow-none"
+        className="w-full max-w-full min-w-0 flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:grid-rows-[minmax(0,1fr)] items-stretch gap-[15px] overflow-hidden bg-transparent border-0 shadow-none"
       >
         
         {/* 1. CARD VIDEO PHỎNG VẤN (Đồng bộ giao diện Card Video Giới Thiệu) */}
@@ -602,6 +678,7 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
               <video
                 ref={video1Ref}
                 id="interview-bg-video-1"
+                src={video1PlaySrc}
                 data-video-slot={1}
                 data-video-id={INTERVIEW_VIDEO_1_ID}
                 data-video-layer-active={!(isPlayingVideo2 && isVideo2Ready) ? 'true' : 'false'}
@@ -644,14 +721,8 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
                   enforceVideoAttributes(e.currentTarget, !audioOn, !isPlayingVideo2Ref.current);
                 }}
                 onStalled={(e) => {
-                  if (e.currentTarget.readyState < 2) {
-                    const audioOn = !isPlayingVideo2Ref.current && isAudioOnRef.current;
-                    const recovered = tryRecoverMp4VideoError(e.currentTarget, INTERVIEW_VIDEO_1_STREAM_URL, {
-                      muted: !audioOn,
-                      autoplay: !isPlayingVideo2Ref.current,
-                      loop: true,
-                    });
-                    if (!recovered) setVid1Error(true);
+                  if (!isPlayingVideo2Ref.current && e.currentTarget.readyState >= 2 && e.currentTarget.paused) {
+                    tryStartVideo1(e.currentTarget, isAudioOnRef.current);
                   }
                 }}
                 onEnded={(e) => {
@@ -701,6 +772,7 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
               <video
                 ref={video2Ref}
                 id="interview-bg-video-2"
+                src={video2PlaySrc}
                 data-video-slot={2}
                 data-video-id={INTERVIEW_VIDEO_2_ID}
                 data-video-preparing={isPlayingVideo2 && !isVideo2Ready ? 'true' : 'false'}
@@ -722,59 +794,31 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
                   }
                   enforceVideoAttributes(v, !isAudioOnRef.current, true);
                   if (pendingSeekSecRef.current !== null) {
-                    shouldResetVideo2StartRef.current = false;
                     try {
                       v.currentTime = pendingSeekSecRef.current;
                     } catch {
                       // Ignore seek errors
                     }
                     pendingSeekSecRef.current = null;
-                  } else if (shouldResetVideo2StartRef.current && v.currentTime > 0.08) {
-                    try {
-                      v.currentTime = 0;
-                      return;
-                    } catch {
-                      // Ignore
-                    }
+                  }
+                  if (v.readyState >= 2) {
+                    setIsVideo2Ready(true);
                   }
                   if (v.paused) tryStartVideo2(v, isAudioOnRef.current);
                 }}
                 onLoadedData={(e) => {
                   const v = e.currentTarget;
                   if (!isPlayingVideo2Ref.current) return;
+                  setIsVideo2Ready(true);
                   enforceVideoAttributes(v, !isAudioOnRef.current, true);
-                  if (shouldResetVideo2StartRef.current && pendingSeekSecRef.current === null && v.readyState >= 1 && v.currentTime > 0.08) {
-                    try {
-                      v.currentTime = 0;
-                      return;
-                    } catch {
-                      // Ignore
-                    }
-                  }
                   if (v.paused) tryStartVideo2(v, isAudioOnRef.current);
                 }}
                 onCanPlay={(e) => {
                   const v = e.currentTarget;
                   if (!isPlayingVideo2Ref.current) return;
+                  setIsVideo2Ready(true);
                   enforceVideoAttributes(v, !isAudioOnRef.current, true);
-                  if (shouldResetVideo2StartRef.current && pendingSeekSecRef.current === null && v.readyState >= 1 && v.currentTime > 0.08) {
-                    try {
-                      v.currentTime = 0;
-                      return;
-                    } catch {
-                      // Ignore
-                    }
-                  }
                   if (v.paused) tryStartVideo2(v, isAudioOnRef.current);
-                }}
-                onSeeked={(e) => {
-                  if (!isPlayingVideo2Ref.current) return;
-                  const v = e.currentTarget;
-                  if (shouldResetVideo2StartRef.current && v.currentTime <= 0.15) {
-                    shouldResetVideo2StartRef.current = false;
-                    enforceVideoAttributes(v, !isAudioOnRef.current, true);
-                    if (v.paused) tryStartVideo2(v, isAudioOnRef.current);
-                  }
                 }}
                 onPlaying={(e) => {
                   const v = e.currentTarget;
@@ -782,21 +826,16 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
                     v.pause();
                     return;
                   }
-                  if (shouldResetVideo2StartRef.current && pendingSeekSecRef.current === null && v.readyState >= 1 && v.currentTime > 0.15) {
-                    try {
-                      v.pause();
-                      v.currentTime = 0;
-                    } catch {
-                      shouldResetVideo2StartRef.current = false;
-                    }
-                    return;
-                  }
-                  shouldResetVideo2StartRef.current = false;
                   enforceVideoAttributes(v, !isAudioOnRef.current, true);
                   setIsVideo2Ready(true);
                   const v1 = video1Ref.current;
                   if (v1 && !v1.paused) {
                     v1.pause();
+                  }
+                }}
+                onStalled={(e) => {
+                  if (isPlayingVideo2Ref.current && e.currentTarget.readyState >= 2 && e.currentTarget.paused) {
+                    tryStartVideo2(e.currentTarget, isAudioOnRef.current);
                   }
                 }}
                 onEnded={(e) => {
@@ -814,7 +853,6 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
                 }}
                 onPause={(e) => {
                   if (!isPlayingVideo2Ref.current || !isInterviewCardVisibleRef.current) return;
-                  if (shouldResetVideo2StartRef.current) return;
                   if (typeof document !== 'undefined' && document.hidden) return;
                   const v = e.currentTarget;
                   if (v.seeking) return;

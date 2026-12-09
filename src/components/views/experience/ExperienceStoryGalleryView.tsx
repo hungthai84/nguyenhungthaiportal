@@ -311,66 +311,16 @@ export const ExperienceStoryGalleryView: React.FC<ExperienceStoryGalleryViewProp
   const cardGap = isCompactStage ? 22 : isMediumStage ? 34 : 56;
   const stride = cardWidth + cardGap;
 
-  // Room + Card surface styling harmonized with all active themes, defaulting to the studio look from image_65ce4b62.png
-  const roomBackdropStyle: React.CSSProperties = isWalnutWood
-    ? {
-        background:
-          'radial-gradient(ellipse 85% 65% at 50% 24%, rgba(92, 60, 34, 0.92) 0%, rgba(56, 35, 19, 0.97) 68%, rgba(36, 22, 12, 1) 100%)',
-      }
-    : isBrownLeather || isDarkLeather
-      ? {
-          background:
-            'radial-gradient(ellipse 85% 65% at 50% 24%, rgba(102, 63, 31, 0.92) 0%, rgba(62, 37, 17, 0.97) 68%, rgba(40, 23, 10, 1) 100%)',
-        }
-      : isDarkSurface
-        ? {
-            background:
-              'radial-gradient(ellipse 85% 65% at 50% 24%, rgba(30, 41, 59, 0.94) 0%, rgba(15, 23, 42, 0.98) 68%, rgba(9, 14, 26, 1) 100%)',
-          }
-        : {
-            background:
-              'radial-gradient(ellipse 92% 72% at 50% 18%, #F3F4F6 0%, #EAEDF0 54%, #DFE3E8 100%)',
-          };
+  // Room + Card surfaces inherit active UMS material physics seamlessly
+  const roomBackdropStyle: React.CSSProperties = {
+    background: 'transparent',
+  };
 
-  const cardSurfaceStyle: React.CSSProperties = isWalnutWood
-    ? {
-        background: 'linear-gradient(180deg, rgba(66, 42, 24, 0.95) 0%, rgba(44, 27, 15, 0.97) 100%)',
-        border: '1px solid rgba(245, 196, 120, 0.22)',
-      }
-    : isBrownLeather || isDarkLeather
-      ? {
-          background: 'linear-gradient(180deg, rgba(84, 51, 25, 0.95) 0%, rgba(56, 33, 15, 0.97) 100%)',
-          border: '1px solid rgba(229, 184, 126, 0.24)',
-        }
-      : isDarkSurface
-        ? {
-            background: 'linear-gradient(180deg, rgba(24, 34, 54, 0.94) 0%, rgba(15, 23, 42, 0.97) 100%)',
-            border: '1px solid rgba(148, 163, 184, 0.2)',
-          }
-        : {
-            background: 'linear-gradient(180deg, #FFFFFF 0%, #FAFAFB 100%)',
-            border: '1px solid rgba(15, 23, 42, 0.05)',
-          };
+  const cardSurfaceStyle: React.CSSProperties = {};
 
-  const titleColor = isWalnutWood
-    ? '#FDE6C4'
-    : isBrownLeather || isDarkLeather
-      ? '#FEF3C7'
-      : isDarkSurface
-        ? '#F8FAFC'
-        : '#22262C';
-
-  const subtitleColor = isWalnutWood || isBrownLeather || isDarkLeather
-    ? 'rgba(255, 244, 228, 0.78)'
-    : isDarkSurface
-      ? 'rgba(203, 213, 225, 0.8)'
-      : '#5B626D';
-
-  const mutedTextColor = isWalnutWood || isBrownLeather || isDarkLeather
-    ? 'rgba(255, 244, 228, 0.64)'
-    : isDarkSurface
-      ? 'rgba(148, 163, 184, 0.86)'
-      : '#646C77';
+  const titleColor = 'var(--text-heading, var(--text-primary))';
+  const subtitleColor = 'var(--text-secondary)';
+  const mutedTextColor = 'var(--text-muted, var(--text-secondary))';
 
   const primaryKpi = activeCard?.kpis?.[0];
   const secondaryKpi = activeCard?.kpis?.[1];
@@ -620,7 +570,8 @@ export const ExperienceStoryGalleryView: React.FC<ExperienceStoryGalleryViewProp
 
                     {/* Inner Card Shell */}
                     <div
-                      className="relative w-full h-full rounded-[12px] overflow-hidden flex flex-col justify-between transition-transform duration-300 group-hover:-translate-y-1.5"
+                      data-section-card="true"
+                      className="exp-story-card relative w-full h-full rounded-[12px] border overflow-hidden flex flex-col justify-between transition-transform duration-300 group-hover:-translate-y-1.5"
                       style={{
                         ...cardSurfaceStyle,
                         boxShadow: isCenter
@@ -724,7 +675,8 @@ export const ExperienceStoryGalleryView: React.FC<ExperienceStoryGalleryViewProp
                   whileHover={{ opacity: 1, x: 8 }}
                   transition={{ duration: 0.42, ease: EASE_SMOOTH }}
                   aria-label={`${isEn ? 'Previous milestone' : 'Cột mốc trước'}: ${prevCard.shortName}`}
-                  className="hidden lg:flex flex-col justify-between absolute -left-[154px] xl:-left-[136px] top-1/2 -translate-y-1/2 w-[204px] h-[284px] rounded-[12px] overflow-hidden cursor-pointer z-20 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+                  data-section-card="true"
+                  className="exp-story-card hidden lg:flex flex-col justify-between absolute -left-[154px] xl:-left-[136px] top-1/2 -translate-y-1/2 w-[204px] h-[284px] rounded-[12px] border overflow-hidden cursor-pointer z-20 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                   style={{
                     ...cardSurfaceStyle,
                     boxShadow: isDarkTone
@@ -768,7 +720,8 @@ export const ExperienceStoryGalleryView: React.FC<ExperienceStoryGalleryViewProp
                   whileHover={{ opacity: 1, x: -8 }}
                   transition={{ duration: 0.42, ease: EASE_SMOOTH }}
                   aria-label={`${isEn ? 'Next milestone' : 'Cột mốc tiếp theo'}: ${nextCard.shortName}`}
-                  className="hidden lg:flex flex-col justify-between absolute -right-[154px] xl:-right-[136px] top-1/2 -translate-y-1/2 w-[204px] h-[284px] rounded-[12px] overflow-hidden cursor-pointer z-20 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+                  data-section-card="true"
+                  className="exp-story-card hidden lg:flex flex-col justify-between absolute -right-[154px] xl:-right-[136px] top-1/2 -translate-y-1/2 w-[204px] h-[284px] rounded-[12px] border overflow-hidden cursor-pointer z-20 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                   style={{
                     ...cardSurfaceStyle,
                     boxShadow: isDarkTone

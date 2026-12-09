@@ -314,46 +314,14 @@ html[data-card-style="light-cowhide-leather"],
 }
 
 /* ========================================================================= */
-/* 1. HEADER & FOOTER — DA BÒ KEM SÁNG KHÂU CHỈ YÊN NGỰA                     */
-/* ========================================================================= */
-html[data-card-style="light-cowhide-leather"] #app-header {
-  background-color: #F2E2CC !important;
-  background-image:
-    var(--leather-cream-grain),
-    linear-gradient(148deg, #FEF8EE 0%, #F2E2CC 54%, #E3C9A6 100%) !important;
-  background-size: 160px 160px, 100% 100% !important;
-  background-position: center, center !important;
-  background-repeat: repeat, no-repeat !important;
-  border: 2px solid #B6895B !important;
-  color: #2A180C !important;
-  box-shadow: var(--shadow-header) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  outline: 1.5px dashed rgba(139, 69, 19, 0.42) !important;
-  outline-offset: -6px !important;
-}
-
-html[data-card-style="light-cowhide-leather"] #app-footer {
-  background-color: #F2E2CC !important;
-  background-image:
-    var(--leather-cream-grain),
-    linear-gradient(148deg, #FEF8EE 0%, #F2E2CC 54%, #E3C9A6 100%) !important;
-  background-size: 160px 160px, 100% 100% !important;
-  background-position: center, center !important;
-  background-repeat: repeat, no-repeat !important;
-  border: 2px solid #B6895B !important;
-  color: #2A180C !important;
-  box-shadow: var(--shadow-footer) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  outline: 1.5px dashed rgba(139, 69, 19, 0.42) !important;
-  outline-offset: -6px !important;
-}
-
-/* ========================================================================= */
-/* 2. LEVEL-01 MAIN CARDS ACROSS ALL PAGES — DA BÒ KEM SÁNG FULL-GRAIN       */
+/* 1 & 2. LEVEL-01 PRIMARY SHELLS: HEADER === MAIN CARDS === FOOTER          */
 /* ========================================================================= */
 html[data-card-style="light-cowhide-leather"] :is(
+  #app-header,
+  #app-footer,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
   .page-main-card,
   [data-main-card="true"],
   [id$="-main-card"],
@@ -366,14 +334,17 @@ html[data-card-style="light-cowhide-leather"] :is(
   #about-intro-card-2,
   #about-intro-grid-2,
   #experience-main-card,
+  #experience-bento-grid.exp-bento-detail-shell,
   #education-main-card,
   #skills-main-card,
   #service-main-card,
   #services-main-card,
+  #services-expanded-card.service-expanded-theme-sync,
   #systems-main-card,
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
+  #horoscope-page-shell .horoscope-bento-main-card,
   #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
@@ -381,12 +352,13 @@ html[data-card-style="light-cowhide-leather"] :is(
   #ai-assistant-main-card,
   #wallpaper-main-card,
   #interface-main-card,
-  #memories-main-card
-):not(#pdf-page-container) {
-  background-color: #F2E2CC !important;
+  #memories-main-card,
+  [id^="letter-card-"]
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background-color: #EEDBC0 !important;
   background-image:
     var(--leather-cream-grain),
-    linear-gradient(148deg, #FDF6EB 0%, #F2E2CC 52%, #E3C9A6 100%) !important;
+    linear-gradient(148deg, #FBF2E4 0%, #EEDBC0 54%, #DFC39C 100%) !important;
   background-size: 160px 160px, 100% 100% !important;
   background-position: center, center !important;
   background-repeat: repeat, no-repeat !important;
@@ -504,32 +476,58 @@ html[data-card-style="light-cowhide-leather"] #app-footer #footer-nav-capsule #f
 }
 
 /* ========================================================================= */
-/* 4. SECTION CARDS & BENTO CARDS — DA BÒ KEM SÁNG VÂN HẠT MỊN               */
+/* 4. LEVEL-02 SECTION CARDS & BENTO CARDS — UNIFIED SAME-LEVEL SURFACE      */
 /* ========================================================================= */
 html[data-card-style="light-cowhide-leather"] :is(
   [data-section-card="true"],
   [data-element-type="card"],
   [data-ui="card"],
   .bento-card,
+  .bento-item,
+  .bento-studio-card,
   .glass-card,
   .service-card,
   .domain-card,
   .project-card,
   .project-detail-section-card,
+  .education-card,
   .education-course-card,
+  .exp-section-card,
   .exp-bento-surface-card,
+  .exp-detail-card,
+  .exp-story-card,
+  #experience-job-detail-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .system-card-tile,
+  .drmario-v2-card,
   .swot-quadrant-card,
+  .theme-preset-card,
+  .material-preset-card,
+  .wallpaper-grid-card,
+  .memory-flip-card-front,
+  .memory-flip-card-back,
+  .home-hero-card,
   #home-stats-card,
   #home-intro-card,
   #home-capabilities-card,
   #home-achievements-card,
+  #home-video-card,
+  #intro-video-card,
+  #experience-2026-video-card,
+  #interview-questions-card,
+  #systems-intro-video-stage,
   #horoscope-lookup-card,
-  #bento-letter-video
-):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(.page-main-card):not([data-main-card="true"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(#pdf-page-container):not(#pdf-page-container *):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check) {
-  background-color: #F2E2CC !important;
+  #horoscope-page-shell .horoscope-bento-studio-card,
+  .horoscope-cosmic-universe .scroll-parchment,
+  #bento-letter-video,
+  .nht-bento-item,
+  .nht-timeline-container
+):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(.page-main-card):not([data-main-card="true"]):not(.banner-dropdown-menu):not([role="dialog"]):not([role="listbox"]):not(#pdf-page-container):not(#pdf-page-container *):not(.hero-banner):not(.banner-card):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):not(#project-detail-banner):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check) {
+  background-color: #F5E8D5 !important;
   background-image:
     var(--leather-cream-grain),
-    linear-gradient(148deg, #FDF6EB 0%, #F2E2CC 52%, #E4CCA9 100%) !important;
+    linear-gradient(148deg, #FFFBF3 0%, #F5E8D5 54%, #EAD4B5 100%) !important;
   background-size: 160px 160px, 100% 100% !important;
   background-position: center, center !important;
   background-repeat: repeat, no-repeat !important;
@@ -542,7 +540,7 @@ html[data-card-style="light-cowhide-leather"] :is(
   -webkit-backdrop-filter: none !important;
 }
 
-/* Hero & Section Banners */
+/* Hero & Section Banners — Unified background matching #education-hero-banner */
 html[data-card-style="light-cowhide-leather"] :is(
   .hero-banner,
   .banner-card,
@@ -551,10 +549,11 @@ html[data-card-style="light-cowhide-leather"] :is(
   #project-detail-banner,
   #contact-hero-banner,
   #ai-assistant-hero-banner,
-  #interview-questions-card,
   #pdf-hero-banner,
   [id$="-hero-banner"]
 ) {
+  background: var(--banner-transparent-bg, rgba(242, 226, 204, 0.48)) !important;
+  background-image: none !important;
   border: 2px solid #B6895B !important;
   box-shadow: var(--shadow-card) !important;
   outline: 1.5px dashed rgba(139, 69, 19, 0.44) !important;
@@ -563,38 +562,60 @@ html[data-card-style="light-cowhide-leather"] :is(
   -webkit-backdrop-filter: none !important;
 }
 
-html[data-card-style="light-cowhide-leather"] :is(.hero-banner, .banner-card, [id$="-hero-banner"]) .project-detail-banner-scrim {
-  background-image:
-    var(--leather-cream-fine),
-    linear-gradient(180deg, rgba(253, 246, 235, 0.56) 0%, rgba(242, 226, 204, 0.44) 100%) !important;
-  background-size: 96px 96px, 100% 100% !important;
-  background-position: center, center !important;
-  background-repeat: repeat, no-repeat !important;
+html[data-card-style="light-cowhide-leather"] :is(.hero-banner, .banner-card, [data-element-type="banner-card"], [id$="-hero-banner"]):not(:has(.project-detail-banner-media :is(img, video))) .project-detail-banner-scrim {
+  display: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  opacity: 0 !important;
+}
+
+html[data-card-style="light-cowhide-leather"] :is(.hero-banner, .banner-card, [data-element-type="banner-card"], [id$="-hero-banner"]):has(.project-detail-banner-media :is(img, video)) .project-detail-banner-scrim {
+  background: var(--banner-transparent-bg, rgba(242, 226, 204, 0.36)) !important;
+  background-image: none !important;
   opacity: 1 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
 /* ========================================================================= */
-/* 5. LEVEL-03 SUBCARDS — DA BÒ KEM NHẠT ÊM                                  */
+/* 5. LEVEL-03 SUBCARDS — UNIFIED SAME-LEVEL SUBCARD SURFACE                 */
 /* ========================================================================= */
 html[data-card-style="light-cowhide-leather"] :is(
   [data-subcard="true"],
+  [data-sub-card="true"],
   .sub-card,
+  .nested-card,
+  [data-mini-card="true"],
+  .mini-card,
+  .metric-mini-card,
   .skill-swot-subcard,
   .exp-bento-item-card,
   .exp-detail-subcard,
+  .exp-inner-tile,
+  .exp-task-item,
+  .exp-quote-box,
   .education-subcard,
   .project-detail-subcard,
+  .sys-bento-subtile,
+  .edu-bento-subtile,
+  .service-bento-subtile,
+  .about-stack-card,
+  .about-info-chip,
+  .theme-modal-subcard,
+  .subcard-drag-handle,
   .letter-subcard,
   .letter-header-subcard,
   .letter-footer-subcard,
-  #experience-job-detail-card
+  .nht-timeline-item,
+  [data-letter-pillar],
+  .horoscope-cosmic-universe .scroll-sync-block:not(.is-speaking),
+  .horoscope-cosmic-universe .compat-input-row,
+  .horoscope-cosmic-universe .compat-score-circle
 ):not(#pdf-page-container):not(#pdf-page-container *) {
-  background-color: #FAF1E4 !important;
+  background-color: #FAF3E8 !important;
   background-image:
     var(--leather-cream-fine),
-    linear-gradient(148deg, #FFFDF8 0%, #F5E6D2 100%) !important;
+    linear-gradient(148deg, #FFFDF8 0%, #FAF3E8 54%, #F1E3CE 100%) !important;
   background-size: 96px 96px, 100% 100% !important;
   background-position: center, center !important;
   background-repeat: repeat, no-repeat !important;
@@ -607,14 +628,14 @@ html[data-card-style="light-cowhide-leather"] :is(
   -webkit-backdrop-filter: none !important;
 }
 
-/* Chips & Badges */
+/* Chips & Badges (non-span blocks only; span elements stay borderless & transparent) */
 html[data-card-style="light-cowhide-leather"] :is(
   .project-detail-chip,
   .education-skill-chip,
   .project-card-tag,
   .project-card-order-badge,
   .banner-count-pill
-) {
+):not(span) {
   background-color: #F4E4CE !important;
   background-image: linear-gradient(145deg, #FFFDF8 0%, #EEDAC0 100%) !important;
   border: 1px dashed rgba(139, 69, 19, 0.45) !important;

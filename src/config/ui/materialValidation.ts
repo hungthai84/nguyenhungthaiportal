@@ -132,7 +132,7 @@ export function validateMaterialRegistry(): {
   const results = presets.map((preset) => validateMaterialPreset(preset));
   const errors = results.flatMap((r) => r.errors.map((e) => `[${r.materialId}] ${e}`));
   return {
-    valid: errors.length === 0 && presets.length >= 10,
+    valid: errors.length === 0 && presets.length >= 1,
     count: presets.length,
     results,
     errors,

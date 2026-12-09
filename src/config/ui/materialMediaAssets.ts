@@ -11,6 +11,8 @@ import porcelainMacro from '@/assets/images/porcelain_glaze_light_1796774963873.
 import porcelainBg from '@/assets/images/porcelain_glaze_dark_1796774964649.jpg';
 import wpPorcelainCeramic from '@/assets/images/porcelain_glaze_light_1796774963873.jpg';
 import wpCowhideLeather from '@/assets/images/wp_cowhide_leather_1796588920336.jpg';
+import wpCowhideLeatherDark from '@/assets/images/cowhide_leather_dark_wallpaper_1796783187880.jpg';
+import cowhideLeatherDarkMacro from '@/assets/images/cowhide_leather_dark_texture_1796783177305.jpg';
 import walnutMacro from '@/assets/images/walnut_wood_texture_macro_1796664717888.jpg';
 import walnutBg from '@/assets/images/walnut_wood_grain_bg_1795551578186.jpg';
 import metalLightFlat from '@/assets/images/metal_surface_platinum_flat_1796661900618.jpg';
@@ -33,6 +35,8 @@ export const MATERIAL_MEDIA_URL_BY_KEY: Record<MaterialMediaAssetKey, string> = 
   'porcelain-ceramic-bg': porcelainBg,
   'porcelain-ceramic-preview': wpPorcelainCeramic,
   'cowhide-leather': wpCowhideLeather,
+  'cowhide-leather-dark': wpCowhideLeatherDark,
+  'cowhide-leather-dark-macro': cowhideLeatherDarkMacro,
   'walnut-wood-macro': walnutMacro,
   'walnut-wood-bg': walnutBg,
   'brushed-metal-light': metalLightFlat,

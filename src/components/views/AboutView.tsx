@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/context/LanguageContext';
 import { BentoCard } from '@/components/ui/BentoCard';
+import { PageBannerCard } from '@/components/common/PageBannerCard';
 import { Play } from 'lucide-react';
 import { WebIcon, createFaIcon } from '@/components/ui/WebIcon';
 import {
@@ -110,16 +111,14 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         ? document.documentElement.clientWidth || window.innerWidth || 1280
         : 1280;
     const fallbackCardW =
-      vw < 640
-        ? Math.max(260, vw - 16)
-        : vw < 768
-          ? Math.min(1200, Math.max(260, vw - 32))
-          : Math.min(1200, Math.max(260, vw - 116));
+      vw < 768
+        ? vw
+        : Math.min(1200, Math.max(260, vw - 116));
     const resolvedCardW = Math.min(vw, fallbackCardW);
     return {
       containerWidth: vw,
       cardWidth: resolvedCardW,
-      alignLeftOffset: Math.max(0, Math.round((vw - resolvedCardW) / 2)),
+      alignLeftOffset: vw < 768 ? 0 : Math.max(0, Math.round((vw - resolvedCardW) / 2)),
     };
   });
   const activeCardIndexRef = useRef<number>(0);
@@ -152,22 +151,21 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
       const parsedTargetW = Number.parseFloat(rawTargetW);
       const targetMaxW = Number.isFinite(parsedTargetW) && parsedTargetW > 300 ? parsedTargetW : 1200;
       const fallbackW =
-        docW < 640
-          ? Math.max(260, containerW - 16)
-          : docW < 768
-            ? Math.min(targetMaxW, Math.max(260, containerW - 32))
-            : Math.min(targetMaxW, Math.max(260, containerW - 116));
+        docW < 768
+          ? containerW
+          : Math.min(targetMaxW, Math.max(260, containerW - 116));
 
       const headerEl = document.getElementById('app-header');
       const footerEl = document.getElementById('app-footer');
       const headerWidth = headerEl ? Math.round(headerEl.getBoundingClientRect().width) : 0;
       const footerWidth = footerEl ? Math.round(footerEl.getBoundingClientRect().width) : 0;
-      const anchorWidth = headerWidth > 240 ? headerWidth : footerWidth > 240 ? footerWidth : 0;
-      const resolvedCardW = Math.max(
-        240,
-        Math.min(containerW, anchorWidth > 240 ? anchorWidth : fallbackW)
-      );
-      const alignLeftOffset = Math.max(0, Math.round((containerW - resolvedCardW) / 2));
+      const anchorWidth =
+        docW < 768 ? 0 : headerWidth > 240 ? headerWidth : footerWidth > 240 ? footerWidth : 0;
+      const resolvedCardW =
+        docW < 768
+          ? containerW
+          : Math.max(240, Math.min(containerW, anchorWidth > 240 ? anchorWidth : fallbackW));
+      const alignLeftOffset = docW < 768 ? 0 : Math.max(0, Math.round((containerW - resolvedCardW) / 2));
 
       setCarouselMetrics((prev) =>
         prev.containerWidth === containerW &&
@@ -688,11 +686,18 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
     }
   }, []);
 
-  // Danh sách thông tin Cá nhân (Giữ nguyên 100% dữ liệu)
-  const personalItems = useMemo(
+  // Danh sách hợp nhất dạng Bento Grid Card (11 ô: 5 Cá nhân + 6 Liên hệ & Địa chỉ, xếp khít 6 cột không lỗ trống)
+  // Bố cục 6 cột:
+  //   Hàng 1: Sinh nhật (2) + Tử vi (4) = 6
+  //   Hàng 2: Giới tính (2) + Dân tộc (2) + Hôn nhân (2) = 6
+  //   Hàng 3: Điện thoại (3) + Hộp thư (3) = 6
+  //   Hàng 4: Tạm trú (4) + Website (2) = 6
+  //   Hàng 5: LinkedIn (2) + Cư trú (4) = 6
+  const personalBentoItems = useMemo(
     () => [
       {
         id: 'birthday',
+        group: 'personal' as const,
         label: 'Sinh nhật',
         value: '22/06/1984',
         icon: Calendar,
@@ -700,25 +705,27 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         hint: 'info' as const,
         iconCls: isDark ? 'text-amber-300' : 'text-amber-700',
         chipCls: '',
-        chipSpan: 'half' as const,
-        colSpan: 'col-span-1 sm:col-span-3',
+        bentoSpan: '2' as const,
+        mobileOrder: 2,
         action: () => showToast('Sinh nhật: 22/06/1984', 'info'),
       },
       {
         id: 'horoscope',
-        label: 'Tử vi',
-        value: 'Giáp Tý Hải Trung Kim',
+        group: 'personal' as const,
+        label: 'Tử vi & Bản mệnh',
+        value: 'Giáp Tý · Hải Trung Kim',
         icon: Sparkles,
         accent: 'purple' as const,
         hint: 'info' as const,
         iconCls: isDark ? 'text-purple-300' : 'text-purple-700',
         chipCls: '',
-        chipSpan: 'featured-personal' as const,
-        colSpan: 'col-span-1 sm:col-span-3',
+        bentoSpan: '4' as const,
+        mobileOrder: 1,
         action: () => showToast('Tử vi: Giáp Tý Hải Trung Kim', 'info'),
       },
       {
         id: 'gender',
+        group: 'personal' as const,
         label: 'Giới tính',
         value: 'Nam giới',
         icon: User,
@@ -726,12 +733,13 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         hint: 'info' as const,
         iconCls: isDark ? 'text-sky-300' : 'text-sky-700',
         chipCls: '',
-        chipSpan: 'third' as const,
-        colSpan: 'col-span-1 sm:col-span-2',
+        bentoSpan: '2' as const,
+        mobileOrder: 3,
         action: () => showToast('Giới tính: Nam giới', 'info'),
       },
       {
         id: 'ethnicity',
+        group: 'personal' as const,
         label: 'Dân tộc',
         value: 'Kinh',
         icon: Globe,
@@ -739,12 +747,13 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         hint: 'info' as const,
         iconCls: isDark ? 'text-emerald-300' : 'text-emerald-700',
         chipCls: '',
-        chipSpan: 'third' as const,
-        colSpan: 'col-span-1 sm:col-span-2',
+        bentoSpan: '2' as const,
+        mobileOrder: 4,
         action: () => showToast('Dân tộc: Kinh', 'info'),
       },
       {
         id: 'marital',
+        group: 'personal' as const,
         label: 'Hôn nhân',
         value: 'Độc thân',
         icon: Heart,
@@ -752,19 +761,13 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         hint: 'info' as const,
         iconCls: isDark ? 'text-rose-300' : 'text-rose-700',
         chipCls: '',
-        chipSpan: 'third-last' as const,
-        colSpan: 'col-span-1 sm:col-span-2',
+        bentoSpan: '2' as const,
+        mobileOrder: 5,
         action: () => showToast('Hôn nhân: Độc thân', 'info'),
       },
-    ],
-    [isDark, showToast]
-  );
-
-  // Danh sách thông tin Liên hệ (Khi click vào Cư trú & Tạm trú thì bản đồ Map hiển thị bên Card Video)
-  const contactItems = useMemo(
-    () => [
       {
         id: 'phone',
+        group: 'contact' as const,
         label: 'Điện thoại',
         value: '+84 0909097882',
         icon: Phone,
@@ -772,13 +775,14 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         hint: 'link' as const,
         iconCls: isDark ? 'text-orange-300' : 'text-orange-700',
         chipCls: '',
-        chipSpan: 'contact-pair' as const,
-        colSpan: 'col-span-1 sm:col-span-3',
+        bentoSpan: '3' as const,
+        mobileOrder: 6,
         href: 'https://zalo.me/0909097882',
         action: () => showToast('📞 Zalo: +84 0909097882', 'info'),
       },
       {
         id: 'email',
+        group: 'contact' as const,
         label: 'Hộp thư',
         value: 'hungthai84@gmail.com',
         icon: Mail,
@@ -786,40 +790,13 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         hint: 'copy' as const,
         iconCls: isDark ? 'text-pink-300' : 'text-pink-700',
         chipCls: '',
-        chipSpan: 'contact-pair' as const,
-        colSpan: 'col-span-1 sm:col-span-3',
+        bentoSpan: '3' as const,
+        mobileOrder: 7,
         action: () => copySnippet('hungthai84@gmail.com', 'Email'),
       },
       {
-        id: 'website',
-        label: 'Website',
-        value: 'Vào website',
-        icon: Globe,
-        accent: 'sky' as const,
-        hint: 'link' as const,
-        iconCls: isDark ? 'text-sky-300' : 'text-sky-700',
-        chipCls: '',
-        chipSpan: 'half' as const,
-        colSpan: 'col-span-1 sm:col-span-3',
-        href: 'https://nguyenhungthai.powerservice.one/',
-        action: () => showToast('🌐 Mở Website Nguyễn Hùng Thái', 'info'),
-      },
-      {
-        id: 'linkedin',
-        label: 'LinkedIn',
-        value: 'Vào linkedin',
-        icon: UserCheck,
-        accent: 'indigo' as const,
-        hint: 'link' as const,
-        iconCls: isDark ? 'text-indigo-300' : 'text-indigo-700',
-        chipCls: '',
-        chipSpan: 'half' as const,
-        colSpan: 'col-span-1 sm:col-span-3',
-        href: 'https://www.linkedin.com/in/hungthai84/',
-        action: () => showToast('🔗 Mở hồ sơ LinkedIn', 'info'),
-      },
-      {
         id: 'tam_tru',
+        group: 'contact' as const,
         label: 'Tạm trú',
         value: 'P.Tân Phú (Q7), TP. Hồ Chí Minh',
         icon: MapPin,
@@ -827,12 +804,43 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         hint: 'map' as const,
         iconCls: isDark ? 'text-cyan-300' : 'text-cyan-700',
         chipCls: activeMapMode === 'tam_tru' ? 'ring-2 ring-cyan-400' : '',
-        chipSpan: 'address' as const,
-        colSpan: 'col-span-1 sm:col-span-3',
+        bentoSpan: '4' as const,
+        mobileOrder: 8,
         action: () => openMapInVideoCard('tam_tru'),
       },
       {
+        id: 'website',
+        group: 'contact' as const,
+        label: 'Website',
+        value: 'Vào website',
+        icon: Globe,
+        accent: 'sky' as const,
+        hint: 'link' as const,
+        iconCls: isDark ? 'text-sky-300' : 'text-sky-700',
+        chipCls: '',
+        bentoSpan: '2' as const,
+        mobileOrder: 9,
+        href: 'https://nguyenhungthai.powerservice.one/',
+        action: () => showToast('🌐 Mở Website Nguyễn Hùng Thái', 'info'),
+      },
+      {
+        id: 'linkedin',
+        group: 'contact' as const,
+        label: 'LinkedIn',
+        value: 'Vào linkedin',
+        icon: UserCheck,
+        accent: 'indigo' as const,
+        hint: 'link' as const,
+        iconCls: isDark ? 'text-indigo-300' : 'text-indigo-700',
+        chipCls: '',
+        bentoSpan: '2' as const,
+        mobileOrder: 10,
+        href: 'https://www.linkedin.com/in/hungthai84/',
+        action: () => showToast('🔗 Mở hồ sơ LinkedIn', 'info'),
+      },
+      {
         id: 'cu_tru',
+        group: 'contact' as const,
         label: 'Cư trú',
         value: 'Phường Mỹ Tho, Tỉnh Đồng Tháp',
         icon: Home,
@@ -840,8 +848,8 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         hint: 'map' as const,
         iconCls: isDark ? 'text-teal-300' : 'text-teal-700',
         chipCls: activeMapMode === 'cu_tru' ? 'ring-2 ring-teal-400' : '',
-        chipSpan: 'address' as const,
-        colSpan: 'col-span-1 sm:col-span-3',
+        bentoSpan: '4' as const,
+        mobileOrder: 11,
         action: () => openMapInVideoCard('cu_tru'),
       },
     ],
@@ -854,8 +862,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
         <div
           key={t.id}
           className={cn(
-            'pointer-events-auto flex items-center gap-3 backdrop-blur-md border px-4 py-3 rounded-xl shadow-2xl max-w-sm',
-            isDark ? 'bg-gray-900/95' : 'bg-white/95',
+            'theme-popup about-toast-card pointer-events-auto flex items-center gap-3 border px-4 py-3 rounded-[var(--radius-popup,14px)] shadow-2xl max-w-sm',
             t.type === 'success'
               ? isDark
                 ? 'border-emerald-500/50 text-emerald-300'
@@ -942,6 +949,11 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
           #about-page-container .about-chip-label {
             font-size: calc(12px * var(--font-scale, 1));
             line-height: 1.25;
+          }
+
+          #about-page-container .about-triplet-subtitle {
+            font-size: var(--fs-body);
+            line-height: 1.45;
           }
 
           #about-page-container .about-chip-value,
@@ -1039,7 +1051,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
             <div
               id="about-intro-grid-1"
               className={cn(
-                'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 items-stretch content-start w-full min-w-0 transition-all duration-500 opacity-100 scale-100',
+                'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 items-stretch content-stretch flex-1 w-full min-w-0 transition-all duration-500 opacity-100 scale-100',
                 activeCardIndex !== 0 && 'pointer-events-none select-none'
               )}
             >
@@ -1059,7 +1071,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-element-type="card"
                   data-element-page="about"
                   data-element-parent="about-intro-card-1"
-                  className="bento-card glass-card md:col-span-2 lg:col-span-7 relative flex flex-col rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 min-h-[240px] sm:min-h-[290px] lg:min-h-[300px] lg:max-h-[360px] h-full min-w-0 overflow-hidden"
+                  className="bento-card glass-card md:col-span-2 lg:col-span-6 relative flex flex-col rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 min-h-[260px] sm:min-h-[320px] lg:min-h-[380px] h-full min-w-0 overflow-hidden"
                 >
                   <div className="relative flex-1 w-full h-full aspect-video min-h-[230px] sm:min-h-[280px] rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
                     {/* VIDEO 1 (Mặc định: Autoplay, Muted, Loop) */}
@@ -1116,14 +1128,12 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         });
                       }}
                       onStalled={(e) => {
-                        if (e.currentTarget.readyState < 2) {
-                          const recovered = tryRecoverMp4VideoError(e.currentTarget, ABOUT_INTRO_VIDEO_URL, {
+                        if (!isIntroVideo2ActiveRef.current && e.currentTarget.readyState >= 2 && e.currentTarget.paused) {
+                          ensureBgVideoPlaying(e.currentTarget, {
                             muted: isVid1MutedRef.current,
-                            autoplay: !isIntroVideo2ActiveRef.current,
+                            autoplay: true,
                             loop: true,
-                            onFallbackSrc: (nextSrc) => setHeroVideoPlaySrc(nextSrc),
                           });
-                          if (!recovered) setIntroVid1Error(true);
                         }
                       }}
                       onPause={(e) => {
@@ -1170,7 +1180,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       loop
                       muted={isVid2Muted}
                       playsInline
-                      preload="metadata"
+                      preload={isIntroVideo2Active ? 'auto' : 'none'}
                       controls={false}
                       disablePictureInPicture
                       controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
@@ -1228,12 +1238,11 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         });
                       }}
                       onStalled={(e) => {
-                        if (isIntroVideo2ActiveRef.current && e.currentTarget.readyState < 2) {
-                          tryRecoverMp4VideoError(e.currentTarget, ABOUT_INTRO_VIDEO_2_URL, {
+                        if (isIntroVideo2ActiveRef.current && e.currentTarget.readyState >= 2 && e.currentTarget.paused) {
+                          ensureBgVideoPlaying(e.currentTarget, {
                             muted: isVid2MutedRef.current,
                             autoplay: true,
                             loop: true,
-                            onFallbackSrc: (nextSrc) => setHeroVideo2PlaySrc(nextSrc),
                           });
                         }
                       }}
@@ -1422,7 +1431,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                 </div>
 
                 {/* ------------------------------------------------------------------- */}
-                {/* THẺ 2: CARD THÔNG TIN CÁ NHÂN (LƯỚI 5 THẺ CO GIÃN RESPONSIVE)       */}
+                {/* THẺ 2: CARD THÔNG TIN CÁ NHÂN & LIÊN HỆ - ĐỊA CHỈ (HỢP NHẤT)        */}
                 {/* ------------------------------------------------------------------- */}
                 <BentoCard
                   id="about-personal-info-card-right"
@@ -1438,7 +1447,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   data-section-card="true"
                   data-card-surface={resolvedTheme.effect.surfaceKind}
                   className={cn(
-                    'md:col-span-2 lg:col-span-5 flex flex-col justify-between gap-2.5',
+                    'md:col-span-2 lg:col-span-6 flex flex-col justify-between gap-2.5',
                     isFlatSoftUi
                       ? isDark
                         ? 'bg-gradient-to-br from-slate-800 via-gray-800 to-slate-900 text-white'
@@ -1466,119 +1475,24 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="about-info-grid about-personal-grid flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full min-w-0 content-stretch items-stretch relative z-10">
-                    {personalItems.map((item) => {
-                      const IconComp = item.icon;
-                      return (
-                        <div
-                          key={item.id}
-                          role="button"
-                          tabIndex={0}
-                          onClick={item.action}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              item.action();
-                            }
-                          }}
-                          data-subcard="true"
-                          data-card-level="3"
-                          data-bento-accent={item.accent}
-                          data-subcard-accent={item.accent}
-                          data-interactive="true"
-                          data-chip-span={item.chipSpan}
-                          data-chip-group="personal"
-                          title={`${item.label}: ${item.value}`}
-                          className={cn(
-                            'about-info-chip sub-card group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-3 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
-                            item.colSpan,
-                            item.chipCls
-                          )}
-                        >
-                          <IconComp
-                            aria-hidden="true"
-                            className={cn(
-                              'w-9 h-9 absolute -bottom-1.5 -right-1.5 opacity-[0.08] pointer-events-none transition-transform duration-300 group-hover/info-tile:scale-110',
-                              item.iconCls
-                            )}
-                          />
-                          <div className="relative z-10 flex items-center justify-between gap-1.5 min-w-0">
-                            <div
-                              className="subcard-header-sync flex items-center gap-1.5 min-w-0"
-                              data-subcard-accent={item.accent}
-                            >
-                              <IconComp className="w-4 h-4 shrink-0" />
-                              <span
-                                data-subcard-title="true"
-                                className="about-info-title subcard-title-synced bento-unified-title font-bold truncate"
-                              >
-                                {item.label}
-                              </span>
-                            </div>
-                          </div>
-                          <div className="relative z-10 about-chip-value font-bold leading-snug tabular-nums text-[var(--text-primary)]">
-                            {item.value}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </BentoCard>
-
-                {/* ------------------------------------------------------------------- */}
-                {/* THẺ 3: CARD LIÊN HỆ & ĐỊA CHỈ (RESPONSIVE GRID CARD 3/2/1 CỘT)     */}
-                {/* ------------------------------------------------------------------- */}
-                <BentoCard
-                  id="about-contact-info-card"
-                  as="div"
-                  variant="info"
-                  cardType="info"
-                  elevation="elevated"
-                  surface={isFlatSoftUi ? (isDark ? 'gradient' : 'solid') : (resolvedTheme.effect.surfaceKind === 'glass' ? 'glass' : 'solid')}
-                  accent="cyan"
-                  disableTilt
-                  hasRipple={false}
-                  isDarkText={!isDark}
-                  data-section-card="true"
-                  data-card-surface={resolvedTheme.effect.surfaceKind}
-                  className={cn(
-                    'md:col-span-2 lg:col-span-12 flex flex-col justify-between gap-2.5',
-                    isFlatSoftUi
-                      ? isDark
-                        ? 'bg-gradient-to-br from-slate-800 via-gray-800 to-slate-900 text-white'
-                        : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
-                      : 'text-[var(--text-primary)]'
-                  )}
-                >
                   <div
-                    className="about-card-header flex items-center justify-between gap-2 pb-2 border-b shrink-0 min-w-0"
-                    style={{
-                      borderColor: 'var(--surface-tertiary-border, var(--border-subcard, rgba(148, 163, 184, 0.22)))',
-                    }}
+                    id="about-personal-bento-grid"
+                    data-view-mode="bento-grid-card"
+                    className="about-info-grid about-personal-bento-grid flex-1 grid grid-cols-6 gap-2.5 w-full min-w-0 content-stretch items-stretch relative z-10"
                   >
-                    <div
-                      className="card-header-sync flex items-center gap-2 min-w-0"
-                      data-card-accent="cyan"
-                    >
-                      <Globe className="w-5 h-5 shrink-0" />
-                      <h2
-                        data-card-title="true"
-                        className="bento-unified-title card-title-synced font-bold leading-tight truncate m-0"
-                      >
-                        Thông tin Liên hệ &amp; Địa chỉ
-                      </h2>
-                    </div>
-                  </div>
-
-                  <div className="about-info-grid about-contact-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 w-full min-w-0 content-stretch items-stretch relative z-10">
-                    {contactItems.map((item) => {
+                    {personalBentoItems.map((item) => {
                       const IconComp = item.icon;
+                      const isMapTile = item.hint === 'map';
+                      const isMapActive =
+                        (item.id === 'tam_tru' && activeMapMode === 'tam_tru') ||
+                        (item.id === 'cu_tru' && activeMapMode === 'cu_tru');
+
                       const tileContent = (
                         <>
                           <IconComp
                             aria-hidden="true"
                             className={cn(
-                              'w-9 h-9 absolute -bottom-1.5 -right-1.5 opacity-[0.08] pointer-events-none transition-transform duration-300 group-hover/info-tile:scale-110',
+                              'w-10 h-10 absolute -bottom-2 -right-2 opacity-[0.09] pointer-events-none transition-transform duration-300 group-hover/info-tile:scale-110',
                               item.iconCls
                             )}
                           />
@@ -1597,28 +1511,33 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                             </div>
                             {item.hint === 'link' ? (
                               <ExternalLink
-                                className="w-3.5 h-3.5 shrink-0 opacity-60 group-hover/info-tile:opacity-100 transition-opacity"
+                                className="w-3.5 h-3.5 shrink-0 opacity-65 group-hover/info-tile:opacity-100 transition-opacity"
                                 style={{ color: 'var(--subcard-accent-color)' }}
                               />
-                            ) : item.hint === 'map' ? (
+                            ) : isMapTile ? (
                               <MapPin
-                                className="w-3.5 h-3.5 shrink-0 opacity-75 group-hover/info-tile:opacity-100 transition-opacity"
+                                className="w-3.5 h-3.5 shrink-0 opacity-80 group-hover/info-tile:opacity-100 transition-opacity"
                                 style={{ color: 'var(--subcard-accent-color)' }}
                               />
                             ) : item.hint === 'copy' ? (
                               <Copy
-                                className="w-3.5 h-3.5 shrink-0 opacity-60 group-hover/info-tile:opacity-100 transition-opacity"
+                                className="w-3.5 h-3.5 shrink-0 opacity-65 group-hover/info-tile:opacity-100 transition-opacity"
                                 style={{ color: 'var(--subcard-accent-color)' }}
                               />
                             ) : null}
                           </div>
-                          <div className="relative z-10 about-chip-value font-bold leading-snug tabular-nums text-[var(--text-primary)]">
+                          <div className="relative z-10 about-chip-value font-bold leading-snug tabular-nums text-[var(--text-primary)] mt-auto pt-1">
                             {item.value}
                           </div>
                         </>
                       );
 
-                      if (item.href) {
+                      const commonClass = cn(
+                        'about-info-chip about-bento-tile sub-card group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-3 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
+                        item.chipCls
+                      );
+
+                      if ('href' in item && item.href) {
                         return (
                           <a
                             key={item.id}
@@ -1630,19 +1549,18 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                             data-bento-accent={item.accent}
                             data-subcard-accent={item.accent}
                             data-interactive="true"
-                            data-chip-span={item.chipSpan}
-                            data-chip-group="contact"
+                            data-bento-span={item.bentoSpan}
+                            data-chip-group={item.group}
+                            style={{ '--bento-mobile-order': item.mobileOrder } as React.CSSProperties}
                             onClick={() => item.action?.()}
                             title={`${item.label}: ${item.value}`}
-                            className={cn(
-                              'about-info-chip sub-card group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-3 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 no-underline transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
-                              item.chipCls
-                            )}
+                            className={cn(commonClass, 'no-underline')}
                           >
                             {tileContent}
                           </a>
                         );
                       }
+
                       return (
                         <div
                           key={item.id}
@@ -1660,19 +1578,16 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                           data-bento-accent={item.accent}
                           data-subcard-accent={item.accent}
                           data-interactive="true"
-                          data-chip-span={item.chipSpan}
-                          data-chip-group="contact"
-                          data-map-active={
-                            (item.id === 'tam_tru' && activeMapMode === 'tam_tru') ||
-                            (item.id === 'cu_tru' && activeMapMode === 'cu_tru')
-                              ? 'true'
-                              : undefined
+                          data-bento-span={item.bentoSpan}
+                          data-chip-group={item.group}
+                          data-map-active={isMapActive ? 'true' : undefined}
+                          style={{ '--bento-mobile-order': item.mobileOrder } as React.CSSProperties}
+                          title={
+                            isMapTile
+                              ? `${item.label}: ${item.value} (Nhấn để xem Bản đồ bên Card Video)`
+                              : `${item.label}: ${item.value}`
                           }
-                          title={`${item.label}: ${item.value} (Nhấn để xem Bản đồ bên Card Video)`}
-                          className={cn(
-                            'about-info-chip sub-card group/info-tile relative overflow-hidden flex flex-col justify-between gap-1.5 p-3 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
-                            item.chipCls
-                          )}
+                          className={commonClass}
                         >
                           {tileContent}
                         </div>
@@ -1720,10 +1635,32 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
               id="about-intro-card-2-scroll-viewport"
               data-no-wheel-horizontal="true"
               className={cn(
-                'main-card-scroll-viewport w-full h-full flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 items-stretch content-stretch overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y no-scrollbar box-border',
+                'main-card-scroll-viewport w-full h-full flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 items-stretch content-start overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y no-scrollbar box-border',
                 activeCardIndex !== 1 && 'pointer-events-none select-none'
               )}
             >
+                <PageBannerCard
+                  id="about-hero-banner"
+                  pageKey="about"
+                  elementName="Banner card Giới thiệu cá nhân"
+                  icon="user-round"
+                  title={
+                    language === 'en'
+                      ? 'Executive Profile · Nguyen Hung Thai'
+                      : 'Hồ Sơ Chuyên Gia · Nguyễn Hùng Thái'
+                  }
+                  quote={
+                    language === 'en'
+                      ? 'Excellence in operations, empathy at every touchpoint ♡'
+                      : 'Chuẩn mực trong vận hành, tận tâm trong từng điểm chạm ♡'
+                  }
+                  badges={[
+                    { icon: 'briefcase', label: language === 'en' ? 'Head of CS & CX' : 'Trưởng phòng CSKH & CX' },
+                    { icon: 'map-pin', label: 'TP. Hồ Chí Minh' },
+                  ]}
+                  className="col-span-1 md:col-span-2 lg:col-span-12"
+                />
+
                 {/* ------------------------------------------------------------------- */}
                 {/* THẺ 3: CARD GIỚI THIỆU BẢN THÂN CHUYÊN GIA                          */}
                 {/* ------------------------------------------------------------------- */}
@@ -1896,7 +1833,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         </div>
                         <span
                           className={cn(
-                            'about-chip-label font-bold',
+                            'about-triplet-subtitle subcard-subtitle-text font-bold',
                             isDark ? 'text-cyan-200' : 'text-cyan-700'
                           )}
                         >
@@ -1904,7 +1841,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         </span>
                         <p
                           className={cn(
-                            'text-xs leading-relaxed',
+                            'subcard-body-text leading-relaxed',
                             isDark ? 'text-cyan-50/90' : 'text-slate-700'
                           )}
                         >
@@ -1953,7 +1890,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         </div>
                         <span
                           className={cn(
-                            'about-chip-label font-bold',
+                            'about-triplet-subtitle subcard-subtitle-text font-bold',
                             isDark ? 'text-rose-200' : 'text-rose-700'
                           )}
                         >
@@ -1961,7 +1898,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         </span>
                         <p
                           className={cn(
-                            'text-xs leading-relaxed',
+                            'subcard-body-text leading-relaxed',
                             isDark ? 'text-rose-50/90' : 'text-slate-700'
                           )}
                         >
@@ -2010,7 +1947,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         </div>
                         <span
                           className={cn(
-                            'about-chip-label font-bold',
+                            'about-triplet-subtitle subcard-subtitle-text font-bold',
                             isDark ? 'text-emerald-200' : 'text-emerald-700'
                           )}
                         >
@@ -2018,7 +1955,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         </span>
                         <p
                           className={cn(
-                            'text-xs leading-relaxed',
+                            'subcard-body-text leading-relaxed',
                             isDark ? 'text-emerald-50/90' : 'text-slate-700'
                           )}
                         >
@@ -2120,7 +2057,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         </div>
                         <span
                           className={cn(
-                            'about-chip-label font-bold',
+                            'about-triplet-subtitle subcard-subtitle-text font-bold',
                             isDark ? 'text-amber-200' : 'text-amber-700'
                           )}
                         >
@@ -2128,7 +2065,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         </span>
                         <p
                           className={cn(
-                            'text-xs leading-relaxed',
+                            'subcard-body-text leading-relaxed',
                             isDark ? 'text-amber-50/90' : 'text-slate-700'
                           )}
                         >
@@ -2181,7 +2118,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         </div>
                         <span
                           className={cn(
-                            'about-chip-label font-bold',
+                            'about-triplet-subtitle subcard-subtitle-text font-bold',
                             isDark ? 'text-pink-200' : 'text-pink-700'
                           )}
                         >
@@ -2189,7 +2126,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         </span>
                         <p
                           className={cn(
-                            'text-xs leading-relaxed',
+                            'subcard-body-text leading-relaxed',
                             isDark ? 'text-pink-50/90' : 'text-slate-700'
                           )}
                         >
@@ -2242,7 +2179,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         </div>
                         <span
                           className={cn(
-                            'about-chip-label font-bold',
+                            'about-triplet-subtitle subcard-subtitle-text font-bold',
                             isDark ? 'text-violet-200' : 'text-violet-700'
                           )}
                         >
@@ -2250,7 +2187,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         </span>
                         <p
                           className={cn(
-                            'text-xs leading-relaxed',
+                            'subcard-body-text leading-relaxed',
                             isDark ? 'text-violet-50/90' : 'text-slate-700'
                           )}
                         >

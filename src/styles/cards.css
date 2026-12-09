@@ -217,10 +217,7 @@ article:not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):no
 #wallpaper-grid-section:hover,
 #contact-calendar-card:hover,
 #contact-info-card:hover,
-#contact-form-card:hover,
-.banner-card:not(:has(.banner-dropdown-menu)):hover,
-.hero-banner:not(:has(.banner-dropdown-menu)):hover,
-[id$="-hero-banner"]:not(:has(.banner-dropdown-menu)):hover {
+#contact-form-card:hover {
   transform: translate3d(0, -3px, 0) !important;
   box-shadow: var(--elev-banner-card-hover, var(--shadow-card-hover, var(--shadow-card))) !important;
   border-color: color-mix(in srgb, var(--color-primary, #4973FF) 32%, var(--surface-secondary-border, var(--border-color))) !important;
@@ -1415,14 +1412,14 @@ h3.card-title,
 /* ========================================================================= */
 /* NỀN & CHẤT LIỆU THEO GIAO DIỆN CHO NÚT MENU HEADER, RADIAL MENU & FOOTER  */
 /* ========================================================================= */
-#app-header nav button.nav-pill,
+#app-header nav button.nav-pill:not(.nav-item-btn),
 #header-btn-hungthai-avatar,
-#footer-lang-btn:not([data-active="true"]):not([aria-current="page"]),
-#footer-appearance-btn:not([data-active="true"]):not([aria-current="page"]),
-#footer-theme-mode-btn:not([data-active="true"]):not([aria-current="page"]),
-#footer-wallpaper-btn:not([data-active="true"]):not([aria-current="page"]),
-#footer-pdf-btn:not([data-active="true"]):not([aria-current="page"]),
-#footer-ai-btn:not([data-active="true"]):not([aria-current="page"]),
+#footer-lang-btn:not(.nav-item-btn):not([data-active="true"]):not([aria-current="page"]),
+#footer-appearance-btn:not(.nav-item-btn):not([data-active="true"]):not([aria-current="page"]),
+#footer-theme-mode-btn:not(.nav-item-btn):not([data-active="true"]):not([aria-current="page"]),
+#footer-wallpaper-btn:not(.nav-item-btn):not([data-active="true"]):not([aria-current="page"]),
+#footer-pdf-btn:not(.nav-item-btn):not([data-active="true"]):not([aria-current="page"]),
+#footer-ai-btn:not(.nav-item-btn):not([data-active="true"]):not([aria-current="page"]),
 #footer-nav-capsule,
 .radial-contact-pill:not([data-active="true"]):not([aria-current="page"]) {
   background: var(--pill-bg, var(--surface-interactive-bg, var(--bg-nav-pill, var(--color-surface, #FFFFFF)))) !important;
@@ -1436,14 +1433,7 @@ h3.card-title,
   opacity: 1 !important;
 }
 
-/* ========================================================================= */
-/* NÚT BÊN PHẢI FOOTER: MÀU ACCENT ĐẶC TRƯNG TỪNG NÚT                       */
-/* ========================================================================= */
-#footer-lang-btn { --nav-pill-accent: #10B981; }
-#footer-appearance-btn { --nav-pill-accent: #6366F1; }
-#footer-wallpaper-btn { --nav-pill-accent: #F43F5E; }
-#footer-pdf-btn { --nav-pill-accent: #2563EB; }
-#footer-ai-btn { --nav-pill-accent: #0EA5E9; }
+/* Footer right-side button accents are dynamically resolved via navAccentResolver.ts */
 
 #app-header nav button.nav-pill .nav-pill-sub,
 #header-btn-hungthai-avatar .nav-pill-sub,
@@ -2317,18 +2307,20 @@ html[data-card-style="cowhide-leather"] .themed-image-card-badge {
 .project-detail-banner-media img,
 .project-detail-banner-media video {
   opacity: 1 !important;
-  transition: opacity 0.45s ease, transform 0.7s ease;
+  transform: none !important;
 }
 
 .hero-banner:hover .project-detail-banner-media img,
 .hero-banner:hover .project-detail-banner-media video,
 .banner-card:hover .project-detail-banner-media img,
 .banner-card:hover .project-detail-banner-media video,
+[data-element-type="banner-card"]:hover .project-detail-banner-media :is(img, video),
 #project-detail-banner:hover .project-detail-banner-media img,
 #contact-hero-banner:hover .project-detail-banner-media :is(img, video),
-#ai-assistant-hero-banner:hover .project-detail-banner-media :is(img, video) {
+#ai-assistant-hero-banner:hover .project-detail-banner-media :is(img, video),
+[id$="-hero-banner"]:hover .project-detail-banner-media :is(img, video) {
   opacity: 1 !important;
-  transform: translateZ(0) scale(1.02);
+  transform: none !important;
 }
 
 .project-detail-banner-scrim {

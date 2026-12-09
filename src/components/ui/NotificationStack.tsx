@@ -585,6 +585,7 @@ export default function NotificationStack({
               >
                 <article
                   aria-label={`${item.app}: ${item.title}. ${item.body}`}
+                  data-subcard="true"
                   className={cn(
                     'about-stack-card group/card relative flex select-none items-center gap-3 rounded-[var(--radius-subcard,14px)] border p-3 outline-none transition-colors duration-150',
                     'focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring,var(--color-primary))]',
@@ -597,13 +598,9 @@ export default function NotificationStack({
                       : ''
                   )}
                   style={{
-                    background:
-                      'var(--bg-nested-card, var(--bg-subcard, var(--bg-card)))',
                     borderColor: item.active
                       ? 'var(--color-primary, #7666D8)'
-                      : 'var(--border-nested-badge, var(--border-subcard, var(--border-color)))',
-                    boxShadow:
-                      'var(--shadow-nested, var(--shadow-subcard, 0 4px 12px rgba(15,23,42,0.06)))',
+                      : undefined,
                   }}
                   onClick={() => {
                     if (suppressClick.current) {
@@ -653,7 +650,7 @@ export default function NotificationStack({
           <button
             type="button"
             onClick={handleRestoreAll}
-            className="no-theme-btn inline-flex items-center gap-1.5 rounded-[var(--radius-subcard,14px)] border border-[var(--border-nested-badge,var(--border-subcard))] bg-[var(--bg-nested-card,var(--bg-subcard))] px-3 py-1.5 text-xs font-bold text-[var(--text-link,var(--color-primary))] hover:opacity-90 cursor-pointer"
+            className="ums-surface-btn inline-flex items-center gap-1.5 rounded-[var(--radius-subcard,14px)] border px-3 py-1.5 text-xs font-bold text-[var(--text-link,var(--color-primary))] hover:opacity-90 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>{resetLabel}</span>

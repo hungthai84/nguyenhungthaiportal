@@ -382,9 +382,6 @@ export const PdfView: React.FC<PdfViewProps> = ({ onShowNotification, onNavigate
         data-has-compact-menu="true"
         className="pdf-toolbar banner-card hero-banner group no-print w-full max-w-[1250px] mx-auto mb-4 p-[15px] sm:p-5 rounded-[14px] relative overflow-hidden border text-[var(--text-primary)] flex flex-col gap-3 shrink-0 z-30 transition-all duration-300 shadow-xl"
       >
-        {/* Bento Studio glowing ambient orb */}
-        <div className="absolute -right-12 -top-12 w-48 h-48 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
-
         <div className="banner-header-row relative z-10 flex items-center justify-between gap-2.5 flex-wrap w-full">
           <div className="card-header-sync flex items-center gap-2.5 min-w-0 text-blue-600 dark:text-sky-400">
             <WebIcon name="file-text" className="w-[22px] h-[22px] shrink-0" />

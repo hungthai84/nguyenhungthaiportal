@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { WebIcon } from '@/components/ui/WebIcon';
+import { SoundEngine } from '@/components/ui/SoundEngine';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface ContactPillItem {
@@ -320,6 +321,7 @@ export const RadialContactMenu: React.FC<RadialContactMenuProps> = ({
                     target={item.isExternal ? '_blank' : undefined}
                     rel={item.isExternal ? 'noopener noreferrer' : undefined}
                     onClick={() => {
+                      SoundEngine.playContactNavSound(idx + 1);
                       if (item.id === 'phone' || item.id === 'email') {
                         onShowNotification?.(
                           isEn ? `Opened connection: ${item.sub}` : `Đã mở kết nối: ${item.sub}`
@@ -335,6 +337,7 @@ export const RadialContactMenu: React.FC<RadialContactMenuProps> = ({
                   <button
                     type="button"
                     onClick={() => {
+                      SoundEngine.playContactNavSound(idx + 1);
                       if (item.action) item.action();
                       if (onClose) onClose();
                     }}

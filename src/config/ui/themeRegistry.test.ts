@@ -144,27 +144,27 @@ function createMockDomElement(): DomElementLike & {
   };
 }
 
-test('validateThemeRegistry & assertValidThemeRegistry pass cleanly for 25 active themes and 12 families', () => {
+test('validateThemeRegistry & assertValidThemeRegistry pass cleanly for 2 active themes (Cowhide Leather Light & Dark) and 1 family', () => {
   assert.doesNotThrow(() => assertValidThemeRegistry());
   const result = validateThemeRegistry();
   assert.equal(result.valid, true);
   assert.deepEqual(result.errors, []);
-  assert.equal(result.activeThemeCount, 25);
-  assert.equal(result.familyCount, 12);
+  assert.equal(result.activeThemeCount, 2);
+  assert.equal(result.familyCount, 1);
 });
 
-test('25 active themes are partitioned cleanly across 12 theme families with valid facade exports', () => {
-  assert.equal(ACTIVE_THEME_MODES.length, 25);
-  assert.equal(UNIFIED_INTERFACE_THEMES.length, 25);
-  assert.equal(VALID_CARD_STYLES.length, 25);
-  assert.equal(THEME_FAMILY_DEFINITIONS.length, 12);
-  assert.equal(CARD_STYLE_GROUPS.length, 12);
+test('2 active themes are partitioned cleanly across 1 theme family with valid facade exports', () => {
+  assert.equal(ACTIVE_THEME_MODES.length, 2);
+  assert.equal(UNIFIED_INTERFACE_THEMES.length, 2);
+  assert.equal(VALID_CARD_STYLES.length, 2);
+  assert.equal(THEME_FAMILY_DEFINITIONS.length, 1);
+  assert.equal(CARD_STYLE_GROUPS.length, 1);
 
   const uniqueActiveIds = new Set(ACTIVE_THEME_MODES);
-  assert.equal(uniqueActiveIds.size, 25);
+  assert.equal(uniqueActiveIds.size, 2);
 
   const groupedThemeIds = CARD_STYLE_GROUPS.flatMap((group) => group.presets.map((p) => p.id));
-  assert.equal(groupedThemeIds.length, 25);
+  assert.equal(groupedThemeIds.length, 2);
   assert.deepEqual(new Set(groupedThemeIds), uniqueActiveIds);
 
   for (const mode of ACTIVE_THEME_MODES) {
@@ -203,11 +203,13 @@ test('All deleted & legacy theme IDs migrate losslessly without cycles and class
     assert.equal(migrateThemeId(expectedTarget), expectedTarget);
   }
 
-  assert.equal(migrateThemeId('WALNUT-WOOD-dark'), 'walnut-wood');
-  assert.equal(migrateThemeId('glassmorphism-dark'), 'dark-liquid-glass');
-  assert.equal(migrateThemeId(null), 'liquid-glass');
-  assert.equal(migrateThemeId(undefined), 'liquid-glass');
-  assert.equal(migrateThemeId('non-existent-theme'), 'liquid-glass');
+  assert.equal(migrateThemeId('WALNUT-WOOD-dark'), 'cowhide-leather');
+  assert.equal(migrateThemeId('glassmorphism-dark'), 'cowhide-leather');
+  assert.equal(migrateThemeId('liquid-glass'), 'light-cowhide-leather');
+  assert.equal(migrateThemeId('dark-liquid-glass'), 'cowhide-leather');
+  assert.equal(migrateThemeId(null), 'cowhide-leather');
+  assert.equal(migrateThemeId(undefined), 'cowhide-leather');
+  assert.equal(migrateThemeId('non-existent-theme'), 'cowhide-leather');
 });
 
 test('themeResolver resolves 6-layer config, counterparts, mechanisms, backgrounds, acoustics, and previews consistently', () => {
@@ -241,30 +243,30 @@ test('themeResolver resolves 6-layer config, counterparts, mechanisms, backgroun
 
   // Test 6-layer resolution with scheme & runtime overrides
   const overridden = resolveThemeConfig({
-    themeId: 'liquid-glass',
+    themeId: 'light-cowhide-leather',
     colorSchemeMode: 'system',
     prefersDark: true,
     cornerRadiusOverride: 20,
     runtimeTokenOverrides: {
       colors: {
-        ...resolveTheme('dark-liquid-glass').tokens.colors,
+        ...resolveTheme('cowhide-leather').tokens.colors,
         primary: '#0EA5E9',
       },
     },
   });
-  assert.equal(overridden.id, 'dark-liquid-glass');
+  assert.equal(overridden.id, 'cowhide-leather');
   assert.equal(overridden.isDark, true);
   assert.equal(overridden.shellCornerRadii.headerRadius, '0px 0px 20px 20px');
   assert.equal(overridden.shellCornerRadii.footerRadius, '20px 20px 0px 0px');
   assert.equal(overridden.runtimeCssVars['--color-primary'], '#0EA5E9');
 
-  assert.equal(resolveThemeForMechanism('flat-soft-ui', 'color'), 'color-flat-soft-ui');
-  assert.equal(resolveThemeForMechanism('flat-soft-ui', 'dark'), 'dark-flat-soft-ui');
-  assert.equal(resolveThemeForMechanism('dark-flat-soft-ui', 'light'), 'flat-soft-ui');
+  assert.equal(resolveThemeForMechanism('light-cowhide-leather', 'color'), 'cowhide-leather');
+  assert.equal(resolveThemeForMechanism('light-cowhide-leather', 'dark'), 'cowhide-leather');
+  assert.equal(resolveThemeForMechanism('cowhide-leather', 'light'), 'light-cowhide-leather');
 
-  assert.equal(resolveThemeFamilyId('glassmorphism'), 'liquid-glass');
-  assert.equal(resolveThemeFamilyId('iridescent-liquid-glass'), 'liquid-glass');
-  assert.equal(resolveThemeFamilyId('frost-ice-neu'), 'flat-soft-ui');
+  assert.equal(resolveThemeFamilyId('glassmorphism'), 'cowhide-leather');
+  assert.equal(resolveThemeFamilyId('iridescent-liquid-glass'), 'cowhide-leather');
+  assert.equal(resolveThemeFamilyId('frost-ice-neu'), 'cowhide-leather');
   assert.equal(resolveThemeFamilyId('unknown-family'), null);
 
   for (const group of CARD_STYLE_GROUPS) {
@@ -272,7 +274,7 @@ test('themeResolver resolves 6-layer config, counterparts, mechanisms, backgroun
     assert.ok(swatches.length >= 2, `Expected swatches for ${group.id}`);
     assert.deepEqual(swatches, group.swatches);
   }
-  assert.ok(resolveFamilySwatches('neumorphism-beyond').length > 0);
+  assert.ok(resolveFamilySwatches('cowhide-leather').length > 0);
 });
 
 test('themePersistence performs non-destructive v3 migration, preserves unrelated keys, and recovers from malformed values', () => {
@@ -281,12 +283,12 @@ test('themePersistence performs non-destructive v3 migration, preserves unrelate
     [COLOR_SCHEME_MODE_STORAGE_KEY]: 'system',
     [CARD_STYLE_STORAGE_KEY]: 'glassmorphism',
     [GLASS_CUSTOMIZATION_STORAGE_KEY]: JSON.stringify({
-      glassmorphism: { cardOpacity: 999, blurIntensity: -10 },
+      glassmorphism: { cardOpacity: 75, blurIntensity: -10 },
       broken: 'not-an-object',
     }),
     [THEME_CORNER_RADIUS_STORAGE_KEY]: JSON.stringify({
       'frost-ice-neu': 99,
-      'liquid-glass': 14,
+      'cowhide-leather': 14,
     }),
     [CUSTOM_SURFACE_COLOR_STORAGE_KEY]: '#123456',
     [CUSTOM_PRIMARY_COLOR_STORAGE_KEY]: '#0ea5e9',
@@ -296,12 +298,12 @@ test('themePersistence performs non-destructive v3 migration, preserves unrelate
 
   const migrated = migrateThemeStorage(seededStorage);
   assert.equal(migrated.version, THEME_STORAGE_VERSION);
-  assert.equal(migrated.activeThemeId, 'dark-liquid-glass');
+  assert.equal(migrated.activeThemeId, 'cowhide-leather');
   assert.equal(migrated.colorSchemeMode, 'system');
-  assert.equal(migrated.customizations['dark-liquid-glass']?.customSurfaceColor, '#123456');
-  assert.equal(migrated.customizations['dark-liquid-glass']?.customPrimaryColor, '#0EA5E9');
-  assert.equal(migrated.customizations['flat-soft-ui']?.cornerRadius, 28);
-  assert.equal(migrated.customizations['liquid-glass']?.cornerRadius, undefined);
+  assert.equal(migrated.customizations['cowhide-leather']?.customSurfaceColor, '#123456');
+  assert.equal(migrated.customizations['cowhide-leather']?.customPrimaryColor, '#0EA5E9');
+  assert.equal(migrated.customizations['light-cowhide-leather']?.cornerRadius, 28);
+  assert.equal(migrated.customizations['cowhide-leather']?.cornerRadius, undefined);
   // Non-destructive check: unrelated keys MUST remain untouched
   assert.equal(seededStorage.getItem('hungthai_about_view_mode'), 'bento');
   assert.equal(seededStorage.getItem('unrelated_user_pref'), 'keep-me');
@@ -309,18 +311,18 @@ test('themePersistence performs non-destructive v3 migration, preserves unrelate
 
   const scheme = readInitialColorSchemeMode(seededStorage);
   assert.equal(scheme, 'system');
-  assert.equal(readInitialCardStyle(scheme, seededStorage, true), 'dark-liquid-glass');
-  assert.equal(readInitialCardStyle(scheme, seededStorage, false), 'liquid-glass');
+  assert.equal(readInitialCardStyle(scheme, seededStorage, true), 'cowhide-leather');
+  assert.equal(readInitialCardStyle(scheme, seededStorage, false), 'light-cowhide-leather');
 
   const glass = readStoredGlassCustomizations(seededStorage);
-  assert.deepEqual(glass['dark-liquid-glass'], { cardOpacity: 100, blurIntensity: 0 });
+  assert.deepEqual(glass['cowhide-leather'], { cardOpacity: 75, blurIntensity: 0 });
 
   const radii = readStoredThemeCornerRadii(seededStorage);
-  assert.equal(radii['flat-soft-ui'], 28);
-  assert.equal(radii['liquid-glass'], undefined);
+  assert.equal(radii['light-cowhide-leather'], 28);
+  assert.equal(radii['cowhide-leather'], undefined);
 
   assert.equal(
-    readStoredCustomColor(CUSTOM_PRIMARY_COLOR_STORAGE_KEY, seededStorage, 'dark-liquid-glass'),
+    readStoredCustomColor(CUSTOM_PRIMARY_COLOR_STORAGE_KEY, seededStorage, 'cowhide-leather'),
     '#0EA5E9'
   );
   assert.equal(clampCornerRadius('not-a-number'), 14);
@@ -341,30 +343,30 @@ test('themePersistence performs non-destructive v3 migration, preserves unrelate
   assert.deepEqual(readStoredGlassCustomizations(corruptStorage), {});
   assert.deepEqual(readStoredThemeCornerRadii(corruptStorage), {});
   assert.equal(readStoredCustomColor(CUSTOM_PRIMARY_COLOR_STORAGE_KEY, corruptStorage), 'default');
-  assert.equal(readStoredCardEffect('liquid-glass', corruptStorage), 'shine');
+  assert.equal(readStoredCardEffect('cowhide-leather', corruptStorage), 'float');
 });
 
 test('Per-theme customization persistence isolates each theme and supports single & confirmed-all resets', () => {
   const storage = createMemoryStorage();
 
-  // Customize liquid-glass
+  // Customize light-cowhide-leather
   patchThemeCustomizationForId(
-    'liquid-glass',
+    'light-cowhide-leather',
     {
-      customSurfaceColor: '#F1F5F9',
-      customPrimaryColor: '#2563EB',
+      customSurfaceColor: '#F5ECE0',
+      customPrimaryColor: '#8B5A2B',
       cornerRadius: 20,
-      cardOpacity: 60,
-      blurIntensity: 28,
+      cardOpacity: 88,
+      blurIntensity: 0,
       cardEffect: 'glow',
       wallpaper: { id: 'wp-custom-1', name: 'Custom 1', type: 'css', value: '#111' },
     },
     storage
   );
 
-  // Customize walnut-wood independently (walnut-wood default cardEffect is 'inset', so use 'tilt')
+  // Customize cowhide-leather independently
   patchThemeCustomizationForId(
-    'walnut-wood',
+    'cowhide-leather',
     {
       customSurfaceColor: '#3B281E',
       cornerRadius: 12,
@@ -374,44 +376,41 @@ test('Per-theme customization persistence isolates each theme and supports singl
   );
 
   // Verify isolation: neither theme overwrote the other
-  const lg = getThemeCustomizationForId('liquid-glass', storage);
-  const ww = getThemeCustomizationForId('walnut-wood', storage);
-  const mf = getThemeCustomizationForId('mica-fluent', storage);
+  const lightLeather = getThemeCustomizationForId('light-cowhide-leather', storage);
+  const darkLeather = getThemeCustomizationForId('cowhide-leather', storage);
 
-  assert.equal(lg.customSurfaceColor, '#F1F5F9');
-  assert.equal(lg.customPrimaryColor, '#2563EB');
-  assert.equal(lg.cornerRadius, 20);
-  assert.equal(lg.cardOpacity, 60);
-  assert.equal(lg.blurIntensity, 28);
-  assert.equal(lg.cardEffect, 'glow');
-  assert.ok(lg.wallpaper);
+  assert.equal(lightLeather.customSurfaceColor, '#F5ECE0');
+  assert.equal(lightLeather.customPrimaryColor, '#8B5A2B');
+  assert.equal(lightLeather.cornerRadius, 20);
+  assert.equal(lightLeather.cardOpacity, 88);
+  assert.equal(lightLeather.blurIntensity, undefined);
+  assert.equal(lightLeather.cardEffect, 'glow');
+  assert.ok(lightLeather.wallpaper);
 
-  assert.equal(ww.customSurfaceColor, '#3B281E');
-  assert.equal(ww.cornerRadius, 12);
-  assert.equal(ww.cardEffect, 'tilt');
-  assert.equal(ww.customPrimaryColor, undefined);
+  assert.equal(darkLeather.customSurfaceColor, '#3B281E');
+  assert.equal(darkLeather.cornerRadius, 12);
+  assert.equal(darkLeather.cardEffect, 'tilt');
+  assert.equal(darkLeather.customPrimaryColor, undefined);
 
-  assert.deepEqual(mf, {});
-
-  // Reset ONLY liquid-glass -> walnut-wood must remain intact
-  resetThemeCustomizationForId('liquid-glass', storage);
-  assert.deepEqual(getThemeCustomizationForId('liquid-glass', storage), {});
-  assert.equal(getThemeCustomizationForId('walnut-wood', storage).customSurfaceColor, '#3B281E');
+  // Reset ONLY light-cowhide-leather -> cowhide-leather must remain intact
+  resetThemeCustomizationForId('light-cowhide-leather', storage);
+  assert.deepEqual(getThemeCustomizationForId('light-cowhide-leather', storage), {});
+  assert.equal(getThemeCustomizationForId('cowhide-leather', storage).customSurfaceColor, '#3B281E');
 
   // Unconfirmed resetAll MUST do nothing
   resetAllThemeCustomizationsInStorage(false, storage);
-  assert.equal(getThemeCustomizationForId('walnut-wood', storage).customSurfaceColor, '#3B281E');
+  assert.equal(getThemeCustomizationForId('cowhide-leather', storage).customSurfaceColor, '#3B281E');
 
   // Confirmed resetAll clears all theme customizations
   resetAllThemeCustomizationsInStorage(true, storage);
-  assert.deepEqual(getThemeCustomizationForId('walnut-wood', storage), {});
+  assert.deepEqual(getThemeCustomizationForId('cowhide-leather', storage), {});
 });
 
-test('All 15 active themes switch cleanly with canonical DOM attributes, capability blur guard, and zero CSS token leakage', () => {
+test('All active themes switch cleanly with canonical DOM attributes, capability blur guard, and zero CSS token leakage', () => {
   const mockRoot = createMockDomElement();
   const mockBody = createMockDomElement();
 
-  // Switch sequentially through all 15 active themes
+  // Switch sequentially through all active themes
   for (const mode of ACTIVE_THEME_MODES) {
     const resolved = resolveThemeConfig({ themeId: mode });
     applyResolvedThemeToDom(resolved, {
@@ -476,7 +475,7 @@ test('All 15 active themes switch cleanly with canonical DOM attributes, capabil
 });
 
 test('Locked shell corner policy remains enforced for all active and legacy modes & runtime DOM applier', () => {
-  assert.equal(ALL_THEME_STYLE_MODES.length, 30);
+  assert.equal(ALL_THEME_STYLE_MODES.length, 7);
   for (const mode of ALL_THEME_STYLE_MODES) {
     assert.equal(getThemeLockedShellCornerPolicy(mode), LOCKED_SHELL_CORNER_POLICY);
   }
@@ -504,10 +503,10 @@ test('Extensibility test: Registering "Ocean Navy Glass Light" works end-to-end 
     fourWordName: { vi: 'Kính Hải Quân Sáng', en: 'Ocean Navy Glass' },
     nativeSurfaceDepth: 'depth',
     defaultGlass: { cardOpacity: 16, blurIntensity: 20 },
-    defaultWallpaperId: 'theme-bg-light-deep-ocean',
+    defaultWallpaperId: 'theme-bg-light-cowhide-leather',
     runtimeTokens: {
       colors: {
-        ...resolveTheme('light-deep-ocean').tokens.colors,
+        ...resolveTheme('light-cowhide-leather').tokens.colors,
         primary: '#0284C7',
         accent: '#0EA5E9',
         bg: '#EEF6FF',
@@ -517,11 +516,11 @@ test('Extensibility test: Registering "Ocean Navy Glass Light" works end-to-end 
     },
     config: {
       id: sampleId,
-      familyId: 'deep-ocean',
-      familyLabel: 'Đại Dương Sâu Thẳm',
-      familyLabelEn: 'Deep Ocean',
+      familyId: 'cowhide-leather',
+      familyLabel: 'Da Bò Thủ Công',
+      familyLabelEn: 'Classic Handcrafted Cowhide Leather',
       mechanism: 'light',
-      counterpartMode: 'deep-ocean',
+      counterpartMode: 'cowhide-leather',
       cardClassName: 'card-liquid-glass',
       name: 'Ocean Navy Glass Light',
       label: 'Ocean Navy Glass Light',
@@ -547,7 +546,7 @@ test('Extensibility test: Registering "Ocean Navy Glass Light" works end-to-end 
     },
     background: {
       id: sampleId,
-      presetId: 'theme-bg-light-deep-ocean',
+      presetId: 'theme-bg-light-cowhide-leather',
       label: 'Nền Kính Hải Quân Sáng',
       themeMode: 'light',
       imagePath: '',
@@ -597,18 +596,18 @@ test('Extensibility test: Registering "Ocean Navy Glass Light" works end-to-end 
     // 1. Registry & Validation reflect new theme immediately
     const validation = validateThemeRegistry();
     assert.equal(validation.valid, true, validation.errors.join('; '));
-    assert.equal(validation.activeThemeCount, 26);
-    assert.equal(ALL_THEME_STYLE_MODES.length, 31);
+    assert.equal(validation.activeThemeCount, 3);
+    assert.equal(ALL_THEME_STYLE_MODES.length, 8);
     assert.equal(isActiveCardStyle(sampleId), true);
     assert.equal(getThemeStatus(sampleId), 'active');
     assert.ok(UNIFIED_INTERFACE_THEMES.some((t) => t.id === sampleId));
     assert.ok(THEME_VISUAL_META[sampleId]);
     assert.ok(THEME_BACKGROUND_SPECS[sampleId]);
 
-    // 2. Gallery grouping auto-includes sample theme under deep-ocean family
-    const deepOceanGroup = CARD_STYLE_GROUPS.find((g) => g.id === 'deep-ocean');
-    assert.ok(deepOceanGroup);
-    assert.ok(deepOceanGroup.presets.some((p) => p.id === sampleId));
+    // 2. Gallery grouping auto-includes sample theme under cowhide-leather family
+    const leatherGroup = CARD_STYLE_GROUPS.find((g) => g.id === 'cowhide-leather');
+    assert.ok(leatherGroup);
+    assert.ok(leatherGroup.presets.some((p) => p.id === sampleId));
 
     // 3. Resolver resolves tokens, effectId, counterpart Dark switching, acoustic profile & preview
     const resolved = resolveThemeConfig({ themeId: sampleId });
@@ -617,7 +616,7 @@ test('Extensibility test: Registering "Ocean Navy Glass Light" works end-to-end 
     assert.equal(resolved.effectId, 'liquid-glass');
     assert.equal(resolved.hasDedicatedCss, false);
     assert.equal(resolved.runtimeCssVars['--color-primary'], '#0284C7');
-    assert.equal(resolveCounterpart(sampleId, true), 'deep-ocean');
+    assert.equal(resolveCounterpart(sampleId, true), 'cowhide-leather');
     assert.equal(resolveCounterpart(sampleId, false), sampleId);
 
     const preview = resolveThemePreview(sampleId);
@@ -644,19 +643,19 @@ test('Extensibility test: Registering "Ocean Navy Glass Light" works end-to-end 
     assert.equal(mockRoot.classes.has('dark'), false);
 
     // 5. Isolation check: switching back to a static theme clears all dynamic runtime CSS vars
-    const staticResolved = resolveThemeConfig({ themeId: 'liquid-glass' });
+    const staticResolved = resolveThemeConfig({ themeId: 'cowhide-leather' });
     applyResolvedThemeToDom(staticResolved, {
-      colorSchemeMode: 'light',
+      colorSchemeMode: 'dark',
       targets: { root: mockRoot, body: mockBody },
     });
-    assert.equal(mockRoot.attrs['data-theme-id'], 'liquid-glass');
+    assert.equal(mockRoot.attrs['data-theme-id'], 'cowhide-leather');
     assert.equal(mockRoot.attrs['data-runtime-tokens'], undefined);
     assert.equal(mockRoot.props['--color-primary'], undefined);
   } finally {
-    // Clean up sample theme so production registry stays at the exact 25 curated themes
+    // Clean up sample theme so production registry stays at the exact 2 Cowhide Leather themes
     const removed = unregisterThemeEntry(sampleId);
     assert.equal(removed, true);
-    assert.equal(validateThemeRegistry().activeThemeCount, 25);
+    assert.equal(validateThemeRegistry().activeThemeCount, 2);
     assert.equal(isActiveCardStyle(sampleId), false);
   }
 });
@@ -682,7 +681,7 @@ test('Stage 2: Theme boot script auto-syncs from registry & migration map and ex
   const store = new Map<string, string>([
     [payload.storageKeys.style, 'glassmorphism'],
     [payload.storageKeys.scheme, 'dark'],
-    [payload.storageKeys.themeCornerRadius, JSON.stringify({ 'dark-liquid-glass': 16 })],
+    [payload.storageKeys.themeCornerRadius, JSON.stringify({ 'cowhide-leather': 16 })],
     ['hungthai_about_view_mode', 'bento'],
   ]);
   const attrs: Record<string, string> = {};
@@ -716,20 +715,20 @@ test('Stage 2: Theme boot script auto-syncs from registry & migration map and ex
   const runner = new Function('window', 'document', 'localStorage', inlineScript);
   runner(mockWindow, mockDocument, mockLocalStorage);
 
-  assert.equal(attrs['data-theme-id'], 'dark-liquid-glass');
-  assert.equal(attrs['data-theme-appearance'], 'dark');
-  assert.equal(attrs['data-card-style'], 'dark-liquid-glass');
+  assert.equal(attrs['data-theme-id'], 'cowhide-leather');
+  assert.equal(attrs['data-theme-appearance'], 'color');
+  assert.equal(attrs['data-card-style'], 'cowhide-leather');
   assert.equal(attrs['data-theme-mode'], 'dark');
-  assert.equal(attrs['data-theme-effect'], 'liquid-glass');
-  assert.equal(attrs['data-surface-kind'], 'glass');
+  assert.equal(attrs['data-theme-effect'], 'cowhide-leather');
+  assert.equal(attrs['data-surface-kind'], 'crafted');
   assert.equal(attrs['data-shell-corners-locked'], 'true');
   assert.equal(classes.has('dark'), true);
   assert.equal(styleProps['--radius-header-shape'], '0px 0px 16px 16px');
   assert.equal(styleProps['--radius-footer-shape'], '16px 16px 0px 0px');
-  assert.equal(store.get(payload.storageKeys.style), 'dark-liquid-glass');
+  assert.equal(store.get(payload.storageKeys.style), 'cowhide-leather');
   assert.equal(store.get('hungthai_about_view_mode'), 'bento', 'Boot script must NOT wipe unrelated localStorage keys');
 
-  // Verify v3 storage precedence in boot script
+  // Verify v3 storage precedence in boot script (removed mica-fluent migrates cleanly to light-cowhide-leather)
   store.set(
     payload.storageKeys.themeStorage,
     JSON.stringify({
@@ -737,12 +736,12 @@ test('Stage 2: Theme boot script auto-syncs from registry & migration map and ex
       activeThemeId: 'mica-fluent',
       colorSchemeMode: 'light',
       customizations: {
-        'mica-fluent': { cornerRadius: 22 },
+        'light-cowhide-leather': { cornerRadius: 22 },
       },
     })
   );
   runner(mockWindow, mockDocument, mockLocalStorage);
-  assert.equal(attrs['data-theme-id'], 'mica-fluent');
+  assert.equal(attrs['data-theme-id'], 'light-cowhide-leather');
   assert.equal(attrs['data-theme-appearance'], 'light');
   assert.equal(styleProps['--radius-header-shape'], '0px 0px 22px 22px');
 });
@@ -768,13 +767,13 @@ test('Stage 1 & 3: Legacy wallpaper tagging and CSS cascade layers are intact wi
   assert.ok(wallpapersSrc.includes('export function isVisibleInWallpaperGallery'));
 });
 
-test('Phase 2 Audit (Section XIV): Theme Validation Report passes 25/25 themes with full tokens, capabilities & WCAG contrast', () => {
+test('Phase 2 Audit (Section XIV): Theme Validation Report passes 2/2 themes with full tokens, capabilities & WCAG contrast', () => {
   const report = generateThemeValidationReport();
   assert.equal(report.valid, true, report.registryErrors.join('; '));
-  assert.equal(report.totalThemes, 25);
-  assert.equal(report.passedThemes, 25);
+  assert.equal(report.totalThemes, 2);
+  assert.equal(report.passedThemes, 2);
   assert.equal(report.failedThemes, 0);
-  assert.equal(report.familyCount, 12);
+  assert.equal(report.familyCount, 1);
 
   for (const item of report.themes) {
     assert.equal(item.status, 'PASS', `Theme ${item.themeId} failed: ${item.errors.join('; ')}`);
@@ -809,15 +808,15 @@ test('Phase 2 Audit (Section XIV): Incomplete or capability-violating new theme 
   );
   assert.equal(isActiveCardStyle('broken-half-theme'), false);
 
-  // Also reject a matte/flat theme claiming capabilities.blur = true
-  const baseFlat = ACTIVE_THEME_REGISTRY['flat-soft-ui'];
-  const invalidBlurFlat: UnifiedThemeEntry = {
-    ...baseFlat,
-    id: 'invalid-blur-flat',
+  // Also reject a crafted leather theme claiming capabilities.blur = true
+  const baseCrafted = ACTIVE_THEME_REGISTRY['cowhide-leather'];
+  const invalidBlurCrafted: UnifiedThemeEntry = {
+    ...baseCrafted,
+    id: 'invalid-blur-crafted',
     capabilities: { blur: true },
-    config: { ...baseFlat.config, id: 'invalid-blur-flat' },
+    config: { ...baseCrafted.config, id: 'invalid-blur-crafted' },
   };
-  const blurCheck = validateThemeEntry(invalidBlurFlat);
+  const blurCheck = validateThemeEntry(invalidBlurCrafted);
   assert.equal(blurCheck.valid, false);
   assert.equal(blurCheck.capabilitiesValid, false);
 });
@@ -829,7 +828,7 @@ test('Phase 2 Audit (Section XIII): CSS Isolation Audit across all src/styles/th
     .readdirSync(themesDir)
     .filter((f) => f.endsWith('.css'));
 
-  assert.ok(themeCssFiles.length >= 10, 'Expected theme CSS files in src/styles/themes');
+  assert.ok(themeCssFiles.length >= 2, 'Expected Cowhide Leather theme CSS files in src/styles/themes');
 
   const legacyDeletedIds = [
     'glassmorphism',
@@ -951,104 +950,37 @@ test('Architecture Invariants: ONE THEME DOM ADAPTER & ONE STORAGE STRATEGY', ()
   }
 });
 
-test('4 New Material Theme Families (Porcelain Ceramic, Brushed Metal, Velvet Fabric, Marble Stone) enforce crafted surface rules & Light/Dark counterparts', () => {
-  const newMaterialFamilies = [
-    {
-      familyId: 'porcelain-ceramic',
-      effectId: 'porcelain-ceramic',
-      lightId: 'porcelain-ceramic-light',
-      darkId: 'porcelain-ceramic-dark',
-      cssFile: 'src/styles/themes/porcelain-ceramic.css',
-    },
-    {
-      familyId: 'brushed-metal',
-      effectId: 'brushed-metal',
-      lightId: 'brushed-metal-light',
-      darkId: 'brushed-metal-dark',
-      cssFile: 'src/styles/themes/brushed-metal.css',
-    },
-    {
-      familyId: 'velvet-fabric',
-      effectId: 'velvet-fabric',
-      lightId: 'velvet-fabric-light',
-      darkId: 'velvet-fabric-dark',
-      cssFile: 'src/styles/themes/velvet-fabric.css',
-    },
-    {
-      familyId: 'marble-stone',
-      effectId: 'marble-stone',
-      lightId: 'marble-stone-light',
-      darkId: 'marble-stone-dark',
-      cssFile: 'src/styles/themes/marble-stone.css',
-    },
-  ] as const;
-
+test('Default Cowhide Leather family (Light & Dark) enforces crafted surface rules & Light/Dark counterparts', () => {
   const rootDir = process.cwd();
-
-  for (const spec of newMaterialFamilies) {
-    const group = CARD_STYLE_GROUPS.find((g) => g.id === spec.familyId);
-    assert.ok(group, `Missing family group ${spec.familyId}`);
-    assert.equal(group.presets.length, 2);
-
-    for (const presetId of [spec.lightId, spec.darkId] as const) {
-      assert.equal(isActiveCardStyle(presetId), true);
-      const resolved = resolveThemeConfig({ themeId: presetId });
-      assert.equal(resolved.familyId, spec.familyId);
-      assert.equal(resolved.effectId, spec.effectId);
-      assert.equal(resolved.effect.surfaceKind, 'crafted');
-      assert.equal(resolved.capabilities.blur, false, `${presetId} must not enable blur`);
-      assert.equal(resolved.capabilities.glass, false, `${presetId} must not enable glass`);
-      assert.equal(resolved.capabilities.shadow, true);
-      assert.equal(resolved.capabilities.texture, true);
-      assert.deepEqual(resolved.entry.defaultGlass, { cardOpacity: 100, blurIntensity: 0 });
-    }
-
-    assert.equal(resolveCounterpart(spec.lightId, true), spec.darkId);
-    assert.equal(resolveCounterpart(spec.darkId, false), spec.lightId);
-    assert.equal(resolveCounterpart(spec.lightId), spec.darkId);
-    assert.equal(resolveCounterpart(spec.darkId), spec.lightId);
-
-    const cssContent = fs.readFileSync(path.join(rootDir, spec.cssFile), 'utf8');
-    assert.ok(cssContent.includes(`data-card-style="${spec.lightId}"`));
-    assert.ok(cssContent.includes(`data-card-style="${spec.darkId}"`));
-    assert.ok(cssContent.includes('--shell-surface-shadow:'));
-    assert.ok(cssContent.includes('--material-texture:'));
-  }
-});
-
-test('Soft Elevated Glass family (Light & Dark) copies Flat Soft palette with Glass Layer Card capabilities', () => {
-  const rootDir = process.cwd();
-  const group = CARD_STYLE_GROUPS.find((g) => g.id === 'soft-elevated-ui');
-  assert.ok(group, 'Missing soft-elevated-ui family group');
+  const group = CARD_STYLE_GROUPS.find((g) => g.id === 'cowhide-leather');
+  assert.ok(group, 'Missing cowhide-leather family group');
   assert.equal(group.presets.length, 2);
 
-  for (const presetId of ['soft-elevated-ui', 'dark-soft-elevated-ui'] as const) {
+  for (const presetId of ['light-cowhide-leather', 'cowhide-leather'] as const) {
     assert.equal(isActiveCardStyle(presetId), true);
     const resolved = resolveThemeConfig({ themeId: presetId });
-    assert.equal(resolved.familyId, 'soft-elevated-ui');
-    assert.equal(resolved.effectId, 'soft-elevated-ui');
-    assert.equal(resolved.effect.surfaceKind, 'glass');
-    assert.equal(resolved.entry.nativeSurfaceDepth, 'depth');
-    assert.equal(resolved.capabilities.glass, true);
-    assert.equal(resolved.capabilities.blur, true);
+    assert.equal(resolved.familyId, 'cowhide-leather');
+    assert.equal(resolved.effectId, 'cowhide-leather');
+    assert.equal(resolved.effect.surfaceKind, 'crafted');
+    assert.equal(resolved.capabilities.blur, false, `${presetId} must not enable blur`);
+    assert.equal(resolved.capabilities.glass, false, `${presetId} must not enable glass`);
     assert.equal(resolved.capabilities.shadow, true);
+    assert.equal(resolved.capabilities.texture, true);
+    assert.deepEqual(resolved.entry.defaultGlass, { cardOpacity: 100, blurIntensity: 0 });
   }
 
-  assert.equal(resolveCounterpart('soft-elevated-ui', true), 'dark-soft-elevated-ui');
-  assert.equal(resolveCounterpart('dark-soft-elevated-ui', false), 'soft-elevated-ui');
+  assert.equal(resolveCounterpart('light-cowhide-leather', true), 'cowhide-leather');
+  assert.equal(resolveCounterpart('cowhide-leather', false), 'light-cowhide-leather');
+  assert.equal(resolveCounterpart('light-cowhide-leather'), 'cowhide-leather');
+  assert.equal(resolveCounterpart('cowhide-leather'), 'light-cowhide-leather');
 
-  const flatLight = resolveTheme('flat-soft-ui').colorPalette;
-  const elevatedLight = resolveTheme('soft-elevated-ui').colorPalette;
-  assert.equal(elevatedLight.brand.primary, flatLight.brand.primary);
-  assert.equal(elevatedLight.background.pageBg, flatLight.background.pageBg);
-
-  const cssContent = fs.readFileSync(path.join(rootDir, 'src/styles/themes/soft-elevated-ui.css'), 'utf8');
-  assert.ok(cssContent.includes('data-card-style="soft-elevated-ui"'));
-  assert.ok(cssContent.includes('data-card-style="dark-soft-elevated-ui"'));
-  assert.ok(cssContent.includes('backdrop-filter:'));
+  const darkCss = fs.readFileSync(path.join(rootDir, 'src/styles/themes/cowhide-leather.css'), 'utf8');
+  const lightCss = fs.readFileSync(path.join(rootDir, 'src/styles/themes/light-cowhide-leather.css'), 'utf8');
+  assert.ok(darkCss.includes('data-card-style="cowhide-leather"'));
+  assert.ok(lightCss.includes('data-card-style="light-cowhide-leather"'));
 });
 
-test('Shell Visual Parity & Component Coverage Contract across all 25 active themes', () => {
+test('Shell Visual Parity & Component Coverage Contract across all active themes', () => {
   const rootDir = process.cwd();
 
   // 1. Verify runtime token builder emits unified shell parity and component coverage tokens
@@ -1097,7 +1029,7 @@ test('Shell Visual Parity & Component Coverage Contract across all 25 active the
   assert.ok(runtimeCss.includes('[data-shell-surface="main"]'));
 });
 
-test('Dedicated Component Presets (buttons, weatherCard, circleStage) & External Pin Button Contract across all 25 active themes', () => {
+test('Dedicated Component Presets (buttons, weatherCard, circleStage) & External Pin Button Contract across all active themes', () => {
   const rootDir = process.cwd();
 
   // 1. Every active theme resolves dedicated buttons, weatherCard (with 3D SVG iconPalette), and circleStage presets
@@ -1168,7 +1100,7 @@ test('Dedicated Component Presets (buttons, weatherCard, circleStage) & External
   assert.ok(themeRegistrySrc.includes('GHI CHÚ GHI NHỚ KHI THÊM GIAO DIỆN MỚI'));
 });
 
-test('Dynamic Website Color System & 48 Theme Palette Tokens normalize all 25 themes and Section 4 material palettes', () => {
+test('Dynamic Website Color System & 48 Theme Palette Tokens normalize Cowhide Leather Light & Dark palettes', () => {
   assert.equal(REQUIRED_THEME_COLOR_CSS_VARS.length, 48);
 
   // 1. Every active theme emits all 48 standardized --theme-* color tokens and 5 Theme Gallery swatches
@@ -1198,73 +1130,20 @@ test('Dynamic Website Color System & 48 Theme Palette Tokens normalize all 25 th
     assert.equal(preview.swatches[4].color, resolved.colorPalette.brand.accent);
   }
 
-  // 2. Verify Section 4 characteristic Color Identities for Porcelain Ceramic (Qinghua), Brushed Metal, Velvet Fabric, Marble Stone
-  const porcelainLight = resolveTheme('porcelain-ceramic-light').colorPalette;
-  const porcelainDark = resolveTheme('porcelain-ceramic-dark').colorPalette;
-  assert.equal(porcelainLight.background.pageBg, '#F4F8FF'); // Porcelain Sky Ivory
-  assert.equal(porcelainLight.surface.surface, '#FFFFFF'); // Pure Qinghua Porcelain
-  assert.equal(porcelainLight.brand.primary, '#1D4ED8'); // Imperial Cobalt Blue
-  assert.equal(porcelainLight.brand.secondary, '#1E3A8A'); // Deep Kiln Navy Cobalt
-  assert.equal(porcelainLight.brand.accent, '#C59B4E'); // Kiln Gold Trim
-  assert.equal(porcelainDark.background.pageBg, '#071022'); // Deep Kiln Indigo
-  assert.equal(porcelainDark.surface.surface, '#0F1D38'); // Night Porcelain Navy
-  assert.equal(porcelainDark.brand.primary, '#60A5FA'); // Luminous Azure Cobalt
-  assert.equal(porcelainDark.brand.secondary, '#3B82F6'); // Sapphire Glaze
-  assert.equal(porcelainDark.brand.accent, '#E2B86B'); // Imperial Gold Rim
+  // 2. Verify Cowhide Leather Light & Dark Color Identities are distinct and well-formed
+  const leatherDark = resolveTheme('cowhide-leather').colorPalette;
+  const leatherLight = resolveTheme('light-cowhide-leather').colorPalette;
+  assert.notEqual(leatherDark.background.pageBg, leatherLight.background.pageBg);
+  assert.notEqual(leatherDark.surface.surface, leatherLight.surface.surface);
+  assert.notEqual(leatherDark.brand.primary, leatherLight.brand.primary);
 
-  const metalLight = resolveTheme('brushed-metal-light').colorPalette;
-  const metalDark = resolveTheme('brushed-metal-dark').colorPalette;
-  assert.equal(metalLight.background.pageBg, '#ECEFF3'); // Platinum
-  assert.equal(metalLight.surface.surface, '#F5F7FA'); // Brushed Silver
-  assert.equal(metalLight.brand.primary, '#3B526B'); // Titanium
-  assert.equal(metalLight.brand.secondary, '#5C6B7D'); // Cool Graphite
-  assert.equal(metalLight.brand.accent, '#B89E78'); // Champagne Silver
-  assert.equal(metalDark.background.pageBg, '#12151A'); // Black Chrome
-  assert.equal(metalDark.surface.surface, '#1C2129'); // Gunmetal
-  assert.equal(metalDark.brand.primary, '#93B4D8'); // Metallic Silver Accent
-  assert.equal(metalDark.brand.secondary, '#6884A3'); // Dark Titanium
-  assert.equal(metalDark.brand.accent, '#C5CED9'); // Deep Graphite
-
-  const velvetLight = resolveTheme('velvet-fabric-light').colorPalette;
-  const velvetDark = resolveTheme('velvet-fabric-dark').colorPalette;
-  assert.equal(velvetLight.background.pageBg, '#F9F2EE'); // Champagne Cream
-  assert.equal(velvetLight.background.pageBgSecondary, '#F2E4DE'); // Rose Beige
-  assert.equal(velvetLight.brand.primary, '#9E3B68'); // Dusty Pink
-  assert.equal(velvetLight.brand.secondary, '#7D5BA6'); // Soft Lavender
-  assert.equal(velvetLight.brand.accent, '#A67C62'); // Warm Taupe
-  assert.equal(velvetDark.background.pageBg, '#160F19'); // Deep Plum
-  assert.equal(velvetDark.background.pageBgSecondary, '#1B162A'); // Midnight Blue
-  assert.equal(velvetDark.surface.surface, '#241320'); // Burgundy
-  assert.equal(velvetDark.brand.primary, '#E68AAE'); // Velvet Rose
-  assert.equal(velvetDark.brand.secondary, '#9D72E8'); // Royal Purple
-  assert.equal(velvetDark.brand.accent, '#38B28B'); // Emerald
-
-  const marbleLight = resolveTheme('marble-stone-light').colorPalette;
-  const marbleDark = resolveTheme('marble-stone-dark').colorPalette;
-  assert.equal(marbleLight.background.pageBg, '#F6F4EF'); // Ivory Marble
-  assert.equal(marbleLight.surface.surface, '#FAF9F6'); // Carrara White
-  assert.equal(marbleLight.brand.primary, '#9A6B2F'); // Muted Gold
-  assert.equal(marbleLight.brand.secondary, '#6E6A63'); // Marble Gray
-  assert.equal(marbleLight.brand.accent, '#C5A880'); // Calacatta Beige
-  assert.equal(marbleDark.background.pageBg, '#111317'); // Nero Marquina
-  assert.equal(marbleDark.background.pageBgSecondary, '#171A20'); // Deep Charcoal
-  assert.equal(marbleDark.surface.surface, '#1B1E24'); // Black Marble
-  assert.equal(marbleDark.surface.surfaceSecondary, '#20242C'); // Graphite
-  assert.equal(marbleDark.brand.primary, '#D6AE66'); // Imperial Gold
-  assert.equal(marbleDark.brand.secondary, '#9EA8B6'); // Silver Vein
-
-  // 3. Switching across opposite themes updates all 48 --theme-* CSS variables on root.style with zero residual leakage
+  // 3. Switching between Dark and Light Cowhide Leather updates all 48 --theme-* CSS variables cleanly
   const mockRoot = createMockDomElement();
   const mockBody = createMockDomElement();
   const switchingSequence = [
-    'deep-ocean',
-    'porcelain-ceramic-light',
-    'brushed-metal-dark',
-    'velvet-fabric-light',
-    'marble-stone-dark',
     'cowhide-leather',
-    'walnut-wood',
-    'liquid-glass',
+    'light-cowhide-leather',
+    'cowhide-leather',
   ] as const;
 
   let previousPrimary = '';

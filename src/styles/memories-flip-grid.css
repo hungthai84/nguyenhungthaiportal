@@ -1,6 +1,7 @@
 /* ========================================================================= */
-/* MEMORIES PAGE: FLIP EXPANDABLE EDITORIAL PHOTO GRID                       */
-/* Smooth 1x1 -> 2x2 FLIP expansion, 13-stop eased HSL overlay (--max),      */
+/* MEMORIES PAGE: PINTEREST MASONRY WATERFALL + FLIP CLICK-TO-EXPAND GRID    */
+/* Authentic multi-column Pinterest masonry packing (8px row tracks + dense  */
+/* flow) combined with smooth FLIP 2-column expansion, 13-stop HSL overlay,  */
 /* slide-up details-view, Move-to-top & A-Z FLIP reorder                     */
 /* ========================================================================= */
 
@@ -12,10 +13,11 @@
 
 .memories-flip-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-auto-rows: minmax(14.5rem, max-content);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 8px;
   grid-auto-flow: row dense;
-  gap: 1rem;
+  column-gap: 12px;
+  row-gap: 0px;
   width: 100%;
   max-width: 100%;
   margin: 0;
@@ -24,19 +26,24 @@
   box-sizing: border-box;
 }
 
-@media (min-width: 560px) {
+@media (min-width: 720px) {
   .memories-flip-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: minmax(15rem, max-content);
-    gap: 1.125rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 14px;
   }
 }
 
 @media (min-width: 1024px) {
   .memories-flip-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: minmax(15.5rem, max-content);
-    gap: 1.25rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 14px;
+  }
+}
+
+@media (min-width: 1340px) {
+  .memories-flip-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 16px;
   }
 }
 
@@ -45,46 +52,49 @@
   --overlayS: 23%;
   --overlayL: 24%;
   --mem-overlay-max: 0;
+  --pin-row-span: 32;
 
   position: relative;
   overflow: hidden;
   min-width: 0;
-  min-height: 14.5rem;
-  border-radius: var(--radius-image, var(--radius-card, var(--radius-global, 14px)));
-  border: 1px solid var(--surface-secondary-border, var(--border-subcard, rgba(255, 255, 255, 0.18)));
-  box-shadow: var(--surface-secondary-shadow, var(--shadow-card, 0 8px 22px rgba(15, 23, 42, 0.14)));
-  background: #0f172a;
-  cursor: pointer;
+  grid-row: span var(--pin-row-span);
+  margin-bottom: 14px;
+  border-radius: var(--radius-image, var(--radius-card, var(--radius-global, 16px)));
+  border: 1px solid var(--ums-section-border, var(--surface-secondary-border, var(--border-subcard, rgba(255, 255, 255, 0.16))));
+  box-shadow: var(--ums-section-shadow, var(--surface-secondary-shadow, var(--shadow-card, 0 6px 18px rgba(15, 23, 42, 0.14))));
+  background: var(--ums-subcard-bg, var(--bg-card, #0f172a));
+  cursor: zoom-in;
   user-select: none;
   isolation: isolate;
   transition:
     --mem-overlay-max 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
 }
 
-.memories-flip-article:hover {
-  border-color: color-mix(in srgb, var(--color-primary, #6366f1) 48%, rgba(255, 255, 255, 0.35));
-  box-shadow: 0 16px 34px -10px rgba(15, 23, 42, 0.28);
+.memories-flip-article:not(.is-details):hover {
+  border-color: color-mix(in srgb, var(--color-primary, #e60023) 48%, rgba(255, 255, 255, 0.38));
+  box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.32);
 }
 
 .memories-flip-article.is-details {
   --mem-overlay-max: 1;
-  min-height: 24rem;
+  grid-column: 1 / -1;
+  grid-row: span 48 !important;
   cursor: default;
-  border-color: color-mix(in srgb, var(--color-primary, #6366f1) 62%, rgba(255, 255, 255, 0.42));
-  box-shadow: 0 22px 44px -12px rgba(15, 23, 42, 0.36);
+  z-index: 4;
+  border-color: color-mix(in srgb, var(--color-primary, #6366f1) 62%, rgba(255, 255, 255, 0.44));
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.42);
 }
 
 @media (min-width: 560px) {
   .memories-flip-article.is-details {
-    grid-row: span 2;
     grid-column: span 2;
-    min-height: 31rem;
+    grid-row: span 56 !important;
   }
 }
 
-/* Curated Mood Palettes Cycling Across Cards (Inspired by Reference HSL Hues) */
+/* Curated Mood Palettes Cycling Across Cards */
 .memories-flip-article[data-tone="0"] {
   --overlayH: 263;
   --overlayS: 26%;
@@ -136,27 +146,53 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
 
 .memories-flip-article:not(.is-details):hover .memories-flip-media img {
-  transform: scale(1.045);
+  transform: scale(1.04);
+  filter: brightness(0.92);
 }
 
-/* Subtle Top Legibility Scrim for Collapsed Title */
+/* Subtle Top & Bottom Legibility Scrims (Clean Pinterest Pin Look) */
 .memories-flip-top-scrim {
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 52%;
+  inset: 0;
   pointer-events: none;
   z-index: 1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 14, 26, 0.42) 0%,
+      rgba(10, 14, 26, 0) 32%,
+      rgba(10, 14, 26, 0.14) 64%,
+      rgba(10, 14, 26, 0.78) 100%
+    );
+  transition: opacity 0.35s ease;
+}
+
+.memories-flip-article.is-details .memories-flip-top-scrim {
   background: linear-gradient(
     180deg,
-    rgba(10, 14, 26, 0.68) 0%,
-    rgba(10, 14, 26, 0.28) 54%,
+    rgba(10, 14, 26, 0.64) 0%,
+    rgba(10, 14, 26, 0.24) 48%,
     rgba(10, 14, 26, 0) 100%
   );
-  transition: opacity 0.35s ease;
+}
+
+/* Quick Pinterest Floating Action Pill on Hover (Collapsed Pins) */
+.memories-pin-quick-zoom {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.94);
+  transition:
+    opacity 0.22s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+}
+
+.memories-flip-article:not(.is-details):is(:hover, :focus-within) .memories-pin-quick-zoom {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 /* 13-Stop Smooth Eased Overlay Scrim Modulated by --mem-overlay-max */
@@ -164,11 +200,10 @@
   position: relative;
   z-index: 2;
   height: 100%;
-  min-height: inherit;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(0.95rem, 2.2vmin, 1.75rem);
+  padding: clamp(0.65rem, 1.5vmin, 1rem);
   background: linear-gradient(
     0deg,
     hsla(var(--overlayH), var(--overlayS), var(--overlayL), calc(0.98 * var(--mem-overlay-max))) 0%,
@@ -187,22 +222,37 @@
   );
 }
 
+.memories-flip-article.is-details .memories-flip-description {
+  padding: clamp(0.95rem, 2.2vmin, 1.6rem);
+}
+
+/* Collapsed Pinterest Bottom Caption */
+.memories-pin-collapsed-caption {
+  transition: opacity 0.28s ease, transform 0.3s ease;
+}
+
+.memories-flip-article.is-details .memories-pin-collapsed-caption {
+  display: none;
+}
+
 /* Slide-Up Details Content (.details-view) */
 .memories-flip-details-view {
   color: #ffffff;
   opacity: 0;
   transform: translateY(36px);
   pointer-events: none;
+  display: none;
   transition:
     opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .memories-flip-article.is-details .memories-flip-details-view {
+  display: flex;
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
-  transition-delay: 0.16s;
+  transition-delay: 0.14s;
 }
 
 .memories-flip-action-btn {
@@ -241,7 +291,8 @@
   .memories-flip-article,
   .memories-flip-media img,
   .memories-flip-details-view,
-  .memories-flip-action-btn {
+  .memories-flip-action-btn,
+  .memories-pin-quick-zoom {
     transition: none !important;
   }
 }

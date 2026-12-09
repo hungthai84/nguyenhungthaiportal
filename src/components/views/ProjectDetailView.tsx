@@ -488,7 +488,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                                   <span>{obj.title}</span>
                                 </div>
                                 {obj.items[0] && (
-                                  <p className="typo-label text-[var(--text-secondary)] pl-5 leading-snug">
+                                  <p className="typo-caption text-[var(--text-secondary)] pl-5 leading-snug">
                                     • {obj.items[0]}
                                   </p>
                                 )}

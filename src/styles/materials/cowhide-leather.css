@@ -1,29 +1,90 @@
 /* ========================================================================= */
-/* MATERIAL: COWHIDE LEATHER (DA BÒ THỦ CÔNG)                                */
-/* Full-grain pebbled leather texture + perimeter stitch accent at edge only */
+/* MATERIAL: COWHIDE LEATHER (DA BÒ THỦ CÔNG — ĐƯỜNG LINE CHỈ KHÂU TAY)     */
+/* Full-grain pebbled cowhide leather texture + saddle-stitch dashed line    */
+/* across Header, Footer, Main Cards, L2/L3 Cards, Menu Icons, Contact List, */
+/* Theme Switcher Popup, Pagination Capsule, Pin Icon, Modals & Controls.    */
 /* ========================================================================= */
 
-html[data-ums="active"][data-material-id="cowhide-leather"] :is(
+/* Light UMS Cowhide Leather (Exact L1 Shell Parity: Header === Main Card === Footer) */
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] :is(
   #app-header,
   #app-footer,
+  #footer-nav-capsule,
+  #weather-widget-card,
+  #mobile-floating-page-nav > div,
+  [data-shell-surface="header"],
   [data-shell-surface="main"],
+  [data-shell-surface="footer"],
   .page-main-card,
-  [data-main-card="true"]
-):not(#pdf-page-container) {
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  [id^="home-main-card-"],
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card.service-expanded-theme-sync,
+  #horoscope-page-shell .horoscope-bento-main-card,
+  #horoscope-card-1,
+  .horoscope-cosmic-universe .luopan-ring-surface,
+  [id^="letter-card-"]
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background-color: #EEDBC0;
   background-image:
     var(--ums-ambient-light),
     var(--ums-texture-pattern),
     var(--ums-main-bg);
   background-size: auto, 6px 6px, auto;
+  outline: 1.5px dashed var(--ums-edge-detail-color);
+  outline-offset: -5px;
 }
 
-/* Perimeter saddle-stitch accent placed strictly along outer edge, never crossing text */
-html[data-ums="active"][data-material-id="cowhide-leather"] :is(
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] :is(
   [data-section-card="true"],
+  [data-element-type="card"],
+  [data-ui="card"],
   .bento-card,
+  .bento-item,
+  .bento-studio-card,
   .glass-card,
-  .theme-modal-card
-):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not(#card-main-letter-content) {
+  .service-card,
+  .domain-card,
+  .project-card,
+  .project-detail-section-card,
+  .education-card,
+  .education-course-card,
+  .exp-section-card,
+  .exp-bento-surface-card,
+  .exp-detail-card,
+  .exp-story-card,
+  #experience-job-detail-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .system-card-tile,
+  .drmario-v2-card,
+  .swot-quadrant-card,
+  .theme-preset-card,
+  .material-preset-card,
+  .wallpaper-grid-card,
+  .memory-flip-card-front,
+  .memory-flip-card-back,
+  .video-stage-surface,
+  [data-media-card="video"],
+  .home-hero-card,
+  #home-video-card,
+  #intro-video-card,
+  #experience-2026-video-card,
+  #bento-letter-video,
+  #interview-questions-card,
+  #systems-intro-video-stage,
+  #horoscope-page-shell .horoscope-bento-studio-card,
+  .theme-modal-card,
+  .horoscope-cosmic-universe .scroll-parchment,
+  .nht-bento-item,
+  .nht-timeline-container
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):not(#project-detail-banner):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
+  background-color: #F5E8D5;
   outline: 1px dashed var(--ums-edge-detail-color);
   outline-offset: -5px;
   background-image:
@@ -32,10 +93,635 @@ html[data-ums="active"][data-material-id="cowhide-leather"] :is(
   background-size: 6px 6px, auto;
 }
 
-html[data-ums="active"][data-material-id="cowhide-leather"] :is(
-  #app-header,
-  #app-footer
-) {
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] :is(
+  [data-subcard="true"],
+  [data-sub-card="true"],
+  .sub-card,
+  .nested-card,
+  [data-mini-card="true"],
+  .mini-card,
+  .metric-mini-card,
+  .sys-bento-subtile,
+  .edu-bento-subtile,
+  .service-bento-subtile,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .exp-inner-tile,
+  .exp-task-item,
+  .exp-quote-box,
+  .education-subcard,
+  .project-detail-subcard,
+  .about-stack-card,
+  .about-info-chip,
+  .theme-modal-subcard,
+  .subcard-drag-handle,
+  .horoscope-cosmic-universe .scroll-sync-block:not(.is-speaking),
+  .horoscope-cosmic-universe .compat-input-row,
+  .horoscope-cosmic-universe .compat-score-circle,
+  .nht-timeline-item,
+  [data-letter-pillar]
+):not(#card-main-letter-content):not([data-multicolor-bento="true"]):not(#pdf-page-container):not(#pdf-page-container *) {
+  background-color: #FAF3E8;
   outline: 1px dashed var(--ums-edge-detail-color);
   outline-offset: -4px;
+  background-image:
+    var(--ums-texture-pattern),
+    var(--ums-subcard-bg);
+  background-size: 6px 6px, auto;
+  border-color: var(--ums-subcard-border);
+  box-shadow: var(--ums-subcard-shadow);
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] body :is(
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  .spring-dropdown-menu,
+  .theme-popup,
+  .about-toast-card,
+  .banner-dropdown-menu
+) {
+  background-image:
+    var(--ums-ambient-light),
+    var(--ums-texture-pattern),
+    var(--ums-popup-bg);
+  background-size: auto, 6px 6px, auto;
+  border-color: var(--ums-popup-border);
+  outline: 1.5px dashed var(--ums-edge-detail-color);
+  outline-offset: -5px;
+  box-shadow: var(--ums-popup-shadow);
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] body :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-appearance-bar, .footer-theme-group-row, .theme-dropdown-option) {
+  background-image:
+    var(--ums-texture-pattern),
+    var(--ums-subcard-bg);
+  background-size: 6px 6px, auto;
+  border-color: var(--ums-subcard-border);
+  outline: 1px dashed var(--ums-edge-detail-color);
+  outline-offset: -3px;
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] body :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option):is(:hover, [data-selected="true"]) {
+  background-image:
+    var(--ums-ambient-light),
+    var(--ums-texture-pattern),
+    linear-gradient(155deg, #A45724 0%, #8B4513 58%, #6B320B 100%);
+  background-size: auto, 6px 6px, auto;
+  border-color: rgba(232, 202, 164, 0.72);
+  outline: 1px dashed rgba(255, 248, 232, 0.78);
+  outline-offset: -3px;
+  color: #FFFDF8;
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] body :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option):is(:hover, [data-selected="true"]) :is(span, svg) {
+  color: #FFFDF8;
+}
+
+/* Light UMS Cowhide Leather Interactive Buttons (Pebbled Grain + Saddle Stitch) */
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] body :is(
+  button.nav-pill,
+  .nav-item-btn,
+  #app-header .nav-item-btn,
+  #app-footer .nav-item-btn,
+  #header-btn-hungthai-avatar,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-theme-mode-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #footer-prev-btn,
+  #footer-next-btn,
+  #mobile-floating-prev-btn,
+  #mobile-floating-next-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #mobile-drawer-close-btn,
+  .hsb-sign-plaque,
+  .radial-contact-pill,
+  .banner-control-pill,
+  .subcard-reorder-btn,
+  .ums-surface-btn,
+  .theme-modal-close,
+  .theme-prev-next-btn,
+  .theme-capsule-btn,
+  .theme-back-to-top-btn,
+  .nav-arrow-btn,
+  #about-nav-left-btn,
+  #about-nav-right-btn,
+  #pdf-back-to-top-btn,
+  #home-hero-cta-secondary,
+  .service-filter-btn,
+  .interactive-chip,
+  .swot-control-pill,
+  .exp-bento-rect-btn,
+  .project-card-btn-secondary,
+  .project-detail-chip,
+  .project-detail-toc-btn,
+  .u308-v,
+  .u050-btn,
+  .drmario-v2-action:not(.drmario-v2-action--primary),
+  .memories-flip-action-btn,
+  .edu-room-tab,
+  .edu-wood-nav-btn,
+  .edu-shelf-replay-btn,
+  .edu-shelf-timeline-node,
+  .theme-flip-btn,
+  .theme-flip-back-btn,
+  .theme-edit-expand-btn,
+  .video-material-capsule,
+  .video-material-capsule-icon-btn,
+  #ai-chat-reset-btn,
+  #ai-sample-back-to-categories-btn,
+  #ai-assistant-droptop-menu-btn,
+  #ai-assistant-talk-toggle-button,
+  #nav-sound-global-toggle-btn,
+  #nav-sound-reset-btn,
+  [id^="nav-sound-preview-"],
+  #mobile-menu-util-wallpaper,
+  #mobile-menu-util-audio,
+  #mobile-menu-util-weather,
+  #mobile-menu-util-ai,
+  #mobile-menu-doc-view-cv,
+  #mobile-menu-doc-download-pdf,
+  #mobile-menu-doc-portfolio,
+  #mobile-menu-doc-copy-contact,
+  .horoscope-cosmic-universe .scroll-sync-block:not(.is-speaking),
+  .horoscope-cosmic-universe .compat-input-row,
+  .horoscope-cosmic-universe .chapter-pill:not(.is-active),
+  .horoscope-cosmic-universe .footer-btn,
+  .horoscope-cosmic-universe .footer-status-pill,
+  .horoscope-cosmic-universe .compat-preset-chip:not(.is-selected)
+):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"]) {
+  background-image:
+    var(--ums-ambient-light),
+    var(--ums-texture-pattern),
+    var(--ums-button-bg);
+  background-size: auto, 6px 6px, auto;
+  border-color: var(--ums-button-border);
+  outline: 1px dashed var(--ums-edge-detail-color);
+  outline-offset: -3.5px;
+  box-shadow: var(--ums-button-shadow);
+  color: var(--text-primary);
+}
+
+/* ========================================================================= */
+/* DARK UMS COWHIDE LEATHER (DA BÒ THỦ CÔNG TỐI — FULL-GRAIN + SADDLE STITCH)*/
+/* ========================================================================= */
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] {
+  --cowhide-dark-tex: url("../../assets/images/cowhide_leather_dark_texture_1796783177305.jpg");
+  --cowhide-dark-stitch: rgba(245, 222, 179, 0.62);
+  --cowhide-dark-stitch-soft: rgba(245, 222, 179, 0.48);
+  --cowhide-dark-stitch-active: rgba(255, 248, 220, 0.92);
+  --cowhide-dark-border: #2E170A;
+  --cowhide-dark-border-soft: #3D210E;
+  --cowhide-dark-shell-shadow:
+    0 22px 48px -12px rgba(8, 3, 1, 0.80),
+    0 10px 24px -6px rgba(24, 11, 4, 0.62),
+    inset 0 1.5px 3px rgba(255, 224, 182, 0.24),
+    inset 0 -3px 7px rgba(10, 4, 1, 0.64);
+  --cowhide-dark-card-shadow:
+    0 16px 34px -10px rgba(8, 3, 1, 0.72),
+    inset 0 1.5px 2.5px rgba(255, 224, 182, 0.22),
+    inset 0 -3px 6px rgba(10, 4, 1, 0.58);
+  --cowhide-dark-subcard-shadow:
+    0 10px 22px -6px rgba(8, 3, 1, 0.58),
+    inset 0 1px 2px rgba(255, 224, 182, 0.18),
+    inset 0 -2px 5px rgba(10, 4, 1, 0.52);
+  --cowhide-dark-btn-shadow:
+    0 8px 18px -4px rgba(8, 3, 1, 0.62),
+    inset 0 1.5px 2px rgba(255, 224, 182, 0.24),
+    inset 0 -2px 4px rgba(10, 4, 1, 0.54);
+  --cowhide-dark-btn-active-shadow:
+    0 12px 26px -5px rgba(180, 83, 9, 0.48),
+    0 0 16px rgba(253, 230, 138, 0.20),
+    inset 0 1.5px 2px rgba(255, 245, 214, 0.42),
+    inset 0 -2px 5px rgba(68, 28, 6, 0.56);
+}
+
+/* 1. PRIMARY SHELLS: Header, Footer & Main Page Cards */
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] :is(
+  #app-header,
+  #app-footer,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  [id$="-main-card"],
+  #home-main-card,
+  [id^="home-main-card-"],
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card.service-expanded-theme-sync,
+  #horoscope-page-shell .horoscope-bento-main-card,
+  #horoscope-card-1,
+  #horoscope-cards-track > .page-main-card,
+  #horoscope-cards-track > [data-main-card="true"],
+  #horoscope-cards-track > [id^="horoscope-card-"],
+  .horoscope-cosmic-universe .luopan-ring-surface,
+  [id^="letter-card-"]
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background-color: #3E2210;
+  background-image:
+    linear-gradient(148deg, rgba(84, 48, 22, 0.78) 0%, rgba(50, 27, 12, 0.86) 54%, rgba(64, 36, 16, 0.82) 100%),
+    var(--cowhide-dark-tex);
+  background-size: 100% 100%, 420px auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+  border: 2px solid var(--cowhide-dark-border);
+  outline: 1.5px dashed var(--cowhide-dark-stitch);
+  outline-offset: -6px;
+  box-shadow: var(--cowhide-dark-shell-shadow);
+  color: #FFF8EC;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* 2. LEVEL 2 CARDS: Section, Bento, Service, Project, Education, Systems, Video & Preset Cards */
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] :is(
+  [data-section-card="true"],
+  [data-element-type="card"],
+  [data-ui="card"],
+  .bento-card,
+  .bento-item,
+  .bento-studio-card,
+  .glass-card,
+  .service-card,
+  .domain-card,
+  .project-card,
+  .education-card,
+  .education-course-card,
+  .exp-section-card,
+  .exp-bento-surface-card,
+  .exp-detail-card,
+  .exp-story-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .system-card-tile,
+  .drmario-v2-card,
+  .swot-quadrant-card,
+  .theme-preset-card,
+  .material-preset-card,
+  .wallpaper-grid-card,
+  .memory-flip-card-front,
+  .memory-flip-card-back,
+  .video-stage-surface,
+  [data-media-card="video"],
+  #home-video-card,
+  #intro-video-card,
+  #experience-2026-video-card,
+  #bento-letter-video,
+  .nht-bento-item,
+  .nht-timeline-container,
+  #interview-questions-card,
+  #systems-intro-video-stage,
+  #horoscope-page-shell .horoscope-bento-studio-card,
+  .horoscope-cosmic-universe .scroll-parchment
+):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):not(#project-detail-banner):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
+  background-color: #4D2B14;
+  background-image:
+    linear-gradient(148deg, rgba(110, 65, 29, 0.76) 0%, rgba(69, 38, 16, 0.84) 54%, rgba(88, 50, 21, 0.80) 100%),
+    var(--cowhide-dark-tex);
+  background-size: 100% 100%, 360px auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+  border: 1.5px solid var(--cowhide-dark-border-soft);
+  outline: 1.5px dashed var(--cowhide-dark-stitch);
+  outline-offset: -6px;
+  box-shadow: var(--cowhide-dark-card-shadow);
+  color: #FFF8EC;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* 3. LEVEL 3 SUBCARDS & MINI CARDS */
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] :is(
+  [data-subcard="true"],
+  .sub-card,
+  .nested-card,
+  [data-mini-card="true"],
+  .mini-card,
+  .metric-mini-card,
+  .about-info-chip,
+  .about-stack-card,
+  .theme-modal-subcard,
+  .service-bento-subtile,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .exp-inner-tile,
+  .exp-task-item,
+  .exp-quote-box,
+  .education-subcard,
+  .project-detail-subcard,
+  .edu-bento-subtile,
+  .sys-bento-subtile,
+  [data-sub-card="true"],
+  .subcard-drag-handle,
+  .horoscope-cosmic-universe .scroll-sync-block:not(.is-speaking),
+  .horoscope-cosmic-universe .compat-input-row,
+  .horoscope-cosmic-universe .compat-score-circle,
+  .nht-timeline-item,
+  [data-letter-pillar]
+):not(.skill-swot-subcard):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
+  background-color: #391F0E;
+  background-image:
+    linear-gradient(148deg, rgba(78, 44, 19, 0.82) 0%, rgba(45, 24, 10, 0.90) 100%),
+    var(--cowhide-dark-tex);
+  background-size: 100% 100%, 300px auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+  border: 1.5px solid var(--cowhide-dark-border-soft);
+  outline: 1px dashed var(--cowhide-dark-stitch-soft);
+  outline-offset: -4px;
+  box-shadow: var(--cowhide-dark-subcard-shadow);
+  color: #FFF8EC;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* 4. POPUPS, THEME LIST, LANGUAGE POPUP, MODALS & DRAWERS */
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] body :is(
+  #footer-nav-capsule,
+  #el-p0-div-16,
+  #weather-widget-card,
+  #mobile-floating-page-nav > div,
+  .theme-modal-card,
+  .spring-dropdown-menu,
+  .theme-popup,
+  .about-toast-card,
+  .banner-dropdown-menu,
+  [role="dialog"],
+  [role="listbox"],
+  #footer-theme-popup,
+  #footer-lang-popup,
+  #mobile-nav-menu-popup,
+  #mobile-menu-drawer-panel,
+  .subcard-reorder-toolbar
+) {
+  background-color: #3A200E;
+  background-image:
+    linear-gradient(148deg, rgba(84, 48, 22, 0.86) 0%, rgba(46, 24, 10, 0.93) 100%),
+    var(--cowhide-dark-tex);
+  background-size: 100% 100%, 320px auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+  border: 1.5px solid var(--cowhide-dark-border);
+  outline: 1.5px dashed var(--cowhide-dark-stitch);
+  outline-offset: -5px;
+  box-shadow: var(--cowhide-dark-card-shadow);
+  color: #FFF8EC;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* 5. INTERACTIVE BUTTONS: Header Menu Icons, Footer Buttons, Contact List, Pagination, Pin & Page Actions */
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] body :is(
+  button.nav-pill,
+  .nav-item-btn,
+  #app-header .nav-item-btn,
+  #app-footer .nav-item-btn,
+  #header-btn-hungthai-avatar,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-theme-mode-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #footer-prev-btn,
+  #footer-next-btn,
+  #mobile-floating-prev-btn,
+  #mobile-floating-next-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  #mobile-drawer-close-btn,
+  .hsb-sign-plaque,
+  .radial-contact-pill,
+  .banner-control-pill,
+  .subcard-reorder-btn,
+  .ums-surface-btn,
+  .theme-modal-close,
+  .theme-prev-next-btn,
+  .theme-capsule-btn,
+  .theme-back-to-top-btn,
+  .nav-arrow-btn,
+  #about-nav-left-btn,
+  #about-nav-right-btn,
+  #pdf-back-to-top-btn,
+  #home-hero-cta-secondary,
+  .service-filter-btn,
+  .interactive-chip,
+  .swot-control-pill,
+  .exp-bento-rect-btn,
+  .project-card-btn-secondary,
+  .project-detail-chip,
+  .project-detail-toc-btn,
+  .u308-v,
+  .u050-btn,
+  .drmario-v2-action:not(.drmario-v2-action--primary),
+  .memories-flip-action-btn,
+  .edu-room-tab,
+  .edu-wood-nav-btn,
+  .edu-shelf-replay-btn,
+  .edu-shelf-timeline-node,
+  .theme-flip-btn,
+  .theme-flip-back-btn,
+  .theme-edit-expand-btn,
+  .video-material-capsule,
+  .video-material-capsule-icon-btn,
+  #ai-chat-reset-btn,
+  #ai-sample-back-to-categories-btn,
+  #ai-assistant-droptop-menu-btn,
+  #ai-assistant-talk-toggle-button,
+  #nav-sound-global-toggle-btn,
+  #nav-sound-reset-btn,
+  [id^="nav-sound-preview-"],
+  #mobile-menu-util-wallpaper,
+  #mobile-menu-util-audio,
+  #mobile-menu-util-weather,
+  #mobile-menu-util-ai,
+  #mobile-menu-doc-view-cv,
+  #mobile-menu-doc-download-pdf,
+  #mobile-menu-doc-portfolio,
+  #mobile-menu-doc-copy-contact,
+  .horoscope-cosmic-universe .chapter-pill:not(.is-active),
+  .horoscope-cosmic-universe .footer-btn,
+  .horoscope-cosmic-universe .footer-status-pill,
+  .horoscope-cosmic-universe .compat-preset-chip:not(.is-selected)
+):not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-expanded="true"]) {
+  background-color: #4A2913;
+  background-image:
+    linear-gradient(148deg, rgba(102, 59, 26, 0.82) 0%, rgba(62, 34, 14, 0.88) 55%, rgba(78, 44, 19, 0.84) 100%),
+    var(--cowhide-dark-tex);
+  background-size: 100% 100%, 260px auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+  border: 1.5px solid var(--cowhide-dark-border-soft);
+  outline: 1px dashed var(--cowhide-dark-stitch);
+  outline-offset: -3.5px;
+  box-shadow: var(--cowhide-dark-btn-shadow);
+  color: #FFF8EC;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] :is(
+  #app-header #header-center .nav-item-btn,
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #header-btn-hungthai-avatar,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-theme-mode-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #footer-prev-btn,
+  #footer-next-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  .radial-contact-pill
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) {
+  background-color: #9A551C;
+  background-image:
+    linear-gradient(145deg, rgba(196, 118, 42, 0.88) 0%, rgba(142, 72, 18, 0.92) 55%, rgba(168, 92, 28, 0.88) 100%),
+    var(--cowhide-dark-tex);
+  background-size: 100% 100%, 260px auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+  border: 1.5px solid rgba(253, 230, 138, 0.82);
+  outline: 1px dashed var(--cowhide-dark-stitch-active);
+  outline-offset: -3.5px;
+  box-shadow: var(--cowhide-dark-btn-active-shadow);
+  color: #FFFFFF;
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] :is(
+  #app-footer #el-p0-div-112 .nav-item-btn,
+  #footer-lang-btn,
+  #footer-appearance-btn,
+  #footer-theme-mode-btn,
+  #footer-wallpaper-btn,
+  #footer-pdf-btn,
+  #footer-ai-btn,
+  #footer-prev-btn,
+  #footer-next-btn,
+  #header-pin-bars-btn,
+  #mobile-menu-trigger-btn,
+  .radial-contact-pill
+):is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-pressed="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap, .nav-pill-icon-svg, .nav-pill-title, span, svg) {
+  color: #FFFFFF;
+  -webkit-text-fill-color: #FFFFFF;
+}
+
+/* Header Menu Icon Active & Hover: title strictly matches circular icon frame background */
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] #app-header #header-center .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
+  --header-nav-circle-bg: #2B1406;
+  background-color: #C88332;
+  background-image:
+    linear-gradient(145deg, rgba(226, 163, 84, 0.94) 0%, rgba(200, 131, 50, 0.94) 55%, rgba(181, 110, 34, 0.94) 100%),
+    var(--cowhide-dark-tex);
+  color: var(--header-nav-circle-bg);
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] #app-header #header-center .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
+  background: var(--header-nav-circle-bg);
+  color: #FFF8EC;
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] #app-header #header-center .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) :is(.nav-item-icon-wrap svg, .nav-pill-icon-svg) {
+  color: #FFF8EC;
+  -webkit-text-fill-color: #FFF8EC;
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] #app-header #header-center .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-pill-title {
+  color: var(--header-nav-circle-bg);
+  -webkit-text-fill-color: var(--header-nav-circle-bg);
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] #app-header #header-center .nav-item-btn:not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) {
+  --header-nav-circle-bg: #7A3B10;
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] #app-header #header-center .nav-item-btn:not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]) .nav-item-icon-wrap {
+  background: var(--header-nav-circle-bg);
+  color: #FFFDF8;
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] #app-header #header-center .nav-item-btn:not(.is-active):not([aria-current="page"]):not([data-active="true"]):not([aria-expanded="true"]):is(:hover, :focus-visible) .nav-pill-title {
+  color: var(--header-nav-circle-bg);
+  -webkit-text-fill-color: var(--header-nav-circle-bg);
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] #app-header #header-center .nav-item-btn:is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
+  --header-nav-circle-bg: #FFF5E4;
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] #app-header #header-center .nav-item-btn:is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
+  background: var(--header-nav-circle-bg);
+  color: #6B320B;
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] #app-header #header-center .nav-item-btn:is(.is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-pill-title {
+  color: var(--header-nav-circle-bg);
+  -webkit-text-fill-color: var(--header-nav-circle-bg);
+}
+
+/* 6. THEME LIST & LANGUAGE POPUP ROWS */
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] body #footer-theme-popup .footer-theme-appearance-bar {
+  background-color: #2D180A;
+  background-image:
+    linear-gradient(148deg, rgba(66, 36, 15, 0.86) 0%, rgba(38, 20, 8, 0.92) 100%),
+    var(--cowhide-dark-tex);
+  background-size: 100% 100%, 240px auto;
+  border: 1px solid rgba(245, 222, 179, 0.30);
+  outline: 1px dashed rgba(245, 222, 179, 0.38);
+  outline-offset: -3px;
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] body #footer-theme-popup .footer-theme-appearance-pill {
+  background-color: #221107;
+  border-color: rgba(245, 222, 179, 0.28);
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] body :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option) {
+  background-color: #462611;
+  background-image:
+    linear-gradient(148deg, rgba(92, 52, 22, 0.82) 0%, rgba(56, 30, 12, 0.88) 100%),
+    var(--cowhide-dark-tex);
+  background-size: 100% 100%, 240px auto;
+  border: 1px solid rgba(245, 222, 179, 0.28);
+  outline: 1px dashed rgba(245, 222, 179, 0.36);
+  outline-offset: -3px;
+  color: #FFF8EC;
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] body :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option):is(:hover, [data-selected="true"]) {
+  background-color: #9A551C;
+  background-image:
+    linear-gradient(145deg, rgba(196, 118, 42, 0.88) 0%, rgba(138, 68, 16, 0.92) 100%),
+    var(--cowhide-dark-tex);
+  background-size: 100% 100%, 240px auto;
+  border-color: rgba(253, 230, 138, 0.78);
+  outline: 1px dashed rgba(255, 248, 220, 0.85);
+  outline-offset: -3px;
+  color: #FFFFFF;
+}
+
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] body :is(#footer-theme-popup, #footer-lang-popup) :is(.footer-theme-group-row, .theme-dropdown-option):is(:hover, [data-selected="true"]) :is(span, svg) {
+  color: #FFFFFF;
+}
+
+/* 7. INPUTS & TEXTAREAS */
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] :is(input, textarea, select):not([type="range"]):not([type="checkbox"]):not([type="radio"]) {
+  background-color: #241309;
+  background-image:
+    linear-gradient(148deg, rgba(46, 24, 10, 0.88) 0%, rgba(30, 15, 6, 0.94) 100%),
+    var(--cowhide-dark-tex);
+  background-size: 100% 100%, 260px auto;
+  border: 1px solid rgba(245, 222, 179, 0.40);
+  color: #FFF8EC;
 }

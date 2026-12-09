@@ -32,6 +32,10 @@ import { getDefaultBannerVideoConfig } from '@/data/driveBannerDefaults';
 import { VideoBanner } from '@/components/common/VideoBanner';
 import { CompactBannerMenu } from '@/components/ui/CompactBannerMenu';
 import { SoundEngine } from '@/components/ui/SoundEngine';
+import {
+  EducationBookCoverGraphic,
+  getEditorialCoverMeta,
+} from './EducationBookCoverArtwork';
 
 const PATTERNS = [
   'edu-room-p-sun',
@@ -62,7 +66,8 @@ const DISTINCT_COURSE_PALETTE = [
 ];
 
 function resolveCourseAccent(course: EducationCourse, index: number): string {
-  return course.accentColor || DISTINCT_COURSE_PALETTE[index % DISTINCT_COURSE_PALETTE.length];
+  const editorialAccent = getEditorialCoverMeta(course.id).accent;
+  return editorialAccent || course.accentColor || DISTINCT_COURSE_PALETTE[index % DISTINCT_COURSE_PALETTE.length];
 }
 
 function CourseIcon({
@@ -647,32 +652,34 @@ function InteractivePageFlip({
 function BookCoverArt({
   course,
   accent,
-  pattern,
   isEn,
 }: {
   course: EducationCourse;
   accent: string;
-  pattern: string;
+  pattern?: string;
   isEn: boolean;
 }) {
+  const meta = getEditorialCoverMeta(course.id);
   return (
     <span
-      className={`edu-room-cover ${pattern}`}
-      style={{ '--accent': accent } as React.CSSProperties}
+      className="edu-room-cover edu-editorial-cover"
+      data-cover-placement={meta.placement}
+      data-cover-tone={meta.tone}
+      style={
+        {
+          '--accent': accent,
+          '--paper-bg': meta.paperBg,
+        } as React.CSSProperties
+      }
     >
-      <i className="edu-room-art" aria-hidden="true" />
-      <div className="edu-room-cover-top">
-        <span className="edu-room-cover-year">
-          {isEn ? `Year ${course.year}` : `Năm ${course.year}`}
+      <EducationBookCoverGraphic courseId={course.id} />
+      <span className="edu-editorial-text">
+        <span className="edu-editorial-year">
+          {isEn ? `YEAR ${course.year}` : `NĂM ${course.year}`}
         </span>
-        <div className="edu-room-cover-title-row">
-          <span className="edu-room-cover-icon" aria-hidden="true">
-            <CourseIcon course={course} className="h-full w-full" />
-          </span>
-          <b>{course.title}</b>
-        </div>
-      </div>
-      <small>{course.issuer}</small>
+        <b className="edu-editorial-title">{course.title}</b>
+        <small className="edu-editorial-issuer">{course.issuer}</small>
+      </span>
     </span>
   );
 }
@@ -885,36 +892,36 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
         : activeCourse.courseImg || activeCourse.image;
 
     return [
-      // Page 0: Front Cover
-      <div
-        key="cover-front"
-        style={{ '--accent': activeAccent } as React.CSSProperties}
-        className={`edu-room-pf-cover ${pattern} relative mx-auto flex h-full w-1/2 flex-col justify-between overflow-hidden rounded-r-[10px] p-4 pl-5 text-white shadow-[inset_1px_0_0_rgba(0,0,0,0.08),8px_16px_34px_-14px_rgba(0,0,0,0.45)] ring-1 ring-black/15 sm:p-5 sm:pl-6`}
-      >
-        <i className="edu-room-art" aria-hidden="true" />
-        <span className="relative self-start rounded-md bg-black/25 px-2.5 py-1 text-[11px] font-bold tracking-wider">
-          {isEn ? `Year ${activeCourse.year}` : `Năm ${activeCourse.year}`} · {activeCourse.code}
-        </span>
-        <div className="relative my-auto flex flex-col gap-2.5">
-          <span className="inline-flex h-6 w-6 items-center justify-center text-white">
-            <CourseIcon course={activeCourse} className="h-full w-full" />
-          </span>
-          <h2 className="text-base font-bold leading-snug drop-shadow-sm sm:text-lg">
-            {activeCourse.title}
-          </h2>
-          <p className="text-[11px] font-bold tracking-widest uppercase opacity-90">
-            {activeCourse.issuer}
-          </p>
-        </div>
-        <div className="relative flex flex-wrap items-center justify-between gap-1 border-t border-white/20 pt-2.5 text-[11px] font-bold opacity-85">
-          <span>
-            {isEn
-              ? CATEGORY_EN_MAP[activeCourse.category] || activeCourse.type
-              : activeCourse.category || activeCourse.type}
-          </span>
-          <span>{isEn ? 'Drag to flip ↻' : 'Kéo góc để lật ↻'}</span>
-        </div>
-      </div>,
+      // Page 0: Editorial Front Cover matching the 3D Bookshelf Cover Artwork
+      (() => {
+        const coverMeta = getEditorialCoverMeta(activeCourse.id);
+        return (
+          <div
+            key="cover-front"
+            data-cover-placement={coverMeta.placement}
+            data-cover-tone={coverMeta.tone}
+            style={
+              {
+                '--accent': activeAccent,
+                '--paper-bg': coverMeta.paperBg,
+              } as React.CSSProperties
+            }
+            className="edu-room-pf-cover edu-editorial-cover relative mx-auto flex h-full w-1/2 flex-col overflow-hidden rounded-r-[10px] shadow-[inset_1px_0_0_rgba(0,0,0,0.08),8px_16px_34px_-14px_rgba(0,0,0,0.45)] ring-1 ring-black/15"
+          >
+            <EducationBookCoverGraphic courseId={activeCourse.id} />
+            <div className="edu-editorial-text">
+              <span className="edu-editorial-year">
+                {isEn ? `YEAR ${activeCourse.year}` : `NĂM ${activeCourse.year}`}
+              </span>
+              <h2 className="edu-editorial-title m-0">{activeCourse.title}</h2>
+              <p className="edu-editorial-issuer m-0">{activeCourse.issuer}</p>
+            </div>
+            <span className="edu-editorial-flip-hint">
+              {isEn ? 'Drag to flip ↻' : 'Kéo góc để lật ↻'}
+            </span>
+          </div>
+        );
+      })(),
 
       // Page 1: Media (Course vs Certificate) & Registry Verification
       <div
@@ -1064,7 +1071,7 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
         </h3>
 
         <div className="mb-3">
-          <div className="mb-1 text-[11px] font-bold tracking-wider text-stone-500 uppercase">
+          <div className="mb-1 subcard-subtitle-text typo-body font-bold tracking-wider text-stone-600 uppercase">
             {isEn ? 'Program Overview' : 'Tổng quan chương trình'}
           </div>
           <p className="leading-relaxed text-stone-700">{activeCourse.desc}</p>
@@ -1072,7 +1079,7 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
 
         {(activeCourse.focus || activeCourse.orientation) && (
           <div className="mb-3">
-            <div className="mb-1 text-[11px] font-bold tracking-wider text-stone-500 uppercase">
+            <div className="mb-1 subcard-subtitle-text typo-body font-bold tracking-wider text-stone-600 uppercase">
               {isEn ? 'Orientation & Focus' : 'Định hướng & Trọng tâm'}
             </div>
             <p className="leading-relaxed text-stone-700">
@@ -1083,7 +1090,7 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
 
         {(activeCourse.skills || []).length > 0 && (
           <div className="mb-2">
-            <div className="mb-1.5 text-[11px] font-bold tracking-wider text-stone-500 uppercase">
+            <div className="mb-1.5 subcard-subtitle-text typo-body font-bold tracking-wider text-stone-600 uppercase">
               {isEn ? 'Core Skills' : 'Kỹ năng cốt lõi'}
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -1093,7 +1100,7 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
                   type="button"
                   onClick={() => onNavigateSkillToSwot?.(skill)}
                   title={isEn ? 'View related skill in SWOT matrix' : 'Xem kỹ năng liên quan tại trang Kỹ năng SWOT'}
-                  className="cursor-pointer rounded-md border border-black/10 bg-white px-2.5 py-1 text-[11px] font-bold text-stone-800 transition hover:border-stone-400 hover:bg-stone-50"
+                  className="ums-surface-btn cursor-pointer rounded-md border border-[var(--border-subcard)] px-2.5 py-1 text-[11px] font-bold transition"
                 >
                   {skill}
                 </button>
@@ -1151,7 +1158,7 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
 
         {activeCourse.application && (
           <div className="mb-3">
-            <div className="mb-1 text-[11px] font-bold tracking-wider text-stone-500 uppercase">
+            <div className="mb-1 subcard-subtitle-text typo-body font-bold tracking-wider text-stone-600 uppercase">
               {isEn ? 'Practical Application' : 'Ứng dụng thực tiễn'}
             </div>
             <p className="leading-relaxed text-stone-700">{activeCourse.application}</p>
@@ -1160,7 +1167,7 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
 
         {activeCourse.result && (
           <div className="mb-3">
-            <div className="mb-1 text-[11px] font-bold tracking-wider text-stone-500 uppercase">
+            <div className="mb-1 subcard-subtitle-text typo-body font-bold tracking-wider text-stone-600 uppercase">
               {isEn ? 'Key Outcome' : 'Kết quả đạt được'}
             </div>
             <p className="leading-relaxed text-stone-700">{activeCourse.result}</p>
@@ -1330,7 +1337,7 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
                   data-card-title="true"
                   style={{ textTransform: 'none', fontStyle: 'normal', transform: 'none' }}
                 >
-                  {isEn ? 'Education Reading Room' : 'Phòng đọc học vấn'}
+                  {isEn ? 'Education & Certifications' : 'Học Vấn & Chứng Chỉ Chuyên Môn'}
                 </h1>
               </div>
 
@@ -1500,8 +1507,20 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
 
               <div
                 id="education-banner-timeline"
-                className="flex items-center gap-2.5 text-[13px] text-[var(--text-secondary)] tabular-nums"
+                className="flex flex-wrap items-center gap-2 text-[13px] text-[var(--text-secondary)] tabular-nums"
               >
+                <span className="banner-control-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full typo-badge font-bold whitespace-nowrap">
+                  <BookOpen className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
+                  <span>
+                    {isEn
+                      ? `${courses.length} Programs`
+                      : `${courses.length} Chương trình`}
+                  </span>
+                </span>
+                <span className="banner-control-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full typo-badge font-bold whitespace-nowrap">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
+                  <span>{isEn ? 'Verified' : 'Chứng thực số'}</span>
+                </span>
                 {timelineSpines}
               </div>
             </div>
@@ -1742,7 +1761,7 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
                               ? 'Jump to matching skill in SWOT matrix'
                               : 'Xem kỹ năng liên quan trong ma trận SWOT'
                           }
-                          className="cursor-pointer rounded-lg border border-black/10 bg-white px-3 py-1.5 text-xs font-bold text-stone-800 transition hover:border-stone-400 hover:bg-stone-50"
+                          className="ums-surface-btn cursor-pointer rounded-lg border border-[var(--border-subcard)] px-3 py-1.5 text-xs font-bold transition"
                         >
                           {skill}
                         </button>
@@ -1778,10 +1797,10 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
                       onClick={() => toggleFav(activeCourse.id)}
                       aria-pressed={Boolean(progress[activeCourse.id]?.fav)}
                       aria-label={isEn ? 'Bookmark favorite' : 'Đánh dấu yêu thích'}
-                      className={`grid h-[44px] w-[44px] shrink-0 cursor-pointer place-items-center rounded-full text-lg transition active:scale-95 ${
+                      className={`grid h-[44px] w-[44px] shrink-0 cursor-pointer place-items-center rounded-full border text-lg transition active:scale-95 ${
                         progress[activeCourse.id]?.fav
-                          ? 'bg-amber-200 text-amber-700'
-                          : 'bg-stone-200/80 text-stone-500 hover:bg-stone-200'
+                          ? 'bg-amber-200 text-amber-700 border-amber-300'
+                          : 'ums-surface-btn text-[var(--text-secondary)]'
                       }`}
                     >
                       <Star

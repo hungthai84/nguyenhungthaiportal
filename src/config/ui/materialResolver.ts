@@ -15,66 +15,48 @@ import { migrateThemeId } from './themeMigration.ts';
  * into canonical UMS Material IDs during controlled non-destructive migration.
  */
 const LEGACY_THEME_TO_MATERIAL_MAP: Record<string, BuiltInMaterialId> = {
-  // Liquid Glass family & legacy aliases
-  'liquid-glass': 'liquid-glass',
-  'dark-liquid-glass': 'liquid-glass',
-  'deep-ocean': 'liquid-glass',
-  'light-deep-ocean': 'liquid-glass',
-  'soft-elevated-ui': 'liquid-glass',
-  'dark-soft-elevated-ui': 'liquid-glass',
-  glassmorphism: 'liquid-glass',
-  'light-glassmorphism': 'liquid-glass',
-  'iridescent-liquid-glass': 'liquid-glass',
-  'dark-iridescent-liquid-glass': 'liquid-glass',
-  'rainbow-glass': 'liquid-glass',
-
-  // Mica Fluent family
-  'mica-fluent': 'mica-fluent',
-  'dark-mica-fluent': 'mica-fluent',
-
-  // Porcelain Ceramic family
-  'porcelain-ceramic': 'porcelain-ceramic',
-  'porcelain-ceramic-light': 'porcelain-ceramic',
-  'porcelain-ceramic-dark': 'porcelain-ceramic',
-
-  // Cowhide Leather family
+  // All historical & removed theme/material aliases migrate cleanly to cowhide-leather
   'cowhide-leather': 'cowhide-leather',
   'light-cowhide-leather': 'cowhide-leather',
   'da-bo': 'cowhide-leather',
   'da-thuoc': 'cowhide-leather',
-
-  // Walnut Wood family
-  'walnut-wood': 'walnut-wood',
-  'light-walnut-wood': 'walnut-wood',
-
-  // Brushed Metal family
-  'brushed-metal': 'brushed-metal',
-  'brushed-metal-light': 'brushed-metal',
-  'brushed-metal-dark': 'brushed-metal',
-
-  // Velvet Fabric family
-  'velvet-fabric': 'velvet-fabric',
-  'velvet-fabric-light': 'velvet-fabric',
-  'velvet-fabric-dark': 'velvet-fabric',
-
-  // Marble Stone family
-  'marble-stone': 'marble-stone',
-  'marble-stone-light': 'marble-stone',
-  'marble-stone-dark': 'marble-stone',
-
-  // Mirror Reflective
-  'mirror-reflective': 'mirror-reflective',
-  mirror: 'mirror-reflective',
-  chrome: 'mirror-reflective',
-
-  // Soft Touch / Matte / Flat / Neumorphism families
-  'soft-touch': 'soft-touch',
-  'flat-soft-ui': 'soft-touch',
-  'dark-flat-soft-ui': 'soft-touch',
-  'color-flat-soft-ui': 'soft-touch',
-  'neumorphism-soft-ui': 'soft-touch',
-  'dark-neumorphism-soft-ui': 'soft-touch',
-  'frost-ice-neu': 'soft-touch',
+  'liquid-glass': 'cowhide-leather',
+  'dark-liquid-glass': 'cowhide-leather',
+  'deep-ocean': 'cowhide-leather',
+  'light-deep-ocean': 'cowhide-leather',
+  'soft-elevated-ui': 'cowhide-leather',
+  'dark-soft-elevated-ui': 'cowhide-leather',
+  glassmorphism: 'cowhide-leather',
+  'light-glassmorphism': 'cowhide-leather',
+  'iridescent-liquid-glass': 'cowhide-leather',
+  'dark-iridescent-liquid-glass': 'cowhide-leather',
+  'rainbow-glass': 'cowhide-leather',
+  'mica-fluent': 'cowhide-leather',
+  'dark-mica-fluent': 'cowhide-leather',
+  'porcelain-ceramic': 'cowhide-leather',
+  'porcelain-ceramic-light': 'cowhide-leather',
+  'porcelain-ceramic-dark': 'cowhide-leather',
+  'walnut-wood': 'cowhide-leather',
+  'light-walnut-wood': 'cowhide-leather',
+  'brushed-metal': 'cowhide-leather',
+  'brushed-metal-light': 'cowhide-leather',
+  'brushed-metal-dark': 'cowhide-leather',
+  'velvet-fabric': 'cowhide-leather',
+  'velvet-fabric-light': 'cowhide-leather',
+  'velvet-fabric-dark': 'cowhide-leather',
+  'marble-stone': 'cowhide-leather',
+  'marble-stone-light': 'cowhide-leather',
+  'marble-stone-dark': 'cowhide-leather',
+  'mirror-reflective': 'cowhide-leather',
+  mirror: 'cowhide-leather',
+  chrome: 'cowhide-leather',
+  'soft-touch': 'cowhide-leather',
+  'flat-soft-ui': 'cowhide-leather',
+  'dark-flat-soft-ui': 'cowhide-leather',
+  'color-flat-soft-ui': 'cowhide-leather',
+  'neumorphism-soft-ui': 'cowhide-leather',
+  'dark-neumorphism-soft-ui': 'cowhide-leather',
+  'frost-ice-neu': 'cowhide-leather',
 };
 
 export function mapLegacyThemeToMaterialId(legacyId: string | null | undefined): MaterialId {

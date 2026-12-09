@@ -530,7 +530,7 @@ export const SystemBentoCard: React.FC<SystemBentoCardProps> = ({
                 e.stopPropagation();
                 exitFullCardVideo();
               }}
-              className="absolute top-3 right-3 z-40 w-8 h-8 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center shadow-md cursor-pointer"
+              className="theme-modal-close ums-surface-btn absolute top-3 right-3 z-40 w-8 h-8 rounded-full border flex items-center justify-center shadow-md cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

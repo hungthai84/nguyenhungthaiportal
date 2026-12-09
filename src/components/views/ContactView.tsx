@@ -380,7 +380,7 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                         onClick={handleReloadCalendar}
                         title={isEn ? 'Reload calendar' : 'Tải lại lịch'}
                         aria-label={isEn ? 'Reload calendar' : 'Tải lại lịch'}
-                        className="inline-flex items-center justify-center gap-1.5 h-8 px-2 sm:px-2.5 rounded-[var(--subcard-radius,10px)] border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-heading,var(--text-primary))] transition-colors cursor-pointer typo-badge font-semibold whitespace-nowrap shrink-0"
+                        className="ums-surface-btn inline-flex items-center justify-center gap-1.5 h-8 px-2 sm:px-2.5 rounded-[var(--subcard-radius,10px)] border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-heading,var(--text-primary))] transition-colors cursor-pointer typo-badge font-semibold whitespace-nowrap shrink-0"
                       >
                         <WebIcon
                           name="refresh-cw"
@@ -413,7 +413,7 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                             : 'Mở rộng khung lịch'
                         }
                         aria-pressed={isCalendarExpanded}
-                        className="hidden lg:inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-[var(--subcard-radius,10px)] border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-heading,var(--text-primary))] transition-colors cursor-pointer typo-badge font-semibold whitespace-nowrap shrink-0"
+                        className="ums-surface-btn hidden lg:inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-[var(--subcard-radius,10px)] border border-[var(--border-subcard)] bg-[var(--bg-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-heading,var(--text-primary))] transition-colors cursor-pointer typo-badge font-semibold whitespace-nowrap shrink-0"
                       >
                         <WebIcon
                           name={isCalendarExpanded ? 'minimize-2' : 'maximize-2'}

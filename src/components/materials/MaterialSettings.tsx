@@ -88,12 +88,7 @@ export const MaterialSettings: React.FC<MaterialSettingsProps> = React.memo(
             type="button"
             disabled={isDefaultMat}
             onClick={handleResetMaterial}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full typo-badge font-bold border cursor-pointer transition-opacity disabled:opacity-45 disabled:cursor-not-allowed"
-            style={{
-              background: 'var(--bg-button-secondary)',
-              borderColor: 'var(--border-subcard)',
-              color: 'var(--text-primary)',
-            }}
+            className="ums-surface-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full typo-badge font-bold border border-[var(--border-subcard)] bg-[var(--bg-button-secondary)] text-[var(--text-primary)] cursor-pointer transition-opacity disabled:opacity-45 disabled:cursor-not-allowed"
           >
             <WebIcon name="rotate-ccw" className="w-3.5 h-3.5 shrink-0" />
             <span>{isEn ? 'Reset Material' : 'Đặt lại Chất liệu'}</span>
@@ -197,12 +192,7 @@ export const MaterialSettings: React.FC<MaterialSettingsProps> = React.memo(
                     resetCornerRadius();
                   }}
                   title={isEn ? `Reset to ${DEFAULT_CORNER_RADIUS}px` : `Đặt lại ${DEFAULT_CORNER_RADIUS}px`}
-                  className="p-1.5 rounded-full border cursor-pointer shrink-0"
-                  style={{
-                    background: 'var(--bg-button-secondary)',
-                    borderColor: 'var(--border-subcard)',
-                    color: 'var(--text-primary)',
-                  }}
+                  className="ums-surface-btn p-1.5 rounded-full border border-[var(--border-subcard)] bg-[var(--bg-button-secondary)] text-[var(--text-primary)] cursor-pointer shrink-0"
                 >
                   <WebIcon name="rotate-ccw" className="w-3.5 h-3.5" />
                 </button>
@@ -262,12 +252,7 @@ export const MaterialSettings: React.FC<MaterialSettingsProps> = React.memo(
                     resetGlassSettings();
                   }}
                   title={isEn ? 'Reset blur settings' : 'Đặt lại độ mờ mặc định'}
-                  className="p-1.5 rounded-full border cursor-pointer shrink-0"
-                  style={{
-                    background: 'var(--bg-button-secondary)',
-                    borderColor: 'var(--border-subcard)',
-                    color: 'var(--text-primary)',
-                  }}
+                  className="ums-surface-btn p-1.5 rounded-full border border-[var(--border-subcard)] bg-[var(--bg-button-secondary)] text-[var(--text-primary)] cursor-pointer shrink-0"
                 >
                   <WebIcon name="rotate-ccw" className="w-3.5 h-3.5" />
                 </button>

@@ -154,10 +154,10 @@ describe('Global Card Design System — CSS Consolidation & Conflict Elimination
     assert.match(bentoCss, /\[data-card-level="4"\]/);
     assert.match(bentoCss, /\.global-card-grid/);
 
-    const neuCss = readProjectFile('src/styles/themes/neumorphism-soft-ui.css');
-    assert.doesNotMatch(neuCss, /--radius-main:\s*24px/);
-    assert.doesNotMatch(neuCss, /--radius-card:\s*22px/);
-    assert.doesNotMatch(neuCss, /--radius-subcard:\s*18px/);
+    const leatherCss = readProjectFile('src/styles/themes/cowhide-leather.css');
+    assert.doesNotMatch(leatherCss, /--radius-main:\s*24px/);
+    assert.doesNotMatch(leatherCss, /--radius-card:\s*22px/);
+    assert.doesNotMatch(leatherCss, /--radius-subcard:\s*18px/);
   });
 
   it('syncs concentric corner radii in themeRuntime.ts', () => {
@@ -200,8 +200,8 @@ describe('Global Card Design System — Single Card Engine & All 18 Views Rollou
     assert.doesNotMatch(horoscopeTsx, /horoscope-card-ripple/);
   });
 
-  it('standardizes Header, Footer, and all 18 views with canonical data-card-level metadata and preserves all 25 themes', () => {
-    assert.equal(VALID_CARD_STYLES.length, 25);
+  it('standardizes Header, Footer, and all 18 views with canonical data-card-level metadata and preserves Cowhide Leather themes', () => {
+    assert.equal(VALID_CARD_STYLES.length, 2);
 
     const targets = [
       'src/components/layout/Header.tsx',

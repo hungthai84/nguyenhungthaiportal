@@ -5,6 +5,7 @@ import {
   getCleanImageUrl,
   getWallpaperThumbnailUrl,
 } from '@/data/wallpapers';
+import { isInterfaceDefaultWallpaperId } from '@/config/ui/materialTokens';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { BlurUpImage } from '@/components/ui/BlurUpImage';
 import { AnimatedSceneWallpaper } from '@/components/backgrounds/AnimatedSceneWallpaper';
@@ -23,6 +24,19 @@ import {
 
 const FALLBACK_GRADIENT =
   'linear-gradient(135deg, #0284c7 0%, #4f46e5 50%, #e11d48 100%)';
+
+const INTERFACE_WALLPAPER_SHORT_LABELS: Record<string, { vi: string; en: string }> = {
+  'theme-bg-light-dong-son-bronze': { vi: 'Trống Đồng · Sáng', en: 'Lac Viet · Light' },
+  'theme-bg-dong-son-bronze': { vi: 'Trống Đồng · Tối', en: 'Lac Viet · Dark' },
+  'theme-bg-light-cowhide-leather': { vi: 'Da Bò · Sáng', en: 'Cowhide · Light' },
+  'theme-bg-cowhide-leather': { vi: 'Da Bò · Tối', en: 'Cowhide · Dark' },
+  'theme-bg-mica-fluent': { vi: 'Mica Fluent · Sáng', en: 'Mica Fluent · Light' },
+  'theme-bg-dark-mica-fluent': { vi: 'Mica Fluent · Tối', en: 'Mica Fluent · Dark' },
+  'theme-bg-bento-light': { vi: 'Bento Sắc Màu · Sáng', en: 'Bento Grid · Light' },
+  'theme-bg-bento-dark': { vi: 'Bento Sắc Màu · Tối', en: 'Bento Grid · Dark' },
+  'theme-bg-soft-plastic-light': { vi: 'Nhựa Dẻo · Sáng', en: 'Soft Plastic · Light' },
+  'theme-bg-soft-plastic-dark': { vi: 'Nhựa Dẻo · Tối', en: 'Soft Plastic · Dark' },
+};
 
 const LazyWallpaperVideo: React.FC<{ src: string }> = React.memo(({ src }) => {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
@@ -356,7 +370,7 @@ export const WallpaperGridCard: React.FC<WallpaperGridCardProps> = React.memo(
         >
           <div className="flex items-center justify-between gap-1.5 w-full relative z-20">
             <span className="themed-image-card-badge px-2 py-0.5 rounded-full typo-badge font-mono shadow-xs bg-slate-950/55 text-white backdrop-blur-xs">
-              {wp.id === 'theme-bg-liquid-glass'
+              {isInterfaceDefaultWallpaperId(wp.id)
                 ? isEn
                   ? 'Default'
                   : 'Mặc định'
@@ -376,7 +390,7 @@ export const WallpaperGridCard: React.FC<WallpaperGridCardProps> = React.memo(
               )}
               {isCustomAdded &&
                 wp.id !== 'none' &&
-                wp.id !== 'theme-bg-liquid-glass' && (
+                !isInterfaceDefaultWallpaperId(wp.id) && (
                   <button
                     id={`wallpaper-card-delete-${wp.id}`}
                     type="button"
@@ -392,10 +406,10 @@ export const WallpaperGridCard: React.FC<WallpaperGridCardProps> = React.memo(
 
           <div className="w-full mt-auto flex items-center justify-between gap-1.5 pt-1">
             <span className="px-2 py-0.5 rounded-full bg-slate-950/55 text-white backdrop-blur-xs typo-badge font-play font-semibold truncate max-w-full">
-              {wp.id === 'theme-bg-liquid-glass'
+              {INTERFACE_WALLPAPER_SHORT_LABELS[wp.id]
                 ? isEn
-                  ? 'Liquid Glass (Default)'
-                  : 'Kính Lỏng (Mặc định)'
+                  ? INTERFACE_WALLPAPER_SHORT_LABELS[wp.id].en
+                  : INTERFACE_WALLPAPER_SHORT_LABELS[wp.id].vi
                 : wp.id === 'none'
                 ? isEn
                   ? 'No Wallpaper (Theme Base)'

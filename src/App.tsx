@@ -1234,15 +1234,6 @@ export default function App() {
                     }`}
                   />
                 )}
-                {activeWallpaper.id.startsWith('theme-bg-') && (
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 pointer-events-none transition-all duration-500"
-                    style={{
-                      background: 'var(--theme-bg-overlay, transparent)',
-                    }}
-                  />
-                )}
               </div>
             )}
           </div>

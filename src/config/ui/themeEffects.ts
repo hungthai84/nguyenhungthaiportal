@@ -1829,9 +1829,9 @@ export function buildThemeColorPalette(
             pageBgGradient:
               ctx?.fallbackGradient ||
               'radial-gradient(circle at 16% 18%, rgba(29, 78, 216, 0.14) 0%, transparent 52%), radial-gradient(circle at 84% 80%, rgba(197, 155, 78, 0.14) 0%, transparent 54%), linear-gradient(145deg, #F4F8FF 0%, #EBF2FE 52%, #E1ECFC 100%)',
-            pageOverlay: ctx?.overlayBg || 'rgba(244, 248, 255, 0.06)',
+            pageOverlay: 'transparent',
             ambientColor: 'rgba(29, 78, 216, 0.12)',
-            wallpaperOverlay: 'rgba(244, 248, 255, 0.08)',
+            wallpaperOverlay: 'transparent',
           },
           brand: {
             primary: '#1D4ED8', // Imperial Cobalt Blue
@@ -1891,9 +1891,9 @@ export function buildThemeColorPalette(
           pageBgGradient:
             ctx?.fallbackGradient ||
             'radial-gradient(circle at 18% 18%, rgba(96, 165, 250, 0.18) 0%, transparent 52%), radial-gradient(circle at 82% 82%, rgba(226, 184, 107, 0.13) 0%, transparent 54%), linear-gradient(145deg, #071022 0%, #0F1D38 52%, #050B18 100%)',
-          pageOverlay: ctx?.overlayBg || 'rgba(7, 16, 34, 0.14)',
+          pageOverlay: 'transparent',
           ambientColor: 'rgba(96, 165, 250, 0.16)',
-          wallpaperOverlay: 'rgba(7, 16, 34, 0.24)',
+          wallpaperOverlay: 'transparent',
         },
         brand: {
           primary: '#60A5FA', // Luminous Azure Cobalt
@@ -1959,9 +1959,9 @@ export function buildThemeColorPalette(
             pageBgGradient:
               ctx?.fallbackGradient ||
               'radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.78) 0%, transparent 50%), radial-gradient(circle at 82% 82%, rgba(59, 82, 107, 0.14) 0%, transparent 54%), linear-gradient(135deg, #ECEFF3 0%, #E2E7EE 50%, #D5DCE6 100%)',
-            pageOverlay: ctx?.overlayBg || 'rgba(236, 239, 243, 0.06)',
+            pageOverlay: 'transparent',
             ambientColor: 'rgba(59, 82, 107, 0.12)',
-            wallpaperOverlay: 'rgba(236, 239, 243, 0.08)',
+            wallpaperOverlay: 'transparent',
           },
           brand: {
             primary: '#3B526B', // Titanium
@@ -2021,9 +2021,9 @@ export function buildThemeColorPalette(
           pageBgGradient:
             ctx?.fallbackGradient ||
             'radial-gradient(circle at 20% 18%, rgba(147, 180, 216, 0.16) 0%, transparent 52%), radial-gradient(circle at 80% 82%, rgba(197, 206, 217, 0.12) 0%, transparent 54%), linear-gradient(135deg, #12151A 0%, #181D24 52%, #0D1014 100%)',
-          pageOverlay: ctx?.overlayBg || 'rgba(18, 21, 26, 0.14)',
+          pageOverlay: 'transparent',
           ambientColor: 'rgba(147, 180, 216, 0.14)',
-          wallpaperOverlay: 'rgba(18, 21, 26, 0.24)',
+          wallpaperOverlay: 'transparent',
         },
         brand: {
           primary: '#93B4D8', // Metallic Silver Accent
@@ -2089,9 +2089,9 @@ export function buildThemeColorPalette(
             pageBgGradient:
               ctx?.fallbackGradient ||
               'radial-gradient(circle at 18% 18%, rgba(158, 59, 104, 0.12) 0%, transparent 52%), radial-gradient(circle at 82% 80%, rgba(125, 91, 166, 0.12) 0%, transparent 54%), linear-gradient(145deg, #F9F2EE 0%, #F2E4DE 52%, #EAD8D1 100%)',
-            pageOverlay: ctx?.overlayBg || 'rgba(249, 242, 238, 0.06)',
+            pageOverlay: 'transparent',
             ambientColor: 'rgba(158, 59, 104, 0.12)',
-            wallpaperOverlay: 'rgba(249, 242, 238, 0.08)',
+            wallpaperOverlay: 'transparent',
           },
           brand: {
             primary: '#9E3B68', // Dusty Pink (Rich Rose Velvet)
@@ -2151,9 +2151,9 @@ export function buildThemeColorPalette(
           pageBgGradient:
             ctx?.fallbackGradient ||
             'radial-gradient(circle at 18% 18%, rgba(230, 138, 174, 0.15) 0%, transparent 52%), radial-gradient(circle at 82% 82%, rgba(56, 178, 139, 0.14) 0%, transparent 54%), linear-gradient(145deg, #160F19 0%, #1F1220 52%, #131122 100%)',
-          pageOverlay: ctx?.overlayBg || 'rgba(22, 15, 25, 0.14)',
+          pageOverlay: 'transparent',
           ambientColor: 'rgba(230, 138, 174, 0.15)',
-          wallpaperOverlay: 'rgba(22, 15, 25, 0.24)',
+          wallpaperOverlay: 'transparent',
         },
         brand: {
           primary: '#E68AAE', // Velvet Burgundy Rose
@@ -2219,9 +2219,9 @@ export function buildThemeColorPalette(
             pageBgGradient:
               ctx?.fallbackGradient ||
               'radial-gradient(circle at 18% 16%, rgba(197, 168, 128, 0.16) 0%, transparent 52%), radial-gradient(circle at 82% 82%, rgba(110, 106, 99, 0.12) 0%, transparent 54%), linear-gradient(145deg, #F6F4EF 0%, #ECE8DF 52%, #E2DDD2 100%)',
-            pageOverlay: ctx?.overlayBg || 'rgba(246, 244, 239, 0.06)',
+            pageOverlay: 'transparent',
             ambientColor: 'rgba(154, 107, 47, 0.12)',
-            wallpaperOverlay: 'rgba(246, 244, 239, 0.08)',
+            wallpaperOverlay: 'transparent',
           },
           brand: {
             primary: '#9A6B2F', // Muted Gold
@@ -2281,9 +2281,9 @@ export function buildThemeColorPalette(
           pageBgGradient:
             ctx?.fallbackGradient ||
             'radial-gradient(circle at 18% 18%, rgba(214, 174, 102, 0.15) 0%, transparent 52%), radial-gradient(circle at 82% 82%, rgba(158, 168, 182, 0.12) 0%, transparent 54%), linear-gradient(145deg, #111317 0%, #171A20 52%, #0C0E12 100%)',
-          pageOverlay: ctx?.overlayBg || 'rgba(17, 19, 23, 0.14)',
+          pageOverlay: 'transparent',
           ambientColor: 'rgba(214, 174, 102, 0.14)',
-          wallpaperOverlay: 'rgba(17, 19, 23, 0.24)',
+          wallpaperOverlay: 'transparent',
         },
         brand: {
           primary: '#D6AE66', // Imperial Muted Gold Vein
@@ -2346,9 +2346,9 @@ export function buildThemeColorPalette(
             pageBgGradient:
               ctx?.fallbackGradient ||
               'radial-gradient(circle at 20% 18%, rgba(184, 134, 11, 0.16) 0%, transparent 54%), radial-gradient(circle at 82% 24%, rgba(30, 96, 82, 0.10) 0%, transparent 52%), linear-gradient(148deg, #F6EED9 0%, #E7D6B0 52%, #D7BE8A 100%)',
-            pageOverlay: ctx?.overlayBg || 'rgba(246, 238, 217, 0.10)',
+            pageOverlay: 'transparent',
             ambientColor: 'rgba(139, 94, 26, 0.14)',
-            wallpaperOverlay: 'rgba(246, 238, 217, 0.12)',
+            wallpaperOverlay: 'transparent',
           },
           brand: {
             primary: '#8B5E1A',
@@ -2408,9 +2408,9 @@ export function buildThemeColorPalette(
           pageBgGradient:
             ctx?.fallbackGradient ||
             'radial-gradient(circle at 20% 18%, rgba(226, 184, 87, 0.16) 0%, transparent 54%), radial-gradient(circle at 82% 24%, rgba(79, 179, 152, 0.12) 0%, transparent 52%), linear-gradient(148deg, #1E1A11 0%, #14110B 52%, #0D0B07 100%)',
-          pageOverlay: ctx?.overlayBg || 'rgba(18, 16, 11, 0.20)',
+          pageOverlay: 'transparent',
           ambientColor: 'rgba(226, 184, 87, 0.16)',
-          wallpaperOverlay: 'rgba(18, 16, 11, 0.26)',
+          wallpaperOverlay: 'transparent',
         },
         brand: {
           primary: '#E2B857',
@@ -2473,9 +2473,9 @@ export function buildThemeColorPalette(
             pageBgGradient:
               ctx?.fallbackGradient ||
               'radial-gradient(circle at 20% 20%, rgba(217, 119, 6, 0.14) 0%, transparent 55%), linear-gradient(145deg, #F5EBDC 0%, #EADBC5 50%, #DECAA9 100%)',
-            pageOverlay: ctx?.overlayBg || 'rgba(245, 235, 220, 0.08)',
+            pageOverlay: 'transparent',
             ambientColor: 'rgba(154, 75, 22, 0.14)',
-            wallpaperOverlay: 'rgba(245, 235, 220, 0.10)',
+            wallpaperOverlay: 'transparent',
           },
           brand: {
             primary: '#9A4B16',
@@ -2535,9 +2535,9 @@ export function buildThemeColorPalette(
           pageBgGradient:
             ctx?.fallbackGradient ||
             'radial-gradient(circle at 20% 20%, rgba(229, 184, 126, 0.16) 0%, transparent 55%), linear-gradient(145deg, #24150B 0%, #1B0F07 52%, #130A05 100%)',
-          pageOverlay: ctx?.overlayBg || 'rgba(28, 17, 10, 0.18)',
+          pageOverlay: 'transparent',
           ambientColor: 'rgba(229, 184, 126, 0.15)',
-          wallpaperOverlay: 'rgba(28, 17, 10, 0.25)',
+          wallpaperOverlay: 'transparent',
         },
         brand: {
           primary: '#E5B87E',
@@ -2600,9 +2600,9 @@ export function buildThemeColorPalette(
             pageBgGradient:
               ctx?.fallbackGradient ||
               'radial-gradient(circle at 20% 20%, rgba(146, 64, 14, 0.14) 0%, transparent 55%), linear-gradient(145deg, #F5ECDF 0%, #EADBC6 52%, #DFCCA8 100%)',
-            pageOverlay: ctx?.overlayBg || 'rgba(243, 232, 216, 0.08)',
+            pageOverlay: 'transparent',
             ambientColor: 'rgba(146, 64, 14, 0.14)',
-            wallpaperOverlay: 'rgba(243, 232, 216, 0.10)',
+            wallpaperOverlay: 'transparent',
           },
           brand: {
             primary: '#92400E',
@@ -2662,9 +2662,9 @@ export function buildThemeColorPalette(
           pageBgGradient:
             ctx?.fallbackGradient ||
             'radial-gradient(circle at 20% 20%, rgba(245, 196, 120, 0.15) 0%, transparent 55%), linear-gradient(145deg, #1E120A 0%, #150C07 52%, #0E0804 100%)',
-          pageOverlay: ctx?.overlayBg || 'rgba(22, 13, 8, 0.18)',
+          pageOverlay: 'transparent',
           ambientColor: 'rgba(245, 196, 120, 0.15)',
-          wallpaperOverlay: 'rgba(22, 13, 8, 0.25)',
+          wallpaperOverlay: 'transparent',
         },
         brand: {
           primary: '#F5C478',
@@ -2727,9 +2727,9 @@ export function buildThemeColorPalette(
             pageBgGradient:
               ctx?.fallbackGradient ||
               'radial-gradient(circle at 18% 20%, rgba(115, 191, 255, 0.45) 0%, transparent 55%), radial-gradient(circle at 82% 82%, rgba(55, 129, 252, 0.32) 0%, transparent 60%), linear-gradient(145deg, #CBE9FD 0%, #9BD2FE 52%, #73BFFF 100%)',
-            pageOverlay: ctx?.overlayBg || 'rgba(203, 233, 253, 0.10)',
+            pageOverlay: 'transparent',
             ambientColor: 'rgba(25, 81, 252, 0.16)',
-            wallpaperOverlay: 'rgba(203, 233, 253, 0.12)',
+            wallpaperOverlay: 'transparent',
           },
           brand: {
             primary: '#1951FC',
@@ -2789,9 +2789,9 @@ export function buildThemeColorPalette(
           pageBgGradient:
             ctx?.fallbackGradient ||
             'radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.18) 0%, transparent 55%), radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.14) 0%, transparent 60%), linear-gradient(145deg, #0A1128 0%, #050B14 50%, #030712 100%)',
-          pageOverlay: ctx?.overlayBg || 'rgba(5, 11, 20, 0.22)',
+          pageOverlay: 'transparent',
           ambientColor: 'rgba(56, 189, 248, 0.18)',
-          wallpaperOverlay: 'rgba(5, 11, 20, 0.28)',
+          wallpaperOverlay: 'transparent',
         },
         brand: {
           primary: '#38BDF8',
@@ -2978,9 +2978,9 @@ export function buildThemeColorPalette(
             pageBgGradient:
               ctx?.fallbackGradient ||
               'linear-gradient(135deg, #1E1B4B 0%, #31104B 50%, #0F172A 100%)',
-            pageOverlay: ctx?.overlayBg || 'rgba(30, 27, 75, 0.12)',
+            pageOverlay: 'transparent',
             ambientColor: 'rgba(139, 92, 246, 0.22)',
-            wallpaperOverlay: 'rgba(30, 27, 75, 0.18)',
+            wallpaperOverlay: 'transparent',
           },
           brand: {
             primary: '#A855F7',
@@ -3168,9 +3168,9 @@ export function buildThemeColorPalette(
             pageBgGradient:
               ctx?.fallbackGradient ||
               'radial-gradient(circle at 18% 18%, rgba(79, 70, 229, 0.14) 0%, transparent 48%), radial-gradient(circle at 82% 24%, rgba(2, 132, 199, 0.14) 0%, transparent 48%), radial-gradient(circle at 52% 84%, rgba(219, 39, 119, 0.10) 0%, transparent 50%), linear-gradient(145deg, #EEF3FB 0%, #E3ECFA 52%, #DAE6F8 100%)',
-            pageOverlay: ctx?.overlayBg || 'rgba(248, 251, 255, 0.08)',
+            pageOverlay: 'transparent',
             ambientColor: 'rgba(79, 70, 229, 0.12)',
-            wallpaperOverlay: 'rgba(238, 243, 251, 0.10)',
+            wallpaperOverlay: 'transparent',
           },
           brand: {
             primary: '#4F46E5',
@@ -3230,9 +3230,9 @@ export function buildThemeColorPalette(
           pageBgGradient:
             ctx?.fallbackGradient ||
             'radial-gradient(circle at 18% 18%, rgba(129, 140, 248, 0.18) 0%, transparent 48%), radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.16) 0%, transparent 48%), radial-gradient(circle at 52% 84%, rgba(244, 114, 182, 0.12) 0%, transparent 50%), linear-gradient(145deg, #0A0F1C 0%, #11182B 52%, #070B14 100%)',
-          pageOverlay: ctx?.overlayBg || 'rgba(10, 15, 28, 0.22)',
+          pageOverlay: 'transparent',
           ambientColor: 'rgba(129, 140, 248, 0.16)',
-          wallpaperOverlay: 'rgba(10, 15, 28, 0.28)',
+          wallpaperOverlay: 'transparent',
         },
         brand: {
           primary: '#818CF8',
@@ -3297,9 +3297,9 @@ export function buildThemeColorPalette(
             pageBgGradient:
               ctx?.fallbackGradient ||
               'radial-gradient(circle at 16% 18%, rgba(125, 211, 252, 0.34) 0%, transparent 50%), radial-gradient(circle at 84% 80%, rgba(147, 197, 253, 0.30) 0%, transparent 54%), linear-gradient(145deg, #F5F9FE 0%, #E8F1FC 52%, #F1F6FD 100%)',
-            pageOverlay: ctx?.overlayBg || 'rgba(240, 247, 255, 0.08)',
+            pageOverlay: 'transparent',
             ambientColor: 'rgba(0, 122, 255, 0.14)',
-            wallpaperOverlay: 'rgba(240, 247, 255, 0.08)',
+            wallpaperOverlay: 'transparent',
           },
           brand: {
             primary,
@@ -3359,9 +3359,9 @@ export function buildThemeColorPalette(
           pageBgGradient:
             ctx?.fallbackGradient ||
             'radial-gradient(circle at 16% 18%, rgba(10, 132, 255, 0.22) 0%, transparent 52%), radial-gradient(circle at 84% 82%, rgba(100, 210, 255, 0.16) 0%, transparent 54%), linear-gradient(145deg, #070B13 0%, #0D1628 52%, #09101E 100%)',
-          pageOverlay: ctx?.overlayBg || 'rgba(10, 15, 26, 0.18)',
+          pageOverlay: 'transparent',
           ambientColor: 'rgba(10, 132, 255, 0.22)',
-          wallpaperOverlay: 'rgba(10, 15, 26, 0.20)',
+          wallpaperOverlay: 'transparent',
         },
         brand: {
           primary,

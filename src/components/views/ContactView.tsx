@@ -183,8 +183,7 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                     data-element-page="contact"
                     data-section-card="true"
                     data-card-level="2"
-                    data-banner-orientation="vertical-left"
-                    className="w-full sm:w-[204px] md:w-[224px] lg:w-[248px] xl:w-[264px] sm:min-w-[204px] md:min-w-[224px] lg:min-w-[248px] xl:min-w-[264px] sm:max-w-[204px] md:max-w-[224px] lg:max-w-[248px] xl:max-w-[264px] h-full min-h-0 max-h-full self-stretch mx-0 rounded-[var(--radius-card,14px)] overflow-hidden relative text-[var(--text-primary)] shrink-0 flex flex-col items-stretch justify-between gap-2.5 sm:gap-3 lg:gap-4 !p-3 sm:!p-3.5 lg:!p-4 z-30 box-border"
+                    className="banner-card hero-banner w-full sm:w-[204px] md:w-[224px] lg:w-[248px] xl:w-[264px] sm:min-w-[204px] md:min-w-[224px] lg:min-w-[248px] xl:min-w-[264px] sm:max-w-[204px] md:max-w-[224px] lg:max-w-[248px] xl:max-w-[264px] h-full min-h-0 max-h-full self-stretch mx-0 rounded-[var(--radius-card,14px)] overflow-hidden relative text-[var(--text-primary)] shrink-0 flex flex-col items-stretch justify-between gap-2.5 sm:gap-3 lg:gap-4 !p-3 sm:!p-3.5 lg:!p-4 z-30 box-border"
                   >
                     {/* Phần đầu: Tiêu đề & Câu trích dẫn đồng bộ ở mọi kích thước */}
                     <div className="banner-header-row relative z-10 flex flex-col items-start justify-start gap-1.5 lg:gap-2 w-full min-w-0 shrink-0">
@@ -277,7 +276,7 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                         </a>
                       </div>
 
-                      <dl className="grid grid-cols-1 gap-1.5 sm:gap-2 pt-2 border-t border-white/15 dark:border-white/10 typo-caption leading-snug m-0">
+                      <dl className="grid grid-cols-1 gap-1.5 sm:gap-2 pt-2 border-t border-[var(--border-subcard)] typo-caption leading-snug m-0">
                         <div className="flex items-center justify-between gap-2 min-w-0">
                           <dt className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] opacity-90 shrink-0">
                             <WebIcon name="clock" className="w-3.5 h-3.5 shrink-0" />

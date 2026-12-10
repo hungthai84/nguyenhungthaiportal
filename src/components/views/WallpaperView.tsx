@@ -11,7 +11,13 @@ import {
   parseCssStringToStyle,
   isCodePenWallpaper,
   isVisibleInWallpaperGallery,
+  getDefaultWallpaperForMaterial,
 } from '@/data/wallpapers';
+import {
+  BUILT_IN_MATERIAL_IDS,
+  MATERIAL_DEFAULT_WALLPAPER_IDS,
+  getDefaultWallpaperIdForMaterial,
+} from '@/config/ui/materialTokens';
 import {
   saveCustomWallpaperToDB,
   getAllCustomWallpapersFromDB,
@@ -46,7 +52,7 @@ export const WallpaperView: React.FC<WallpaperViewProps> = ({
   onShowNotification,
   onClose,
 }) => {
-  const { cardStyle, waveMotion, setWaveMotion } = useTheme();
+  const { cardStyle, waveMotion, setWaveMotion, materialId, isDark } = useTheme();
   const { language, t } = useLanguage();
   const { user, cloudWallpapers, saveCloudWallpaper, deleteCloudWallpaper } = useFirebase();
   const isEn = language === 'en';
@@ -142,14 +148,36 @@ export const WallpaperView: React.FC<WallpaperViewProps> = ({
 
   // Đã gỡ bỏ tính năng xem trước khi rê/nhấn giữ trong Trang Hình nền theo cấu hình mới
 
-  // Gộp danh sách hình nền cloud (nếu đã đăng nhập), tùy chỉnh local + preset gốc
+  const currentMaterialDefaultWp = useMemo(
+    () => getDefaultWallpaperForMaterial(materialId, isDark),
+    [materialId, isDark]
+  );
+
+  // Gộp danh sách hình nền mặc định của từng giao diện (Sáng/Tối) + cloud + tùy chỉnh local + preset gốc
   const allWallpapers = useMemo(() => {
     const map = new Map<string, WallpaperPreset>();
-    if (WALLPAPER_PRESETS_LIST[0]) {
-      map.set(WALLPAPER_PRESETS_LIST[0].id, WALLPAPER_PRESETS_LIST[0]);
+    const presetById = new Map(WALLPAPER_PRESETS_LIST.map((wp) => [wp.id, wp]));
+
+    // Ưu tiên đưa cặp hình nền Sáng/Tối của giao diện đang dùng lên đầu, theo sau là các giao diện còn lại
+    const orderedMaterials = [
+      materialId,
+      ...BUILT_IN_MATERIAL_IDS.filter((id) => id !== materialId),
+    ];
+    for (const matId of orderedMaterials) {
+      const pair =
+        MATERIAL_DEFAULT_WALLPAPER_IDS[matId as keyof typeof MATERIAL_DEFAULT_WALLPAPER_IDS];
+      if (!pair) continue;
+      const orderedIds = isDark ? [pair.dark, pair.light] : [pair.light, pair.dark];
+      for (const wpId of orderedIds) {
+        const preset = presetById.get(wpId);
+        if (preset && !map.has(preset.id)) {
+          map.set(preset.id, preset);
+        }
+      }
     }
+
     cloudWallpapers.forEach((wp) => {
-      if (wp && wp.id && !isCodePenWallpaper(wp)) map.set(wp.id, wp);
+      if (wp && wp.id && !isCodePenWallpaper(wp) && !map.has(wp.id)) map.set(wp.id, wp);
     });
     customWallpapers.forEach((wp) => {
       if (wp && wp.id && !isCodePenWallpaper(wp) && !map.has(wp.id)) map.set(wp.id, wp);
@@ -166,7 +194,7 @@ export const WallpaperView: React.FC<WallpaperViewProps> = ({
       }
     });
     return Array.from(map.values());
-  }, [cloudWallpapers, customWallpapers, activeWallpaper?.id]);
+  }, [cloudWallpapers, customWallpapers, activeWallpaper?.id, materialId, isDark]);
 
   const userUploadedIds = useMemo(() => {
     const ids = new Set<string>();
@@ -909,6 +937,23 @@ export const WallpaperView: React.FC<WallpaperViewProps> = ({
                 </button>
               )}
             </div>
+
+            {activeWallpaper?.id !== getDefaultWallpaperIdForMaterial(materialId, isDark) && (
+              <button
+                id="wallpaper-sync-interface-default-btn"
+                type="button"
+                onClick={() => handleApplyWallpaper(currentMaterialDefaultWp)}
+                className="banner-control-pill h-9 px-3.5 py-0 rounded-full typo-button font-bold font-play transition cursor-pointer flex items-center gap-1.5"
+                title={
+                  isEn
+                    ? 'Apply default wallpaper for the current interface & light/dark mode'
+                    : 'Áp dụng hình nền mặc định theo giao diện & chế độ Sáng/Tối hiện tại'
+                }
+              >
+                <WebIcon name="rotate-ccw" className="w-3.5 h-3.5" />
+                <span>{isEn ? 'Theme Default' : 'Mặc định giao diện'}</span>
+              </button>
+            )}
 
             <button
               id="wallpaper-add-toggle-btn"

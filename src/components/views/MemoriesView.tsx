@@ -858,10 +858,7 @@ export const MemoriesView: React.FC<MemoriesViewProps> = ({ currentTheme = 'liqu
             {/* Ảnh lớn & Điều khiển */}
             <div
               style={{ borderRadius: 'var(--radius-card, 14px)' }}
-              className={cn(
-                'relative w-full h-72 sm:h-[460px] md:h-[520px] rounded-[var(--radius-card,14px)] flex items-center justify-center overflow-hidden',
-                isDark ? 'bg-[#0B1220]' : 'bg-slate-100'
-              )}
+              className="relative w-full h-72 sm:h-[460px] md:h-[520px] rounded-[var(--radius-card,14px)] flex items-center justify-center overflow-hidden bg-[var(--bg-subcard)]"
             >
               <BlurUpImage
                 src={activePhoto.imageUrl}

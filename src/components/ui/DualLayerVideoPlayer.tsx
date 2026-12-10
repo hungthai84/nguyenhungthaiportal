@@ -56,6 +56,7 @@ export interface DualLayerVideoPlayerProps {
   muteVideo1?: boolean;
   loopVideo1?: boolean;
   capsuleVariant?: 'home' | 'about';
+  shapeVariant?: 'circle' | 'card';
   hideSpeaker?: boolean;
   resumeSignal?: string | number | boolean;
   className?: string;
@@ -81,6 +82,7 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
   muteVideo1 = true,
   loopVideo1 = true,
   capsuleVariant = 'about',
+  shapeVariant = 'circle',
   hideSpeaker = false,
   resumeSignal,
   className,
@@ -593,11 +595,13 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
     showToast(nextAudioOn ? 'Đã bật âm thanh video' : 'Đã tắt âm thanh video');
   }, [enforceVideoAttributes, handlePlayIntro, showToast, tryStartVideo2, yt2Id]);
 
-  const isHomeCircle = capsuleVariant === 'home';
+  const isHomeControls = capsuleVariant === 'home';
+  const isHomeCircle = isHomeControls && shapeVariant !== 'card';
+  const isHomeCard = isHomeControls && shapeVariant === 'card';
 
   // DesignBookmark Magnetic Button physics for Home Play Button (#home-hero-video-play-btn)
   useEffect(() => {
-    if (!isHomeCircle || typeof window === 'undefined') return;
+    if (!isHomeControls || typeof window === 'undefined') return;
     const prefersReducedMotion =
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const isCoarsePointer = window.matchMedia
@@ -783,7 +787,7 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
       mag.removeEventListener('pointercancel', onPointerUp);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [isHomeCircle]);
+  }, [isHomeControls]);
 
   const sharedVideoStyle: React.CSSProperties = {
     position: 'absolute',
@@ -793,16 +797,24 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
     minWidth: '100%',
     minHeight: '100%',
     objectFit: 'cover',
-    objectPosition: isHomeCircle ? '50% 20%' : '50% 22%',
-    transform: isHomeCircle ? 'translateZ(0) scale(1.06)' : 'translateZ(0) scale(1.02)',
-    borderRadius: isHomeCircle ? '50%' : undefined,
-    aspectRatio: isHomeCircle ? '1 / 1' : undefined,
+    objectPosition: isHomeControls ? '50% 20%' : '50% 22%',
+    transform: isHomeCircle
+      ? 'translateZ(0) scale(1.06)'
+      : isHomeCard
+        ? 'translateZ(0) scale(1.03)'
+        : 'translateZ(0) scale(1.02)',
+    borderRadius: isHomeCircle ? '50%' : isHomeCard ? '14px' : undefined,
+    aspectRatio: isHomeCircle ? '1 / 1' : isHomeCard ? '16 / 10' : undefined,
     backfaceVisibility: 'hidden',
   };
 
   const sharedVideoClass = cn(
     'absolute inset-0 w-full h-full min-w-full min-h-full object-cover banner-video-sharp select-none pointer-events-none transition-opacity duration-300',
-    isHomeCircle ? 'rounded-full aspect-square' : 'rounded-[inherit]'
+    isHomeCircle
+      ? 'rounded-full aspect-square'
+      : isHomeCard
+        ? 'rounded-[14px]'
+        : 'rounded-[inherit]'
   );
 
   const hasPositionClass = /\b(absolute|fixed|sticky|static)\b/.test(className || '');
@@ -812,11 +824,21 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
       ref={rootRef}
       className={cn(
         !hasPositionClass && 'relative',
-        isHomeCircle ? 'overflow-visible rounded-full aspect-square' : 'overflow-hidden rounded-[inherit]',
+        isHomeCircle
+          ? 'overflow-visible rounded-full aspect-square'
+          : isHomeCard
+            ? 'overflow-visible rounded-[14px] aspect-[16/10]'
+            : 'overflow-hidden rounded-[inherit]',
         'w-full h-full min-w-full min-h-full flex items-center justify-center',
         className
       )}
-      style={isHomeCircle ? { borderRadius: '50%', aspectRatio: '1 / 1', ...style } : style}
+      style={
+        isHomeCircle
+          ? { borderRadius: '50%', aspectRatio: '1 / 1', ...style }
+          : isHomeCard
+            ? { borderRadius: '14px', aspectRatio: '16 / 10', ...style }
+            : style
+      }
     >
       {/* Dual Video Layer container */}
       <div
@@ -829,10 +851,22 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
                 clipPath: 'circle(50% at 50% 50%)',
                 WebkitClipPath: 'circle(50% at 50% 50%)',
               }
-            : { containerType: 'size' }
+            : isHomeCard
+              ? {
+                  containerType: 'size',
+                  aspectRatio: '16 / 10',
+                  borderRadius: '14px',
+                  clipPath: 'inset(0 round 14px)',
+                  WebkitClipPath: 'inset(0 round 14px)',
+                }
+              : { containerType: 'size' }
         }
         className={cn(
-          isHomeCircle ? 'home-circle-video-media rounded-full aspect-square' : 'project-detail-banner-media rounded-[inherit]',
+          isHomeCircle
+            ? 'home-circle-video-media rounded-full aspect-square'
+            : isHomeCard
+              ? 'home-circle-video-media rounded-[14px]'
+              : 'project-detail-banner-media rounded-[inherit]',
           'absolute inset-0 pointer-events-none overflow-hidden w-full h-full z-0'
         )}
       >
@@ -857,7 +891,7 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
             aria-hidden="true"
             className={cn(
               'absolute inset-0 z-0 pointer-events-none select-none animate-pulse',
-              isHomeCircle ? 'rounded-full' : 'rounded-[inherit]'
+              isHomeCircle ? 'rounded-full' : isHomeCard ? 'rounded-[14px]' : 'rounded-[inherit]'
             )}
             style={{
               background:
@@ -1086,7 +1120,10 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
                 boxShadow: circleStage.videoCapsuleShadow,
               }}
               className={cn(
-                'video-play-btn__sound absolute z-30 bottom-[3%] right-[68px] sm:bottom-[4%] sm:right-[78px] w-9 h-9 sm:w-10 sm:h-10 aspect-square p-0 !rounded-full rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 pointer-events-auto select-none',
+                'video-play-btn__sound absolute z-30 w-9 h-9 sm:w-10 sm:h-10 aspect-square p-0 !rounded-full rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 pointer-events-auto select-none',
+                isHomeCircle
+                  ? 'bottom-[2%] right-[74px] sm:bottom-[3%] sm:right-[86px]'
+                  : 'bottom-[3%] right-[68px] sm:bottom-[4%] sm:right-[78px]',
                 isAudioOn ? 'text-current' : 'is-muted text-current opacity-90'
               )}
               title={isAudioOn ? (isEn ? 'Mute video' : 'Tắt âm thanh video') : (isEn ? 'Unmute video' : 'Bật âm thanh video')}
@@ -1143,7 +1180,10 @@ export const DualLayerVideoPlayer: React.FC<DualLayerVideoPlayerProps> = ({
               boxShadow: circleStage.videoCapsuleShadow,
             }}
             className={cn(
-              'video-play-btn video-play-btn--home db-magnetic-play-btn bottom-[3%] right-[2%] sm:bottom-[4%] sm:right-[3%]',
+              'video-play-btn video-play-btn--home db-magnetic-play-btn',
+              isHomeCircle
+                ? 'bottom-[6%] right-[6%] sm:bottom-[7%] sm:right-[7%]'
+                : 'bottom-[3%] right-[2%] sm:bottom-[4%] sm:right-[3%]',
               isPlayingIntro ? 'is-playing' : '',
               'absolute z-30 w-[52px] h-[52px] sm:w-[58px] sm:h-[58px] aspect-square p-0 !rounded-full rounded-full inline-flex items-center justify-center font-play font-bold pointer-events-auto select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400'
             )}

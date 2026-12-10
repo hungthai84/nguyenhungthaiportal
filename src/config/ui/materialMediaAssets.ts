@@ -26,6 +26,10 @@ import wpVelvetFabric from '@/assets/images/wp_velvet_fabric_1796588917854.jpg';
 import wpMarbleStone from '@/assets/images/wp_marble_stone_1796588918840.jpg';
 import wpFlatSoftUi from '@/assets/images/wp_flat_soft_ui_1795447887016.jpg';
 import wpDarkFlatSoftUi from '@/assets/images/wp_dark_flat_soft_ui_1795447886342.jpg';
+import wpBentoLight from '@/assets/images/bento_grid_light_wallpaper_1796924164991.jpg';
+import wpBentoDark from '@/assets/images/bento_grid_dark_wallpaper_1796924165919.jpg';
+import wpSoftPlasticLight from '@/assets/images/soft_plastic_light_wallpaper_1796924167883.jpg';
+import wpSoftPlasticDark from '@/assets/images/soft_plastic_dark_wallpaper_1796924167687.jpg';
 import type { MaterialMediaAssetKey } from './material.types';
 
 export const MATERIAL_MEDIA_URL_BY_KEY: Record<MaterialMediaAssetKey, string> = {
@@ -52,6 +56,10 @@ export const MATERIAL_MEDIA_URL_BY_KEY: Record<MaterialMediaAssetKey, string> = 
   'marble-stone': wpMarbleStone,
   'soft-touch-light': wpFlatSoftUi,
   'soft-touch-dark': wpDarkFlatSoftUi,
+  'bento-light': wpBentoLight,
+  'bento-dark': wpBentoDark,
+  'soft-plastic-light': wpSoftPlasticLight,
+  'soft-plastic-dark': wpSoftPlasticDark,
 };
 
 export function getMaterialMediaUrl(key?: MaterialMediaAssetKey): string {

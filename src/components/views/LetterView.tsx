@@ -1772,7 +1772,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                     d="M0,0 L600,56 L1200,0"
                     fill="none"
                     stroke="currentColor"
-                    className="text-slate-300 dark:text-slate-700"
+                    className="text-[var(--border-subcard)]"
                     strokeWidth="1.2"
                     strokeDasharray="6 4"
                   />
@@ -1782,12 +1782,12 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                 <div className="px-4 sm:px-6 lg:px-7 py-3.5 sm:py-5 lg:py-6 relative z-10">
                   <div
                     id="contentGrid"
-                    className="grid grid-cols-1 lg:grid-cols-2 items-start gap-y-4 lg:gap-0 typo-body-sm"
+                    className="grid grid-cols-1 lg:grid-cols-2 items-start gap-y-[15px] lg:gap-0 typo-body-sm"
                   >
                     {/* LEFT COLUMN (1/2 symmetric): Thư chào + Dòng thời gian sự nghiệp */}
                     <div
                       id="leftCol"
-                      className="lg:border-r lg:border-dashed lg:border-slate-300 dark:lg:border-slate-700 lg:pr-[19px] w-full min-w-0 flex flex-col justify-start items-stretch gap-3 box-border"
+                      className="lg:border-r lg:border-dashed lg:border-[var(--border-subcard)] lg:pr-[15px] w-full min-w-0 flex flex-col justify-start items-stretch gap-[15px] box-border"
                     >
                       {/* TOP BENTO HERO CARD: Vibrant Purple-Indigo Letterhead (Mẫu Thẻ 1: Bento Studio Hero Card) */}
                       <BentoCard
@@ -1844,7 +1844,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                       </BentoCard>
 
                       {/* TIMELINE SECTION (8 Cột mốc doanh nghiệp) */}
-                      <div className="nht-timeline-container flex flex-col justify-start gap-2.5">
+                      <div className="nht-timeline-container flex flex-col justify-start gap-[15px]">
                         <div className="nht-timeline-line" />
 
                         {/* 2002 */}
@@ -1855,7 +1855,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                           >
                             <Radio className="w-3 h-3" />
                           </div>
-                          <p className="typo-body-sm text-slate-700 dark:text-slate-200">
+                          <p className="typo-body-sm text-[var(--text-secondary)]">
                             Tôi bắt đầu sự nghiệp từ năm{' '}
                             <strong className="font-bold text-blue-700 dark:text-blue-400">
                               2002
@@ -2087,7 +2087,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                     <div
                       ref={rightColRef}
                       id="rightCol"
-                      className="lg:pl-5 w-full min-w-0 flex flex-col justify-start items-stretch h-fit min-h-0 self-start gap-3 box-border"
+                      className="lg:pl-[15px] w-full min-w-0 flex flex-col justify-start items-stretch h-fit min-h-0 self-start gap-[15px] box-border"
                     >
                       {/* 0. CARD VIDEO THƯ NGỎ ĐỒNG BỘ VỚI CARD VIDEO GIỚI THIỆU */}
                       <div
@@ -2417,11 +2417,11 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                         fxMode="minimal"
                         isDarkText={true}
                         data-letter-card="pillars"
-                        className="nht-bento-item min-h-0 flex-none bg-white/95 dark:bg-slate-900/75 !px-3.5 !py-2 border border-slate-200/85 dark:border-slate-700/60 rounded-[var(--radius-subcard,16px)] shadow-md flex flex-col justify-center gap-1.5"
+                        className="nht-bento-item min-h-0 flex-none bg-[var(--bg-subcard)] !px-3.5 !py-2 border border-[var(--border-subcard)] rounded-[var(--radius-subcard,16px)] shadow-md flex flex-col justify-center gap-1.5"
                       >
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <Target className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                          <p className="typo-caption sm:typo-body-sm font-bold text-slate-900 dark:text-white truncate">
+                          <Target className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
+                          <p className="typo-caption sm:typo-body-sm font-bold text-[var(--text-primary)] truncate">
                             Tôi luôn làm việc với ba nguyên tắc cốt lõi:
                           </p>
                         </div>
@@ -2501,12 +2501,12 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                         fxMode="minimal"
                         isDarkText={true}
                         data-letter-card="people"
-                        className="nht-bento-item h-fit min-h-0 flex-none bg-white/95 dark:bg-slate-900/75 !px-4 !py-3 border border-indigo-200/70 dark:border-slate-700/60 relative overflow-hidden flex items-center gap-3 rounded-[var(--radius-subcard,16px)] shadow-sm"
+                        className="nht-bento-item h-fit min-h-0 flex-none bg-[var(--bg-subcard)] !px-4 !py-3 border border-[var(--border-subcard)] relative overflow-hidden flex items-center gap-3 rounded-[var(--radius-subcard,16px)] shadow-sm"
                       >
-                        <Users className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 relative z-10" />
-                        <p className="typo-body-sm text-slate-700 dark:text-slate-200 relative z-10">
+                        <Users className="w-5 h-5 text-[var(--color-primary)] shrink-0 relative z-10" />
+                        <p className="typo-body-sm text-[var(--text-secondary)] relative z-10">
                           Bên cạnh công nghệ, tôi luôn chú trọng{' '}
-                          <strong className="font-bold text-slate-900 dark:text-white">
+                          <strong className="font-bold text-[var(--text-primary)]">
                             đào tạo đội ngũ
                           </strong>{' '}
                           biết{' '}
@@ -2553,7 +2553,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                         fxMode="minimal"
                         isDarkText={true}
                         data-letter-card="partnership"
-                        className="nht-bento-item h-fit min-h-0 flex-none bg-gradient-to-br from-amber-50/90 via-white to-orange-50/60 dark:from-slate-900/80 dark:via-slate-900/75 dark:to-amber-950/30 !px-4 !py-3 border border-amber-200/80 dark:border-amber-500/25 relative overflow-hidden flex items-center gap-3.5 rounded-[var(--radius-subcard,16px)] shadow-md"
+                        className="nht-bento-item h-fit min-h-0 flex-none bg-[var(--bg-subcard)] !px-4 !py-3 border border-[var(--border-subcard)] relative overflow-hidden flex items-center gap-3.5 rounded-[var(--radius-subcard,16px)] shadow-md"
                       >
                         <div className="w-10 h-10 rounded-full bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0 shadow-sm">
                           <Handshake className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0" />
@@ -2563,9 +2563,9 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                             <Star className="w-3 h-3 text-amber-500 fill-amber-500 shrink-0" />{' '}
                             Mục tiêu &amp; thiện chí hợp tác
                           </p>
-                          <p className="typo-body-sm text-slate-700 dark:text-slate-200">
+                          <p className="typo-body-sm text-[var(--text-secondary)]">
                             Tôi mong muốn được{' '}
-                            <strong className="font-bold text-slate-900 dark:text-white">
+                            <strong className="font-bold text-[var(--text-primary)]">
                               đồng hành cùng Quý Công ty
                             </strong>{' '}
                             để xây dựng một hệ thống chăm sóc khách hàng hiện đại,{' '}
@@ -2588,16 +2588,16 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                         fxMode="minimal"
                         isDarkText={true}
                         data-letter-card="signoff"
-                        className="nht-bento-item h-fit min-h-0 flex-none bg-white/95 dark:bg-slate-900/75 !px-4 !py-3 border border-slate-200/85 dark:border-slate-700/60 rounded-[var(--radius-subcard,16px)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-sm"
+                        className="nht-bento-item h-fit min-h-0 flex-none bg-[var(--bg-subcard)] !px-4 !py-3 border border-[var(--border-subcard)] rounded-[var(--radius-subcard,16px)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-sm"
                       >
                         <div className="max-w-[290px]">
-                          <p className="typo-body-sm font-bold text-slate-900 dark:text-white leading-snug">
+                          <p className="typo-body-sm font-bold text-[var(--text-primary)] leading-snug">
                             Xin trân trọng cảm ơn Quý Công ty đã dành thời gian lắng nghe!
                           </p>
                         </div>
 
                         <div className="flex flex-col items-end text-right shrink-0">
-                          <p className="typo-caption text-slate-500 dark:text-slate-400">
+                          <p className="typo-caption text-[var(--text-muted)]">
                             Trân trọng,
                           </p>
                           <div className="my-0.5 flex justify-end min-h-[36px] items-center">
@@ -2612,13 +2612,13 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                             ) : (
                               <span
                                 style={{ fontFamily: "'Dancing Script', cursive" }}
-                                className="text-2xl font-bold text-slate-900 dark:text-white pr-1"
+                                className="text-2xl font-bold text-[var(--text-primary)] pr-1"
                               >
                                 Nguyễn Hùng Thái
                               </span>
                             )}
                           </div>
-                          <p className="typo-body-sm font-bold text-slate-900 dark:text-white mt-0.5">
+                          <p className="typo-body-sm font-bold text-[var(--text-primary)] mt-0.5">
                             Nguyễn Hùng Thái
                           </p>
                         </div>

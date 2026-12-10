@@ -161,8 +161,7 @@ export const ACTIVE_THEME_REGISTRY: Record<string, UnifiedThemeEntry> = {
       mediaKey: 'dong-son-bronze-dark',
       fallbackGradient:
         'radial-gradient(circle at 20% 18%, rgba(226, 184, 87, 0.24) 0%, transparent 54%), radial-gradient(circle at 82% 24%, rgba(79, 179, 152, 0.16) 0%, transparent 52%), linear-gradient(148deg, #1E1A11 0%, #14110B 52%, #0D0B07 100%)',
-      overlayBg:
-        'radial-gradient(circle at 20% 18%, rgba(226, 184, 87, 0.12) 0%, transparent 52%), linear-gradient(148deg, rgba(16, 14, 9, 0.36) 0%, rgba(20, 17, 11, 0.24) 50%, rgba(10, 9, 6, 0.44) 100%)',
+      overlayBg: 'transparent',
     },
     cardSpec: {
       surfaceColorHex: '#211C11',
@@ -266,8 +265,7 @@ export const ACTIVE_THEME_REGISTRY: Record<string, UnifiedThemeEntry> = {
       mediaKey: 'dong-son-bronze-light',
       fallbackGradient:
         'radial-gradient(circle at 18% 20%, rgba(184, 134, 11, 0.20) 0%, transparent 54%), radial-gradient(circle at 84% 24%, rgba(30, 96, 82, 0.12) 0%, transparent 52%), linear-gradient(148deg, #F6EED9 0%, #E7D6B0 52%, #D7BE8A 100%)',
-      overlayBg:
-        'radial-gradient(circle at 80% 22%, rgba(251, 246, 232, 0.46) 0%, transparent 55%), linear-gradient(148deg, rgba(246, 238, 217, 0.68) 0%, rgba(231, 214, 176, 0.56) 52%, rgba(215, 190, 138, 0.62) 100%)',
+      overlayBg: 'transparent',
     },
     cardSpec: {
       surfaceColorHex: '#EFE2C4',
@@ -372,8 +370,7 @@ export const ACTIVE_THEME_REGISTRY: Record<string, UnifiedThemeEntry> = {
       mediaKey: 'cowhide-leather-dark',
       fallbackGradient:
         'radial-gradient(circle at 20% 18%, rgba(217, 119, 6, 0.28) 0%, transparent 54%), radial-gradient(circle at 82% 24%, rgba(168, 98, 42, 0.24) 0%, transparent 54%), radial-gradient(circle at 65% 84%, rgba(120, 53, 15, 0.24) 0%, transparent 56%), linear-gradient(145deg, #2D180A 0%, #1B0E06 50%, #3A1F0D 100%)',
-      overlayBg:
-        'radial-gradient(circle at 20% 18%, rgba(217, 119, 6, 0.14) 0%, transparent 52%), linear-gradient(145deg, rgba(22, 11, 5, 0.24) 0%, rgba(30, 16, 7, 0.14) 50%, rgba(16, 8, 3, 0.34) 100%)',
+      overlayBg: 'transparent',
     },
     cardSpec: {
       surfaceColorHex: '#653A17',
@@ -483,8 +480,7 @@ export const ACTIVE_THEME_REGISTRY: Record<string, UnifiedThemeEntry> = {
       mediaKey: 'cowhide-leather',
       fallbackGradient:
         'radial-gradient(circle at 18% 20%, rgba(182, 137, 91, 0.22) 0%, transparent 54%), radial-gradient(circle at 84% 24%, rgba(139, 69, 19, 0.14) 0%, transparent 52%), linear-gradient(148deg, #FDF6EB 0%, #F2E2CC 52%, #E3C9A6 100%)',
-      overlayBg:
-        'radial-gradient(circle at 80% 22%, rgba(253, 246, 235, 0.46) 0%, transparent 55%), linear-gradient(148deg, rgba(253, 246, 235, 0.68) 0%, rgba(242, 226, 204, 0.56) 52%, rgba(227, 201, 166, 0.62) 100%)',
+      overlayBg: 'transparent',
     },
     cardSpec: {
       surfaceColorHex: '#F2E2CC',
@@ -591,8 +587,7 @@ export const ACTIVE_THEME_REGISTRY: Record<string, UnifiedThemeEntry> = {
       mediaKey: 'mica-fluent',
       fallbackGradient:
         'radial-gradient(circle at 18% 18%, rgba(79, 70, 229, 0.18) 0%, transparent 50%), radial-gradient(circle at 82% 24%, rgba(2, 132, 199, 0.16) 0%, transparent 50%), radial-gradient(circle at 52% 84%, rgba(219, 39, 119, 0.12) 0%, transparent 52%), linear-gradient(145deg, #EEF3FB 0%, #E3ECFA 52%, #DAE6F8 100%)',
-      overlayBg:
-        'linear-gradient(145deg, rgba(248, 251, 255, 0.34) 0%, rgba(234, 241, 251, 0.24) 100%)',
+      overlayBg: 'transparent',
     },
     cardSpec: {
       surfaceColorHex: '#F8FBFF',
@@ -693,8 +688,7 @@ export const ACTIVE_THEME_REGISTRY: Record<string, UnifiedThemeEntry> = {
       mediaKey: 'dark-mica-fluent',
       fallbackGradient:
         'radial-gradient(circle at 18% 18%, rgba(129, 140, 248, 0.22) 0%, transparent 50%), radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.18) 0%, transparent 50%), radial-gradient(circle at 52% 84%, rgba(244, 114, 182, 0.14) 0%, transparent 52%), linear-gradient(145deg, #0A0F1C 0%, #11182B 52%, #070B14 100%)',
-      overlayBg:
-        'linear-gradient(148deg, rgba(10, 15, 28, 0.34) 0%, rgba(7, 11, 20, 0.46) 100%)',
+      overlayBg: 'transparent',
     },
     cardSpec: {
       surfaceColorHex: '#12192B',

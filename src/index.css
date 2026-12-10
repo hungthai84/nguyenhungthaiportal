@@ -477,6 +477,11 @@ html #about-intro-card-2-scroll-viewport {
   box-sizing: border-box !important;
 }
 
+html #about-intro-card-2-scroll-viewport {
+  grid-auto-rows: auto;
+  align-items: stretch !important;
+}
+
 html #about-intro-card-2-scroll-viewport > :is(
   #about-career-goal-card,
   #about-operating-pillars-card,
@@ -485,6 +490,25 @@ html #about-intro-card-2-scroll-viewport > :is(
 ) {
   align-self: stretch !important;
   height: 100% !important;
+  min-height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+html #about-intro-card-2 .about-triplet-grid {
+  display: grid !important;
+  grid-auto-rows: 1fr !important;
+  align-items: stretch !important;
+}
+
+html #about-intro-card-2 .about-triplet-item {
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  align-self: stretch !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
 }
 
 @media (min-width: 1024px) {
@@ -1801,8 +1825,8 @@ html [id$="-cards-track"]::after {
   html[data-card-style] .education-card,
   html .swot-quadrant-card,
   html[data-card-style] .swot-quadrant-card,
-  html .theme-modal-card,
-  html[data-card-style] .theme-modal-card,
+  html .theme-modal-card:not(#experience-main-card .theme-modal-card),
+  html[data-card-style] .theme-modal-card:not(#experience-main-card .theme-modal-card),
   html [data-section-card="true"]:not(.page-main-card):not([data-main-card="true"]):not(.main-card):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#el-p2-div-103):not(#interview-play-video-capsule):not(.theme-video-capsule):not(#card-main-letter-content):not(#letter-sections-list):not(#horoscope-card-profile):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#el-p3-div-87):not([id^="education-detail-panel-"]):not(#el-p1-div-85):not(#bento-letter-video):not(#interview-questions-card):not([data-media-card="video"]):not([id^="home-main-content-"]):not(#experience-video-card-2026):not(.project-card):not(.education-course-card):not([id^="memory-card-"]):not(.memory-photo-item):not([id^="wallpaper-card-"]):not([id$="-page-container"]):not([id$="-page-root"]) {
     padding: var(--space-card-padding, 16px) !important;
     gap: var(--space-card-gap, 12px) !important;
@@ -8129,11 +8153,33 @@ html.dark:root[data-card-style] body #experience-main-card[data-detail-open="fal
 html:root body #experience-main-card[data-detail-open="true"],
 html:root[data-card-style] body #experience-main-card[data-detail-open="true"],
 html.dark:root[data-card-style] body #experience-main-card[data-detail-open="true"] {
-  padding: 15px !important;
-  gap: 15px !important;
+  padding: 0px !important;
+  gap: 0px !important;
   box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+html:root body #experience-main-card[data-detail-open="true"] .theme-modal-card,
+html:root[data-card-style] body #experience-main-card[data-detail-open="true"] .theme-modal-card {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  padding: 0px !important;
+  gap: 0px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+html:root body #experience-main-card #experience-bento-grid.exp-bento-detail-shell,
+html:root[data-card-style] body #experience-main-card #experience-bento-grid.exp-bento-detail-shell {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
+  touch-action: pan-y !important;
+  -webkit-overflow-scrolling: touch !important;
 }
 
 html:root body #letter-main-card #bento-letter-video img,
@@ -9531,7 +9577,7 @@ html:root[data-card-style] body #skills-languages-grid [id^="skills-language-car
 }
 
 /* ========================================================================= */
-/* HOME PAGE: FULL-BLEED CIRCULAR VIDEO FILL (#home-hero-circle-frame)       */
+/* HOME PAGE: FULL-BLEED CIRCULAR VIDEO CARD FILL (#home-hero-circle-frame)  */
 /* ========================================================================= */
 html:root body #el-p0-div-96,
 html:root[data-card-style] body #el-p0-div-96 {
@@ -9588,8 +9634,8 @@ html:root[data-card-style] body #home-hero-circle-frame .home-circle-video-media
   border-radius: 50% !important;
   -webkit-clip-path: circle(50% at 50% 50%) !important;
   clip-path: circle(50% at 50% 50%) !important;
-  transform: translateZ(0) scale(1.06) !important;
-  -webkit-transform: translateZ(0) scale(1.06) !important;
+  transform: translateZ(0) scale(1.03) !important;
+  -webkit-transform: translateZ(0) scale(1.03) !important;
   transform-origin: center center !important;
   opacity: revert !important;
 }
@@ -10642,15 +10688,15 @@ html:root[data-card-style] body #skills-page-container .swot-quadrant-card {
   align-self: stretch !important;
 }
 
-/* Bảo đảm chế độ Sáng trang Tử Vi rõ nét, không bị nền tối đè ở mọi giao diện */
+/* Bảo đảm chế độ Sáng trang Tử Vi rõ nét, dùng màu chữ đồng bộ theo từng giao diện */
 html:not(.dark)[data-card-style] body #horoscope-page-shell .horoscope-bento-studio-card,
 html:not(.dark) body #horoscope-page-shell .horoscope-bento-studio-card {
-  color: #0f172a !important;
+  color: var(--text-primary, #0f172a) !important;
 }
 
 html:not(.dark)[data-card-style] body #horoscope-page-shell [data-subcard="true"],
 html:not(.dark) body #horoscope-page-shell [data-subcard="true"] {
-  color: #0f172a !important;
+  color: var(--text-primary, #0f172a) !important;
 }
 
 /* (Neutralized prior transparent overrides to let views inherit theme card backgrounds) */
@@ -11822,7 +11868,7 @@ html:root[data-card-style] body #contact-main-content {
 html:root body #contact-hero-banner,
 html:root[data-card-style] body #contact-hero-banner {
   height: 100% !important;
-  min-height: 0 !important;
+  min-height: 100% !important;
   max-height: 100% !important;
   align-self: stretch !important;
   overflow: hidden !important;
@@ -11835,9 +11881,9 @@ html:root[data-card-style] body #contact-info-container {
   width: auto !important;
   max-width: 100% !important;
   height: 100% !important;
+  min-height: 100% !important;
   max-height: 100% !important;
   min-width: 0 !important;
-  min-height: 0 !important;
   align-self: stretch !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
@@ -14602,10 +14648,9 @@ html:root body :is(
   .exp-detail-subcard,
   .exp-bento-surface-card,
   .bento-studio-card,
-  .about-triplet-item,
   .about-info-chip,
   [data-letter-pillar]
-):not(#home-video-card):not(#intro-video-card):not(#about-personal-info-card-right):not(#experience-2026-video-card):not(#experience-video-card-2026):not(#bento-letter-video):not([data-media-card="video"]):not([data-interview-video-card="true"]):not(#interview-questions-card):not(#contact-info-container):not(#ai-assistant-chat-card):not(.banner-card):not(.hero-banner):not(.service-card-grid-slot):not(.service-card):not(.service-bento-tile):not(.service-bento-subtile):not(.exp-bento-grid-item):not(.exp-bento-subtile) {
+):not(#home-video-card):not(#intro-video-card):not(#about-personal-info-card-right):not(#experience-2026-video-card):not(#experience-video-card-2026):not(#bento-letter-video):not([data-media-card="video"]):not([data-interview-video-card="true"]):not(#interview-questions-card):not(#contact-info-container):not(#contact-hero-banner):not(#about-career-goal-card):not(#about-operating-pillars-card):not(#about-core-values-card):not(#about-philosophy-card):not(#ai-assistant-chat-card):not(.banner-card):not(.hero-banner):not(.service-card-grid-slot):not(.service-card):not(.service-bento-tile):not(.service-bento-subtile):not(.exp-bento-grid-item):not(.exp-bento-subtile) {
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;

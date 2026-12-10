@@ -153,26 +153,6 @@ const DOMAIN_UI_META: Record<string, DomainUiMeta> = {
     tags: ['#FintechOps', '#EWallet', '#RPA90s', '#WarRoom'],
     tagsEn: ['#FintechOps', '#EWallet', '#RPA90s', '#WarRoom'],
   },
-  '06': {
-    shortTitle: 'Xây dựng hệ thống',
-    shortTitleEn: 'System architecture cx ops',
-    iconKey: 'cpu',
-    accentLight: '#b45309',
-    accentDark: '#fde047',
-    cardGradient: 'linear-gradient(135deg, #b45309 0%, #9a3412 52%, #1c1917 100%)',
-    tintBg: 'rgba(180, 83, 9, 0.24)',
-    isLightCard: false,
-    illustrationSrc: 'https://i.postimg.cc/L4NZVHzT/Xay-dung-he-thong.webp',
-    fallbackIllustration: 'https://i.postimg.cc/L4NZVHzT/Xay-dung-he-thong.webp',
-    detailKpis: [
-      { icon: 'clock', value: '-65%', label: 'Thời gian đào tạo Onboarding', labelEn: 'Onboarding Time Saved', percent: 90, trend: 'down' },
-      { icon: 'trending-up', value: '+40%', label: 'Hiệu suất vận hành tổng thể', labelEn: 'Operational Efficiency', percent: 88, trend: 'up' },
-      { icon: 'layers', value: '10–150+', label: 'Quy mô Contact Center thiết lập', labelEn: 'Contact Center Seats Built', percent: 94, trend: 'up' },
-      { icon: 'award', value: '100%', label: 'Chuẩn hóa tài liệu SOP/KPI', labelEn: 'SOP/KPI Standardization', percent: 100, trend: 'up' },
-    ],
-    tags: ['#CXArchitecture', '#SOPMatrix', '#AICopilot', '#ValueCenter'],
-    tagsEn: ['#CXArchitecture', '#SOPMatrix', '#AICopilot', '#ValueCenter'],
-  },
 };
 
 const DOMAIN_U420_VARIANTS: Record<string, U420Variant> = {
@@ -181,7 +161,6 @@ const DOMAIN_U420_VARIANTS: Record<string, U420Variant> = {
   '03': 'c4',
   '04': 'c3',
   '05': 'c4',
-  '06': 'c1',
 };
 
 interface DomainBentoTemplate {
@@ -259,16 +238,6 @@ const DOMAIN_BENTO_TEMPLATES: Record<string, DomainBentoTemplate> = {
     ctaClass: 'bg-white/15 group-hover:bg-white/25 border border-cyan-200/30 text-cyan-50',
     dividerColor: 'rgba(255, 255, 255, 0.16)',
   },
-  '06': {
-    cardBgClass: 'bg-gradient-to-br from-amber-700 via-orange-800 to-stone-900',
-    cardBgCss: 'linear-gradient(135deg, #b45309 0%, #9a3412 52%, #1c1917 100%)',
-    orbClass: 'bg-amber-300/20',
-    iconColor: '#fde047',
-    badgeClass: 'bg-black/28 border border-amber-200/30 text-amber-100',
-    descClass: 'text-amber-100/95 font-medium',
-    ctaClass: 'bg-black/28 group-hover:bg-black/40 border border-amber-200/30 text-amber-100',
-    dividerColor: 'rgba(255, 255, 255, 0.16)',
-  },
 };
 
 /**
@@ -290,7 +259,7 @@ const DOMAIN_FLAT_LIGHT_TEMPLATES: Record<string, DomainBentoTemplate> = {
     iconColor: '#2557A7',
     isDarkTextCard: true,
     badgeClass: 'bg-white/85 border border-[#396CB4]/25 text-[#1E4B94]',
-    descClass: 'text-slate-700 font-medium',
+    descClass: 'text-[var(--text-secondary)] font-medium',
     ctaClass: 'bg-white/88 group-hover:bg-white border border-[#396CB4]/28 text-[#1E4B94] shadow-xs',
     dividerColor: 'rgba(57, 108, 180, 0.18)',
   },
@@ -341,18 +310,6 @@ const DOMAIN_FLAT_LIGHT_TEMPLATES: Record<string, DomainBentoTemplate> = {
     descClass: 'text-slate-700 font-medium',
     ctaClass: 'bg-white/88 group-hover:bg-white border border-[#AE7BE9]/34 text-[#7E3191] shadow-xs',
     dividerColor: 'rgba(138, 110, 214, 0.20)',
-  },
-  '06': {
-    cardBgClass: 'bg-gradient-to-br from-[#F2FCFC] via-[#DEF6F5] to-[#C9EFEA]',
-    cardBgCss: 'linear-gradient(145deg, #F2FCFC 0%, #DEF6F5 52%, #C9EFEA 100%)',
-    borderColor: 'rgba(45, 165, 165, 0.30)',
-    orbClass: 'bg-[#7FDCE1]/45',
-    iconColor: '#0E7490',
-    isDarkTextCard: true,
-    badgeClass: 'bg-white/85 border border-[#0E7490]/25 text-[#0F6973]',
-    descClass: 'text-slate-700 font-medium',
-    ctaClass: 'bg-white/88 group-hover:bg-white border border-[#2DA5A5]/32 text-[#0F6973] shadow-xs',
-    dividerColor: 'rgba(14, 116, 144, 0.18)',
   },
 };
 
@@ -747,13 +704,12 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
   }, [isFilterOpen, selectedDomainId, closeExpandedCard]);
 
   const filterCategories = [
-    { id: 'ALL', label: isEn ? 'All 6 Domains' : 'Tất cả 6 lĩnh vực', icon: 'grid' },
+    { id: 'ALL', label: isEn ? 'All 5 Domains' : 'Tất cả 5 lĩnh vực', icon: 'grid' },
     { id: '01', label: isEn ? 'Telecom Services' : 'Dịch vụ Viễn thông', icon: 'phone' },
     { id: '02', label: isEn ? 'E-Commerce Ops' : 'Thương mại Điện tử', icon: 'shopping-cart' },
     { id: '04', label: isEn ? 'Esports & Gaming' : 'Thể thao Điện tử', icon: 'gamepad-2' },
     { id: '03', label: isEn ? 'Finance & Insurance' : 'Tài chính & Bảo hiểm', icon: 'shield-check' },
     { id: '05', label: isEn ? 'Digital Payments' : 'Thanh toán Ví Điện tử', icon: 'credit-card' },
-    { id: '06', label: isEn ? 'System Architecture' : 'Xây dựng Hệ thống', icon: 'layers' },
   ];
 
   const flipLayoutTransition = prefersReducedMotion
@@ -1660,7 +1616,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                           isFlipAnimating && 'service-card--flip-animating',
                           isFlatSoftLight
                             ? cn(
-                                bentoTpl.isDarkTextCard ? 'text-slate-900' : 'text-white',
+                                bentoTpl.isDarkTextCard ? 'text-[var(--text-primary)]' : 'text-white',
                                 bentoTpl.cardBgClass
                               )
                             : 'service-card-theme-adaptive text-[var(--text-primary)]'

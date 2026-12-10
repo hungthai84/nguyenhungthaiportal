@@ -54,7 +54,6 @@ export const BENTO_COLOR_TARGET_SELECTOR = [
   '.memory-flip-card-back',
   '.home-hero-card',
   '#home-intro-card',
-  '#home-rotating-info-card',
   '#interview-questions-card',
   '#interview-answers-card',
   '#horoscope-page-shell .horoscope-bento-studio-card',

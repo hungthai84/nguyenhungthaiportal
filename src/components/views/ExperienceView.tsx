@@ -53,12 +53,11 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
   const [currentIndex, setCurrentIndex] = useState<number>(() => resolveIndexFromKey(activeKeyProp));
   const [windowStart, setWindowStart] = useState<number>(() => {
     const initIdx = resolveIndexFromKey(activeKeyProp);
-    return (initIdx - 2 + totalMilestones) % totalMilestones;
+    return (initIdx - 1 + totalMilestones) % totalMilestones;
   });
   const [modalMilestone, setModalMilestone] = useState<MilestoneItem | null>(() =>
     showJobCardProp ? EXPERIENCE_CAREER_MILESTONES[resolveIndexFromKey(activeKeyProp)] : null
   );
-  const [experienceViewMode, setExperienceViewMode] = useState<'grid' | 'list'>('grid');
   const [expandOriginRect, setExpandOriginRect] = useState<ExpandOriginRect | null>(null);
   const [bgImgStyle, setBgImgStyle] = useState<React.CSSProperties>({
     inset: 0,
@@ -135,7 +134,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
       setCurrentIndex(nextIdx);
       setWindowStart((prevStart) => {
         const visible: number[] = [];
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < 3; i++) {
           visible.push((prevStart + i) % totalMilestones);
         }
         return visible.includes(nextIdx) ? prevStart : nextIdx;
@@ -163,7 +162,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
       if (ensureVisible) {
         setWindowStart((prevStart) => {
           const visible: number[] = [];
-          for (let i = 0; i < 4; i++) {
+          for (let i = 0; i < 3; i++) {
             visible.push((prevStart + i) % totalMilestones);
           }
           return visible.includes(normalized) ? prevStart : normalized;
@@ -270,10 +269,10 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [modalMilestone, navigateCard]);
 
-  // Compute the 4 visible cards in the carousel
+  // Compute the 3 visible cards in the carousel
   const visibleIndices = useMemo(() => {
     const indices: number[] = [];
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 3; i++) {
       indices.push((windowStart + i) % totalMilestones);
     }
     return indices;
@@ -351,7 +350,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
           data-card-surface="glass"
           data-card-elevation="floating"
           data-card-interaction="static"
-          data-detail-open="false"
+          data-detail-open={modalMilestone ? 'true' : 'false'}
           data-element-name="Card kinh nghiệm làm việc"
           data-element-type="card"
           data-element-page="experience"
@@ -360,8 +359,8 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
         >
           <div
             id="experience-main-scroll-viewport"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
+            onTouchStart={modalMilestone ? undefined : handleTouchStart}
+            onTouchEnd={modalMilestone ? undefined : handleTouchEnd}
             style={{
               width: '100%',
               maxWidth: '100%',
@@ -398,170 +397,105 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
 
             <div className="relative z-10 w-full h-full max-w-full max-h-full min-h-0 flex-1 flex flex-col justify-between overflow-y-auto lg:overflow-hidden no-scrollbar">
 
-            {/* OVERVIEW CAROUSEL + HERO FOOTER */}
-            {/* #308 View Switcher Pill Header */}
-            <div className="flex items-center justify-between px-4 sm:px-6 pt-3 pb-2 shrink-0">
-              <div className="text-[13px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-                {isEn ? 'Experience Showcase' : 'Trình bày sự nghiệp'} ({EXPERIENCE_CAREER_MILESTONES.length} {isEn ? 'milestones' : 'cột mốc'})
-              </div>
-              <div className="u308-vs inline-flex p-0.5 rounded-full bg-slate-200/60 dark:bg-slate-800/60 border border-slate-300/40 dark:border-slate-700/40 gap-0.5">
+            {/* OVERVIEW 3-CARD CAROUSEL + HERO FOOTER */}
+            <main className="relative z-20 w-full px-3 sm:px-5 lg:px-6 pt-4 sm:pt-5 pb-1 shrink-0">
+              <div className="relative flex items-center justify-center">
+                {/* Left Carousel Navigation Arrow */}
                 <button
                   type="button"
-                  aria-pressed={experienceViewMode === 'grid'}
-                  onClick={() => {
-                    SoundEngine.playTap();
-                    setExperienceViewMode('grid');
-                  }}
-                  className={cn(
-                    'u308-v h-7 px-3 rounded-full text-[11.5px] font-bold flex items-center gap-1.5 transition-all cursor-pointer border-0',
-                    experienceViewMode === 'grid' ? 'bg-[var(--color-primary)] text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 bg-transparent'
-                  )}
+                  onClick={() => navigateCard(-1)}
+                  aria-label={isEn ? 'Previous milestone card' : 'Thẻ trước'}
+                  className="nav-arrow-btn hidden md:flex items-center justify-center w-9 h-9 rounded-full border shadow-md hover:scale-105 active:scale-95 transition-all shrink-0 mr-2.5 lg:mr-3 z-30 cursor-pointer"
                 >
-                  <WebIcon name="layout-grid" className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'Grid' : 'Lưới'}</span>
+                  <WebIcon name="chevron-left" className="w-4 h-4" />
                 </button>
-                <button
-                  type="button"
-                  aria-pressed={experienceViewMode === 'list'}
-                  onClick={() => {
-                    SoundEngine.playTap();
-                    setExperienceViewMode('list');
-                  }}
-                  className={cn(
-                    'u308-v h-7 px-3 rounded-full text-[11.5px] font-bold flex items-center gap-1.5 transition-all cursor-pointer border-0',
-                    experienceViewMode === 'list' ? 'bg-[var(--color-primary)] text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 bg-transparent'
-                  )}
-                >
-                  <WebIcon name="list" className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'List' : 'Danh sách'}</span>
-                </button>
-              </div>
-            </div>
 
-            {experienceViewMode === 'grid' ? (
-              <main className="relative z-20 w-full px-3 sm:px-5 lg:px-6 pt-2 sm:pt-3 pb-1 shrink-0">
-                  <div className="relative flex items-center justify-center">
-                    {/* Left Carousel Navigation Arrow */}
-                    <button
-                      type="button"
-                      onClick={() => navigateCard(-1)}
-                      aria-label={isEn ? 'Previous milestone card' : 'Thẻ trước'}
-                      className="nav-arrow-btn hidden md:flex items-center justify-center w-9 h-9 rounded-full border shadow-md hover:scale-105 active:scale-95 transition-all shrink-0 mr-2.5 lg:mr-3 z-30 cursor-pointer"
-                    >
-                      <WebIcon name="chevron-left" className="w-4 h-4" />
-                    </button>
-
-                    {/* 4 Visible Experience Cards Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 lg:gap-4 w-full max-w-[1120px]">
-                      {visibleIndices.map((idx: number) => {
-                        const item = EXPERIENCE_CAREER_MILESTONES[idx];
-                        if (!item) return null;
-                        return (
-                          <ExperienceMilestoneCard
-                            key={item.key}
-                            item={item}
-                            isActive={idx === currentIndex}
-                            isEn={isEn}
-                            isDarkTheme={materialFlags.isDarkSurface}
-                            cardRef={(el) => {
-                              cardRefs.current[idx] = el;
-                            }}
-                            onActivateOrOpen={(cardEl) => handleCardClick(idx, cardEl)}
-                          />
-                        );
-                      })}
-                    </div>
-
-                    {/* Right Carousel Navigation Arrow */}
-                    <button
-                      type="button"
-                      onClick={() => navigateCard(1)}
-                      aria-label={isEn ? 'Next milestone card' : 'Thẻ tiếp theo'}
-                      className="nav-arrow-btn hidden md:flex items-center justify-center w-9 h-9 rounded-full border shadow-md hover:scale-105 active:scale-95 transition-all shrink-0 ml-2.5 lg:ml-3 z-30 cursor-pointer"
-                    >
-                      <WebIcon name="chevron-right" className="w-4 h-4" />
-                    </button>
-                  </div>
-
-                  {/* Carousel Pagination Dots (8 Milestones) & Mobile Controls */}
-                  <div className="flex items-center justify-center gap-3 mt-2">
-                    <button
-                      type="button"
-                      onClick={() => navigateCard(-1)}
-                      aria-label={isEn ? 'Previous' : 'Trước'}
-                      className="nav-arrow-btn flex md:hidden items-center justify-center w-8 h-8 rounded-full border shadow-sm cursor-pointer"
-                    >
-                      <WebIcon name="chevron-left" className="w-3.5 h-3.5" />
-                    </button>
-
-                    <div
-                      role="tablist"
-                      aria-label={isEn ? 'Select career milestone' : 'Chọn cột mốc sự nghiệp'}
-                      className={cn(
-                        'flex items-center gap-1.5 backdrop-blur-md px-3 py-1.5 rounded-full border shadow-sm',
-                        materialFlags.isDarkSurface
-                          ? 'bg-slate-900/65 border-white/20'
-                          : 'bg-white/70 border-white/85'
-                      )}
-                    >
-                      {EXPERIENCE_CAREER_MILESTONES.map((item: MilestoneItem, idx: number) => {
-                        const isCurrent = idx === currentIndex;
-                        return (
-                          <button
-                            key={item.key}
-                            type="button"
-                            role="tab"
-                            aria-selected={isCurrent}
-                            aria-label={`${item.subCompanies} (${item.period})`}
-                            onClick={() => {
-                              SoundEngine.playTap();
-                              setActiveMilestoneIndex(idx);
-                            }}
-                            title={`${item.subCompanies} (${item.period})`}
-                            style={
-                              isCurrent
-                                ? { backgroundColor: item.hexColor }
-                                : undefined
-                            }
-                            className={cn(
-                              'rounded-full transition-all duration-300 cursor-pointer h-2',
-                              isCurrent
-                                ? 'w-5'
-                                : materialFlags.isDarkSurface
-                                  ? 'w-2 bg-white/35 hover:bg-white/65'
-                                  : 'w-2 bg-[#1b2d5b]/30 hover:bg-[#1b2d5b]/60'
-                            )}
-                          />
-                        );
-                      })}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => navigateCard(1)}
-                      aria-label={isEn ? 'Next' : 'Sau'}
-                      className="nav-arrow-btn flex md:hidden items-center justify-center w-8 h-8 rounded-full border shadow-sm cursor-pointer"
-                    >
-                      <WebIcon name="chevron-right" className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-              </main>
-            ) : (
-              <main className="relative z-20 w-full px-3 sm:px-5 lg:px-6 pt-2 sm:pt-3 pb-6 flex-1 overflow-y-auto custom-scroll">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full max-w-[1120px] mx-auto">
-                  {EXPERIENCE_CAREER_MILESTONES.map((item, idx) => (
-                    <ExperienceMilestoneCard
-                      key={item.key}
-                      item={item}
-                      isActive={idx === currentIndex}
-                      isEn={isEn}
-                      isDarkTheme={materialFlags.isDarkSurface}
-                      onActivateOrOpen={(cardEl) => handleCardClick(idx, cardEl)}
-                    />
-                  ))}
+                {/* 3 Visible Experience Cards Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 lg:gap-4 w-full max-w-[1020px]">
+                  {visibleIndices.map((idx: number) => {
+                    const item = EXPERIENCE_CAREER_MILESTONES[idx];
+                    if (!item) return null;
+                    return (
+                      <ExperienceMilestoneCard
+                        key={item.key}
+                        item={item}
+                        isActive={idx === currentIndex}
+                        isEn={isEn}
+                        isDarkTheme={materialFlags.isDarkSurface}
+                        cardRef={(el) => {
+                          cardRefs.current[idx] = el;
+                        }}
+                        onActivateOrOpen={(cardEl) => handleCardClick(idx, cardEl)}
+                      />
+                    );
+                  })}
                 </div>
-              </main>
-            )}
+
+                {/* Right Carousel Navigation Arrow */}
+                <button
+                  type="button"
+                  onClick={() => navigateCard(1)}
+                  aria-label={isEn ? 'Next milestone card' : 'Thẻ tiếp theo'}
+                  className="nav-arrow-btn hidden md:flex items-center justify-center w-9 h-9 rounded-full border shadow-md hover:scale-105 active:scale-95 transition-all shrink-0 ml-2.5 lg:ml-3 z-30 cursor-pointer"
+                >
+                  <WebIcon name="chevron-right" className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Carousel Pagination Dots (8 Milestones) & Mobile Controls */}
+              <div className="flex items-center justify-center gap-3 mt-2.5">
+                <button
+                  type="button"
+                  onClick={() => navigateCard(-1)}
+                  aria-label={isEn ? 'Previous' : 'Trước'}
+                  className="nav-arrow-btn flex md:hidden items-center justify-center w-8 h-8 rounded-full border shadow-sm cursor-pointer"
+                >
+                  <WebIcon name="chevron-left" className="w-3.5 h-3.5" />
+                </button>
+
+                <div
+                  role="tablist"
+                  aria-label={isEn ? 'Select career milestone' : 'Chọn cột mốc sự nghiệp'}
+                  className="flex items-center gap-1.5 backdrop-blur-md px-3 py-1.5 rounded-full border shadow-sm bg-[var(--bg-subcard)] border-[var(--border-subcard)]"
+                >
+                  {EXPERIENCE_CAREER_MILESTONES.map((item: MilestoneItem, idx: number) => {
+                    const isCurrent = idx === currentIndex;
+                    return (
+                      <button
+                        key={item.key}
+                        type="button"
+                        role="tab"
+                        aria-selected={isCurrent}
+                        aria-label={`${item.subCompanies} (${item.period})`}
+                        onClick={() => {
+                          SoundEngine.playTap();
+                          setActiveMilestoneIndex(idx);
+                        }}
+                        title={`${item.subCompanies} (${item.period})`}
+                        style={
+                          isCurrent
+                            ? { backgroundColor: item.hexColor }
+                            : { backgroundColor: 'var(--text-muted)', opacity: 0.45 }
+                        }
+                        className={cn(
+                          'rounded-full transition-all duration-300 cursor-pointer h-2',
+                          isCurrent ? 'w-5 opacity-100' : 'w-2 hover:opacity-80'
+                        )}
+                      />
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => navigateCard(1)}
+                  aria-label={isEn ? 'Next' : 'Sau'}
+                  className="nav-arrow-btn flex md:hidden items-center justify-center w-8 h-8 rounded-full border shadow-sm cursor-pointer"
+                >
+                  <WebIcon name="chevron-right" className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </main>
 
 
 
@@ -606,7 +540,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                         onClick={() => openMilestoneModal(activeItem)}
                         className="ums-surface-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[12.5px] font-bold shadow-md border transition-all hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
                         style={{
-                          color: materialFlags.isDarkSurface ? '#93c5fd' : '#0b66ff',
+                          color: 'var(--color-primary)',
                         }}
                       >
                         <span>

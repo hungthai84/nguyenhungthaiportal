@@ -101,8 +101,7 @@ type BentoTileId =
   | 'partners'
   | 'experience'
   | 'tools'
-  | 'tech'
-  | 'stack';
+  | 'tech';
 
 export interface ServiceScaleOrigin {
   originX: string;
@@ -305,7 +304,6 @@ const FOCUS_ICON_MAP_BY_DOMAIN: Record<string, string[]> = {
   '03': ['file-text', 'heart', 'eye', 'server'],
   '04': ['key-round', 'shield-alert', 'trending-up', 'zap'],
   '05': ['refresh-cw', 'shield', 'alert-triangle', 'zap'],
-  '06': ['search', 'users', 'book-open', 'compass'],
 };
 
 const SERVICE_SUBCARD_DEFAULT_ORDER = [
@@ -317,7 +315,6 @@ const SERVICE_SUBCARD_DEFAULT_ORDER = [
   'experience',
   'tools',
   'tech',
-  'stack',
 ] as const;
 
 type ServiceSubcardKey = (typeof SERVICE_SUBCARD_DEFAULT_ORDER)[number];
@@ -347,11 +344,12 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
 }) => {
   const useStudioPastel = Boolean(isFlatSoftLight);
   const showGlassOrbs = useStudioPastel || surfaceKind === 'glass';
+  const iconColor = expandedMeta.accentLight || '#8b5cf6';
   const [copiedNotice, setCopiedNotice] = useState<string | null>(null);
   const copyTimerRef = useRef<number | null>(null);
 
   const subcardLayout = useSubcardLayout<ServiceSubcardKey>({
-    storageKey: `hungthai_service_subcards_order_v2_${expandedDomain.id}`,
+    storageKey: `hungthai_service_subcards_order_v3_${expandedDomain.id}`,
     defaultOrder: SERVICE_SUBCARD_DEFAULT_ORDER,
   });
   const useOrderedFlow = subcardLayout.isCustomLayout || subcardLayout.isReorderMode;
@@ -411,7 +409,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
   const formattedTitle = formatFourWordSentenceCase(
     isEn ? expandedMeta.shortTitleEn : expandedMeta.shortTitle
   );
-  const subtitleEn = expandedDomain.titleEn || '';
+  const heroCardTitleFormatted = formatFourWordSentenceCase(fullTitle || formattedTitle);
   const summaryText = isEn
     ? expandedDomain.descEn || expandedDomain.subtitleEn || expandedDomain.desc
     : expandedDomain.desc || expandedDomain.subtitle || expandedDomain.coreCompetency;
@@ -451,13 +449,6 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
   const techSolutions = expandedDomain.techSolutions || [];
   const rolesHeld = expandedDomain.rolesHeld || [];
   const tools = expandedDomain.tools || [];
-  const techStackList =
-    expandedDomain.techStack && expandedDomain.techStack.length > 0
-      ? expandedDomain.techStack
-      : (expandedDomain.techAndSystemsSummary || '')
-          .split(/[,&]/)
-          .map((item) => item.trim())
-          .filter(Boolean);
   const focusIcons = FOCUS_ICON_MAP_BY_DOMAIN[expandedDomain.id] || FOCUS_ICON_MAP_BY_DOMAIN['01'];
 
   const copyToast = copiedNotice ? (
@@ -535,7 +526,6 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           : {}),
       } as React.CSSProperties}
     >
-      {/* Seamless Progressive Morph Veil during FLIP */}
       {!prefersReducedMotion && (
         <motion.div
           aria-hidden="true"
@@ -615,7 +605,6 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           color: transparent !important;
         }
 
-        /* LIGHT MODE SERVICE EXPANDED BENTO (9 tiles) */
         html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host {
           background: rgba(255, 255, 255, 0.94) !important;
           border: 1px solid rgba(148, 163, 184, 0.24) !important;
@@ -638,228 +627,10 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           border-color: #4f46e5 !important;
         }
 
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="hero"] {
-          background: var(--service-hero-matched-bg, linear-gradient(145deg, #ffffff 0%, #f5f3ff 54%, #ede9fe 100%)) !important;
-          border-color: rgba(124, 58, 237, 0.24) !important;
-          color: #0f172a !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="kpis"] {
-          background: linear-gradient(150deg, #ffffff 0%, #f0fdf4 58%, #dcfce7 100%) !important;
-          border-color: rgba(16, 185, 129, 0.24) !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="capability"] {
-          background: linear-gradient(155deg, #ffffff 0%, #fffbeb 58%, #fef3c7 100%) !important;
-          border-color: rgba(245, 158, 11, 0.24) !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="focus"] {
-          background: linear-gradient(150deg, #ffffff 0%, #eff6ff 58%, #e0e7ff 100%) !important;
-          border-color: rgba(59, 130, 246, 0.22) !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="partners"] {
-          background: linear-gradient(150deg, #ffffff 0%, #f8fafc 60%, #f3e8ff 100%) !important;
-          border-color: rgba(139, 92, 246, 0.22) !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="experience"] {
-          background: linear-gradient(150deg, #ffffff 0%, #fdf2f8 58%, #fae8ff 100%) !important;
-          border-color: rgba(217, 70, 239, 0.22) !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="tools"] {
-          background: linear-gradient(150deg, #ffffff 0%, #eef2ff 58%, #dbeafe 100%) !important;
-          border-color: rgba(79, 70, 229, 0.24) !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="tech"] {
-          background: linear-gradient(150deg, #ffffff 0%, #ecfdf5 58%, #ccfbf1 100%) !important;
-          border-color: rgba(16, 185, 129, 0.24) !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="stack"] {
-          background: linear-gradient(150deg, #ffffff 0%, #fff7ed 58%, #ffedd5 100%) !important;
-          border-color: rgba(249, 115, 22, 0.24) !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item {
-          color: #0f172a !important;
-          box-shadow:
-            0 10px 24px -8px rgba(15, 23, 42, 0.08),
-            0 4px 10px -4px rgba(15, 23, 42, 0.04),
-            inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-bento-subtile {
-          background: rgba(255, 255, 255, 0.88) !important;
-          border: 1px solid rgba(148, 163, 184, 0.26) !important;
-          color: #0f172a !important;
-          box-shadow:
-            0 4px 10px -4px rgba(15, 23, 42, 0.05),
-            inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-bento-subtile:hover {
-          background: #ffffff !important;
-          border-color: rgba(99, 102, 241, 0.36) !important;
-          box-shadow: 0 8px 16px -6px rgba(15, 23, 42, 0.1) !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item :is(h2, h3, h4):not(.gradient-text) {
-          color: #0f172a !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .gradient-text {
-          background: linear-gradient(90deg, #be123c 0%, #db2777 50%, #7c3aed 100%) !important;
-          -webkit-background-clip: text !important;
-          background-clip: text !important;
-          color: transparent !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-ink {
-          color: #0f172a !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-muted {
-          color: #475569 !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-purple {
-          color: #6d28d9 !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-cyan {
-          color: #0369a1 !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-rose {
-          color: #be123c !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-emerald {
-          color: #047857 !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-blue {
-          color: #1d4ed8 !important;
-        }
-
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-track {
-          background: rgba(148, 163, 184, 0.24) !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-icon-chip {
-          background: rgba(16, 185, 129, 0.12) !important;
-          color: #047857 !important;
-        }
-
-        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-hero-chip {
-          background: rgba(124, 58, 237, 0.12) !important;
-          border-color: rgba(124, 58, 237, 0.26) !important;
-          color: #6d28d9 !important;
-        }
-
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-divider {
-          border-color: rgba(148, 163, 184, 0.24) !important;
-        }
-
         @media (hover: hover) and (pointer: fine) {
           html #services-page-container #services-expanded-card:not(.service-expanded-theme-sync) .bento-item.u420-t:hover {
             transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px) scale(1.008) !important;
             border-color: rgba(255, 255, 255, 0.24) !important;
-            box-shadow:
-              0 0 0 1px rgba(255, 255, 255, 0.2),
-              0 16px 30px -16px rgba(0, 0, 0, 0.6),
-              inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
-          }
-
-          html #services-page-container #services-expanded-card.service-bento-light-host .bento-item.u420-t:hover {
-            border-color: rgba(99, 102, 241, 0.34) !important;
-            box-shadow:
-              0 18px 34px -10px rgba(15, 23, 42, 0.14),
-              0 6px 16px -6px rgba(99, 102, 241, 0.14),
-              inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
-          }
-
-          html #services-page-container #services-expanded-card.service-expanded-theme-sync .bento-item.u420-t:hover {
-            transform: translateY(-2px) scale(1.006) !important;
-          }
-        }
-
-        /* FLAT WHITE PAPER BENTO (FLAT-SOFT-UI) */
-        html[data-card-style="flat-soft-ui"] #services-page-container #services-expanded-card.service-flat-soft-bento-studio {
-          background-color: #FFFFFF !important;
-          background-image: radial-gradient(rgba(28, 25, 23, 0.018) 0.5px, transparent 0.5px) !important;
-          background-size: 8px 8px !important;
-          border: 1px solid #E2E0D8 !important;
-          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05), 0 4px 12px -4px rgba(28, 25, 23, 0.06) !important;
-        }
-
-        html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item,
-        html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item.u420-t {
-          background: #FDFCFA !important;
-          background-image: none !important;
-          border: 1px solid #E4E2DA !important;
-          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
-          border-radius: 14px !important;
-        }
-
-        html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item::before,
-        html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item::after {
-          display: none !important;
-          opacity: 0 !important;
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-          html:not(.dark) #services-page-container #services-expanded-card.service-flat-soft-bento-studio .bento-item.u420-t:hover {
-            border-color: #C8C4B8 !important;
-            box-shadow: 0 4px 12px -2px rgba(28, 25, 23, 0.09) !important;
-            transform: translateY(-2px) !important;
-          }
-        }
-
-        html #services-page-container #services-expanded-card .bento-item[data-scale-clicked="true"] {
-          transform: translateY(-3px) scale(1.015) !important;
-          z-index: 15;
-        }
-
-        html #services-page-container #services-expanded-card .bento-item[data-reorder-mode="true"] {
-          outline: 2px dashed rgba(251, 191, 36, 0.65) !important;
-          outline-offset: -4px !important;
-        }
-
-        html #services-page-container #services-expanded-card .bento-item[data-dragging="true"] {
-          opacity: 0.48 !important;
-          transform: scale(0.97) !important;
-        }
-
-        html #services-page-container #services-expanded-card .bento-item[data-drag-over="true"] {
-          outline: 2.5px dashed #34d399 !important;
-          outline-offset: -3px !important;
-          transform: scale(1.015) !important;
-          box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.32), 0 18px 34px rgba(0, 0, 0, 0.45) !important;
-        }
-
-        @keyframes toastSlideIn {
-          from {
-            opacity: 0;
-            transform: translateY(14px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        .toast-enter {
-          animation: toastSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          html #services-page-container #services-expanded-card .service-bento-studio-card:hover {
-            transform: none !important;
           }
         }
       `}</style>
@@ -867,19 +638,19 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
       {typeof document !== 'undefined' && copyToast ? createPortal(copyToast, document.body) : copyToast}
 
       {/* Top Modal Action Bar */}
-      <div className="service-light-divider relative z-40 pb-3 mb-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+      <div className="relative z-40 pb-3 mb-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-2 min-w-0">
           <span
             data-bento-styled={useStudioPastel ? 'true' : undefined}
-            className="service-light-hero-chip px-2.5 py-1 rounded-lg bg-purple-900/60 border border-purple-500/40 text-purple-200 text-xs font-bold tracking-wide uppercase truncate max-w-full"
+            className="px-2.5 py-1 rounded-lg bg-purple-900/60 border border-purple-500/40 text-purple-200 text-xs font-bold tracking-wide uppercase truncate max-w-full"
           >
             {isEn
               ? `SERVICE ${serviceCode} • ${fullTitle}`
               : `MÃ DỊCH VỤ ${serviceCode} • ${expandedDomain.title}`}
           </span>
-          <span className="text-xs font-medium text-slate-400 service-light-muted hidden sm:inline-flex items-center gap-1">
+          <span className="text-xs font-medium text-slate-400 hidden sm:inline-flex items-center gap-1">
             <span>{isEn ? 'Press' : 'Nhấn'}</span>
-            <kbd className="service-bento-subtile px-1.5 py-0.5 bg-slate-800/80 border border-white/15 rounded text-slate-200 service-light-ink font-semibold text-xs">
+            <kbd className="px-1.5 py-0.5 bg-slate-800/80 border border-white/15 rounded text-slate-200 font-semibold text-xs">
               ESC
             </kbd>
             <span>{isEn ? 'or close to return' : 'hoặc nút đóng để quay lại'}</span>
@@ -911,9 +682,9 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
               type="button"
               onClick={handleSwitchNext}
               data-bento-styled={useStudioPastel ? 'true' : undefined}
-              className="service-bento-subtile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/85 hover:bg-slate-700 text-white service-light-ink border border-white/15 text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/85 hover:bg-slate-700 text-white border border-white/15 text-xs font-semibold transition-colors cursor-pointer"
             >
-              <RefreshCw className="w-3.5 h-3.5 text-purple-400 service-light-purple shrink-0" />
+              <RefreshCw className="w-3.5 h-3.5 text-purple-400 shrink-0" />
               <span>{isEn ? 'Next Service' : 'Chuyển dịch vụ tiếp theo'}</span>
             </button>
           )}
@@ -943,7 +714,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         </div>
       </div>
 
-      {/* 4-Row Bento Detail Grid (12-Column Responsive Architecture) */}
+      {/* Bento Detail Grid */}
       <motion.div
         key={expandedDomain.id}
         ref={expandedBodyRef}
@@ -968,7 +739,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         className="bento-container service-bento-grid service-bento-4row grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch w-full min-w-0"
       >
         {/* =============================================================== */}
-        {/* ROW 1A (7 cols): Main Hero Card — Separated cleanly from KPIs   */}
+        {/* ROW 1A (7 cols): Main Hero Card                                 */}
         {/* =============================================================== */}
         <ExpandedBentoTile
           tileId="hero"
@@ -984,51 +755,40 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           )}
 
           <div className="relative z-10 flex flex-col gap-3.5">
-            {/* Compact Header: Domain Icon + Title + Subtitle + Status Badge */}
             <div className="flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                <div
-                  data-bento-styled={useStudioPastel ? 'true' : undefined}
-                  className="service-light-hero-chip w-10 h-10 rounded-lg bg-white/15 border border-white/20 text-white flex items-center justify-center shrink-0 shadow-sm"
-                >
-                  {renderDomainIcon(
-                    expandedMeta.iconKey,
-                    'w-5 h-5 shrink-0 stroke-[2.2]',
-                    useStudioPastel ? '#6d28d9' : isDarkMode ? '#7dd3fc' : 'var(--color-primary)'
-                  )}
-                </div>
+                {renderDomainIcon(
+                  expandedMeta.iconKey,
+                  'w-7 h-7 shrink-0 stroke-[2.2]',
+                  iconColor
+                )}
                 <div className="min-w-0 flex-1">
                   <h2
-                    className="bento-unified-title font-play typo-h3 font-bold leading-tight text-white service-light-ink m-0 [text-wrap:balance] break-words"
+                    className="bento-unified-title font-play typo-h3 font-bold leading-tight m-0 [text-wrap:balance] break-words"
+                    style={{ color: iconColor }}
                     title={fullTitle}
                   >
-                    {fullTitle || formattedTitle}
+                    {heroCardTitleFormatted}
                   </h2>
-                  {subtitleEn && (
-                    <p className="text-xs font-medium text-white/80 service-light-muted m-0 mt-0.5 truncate">
-                      {subtitleEn}
-                    </p>
-                  )}
                 </div>
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
                 <span
                   data-bento-styled={useStudioPastel ? 'true' : undefined}
-                  className="service-bento-subtile inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border border-white/20 bg-black/25 text-white service-light-ink"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border border-white/20 bg-black/25 text-white"
                 >
-                  <CheckCircle className="w-3.5 h-3.5 text-emerald-300 service-light-emerald shrink-0" />
+                  <CheckCircle className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
                   <span>{statusLabel}</span>
                 </span>
                 <U420CardHoverIcon variant="c1" />
               </div>
             </div>
 
-            {/* Middle: Description + Tags on Left, Landscape Illustration on Right */}
             <div className="bento-hero-layout flex flex-col sm:flex-row gap-4 items-center">
               <div className="flex-1 min-w-0 w-full">
                 {summaryText && (
-                  <p className="typo-body-sm text-white/90 service-light-muted leading-relaxed m-0 mb-3">
+                  <p className="typo-body-sm text-white/90 leading-relaxed m-0 mb-3">
                     {summaryText}
                   </p>
                 )}
@@ -1037,7 +797,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                     <span
                       key={tIdx}
                       data-bento-styled={useStudioPastel ? 'true' : undefined}
-                      className="service-bento-subtile px-2.5 py-1 rounded-md bg-black/25 border border-white/10 text-white service-light-purple text-xs font-semibold"
+                      className="px-2.5 py-1 rounded-md bg-black/25 border border-white/10 text-white text-xs font-semibold"
                     >
                       {tag.startsWith('#') ? tag : `#${tag}`}
                     </span>
@@ -1058,14 +818,13 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             </div>
           </div>
 
-          {/* Bottom Summary Note Box */}
           {(expandedDomain.summaryNote || expandedDomain.valueDelivered || expandedDomain.keyResultsSummary) && (
             <div
               data-bento-styled={useStudioPastel ? 'true' : undefined}
-              className="service-bento-subtile relative z-10 rounded-lg p-3 border border-white/15 bg-black/25 flex items-start gap-2.5"
+              className="relative z-10 rounded-lg p-3 border border-white/15 bg-black/25 flex items-start gap-2.5"
             >
-              <Sun className="w-4 h-4 shrink-0 mt-0.5 text-amber-300 service-light-purple" />
-              <p className="text-xs font-medium text-white/95 service-light-ink leading-snug m-0">
+              <Sun className="w-4 h-4 shrink-0 mt-0.5 text-amber-300" />
+              <p className="text-xs font-medium text-white/95 leading-snug m-0">
                 {expandedDomain.summaryNote ||
                   expandedDomain.valueDelivered ||
                   expandedDomain.keyResultsSummary}
@@ -1093,19 +852,17 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           <div className="relative z-10 flex flex-col gap-3 flex-1">
             <div className="flex items-center justify-between gap-2 min-w-0">
               <div className="flex items-center gap-2 min-w-0">
-                <div
-                  data-bento-styled={useStudioPastel ? 'true' : undefined}
-                  className="service-light-icon-chip w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0"
+                <Zap className="w-5 h-5 shrink-0" style={{ color: iconColor }} />
+                <h3
+                  className="bento-unified-title font-play typo-h4 font-bold m-0 truncate"
+                  style={{ color: iconColor }}
                 >
-                  <Zap className="w-4 h-4 shrink-0" />
-                </div>
-                <h3 className="bento-unified-title font-play typo-h4 font-bold text-white m-0 truncate">
-                  {isEn ? 'Key Results' : 'Kết quả đạt được'}
+                  {formatFourWordSentenceCase(isEn ? 'Key Results' : 'Kết quả đạt được')}
                 </h3>
               </div>
               <span
                 data-bento-styled={useStudioPastel ? 'true' : undefined}
-                className="service-bento-subtile text-xs font-semibold px-2 py-0.5 rounded bg-emerald-900/50 text-emerald-300 service-light-emerald border border-emerald-500/25 shrink-0 whitespace-nowrap"
+                className="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-900/50 text-emerald-300 border border-emerald-500/25 shrink-0 whitespace-nowrap"
               >
                 {isEn ? 'Verified KPIs' : 'KPI Thực tế'}
               </span>
@@ -1120,10 +877,10 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                   <div
                     key={kIdx}
                     data-bento-styled={useStudioPastel ? 'true' : undefined}
-                    className="service-bento-subtile bg-slate-900/80 text-white rounded-lg p-3 border border-white/10 transition-colors flex flex-col justify-center h-full"
+                    className="bg-slate-900/80 text-white rounded-lg p-3 border border-white/10 transition-colors flex flex-col justify-center h-full"
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className="text-xs text-slate-300 service-light-muted font-medium leading-tight">
+                      <span className="text-xs text-slate-300 font-medium leading-tight">
                         {isEn ? kpi.labelEn : kpi.label}
                       </span>
                       <span className={`text-base font-bold ${palette.text} shrink-0 tabular-nums`}>
@@ -1132,7 +889,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                     </div>
                     <div className="flex items-center gap-1.5">
                       <div className={`w-2 h-2 ${palette.dot} rounded-full shrink-0`} />
-                      <div className="service-light-track flex-grow h-1.5 bg-slate-700 rounded-full overflow-hidden">
+                      <div className="flex-grow h-1.5 bg-slate-700 rounded-full overflow-hidden">
                         <div
                           className={`h-full ${palette.bar} rounded-full transition-all duration-500`}
                           style={{ width: `${Math.max(12, Math.min(100, percent))}%` }}
@@ -1165,15 +922,20 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         >
           <div className="relative z-10">
             <div className="flex items-center gap-2 mb-2">
-              <Award className="w-5 h-5 text-amber-400 service-light-purple shrink-0" />
-              <h3 className="bento-unified-title font-play typo-h4 font-bold text-white m-0 truncate">
-                {isEn
-                  ? 'Operational Capability'
-                  : expandedDomain.operationalCapabilityLabel || 'Năng lực vận hành'}
+              <Award className="w-5 h-5 shrink-0" style={{ color: iconColor }} />
+              <h3
+                className="bento-unified-title font-play typo-h4 font-bold m-0 truncate"
+                style={{ color: iconColor }}
+              >
+                {formatFourWordSentenceCase(
+                  isEn
+                    ? 'Operational Capability'
+                    : expandedDomain.operationalCapabilityLabel || 'Năng lực vận hành'
+                )}
               </h3>
             </div>
             {expandedDomain.operationalCapability && (
-              <p className="text-xs text-slate-300 service-light-muted leading-relaxed m-0">
+              <p className="typo-body-sm text-slate-300 leading-relaxed m-0">
                 {expandedDomain.operationalCapability}
               </p>
             )}
@@ -1188,17 +950,18 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                   <div
                     key={sIdx}
                     data-bento-styled={useStudioPastel ? 'true' : undefined}
-                    className="service-bento-subtile bg-slate-700/60 border border-white/10 rounded-lg p-2.5 flex items-start gap-2 h-full"
+                    className="bg-slate-700/60 border border-white/10 rounded-lg p-2.5 flex items-start gap-2 h-full"
                   >
                     <WebIcon
                       name={iconName}
-                      className="w-3.5 h-3.5 text-amber-400 service-light-purple shrink-0 mt-0.5"
+                      className="w-3.5 h-3.5 shrink-0 mt-0.5"
+                      style={{ color: iconColor }}
                     />
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-white service-light-ink leading-snug">
+                      <div className="text-xs font-bold text-white leading-snug">
                         {item.label}
                       </div>
-                      <div className="text-xs text-slate-300 service-light-muted leading-snug mt-0.5">
+                      <div className="text-xs text-slate-300 leading-snug mt-0.5">
                         {item.content}
                       </div>
                     </div>
@@ -1224,9 +987,12 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-purple-600 opacity-10 pointer-events-none" />
           <div className="relative z-10 flex flex-col gap-2.5 flex-1">
             <div className="flex items-center gap-2">
-              <Star className="w-4 h-4 text-blue-400 service-light-blue shrink-0" />
-              <h3 className="bento-unified-title font-play typo-h4 font-bold text-white m-0 truncate">
-                {isEn ? 'Operational Focus' : 'Trọng tâm điều hành'}
+              <Star className="w-5 h-5 shrink-0" style={{ color: iconColor }} />
+              <h3
+                className="bento-unified-title font-play typo-h4 font-bold m-0 truncate"
+                style={{ color: iconColor }}
+              >
+                {formatFourWordSentenceCase(isEn ? 'Operational Focus' : 'Trọng tâm điều hành')}
               </h3>
             </div>
 
@@ -1238,13 +1004,14 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                     <div
                       key={cIdx}
                       data-bento-styled={useStudioPastel ? 'true' : undefined}
-                      className="service-bento-subtile flex-1 flex items-start gap-2.5 bg-slate-900/60 rounded-lg px-3 py-2.5 border border-white/10"
+                      className="flex-1 flex items-start gap-2.5 bg-slate-900/60 rounded-lg px-3 py-2.5 border border-white/10"
                     >
                       <WebIcon
                         name={iconName}
-                        className="w-3.5 h-3.5 text-blue-400 service-light-blue shrink-0 mt-0.5"
+                        className="w-3.5 h-3.5 shrink-0 mt-0.5"
+                        style={{ color: iconColor }}
                       />
-                      <span className="text-xs text-slate-200 service-light-ink leading-snug">
+                      <span className="typo-body-sm text-slate-200 leading-snug">
                         {challenge}
                       </span>
                     </div>
@@ -1270,19 +1037,22 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           <div className="relative z-10">
             <div className="flex items-center justify-between gap-2 mb-1.5">
               <div className="flex items-center gap-2 min-w-0">
-                <Building2 className="w-4 h-4 text-purple-400 service-light-purple shrink-0" />
-                <h3 className="bento-unified-title font-play typo-h4 font-bold text-white m-0 truncate">
-                  {isEn ? 'Enterprise Partners' : 'Doanh nghiệp tiêu biểu'}
+                <Building2 className="w-5 h-5 shrink-0" style={{ color: iconColor }} />
+                <h3
+                  className="bento-unified-title font-play typo-h4 font-bold m-0 truncate"
+                  style={{ color: iconColor }}
+                >
+                  {formatFourWordSentenceCase(isEn ? 'Enterprise Partners' : 'Doanh nghiệp tiêu biểu')}
                 </h3>
               </div>
               <span
                 data-bento-styled={useStudioPastel ? 'true' : undefined}
-                className="service-bento-subtile text-xs font-semibold px-2 py-0.5 rounded bg-purple-900/50 text-purple-300 service-light-purple border border-purple-500/25 shrink-0 whitespace-nowrap"
+                className="text-xs font-semibold px-2 py-0.5 rounded bg-purple-900/50 text-purple-300 border border-purple-500/25 shrink-0 whitespace-nowrap"
               >
                 {partners.length} {isEn ? 'entities' : 'đơn vị'}
               </span>
             </div>
-            <p className="text-xs text-slate-400 service-light-muted m-0 mb-3 leading-snug">
+            <p className="typo-body-sm text-slate-400 m-0 mb-3 leading-snug">
               {isEn
                 ? 'Trusted organizations & ecosystems served directly.'
                 : 'Tập đoàn và hệ sinh thái đã trực tiếp vận hành.'}
@@ -1305,11 +1075,11 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                         className="w-full h-full object-contain rounded-full block"
                       />
                     </div>
-                    <span className="text-xs font-semibold text-white service-light-ink truncate flex-1">
+                    <span className="text-xs font-semibold text-white truncate flex-1">
                       {partner.name}
                     </span>
                     {partner.url && (
-                      <ExternalLink className="w-3 h-3 text-purple-300 service-light-purple shrink-0 opacity-75 group-hover:opacity-100" />
+                      <ExternalLink className="w-3 h-3 text-purple-300 shrink-0 opacity-75 group-hover:opacity-100" />
                     )}
                   </>
                 );
@@ -1321,7 +1091,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                     target="_blank"
                     rel="noopener noreferrer"
                     data-bento-styled={useStudioPastel ? 'true' : undefined}
-                    className="service-bento-subtile group flex items-center gap-2 bg-slate-700/80 hover:bg-slate-600/90 transition-colors duration-200 px-2.5 py-2 rounded-lg border border-white/10 min-w-0 h-full"
+                    className="group flex items-center gap-2 bg-slate-700/80 hover:bg-slate-600/95 transition-colors duration-200 px-2.5 py-2 rounded-lg border border-white/10 min-w-0 h-full"
                     title={partner.name}
                   >
                     {inner}
@@ -1330,7 +1100,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                   <div
                     key={partner.name || pIdx}
                     data-bento-styled={useStudioPastel ? 'true' : undefined}
-                    className="service-bento-subtile flex items-center gap-2 bg-slate-700/80 px-2.5 py-2 rounded-lg border border-white/10 min-w-0 h-full"
+                    className="flex items-center gap-2 bg-slate-700/80 px-2.5 py-2 rounded-lg border border-white/10 min-w-0 h-full"
                     title={partner.name}
                   >
                     {inner}
@@ -1340,8 +1110,8 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             </div>
           </div>
 
-          <div className="service-light-divider relative z-10 flex items-start gap-2 text-xs text-slate-300 service-light-muted pt-2.5 border-t border-white/15">
-            <Shield className="w-3.5 h-3.5 text-emerald-400 service-light-emerald shrink-0 mt-0.5" />
+          <div className="relative z-10 flex items-start gap-2 typo-body-sm text-slate-300 pt-2.5 border-t border-white/15">
+            <Shield className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
             <span className="leading-snug">
               {expandedDomain.ecosystemNote ||
                 (isEn
@@ -1369,24 +1139,27 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
 
           <div className="relative z-10">
             <div className="flex items-center gap-2 mb-2">
-              <Layers className="w-5 h-5 text-amber-300 service-light-rose shrink-0" />
-              <h3 className="bento-unified-title font-play typo-h4 font-bold gradient-text bg-gradient-to-r from-yellow-200 to-pink-200 m-0 truncate">
-                {isEn ? 'Experience & Roles' : 'Kinh nghiệm & Vai trò'}
+              <Layers className="w-5 h-5 shrink-0" style={{ color: iconColor }} />
+              <h3
+                className="bento-unified-title font-play typo-h4 font-bold m-0 truncate"
+                style={{ color: iconColor }}
+              >
+                {formatFourWordSentenceCase(isEn ? 'Experience & Roles' : 'Kinh nghiệm & Vai trò')}
               </h3>
             </div>
             {expandedDomain.experienceAndScale && (
-              <p className="text-xs text-pink-100 service-light-muted leading-relaxed m-0">
+              <p className="typo-body-sm text-pink-100 leading-relaxed m-0">
                 {expandedDomain.experienceAndScale}
               </p>
             )}
           </div>
 
           {rolesHeld.length > 0 && (
-            <div className="service-light-divider relative z-10 space-y-1.5 pt-2.5 border-t border-white/20">
+            <div className="relative z-10 space-y-1.5 pt-2.5 border-t border-white/20">
               {rolesHeld.map((role, rIdx) => (
                 <div
                   key={rIdx}
-                  className="flex items-center gap-2 text-xs font-semibold text-white service-light-ink"
+                  className="flex items-center gap-2 typo-body-sm font-semibold text-white"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0" />
                   <span className="leading-snug">{role}</span>
@@ -1415,17 +1188,20 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           <div className="relative z-10 flex flex-col flex-1">
             <div className="flex items-center justify-between gap-2 mb-1.5">
               <div className="flex items-center gap-2 min-w-0">
-                <BookOpen className="w-5 h-5 text-amber-300 service-light-purple shrink-0" />
-                <h3 className="bento-unified-title font-play typo-h4 font-bold gradient-text bg-gradient-to-r from-yellow-200 to-pink-200 m-0 truncate">
-                  {isEn ? 'Governance Standards' : 'Chuẩn mực quản trị'}
+                <BookOpen className="w-5 h-5 shrink-0" style={{ color: iconColor }} />
+                <h3
+                  className="bento-unified-title font-play typo-h4 font-bold m-0 truncate"
+                  style={{ color: iconColor }}
+                >
+                  {formatFourWordSentenceCase(isEn ? 'Governance Standards' : 'Chuẩn mực quản trị')}
                 </h3>
               </div>
-              <span className="text-xs font-semibold text-blue-200 service-light-blue shrink-0 whitespace-nowrap">
+              <span className="text-xs font-semibold text-blue-200 shrink-0 whitespace-nowrap">
                 {tools.length} {isEn ? 'standards' : 'quy chuẩn'}
               </span>
             </div>
 
-            <p className="text-xs text-blue-100 service-light-muted m-0 mb-3">
+            <p className="typo-body-sm text-blue-100 m-0 mb-3">
               {isEn ? 'Tap any standard to copy quickly.' : 'Chạm vào từng quy chuẩn để sao chép nhanh.'}
             </p>
 
@@ -1438,10 +1214,10 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                     data-bento-styled={useStudioPastel ? 'true' : undefined}
                     onClick={() => handleCopyChip(tool)}
                     title={isEn ? `Copy ${tool}` : `Sao chép ${tool}`}
-                    className="service-bento-subtile bg-white/10 hover:bg-white/20 active:scale-95 transition-all rounded-lg px-2.5 py-2 flex items-center gap-1.5 text-left cursor-pointer border border-white/10 min-w-0 h-full"
+                    className="bg-white/10 hover:bg-white/20 active:scale-95 transition-all rounded-lg px-2.5 py-2 flex items-center gap-1.5 text-left cursor-pointer border border-white/10 min-w-0 h-full"
                   >
-                    <Copy className="w-3 h-3 text-amber-300 service-light-purple shrink-0" />
-                    <span className="text-xs font-semibold text-white service-light-ink truncate">
+                    <Copy className="w-3 h-3 text-amber-300 shrink-0" />
+                    <span className="text-xs font-semibold text-white truncate">
                       {tool}
                     </span>
                   </button>
@@ -1452,7 +1228,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         </ExpandedBentoTile>
 
         {/* =============================================================== */}
-        {/* ROW 4A (7 cols): Technology Solutions Card                      */}
+        {/* ROW 4 (12 cols): Technology Solutions Card                      */}
         {/* =============================================================== */}
         <ExpandedBentoTile
           tileId="tech"
@@ -1461,16 +1237,19 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           fxMode="spotlight-3d"
           prefersReducedMotion={prefersReducedMotion}
           tileBgCss="linear-gradient(135deg, #1f2937 0%, #111827 100%)"
-          className="md:col-span-12 lg:col-span-7 gap-3"
+          className="md:col-span-12 lg:col-span-12 gap-3"
         >
           <div className="relative z-10 flex items-center justify-between gap-2 min-w-0">
             <div className="flex items-center gap-2 min-w-0">
-              <Cpu className="w-5 h-5 text-emerald-400 service-light-emerald shrink-0" />
-              <h3 className="bento-unified-title font-play typo-h4 font-bold text-white m-0 truncate">
-                {isEn ? 'Technology Solutions' : 'Giải pháp công nghệ triển khai'}
+              <Cpu className="w-5 h-5 shrink-0" style={{ color: iconColor }} />
+              <h3
+                className="bento-unified-title font-play typo-h4 font-bold m-0 truncate"
+                style={{ color: iconColor }}
+              >
+                {formatFourWordSentenceCase(isEn ? 'Technology Solutions' : 'Giải pháp công nghệ triển khai')}
               </h3>
             </div>
-            <span className="text-xs font-semibold text-emerald-400 service-light-emerald shrink-0 whitespace-nowrap">
+            <span className="text-xs font-semibold text-emerald-400 shrink-0 whitespace-nowrap">
               {techSolutions.length} {isEn ? 'core solutions' : 'giải pháp cốt lõi'}
             </span>
           </div>
@@ -1487,12 +1266,12 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                 <div
                   key={solIdx}
                   data-bento-styled={useStudioPastel ? 'true' : undefined}
-                  className="service-bento-subtile bg-slate-700/65 rounded-lg p-3 border border-white/10 hover:border-emerald-400/35 flex flex-col justify-start gap-1.5 transition-colors h-full"
+                  className="bg-slate-700/65 rounded-lg p-3 border border-white/10 hover:border-emerald-400/35 flex flex-col justify-start gap-1.5 transition-colors h-full"
                 >
                   <div className="flex items-center gap-2">
                     <div
                       data-bento-styled={useStudioPastel ? 'true' : undefined}
-                      className={`service-light-icon-chip w-7 h-7 rounded-md ${chipTone} flex items-center justify-center shrink-0`}
+                      className={`w-7 h-7 rounded-md ${chipTone} flex items-center justify-center shrink-0`}
                     >
                       {solIdx === 0 ? (
                         <Server className="w-3.5 h-3.5 shrink-0" />
@@ -1502,61 +1281,17 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                         <BarChart3 className="w-3.5 h-3.5 shrink-0" />
                       )}
                     </div>
-                    <h4 className="font-play text-xs font-bold text-white service-light-ink leading-tight m-0">
+                    <h4 className="font-play text-xs font-bold text-white leading-tight m-0">
                       {sol.name}
                     </h4>
                   </div>
-                  <p className="text-xs text-slate-300 service-light-muted leading-relaxed m-0">
+                  <p className="typo-body-sm text-slate-300 leading-relaxed m-0">
                     {sol.desc}
                   </p>
                 </div>
               );
             })}
           </div>
-        </ExpandedBentoTile>
-
-        {/* =============================================================== */}
-        {/* ROW 4B (5 cols): Tech & Systems Stack Card                      */}
-        {/* =============================================================== */}
-        <ExpandedBentoTile
-          tileId="stack"
-          {...getTileReorderProps('stack')}
-          useStudioPastel={useStudioPastel}
-          fxMode="spotlight-3d"
-          prefersReducedMotion={prefersReducedMotion}
-          tileBgCss="linear-gradient(135deg, #d97706 0%, #c2410c 52%, #7c2d12 100%)"
-          className="md:col-span-12 lg:col-span-5 gap-3"
-        >
-          <div className="relative z-10">
-            <div className="flex items-center gap-2 mb-1">
-              <Terminal className="w-5 h-5 text-amber-200 service-light-rose shrink-0" />
-              <h3 className="bento-unified-title font-play typo-h4 font-bold text-white m-0 truncate">
-                {isEn ? 'Tech & Systems Stack' : 'Công nghệ & Hệ thống'}
-              </h3>
-            </div>
-            <p className="text-xs text-amber-100/90 service-light-muted font-medium m-0">
-              {isEn
-                ? 'Modern, flexible, and highly scalable platforms.'
-                : 'Nền tảng hiện đại, linh hoạt và mở rộng cao.'}
-            </p>
-          </div>
-
-          {techStackList.length > 0 && (
-            <div className="bento-subgrid-equal relative z-10 grid grid-cols-2 gap-1.5 flex-1">
-              {techStackList.map((tech, tIdx) => (
-                <div
-                  key={tIdx}
-                  data-bento-styled={useStudioPastel ? 'true' : undefined}
-                  className="service-bento-subtile bg-black/20 rounded-lg px-2.5 py-2 flex items-center gap-1.5 border border-white/10 min-w-0 h-full"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0" />
-                  <span className="text-xs font-bold text-white service-light-ink truncate">
-                    {tech}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
         </ExpandedBentoTile>
       </motion.div>
     </motion.div>

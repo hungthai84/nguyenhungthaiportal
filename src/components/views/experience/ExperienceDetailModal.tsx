@@ -105,6 +105,10 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.24, ease: 'easeOut' }}
+            data-no-wheel-horizontal="true"
+            onTouchStart={(e) => e.stopPropagation()}
+            onTouchMove={(e) => e.stopPropagation()}
+            onTouchEnd={(e) => e.stopPropagation()}
             onClick={(e) => {
               if (e.target === e.currentTarget) {
                 SoundEngine.playTap();
@@ -168,7 +172,7 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                     }
               }
               transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-              className="theme-modal-card absolute shadow-2xl flex flex-col overflow-hidden"
+              className="theme-modal-card absolute inset-0 w-full h-full max-h-full !p-0 !gap-0 shadow-2xl flex flex-col overflow-hidden"
               style={{
                 color: 'var(--text-primary)',
                 background: 'var(--bg-modal, var(--bg-card))',
@@ -179,9 +183,7 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
           className="px-4 sm:px-6 py-3.5 border-b flex items-center justify-between gap-3 shrink-0"
           style={{
             borderColor: 'var(--border-subcard, rgba(148, 163, 184, 0.25))',
-            background: isDarkTheme
-              ? 'linear-gradient(90deg, rgba(15, 23, 42, 0.45) 0%, rgba(30, 58, 138, 0.25) 100%)'
-              : 'linear-gradient(90deg, rgba(248, 250, 252, 0.72) 0%, rgba(239, 246, 255, 0.72) 100%)',
+            background: 'var(--bg-modal-header, var(--bg-header, var(--bg-subcard)))',
           }}
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -266,24 +268,49 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
         {/* Modal Scrollable Bento Grid Content */}
         <div
           id="experience-bento-grid"
-          className="exp-bento-detail-shell flex-1 min-h-0 overflow-y-auto overscroll-behavior-contain touch-pan-y custom-scroll p-4 sm:p-6 space-y-5"
+          data-no-wheel-horizontal="true"
+          data-scrollable="true"
+          style={{
+            flex: '1 1 0%',
+            minHeight: 0,
+            overflowY: 'auto',
+            overflowX: 'hidden',
+            touchAction: 'pan-y',
+          }}
+          className="exp-bento-detail-shell flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y custom-scroll p-4 sm:p-6 space-y-5"
         >
           {/* Bento Grid 3-Row Layout */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* ROW 1 - Cell 1 (2 Columns Span): Highlight & Philosophy */}
-            <div className="md:col-span-2 rounded-[14px] p-5 bg-gradient-to-br from-[#0b66ff] to-[#1e3a8a] text-white relative overflow-hidden shadow-md flex flex-col justify-between">
-              <div className="absolute -top-12 -right-12 w-44 h-44 bg-sky-300 rounded-full blur-3xl opacity-20 pointer-events-none" />
+            <div className="exp-detail-subcard md:col-span-2 rounded-[14px] p-5 border border-[var(--border-subcard)] relative overflow-hidden shadow-md flex flex-col justify-between">
+              <div
+                aria-hidden="true"
+                className="absolute -top-12 -right-12 w-44 h-44 rounded-full blur-3xl opacity-15 pointer-events-none"
+                style={{ backgroundColor: item.hexColor }}
+              />
               <div className="relative z-10">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-sky-100 text-[11px] font-bold tracking-wide mb-2">
+                <div
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-white text-[11px] font-bold tracking-wide mb-2 shadow-xs"
+                  style={{ backgroundColor: item.hexColor }}
+                >
                   <WebIcon name="award" className="w-3.5 h-3.5" />
                   <span>{isEn ? 'Key Impact & Focus Role' : 'Dấu ấn & Vai trò trọng tâm'}</span>
                 </div>
-                <p className="text-[14px] leading-relaxed text-white/95">
+                <p
+                  className="text-[14px] leading-relaxed"
+                  style={{ color: 'var(--text-primary)' }}
+                >
                   {item.highlightText}
                 </p>
               </div>
-              <div className="relative z-10 mt-4 pt-3 border-t border-white/20 text-[12.5px] text-sky-100">
-                <span className="font-bold text-white">
+              <div
+                className="relative z-10 mt-4 pt-3 border-t text-[12.5px]"
+                style={{
+                  borderColor: 'var(--border-subcard)',
+                  color: 'var(--text-secondary)',
+                }}
+              >
+                <span className="font-bold" style={{ color: 'var(--text-primary)' }}>
                   {isEn ? 'Operational philosophy:' : 'Triết lý vận hành:'}
                 </span>{' '}
                 {item.philosophy}
@@ -353,7 +380,7 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                 className="exp-detail-subcard rounded-[14px] p-4 border shadow-xs flex flex-col justify-between transition-colors hover:border-[var(--color-primary)]"
               >
                 <div>
-                  <div className="w-full h-24 rounded-[10px] overflow-hidden mb-3 bg-slate-900/10 relative">
+                  <div className="w-full h-24 rounded-[10px] overflow-hidden mb-3 bg-black/15 relative">
                     <SafeImage
                       src={item.photos[idx]?.src || item.bannerUrl}
                       alt={pillar.title}
@@ -408,23 +435,39 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
             </div>
 
             {/* ROW 3 - Cell 2: KPIs & SLA */}
-            <div className="rounded-[14px] p-5 bg-[#14234b] text-white relative overflow-hidden shadow-md">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/15 to-purple-600/15 pointer-events-none" />
+            <div className="exp-detail-subcard rounded-[14px] p-5 border border-[var(--border-subcard)] relative overflow-hidden shadow-md">
               <div className="relative z-10">
-                <h4 className="text-[14px] font-bold text-sky-300 mb-3 flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-sky-400" />
+                <h4
+                  className="text-[14px] font-bold mb-3 flex items-center gap-1.5"
+                  style={{ color: 'var(--color-primary)' }}
+                >
+                  <span
+                    className="w-2 h-2 rounded-full shrink-0"
+                    style={{ backgroundColor: item.hexColor }}
+                  />
                   <span>{isEn ? 'KPIs & SLA Performance' : 'Chỉ số KPI & Hiệu quả SLA'}</span>
                 </h4>
                 <div className="space-y-3">
                   {item.kpis.map((kpi: MilestoneKpi, idx: number) => (
                     <div key={idx}>
                       <div className="flex justify-between gap-2 text-[12px] mb-1">
-                        <span className="text-slate-200">{kpi.label}</span>
-                        <span className="font-bold text-amber-300 shrink-0">{kpi.displayValue}</span>
+                        <span style={{ color: 'var(--text-secondary)' }}>{kpi.label}</span>
+                        <span className="font-bold shrink-0" style={{ color: item.hexColor }}>
+                          {kpi.displayValue}
+                        </span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <div className="w-2 h-2 rounded-full bg-sky-400 shrink-0" />
-                        <div className="flex-1 h-1.5 rounded-full bg-white/15 overflow-hidden">
+                        <div
+                          className="w-2 h-2 rounded-full shrink-0"
+                          style={{ backgroundColor: item.hexColor }}
+                        />
+                        <div
+                          className="flex-1 h-1.5 rounded-full overflow-hidden border"
+                          style={{
+                            borderColor: 'var(--border-subcard)',
+                            backgroundColor: 'color-mix(in srgb, var(--text-primary) 10%, transparent)',
+                          }}
+                        >
                           <div
                             className="h-full rounded-full transition-all duration-500"
                             style={{ width: `${kpi.percent}%`, backgroundColor: item.hexColor }}
@@ -438,11 +481,21 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
             </div>
 
             {/* ROW 3 - Cell 3: Achievements & Interactive Linked Projects */}
-            <div className="rounded-[14px] p-5 bg-gradient-to-br from-blue-600 to-indigo-800 text-white relative overflow-hidden shadow-md">
-              <div className="absolute -bottom-10 -left-10 w-36 h-36 bg-pink-400 rounded-full blur-2xl opacity-20 pointer-events-none" />
+            <div className="exp-detail-subcard rounded-[14px] p-5 border border-[var(--border-subcard)] relative overflow-hidden shadow-md">
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-10 -left-10 w-36 h-36 rounded-full blur-2xl opacity-15 pointer-events-none"
+                style={{ backgroundColor: item.hexColor }}
+              />
               <div className="relative z-10">
-                <h4 className="text-[14px] font-bold text-amber-300 mb-2.5 flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-amber-300" />
+                <h4
+                  className="text-[14px] font-bold mb-2.5 flex items-center gap-1.5"
+                  style={{ color: 'var(--color-primary)' }}
+                >
+                  <span
+                    className="w-2 h-2 rounded-full shrink-0"
+                    style={{ backgroundColor: item.hexColor }}
+                  />
                   <span>{isEn ? 'Featured Projects & Achievements' : 'Dự án & Thành tựu tiêu biểu'}</span>
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
@@ -456,15 +509,15 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                           onOpenProjectFromJob(proj);
                         }}
                         title={isEn ? 'View related project' : 'Mở dự án liên quan'}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/25 text-[11.5px] font-medium text-white text-left transition-colors cursor-pointer"
+                        className="exp-inner-tile inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--border-subcard)] hover:border-[var(--color-primary)] text-[11.5px] font-medium text-[var(--text-primary)] text-left transition-colors cursor-pointer"
                       >
                         <span>{proj}</span>
-                        <WebIcon name="arrow-up-right" className="w-3 h-3 shrink-0 opacity-85" />
+                        <WebIcon name="arrow-up-right" className="w-3 h-3 shrink-0 opacity-85 text-[var(--color-primary)]" />
                       </button>
                     ) : (
                       <span
                         key={idx}
-                        className="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-xs border border-white/20 text-[11.5px] font-medium text-white"
+                        className="exp-inner-tile px-2.5 py-1 rounded-lg border border-[var(--border-subcard)] text-[11.5px] font-medium text-[var(--text-primary)]"
                       >
                         {proj}
                       </span>
@@ -500,7 +553,7 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                   aria-label={`${photo.title} — ${photo.desc}`}
                   className="exp-detail-subcard rounded-[12px] overflow-hidden border group text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                 >
-                  <div className="aspect-[16/10] overflow-hidden relative bg-slate-900/15">
+                  <div className="aspect-[16/10] overflow-hidden relative bg-black/15">
                     <SafeImage
                       src={photo.src}
                       alt={photo.title}

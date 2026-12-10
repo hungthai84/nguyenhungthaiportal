@@ -359,17 +359,17 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                 </div>
               </div>
 
-              {/* Cột Phải: Khung hình tròn Video 1 & Video 2 đồng tâm, 5 icon mạng xã hội cung trên trái & 1 card info xoay vòng 30s */}
+              {/* Cột Phải: Khung tròn Video 1 & Video 2 với 5 icon mạng xã hội ôm viền cung tròn trên */}
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full min-w-0 md:col-span-6 flex items-center justify-center order-1 md:order-2 py-2 sm:py-3 pr-10 sm:pr-12 md:pr-10"
+                className="w-full min-w-0 md:col-span-6 flex items-center justify-center order-1 md:order-2 pt-5 pb-2 sm:pt-6 sm:pb-3"
               >
                 <div
                   id="el-p0-div-96"
                   style={{ aspectRatio: '1 / 1' }}
-                  className="relative flex items-center justify-center w-full max-w-[min(276px,72vw)] sm:max-w-[min(384px,74vw)] md:max-w-[min(404px,42vw,60vh)] lg:max-w-[min(468px,44vw,66vh)] xl:max-w-[min(512px,46vw,70vh)] aspect-square shrink-0 mx-auto"
+                  className="relative flex items-center justify-center w-full max-w-[min(280px,78vw)] sm:max-w-[min(350px,80vw)] md:max-w-[min(370px,42vw,58vh)] lg:max-w-[min(410px,42vw,62vh)] xl:max-w-[min(440px,42vw,64vh)] aspect-square shrink-0 mx-auto"
                 >
                   <HomeCursorParallaxFloatingHero
                     isEn={isEn}
@@ -399,7 +399,8 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                         muteVideo1={true}
                         loopVideo1={true}
                         capsuleVariant="home"
-                        className="absolute inset-0 z-0 w-full h-full aspect-square pointer-events-auto rounded-full"
+                        shapeVariant="circle"
+                        className="absolute inset-0 z-0 w-full h-full pointer-events-auto rounded-full"
                       />
                     </div>
                   </HomeCursorParallaxFloatingHero>

@@ -7,8 +7,11 @@ import {
   BUILT_IN_MATERIAL_IDS,
   DEFAULT_MATERIAL_ID,
   FORBIDDEN_MATERIAL_CSS_VARS,
+  MATERIAL_DEFAULT_WALLPAPER_IDS,
   MATERIAL_STORAGE_KEY,
   MATERIAL_SURFACE_ROLES,
+  getDefaultWallpaperIdForMaterial,
+  isInterfaceDefaultWallpaperId,
 } from './materialTokens.ts';
 import {
   getAllMaterialPresets,
@@ -674,3 +677,54 @@ test('16. Horoscope Work Zodiac Matrix: defines all 12 zodiacs and computes Can 
 
   assert.equal(resolveBirthYearProfile(1800), null);
 });
+
+test('17. Interface Default Wallpapers: each built-in Material maps distinct Light and Dark default wallpapers present in wallpapers.ts', () => {
+  const rootDir = process.cwd();
+  const wallpapersSource = fs.readFileSync(path.join(rootDir, 'src/data/wallpapers.ts'), 'utf8');
+  const legacyMatches = wallpapersSource.match(/legacy:\s*true/g) || [];
+  assert.equal(legacyMatches.length, 5, 'Expected legacy wallpaper count to remain 5');
+
+  const seenIds = new Set<string>();
+  for (const id of BUILT_IN_MATERIAL_IDS) {
+    const pair = MATERIAL_DEFAULT_WALLPAPER_IDS[id];
+    assert.ok(pair, `Missing default wallpaper pair for ${id}`);
+    assert.ok(pair.light && pair.dark, `${id} must define both light and dark default wallpapers`);
+    assert.notEqual(pair.light, pair.dark, `${id} light and dark default wallpapers must be distinct`);
+
+    assert.equal(getDefaultWallpaperIdForMaterial(id, false), pair.light);
+    assert.equal(getDefaultWallpaperIdForMaterial(id, true), pair.dark);
+    assert.equal(isInterfaceDefaultWallpaperId(pair.light), true);
+    assert.equal(isInterfaceDefaultWallpaperId(pair.dark), true);
+
+    assert.equal(seenIds.has(pair.light), false, `Duplicate light wallpaper ID ${pair.light}`);
+    assert.equal(seenIds.has(pair.dark), false, `Duplicate dark wallpaper ID ${pair.dark}`);
+    seenIds.add(pair.light);
+    seenIds.add(pair.dark);
+
+    assert.ok(
+      wallpapersSource.includes(`id: '${pair.light}'`),
+      `src/data/wallpapers.ts missing preset ${pair.light}`
+    );
+    assert.ok(
+      wallpapersSource.includes(`id: '${pair.dark}'`),
+      `src/data/wallpapers.ts missing preset ${pair.dark}`
+    );
+
+    const preset = getMaterialPreset(id)!;
+    assert.ok(preset.previewAssetKey, `${id} missing light previewAssetKey`);
+    assert.ok(preset.previewAssetKeyDark, `${id} missing dark previewAssetKeyDark`);
+    assert.notEqual(preset.previewAssetKey, preset.previewAssetKeyDark, `${id} preview assets must differ for light/dark`);
+  }
+
+  assert.equal(
+    getDefaultWallpaperIdForMaterial('unknown-material', false),
+    MATERIAL_DEFAULT_WALLPAPER_IDS[DEFAULT_MATERIAL_ID].light
+  );
+  assert.equal(
+    getDefaultWallpaperIdForMaterial('unknown-material', true),
+    MATERIAL_DEFAULT_WALLPAPER_IDS[DEFAULT_MATERIAL_ID].dark
+  );
+  assert.equal(isInterfaceDefaultWallpaperId('none'), false);
+  assert.equal(isInterfaceDefaultWallpaperId('custom-wallpaper-1'), false);
+});
+

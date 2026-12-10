@@ -3433,7 +3433,7 @@ html:root:is(
   [data-theme="porcelain-ceramic-light"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="light"]
 ) {
-  --theme-bg-overlay: linear-gradient(145deg, rgba(244, 248, 255, 0.10) 0%, rgba(235, 242, 254, 0.04) 100%) !important;
+  --theme-bg-overlay: transparent !important;
 }
 
 html:root:is(
@@ -3441,7 +3441,7 @@ html:root:is(
   [data-theme="porcelain-ceramic-dark"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="porcelain-ceramic"][data-material-appearance="dark"]
 ) {
-  --theme-bg-overlay: linear-gradient(145deg, rgba(7, 16, 34, 0.14) 0%, rgba(15, 29, 56, 0.06) 100%) !important;
+  --theme-bg-overlay: transparent !important;
 }
 
 html:root:is(
@@ -4844,7 +4844,7 @@ html:root:is(
   [data-theme="cowhide-leather"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"]
 ) {
-  --theme-bg-overlay: linear-gradient(145deg, rgba(22, 11, 5, 0.20) 0%, rgba(16, 8, 3, 0.28) 100%) !important;
+  --theme-bg-overlay: transparent !important;
 }
 
 html:root:is(
@@ -4855,11 +4855,10 @@ html:root:is(
   background-color: #1B0E06 !important;
   background-image:
     radial-gradient(circle at 20% 18%, rgba(180, 100, 38, 0.20) 0%, transparent 56%),
-    linear-gradient(145deg, rgba(36, 18, 8, 0.72) 0%, rgba(20, 10, 4, 0.82) 100%),
     url("../assets/images/cowhide_leather_dark_wallpaper_1796783187880.jpg") !important;
-  background-size: 100% 100%, 100% 100%, cover !important;
-  background-position: center, center, center !important;
-  background-repeat: no-repeat, no-repeat, no-repeat !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
 }
 
 /* ------------------------------------------------------------------------- */

@@ -312,7 +312,9 @@ export const Header: React.FC<HeaderProps> = React.memo(({
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const pillBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const navSlotRefs = useRef<(HTMLLIElement | null)[]>([]);
   const materialBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const materialSlotRefs = useRef<(HTMLLIElement | null)[]>([]);
   const contactSlotRef = useRef<HTMLElement | null>(null);
 
   const [focusedNavIndex, setFocusedNavIndex] = useState<number | null>(null);
@@ -521,6 +523,69 @@ export const Header: React.FC<HeaderProps> = React.memo(({
 
     return () => window.cancelAnimationFrame(rafId);
   }, [isMaterialBarOpen, materialId, pendingMaterialId, viewportWidth]);
+
+  // Tính khoảng chồng mép chính xác để nút phía sau nằm trên nút trước ngay gần tiêu đề của nút trước
+  useLayoutEffect(() => {
+    if (typeof window === 'undefined' || (isCompactMobile && !isMaterialBarOpen)) return;
+
+    const syncSlotOverlaps = () => {
+      const clearancePx = viewportWidth < 1024 ? 8 : 10;
+      const updateList = (
+        slots: (HTMLLIElement | null)[],
+        buttons: (HTMLButtonElement | null)[],
+        count: number
+      ) => {
+        for (let i = 1; i < count; i += 1) {
+          const slotEl = slots[i];
+          const prevBtnEl = buttons[i - 1];
+          if (!slotEl || !prevBtnEl) continue;
+
+          const btnWidth = prevBtnEl.offsetWidth;
+          const titleEl = prevBtnEl.querySelector('.nav-pill-title') as HTMLElement | null;
+          if (!btnWidth || !titleEl) continue;
+
+          const titleWidth = Math.min(
+            titleEl.scrollWidth,
+            titleEl.offsetWidth || titleEl.scrollWidth
+          );
+          const titleEnd = titleEl.offsetLeft + titleWidth;
+          const targetX = Math.min(
+            btnWidth - 14,
+            Math.max(52, Math.round(titleEnd + clearancePx))
+          );
+          const overlapMl = -Math.max(14, Math.round(btnWidth - targetX));
+          slotEl.style.setProperty('--after-prev-ml', `${overlapMl}px`);
+        }
+      };
+
+      if (isMaterialBarOpen) {
+        updateList(materialSlotRefs.current, materialBtnRefs.current, materials.length);
+      } else {
+        updateList(navSlotRefs.current, pillBtnRefs.current, headerPages.length);
+      }
+    };
+
+    syncSlotOverlaps();
+    const rafId = window.requestAnimationFrame(syncSlotOverlaps);
+    let active = true;
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (active) syncSlotOverlaps();
+      });
+    }
+
+    return () => {
+      active = false;
+      window.cancelAnimationFrame(rafId);
+    };
+  }, [
+    language,
+    viewportWidth,
+    isCompactMobile,
+    isMaterialBarOpen,
+    headerPages.length,
+    materials.length,
+  ]);
 
   const selectedNavIndex = useMemo(() => {
     const idx = headerPages.findIndex((p) => p.id === currentPage);
@@ -1055,6 +1120,9 @@ export const Header: React.FC<HeaderProps> = React.memo(({
               return (
                 <li
                   key={preset.id}
+                  ref={(el) => {
+                    materialSlotRefs.current[mIdx] = el;
+                  }}
                   id={`header-material-slot-${preset.id}`}
                   data-nav-key={`material-${preset.id}`}
                   style={{ '--stack-z': mIdx + 10 } as React.CSSProperties}
@@ -1215,13 +1283,12 @@ export const Header: React.FC<HeaderProps> = React.memo(({
               return (
                 <li
                   key={page.id}
-                  ref={
-                    isContactBtn
-                      ? (el) => {
-                          contactSlotRef.current = el;
-                        }
-                      : undefined
-                  }
+                  ref={(el) => {
+                    navSlotRefs.current[index] = el;
+                    if (isContactBtn) {
+                      contactSlotRef.current = el;
+                    }
+                  }}
                   id={`nav-wrapper-${page.id}`}
                   data-nav-key={navKey}
                   style={{ '--stack-z': index + 10 } as React.CSSProperties}

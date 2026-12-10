@@ -6,7 +6,7 @@ import {
   parseCssStringToStyle,
   getCleanImageUrl,
   isCodePenWallpaper,
-  getThemeBackgroundForMode,
+  getDefaultWallpaperForMaterial,
 } from '../data/wallpapers';
 import { toOptimizedWebPUrl } from '../utils/imageWebp';
 import {
@@ -111,6 +111,8 @@ import type {
 import {
   DEFAULT_MATERIAL_ID,
   MATERIAL_SYNC_EVENT,
+  getDefaultWallpaperIdForMaterial,
+  isInterfaceDefaultWallpaperId,
 } from '../config/ui/materialTokens';
 import {
   mapLegacyThemeToMaterialId,
@@ -131,30 +133,22 @@ import {
   syncBentoRandomColors,
 } from '../config/ui/bentoRandomColorEngine';
 
-function getDefaultWallpaperForTheme(mode: CardStyleMode): WallpaperPreset {
-  const targetId = THEME_DEFAULT_WALLPAPER_ID[mode];
-  return WALLPAPER_PRESETS_LIST.find((w) => w.id === targetId) || WALLPAPER_PRESETS_LIST[0];
-}
-
 function resolveStoredWallpaperForTheme(
+  materialId: MaterialId,
   mode: CardStyleMode,
   rawWallpaper: unknown
 ): WallpaperPreset {
+  const isDarkMode = resolveCardStyleDark(mode);
   if (rawWallpaper && typeof rawWallpaper === 'object') {
     const parsed = rawWallpaper as WallpaperPreset;
     if (parsed.id && !isCodePenWallpaper(parsed)) {
       if (parsed.id === 'none') return parsed;
-      if (
-        parsed.id.startsWith('theme-bg-') &&
-        parsed.id !== THEME_DEFAULT_WALLPAPER_ID[mode]
-      ) {
-        return getDefaultWallpaperForTheme(mode);
+      if (isInterfaceDefaultWallpaperId(parsed.id)) {
+        return getDefaultWallpaperForMaterial(materialId, isDarkMode);
       }
       const presetMatch = WALLPAPER_PRESETS_LIST.find((w) => w.id === parsed.id);
       const merged = presetMatch
-        ? presetMatch.id.startsWith('theme-bg-') && !presetMatch.isCustom
-          ? { ...parsed, ...presetMatch }
-          : { ...presetMatch, ...parsed }
+        ? { ...presetMatch, ...parsed }
         : parsed;
       if (
         merged.value ||
@@ -165,7 +159,7 @@ function resolveStoredWallpaperForTheme(
       }
     }
   }
-  return getDefaultWallpaperForTheme(mode);
+  return getDefaultWallpaperForMaterial(materialId, isDarkMode);
 }
 
 function resolveCardStyleDark(style: CardStyleMode): boolean {
@@ -260,25 +254,26 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   const [activeWallpaper, setActiveWallpaper] = useState<WallpaperPreset>(() => {
     const initialStyle = initialBootRef.current!.cardStyle;
     const rawStyle = initialBootRef.current!.rawCardStyle;
+    const initialMaterial = initialBootRef.current!.materialId;
     const perCanonical = getThemeCustomizationForId(initialStyle);
     if (
       perCanonical.wallpaper &&
       typeof perCanonical.wallpaper === 'object' &&
-      !String((perCanonical.wallpaper as WallpaperPreset).id || '').startsWith('theme-bg-')
+      !isInterfaceDefaultWallpaperId(String((perCanonical.wallpaper as WallpaperPreset).id || ''))
     ) {
-      return resolveStoredWallpaperForTheme(initialStyle, perCanonical.wallpaper);
+      return resolveStoredWallpaperForTheme(initialMaterial, initialStyle, perCanonical.wallpaper);
     }
     if (rawStyle !== initialStyle) {
       const perLegacy = getThemeCustomizationForId(rawStyle);
       if (
         perLegacy.wallpaper &&
         typeof perLegacy.wallpaper === 'object' &&
-        !String((perLegacy.wallpaper as WallpaperPreset).id || '').startsWith('theme-bg-')
+        !isInterfaceDefaultWallpaperId(String((perLegacy.wallpaper as WallpaperPreset).id || ''))
       ) {
-        return resolveStoredWallpaperForTheme(initialStyle, perLegacy.wallpaper);
+        return resolveStoredWallpaperForTheme(initialMaterial, initialStyle, perLegacy.wallpaper);
       }
     }
-    return getDefaultWallpaperForTheme(initialStyle);
+    return getDefaultWallpaperForMaterial(initialMaterial, resolveCardStyleDark(initialStyle));
   });
 
   const surfaceDepth: SurfaceDepthMode = getThemeNativeSurfaceDepth(cardStyle);
@@ -333,8 +328,8 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   );
 
   /**
-   * UMS Material switcher ONLY updates surface material preset ID (--ums-shell-bg & 12 roles).
-   * Never mutates Light/Dark appearance, Global Design System settings, brand colors, corner radius, or wallpaper.
+   * UMS Material switcher updates surface material preset ID (--ums-shell-bg & 12 roles)
+   * and keeps default interface wallpapers synchronized with the active Material + Light/Dark mode.
    */
   const setMaterial = useCallback((id: MaterialId) => {
     if (!isValidMaterialId(id)) return;
@@ -345,6 +340,22 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     materialIdRef.current = id;
     setMaterialIdState(id);
     persistMaterialId(id);
+
+    const currentWp = activeWallpaperRef.current;
+    const isDefaultAutoWallpaper =
+      !currentWp?.id ||
+      (isInterfaceDefaultWallpaperId(currentWp.id) && !currentWp.isCustom);
+    if (isDefaultAutoWallpaper) {
+      const wantDark = resolveCardStyleDark(cardStyleRef.current);
+      const nextWp = getDefaultWallpaperForMaterial(id, wantDark);
+      if (nextWp.id !== currentWp?.id || nextWp.value !== currentWp?.value) {
+        activeWallpaperRef.current = nextWp;
+        setActiveWallpaper(nextWp);
+        persistActiveWallpaper(nextWp, { isManualCustom: false });
+        window.dispatchEvent(new CustomEvent(WALLPAPER_SYNC_EVENT, { detail: nextWp }));
+      }
+    }
+
     window.dispatchEvent(new CustomEvent(MATERIAL_SYNC_EVENT, { detail: id }));
   }, []);
 
@@ -436,7 +447,10 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     persistGlassCustomizationsMap({});
     persistCornerRadiusMap({});
 
-    const defaultWp = getDefaultWallpaperForTheme(mode);
+    const defaultWp = getDefaultWallpaperForMaterial(
+      materialIdRef.current,
+      resolveCardStyleDark(mode)
+    );
     activeWallpaperRef.current = defaultWp;
     setActiveWallpaper(defaultWp);
     clearLegacyResetKeysForActiveTheme(defaultWp, true);
@@ -457,7 +471,10 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     const resetConfig = resetGlobalDesignConfig();
     setGlobalDesignConfigState(resetConfig);
     const mode = cardStyleRef.current;
-    const defaultWp = getDefaultWallpaperForTheme(mode);
+    const defaultWp = getDefaultWallpaperForMaterial(
+      materialIdRef.current,
+      resolveCardStyleDark(mode)
+    );
     activeWallpaperRef.current = defaultWp;
     setActiveWallpaper(defaultWp);
     clearLegacyResetKeysForActiveTheme(defaultWp, true);
@@ -498,10 +515,10 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       const currentWp = activeWallpaperRef.current;
       const isDefaultAutoWallpaper =
         Boolean(currentWp?.id) &&
-        currentWp.id.startsWith('theme-bg-') &&
+        isInterfaceDefaultWallpaperId(currentWp.id) &&
         !currentWp.isCustom;
       const nextWp = isDefaultAutoWallpaper
-        ? getDefaultWallpaperForTheme(normalized)
+        ? getDefaultWallpaperForMaterial(materialIdRef.current, wantDark)
         : currentWp;
       const hasCustomWp = !isDefaultAutoWallpaper;
 
@@ -831,18 +848,14 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     persistActiveWallpaper(activeWallpaper);
 
     let activeWpToRender = activeWallpaper;
+    const expectedDefaultId = getDefaultWallpaperIdForMaterial(materialId, isDark);
     if (
       activeWallpaper.type === 'image' &&
       !activeWallpaper.isCustom &&
-      activeWallpaper.id.startsWith('theme-bg-') &&
-      activeWallpaper.id === THEME_DEFAULT_WALLPAPER_ID[cardStyle]
+      isInterfaceDefaultWallpaperId(activeWallpaper.id) &&
+      activeWallpaper.id === expectedDefaultId
     ) {
-      const autoBgUrl = getThemeBackgroundForMode(cardStyle, isDark);
-      activeWpToRender = {
-        ...activeWallpaper,
-        value: autoBgUrl,
-        bg: `url('${autoBgUrl}') center/cover no-repeat`,
-      };
+      activeWpToRender = getDefaultWallpaperForMaterial(materialId, isDark);
     }
 
     const hasWallpaper = !(
@@ -897,7 +910,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     }
 
     applyWallpaperToDom(payload);
-  }, [activeWallpaper, cardStyle, isDark]);
+  }, [activeWallpaper, cardStyle, isDark, materialId]);
 
   const setWallpaper = useCallback((wpOrBg: WallpaperPreset | string) => {
     let nextWp: WallpaperPreset;
@@ -920,8 +933,9 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       nextWp = { ...wpOrBg };
     }
     const activeTheme = cardStyleRef.current;
-    const activeDefaultId = THEME_DEFAULT_WALLPAPER_ID[activeTheme];
-    const isManualCustom = nextWp.id !== activeDefaultId;
+    const isInterfaceDefault =
+      isInterfaceDefaultWallpaperId(nextWp.id) && !nextWp.isCustom;
+    const isManualCustom = !isInterfaceDefault;
     patchThemeCustomizationForId(activeTheme, {
       wallpaper: isManualCustom ? nextWp : undefined,
     });

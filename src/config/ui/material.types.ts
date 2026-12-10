@@ -76,7 +76,11 @@ export type MaterialMediaAssetKey =
   | 'velvet-fabric-preview'
   | 'marble-stone'
   | 'soft-touch-light'
-  | 'soft-touch-dark';
+  | 'soft-touch-dark'
+  | 'bento-light'
+  | 'bento-dark'
+  | 'soft-plastic-light'
+  | 'soft-plastic-dark';
 
 export interface MaterialSurfaceRoleTokens {
   /** Surface background color or multi-layered CSS gradient */

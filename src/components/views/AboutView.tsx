@@ -921,12 +921,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
           ) : (
             <Info className="w-5 h-5 shrink-0" />
           )}
-          <span
-            className={cn(
-              'text-sm font-bold',
-              isDark ? 'text-gray-100' : 'text-slate-900'
-            )}
-          >
+          <span className="text-sm font-bold text-[var(--text-primary)]">
             {t.message}
           </span>
         </div>
@@ -1863,7 +1858,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       onMouseEnter={() => setHoveredPillarOrValue('pillar-1')}
                       onMouseLeave={() => setHoveredPillarOrValue(null)}
                       className={cn(
-                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden min-w-0',
+                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-between relative overflow-hidden min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-cyan-600/35 to-blue-900/55 border-cyan-400/30'
                           : 'bg-gradient-to-br from-cyan-50 to-sky-100/85 border-cyan-200',
@@ -1881,31 +1876,33 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                           isDark ? 'text-cyan-300' : 'text-cyan-600'
                         )}
                       />
-                      <div className="relative z-10 flex flex-col gap-1.5 min-w-0">
-                        <div
-                          className="subcard-header-sync flex items-center gap-1.5 min-w-0"
-                          data-subcard-accent="cyan"
-                        >
-                          <BarChart3 className="w-4 h-4 shrink-0" />
-                          <h4
-                            data-subcard-title="true"
-                            className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
+                      <div className="relative z-10 flex flex-col justify-between h-full flex-1 gap-1.5 min-w-0">
+                        <div className="flex flex-col gap-1.5 min-w-0">
+                          <div
+                            className="subcard-header-sync flex items-center gap-1.5 min-w-0"
+                            data-subcard-accent="cyan"
                           >
-                            Hiệu quả vận hành
-                          </h4>
+                            <BarChart3 className="w-4 h-4 shrink-0" />
+                            <h4
+                              data-subcard-title="true"
+                              className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
+                            >
+                              Hiệu quả vận hành
+                            </h4>
+                          </div>
+                          <span
+                            className={cn(
+                              'about-triplet-subtitle subcard-subtitle-text font-bold',
+                              isDark ? 'text-cyan-200' : 'text-cyan-700'
+                            )}
+                          >
+                            Tối ưu &amp; Kết quả
+                          </span>
                         </div>
-                        <span
-                          className={cn(
-                            'about-triplet-subtitle subcard-subtitle-text font-bold',
-                            isDark ? 'text-cyan-200' : 'text-cyan-700'
-                          )}
-                        >
-                          Tối ưu &amp; Kết quả
-                        </span>
                         <p
                           className={cn(
-                            'subcard-body-text leading-relaxed',
-                            isDark ? 'text-cyan-50/90' : 'text-slate-700'
+                            'subcard-body-text leading-relaxed mt-auto pt-1',
+                            isDark ? 'text-cyan-50/90' : 'text-[var(--text-secondary)]'
                           )}
                         >
                           Chuẩn hóa SLAs, tối ưu hiệu suất quy trình và tạo kết quả đo lường rõ ràng.
@@ -1921,7 +1918,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       onMouseEnter={() => setHoveredPillarOrValue('pillar-2')}
                       onMouseLeave={() => setHoveredPillarOrValue(null)}
                       className={cn(
-                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden min-w-0',
+                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-between relative overflow-hidden min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-rose-600/35 via-pink-800/45 to-purple-900/55 border-rose-400/30'
                           : 'bg-gradient-to-br from-rose-50 to-pink-100/85 border-rose-200',
@@ -1939,30 +1936,32 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                           isDark ? 'text-rose-300' : 'text-rose-600'
                         )}
                       />
-                      <div className="relative z-10 flex flex-col gap-1.5 min-w-0">
-                        <div
-                          className="subcard-header-sync flex items-center gap-1.5 min-w-0"
-                          data-subcard-accent="rose"
-                        >
-                          <Heart className="w-4 h-4 shrink-0" />
-                          <h4
-                            data-subcard-title="true"
-                            className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
+                      <div className="relative z-10 flex flex-col justify-between h-full flex-1 gap-1.5 min-w-0">
+                        <div className="flex flex-col gap-1.5 min-w-0">
+                          <div
+                            className="subcard-header-sync flex items-center gap-1.5 min-w-0"
+                            data-subcard-accent="rose"
                           >
-                            Nhân văn con người
-                          </h4>
+                            <Heart className="w-4 h-4 shrink-0" />
+                            <h4
+                              data-subcard-title="true"
+                              className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
+                            >
+                              Nhân văn con người
+                            </h4>
+                          </div>
+                          <span
+                            className={cn(
+                              'about-triplet-subtitle subcard-subtitle-text font-bold',
+                              isDark ? 'text-rose-200' : 'text-rose-700'
+                            )}
+                          >
+                            Đồng cảm &amp; Thấu hiểu
+                          </span>
                         </div>
-                        <span
-                          className={cn(
-                            'about-triplet-subtitle subcard-subtitle-text font-bold',
-                            isDark ? 'text-rose-200' : 'text-rose-700'
-                          )}
-                        >
-                          Đồng cảm &amp; Thấu hiểu
-                        </span>
                         <p
                           className={cn(
-                            'subcard-body-text leading-relaxed',
+                            'subcard-body-text leading-relaxed mt-auto pt-1',
                             isDark ? 'text-rose-50/90' : 'text-slate-700'
                           )}
                         >
@@ -1979,7 +1978,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       onMouseEnter={() => setHoveredPillarOrValue('pillar-3')}
                       onMouseLeave={() => setHoveredPillarOrValue(null)}
                       className={cn(
-                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden min-w-0',
+                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-between relative overflow-hidden min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-emerald-600/35 to-teal-900/55 border-emerald-400/30'
                           : 'bg-gradient-to-br from-emerald-50 to-teal-100/85 border-emerald-200',
@@ -1997,30 +1996,32 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                           isDark ? 'text-emerald-300' : 'text-emerald-600'
                         )}
                       />
-                      <div className="relative z-10 flex flex-col gap-1.5 min-w-0">
-                        <div
-                          className="subcard-header-sync flex items-center gap-1.5 min-w-0"
-                          data-subcard-accent="emerald"
-                        >
-                          <Leaf className="w-4 h-4 shrink-0" />
-                          <h4
-                            data-subcard-title="true"
-                            className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
+                      <div className="relative z-10 flex flex-col justify-between h-full flex-1 gap-1.5 min-w-0">
+                        <div className="flex flex-col gap-1.5 min-w-0">
+                          <div
+                            className="subcard-header-sync flex items-center gap-1.5 min-w-0"
+                            data-subcard-accent="emerald"
                           >
-                            Bền vững dài hạn
-                          </h4>
+                            <Leaf className="w-4 h-4 shrink-0" />
+                            <h4
+                              data-subcard-title="true"
+                              className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
+                            >
+                              Bền vững dài hạn
+                            </h4>
+                          </div>
+                          <span
+                            className={cn(
+                              'about-triplet-subtitle subcard-subtitle-text font-bold',
+                              isDark ? 'text-emerald-200' : 'text-emerald-700'
+                            )}
+                          >
+                            Giá trị &amp; Tin cậy
+                          </span>
                         </div>
-                        <span
-                          className={cn(
-                            'about-triplet-subtitle subcard-subtitle-text font-bold',
-                            isDark ? 'text-emerald-200' : 'text-emerald-700'
-                          )}
-                        >
-                          Giá trị &amp; Tin cậy
-                        </span>
                         <p
                           className={cn(
-                            'subcard-body-text leading-relaxed',
+                            'subcard-body-text leading-relaxed mt-auto pt-1',
                             isDark ? 'text-emerald-50/90' : 'text-slate-700'
                           )}
                         >
@@ -2090,7 +2091,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         showToast('Giá trị 01: Tận tâm trách nhiệm - Dốc trọn tâm sức', 'success')
                       }
                       className={cn(
-                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden cursor-pointer min-w-0',
+                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-between relative overflow-hidden cursor-pointer min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-amber-500/35 via-orange-600/45 to-amber-950/60 border-amber-400/35'
                           : 'bg-gradient-to-br from-amber-50 to-orange-100/85 border-amber-200',
@@ -2108,30 +2109,32 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                           isDark ? 'text-amber-300' : 'text-amber-600'
                         )}
                       />
-                      <div className="relative z-10 flex flex-col gap-1.5 min-w-0">
-                        <div
-                          className="subcard-header-sync flex items-center gap-1.5 min-w-0"
-                          data-subcard-accent="amber"
-                        >
-                          <Award className="w-4 h-4 shrink-0" />
-                          <h4
-                            data-subcard-title="true"
-                            className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
+                      <div className="relative z-10 flex flex-col justify-between h-full flex-1 gap-1.5 min-w-0">
+                        <div className="flex flex-col gap-1.5 min-w-0">
+                          <div
+                            className="subcard-header-sync flex items-center gap-1.5 min-w-0"
+                            data-subcard-accent="amber"
                           >
-                            Tận tâm trách nhiệm
-                          </h4>
+                            <Award className="w-4 h-4 shrink-0" />
+                            <h4
+                              data-subcard-title="true"
+                              className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
+                            >
+                              Tận tâm trách nhiệm
+                            </h4>
+                          </div>
+                          <span
+                            className={cn(
+                              'about-triplet-subtitle subcard-subtitle-text font-bold',
+                              isDark ? 'text-amber-200' : 'text-amber-700'
+                            )}
+                          >
+                            Trách nhiệm &amp; Hết lòng
+                          </span>
                         </div>
-                        <span
-                          className={cn(
-                            'about-triplet-subtitle subcard-subtitle-text font-bold',
-                            isDark ? 'text-amber-200' : 'text-amber-700'
-                          )}
-                        >
-                          Trách nhiệm &amp; Hết lòng
-                        </span>
                         <p
                           className={cn(
-                            'subcard-body-text leading-relaxed',
+                            'subcard-body-text leading-relaxed mt-auto pt-1',
                             isDark ? 'text-amber-50/90' : 'text-slate-700'
                           )}
                         >
@@ -2152,7 +2155,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         showToast('Giá trị 02: Kịp Thời - Nhanh nhạy & Đúng lúc', 'success')
                       }
                       className={cn(
-                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden cursor-pointer min-w-0',
+                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-between relative overflow-hidden cursor-pointer min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-pink-600/35 to-purple-900/55 border-pink-400/35'
                           : 'bg-gradient-to-br from-pink-50 to-fuchsia-100/85 border-pink-200',
@@ -2170,30 +2173,32 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                           isDark ? 'text-pink-300' : 'text-pink-600'
                         )}
                       />
-                      <div className="relative z-10 flex flex-col gap-1.5 min-w-0">
-                        <div
-                          className="subcard-header-sync flex items-center gap-1.5 min-w-0"
-                          data-subcard-accent="pink"
-                        >
-                          <Clock className="w-4 h-4 shrink-0" />
-                          <h4
-                            data-subcard-title="true"
-                            className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
+                      <div className="relative z-10 flex flex-col justify-between h-full flex-1 gap-1.5 min-w-0">
+                        <div className="flex flex-col gap-1.5 min-w-0">
+                          <div
+                            className="subcard-header-sync flex items-center gap-1.5 min-w-0"
+                            data-subcard-accent="pink"
                           >
-                            Kịp thời nhanh nhạy
-                          </h4>
+                            <Clock className="w-4 h-4 shrink-0" />
+                            <h4
+                              data-subcard-title="true"
+                              className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
+                            >
+                              Kịp thời nhanh nhạy
+                            </h4>
+                          </div>
+                          <span
+                            className={cn(
+                              'about-triplet-subtitle subcard-subtitle-text font-bold',
+                              isDark ? 'text-pink-200' : 'text-pink-700'
+                            )}
+                          >
+                            Tốc độ &amp; Đúng lúc
+                          </span>
                         </div>
-                        <span
-                          className={cn(
-                            'about-triplet-subtitle subcard-subtitle-text font-bold',
-                            isDark ? 'text-pink-200' : 'text-pink-700'
-                          )}
-                        >
-                          Tốc độ &amp; Đúng lúc
-                        </span>
                         <p
                           className={cn(
-                            'subcard-body-text leading-relaxed',
+                            'subcard-body-text leading-relaxed mt-auto pt-1',
                             isDark ? 'text-pink-50/90' : 'text-slate-700'
                           )}
                         >
@@ -2214,7 +2219,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         showToast('Giá trị 03: Đồng Cảm Chân Thành - Lắng nghe & Thấu cảm', 'success')
                       }
                       className={cn(
-                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-start relative overflow-hidden cursor-pointer min-w-0',
+                        'about-triplet-item h-full min-h-0 self-stretch rounded-xl p-3 border shadow-md flex flex-col justify-between relative overflow-hidden cursor-pointer min-w-0',
                         isDark
                           ? 'bg-gradient-to-br from-violet-600/35 to-fuchsia-900/55 border-violet-400/35'
                           : 'bg-gradient-to-br from-violet-50 to-purple-100/85 border-violet-200',
@@ -2232,30 +2237,32 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                           isDark ? 'text-violet-300' : 'text-violet-600'
                         )}
                       />
-                      <div className="relative z-10 flex flex-col gap-1.5 min-w-0">
-                        <div
-                          className="subcard-header-sync flex items-center gap-1.5 min-w-0"
-                          data-subcard-accent="violet"
-                        >
-                          <HeartHandshake className="w-4 h-4 shrink-0" />
-                          <h4
-                            data-subcard-title="true"
-                            className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
+                      <div className="relative z-10 flex flex-col justify-between h-full flex-1 gap-1.5 min-w-0">
+                        <div className="flex flex-col gap-1.5 min-w-0">
+                          <div
+                            className="subcard-header-sync flex items-center gap-1.5 min-w-0"
+                            data-subcard-accent="violet"
                           >
-                            Đồng cảm chân thành
-                          </h4>
+                            <HeartHandshake className="w-4 h-4 shrink-0" />
+                            <h4
+                              data-subcard-title="true"
+                              className="bento-unified-title subcard-title-synced break-words min-w-0 m-0"
+                            >
+                              Đồng cảm chân thành
+                            </h4>
+                          </div>
+                          <span
+                            className={cn(
+                              'about-triplet-subtitle subcard-subtitle-text font-bold',
+                              isDark ? 'text-violet-200' : 'text-violet-700'
+                            )}
+                          >
+                            Lắng nghe &amp; Thấu cảm
+                          </span>
                         </div>
-                        <span
-                          className={cn(
-                            'about-triplet-subtitle subcard-subtitle-text font-bold',
-                            isDark ? 'text-violet-200' : 'text-violet-700'
-                          )}
-                        >
-                          Lắng nghe &amp; Thấu cảm
-                        </span>
                         <p
                           className={cn(
-                            'subcard-body-text leading-relaxed',
+                            'subcard-body-text leading-relaxed mt-auto pt-1',
                             isDark ? 'text-violet-50/90' : 'text-slate-700'
                           )}
                         >

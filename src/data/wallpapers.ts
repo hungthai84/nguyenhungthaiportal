@@ -2,6 +2,12 @@ import React from 'react';
 import { toOptimizedWebPUrl } from '@/utils/imageWebp';
 import wpLiquidGlass from '@/assets/images/wp_liquid_glass_1795447886339.jpg';
 import { getThemeMediaUrl } from '@/config/ui/themeMediaAssets';
+import { getMaterialMediaUrl } from '@/config/ui/materialMediaAssets';
+import {
+  DEFAULT_MATERIAL_ID,
+  getDefaultWallpaperIdForMaterial,
+} from '@/config/ui/materialTokens';
+import type { MaterialId } from '@/config/ui/material.types';
 import { ACTIVE_THEME_MODES } from '@/config/ui/themeMigration';
 import { THEME_BACKGROUNDS } from '@/config/ui/themeDefaults';
 import { resolveCounterpart, resolveTheme } from '@/config/ui/themeResolver';
@@ -17,6 +23,10 @@ const cowhideLeatherWallpaper = getThemeMediaUrl('cowhide-leather');
 const cowhideLeatherDarkWallpaper = getThemeMediaUrl('cowhide-leather-dark');
 const micaFluentWallpaper = getThemeMediaUrl('mica-fluent');
 const micaFluentDarkWallpaper = getThemeMediaUrl('dark-mica-fluent');
+const bentoLightWallpaper = getMaterialMediaUrl('bento-light');
+const bentoDarkWallpaper = getMaterialMediaUrl('bento-dark');
+const softPlasticLightWallpaper = getMaterialMediaUrl('soft-plastic-light');
+const softPlasticDarkWallpaper = getMaterialMediaUrl('soft-plastic-dark');
 const porcelainCeramicWallpaper = getThemeMediaUrl('porcelain-ceramic');
 const porcelainCeramicDarkWallpaper = getThemeMediaUrl('porcelain-ceramic-dark');
 const brushedMetalWallpaper = getThemeMediaUrl('brushed-metal');
@@ -390,7 +400,7 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     previewStyle: {
       background:
         'radial-gradient(circle at 18% 18%, rgba(184, 134, 11, 0.22) 0%, transparent 52%), linear-gradient(148deg, #F6EED9 0%, #E7D6B0 52%, #D7BE8A 100%)',
-      backgroundImage: `linear-gradient(148deg, rgba(246, 238, 217, 0.68) 0%, rgba(215, 190, 138, 0.56) 100%), url('${dongSonBronzeLightWallpaper}')`,
+      backgroundImage: `url('${dongSonBronzeLightWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
@@ -422,7 +432,7 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     previewStyle: {
       background:
         'radial-gradient(circle at 18% 18%, rgba(182, 137, 91, 0.22) 0%, transparent 52%), linear-gradient(148deg, #FDF6EB 0%, #F2E2CC 52%, #E3C9A6 100%)',
-      backgroundImage: `linear-gradient(148deg, rgba(253, 246, 235, 0.72) 0%, rgba(227, 201, 166, 0.62) 100%), url('${cowhideLeatherWallpaper}')`,
+      backgroundImage: `url('${cowhideLeatherWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
@@ -454,7 +464,7 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     previewStyle: {
       background:
         'radial-gradient(circle at 18% 16%, rgba(168, 108, 56, 0.22) 0%, transparent 52%), linear-gradient(145deg, #F5EFE6 0%, #EBE1D3 52%, #E0D2BF 100%)',
-      backgroundImage: `linear-gradient(145deg, rgba(245, 239, 230, 0.74) 0%, rgba(234, 223, 207, 0.66) 100%), url('${walnutWoodWallpaper}')`,
+      backgroundImage: `url('${walnutWoodWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
@@ -492,6 +502,70 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     },
     isCustom: false,
     createdAt: 1794300000008,
+  },
+  {
+    id: 'theme-bg-bento-light',
+    name: '🧩 Nền Bento Sắc Màu Sáng (Giao diện riêng)',
+    type: 'image',
+    value: bentoLightWallpaper,
+    bg: `url('${bentoLightWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 14% 16%, rgba(124, 58, 237, 0.16) 0%, transparent 52%), linear-gradient(155deg, #FFFFFF 0%, #F3F4F6 58%, #E5E7EB 100%)',
+      backgroundImage: `url('${bentoLightWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1796924164991,
+  },
+  {
+    id: 'theme-bg-bento-dark',
+    name: '🧩 Nền Bento Sắc Màu Tối (Giao diện riêng)',
+    type: 'image',
+    value: bentoDarkWallpaper,
+    bg: `url('${bentoDarkWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 16% 18%, rgba(147, 51, 234, 0.24) 0%, transparent 52%), linear-gradient(155deg, #111827 0%, #1F2937 55%, #0B0F19 100%)',
+      backgroundImage: `url('${bentoDarkWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1796924165919,
+  },
+  {
+    id: 'theme-bg-soft-plastic-light',
+    name: '🫧 Nền Nhựa Dẻo Cao Cấp Sáng (Giao diện riêng)',
+    type: 'image',
+    value: softPlasticLightWallpaper,
+    bg: `url('${softPlasticLightWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 16% 14%, rgba(79, 125, 243, 0.18) 0%, transparent 52%), linear-gradient(145deg, #F5F7FB 0%, #ECF0F6 54%, #E2E8F2 100%)',
+      backgroundImage: `url('${softPlasticLightWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1796924167883,
+  },
+  {
+    id: 'theme-bg-soft-plastic-dark',
+    name: '🫧 Nền Nhựa Dẻo Cao Cấp Tối (Giao diện riêng)',
+    type: 'image',
+    value: softPlasticDarkWallpaper,
+    bg: `url('${softPlasticDarkWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'radial-gradient(circle at 18% 14%, rgba(79, 125, 243, 0.22) 0%, transparent 54%), linear-gradient(145deg, #272E3D 0%, #1E2430 55%, #161B24 100%)',
+      backgroundImage: `url('${softPlasticDarkWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1796924167687,
   },
   {
     id: 'theme-bg-iridescent-liquid-glass',
@@ -580,7 +654,7 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     previewStyle: {
       background:
         'radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.22) 0%, transparent 55%), linear-gradient(145deg, #E8F4FA 0%, #D9EEF8 52%, #CBE6F4 100%)',
-      backgroundImage: `linear-gradient(145deg, rgba(232, 244, 250, 0.72) 0%, rgba(213, 236, 247, 0.64) 100%), url('${deepOceanWallpaper}')`,
+      backgroundImage: `url('${deepOceanWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
@@ -763,7 +837,7 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     previewStyle: {
       background:
         'radial-gradient(circle at 20% 18%, rgba(138, 173, 212, 0.20) 0%, transparent 52%), linear-gradient(135deg, #12161C 0%, #1A2028 52%, #0E1217 100%)',
-      backgroundImage: `linear-gradient(135deg, rgba(18, 22, 28, 0.76) 0%, rgba(14, 18, 23, 0.84) 100%), url('${brushedMetalWallpaper}')`,
+      backgroundImage: `url('${brushedMetalWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
@@ -779,7 +853,7 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     previewStyle: {
       background:
         'radial-gradient(circle at 18% 18%, rgba(154, 66, 104, 0.16) 0%, transparent 52%), linear-gradient(145deg, #F6EFF2 0%, #EFE3E9 52%, #E8D8E0 100%)',
-      backgroundImage: `linear-gradient(145deg, rgba(246, 239, 242, 0.74) 0%, rgba(235, 222, 229, 0.66) 100%), url('${velvetFabricWallpaper}')`,
+      backgroundImage: `url('${velvetFabricWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
@@ -827,7 +901,7 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     previewStyle: {
       background:
         'radial-gradient(circle at 18% 18%, rgba(212, 175, 106, 0.18) 0%, transparent 52%), linear-gradient(145deg, #111317 0%, #171A20 52%, #0C0E12 100%)',
-      backgroundImage: `linear-gradient(145deg, rgba(17, 19, 23, 0.78) 0%, rgba(12, 14, 18, 0.85) 100%), url('${marbleStoneWallpaper}')`,
+      backgroundImage: `url('${marbleStoneWallpaper}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
@@ -2194,3 +2268,23 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     createdAt: 1794500000016,
   },
 ];
+
+export function getDefaultWallpaperForMaterial(
+  materialId: MaterialId | null | undefined,
+  isDark: boolean
+): WallpaperPreset {
+  const targetId = getDefaultWallpaperIdForMaterial(materialId, isDark);
+  const direct = WALLPAPER_PRESETS_LIST.find((w) => w.id === targetId);
+  if (direct) return direct;
+  const fallbackId = getDefaultWallpaperIdForMaterial(DEFAULT_MATERIAL_ID, isDark);
+  return WALLPAPER_PRESETS_LIST.find((w) => w.id === fallbackId) || WALLPAPER_PRESETS_LIST[0];
+}
+
+export function getDefaultWallpaperBackgroundForMaterial(
+  materialId: MaterialId | null | undefined,
+  isDark: boolean
+): string {
+  const preset = getDefaultWallpaperForMaterial(materialId, isDark);
+  return preset.value || preset.bg || getThemeBackgroundForMode('dong-son-bronze', isDark);
+}
+

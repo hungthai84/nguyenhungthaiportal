@@ -474,9 +474,9 @@
   --theme-page-bg: var(--color-bg);
   --theme-page-bg-secondary: var(--color-bg-soft);
   --theme-page-bg-gradient: var(--app-bg-gradient);
-  --theme-page-overlay: var(--theme-bg-overlay, rgba(255, 255, 255, 0.12));
+  --theme-page-overlay: var(--theme-bg-overlay, transparent);
   --theme-ambient-color: color-mix(in srgb, var(--color-primary) 16%, transparent);
-  --theme-wallpaper-overlay: var(--theme-bg-overlay, rgba(255, 255, 255, 0.14));
+  --theme-wallpaper-overlay: var(--theme-bg-overlay, transparent);
 
   /* 2. Brand Colors */
   --theme-primary: var(--color-primary);

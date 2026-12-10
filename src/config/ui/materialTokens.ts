@@ -59,6 +59,47 @@ export const BUILT_IN_MATERIAL_IDS: readonly BuiltInMaterialId[] = [
   'soft-plastic',
 ] as const;
 
+/** Default Light & Dark Wallpaper Preset IDs mapped to each built-in Material interface */
+export const MATERIAL_DEFAULT_WALLPAPER_IDS: Readonly<
+  Record<BuiltInMaterialId, Readonly<{ light: string; dark: string }>>
+> = Object.freeze({
+  'dong-son-bronze': Object.freeze({
+    light: 'theme-bg-light-dong-son-bronze',
+    dark: 'theme-bg-dong-son-bronze',
+  }),
+  'cowhide-leather': Object.freeze({
+    light: 'theme-bg-light-cowhide-leather',
+    dark: 'theme-bg-cowhide-leather',
+  }),
+  'mica-fluent': Object.freeze({
+    light: 'theme-bg-mica-fluent',
+    dark: 'theme-bg-dark-mica-fluent',
+  }),
+  bento: Object.freeze({
+    light: 'theme-bg-bento-light',
+    dark: 'theme-bg-bento-dark',
+  }),
+  'soft-plastic': Object.freeze({
+    light: 'theme-bg-soft-plastic-light',
+    dark: 'theme-bg-soft-plastic-dark',
+  }),
+});
+
+export function getDefaultWallpaperIdForMaterial(
+  materialId: string | null | undefined,
+  isDark: boolean
+): string {
+  const key = (materialId || DEFAULT_MATERIAL_ID) as BuiltInMaterialId;
+  const pair =
+    MATERIAL_DEFAULT_WALLPAPER_IDS[key] ||
+    MATERIAL_DEFAULT_WALLPAPER_IDS[DEFAULT_MATERIAL_ID];
+  return isDark ? pair.dark : pair.light;
+}
+
+export function isInterfaceDefaultWallpaperId(id: string | null | undefined): boolean {
+  return typeof id === 'string' && id.startsWith('theme-bg-');
+}
+
 /** All 12 required Surface Hierarchy Roles */
 export const MATERIAL_SURFACE_ROLES: readonly MaterialSurfaceRole[] = [
   'page',

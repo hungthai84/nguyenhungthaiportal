@@ -109,11 +109,11 @@ export const ExperienceTimelineView: React.FC<ExperienceTimelineViewProps> = Rea
                         loading="lazy"
                         decoding="async"
                         referrerPolicy="no-referrer"
-                        className="w-6 h-4 rounded object-contain bg-white border border-slate-200/90 p-0.5 shadow-xs"
+                        className="w-6 h-4 rounded object-contain bg-[var(--bg-card)] border border-[var(--border-subcard)] p-0.5 shadow-xs"
                       />
                     ))}
                     {item.ecosystemLogos.length > 4 && (
-                      <span className="w-5 h-4 rounded bg-slate-800 text-white text-[9px] font-bold flex items-center justify-center border border-white">
+                      <span className="w-5 h-4 rounded bg-[var(--color-primary)] text-white text-[9px] font-bold flex items-center justify-center border border-[var(--border-card)]">
                         +{item.ecosystemLogos.length - 4}
                       </span>
                     )}
@@ -233,7 +233,7 @@ export const ExperienceTimelineView: React.FC<ExperienceTimelineViewProps> = Rea
 
         {/* Visual Banner + Top KPIs */}
         <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
-          <div className="rounded-[12px] overflow-hidden relative h-[140px] sm:h-full min-h-[135px] bg-slate-900">
+          <div className="rounded-[12px] overflow-hidden relative h-[140px] sm:h-full min-h-[135px] bg-[var(--bg-card)] border border-[var(--border-subcard)]">
             <SafeImage
               src={activeItem.bannerUrl}
               alt={activeItem.subCompanies}

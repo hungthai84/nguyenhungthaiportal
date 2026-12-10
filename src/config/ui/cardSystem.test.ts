@@ -14,6 +14,7 @@ import {
   resolveCardMetadata,
 } from './cardSystemTokens.ts';
 import { VALID_CARD_STYLES } from './themeRegistry.ts';
+import { ACTIVE_THEME_MODES } from './themeMigration.ts';
 
 const ROOT = process.cwd();
 const readProjectFile = (relPath: string): string =>
@@ -196,7 +197,7 @@ describe('Global Card Design System — Single Card Engine & All 18 Views Rollou
   });
 
   it('standardizes Header, Footer, and all 18 views with canonical data-card-level metadata and preserves Cowhide Leather themes', () => {
-    assert.equal(VALID_CARD_STYLES.length, 2);
+    assert.equal(VALID_CARD_STYLES.length, ACTIVE_THEME_MODES.length);
 
     const targets = [
       'src/components/layout/Header.tsx',

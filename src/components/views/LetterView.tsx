@@ -2,39 +2,19 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { createFaIcon } from '@/components/ui/WebIcon';
-import {
-  VideoControlCapsule,
-  VideoErrorFallback,
-  VideoStatusBadge,
-} from '@/components/ui/VideoCardOverlay';
-
-const Sparkles = createFaIcon('sparkles');
-const Award = createFaIcon('award');
-const Briefcase = createFaIcon('briefcase');
-const Target = createFaIcon('target');
-const Radio = createFaIcon('radio');
-const Users = createFaIcon('users');
-const Monitor = createFaIcon('monitor');
-const Gamepad2 = createFaIcon('gamepad-2');
-const ShoppingCart = createFaIcon('shopping-cart');
-const ShieldCheck = createFaIcon('shield-check');
-const Smartphone = createFaIcon('smartphone');
-const Wallet = createFaIcon('wallet');
-const Settings = createFaIcon('settings');
-const TrendingUp = createFaIcon('trending-up');
-const Cpu = createFaIcon('cpu');
-const Quote = createFaIcon('quote');
-const Heart = createFaIcon('heart');
-const Handshake = createFaIcon('handshake');
-const Star = createFaIcon('star');
-const MailOpen = createFaIcon('mail-open');
-const FastForward = createFaIcon('fast-forward');
-import { BentoCard } from '@/components/ui/BentoCard';
-import { SoundEngine } from '@/components/ui/SoundEngine';
-import { BlurUpImage } from '@/components/ui/BlurUpImage';
-import { cn } from '@/lib/utils';
 import { useTheme } from '@/hooks/useTheme';
 import { resolveTheme } from '@/config/ui/themeResolver';
+import { SoundEngine } from '@/components/ui/SoundEngine';
+import { cn } from '@/lib/utils';
+import type { ExperienceMilestone } from '@/data/experience';
+import {
+  LETTER_CAREER_MILESTONES,
+  LETTER_CORE_PILLARS,
+  LETTER_EXPERIENCE_CARDS,
+  LETTER_LEADERSHIP_STATS,
+  LETTER_PARTNER_BRANDS,
+  createLetterMonogramFallback,
+} from '@/data/letterData';
 import {
   enforceBgVideoAttributes,
   ensureBgVideoPlaying,
@@ -47,92 +27,84 @@ import {
   tryRecoverMp4VideoError,
 } from '@/utils/videoPlayback';
 
+const Mail = createFaIcon('mail');
+const MailOpen = createFaIcon('mail-open');
+const FastForward = createFaIcon('fast-forward');
+const ArrowRight = createFaIcon('arrow-right');
+const MessageCircle = createFaIcon('message-circle');
+const VolumeX = createFaIcon('volume-x');
+const Volume2 = createFaIcon('volume-2');
+const TrendingUp = createFaIcon('trending-up');
+const ChevronLeft = createFaIcon('chevron-left');
+const ChevronRight = createFaIcon('chevron-right');
+const Award = createFaIcon('award');
+const Users = createFaIcon('users');
+const Briefcase = createFaIcon('briefcase');
+const Compass = createFaIcon('compass');
+const Layers = createFaIcon('layers');
+
 export const getThemeLetterContent = (cardStyle: string) => {
   const { familyId } = resolveTheme(cardStyle);
   if (familyId === 'cowhide-leather') {
     return {
       title: 'Thư Ngỏ Tôn Vinh Giá Trị Cổ Điển & Bền Vững',
       greeting: 'Kính chào Quý Lãnh đạo & Đối tác chiến lược!',
-      intro: 'Với bề dày 22+ năm thực chiến kiến tạo và chuẩn hóa hệ thống chăm sóc khách hàng, tôi trân trọng gửi gắm tâm huyết đồng hành cùng sự phát triển bền vững của Quý Công ty.',
+      intro:
+        'Với bề dày 22+ năm thực chiến kiến tạo và chuẩn hóa hệ thống chăm sóc khách hàng, tôi trân trọng gửi gắm tâm huyết đồng hành cùng sự phát triển bền vững của Quý Công ty.',
       focusArea: 'Quản Trị Vận Hành Cổ Điển & Bền Vững',
       quote: '“Giá trị cốt lõi của dịch vụ đỉnh cao nằm ở sự tận tâm qua từng năm tháng.”',
-      partnershipText: 'Sẵn sàng kề vai sát cánh cùng Quý Công ty xây dựng nền móng vận hành vững chắc, nhân văn và trường tồn.',
+      partnershipText:
+        'Sẵn sàng kề vai sát cánh cùng Quý Công ty xây dựng nền móng vận hành vững chắc, nhân văn và trường tồn.',
     };
   }
   if (familyId === 'walnut-wood') {
     return {
       title: 'Thư Ngỏ Quản Trị Doanh Nghiệp & Kiến Trúc Trưởng',
       greeting: 'Kính chào Hội Đồng Quản Trị & Ban Tổng Giám Đốc!',
-      intro: 'Trong vai trò cố vấn và chuyên gia vận hành hệ thống, tôi mang đến góc nhìn quản trị toàn diện, kết hợp chặt chẽ giữa chiến lược, con người và công nghệ.',
+      intro:
+        'Trong vai trò cố vấn và chuyên gia vận hành hệ thống, tôi mang đến góc nhìn quản trị toàn diện, kết hợp chặt chẽ giữa chiến lược, con người và công nghệ.',
       focusArea: 'Quản Trị Doanh Nghiệp & Kiến Trúc Tổng Thể',
       quote: '“Người giữ được nền tảng vững chắc sẽ tạo nên giá trị trường tồn cho tổ chức.”',
-      partnershipText: 'Hân hạnh đồng hành cùng ban lãnh đạo để kiện toàn cấu trúc vận hành, tối ưu hóa nguồn lực và hiện thực hóa mục tiêu chiến lược.',
+      partnershipText:
+        'Hân hạnh đồng hành cùng ban lãnh đạo để kiện toàn cấu trúc vận hành, tối ưu hóa nguồn lực và hiện thực hóa mục tiêu chiến lược.',
     };
   }
   if (familyId === 'deep-ocean') {
     return {
       title: 'Thư Ngỏ Giải Pháp Chăm Sóc Khách Hàng Toàn Diện',
       greeting: 'Kính chào Quý Công ty & Đội ngũ Vận Hành!',
-      intro: 'Hòa mình vào dòng chảy chuyển đổi số, tôi chuyên tâm kiến tạo các trung tâm chăm sóc khách hàng đa kênh với độ sẵn sàng cao và trải nghiệm liền mạch.',
+      intro:
+        'Hòa mình vào dòng chảy chuyển đổi số, tôi chuyên tâm kiến tạo các trung tâm chăm sóc khách hàng đa kênh với độ sẵn sàng cao và trải nghiệm liền mạch.',
       focusArea: 'Hệ Thống Tổng Đài Đa Kênh & CX Sâu Thẳm',
-      quote: '“Dịch vụ xuất sắc là đại dương bao la được nuôi dưỡng từ hàng triệu giọt đồng cảm nhỏ nhất.”',
-      partnershipText: 'Cam kết mang đến giải pháp vận hành liền mạch, minh bạch và tối ưu hóa trải nghiệm khách hàng vượt trội.',
+      quote:
+        '“Dịch vụ xuất sắc là đại dương bao la được nuôi dưỡng từ hàng triệu giọt đồng cảm nhỏ nhất.”',
+      partnershipText:
+        'Cam kết mang đến giải pháp vận hành liền mạch, minh bạch và tối ưu hóa trải nghiệm khách hàng vượt trội.',
     };
   }
   return {
-    title: 'Thư Ngỏ Hành Trình Chuyên Sâu & Tâm Quyết',
+    title: 'Thư Ngỏ Hành Trình Chuyên Sâu & Tâm Huyết',
     greeting: 'Kính chào Quý Công ty!',
-    intro: 'Trân trọng chào mừng bạn đến với không gian giới thiệu hành trình và năng lực chuyên môn của Nguyễn Hùng Thái trong lĩnh vực quản trị vận hành và chăm sóc khách hàng.',
+    intro:
+      'Trân trọng chào mừng bạn đến với không gian giới thiệu hành trình và năng lực chuyên môn của Nguyễn Hùng Thái trong lĩnh vực quản trị vận hành và chăm sóc khách hàng.',
     focusArea: 'Vận Hành Chăm Sóc Khách Hàng & Chuyển Đổi Số',
-    quote: '“Sự hài lòng của khách hàng không đến từ sự hoàn hảo, mà đến từ sự đồng cảm kịp thời.”',
-    partnershipText: 'Mong muốn được đồng hành cùng Quý Công ty để xây dựng một hệ thống chăm sóc khách hàng hiện đại, lấy khách hàng làm trung tâm.',
+    quote: '“Thành công không chỉ đến từ năng lực, mà từ sự chân thành và tinh thần phụng sự.”',
+    partnershipText:
+      'Mong muốn được đồng hành cùng Quý Công ty để xây dựng một hệ thống chăm sóc khách hàng hiện đại, lấy khách hàng làm trung tâm.',
   };
 };
 
-// Video thuyết minh Thư Ngỏ được giữ lại và đưa trực tiếp vào trong thư
+// URL Video 1 (Chế độ chờ) & Video 2 (AI phản hồi chat) theo dữ liệu đính kèm
 export const LETTER_VIDEO_1_ID = '';
 export const LETTER_VIDEO_2_ID = '';
 export const LETTER_SLIDE_1_VIDEO_URL =
   'https://cdn.scena.ai/project/10223/73bc236e3e9c7f6be95f2e882e26e6ff67b5f2a108d180fba8b33518146ff2b7.mp4';
 export const LETTER_SLIDE_2_VIDEO_URL =
-  'https://cdn.scena.ai/project/8606/87d892c1c37f70cfae99aa55e5888f93ea6b7015050fe44e5d1f54418f0b06b9.mp4';
-const LETTER_SLIDE_1_PLAYABLE_URL = normalizePlayableMp4Src(LETTER_SLIDE_1_VIDEO_URL);
-const LETTER_SLIDE_2_PLAYABLE_URL = normalizePlayableMp4Src(LETTER_SLIDE_2_VIDEO_URL);
+  'https://cdn.scena.ai/project/10169/0f6e39f01533134c70012f61be38d29126100c0300c9c0ea607adb305b5f7102.mp4';
 
+const VIDEO_IDLE_PLAYABLE_URL = normalizePlayableMp4Src(LETTER_SLIDE_1_VIDEO_URL);
+const VIDEO_AI_REPLY_PLAYABLE_URL = normalizePlayableMp4Src(LETTER_SLIDE_2_VIDEO_URL);
 const WELCOME_SESSION_KEY = 'nht_welcome_letter_seen_v1';
-
-interface BrandLogoItem {
-  src: string;
-  alt: string;
-}
-
-const BrandBadge: React.FC<{
-  logos?: BrandLogoItem[];
-  name?: string;
-  title?: string;
-}> = ({ logos = [], name = '', title = '' }) => {
-  return (
-    <span className="nht-brand-badge" title={title || name}>
-      {logos.map((logo, idx) => (
-        <BlurUpImage
-          key={idx}
-          src={logo.src}
-          alt={logo.alt || name}
-          variant="contain"
-          className="nht-brand-logo-img"
-          onError={(e) => {
-            e.currentTarget.style.display = 'none';
-          }}
-        />
-      ))}
-      {name && (
-        <strong className="font-bold text-[var(--text-primary)]">
-          {name}
-        </strong>
-      )}
-    </span>
-  );
-};
 
 interface WelcomeEnvelopeIntroProps {
   onRevealStart?: () => void;
@@ -175,11 +147,11 @@ const WelcomeEnvelopeIntro: React.FC<WelcomeEnvelopeIntroProps> = ({
     }
 
     setIsClosing(true);
-    if (onRevealStart) onRevealStart();
+    onRevealStart?.();
 
     hideOverlayTimerRef.current = setTimeout(() => {
       setIsVisible(false);
-      if (onComplete) onComplete();
+      onComplete?.();
     }, 450);
   };
 
@@ -189,7 +161,6 @@ const WelcomeEnvelopeIntro: React.FC<WelcomeEnvelopeIntroProps> = ({
     SoundEngine.playTap?.();
 
     if (autoOpenTimerRef.current) clearTimeout(autoOpenTimerRef.current);
-    // Mở nắp bao thư, lá thư trượt lên ngay ngắn (không phóng to) rồi chuyển mượt vào nội dung thư chính
     setIsOpened(true);
 
     try {
@@ -201,18 +172,17 @@ const WelcomeEnvelopeIntro: React.FC<WelcomeEnvelopeIntroProps> = ({
     crossFadeTimerRef.current = setTimeout(() => {
       if (isClosedRef.current) return;
       isClosedRef.current = true;
-      if (onRevealStart) onRevealStart();
+      onRevealStart?.();
       setIsClosing(true);
     }, 1500);
 
     hideOverlayTimerRef.current = setTimeout(() => {
       setIsVisible(false);
-      if (onComplete) onComplete();
+      onComplete?.();
     }, 2150);
   };
 
   useEffect(() => {
-    // Replay envelope welcome intro every time LetterView mounts
     setIsVisible(true);
 
     autoOpenTimerRef.current = setTimeout(() => {
@@ -380,7 +350,9 @@ const WelcomeEnvelopeIntro: React.FC<WelcomeEnvelopeIntroProps> = ({
               <path
                 d="M 0,275 L 204,138 Q 220,127 236,138 L 440,275"
                 fill="none"
-                stroke={isFlatSoftLight ? 'rgba(99, 102, 241, 0.32)' : 'rgba(253, 224, 71, 0.35)'}
+                stroke={
+                  isFlatSoftLight ? 'rgba(99, 102, 241, 0.32)' : 'rgba(253, 224, 71, 0.35)'
+                }
                 strokeWidth="1.2"
               />
             </svg>
@@ -408,7 +380,9 @@ const WelcomeEnvelopeIntro: React.FC<WelcomeEnvelopeIntroProps> = ({
               <path
                 d="M 8,14 L 206,151 Q 220,161 234,151 L 432,14"
                 fill="none"
-                stroke={isFlatSoftLight ? 'rgba(99, 102, 241, 0.38)' : 'rgba(253, 224, 71, 0.45)'}
+                stroke={
+                  isFlatSoftLight ? 'rgba(99, 102, 241, 0.38)' : 'rgba(253, 224, 71, 0.45)'
+                }
                 strokeWidth="1.25"
               />
             </svg>
@@ -441,170 +415,122 @@ const WelcomeEnvelopeIntro: React.FC<WelcomeEnvelopeIntroProps> = ({
   );
 };
 
+interface LetterBentoCardProps {
+  children: React.ReactNode;
+  className?: string;
+  style?: React.CSSProperties;
+  id?: string;
+  dataLetterCard?: string;
+  dataSectionCard?: string;
+}
+
+const LetterBentoCard: React.FC<LetterBentoCardProps> = ({
+  children,
+  className = '',
+  style = {},
+  id,
+  dataLetterCard,
+  dataSectionCard = 'true',
+}) => (
+  <div
+    id={id}
+    style={style}
+    data-section-card={dataSectionCard}
+    data-letter-card={dataLetterCard}
+    className={cn(
+      'bento-card nht-bento-item nht-letter-bento-card rounded-[0.875rem] p-5 sm:p-6 transition-all duration-200',
+      className
+    )}
+  >
+    {children}
+  </div>
+);
+
 export interface LetterViewProps {
   currentTheme?: string;
   onOpenBannerStudio?: (pageId: number) => void;
   onShowNotification: (msg: string) => void;
-  onOpenMilestoneModal?: (item: any) => void;
+  onOpenMilestoneModal?: (item: ExperienceMilestone) => void;
 }
 
 export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
-  const { cardStyle } = useTheme();
-  const themeLetter = getThemeLetterContent(cardStyle);
-
   const [introState, setIntroState] = useState<'active' | 'revealed'>('active');
+  const [selectedMilestoneIndex, setSelectedMilestoneIndex] = useState(3);
+  const [isMuted, setIsMuted] = useState(true);
+  const [activeVideoSrc, setActiveVideoSrc] = useState(VIDEO_IDLE_PLAYABLE_URL);
+  const [isAiReplying, setIsAiReplying] = useState(false);
+  const [aiStatusText, setAiStatusText] = useState('Video 1 · Chế độ chờ');
+  const [videoReady, setVideoReady] = useState(false);
+  const [videoError, setVideoError] = useState(false);
 
-  const [signatureError, setSignatureError] = useState(false);
-  const [heroCardHeight, setHeroCardHeight] = useState<number | null>(null);
   const letterScrollViewportRef = useRef<HTMLDivElement>(null);
-  const profileCardRef = useRef<HTMLDivElement>(null);
-  const rightColRef = useRef<HTMLDivElement>(null);
+  const videoCardRef = useRef<HTMLDivElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const isVideoVisibleRef = useRef<boolean>(true);
+  const isMutedRef = useRef<boolean>(true);
+  isMutedRef.current = isMuted;
+  const activeRawUrlRef = useRef<string>(LETTER_SLIDE_1_VIDEO_URL);
+  activeRawUrlRef.current = isAiReplying ? LETTER_SLIDE_2_VIDEO_URL : LETTER_SLIDE_1_VIDEO_URL;
 
-  // Card Video Thư Ngỏ 2 lớp (Video 1: Chế độ chờ tự động phát, lặp · Video 2: Thuyết minh Thư Ngỏ có tiếng)
-  const letterVideoCardRef = useRef<HTMLDivElement | null>(null);
-  const letterVideo1Ref = useRef<HTMLVideoElement | null>(null);
-  const letterVideo2Ref = useRef<HTMLVideoElement | null>(null);
-  const isLetterVideoVisibleRef = useRef<boolean>(true);
-  const [letterVid1PlaySrc, setLetterVid1PlaySrc] = useState<string>(LETTER_SLIDE_1_PLAYABLE_URL);
-  const [letterVid2PlaySrc, setLetterVid2PlaySrc] = useState<string>(LETTER_SLIDE_2_PLAYABLE_URL);
-  const [isLetterVideo2Active, setIsLetterVideo2Active] = useState<boolean>(false);
-  const [isLetterVid1Ready, setIsLetterVid1Ready] = useState<boolean>(false);
-  const [isLetterVid2Ready, setIsLetterVid2Ready] = useState<boolean>(false);
-  const [letterVid1Error, setLetterVid1Error] = useState<boolean>(false);
-  const [isLetterVid1Muted, setIsLetterVid1Muted] = useState<boolean>(true);
-  const [isLetterVid2Muted, setIsLetterVid2Muted] = useState<boolean>(false);
-  const isLetterVideo2ActiveRef = useRef<boolean>(false);
-  isLetterVideo2ActiveRef.current = isLetterVideo2Active;
-  const isLetterVid1MutedRef = useRef<boolean>(true);
-  isLetterVid1MutedRef.current = isLetterVid1Muted;
-  const isLetterVid2MutedRef = useRef<boolean>(false);
-  isLetterVid2MutedRef.current = isLetterVid2Muted;
-
-  const attachLetterVideo1Ref = useCallback((el: HTMLVideoElement | null) => {
-    letterVideo1Ref.current = el;
-    if (!el || isLetterVideo2ActiveRef.current) return;
-    enforceBgVideoAttributes(el, { muted: isLetterVid1MutedRef.current, autoplay: true, loop: true });
-    ensureBgVideoPlaying(el, { muted: isLetterVid1MutedRef.current, autoplay: true, loop: true });
+  const attachVideoRef = useCallback((el: HTMLVideoElement | null) => {
+    videoRef.current = el;
+    if (!el) return;
+    enforceBgVideoAttributes(el, { muted: isMutedRef.current, autoplay: true, loop: true });
+    ensureBgVideoPlaying(el, { muted: isMutedRef.current, autoplay: true, loop: true });
   }, []);
 
-  const retryLetterVideo1 = useCallback(() => {
+  const triggerAiChatVideoReply = useCallback(() => {
     SoundEngine.playTap();
-    const v1 = letterVideo1Ref.current;
-    setLetterVid1Error(false);
-    setIsLetterVid1Ready(false);
-    setLetterVid1PlaySrc(LETTER_SLIDE_1_PLAYABLE_URL);
-    if (v1) {
-      resetMp4FallbackState(v1);
-      v1.src = LETTER_SLIDE_1_PLAYABLE_URL;
+    const video = videoRef.current;
+    setIsAiReplying(true);
+    setVideoError(false);
+    setActiveVideoSrc(VIDEO_AI_REPLY_PLAYABLE_URL);
+    setAiStatusText('Video 2 · AI đang phản hồi chat...');
+    setIsMuted(true);
+    isMutedRef.current = true;
+    if (!video) return;
+    resetMp4FallbackState(video);
+    video.src = VIDEO_AI_REPLY_PLAYABLE_URL;
+    video.muted = true;
+    try {
+      video.currentTime = 0;
+    } catch {
+      // Ignore seek error before metadata
+    }
+    ensureBgVideoPlaying(video, { muted: true, autoplay: true, loop: true });
+  }, []);
+
+  const toggleBentoVideoMute = useCallback(() => {
+    SoundEngine.playTap();
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+    isMutedRef.current = nextMuted;
+    setIsMuted(nextMuted);
+    if (!nextMuted && video.paused) {
+      video.play().catch(() => {});
+    }
+  }, []);
+
+  const retryVideoPlayback = useCallback(() => {
+    SoundEngine.playTap();
+    const video = videoRef.current;
+    const rawUrl = activeRawUrlRef.current;
+    const playableUrl = normalizePlayableMp4Src(rawUrl);
+    setVideoError(false);
+    setVideoReady(false);
+    setActiveVideoSrc(playableUrl);
+    if (video) {
+      resetMp4FallbackState(video);
+      video.src = playableUrl;
       try {
-        v1.load();
+        video.load();
       } catch {
-        // Ignore reload error
+        // Ignore load errors
       }
-      ensureBgVideoPlaying(v1, {
-        muted: isLetterVid1MutedRef.current,
-        autoplay: !isLetterVideo2ActiveRef.current,
-        loop: true,
-      });
-    }
-  }, []);
-
-  const warmUpLetterVideo2 = useCallback(() => {
-    const v2 = letterVideo2Ref.current;
-    if (!v2) return;
-    if (v2.preload !== 'auto') v2.preload = 'auto';
-    if (v2.readyState === 0 && (v2.networkState === 0 || v2.networkState === 3)) {
-      try {
-        v2.load();
-      } catch {
-        // Ignore preload error
-      }
-    }
-  }, []);
-
-  const toggleLetterVid1Mute = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation();
-    SoundEngine.playTap();
-    setIsLetterVid1Muted((prev) => {
-      const nextMuted = !prev;
-      isLetterVid1MutedRef.current = nextMuted;
-      const v1 = letterVideo1Ref.current;
-      if (v1) {
-        v1.muted = nextMuted;
-        if (!nextMuted && v1.paused) {
-          v1.play().catch(() => {});
-        }
-      }
-      return nextMuted;
-    });
-  }, []);
-
-  const toggleLetterVid2Mute = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation();
-    SoundEngine.playTap();
-    setIsLetterVid2Muted((prev) => {
-      const nextMuted = !prev;
-      isLetterVid2MutedRef.current = nextMuted;
-      const v2 = letterVideo2Ref.current;
-      if (v2) {
-        v2.muted = nextMuted;
-        if (!nextMuted && v2.paused) {
-          v2.play().catch(() => {});
-        }
-      }
-      return nextMuted;
-    });
-  }, []);
-
-  const switchToLetterVideo2 = useCallback(() => {
-    SoundEngine.playTap();
-    const v1 = letterVideo1Ref.current;
-    const v2 = letterVideo2Ref.current;
-    isLetterVideo2ActiveRef.current = true;
-    setIsLetterVideo2Active(true);
-    if (v2) {
-      v2.preload = 'auto';
-      if (v2.error || v2.networkState === 3) {
-        resetMp4FallbackState(v2);
-        setIsLetterVid2Ready(false);
-        setLetterVid2PlaySrc(LETTER_SLIDE_2_PLAYABLE_URL);
-        v2.src = LETTER_SLIDE_2_PLAYABLE_URL;
-      } else if (v2.readyState >= 2) {
-        setIsLetterVid2Ready(true);
-      }
-      if (v2.readyState >= 2 && v1 && !v1.paused) {
-        v1.pause();
-      }
-      if (v2.readyState >= 1) {
-        try {
-          v2.currentTime = 0;
-        } catch {
-          // Ignore seek errors before metadata
-        }
-      }
-      v2.muted = isLetterVid2MutedRef.current;
-      v2.play().catch(() => {
-        v2.muted = true;
-        isLetterVid2MutedRef.current = true;
-        setIsLetterVid2Muted(true);
-        v2.play().catch(() => {});
-      });
-    }
-  }, []);
-
-  const stopAndReturnToLetterVideo1 = useCallback(() => {
-    SoundEngine.playTap();
-    const v1 = letterVideo1Ref.current;
-    const v2 = letterVideo2Ref.current;
-    if (v2 && !v2.paused) {
-      v2.pause();
-    }
-    isLetterVideo2ActiveRef.current = false;
-    setIsLetterVideo2Active(false);
-    if (v1) {
-      v1.muted = isLetterVid1MutedRef.current;
-      ensureBgVideoPlaying(v1, {
-        muted: isLetterVid1MutedRef.current,
+      ensureBgVideoPlaying(video, {
+        muted: isMutedRef.current,
         autoplay: true,
         loop: true,
       });
@@ -612,40 +538,55 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
   }, []);
 
   useEffect(() => {
-    if (isLetterVid1Ready || letterVid1Error) return;
-    return startVideoStallWatchdog(letterVideo1Ref.current, () => {
-      const v1 = letterVideo1Ref.current;
-      if (!v1 || v1.readyState >= 2) return;
-      const recovered = tryRecoverMp4VideoError(v1, LETTER_SLIDE_1_VIDEO_URL, {
-        muted: isLetterVid1MutedRef.current,
-        autoplay: !isLetterVideo2ActiveRef.current,
-        loop: true,
-        onFallbackSrc: (nextSrc) => setLetterVid1PlaySrc(nextSrc),
-      });
-      if (!recovered) setLetterVid1Error(true);
-    });
-  }, [isLetterVid1Ready, letterVid1Error, letterVid1PlaySrc]);
+    const handleMessage = (event: MessageEvent) => {
+      if (
+        event?.data &&
+        (event.data.type === 'AI_CHAT_REPLY' || event.data.action === 'ai_reply')
+      ) {
+        triggerAiChatVideoReply();
+      }
+    };
+
+    const handleCustomReply = () => {
+      triggerAiChatVideoReply();
+    };
+
+    window.addEventListener('message', handleMessage);
+    window.addEventListener('ai-chat-reply', handleCustomReply);
+
+    return () => {
+      window.removeEventListener('message', handleMessage);
+      window.removeEventListener('ai-chat-reply', handleCustomReply);
+    };
+  }, [triggerAiChatVideoReply]);
 
   useEffect(() => {
-    return observeVideoVisibility(letterVideoCardRef.current, (visible) => {
-      isLetterVideoVisibleRef.current = visible;
+    if (videoReady || videoError) return;
+    return startVideoStallWatchdog(videoRef.current, () => {
+      const video = videoRef.current;
+      if (!video || video.readyState >= 2) return;
+      const recovered = tryRecoverMp4VideoError(video, activeRawUrlRef.current, {
+        muted: isMutedRef.current,
+        autoplay: true,
+        loop: true,
+        onFallbackSrc: (nextSrc) => setActiveVideoSrc(nextSrc),
+      });
+      if (!recovered) setVideoError(true);
+    });
+  }, [videoReady, videoError, activeVideoSrc]);
+
+  useEffect(() => {
+    return observeVideoVisibility(videoCardRef.current, (visible) => {
+      isVideoVisibleRef.current = visible;
+      const video = videoRef.current;
+      if (!video) return;
       if (!visible) {
-        if (letterVideo1Ref.current && !letterVideo1Ref.current.paused) letterVideo1Ref.current.pause();
-        if (letterVideo2Ref.current && !letterVideo2Ref.current.paused) letterVideo2Ref.current.pause();
+        if (!video.paused) video.pause();
         return;
       }
-      if (isLetterVideo2ActiveRef.current) {
-        const v2 = letterVideo2Ref.current;
-        if (v2 && v2.paused) {
-          v2.muted = isLetterVid2MutedRef.current;
-          v2.play().catch(() => {});
-        }
-        return;
-      }
-      const v1 = letterVideo1Ref.current;
-      if (v1 && v1.paused) {
-        ensureBgVideoPlaying(v1, {
-          muted: isLetterVid1MutedRef.current,
+      if (video.paused) {
+        ensureBgVideoPlaying(video, {
+          muted: isMutedRef.current,
           autoplay: true,
           loop: true,
         });
@@ -655,123 +596,42 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    const resumeActiveLetterVideo = () => {
-      if (document.hidden || !isLetterVideoVisibleRef.current) return;
-      if (isLetterVideo2ActiveRef.current) {
-        const v2 = letterVideo2Ref.current;
-        if (v2 && v2.paused) {
-          v2.muted = isLetterVid2MutedRef.current;
-          v2.play().catch(() => {});
-        }
-        return;
-      }
-      const v1 = letterVideo1Ref.current;
-      if (v1 && v1.paused) {
-        ensureBgVideoPlaying(v1, {
-          muted: isLetterVid1MutedRef.current,
+    const resumeVideo = () => {
+      if (document.hidden || !isVideoVisibleRef.current) return;
+      const video = videoRef.current;
+      if (video && video.paused) {
+        ensureBgVideoPlaying(video, {
+          muted: isMutedRef.current,
           autoplay: true,
           loop: true,
         });
       }
     };
+
     if (introState === 'revealed') {
-      if (isLetterVideo2ActiveRef.current) {
-        const v2 = letterVideo2Ref.current;
-        if (v2 && !v2.getAttribute('src')) {
-          v2.src = letterVid2PlaySrc;
-        }
-      } else {
-        const v1 = letterVideo1Ref.current;
-        if (v1 && !v1.getAttribute('src')) {
-          v1.src = letterVid1PlaySrc;
-        }
-      }
-      resumeActiveLetterVideo();
+      resumeVideo();
     }
-    document.addEventListener('visibilitychange', resumeActiveLetterVideo);
-    window.addEventListener('focus', resumeActiveLetterVideo);
-    window.addEventListener('pageshow', resumeActiveLetterVideo);
-    window.addEventListener('pointerdown', resumeActiveLetterVideo, { passive: true, once: true });
-    window.addEventListener('touchstart', resumeActiveLetterVideo, { passive: true, once: true });
+
+    document.addEventListener('visibilitychange', resumeVideo);
+    window.addEventListener('focus', resumeVideo);
+    window.addEventListener('pageshow', resumeVideo);
+    window.addEventListener('pointerdown', resumeVideo, { passive: true, once: true });
+    window.addEventListener('touchstart', resumeVideo, { passive: true, once: true });
+
     return () => {
-      document.removeEventListener('visibilitychange', resumeActiveLetterVideo);
-      window.removeEventListener('focus', resumeActiveLetterVideo);
-      window.removeEventListener('pageshow', resumeActiveLetterVideo);
-      window.removeEventListener('pointerdown', resumeActiveLetterVideo);
-      window.removeEventListener('touchstart', resumeActiveLetterVideo);
+      document.removeEventListener('visibilitychange', resumeVideo);
+      window.removeEventListener('focus', resumeVideo);
+      window.removeEventListener('pageshow', resumeVideo);
+      window.removeEventListener('pointerdown', resumeVideo);
+      window.removeEventListener('touchstart', resumeVideo);
     };
-  }, [introState, letterVid1PlaySrc, letterVid2PlaySrc]);
+  }, [introState]);
 
   useEffect(() => {
     return () => {
-      resetVideoElement(letterVideo1Ref.current);
-      resetVideoElement(letterVideo2Ref.current);
+      resetVideoElement(videoRef.current);
     };
   }, []);
-
-  useEffect(() => {
-    const syncVideoHeightToHero = () => {
-      const heroEl = profileCardRef.current;
-      if (!heroEl || typeof window === 'undefined') return;
-      if (window.innerWidth < 1024) {
-        setHeroCardHeight(null);
-        return;
-      }
-      const measured = Math.round(heroEl.getBoundingClientRect().height);
-      if (measured > 100) {
-        const clamped = Math.max(300, Math.min(360, measured));
-        setHeroCardHeight((prev) => (prev === clamped ? prev : clamped));
-      }
-    };
-
-    syncVideoHeightToHero();
-    const rafId = requestAnimationFrame(syncVideoHeightToHero);
-
-    let observer: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined' && profileCardRef.current) {
-      observer = new ResizeObserver(() => {
-        syncVideoHeightToHero();
-      });
-      observer.observe(profileCardRef.current);
-    }
-    window.addEventListener('resize', syncVideoHeightToHero);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      observer?.disconnect();
-      window.removeEventListener('resize', syncVideoHeightToHero);
-    };
-  }, [introState]);
-
-  // Sync div#rightCol > div:nth-of-type(3) height to match :nth-of-type(5) cleanly
-  useEffect(() => {
-    const colEl = rightColRef.current;
-    if (!colEl) return;
-    const peopleEl = colEl.querySelector<HTMLElement>(':scope > div.bento-card.bento-studio-card:nth-of-type(5)');
-    if (!peopleEl) return;
-
-    const syncHeights = () => {
-      const h = Math.round(peopleEl.getBoundingClientRect().height);
-      if (h > 40) {
-        colEl.style.setProperty('--letter-people-card-h', `${h}px`);
-      }
-    };
-
-    syncHeights();
-    const rafId = requestAnimationFrame(syncHeights);
-    let ro: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(syncHeights);
-      ro.observe(peopleEl);
-    }
-    window.addEventListener('resize', syncHeights);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      ro?.disconnect();
-      window.removeEventListener('resize', syncHeights);
-    };
-  }, [introState]);
 
   useEffect(() => {
     window.dispatchEvent(
@@ -790,6 +650,26 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
     window.addEventListener('app:set-slide', handleExternalSlide);
     return () => window.removeEventListener('app:set-slide', handleExternalSlide);
   }, []);
+
+  const stepMilestone = (delta: number) => {
+    SoundEngine.playTap();
+    setSelectedMilestoneIndex(
+      (prev) =>
+        (prev + delta + LETTER_CAREER_MILESTONES.length) % LETTER_CAREER_MILESTONES.length
+    );
+  };
+
+  const handleScrollToMilestones = () => {
+    SoundEngine.playTap();
+    document.getElementById('career-milestones')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  };
+
+  const activeMilestone = LETTER_CAREER_MILESTONES[selectedMilestoneIndex];
+  const progressPercentage =
+    (selectedMilestoneIndex / (LETTER_CAREER_MILESTONES.length - 1)) * 100;
 
   return (
     <div
@@ -813,7 +693,6 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           border-radius: var(--radius-card, 14px) !important;
         }
 
-        /* Equal horizontal card widths across all Open Letter content cards */
         #letter-main-scroll-viewport #contentGrid {
           width: 100% !important;
           max-width: 100% !important;
@@ -821,33 +700,11 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           box-sizing: border-box !important;
         }
 
-        #letter-main-scroll-viewport #leftCol,
-        #letter-main-scroll-viewport #rightCol {
-          width: 100% !important;
-          max-width: 100% !important;
-          min-width: 0 !important;
-          box-sizing: border-box !important;
+        #letter-main-scroll-viewport #contentGrid .nht-letter-bento-card {
+          height: 100% !important;
+          align-self: stretch !important;
         }
 
-        #letter-main-scroll-viewport :is(#leftCol, #rightCol) > :is(
-          #letter-profile-capability-card,
-          .nht-timeline-container,
-          #bento-letter-video,
-          [data-letter-card],
-          .nht-bento-item,
-          .bento-card
-        ),
-        #letter-main-scroll-viewport .nht-timeline-container,
-        #letter-main-scroll-viewport .nht-timeline-item {
-          width: 100% !important;
-          min-width: 0 !important;
-          max-width: 100% !important;
-          margin-left: 0 !important;
-          margin-right: 0 !important;
-          box-sizing: border-box !important;
-        }
-
-        /* Theme-Synchronized Open Letter Sheet inside Card nội dung thư ngỏ */
         .nht-letter-sheet {
           display: block;
           width: 100%;
@@ -922,79 +779,8 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           opacity: 0.55;
         }
 
-        #letter-main-card .nht-wax-seal,
-        .nht-welcome-overlay .nht-wax-seal,
-        .nht-wax-seal {
-          width: 52px !important;
-          min-width: 52px !important;
-          max-width: 52px !important;
-          height: 52px !important;
-          min-height: 52px !important;
-          max-height: 52px !important;
-          aspect-ratio: 1 / 1 !important;
-          padding: 0 !important;
-          margin: 0 !important;
-          border-radius: 9999px !important;
-          background: radial-gradient(
-            circle at 30% 30%,
-            #fde68a,
-            #d97706 65%,
-            #92400e 100%
-          ) !important;
-          box-shadow:
-            0 6px 14px rgba(180, 83, 9, 0.35),
-            inset 0 2px 4px rgba(255, 255, 255, 0.65),
-            inset 0 -3px 6px rgba(120, 53, 15, 0.55) !important;
-          border: 2px dashed rgba(255, 251, 235, 0.78) !important;
-          display: inline-flex;
-          align-items: center !important;
-          justify-content: center !important;
-          flex: 0 0 auto !important;
-          flex-shrink: 0 !important;
-          box-sizing: border-box !important;
-          overflow: hidden !important;
-          color: #fffbeb !important;
-          font-weight: 700;
-          line-height: 1 !important;
-          letter-spacing: 0.5px;
-          white-space: nowrap !important;
-          transform: rotate(8deg);
-        }
-
-        #letter-main-card .nht-wax-seal.nht-wax-seal--sm,
-        .nht-welcome-overlay .nht-wax-seal.nht-wax-seal--sm,
-        .nht-wax-seal.nht-wax-seal--sm {
-          width: 42px !important;
-          min-width: 42px !important;
-          max-width: 42px !important;
-          height: 42px !important;
-          min-height: 42px !important;
-          max-height: 42px !important;
-        }
-
-        #letter-main-card .nht-wax-seal.nht-wax-seal--lg,
-        .nht-welcome-overlay .nht-wax-seal.nht-wax-seal--lg,
-        #waxSealTrigger.nht-wax-seal.nht-wax-seal--lg {
-          width: 56px !important;
-          min-width: 56px !important;
-          max-width: 56px !important;
-          height: 56px !important;
-          min-height: 56px !important;
-          max-height: 56px !important;
-        }
-
-        .nht-bento-item {
-          height: auto;
-          min-height: 0;
-          border-radius: var(--radius-subcard, 16px);
-          transition: box-shadow 0.22s ease, border-color 0.22s ease;
-        }
-
-        .nht-timeline-item {
-          padding: 10px 12px;
-          border-radius: var(--radius-subcard, 12px);
-          border: 1px solid var(--border-subcard, rgba(148, 163, 184, 0.24));
-          background: var(--surface-tertiary-bg, var(--bg-subcard));
+        .font-quote {
+          font-family: 'Dancing Script', cursive;
         }
 
         .nht-gradient-text {
@@ -1003,164 +789,46 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           color: transparent;
         }
 
-        /* Timeline inside Letter (Theme-Adaptive for non-flat-soft-ui, Studio Light/Dark for flat-soft-ui) */
-        div#leftCol > div.nht-timeline-container,
-        .nht-timeline-container {
-          position: relative;
-          height: auto;
-          min-height: 0;
-          padding: 14px 14px 14px 44px;
-          border-radius: var(--radius-subcard, 16px);
-          background: var(--surface-secondary-bg, var(--bg-card));
-          border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card));
-          box-shadow: var(--surface-secondary-shadow, var(--shadow-card));
-          color: var(--text-primary);
+        .nht-letter-bento-card {
+          transition:
+            transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 220ms ease;
         }
 
-        html[data-card-style="flat-soft-ui"]:not(.dark) div#leftCol > div.nht-timeline-container,
-        html[data-card-style="flat-soft-ui"]:not(.dark) .nht-timeline-container {
-          background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.94) 55%, rgba(238, 242, 255, 0.90) 100%);
-          border: 1px solid rgba(148, 163, 184, 0.28);
-          box-shadow:
-            0 10px 26px -8px rgba(15, 23, 42, 0.08),
-            inset 0 1px 0 rgba(255, 255, 255, 0.96);
+        .nht-letter-bento-card:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 18px 34px -12px rgba(15, 23, 42, 0.28);
         }
 
-        html.dark[data-card-style="flat-soft-ui"] div#leftCol > div.nht-timeline-container.flex-grow,
-        html.dark[data-card-style="flat-soft-ui"] .nht-timeline-container {
-          background: var(--surface-tertiary-bg, rgba(15, 23, 42, 0.72));
-          border-color: var(--border-subcard, rgba(148, 163, 184, 0.22));
-          box-shadow: var(--shadow-subcard, 0 10px 24px -8px rgba(0, 0, 0, 0.35));
+        @media (prefers-reduced-motion: reduce) {
+          .nht-letter-bento-card:hover {
+            transform: none;
+          }
         }
 
-        .nht-timeline-line {
-          position: absolute;
-          left: 22px;
-          top: 22px;
-          bottom: 22px;
-          width: 2.5px;
-          background: linear-gradient(
-            180deg,
-            #3b82f6 0%,
-            #8b5cf6 45%,
-            #ec4899 75%,
-            #f59e0b 100%
-          );
-          opacity: 0.85;
-          border-radius: 99px;
-          z-index: 1;
+        @keyframes nhtMarqueeLTR {
+          0% { transform: translateX(-50%); }
+          100% { transform: translateX(0%); }
         }
 
-        .nht-timeline-item {
-          position: relative;
-          z-index: 2;
+        .nht-marquee-ltr {
           display: flex;
-          align-items: flex-start;
-          height: auto;
-          min-height: 0;
-          margin-bottom: 0;
-          padding: 9px 12px;
-          border-radius: var(--radius-subcard, 0.85rem);
-          background-color: var(--surface-tertiary-bg, var(--bg-subcard));
-          border: 1px solid var(--surface-tertiary-border, var(--border-subcard));
-          color: var(--text-primary);
-          box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-          transition: all 0.2s ease;
+          width: max-content;
+          animation: nhtMarqueeLTR 24s linear infinite;
         }
 
-        html.dark[data-card-style="flat-soft-ui"] .nht-timeline-item {
-          background-color: rgba(30, 41, 59, 0.72);
-          border-color: rgba(148, 163, 184, 0.2);
-          box-shadow: 0 4px 12px rgba(2, 6, 23, 0.25);
+        .nht-marquee-ltr:hover {
+          animation-play-state: paused;
         }
 
-        .nht-timeline-item:hover {
-          background-color: var(--surface-hover-bg, var(--surface-tertiary-bg));
-          border-color: var(--color-primary, #a5b4fc);
-          box-shadow: 0 6px 14px rgba(99, 102, 241, 0.09);
-          transform: translateX(3px);
+        @media (prefers-reduced-motion: reduce) {
+          .nht-marquee-ltr {
+            animation: none;
+          }
         }
 
-        html.dark[data-card-style="flat-soft-ui"] .nht-timeline-item:hover {
-          background-color: rgba(30, 41, 59, 0.95);
-          border-color: rgba(167, 139, 250, 0.5);
-        }
-
-        .nht-timeline-icon-box {
-          position: absolute;
-          left: -34px;
-          top: 9px;
-          width: 24px;
-          height: 24px;
-          border-radius: 50%;
-          background-color: var(--surface-secondary-bg, var(--bg-card));
-          border: 1.5px solid var(--surface-secondary-border, var(--border-subcard));
-          box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 11px;
-          z-index: 3;
-          transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        html.dark[data-card-style="flat-soft-ui"] .nht-timeline-icon-box {
-          background-color: #0f172a;
-          border-color: rgba(148, 163, 184, 0.35);
-        }
-
-        .nht-timeline-item:hover .nht-timeline-icon-box {
-          transform: scale(1.1);
-          border-color: #a78bfa;
-        }
-
-        .nht-brand-badge {
-          position: relative;
-          overflow: hidden;
-          isolation: isolate;
-          display: inline-flex;
-          align-items: center;
-          gap: 5px;
-          padding: 1px 7px 1px 5px;
-          margin: 0 2px;
-          background: transparent !important;
-          color: var(--text-primary, #0f172a);
-          border: 1px solid var(--border-subcard, rgba(148, 163, 184, 0.32));
-          border-radius: 6px;
-          box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
-          vertical-align: middle;
-          transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .nht-brand-badge::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          z-index: -1;
-          pointer-events: none;
-          background: var(--surface-primary-bg, var(--bg-card, var(--bg-main, #ffffff)));
-          opacity: 0.3;
-        }
-
-        html.dark .nht-brand-badge {
-          color: var(--text-primary, #f8fafc);
-          border-color: var(--border-subcard, rgba(148, 163, 184, 0.28));
-        }
-
-        .nht-timeline-item:hover .nht-brand-badge {
-          transform: translateY(-1px);
-          border-color: var(--accent-primary, #cbd5e1);
-        }
-
-        .nht-brand-logo-img {
-          height: 14px;
-          width: auto;
-          max-width: 46px;
-          object-fit: contain;
-          display: inline-block;
-        }
-
-        /* Welcome Envelope Intro: Chỉ hiển thị bao thư & lá thư; toàn bộ khung/nền/viền khác trong suốt không viền */
+        /* Welcome Envelope Intro: Giữ nguyên hiệu ứng mở bao thư 3D */
         .nht-welcome-overlay {
           position: absolute;
           inset: 0;
@@ -1260,7 +928,6 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           z-index: 2;
         }
 
-        /* Lá thư: Đồng bộ nền thẻ & viền theo giao diện đang chọn */
         .nht-welcome-letter-sheet {
           position: absolute;
           left: 50%;
@@ -1289,7 +956,6 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
             box-shadow 0.8s ease;
         }
 
-        /* Khi bao thư mở, lá thư hiện ra ngay ngắn trên mặt bao thư (không phóng to) */
         .nht-envelope-stage.is-opened .nht-welcome-letter-sheet {
           transform: translate(-50%, -50%) translateZ(28px) scale(1);
           opacity: 1;
@@ -1360,31 +1026,6 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           z-index: 2;
         }
 
-        #letter-main-card .nht-envelope-center-seal,
-        .nht-envelope-center-seal {
-          position: absolute !important;
-          top: 52% !important;
-          left: 50% !important;
-          transform: translate(-50%, -50%) rotate(6deg) !important;
-          z-index: 9 !important;
-          cursor: pointer;
-          transition:
-            transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-            opacity 0.45s ease !important;
-        }
-
-        #letter-main-card .nht-envelope-center-seal:hover,
-        .nht-envelope-center-seal:hover {
-          transform: translate(-50%, -50%) scale(1.08) rotate(0deg) !important;
-        }
-
-        #letter-main-card .nht-envelope-stage.is-opened .nht-envelope-center-seal,
-        .nht-envelope-stage.is-opened .nht-envelope-center-seal {
-          transform: translate(-50%, -50%) scale(0.4) rotate(45deg) !important;
-          opacity: 0 !important;
-          pointer-events: none !important;
-        }
-
         .nht-envelope-cta-area {
           margin-top: 1.15rem;
           text-align: center;
@@ -1427,8 +1068,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
         }
 
         /* ===================================================================== */
-        /* GIAO DIỆN PHẲNG SÁNG (flat-soft-ui) — TRANG THƯ NGỎ SÁNG TINH TẾ     */
-        /* Biến toàn bộ Thư Ngỏ thành bảng màu sáng phẳng hiện đại, sắc nét      */
+        /* LIGHT MODE & MULTI-THEME OVERRIDES (PRESERVES ACCENTS & ICONS)        */
         /* ===================================================================== */
         html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-envelope-back {
           background: linear-gradient(145deg, #e0e7ff 0%, #c7d2fe 100%) !important;
@@ -1441,186 +1081,103 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           border-color: rgba(99, 102, 241, 0.30) !important;
         }
 
-        html:root #letter-page-container #pageContainer.nht-letter-sheet {
-          background: transparent !important;
-          color: var(--text-primary, #0f172a) !important;
-          border: none !important;
-          box-shadow: none !important;
-        }
-
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-timeline-item {
+        /* 1. Flat Soft UI Light — Clean editorial white & warm stone surfaces */
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) {
           background: #FFFFFF !important;
-          border: 1px solid #E4E2DA !important;
-          color: #44403C !important;
-          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
-        }
-
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-timeline-icon-box {
-          background: #F8F7F3 !important;
+          background-image: none !important;
           border: 1px solid #E2E0D8 !important;
-          box-shadow: none !important;
-        }
-
-        /* Hero Profile Capability Card — Flat White Paper */
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card {
-          background: #FFFFFF !important;
-          border: 1px solid #E2E0D8 !important;
-          color: #1C1917 !important;
-          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05) !important;
-        }
-
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card .nht-gradient-text {
-          background: linear-gradient(90deg, #1C1917 0%, #4338CA 100%) !important;
-          -webkit-background-clip: text !important;
-          background-clip: text !important;
-          color: transparent !important;
-        }
-
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card [class*="border-white/"] {
-          border-color: #E5E2DA !important;
-        }
-
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card [class*="bg-white/15"] {
-          background: #F8F7F3 !important;
-          border-color: #E2E0D8 !important;
-        }
-
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card :is(.text-white, strong) {
+          box-shadow: 0 2px 10px -2px rgba(28, 25, 23, 0.06) !important;
           color: #1C1917 !important;
         }
 
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card .text-purple-100 {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .nht-letter-heading,
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .nht-letter-body strong {
+          color: #1C1917 !important;
+        }
+
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .nht-letter-body {
           color: #44403C !important;
         }
 
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card :is(.text-yellow-300, .text-amber-300) {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .nht-letter-muted {
+          color: #57534E !important;
+        }
+
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .nht-letter-eyebrow {
+          background: #EEF2FF !important;
+          border-color: #C7D2FE !important;
+          color: #3730A3 !important;
+        }
+
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .nht-letter-accent-divider {
+          border-color: #E7E5DF !important;
+        }
+
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .font-quote {
           color: #4338CA !important;
         }
 
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container #letter-profile-capability-card .text-pink-200 {
-          color: #6B665F !important;
-        }
-
-        /* Philosophy Highlight Card — Flat White Paper */
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="philosophy"] {
-          background: #FDFCFA !important;
-          border: 1px solid #E2E0D8 !important;
-          color: #1C1917 !important;
-          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="philosophy"] p {
-          color: #44403C !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="philosophy"] strong {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .nht-gradient-text {
+          background: none !important;
+          -webkit-background-clip: border-box !important;
+          background-clip: border-box !important;
           color: #1C1917 !important;
         }
 
-        /* 3 Core Principles Card & 3 Flat Paper Pillars */
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="pillars"] {
-          background: #FFFFFF !important;
-          border: 1px solid #E2E0D8 !important;
-          color: #1C1917 !important;
-          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="1"],
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="2"],
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="3"] {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) :is(
+          .nht-letter-milestone-detail,
+          .nht-letter-pillar-box,
+          .nht-letter-kpi-box,
+          .nht-letter-signoff-box,
+          .nht-letter-stepper-btn,
+          .nht-letter-brand-pill
+        ) {
           background: #F8F7F3 !important;
-          border: 1px solid #E6E4DC !important;
-          box-shadow: none !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="1"] span:first-of-type {
-          color: #1C1917 !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="1"] span:last-of-type {
-          color: #44403C !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="1"] svg {
-          color: rgba(28, 25, 23, 0.08) !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="2"] span:first-of-type {
-          color: #1C1917 !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="2"] span:last-of-type {
-          color: #44403C !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="3"] span:first-of-type {
-          color: #1C1917 !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="3"] span:last-of-type {
-          color: #44403C !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-pillar="3"] svg {
-          color: rgba(28, 25, 23, 0.08) !important;
-        }
-
-        /* Tech Focus Card — Flat White Paper */
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="tech"] {
-          background: #FDFCFA !important;
-          border: 1px solid #E2E0D8 !important;
-          color: #1C1917 !important;
-          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="tech"] svg {
-          color: #0D9488 !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="tech"] p {
-          color: #44403C !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="tech"] strong {
-          color: #1C1917 !important;
-        }
-
-        /* People & Training Card — Flat White Paper */
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="people"] {
-          background: #FFFFFF !important;
-          border: 1px solid #E2E0D8 !important;
-          color: #1C1917 !important;
-          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
-        }
-
-        /* Quote Card — Flat Cotton Paper */
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="quote"] {
-          background: #FDFCFA !important;
-          border: 1px solid #E2E0D8 !important;
-          color: #1C1917 !important;
-          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="quote"] .bg-white\/15 {
-          background: #F6F5F0 !important;
           border-color: #E2E0D8 !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="quote"] :is(.text-yellow-300, .text-yellow-200) {
           color: #1C1917 !important;
-          fill: #1C1917 !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="quote"] .text-white {
-          color: #1C1917 !important;
-        }
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="quote"] .text-white\/10 {
-          color: rgba(28, 25, 23, 0.07) !important;
         }
 
-        /* Partnership Callout Card — Flat White Paper */
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="partnership"] {
-          background: #FDFCFA !important;
-          border: 1px solid #E2E0D8 !important;
-          color: #1C1917 !important;
-          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-kpi-value {
+          color: #4338CA !important;
         }
 
-        /* Closing Sign-Off Card — Pure Flat White Paper */
-        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container [data-letter-card="signoff"] {
-          background: #FFFFFF !important;
-          border: 1px solid #E2E0D8 !important;
-          color: #1C1917 !important;
-          box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-cta-btn {
+          background: #4338CA !important;
+          color: #FFFFFF !important;
+          border-color: transparent !important;
         }
 
-        /* ===================================================================== */
-        /* ALL OTHER 22 THEMES — ĐỒNG BỘ HOÀN TOÀN VỚI THEME SYSTEM TOKENS        */
-        /* ===================================================================== */
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-bento-item:not(#bento-letter-video) {
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-cta-btn * {
+          color: #FFFFFF !important;
+        }
+
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-timeline-track-bg {
+          background: #E2E0D8 !important;
+        }
+
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-timeline-step-btn[data-active="true"] {
+          background: #EEF2FF !important;
+          border: 1px solid #C7D2FE !important;
+        }
+
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-timeline-step-btn .nht-letter-step-dot {
+          border-color: #FFFFFF !important;
+        }
+
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-step-year {
+          color: color-mix(in srgb, var(--step-brand-color, #4338CA) 78%, #0F172A) !important;
+        }
+
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-exp-accent-icon {
+          color: color-mix(in srgb, var(--exp-brand-color, #4338CA) 82%, #0F172A) !important;
+        }
+
+        html[data-card-style="flat-soft-ui"]:not(.dark) #letter-page-container .nht-letter-brand-name {
+          color: #1C1917 !important;
+        }
+
+        /* 2. Non-flat-soft-ui, Non-Bento themes — Sync with CSS Design Tokens */
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) {
           background: var(--surface-secondary-bg, var(--bg-card)) !important;
           background-image: none !important;
           border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card)) !important;
@@ -1628,77 +1185,91 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           color: var(--text-primary) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-pillar] {
-          background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
-          background-image: none !important;
-          border: 1px solid var(--surface-tertiary-border, var(--border-subcard)) !important;
-          box-shadow: var(--shadow-subcard, none) !important;
-          color: var(--text-primary) !important;
-        }
-
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-pillar] span:first-of-type {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .nht-letter-heading,
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .nht-letter-body strong {
           color: var(--text-heading, var(--text-primary)) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-pillar] span:last-of-type {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .nht-letter-body {
+          color: var(--text-secondary, var(--text-primary)) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .nht-letter-muted {
+          color: var(--text-muted, var(--text-secondary)) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .nht-letter-accent-divider {
+          border-color: var(--border-subcard, rgba(148, 163, 184, 0.24)) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .nht-letter-eyebrow {
+          background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
+          border-color: var(--surface-tertiary-border, var(--border-subcard)) !important;
           color: var(--text-link, var(--color-primary)) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-bento-item:not(#bento-letter-video) :is(p, strong) {
-          color: var(--text-primary) !important;
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .font-quote,
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .nht-letter-kpi-value {
+          color: var(--text-link, var(--color-primary)) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-bento-item:not(#bento-letter-video) .nht-gradient-text {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) .nht-gradient-text {
           background: none !important;
           -webkit-background-clip: border-box !important;
           background-clip: border-box !important;
-          color: var(--text-link, var(--color-primary)) !important;
+          color: var(--text-heading, var(--text-link, var(--color-primary))) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container #letter-profile-capability-card [class*="border-white/"],
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container #letter-profile-capability-card [class*="bg-white/15"] {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-letter-bento-card:not(#bento-letter-video) :is(
+          .nht-letter-milestone-detail,
+          .nht-letter-pillar-box,
+          .nht-letter-kpi-box,
+          .nht-letter-brand-pill,
+          .nht-letter-signoff-box,
+          .nht-letter-stepper-btn
+        ) {
           background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
-          border-color: var(--border-subcard, var(--surface-tertiary-border)) !important;
+          border-color: var(--surface-tertiary-border, var(--border-subcard)) !important;
           color: var(--text-primary) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container #letter-profile-capability-card :is(span, svg, strong, .text-white, .text-purple-100, .text-yellow-300, .text-amber-300, .text-pink-200) {
-          color: var(--text-primary) !important;
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]):not(.dark) #letter-page-container .nht-letter-timeline-track-bg {
+          background: rgba(15, 23, 42, 0.14) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container #letter-profile-capability-card :is(.text-yellow-300, .text-amber-300) {
-          color: var(--text-link, var(--color-primary)) !important;
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]):not(.dark) #letter-page-container .nht-letter-step-year {
+          color: color-mix(in srgb, var(--step-brand-color, #4338CA) 78%, #0F172A) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-timeline-item :is(p, strong) {
-          color: var(--text-primary) !important;
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]):not(.dark) #letter-page-container .nht-letter-exp-accent-icon {
+          color: color-mix(in srgb, var(--exp-brand-color, #4338CA) 82%, #0F172A) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-card="quote"] .bg-white\/15 {
-          background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
-          border-color: var(--border-subcard) !important;
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]):not(.dark) #letter-page-container .nht-letter-brand-name {
+          color: var(--text-primary, #0F172A) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-card="quote"] :is(.text-yellow-300, .text-yellow-200) {
-          color: var(--text-link, var(--color-primary)) !important;
-          fill: var(--text-link, var(--color-primary)) !important;
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-letter-cta-btn {
+          background: var(--color-primary, #4f46e5) !important;
+          color: #ffffff !important;
+          border-color: transparent !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-card="quote"] .text-white {
-          color: var(--text-primary) !important;
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-letter-cta-btn * {
+          color: #ffffff !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-card="quote"] .text-white\/10,
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-pillar] svg {
-          color: color-mix(in srgb, var(--text-primary) 10%, transparent) !important;
-        }
-
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-card="tech"] :is(.text-amber-200, .text-amber-300, svg) {
-          color: var(--text-link, var(--color-primary)) !important;
-        }
-
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container :is([data-letter-card="philosophy"], [data-letter-card="tech"]) :is(.text-blue-50, .text-emerald-50, .text-white) {
-          color: var(--text-primary) !important;
+        /* Brand top accent line on Experience cards in non-Bento themes */
+        html:root[data-card-style]:not([data-material-id="bento"]) #letter-page-container .nht-letter-exp-card::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 3px;
+          background: var(--exp-brand-color, var(--color-primary, #4f46e5));
+          opacity: 0.9;
+          pointer-events: none;
         }
       `}</style>
 
@@ -1720,7 +1291,6 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           data-element-parent="letter-page-container"
           className="page-cards-track relative w-full max-w-full min-w-0 h-full flex-1 min-h-0 flex flex-col items-stretch overflow-visible m-0 p-0 box-border"
         >
-          {/* THẺ CHÍNH DUY NHẤT TRANG THƯ NGỎ (#letter-main-card) */}
           <div
             id="letter-main-card"
             data-element-name="Thẻ chính Thư ngỏ"
@@ -1758,22 +1328,22 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
               data-element-parent="letter-main-card"
               data-no-wheel-horizontal="true"
               className={`main-card-scroll-viewport block w-full max-w-full min-w-0 h-full flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y glass-scrollbar box-border rounded-[var(--radius-card,14px)] transition-opacity duration-500 ${
-                introState === 'active' ? 'opacity-0 invisible pointer-events-none' : 'opacity-100 visible'
+                introState === 'active'
+                  ? 'opacity-0 invisible pointer-events-none'
+                  : 'opacity-100 visible'
               }`}
             >
-              {/* LÁ THƯ CHÍNH (NỘI DUNG THEO CODE ĐÍNH KÈM + CARD VIDEO ĐƯA VÀO TRONG THƯ) */}
               <div
                 id="pageContainer"
                 className={`nht-letter-sheet nht-letter-sheet-reveal w-full mx-auto shrink-0 ${
                   introState === 'active' ? 'intro-active' : 'intro-revealed'
                 }`}
               >
-                {/* Decorative Top, Left & Right Letter Border Strips */}
-                <div className="nht-letter-top-border" />
+                {/* Viền kẻ kiểu lá thư cổ điển được giữ lại nguyên vẹn */}
+                <div className="nht-letter-top-border" aria-hidden="true" />
                 <div className="nht-letter-left-border" aria-hidden="true" />
                 <div className="nht-letter-right-border" aria-hidden="true" />
 
-                {/* Subtle Envelope Flap SVG Crease */}
                 <svg
                   className="nht-envelope-flap-line"
                   viewBox="0 0 1200 60"
@@ -1791,859 +1361,652 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                   />
                 </svg>
 
-                {/* Letter Inner Content Padding */}
-                <div className="px-3.5 sm:px-5 lg:px-6 py-3.5 sm:py-4 lg:py-5 relative z-10">
+                {/* Bố cục Bento Grid thích ứng theo không gian (12 cột Tablet/Desktop · 1 cột Mobile) */}
+                <div className="px-3.5 sm:px-6 lg:px-7 py-5 sm:py-6 relative z-10">
                   <div
                     id="contentGrid"
-                    className="grid grid-cols-1 lg:grid-cols-2 items-stretch gap-3.5 lg:gap-4 typo-body-sm"
+                    className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-stretch"
                   >
-                    {/* LEFT BENTO COLUMN: Hồ sơ năng lực + Dòng thời gian sự nghiệp */}
-                    <div
-                      id="leftCol"
-                      className="w-full min-w-0 h-full flex flex-col justify-start items-stretch gap-3.5 box-border"
+                    {/* CARD 1 (2/3 HÀNG ĐẦU): THÔNG ĐIỆP HỢP TÁC & LỜI CHÀO MỞ ĐẦU */}
+                    <LetterBentoCard
+                      id="letter-profile-capability-card"
+                      dataLetterCard="hero"
+                      className="md:col-span-7 lg:col-span-8 bg-gradient-to-br from-purple-600 to-indigo-800 text-white border border-white/15 flex flex-col justify-between relative overflow-hidden"
                     >
-                      {/* TOP BENTO HERO CARD: Vibrant Purple-Indigo Letterhead (Mẫu Thẻ 1: Bento Studio Hero Card) */}
-                      <BentoCard
-                        as="div"
-                        id="letter-profile-capability-card"
-                        cardRef={profileCardRef}
-                        variant="gradient"
-                        fxMode="minimal"
-                        isDarkText={false}
-                        className="nht-bento-item h-auto min-h-0 bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-900 !p-4 sm:!p-5 relative overflow-hidden shadow-xl text-white rounded-[var(--radius-subcard,16px)] border border-white/25"
-                      >
-                        {/* Bento Studio glowing ambient orb */}
-                        <div className="absolute -right-10 -top-10 w-48 h-48 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-
-                        <div className="relative z-10">
-                          {/* Header Row */}
-                          <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-white/20">
-                            <div className="inline-flex items-center gap-2 text-white typo-body-sm font-bold">
-                              <Award className="w-4 h-4 text-amber-300 shrink-0" />
-                              <span className="nht-gradient-text bg-gradient-to-r from-yellow-200 via-amber-100 to-pink-200 font-bold tracking-wide">
-                                Hồ sơ năng lực cá nhân
-                              </span>
-                            </div>
-
-                            <div className="flex flex-wrap items-center gap-1.5 typo-badge">
-                              <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 shadow-xs backdrop-blur-xs">
-                                <Briefcase className="w-3.5 h-3.5 text-yellow-300 shrink-0" />
-                                <span className="text-purple-100">Kinh nghiệm:</span>
-                                <strong className="text-white">22+ Năm</strong>
-                              </div>
-                              <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 shadow-xs backdrop-blur-xs">
-                                <Target className="w-3.5 h-3.5 text-pink-200 shrink-0" />
-                                <strong className="text-white">
-                                  Khách Hàng Làm Trung Tâm
-                                </strong>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Salutation & Intro */}
-                          <div>
-                            <p className="typo-h5 font-bold text-yellow-300 mb-1.5 drop-shadow-xs">
-                              {themeLetter.greeting}
-                            </p>
-                            <p className="typo-body-sm text-purple-100">
-                              Tôi là{' '}
-                              <strong className="font-bold text-white">
-                                Nguyễn Hùng Thái
-                              </strong>
-                              , {themeLetter.intro}
-                            </p>
-                          </div>
+                      <div className="relative z-10">
+                        <div className="nht-letter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-purple-100 text-xs font-bold mb-4">
+                          <Mail className="w-3.5 h-3.5 shrink-0" />
+                          <span>Thư Ngỏ Hợp Tác · 22+ Năm Kinh Nghiệm CX</span>
                         </div>
-                      </BentoCard>
-
-                      {/* TIMELINE BENTO CARD (8 Cột mốc doanh nghiệp) */}
-                      <div className="nht-timeline-container flex-1 flex flex-col justify-between gap-2.5">
-                        <div className="nht-timeline-line" />
-
-                        {/* 2002 */}
-                        <div className="nht-timeline-item">
-                          <div
-                            className="nht-timeline-icon-box text-blue-600 dark:text-blue-400"
-                            title="2002 - MobiFone"
-                          >
-                            <Radio className="w-3 h-3" />
-                          </div>
-                          <p className="typo-body-sm text-[var(--text-secondary)]">
-                            Tôi bắt đầu sự nghiệp từ năm{' '}
-                            <strong className="font-bold text-blue-700 dark:text-blue-400">
-                              2002
-                            </strong>{' '}
-                            tại{' '}
-                             <BrandBadge
-                              logos={[
-                                {
-                                  src: 'https://i.postimg.cc/J0f8691x/Mobifone.webp',
-                                  alt: 'MobiFone',
-                                },
-                              ]}
-                              name="MobiFone"
-                            />
-                            , nơi tôi được đào tạo nền tảng về dịch vụ khách hàng, quản lý tổng đài, xử lý sự cố và xây dựng quy trình phục vụ theo tiêu chuẩn viễn thông.
-                          </p>
-                        </div>
-
-                        {/* 2007 */}
-                        <div className="nht-timeline-item">
-                          <div
-                            className="nht-timeline-icon-box text-indigo-600 dark:text-indigo-400"
-                            title="Viễn Liên V247"
-                          >
-                            <Users className="w-3 h-3" />
-                          </div>
-                          <p className="typo-body-sm text-slate-700 dark:text-slate-200">
-                            Tiếp đó, tại{' '}
-                            <BrandBadge
-                              logos={[
-                                {
-                                  src: 'https://i.postimg.cc/zvsNt9J6/V247.webp',
-                                  alt: 'Viễn Liên V247',
-                                },
-                              ]}
-                              name="Viễn Liên V247"
-                            />{' '}
-                            <BrandBadge
-                              logos={[
-                                {
-                                  src: 'https://i.postimg.cc/0jTvWL8Z/Power-Service.webp',
-                                  alt: 'Power Service',
-                                },
-                              ]}
-                              title="Power Service"
-                            />
-                            , tôi phát triển năng lực quản lý đội ngũ, giám sát chất lượng dịch vụ và tối ưu hiệu quả vận hành của trung tâm chăm sóc khách hàng.
-                          </p>
-                        </div>
-
-                        {/* 2011 */}
-                        <div className="nht-timeline-item">
-                          <div
-                            className="nht-timeline-icon-box text-purple-600 dark:text-purple-400"
-                            title="LBC - Truyền hình Cáp HTV"
-                          >
-                            <Monitor className="w-3 h-3" />
-                          </div>
-                          <p className="typo-body-sm text-slate-700 dark:text-slate-200">
-                            Một cột mốc quan trọng trong sự nghiệp của tôi là khi gia nhập{' '}
-                            <BrandBadge
-                              logos={[
-                                {
-                                  src: 'https://i.postimg.cc/hvknyHSr/LBC.webp',
-                                  alt: 'LBC',
-                                },
-                                {
-                                  src: 'https://i.postimg.cc/C5BY4FVP/HTVC.webp',
-                                  alt: 'HTVC',
-                                },
-                              ]}
-                              name="LBC – Truyền hình Cáp HTV"
-                            />
-                            , nơi tôi lần đầu tiên đảm nhiệm vị trí{' '}
-                            <strong className="font-bold text-purple-700 dark:text-purple-300">
-                              Trưởng phòng Chăm sóc Khách hàng
-                            </strong>
-                            . Đây là giai đoạn giúp tôi chuyển mình từ một nhà quản lý vận hành sang một nhà quản trị toàn diện. Tôi học cách điều hành hoạt động của cả phòng ban, xây dựng và chuẩn hóa quy trình, phát triển đội ngũ, thiết lập các chỉ số quản trị (KPI) và phối hợp hiệu quả với nhiều phòng ban nhằm nâng cao chất lượng dịch vụ.
-                          </p>
-                        </div>
-
-                        {/* 2013 */}
-                        <div className="nht-timeline-item">
-                          <div
-                            className="nht-timeline-icon-box text-pink-600 dark:text-pink-400"
-                            title="Garena"
-                          >
-                            <Gamepad2 className="w-3 h-3" />
-                          </div>
-                          <p className="typo-body-sm text-slate-700 dark:text-slate-200">
-                            Khi làm việc tại{' '}
-                            <BrandBadge
-                              logos={[
-                                {
-                                  src: 'https://i.postimg.cc/gjXdKYPT/Garena.webp',
-                                  alt: 'Garena',
-                                },
-                              ]}
-                              name="Garena"
-                            />{' '}
-                            <BrandBadge
-                              logos={[
-                                {
-                                  src: 'https://i.postimg.cc/3N47ZKHf/GCafe.webp',
-                                  alt: 'GCafe',
-                                },
-                              ]}
-                              title="GCafe"
-                            />
-                            , tôi quản lý hoạt động chăm sóc khách hàng trong lĩnh vực game, nơi đòi hỏi tốc độ xử lý nhanh, chính xác và khả năng đáp ứng khối lượng khách hàng rất lớn.
-                          </p>
-                        </div>
-
-                        {/* VED / Shopee / AirPay */}
-                        <div className="nht-timeline-item">
-                          <div
-                            className="nht-timeline-icon-box text-orange-500 dark:text-orange-400"
-                            title="VED, Shopee & AirPay"
-                          >
-                            <ShoppingCart className="w-3 h-3" />
-                          </div>
-                          <p className="typo-body-sm text-slate-700 dark:text-slate-200">
-                            Trong giai đoạn phát triển{' '}
-                            <BrandBadge
-                              logos={[
-                                {
-                                  src: 'https://i.postimg.cc/cCpW9Vsz/VED.webp',
-                                  alt: 'VED',
-                                },
-                              ]}
-                              name="VED"
-                            />
-                            ,{' '}
-                            <BrandBadge
-                              logos={[
-                                {
-                                  src: 'https://i.postimg.cc/zvsNt9Jt/Shopee.webp',
-                                  alt: 'Shopee',
-                                },
-                              ]}
-                              name="Shopee"
-                            />{' '}
-                            và{' '}
-                            <BrandBadge
-                              logos={[
-                                {
-                                  src: 'https://i.postimg.cc/kG0C1knp/Shopee-Paye.webp',
-                                  alt: 'AirPay / ShopeePay',
-                                },
-                              ]}
-                              name="AirPay"
-                            />
-                            , tôi tham gia xây dựng trải nghiệm khách hàng trong lĩnh vực thương mại điện tử và thanh toán số, với định hướng lấy khách hàng làm trung tâm.
-                          </p>
-                        </div>
-
-                        {/* 2016 */}
-                        <div className="nht-timeline-item">
-                          <div
-                            className="nht-timeline-icon-box text-rose-600 dark:text-rose-400"
-                            title="Prudential"
-                          >
-                            <ShieldCheck className="w-3 h-3" />
-                          </div>
-                          <p className="typo-body-sm text-slate-700 dark:text-slate-200">
-                            Làm việc tại{' '}
-                            <BrandBadge
-                              logos={[
-                                {
-                                  src: 'https://i.postimg.cc/D09hjt2Y/Prudential.webp',
-                                  alt: 'Prudential',
-                                },
-                              ]}
-                              name="Prudential"
-                            />
-                            , tôi hiểu sâu sắc về trải nghiệm khách hàng ngành Bảo hiểm, đòi hỏi sự chuẩn xác, minh bạch và củng cố niềm tin tuyệt đối.
-                          </p>
-                        </div>
-
-                        {/* 2018 */}
-                        <div className="nht-timeline-item">
-                          <div
-                            className="nht-timeline-icon-box text-fuchsia-600 dark:text-fuchsia-400"
-                            title="MoMo"
-                          >
-                            <Smartphone className="w-3 h-3" />
-                          </div>
-                          <p className="typo-body-sm text-slate-700 dark:text-slate-200">
-                            Tại{' '}
-                            <BrandBadge
-                              logos={[
-                                {
-                                  src: 'https://i.postimg.cc/90628vWg/Momo.webp',
-                                  alt: 'MoMo',
-                                },
-                              ]}
-                              name="MoMo"
-                            />
-                            , tôi tiếp tục mở rộng kinh nghiệm trong lĩnh vực dịch vụ tài chính số, tối ưu quy trình hỗ trợ khách hàng và nâng cao hiệu quả vận hành trên nền tảng công nghệ.
-                          </p>
-                        </div>
-
-                        {/* 2023 */}
-                        <div className="nht-timeline-item mb-0">
-                          <div
-                            className="nht-timeline-icon-box text-emerald-600 dark:text-emerald-400"
-                            title="Ví ECO - Finviet"
-                          >
-                            <Wallet className="w-3 h-3" />
-                          </div>
-                          <p className="typo-body-sm text-slate-700 dark:text-slate-200">
-                            Và{' '}
-                            <BrandBadge
-                              logos={[
-                                {
-                                  src: 'https://i.postimg.cc/3N47ZKHb/Finviet.webp',
-                                  alt: 'Finviet - Ví ECO',
-                                },
-                              ]}
-                              name="Ví ECO"
-                            />{' '}
-                            giúp tôi hiểu sâu hơn về trải nghiệm khách hàng trong lĩnh vực tài chính, nơi sự chính xác, minh bạch và niềm tin luôn được đặt lên hàng đầu.
-                          </p>
-                        </div>
+                        <h1 className="nht-letter-heading text-2xl sm:text-3xl lg:text-4xl font-bold mb-3.5 leading-tight text-white">
+                          Kính chào Quý Công ty!
+                        </h1>
+                        <p className="nht-letter-body text-sm sm:text-base lg:text-lg text-purple-100 leading-relaxed max-w-2xl">
+                          Tôi là{' '}
+                          <strong className="text-white font-bold">Nguyễn Hùng Thái</strong>,
+                          Trưởng phòng Chăm sóc Khách hàng với hơn{' '}
+                          <strong className="text-amber-300 font-bold">22 năm kinh nghiệm</strong>{' '}
+                          trong lĩnh vực xây dựng, vận hành và phát triển hệ thống dịch vụ khách
+                          hàng đa ngành.
+                        </p>
                       </div>
-                    </div>
 
-                    {/* RIGHT BENTO COLUMN: Card Video Thư Ngỏ + Bento Grid Triết lý, Nguyên tắc, Công nghệ, Con người, Chữ ký */}
+                      <div className="nht-letter-accent-divider relative z-10 mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+                        <p className="font-quote text-xl sm:text-2xl text-amber-200 font-bold leading-snug">
+                          &ldquo;Thành công không chỉ đến từ năng lực, mà từ sự chân thành và tinh
+                          thần phụng sự.&rdquo;
+                        </p>
+                        <button
+                          type="button"
+                          onClick={handleScrollToMilestones}
+                          className="nht-letter-cta-btn inline-flex items-center text-white bg-purple-700 hover:bg-purple-600 transition-colors duration-200 text-sm font-semibold py-2 px-4 rounded-xl w-max shrink-0 cursor-pointer border border-white/20"
+                        >
+                          <span className="nht-letter-cta-label">Hành trình 22 năm</span>
+                          <ArrowRight className="ml-2 w-4 h-4 shrink-0" />
+                        </button>
+                      </div>
+                    </LetterBentoCard>
+
+                    {/* CARD 2 (1/3 HÀNG ĐẦU): THẺ VIDEO AI PHẢN HỒI CHAT */}
                     <div
-                      ref={rightColRef}
-                      id="rightCol"
-                      className="w-full min-w-0 h-full flex flex-col justify-start items-stretch gap-3.5 box-border"
+                      id="bento-letter-video"
+                      ref={videoCardRef}
+                      data-section-card="true"
+                      data-media-card="video"
+                      data-card-level="2"
+                      data-card-type="media"
+                      style={{ padding: '5px' }}
+                      className="bento-card nht-letter-bento-card md:col-span-5 lg:col-span-4 rounded-[0.875rem] bg-gray-800/95 border border-white/15 relative overflow-hidden flex flex-col justify-between min-h-[260px] md:min-h-[280px] transition-all duration-200"
                     >
-                      {/* 0. CARD VIDEO THƯ NGỎ ĐỒNG BỘ VỚI CARD VIDEO GIỚI THIỆU */}
-                      <div
-                        id="bento-letter-video"
-                        data-section-card="true"
-                        data-media-card="video"
-                        data-card-level="2"
-                        data-card-type="media"
-                        data-card-surface="glass"
-                        data-card-elevation="elevated"
-                        data-element-name="Video card Thư ngỏ"
-                        data-element-type="card"
-                        data-element-page="letter"
-                        data-element-parent="letter-main-card"
-                        ref={letterVideoCardRef}
-                        style={
-                          heroCardHeight
-                            ? {
-                                height: `${heroCardHeight}px`,
-                                minHeight: `${heroCardHeight}px`,
-                                maxHeight: `${heroCardHeight}px`,
-                                flex: '0 0 auto',
+                      <div className="relative w-full h-full min-h-[250px] rounded-[10px] overflow-hidden bg-gray-950 flex-1">
+                        <video
+                          id="letter-bento-video-player"
+                          ref={attachVideoRef}
+                          src={activeVideoSrc}
+                          autoPlay
+                          loop
+                          muted={isMuted}
+                          playsInline
+                          preload="auto"
+                          controls={false}
+                          disablePictureInPicture
+                          controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                          aria-hidden="true"
+                          tabIndex={-1}
+                          onLoadedData={(e) => {
+                            setVideoReady(true);
+                            setVideoError(false);
+                            ensureBgVideoPlaying(e.currentTarget, {
+                              muted: isMutedRef.current,
+                              autoplay: true,
+                              loop: true,
+                            });
+                          }}
+                          onCanPlay={() => {
+                            setVideoReady(true);
+                            setVideoError(false);
+                          }}
+                          onPlaying={(e) => {
+                            setVideoReady(true);
+                            setVideoError(false);
+                            enforceBgVideoAttributes(e.currentTarget, {
+                              muted: isMutedRef.current,
+                              autoplay: true,
+                              loop: true,
+                            });
+                          }}
+                          onPause={(e) => {
+                            if (!isVideoVisibleRef.current) return;
+                            if (typeof document !== 'undefined' && document.hidden) return;
+                            if (e.currentTarget.seeking) return;
+                            ensureBgVideoPlaying(e.currentTarget, {
+                              muted: isMutedRef.current,
+                              autoplay: true,
+                              loop: true,
+                            });
+                          }}
+                          onEnded={(e) => {
+                            restartBgVideoLoop(e.currentTarget, {
+                              muted: isMutedRef.current,
+                              autoplay: true,
+                              loop: true,
+                            });
+                          }}
+                          onError={(e) => {
+                            const recovered = tryRecoverMp4VideoError(
+                              e.currentTarget,
+                              activeRawUrlRef.current,
+                              {
+                                muted: isMutedRef.current,
+                                autoplay: true,
+                                loop: true,
+                                onFallbackSrc: (nextSrc) => setActiveVideoSrc(nextSrc),
                               }
-                            : undefined
-                        }
-                        className={cn(
-                          'bento-card glass-card relative flex flex-col w-full rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 min-w-0 overflow-hidden',
-                          !heroCardHeight && 'aspect-video min-h-[260px] sm:min-h-[300px] lg:min-h-[300px] lg:max-h-[360px]'
+                            );
+                            if (!recovered) setVideoError(true);
+                          }}
+                          className="w-full h-full object-cover object-[50%_22%] block"
+                        />
+
+                        {videoError && (
+                          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-gray-950/90 text-center p-4 gap-2.5">
+                            <p className="text-xs text-gray-200">
+                              Luồng video tạm gián đoạn. Bấm để thử phát lại.
+                            </p>
+                            <button
+                              type="button"
+                              onClick={retryVideoPlayback}
+                              className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer"
+                            >
+                              Thử phát lại
+                            </button>
+                          </div>
                         )}
-                      >
-                        <div className="relative flex-1 w-full h-full aspect-video min-h-[250px] sm:min-h-[290px] rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
-                          {/* VIDEO 1 (Mặc định: Autoplay, Muted, Loop) */}
-                          <video
-                            id="letter-vid-1"
-                            ref={attachLetterVideo1Ref}
-                            src={letterVid1PlaySrc}
-                            autoPlay
-                            muted={isLetterVid1Muted}
-                            loop
-                            playsInline
-                            preload="auto"
-                            controls={false}
-                            disablePictureInPicture
-                            controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-                            aria-hidden="true"
-                            tabIndex={-1}
-                            onLoadedMetadata={(e) => {
-                              setLetterVid1Error(false);
-                              if (isLetterVideo2ActiveRef.current) return;
-                              ensureBgVideoPlaying(e.currentTarget, {
-                                muted: isLetterVid1MutedRef.current,
-                                autoplay: true,
-                                loop: true,
-                              });
-                            }}
-                            onLoadedData={(e) => {
-                              setIsLetterVid1Ready(true);
-                              setLetterVid1Error(false);
-                              if (isLetterVideo2ActiveRef.current) return;
-                              ensureBgVideoPlaying(e.currentTarget, {
-                                muted: isLetterVid1MutedRef.current,
-                                autoplay: true,
-                                loop: true,
-                              });
-                            }}
-                            onCanPlay={(e) => {
-                              setIsLetterVid1Ready(true);
-                              setLetterVid1Error(false);
-                              if (isLetterVideo2ActiveRef.current) return;
-                              ensureBgVideoPlaying(e.currentTarget, {
-                                muted: isLetterVid1MutedRef.current,
-                                autoplay: true,
-                                loop: true,
-                              });
-                            }}
-                            onPlaying={(e) => {
-                              setIsLetterVid1Ready(true);
-                              setLetterVid1Error(false);
-                              enforceBgVideoAttributes(e.currentTarget, {
-                                muted: isLetterVid1MutedRef.current,
-                                autoplay: true,
-                                loop: true,
-                              });
-                            }}
-                            onStalled={(e) => {
-                              if (e.currentTarget.readyState < 2) {
-                                const recovered = tryRecoverMp4VideoError(
-                                  e.currentTarget,
-                                  LETTER_SLIDE_1_VIDEO_URL,
-                                  {
-                                    muted: isLetterVid1MutedRef.current,
-                                    autoplay: !isLetterVideo2ActiveRef.current,
-                                    loop: true,
-                                    onFallbackSrc: (nextSrc) => setLetterVid1PlaySrc(nextSrc),
-                                  }
+
+                        {/* Trạng thái AI phản hồi chat */}
+                        <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 typo-badge font-bold text-emerald-300">
+                            <span
+                              className={cn(
+                                'w-2 h-2 rounded-full shrink-0',
+                                isAiReplying ? 'bg-amber-400' : 'bg-emerald-400'
+                              )}
+                            />
+                            <span className="truncate">{aiStatusText}</span>
+                          </span>
+                        </div>
+
+                        {/* Thanh điều khiển nhanh */}
+                        <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+                          <button
+                            type="button"
+                            onClick={triggerAiChatVideoReply}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-indigo-600/90 hover:bg-indigo-500 text-white text-xs font-semibold backdrop-blur-md border border-white/20 transition-colors cursor-pointer"
+                            title="Kích hoạt phát video khi AI phản hồi chat"
+                          >
+                            <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                            <span>AI Phản hồi</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={toggleBentoVideoMute}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-black/70 hover:bg-black/85 text-white text-xs font-semibold backdrop-blur-md border border-white/20 transition-colors cursor-pointer"
+                          >
+                            {isMuted ? (
+                              <>
+                                <VolumeX className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                                <span>Tắt tiếng</span>
+                              </>
+                            ) : (
+                              <>
+                                <Volume2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                                <span>Đang bật tiếng</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* DÒNG THỜI GIAN SỰ NGHIỆP (GIAO DIỆN TIMELINE THANH TIẾN TRÌNH TƯƠNG TÁC) */}
+                    <LetterBentoCard
+                      id="career-milestones"
+                      dataLetterCard="career"
+                      className="md:col-span-12 bg-gray-800/95 border border-white/10 text-white overflow-hidden relative flex flex-col justify-between"
+                    >
+                      <div className="relative z-10 flex flex-col justify-between h-full">
+                        <div>
+                          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <div className="flex items-center gap-3">
+                              <span className="w-9 h-9 rounded-xl bg-blue-500/20 border border-blue-400/35 flex items-center justify-center text-blue-400 shrink-0">
+                                <TrendingUp className="w-4 h-4" />
+                              </span>
+                              <div>
+                                <h2 className="nht-letter-heading text-xl sm:text-2xl font-bold text-white leading-tight">
+                                  Dòng Thời Gian Sự Nghiệp (2002 – 2023+)
+                                </h2>
+                                <p className="nht-letter-muted text-xs text-gray-300 mt-0.5">
+                                  Hành trình 22+ năm phát triển hệ thống dịch vụ khách hàng đa
+                                  ngành
+                                </p>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <span className="nht-letter-eyebrow text-xs font-bold text-blue-300 px-3 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 tabular-nums">
+                                Giai đoạn {selectedMilestoneIndex + 1} /{' '}
+                                {LETTER_CAREER_MILESTONES.length}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => stepMilestone(-1)}
+                                aria-label="Cột mốc trước"
+                                className="nht-letter-stepper-btn p-2 rounded-lg bg-gray-900/80 hover:bg-white/15 border border-white/15 text-gray-200 transition-colors cursor-pointer"
+                              >
+                                <ChevronLeft className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => stepMilestone(1)}
+                                aria-label="Cột mốc tiếp theo"
+                                className="nht-letter-stepper-btn p-2 rounded-lg bg-gray-900/80 hover:bg-white/15 border border-white/15 text-gray-200 transition-colors cursor-pointer"
+                              >
+                                <ChevronRight className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Thanh tiến trình trục ngang có vạch nối sáng đi qua chính giữa tâm cột mốc */}
+                          <div className="relative pt-2 pb-4 mb-2">
+                            <div className="hidden md:block absolute left-[7.14%] right-[7.14%] top-[62px] h-1 -translate-y-1/2 pointer-events-none">
+                              <div className="nht-letter-timeline-track-bg w-full h-full rounded-full bg-gray-700/80" />
+                              <div
+                                className="absolute left-0 top-0 h-full rounded-full bg-gradient-to-r from-sky-400 via-amber-400 to-emerald-400 transition-all duration-300"
+                                style={{ width: `${progressPercentage}%` }}
+                              />
+                            </div>
+                            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 sm:gap-2.5 relative z-10">
+                              {LETTER_CAREER_MILESTONES.map((item, idx) => {
+                                const isActive = idx === selectedMilestoneIndex;
+                                const isPassed = idx <= selectedMilestoneIndex;
+                                return (
+                                  <button
+                                    key={item.year}
+                                    type="button"
+                                    data-active={isActive ? 'true' : 'false'}
+                                    style={{
+                                      ['--step-brand-color' as string]: `#${item.fallbackColor}`,
+                                    }}
+                                    onClick={() => {
+                                      SoundEngine.playTap();
+                                      setSelectedMilestoneIndex(idx);
+                                    }}
+                                    className={cn(
+                                      'nht-letter-timeline-step-btn group flex flex-col items-center text-center p-2.5 rounded-xl transition-all cursor-pointer border',
+                                      isActive
+                                        ? 'bg-white/10 border-white/30 shadow-sm'
+                                        : 'border-transparent hover:bg-white/5 opacity-85 hover:opacity-100'
+                                    )}
+                                  >
+                                    <div className="relative mb-2">
+                                      <img
+                                        src={item.logo}
+                                        alt={item.company}
+                                        referrerPolicy="no-referrer"
+                                        onError={(e) => {
+                                          e.currentTarget.src = createLetterMonogramFallback(
+                                            item.year.slice(-2),
+                                            item.fallbackColor
+                                          );
+                                        }}
+                                        className={cn(
+                                          'w-9 h-9 rounded-full object-cover border-2 bg-white transition-transform',
+                                          isActive
+                                            ? 'border-amber-300 scale-110 shadow-md'
+                                            : 'border-white/25'
+                                        )}
+                                      />
+                                    </div>
+                                    <span
+                                      className={cn(
+                                        'nht-letter-step-dot w-3 h-3 rounded-full border-2 border-gray-900 mb-1.5 transition-all',
+                                        isActive
+                                          ? 'bg-amber-400 ring-4 ring-amber-400/35 scale-125'
+                                          : isPassed
+                                            ? item.dotColor
+                                            : 'bg-gray-500'
+                                      )}
+                                    />
+                                    <span
+                                      className={cn(
+                                        'nht-letter-step-year text-xs font-bold leading-none mb-1 tabular-nums',
+                                        isActive ? 'text-amber-300' : item.textColor
+                                      )}
+                                    >
+                                      {item.year}
+                                    </span>
+                                    <span className="nht-letter-heading typo-badge font-semibold text-white line-clamp-1">
+                                      {item.company}
+                                    </span>
+                                  </button>
                                 );
-                                if (!recovered) setLetterVid1Error(true);
-                              }
-                            }}
-                            onPause={(e) => {
-                              if (isLetterVideo2ActiveRef.current || !isLetterVideoVisibleRef.current) return;
-                              if (typeof document !== 'undefined' && document.hidden) return;
-                              if (e.currentTarget.seeking) return;
-                              ensureBgVideoPlaying(e.currentTarget, {
-                                muted: isLetterVid1MutedRef.current,
-                                autoplay: true,
-                                loop: true,
-                              });
-                            }}
-                            onEnded={(e) => {
-                              if (isLetterVideo2ActiveRef.current) return;
-                              restartBgVideoLoop(e.currentTarget, {
-                                muted: isLetterVid1MutedRef.current,
-                                autoplay: true,
-                                loop: true,
-                              });
-                            }}
-                            onError={(e) => {
-                              const recovered = tryRecoverMp4VideoError(e.currentTarget, LETTER_SLIDE_1_VIDEO_URL, {
-                                muted: isLetterVid1MutedRef.current,
-                                autoplay: !isLetterVideo2ActiveRef.current,
-                                loop: true,
-                                onFallbackSrc: (nextSrc) => setLetterVid1PlaySrc(nextSrc),
-                              });
-                              if (!recovered) setLetterVid1Error(true);
-                            }}
-                            className={cn(
-                              'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
-                              isLetterVideo2Active && isLetterVid2Ready
-                                ? 'opacity-0 pointer-events-none z-[1]'
-                                : 'opacity-100 z-[2]'
-                            )}
-                          />
+                              })}
+                            </div>
+                          </div>
+                        </div>
 
-                          {/* VIDEO 2 (Phát nền lặp vô tận khi bấm Nghe thư ngỏ) */}
-                          <video
-                            id="letter-vid-2"
-                            ref={letterVideo2Ref}
-                            src={letterVid2PlaySrc}
-                            autoPlay={isLetterVideo2Active}
-                            loop
-                            muted={isLetterVid2Muted}
-                            playsInline
-                            preload="metadata"
-                            controls={false}
-                            disablePictureInPicture
-                            controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-                            aria-hidden="true"
-                            tabIndex={-1}
-                            onLoadedMetadata={(e) => {
-                              if (isLetterVideo2ActiveRef.current && e.currentTarget.readyState >= 2) {
-                                setIsLetterVid2Ready(true);
-                                ensureBgVideoPlaying(e.currentTarget, {
-                                  muted: isLetterVid2MutedRef.current,
-                                  autoplay: true,
-                                  loop: true,
-                                });
-                              }
-                            }}
-                            onLoadedData={(e) => {
-                              setIsLetterVid2Ready(true);
-                              if (isLetterVideo2ActiveRef.current && e.currentTarget.paused) {
-                                ensureBgVideoPlaying(e.currentTarget, {
-                                  muted: isLetterVid2MutedRef.current,
-                                  autoplay: true,
-                                  loop: true,
-                                });
-                              }
-                            }}
-                            onCanPlay={(e) => {
-                              setIsLetterVid2Ready(true);
-                              if (isLetterVideo2ActiveRef.current && e.currentTarget.paused) {
-                                ensureBgVideoPlaying(e.currentTarget, {
-                                  muted: isLetterVid2MutedRef.current,
-                                  autoplay: true,
-                                  loop: true,
-                                });
-                              }
-                            }}
-                            onPlaying={(e) => {
-                              setIsLetterVid2Ready(true);
-                              if (letterVideo1Ref.current && !letterVideo1Ref.current.paused) {
-                                letterVideo1Ref.current.pause();
-                              }
-                              enforceBgVideoAttributes(e.currentTarget, {
-                                muted: isLetterVid2MutedRef.current,
-                                autoplay: true,
-                                loop: true,
-                              });
-                            }}
-                            onPause={(e) => {
-                              if (!isLetterVideo2ActiveRef.current || !isLetterVideoVisibleRef.current) return;
-                              if (typeof document !== 'undefined' && document.hidden) return;
-                              if (e.currentTarget.seeking) return;
-                              ensureBgVideoPlaying(e.currentTarget, {
-                                muted: isLetterVid2MutedRef.current,
-                                autoplay: true,
-                                loop: true,
-                              });
-                            }}
-                            onStalled={(e) => {
-                              if (isLetterVideo2ActiveRef.current && e.currentTarget.readyState < 2) {
-                                tryRecoverMp4VideoError(e.currentTarget, LETTER_SLIDE_2_VIDEO_URL, {
-                                  muted: isLetterVid2MutedRef.current,
-                                  autoplay: true,
-                                  loop: true,
-                                  onFallbackSrc: (nextSrc) => setLetterVid2PlaySrc(nextSrc),
-                                });
-                              }
-                            }}
-                            onEnded={(e) => {
-                              if (!isLetterVideo2ActiveRef.current) return;
-                              restartBgVideoLoop(e.currentTarget, {
-                                muted: isLetterVid2MutedRef.current,
-                                autoplay: true,
-                                loop: true,
-                              });
-                            }}
-                            onError={(e) => {
-                              const recovered = tryRecoverMp4VideoError(e.currentTarget, LETTER_SLIDE_2_VIDEO_URL, {
-                                muted: isLetterVid2MutedRef.current,
-                                autoplay: isLetterVideo2ActiveRef.current,
-                                loop: true,
-                                onFallbackSrc: (nextSrc) => setLetterVid2PlaySrc(nextSrc),
-                              });
-                              if (!recovered && isLetterVideo2ActiveRef.current) {
-                                stopAndReturnToLetterVideo1();
-                              }
-                            }}
-                            className={cn(
-                              'absolute inset-0 w-full h-full object-cover object-[50%_22%] select-none pointer-events-none transition-opacity duration-500',
-                              isLetterVideo2Active && isLetterVid2Ready
-                                ? 'opacity-100 z-[3]'
-                                : 'opacity-0 pointer-events-none z-[1]'
-                            )}
-                          />
-
-                          {letterVid1Error && !isLetterVideo2Active && (
-                            <VideoErrorFallback
-                              message="Luồng video Thư Ngỏ tạm thời bị gián đoạn. Bấm để thử phát lại."
-                              retryLabel="Thử phát lại"
-                              onRetry={retryLetterVideo1}
-                            />
+                        {/* Active Milestone Detail Box */}
+                        <div
+                          className={cn(
+                            'nht-letter-milestone-detail p-4 rounded-xl border text-xs sm:text-sm leading-relaxed text-gray-100 transition-all',
+                            activeMilestone.boxBg
                           )}
-
-                          {/* Lớp phủ tương phản đáy để nổi bật chữ và nút */}
-                          <div
-                            aria-hidden="true"
-                            className="absolute inset-x-0 bottom-0 h-40 sm:h-44 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none z-[5]"
-                          />
-
-                          {/* Nhãn trạng thái góc trên trái */}
-                          <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20 pointer-events-none">
-                            <VideoStatusBadge
-                              id="letter-status-label"
-                              isActiveSecondary={isLetterVideo2Active}
-                              label={
-                                isLetterVideo2Active
-                                  ? !isLetterVid2Ready
-                                    ? 'Video 2 • Đang tải...'
-                                    : isLetterVid2Muted
-                                      ? 'Video 2 • Đang tắt âm'
-                                      : 'Video 2 • Đang đọc thư'
-                                  : isLetterVid1Muted
-                                    ? 'Video 1 • Chế độ chờ'
-                                    : 'Video 1 • Đang bật âm'
-                              }
+                        >
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-3.5">
+                            <img
+                              src={activeMilestone.logo}
+                              alt={activeMilestone.company}
+                              referrerPolicy="no-referrer"
+                              onError={(e) => {
+                                e.currentTarget.src = createLetterMonogramFallback(
+                                  activeMilestone.year.slice(-2),
+                                  activeMilestone.fallbackColor
+                                );
+                              }}
+                              className="w-12 h-12 rounded-xl object-cover border border-white/25 bg-white shrink-0 shadow-sm"
                             />
-                          </div>
-
-                          {/* TIÊU ĐỀ & MÔ TẢ TRONG CARD */}
-                          <div className="absolute bottom-[68px] sm:bottom-[76px] inset-x-0 px-4 sm:px-5 text-center pointer-events-none z-10">
-                            <p className="typo-badge font-semibold tracking-[0.08em] text-sky-200/95 drop-shadow m-0 mb-1">
-                              Thư Ngỏ · Interactive Letter
-                            </p>
-                            <h3 className="text-lg sm:text-2xl font-extrabold text-white tracking-tight drop-shadow-md m-0">
-                              Thư Ngỏ Nguyễn Hùng Thái
-                            </h3>
-                            <p className="text-xs sm:text-sm text-slate-100/95 mt-0.5 sm:mt-1 max-w-lg mx-auto drop-shadow m-0 line-clamp-2">
-                              Hành trình 22+ năm xây dựng hệ thống CS &amp; CX bền vững
-                            </p>
-                          </div>
-
-                          {/* CỤM NÚT ĐIỀU KHIỂN ĐỒNG BỘ CHẤT LIỆU Ở ĐÁY VIDEO */}
-                          <div className="absolute bottom-4 sm:bottom-5 inset-x-0 flex justify-center px-4 z-20">
-                            <VideoControlCapsule
-                              groupId={isLetterVideo2Active ? 'letter-btn-group-video-2' : 'letter-btn-group-video-1'}
-                              isSecondaryActive={isLetterVideo2Active}
-                              isSecondaryReady={isLetterVid2Ready}
-                              isMuted={isLetterVideo2Active ? isLetterVid2Muted : isLetterVid1Muted}
-                              primaryPlayLabel="Nghe thư ngỏ"
-                              secondaryStopLabel="Dừng nghe"
-                              loadingLabel="Đang tải..."
-                              muteLabel={isLetterVideo2Active ? 'Tắt âm thanh Video 2' : 'Tắt âm thanh Video 1'}
-                              unmuteLabel={isLetterVideo2Active ? 'Bật âm thanh Video 2' : 'Bật âm thanh Video 1'}
-                              onWarmUp={warmUpLetterVideo2}
-                              onToggleMute={isLetterVideo2Active ? toggleLetterVid2Mute : toggleLetterVid1Mute}
-                              onPlaySecondary={switchToLetterVideo2}
-                              onStopSecondary={stopAndReturnToLetterVideo1}
-                            />
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <span
+                                    className="px-2.5 py-0.5 rounded-md font-bold text-xs text-white tabular-nums"
+                                    style={{ backgroundColor: `#${activeMilestone.fallbackColor}` }}
+                                  >
+                                    {activeMilestone.year}
+                                  </span>
+                                  <span className="nht-letter-heading font-bold text-white text-sm sm:text-base">
+                                    {activeMilestone.company}
+                                  </span>
+                                  <span className="nht-letter-muted text-xs font-medium text-gray-300">
+                                    · {activeMilestone.role}
+                                  </span>
+                                </div>
+                              </div>
+                              <p className="nht-letter-body text-gray-200 text-xs sm:text-sm leading-relaxed">
+                                {activeMilestone.summary}
+                              </p>
+                            </div>
                           </div>
                         </div>
                       </div>
+                    </LetterBentoCard>
 
-                      {/* RESPONSIVE BENTO GRID FOR LETTER PILLARS, TECH, PEOPLE, QUOTE, PARTNERSHIP & SIGNOFF */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 items-stretch content-start">
-                        {/* 1. Philosophy Highlight Bento Card */}
-                        <BentoCard
-                          as="div"
-                          variant="gradient"
-                          fxMode="minimal"
-                          isDarkText={false}
-                          data-letter-card="philosophy"
-                          className="nht-bento-item sm:col-span-2 h-full min-h-0 bg-gradient-to-br from-blue-600 via-indigo-600 to-indigo-800 !px-4 !py-3 relative overflow-hidden shadow-lg text-white rounded-[var(--radius-subcard,16px)] border border-white/20 flex items-center"
+                    {/* KHỐI CÁC THẺ NĂM BỐ CỤC 2 CỘT ĐỀU NHAU (8 THẺ) */}
+                    <div className="md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
+                      {LETTER_EXPERIENCE_CARDS.map((card) => (
+                        <LetterBentoCard
+                          key={card.id}
+                          dataLetterCard="experience"
+                          style={{
+                            ['--exp-brand-color' as string]: `#${card.fallbackColor}`,
+                          }}
+                          className={cn(
+                            'nht-letter-exp-card bg-gradient-to-br text-white border border-white/15 flex flex-col justify-between relative overflow-hidden h-full',
+                            card.gradient
+                          )}
                         >
-                          <div className="absolute -right-8 -bottom-8 w-32 h-32 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-                          <p className="relative z-10 typo-body-sm text-blue-50 text-left">
-                            Qua mỗi môi trường làm việc, tôi nhận ra rằng{' '}
-                            <strong className="font-bold text-white drop-shadow-xs">
-                              chăm sóc khách hàng không chỉ là giải quyết vấn đề, mà còn là xây dựng một hệ thống giúp doanh nghiệp phát triển bền vững.
-                            </strong>
-                          </p>
-                        </BentoCard>
-
-                        {/* 2. 3 Core Principles Bento Card */}
-                        <BentoCard
-                          as="div"
-                          variant="info"
-                          fxMode="minimal"
-                          isDarkText={true}
-                          data-letter-card="pillars"
-                          className="nht-bento-item sm:col-span-2 h-full min-h-0 bg-[var(--bg-subcard)] !px-3.5 !py-2.5 border border-[var(--border-subcard)] rounded-[var(--radius-subcard,16px)] shadow-md flex flex-col justify-center gap-2"
-                        >
-                          <div className="flex items-center gap-1.5 min-w-0">
-                            <Target className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
-                            <p className="typo-caption sm:typo-body-sm font-bold text-[var(--text-primary)] truncate">
-                              Tôi luôn làm việc với ba nguyên tắc cốt lõi:
-                            </p>
-                          </div>
-
-                          <div className="grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-2 text-center">
-                            {/* Pillar 1 */}
-                            <div
-                              data-letter-pillar="1"
-                              className="relative overflow-hidden py-2 px-2 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 flex flex-col items-center justify-center shadow-xs"
-                            >
-                              <Settings className="w-8 h-8 text-white/10 absolute -right-1 -bottom-1 pointer-events-none" />
-                              <span className="relative z-10 typo-caption sm:typo-body-sm font-bold text-white leading-tight truncate max-w-full">
-                                Quy trình
-                              </span>
-                              <span className="relative z-10 typo-badge text-blue-100 leading-tight truncate max-w-full">
-                                tạo nền tảng.
-                              </span>
-                            </div>
-
-                            {/* Pillar 2 */}
-                            <div
-                              data-letter-pillar="2"
-                              className="relative overflow-hidden py-2 px-2 rounded-lg bg-gradient-to-br from-amber-400 via-amber-500 to-orange-500 text-slate-950 flex flex-col items-center justify-center shadow-xs"
-                            >
-                              <Users className="w-8 h-8 text-slate-950/15 absolute -right-1 -bottom-1 pointer-events-none" />
-                              <span className="relative z-10 typo-caption sm:typo-body-sm font-bold text-slate-950 leading-tight truncate max-w-full">
-                                Con người
-                              </span>
-                              <span className="relative z-10 typo-badge text-slate-950/90 font-bold leading-tight truncate max-w-full">
-                                tạo giá trị.
-                              </span>
-                            </div>
-
-                            {/* Pillar 3 */}
-                            <div
-                              data-letter-pillar="3"
-                              className="relative overflow-hidden py-2 px-2 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-600 flex flex-col items-center justify-center shadow-xs"
-                            >
-                              <TrendingUp className="w-8 h-8 text-white/10 absolute -right-1 -bottom-1 pointer-events-none" />
-                              <span className="relative z-10 typo-caption sm:typo-body-sm font-bold text-white leading-tight truncate max-w-full">
-                                Công nghệ
-                              </span>
-                              <span className="relative z-10 typo-badge text-emerald-50 leading-tight truncate max-w-full">
-                                tạo đòn bẩy.
-                              </span>
-                            </div>
-                          </div>
-                        </BentoCard>
-
-                        {/* 3. Tech Focus Bento Card */}
-                        <BentoCard
-                          as="div"
-                          variant="gradient"
-                          fxMode="minimal"
-                          isDarkText={false}
-                          data-letter-card="tech"
-                          className="nht-bento-item h-full min-h-0 bg-gradient-to-r from-emerald-600 to-teal-700 !px-4 !py-3 shadow-md flex items-center gap-3 text-white rounded-[var(--radius-subcard,16px)] border border-emerald-400/25"
-                        >
-                          <Cpu className="w-5 h-5 text-amber-300 shrink-0" />
-                          <p className="typo-body-sm text-emerald-50">
-                            Từ những nguyên tắc đó, tôi tập trung xây dựng các hệ thống{' '}
-                            <strong className="font-bold text-white">
-                              CRM, Dashboard quản trị, AI Chatbot
-                            </strong>{' '}
-                            cùng các giải pháp{' '}
-                            <strong className="font-bold text-amber-200">
-                              tự động hóa
-                            </strong>{' '}
-                            nhằm nâng cao hiệu quả vận hành.
-                          </p>
-                        </BentoCard>
-
-                        {/* 4. People & Training Bento Card */}
-                        <BentoCard
-                          as="div"
-                          variant="info"
-                          fxMode="minimal"
-                          isDarkText={true}
-                          data-letter-card="people"
-                          className="nht-bento-item h-full min-h-0 bg-[var(--bg-subcard)] !px-4 !py-3 border border-[var(--border-subcard)] relative overflow-hidden flex items-center gap-3 rounded-[var(--radius-subcard,16px)] shadow-sm"
-                        >
-                          <Users className="w-5 h-5 text-[var(--color-primary)] shrink-0 relative z-10" />
-                          <p className="typo-body-sm text-[var(--text-secondary)] relative z-10">
-                            Bên cạnh công nghệ, tôi luôn chú trọng{' '}
-                            <strong className="font-bold text-[var(--text-primary)]">
-                              đào tạo đội ngũ
-                            </strong>{' '}
-                            biết{' '}
-                            <strong className="font-bold text-amber-600 dark:text-amber-400">
-                              lắng nghe, thấu hiểu
-                            </strong>{' '}
-                            và mang đến những{' '}
-                            <strong className="font-bold text-purple-600 dark:text-purple-400">
-                              trải nghiệm vượt mong đợi
-                            </strong>{' '}
-                            cho khách hàng.
-                          </p>
-                        </BentoCard>
-
-                        {/* 5. Standalone Quote Bento Card */}
-                        <BentoCard
-                          as="div"
-                          variant="gradient"
-                          fxMode="minimal"
-                          isDarkText={false}
-                          data-letter-card="quote"
-                          className="nht-bento-item h-full min-h-0 bg-gradient-to-br from-pink-600 via-rose-600 to-purple-800 !px-4 !py-3 overflow-hidden relative shadow-xl flex items-center gap-3 text-white rounded-[var(--radius-subcard,16px)] border border-white/25"
-                        >
-                          <Quote className="w-16 h-16 text-white/10 absolute right-2 -bottom-2 pointer-events-none" />
-
-                          <div className="w-9 h-9 rounded-full bg-white/15 border border-white/25 flex items-center justify-center shrink-0 shadow-sm">
-                            <Quote className="w-4 h-4 text-yellow-300 shrink-0 rotate-180" />
-                          </div>
-                          <div className="flex-grow relative z-10 min-w-0">
-                            <p className="typo-overline font-bold tracking-wider text-yellow-200 mb-1 flex items-center gap-1.5">
-                              <Heart className="w-3 h-3 text-yellow-300 fill-yellow-300 shrink-0" />{' '}
-                              Triết lý tâm niệm
-                            </p>
-                            <p className="typo-body-sm italic font-bold text-white drop-shadow-xs">
-                              “Sự hài lòng của khách hàng không đến từ sự hoàn hảo, mà đến từ sự đồng cảm kịp thời.”
-                            </p>
-                          </div>
-                        </BentoCard>
-
-                        {/* 6. Standalone Partnership Callout Bento Card */}
-                        <BentoCard
-                          as="div"
-                          variant="info"
-                          fxMode="minimal"
-                          isDarkText={true}
-                          data-letter-card="partnership"
-                          className="nht-bento-item h-full min-h-0 bg-[var(--bg-subcard)] !px-4 !py-3 border border-[var(--border-subcard)] relative overflow-hidden flex items-center gap-3 rounded-[var(--radius-subcard,16px)] shadow-md"
-                        >
-                          <div className="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0 shadow-sm">
-                            <Handshake className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                          </div>
-                          <div className="flex-grow relative z-10 min-w-0">
-                            <p className="typo-overline font-bold text-amber-700 dark:text-amber-400 mb-1 flex items-center gap-1.5 tracking-wide">
-                              <Star className="w-3 h-3 text-amber-500 fill-amber-500 shrink-0" />{' '}
-                              Mục tiêu &amp; thiện chí hợp tác
-                            </p>
-                            <p className="typo-body-sm text-[var(--text-secondary)]">
-                              Tôi mong muốn được{' '}
-                              <strong className="font-bold text-[var(--text-primary)]">
-                                đồng hành cùng Quý Công ty
-                              </strong>{' '}
-                              để xây dựng một hệ thống chăm sóc khách hàng hiện đại,{' '}
-                              <strong className="font-bold text-emerald-600 dark:text-emerald-400">
-                                lấy khách hàng làm trung tâm
-                              </strong>
-                              , tối ưu hiệu quả vận hành và tạo ra{' '}
-                              <strong className="font-bold text-amber-600 dark:text-amber-400">
-                                giá trị phát triển bền vững
-                              </strong>
-                              .
-                            </p>
-                          </div>
-                        </BentoCard>
-
-                        {/* 7. Closing Letter Sign-off Bento Card */}
-                        <BentoCard
-                          as="div"
-                          variant="info"
-                          fxMode="minimal"
-                          isDarkText={true}
-                          data-letter-card="signoff"
-                          className="nht-bento-item sm:col-span-2 h-fit min-h-0 bg-[var(--bg-subcard)] !px-4 !py-3 border border-[var(--border-subcard)] rounded-[var(--radius-subcard,16px)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-sm"
-                        >
-                          <div className="max-w-[320px]">
-                            <p className="typo-body-sm font-bold text-[var(--text-primary)] leading-snug">
-                              Xin trân trọng cảm ơn Quý Công ty đã dành thời gian lắng nghe!
-                            </p>
-                          </div>
-
-                          <div className="flex flex-col items-end text-right shrink-0">
-                            <p className="typo-caption text-[var(--text-muted)]">
-                              Trân trọng,
-                            </p>
-                            <div className="my-0.5 flex justify-end min-h-[36px] items-center">
-                              {!signatureError ? (
-                                <BlurUpImage
-                                  src="https://i.ibb.co/JWsPFKrh/Ch-k.png"
-                                  alt="Chữ ký Nguyễn Hùng Thái"
-                                  variant="contain"
-                                  className="h-9 max-w-[150px] object-contain dark:brightness-0 dark:invert"
-                                  onError={() => setSignatureError(true)}
+                          <div className="relative z-10 flex flex-col justify-between h-full">
+                            <div>
+                              <div className="nht-letter-accent-divider flex items-start justify-between gap-3 pb-3 mb-3 border-b border-white/15">
+                                <h2 className="nht-letter-heading text-lg sm:text-xl font-bold text-white leading-snug">
+                                  {card.title}
+                                </h2>
+                                <img
+                                  src={card.logo}
+                                  alt={card.alt}
+                                  referrerPolicy="no-referrer"
+                                  onError={(e) => {
+                                    e.currentTarget.src = createLetterMonogramFallback(
+                                      card.fallbackText,
+                                      card.fallbackColor
+                                    );
+                                  }}
+                                  className="w-10 h-10 rounded-full object-cover border border-white/25 bg-white shrink-0"
                                 />
-                              ) : (
-                                <span
-                                  style={{ fontFamily: "'Dancing Script', cursive" }}
-                                  className="text-2xl font-bold text-[var(--text-primary)] pr-1"
-                                >
-                                  Nguyễn Hùng Thái
-                                </span>
-                              )}
+                              </div>
+                              <p
+                                className={cn(
+                                  'nht-letter-body text-sm leading-relaxed mb-4',
+                                  card.bodyTextColor
+                                )}
+                              >
+                                {card.descriptionSegments.map((seg, segIdx) =>
+                                  seg.highlight === 'amber' ? (
+                                    <strong key={segIdx} className="text-amber-200 font-bold">
+                                      {seg.text}
+                                    </strong>
+                                  ) : seg.highlight === 'white' ? (
+                                    <strong key={segIdx} className="text-white font-bold">
+                                      {seg.text}
+                                    </strong>
+                                  ) : (
+                                    <React.Fragment key={segIdx}>{seg.text}</React.Fragment>
+                                  )
+                                )}
+                              </p>
                             </div>
-                            <p className="typo-body-sm font-bold text-[var(--text-primary)] mt-0.5">
-                              Nguyễn Hùng Thái
-                            </p>
+
+                            <div
+                              className={cn(
+                                'nht-letter-accent-divider nht-letter-body pt-3 border-t border-white/15 space-y-2 text-xs',
+                                card.bodyTextColor
+                              )}
+                            >
+                              <div className="flex items-start gap-2">
+                                <Award
+                                  className={cn(
+                                    'nht-letter-exp-accent-icon w-4 h-4 shrink-0 mt-0.5',
+                                    card.iconColor
+                                  )}
+                                />
+                                <span>
+                                  <strong className="text-white">Chức vụ:</strong> {card.role}
+                                </span>
+                              </div>
+                              <div className="flex items-start gap-2">
+                                <Users
+                                  className={cn(
+                                    'nht-letter-exp-accent-icon w-4 h-4 shrink-0 mt-0.5',
+                                    card.iconColor
+                                  )}
+                                />
+                                <span>
+                                  <strong className="text-white">Quản lý:</strong> {card.management}
+                                </span>
+                              </div>
+                              <div className="flex items-start gap-2">
+                                <Briefcase
+                                  className={cn(
+                                    'nht-letter-exp-accent-icon w-4 h-4 shrink-0 mt-0.5',
+                                    card.iconColor
+                                  )}
+                                />
+                                <span>
+                                  <strong className="text-white">Công việc:</strong> {card.work}
+                                </span>
+                              </div>
+                            </div>
                           </div>
-                        </BentoCard>
-                      </div>
+                        </LetterBentoCard>
+                      ))}
                     </div>
+
+                    {/* HÀNG TIẾP THEO (2 CỘT ĐỀU CHIỀU CAO): NGUYÊN TẮC CỐT LÕI & TRIẾT LÝ QUẢN TRỊ */}
+                    <div className="md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
+                      {/* CARD: BA NGUYÊN TẮC CỐT LÕI */}
+                      <LetterBentoCard
+                        dataLetterCard="pillars"
+                        className="bg-gradient-to-br from-amber-400 to-orange-600 text-gray-900 border border-amber-300/35 flex flex-col justify-between h-full"
+                      >
+                        <div>
+                          <div className="flex items-center gap-2 mb-2.5">
+                            <Compass className="w-5 h-5 text-amber-700 shrink-0" />
+                            <span className="nht-letter-muted text-xs font-bold tracking-wide text-gray-900/85">
+                              Nền tảng vận hành
+                            </span>
+                          </div>
+                          <h2 className="nht-letter-heading text-xl sm:text-2xl font-bold mb-4 text-gray-950">
+                            Ba Nguyên Tắc Cốt Lõi
+                          </h2>
+                          <div className="space-y-3 text-sm">
+                            {LETTER_CORE_PILLARS.map((pillar) => (
+                              <div
+                                key={pillar.id}
+                                data-letter-pillar={pillar.id}
+                                className="nht-letter-pillar-box p-3.5 rounded-xl bg-black/10 border border-black/10"
+                              >
+                                <p className="nht-letter-heading font-bold text-gray-950 mb-0.5">
+                                  {pillar.title}
+                                </p>
+                                <p className="nht-letter-body text-gray-900/90 text-xs leading-relaxed">
+                                  {pillar.desc}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </LetterBentoCard>
+
+                      {/* CARD: TRIẾT LÝ QUẢN TRỊ */}
+                      <LetterBentoCard
+                        dataLetterCard="philosophy"
+                        className="bg-gradient-to-br from-teal-500 to-emerald-800 text-white border border-white/15 flex flex-col justify-between h-full"
+                      >
+                        <div>
+                          <div className="flex items-center gap-2 mb-2.5">
+                            <Layers className="w-5 h-5 text-emerald-300 shrink-0" />
+                            <span className="nht-letter-muted text-xs font-bold tracking-wide text-emerald-200">
+                              Tư duy quản trị
+                            </span>
+                          </div>
+                          <h2 className="nht-letter-heading text-xl sm:text-2xl font-bold mb-4 text-white">
+                            Triết Lý Quản Trị &amp; Lãnh Đạo
+                          </h2>
+                          <p className="nht-letter-body text-emerald-50 text-sm leading-relaxed mb-5">
+                            Quản trị dịch vụ khách hàng bền vững không chỉ nằm ở việc giải quyết sự
+                            cố, mà là chủ động kiến tạo trải nghiệm nhất quán thông qua{' '}
+                            <strong className="text-white">dữ liệu vận hành minh bạch</strong>,{' '}
+                            <strong className="text-white">quy trình tinh gọn</strong> và{' '}
+                            <strong className="text-white">đội ngũ tận tâm</strong>.
+                          </p>
+                        </div>
+                        <div className="nht-letter-accent-divider grid grid-cols-3 gap-2.5 pt-3.5 border-t border-white/15 text-center">
+                          {LETTER_LEADERSHIP_STATS.map((stat) => (
+                            <div
+                              key={stat.label}
+                              className="nht-letter-kpi-box p-3 rounded-xl bg-black/20 border border-white/10"
+                            >
+                              <p className="nht-letter-kpi-value text-xl sm:text-2xl font-extrabold text-amber-300 tabular-nums leading-tight">
+                                {stat.value}
+                              </p>
+                              <p className="nht-letter-muted typo-badge text-emerald-100 mt-1">
+                                {stat.label}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </LetterBentoCard>
+                    </div>
+
+                    {/* THẺ ĐỘC LẬP 1: THƯƠNG HIỆU ĐỒNG HÀNH */}
+                    <LetterBentoCard
+                      dataLetterCard="brands"
+                      className="md:col-span-12 bg-gray-800/95 border border-white/10 text-white overflow-hidden relative"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div className="flex items-center gap-2.5">
+                          <Briefcase className="w-5 h-5 text-indigo-400 shrink-0" />
+                          <h2 className="nht-letter-heading text-xl sm:text-2xl font-bold text-white">
+                            Thương Hiệu Đồng Hành
+                          </h2>
+                        </div>
+                        <span className="nht-letter-eyebrow text-xs font-bold px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+                          8 Tập đoàn &amp; Doanh nghiệp tiêu biểu
+                        </span>
+                      </div>
+
+                      <div
+                        className="relative w-full overflow-hidden py-1"
+                        style={{
+                          maskImage:
+                            'linear-gradient(to right, transparent, black 4%, black 96%, transparent)',
+                          WebkitMaskImage:
+                            'linear-gradient(to right, transparent, black 4%, black 96%, transparent)',
+                        }}
+                      >
+                        <div className="nht-marquee-ltr gap-4">
+                          {[0, 1].map((loopIndex) => (
+                            <div
+                              key={loopIndex}
+                              className="flex items-center gap-4 shrink-0"
+                              aria-hidden={loopIndex === 1 ? 'true' : undefined}
+                            >
+                              {LETTER_PARTNER_BRANDS.map((brand) => (
+                                <div
+                                  key={`${loopIndex}-${brand.name}`}
+                                  className={cn(
+                                    'nht-letter-brand-pill flex flex-row items-center gap-3 px-4 py-2.5 rounded-xl bg-gray-900/75 border transition-colors shrink-0',
+                                    brand.borderClass
+                                  )}
+                                >
+                                  <img
+                                    src={brand.logo}
+                                    alt={brand.name}
+                                    referrerPolicy="no-referrer"
+                                    onError={(e) => {
+                                      e.currentTarget.src = createLetterMonogramFallback(
+                                        brand.fallbackText,
+                                        brand.fallbackColor
+                                      );
+                                    }}
+                                    className={cn(
+                                      'w-9 h-9 rounded-full object-cover bg-white border shrink-0 shadow-sm',
+                                      brand.imgBorderClass
+                                    )}
+                                  />
+                                  <span
+                                    className={cn(
+                                      'nht-letter-brand-name text-sm font-bold whitespace-nowrap',
+                                      brand.textClass
+                                    )}
+                                  >
+                                    {brand.name}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </LetterBentoCard>
+
+                    {/* THẺ ĐỘC LẬP 2: CAM KẾT ĐỒNG HÀNH & PHÁT TRIỂN BỀN VỮNG KÈM CHỮ KÝ */}
+                    <LetterBentoCard
+                      dataLetterCard="partnership"
+                      className="md:col-span-12 bg-gradient-to-br from-blue-600 to-indigo-900 text-white border border-white/15 overflow-hidden relative"
+                    >
+                      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
+                        <div className="max-w-2xl">
+                          <div className="nht-letter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-yellow-200 text-xs font-bold mb-3">
+                            <Award className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                            <span>Cam kết đồng hành bền vững</span>
+                          </div>
+                          <h2 className="nht-letter-heading text-2xl sm:text-3xl font-bold mb-2.5 nht-gradient-text bg-gradient-to-r from-yellow-300 to-pink-200">
+                            Đồng Hành &amp; Phát Triển Bền Vững
+                          </h2>
+                          <p className="nht-letter-body text-blue-100 text-sm sm:text-base leading-relaxed">
+                            Tôi mong muốn được đồng hành cùng Quý Công ty trong việc xây dựng một hệ
+                            thống chăm sóc khách hàng hiện đại, lấy khách hàng làm trung tâm, tối
+                            ưu hiệu quả vận hành và tạo ra giá trị phát triển bền vững. Xin trân
+                            trọng cảm ơn Quý Công ty đã dành thời gian lắng nghe!
+                          </p>
+                        </div>
+                        <div className="nht-letter-signoff-box shrink-0 bg-black/25 border border-white/15 rounded-2xl px-6 py-4 text-left md:text-right">
+                          <p className="nht-letter-muted text-xs text-blue-200 tracking-wide mb-1">
+                            Trân trọng,
+                          </p>
+                          <p className="font-quote text-3xl sm:text-4xl text-yellow-300 font-bold leading-none mb-1.5">
+                            Nguyễn Hùng Thái
+                          </p>
+                          <p className="nht-letter-body text-xs text-white/85 font-semibold">
+                            Trưởng phòng Chăm sóc Khách hàng
+                          </p>
+                        </div>
+                      </div>
+                    </LetterBentoCard>
                   </div>
                 </div>
 
-                {/* Decorative Bottom Letter Border Strip */}
+                {/* Viền kẻ đáy kiểu lá thư */}
                 <div className="nht-letter-bottom-border" aria-hidden="true" />
               </div>
             </div>

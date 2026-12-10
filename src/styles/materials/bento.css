@@ -5,7 +5,7 @@
 /* ========================================================================= */
 
 /* ------------------------------------------------------------------------- */
-/* 0. 14 CARD COLOR SYSTEM TOKENS                                            */
+/* 0. 14 CARD COLOR SYSTEM TOKENS + APPEARANCE BASE TOKENS                   */
 /* ------------------------------------------------------------------------- */
 html[data-ums="active"][data-material-id="bento"] {
   --card-purple: linear-gradient(135deg, #9333EA, #3730A3);
@@ -24,8 +24,39 @@ html[data-ums="active"][data-material-id="bento"] {
   --card-red: linear-gradient(135deg, #EF4444, #B91C1C);
 }
 
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] {
+  --card-gray: linear-gradient(135deg, #334155, #475569);
+  --text-primary: #111827;
+  --text-heading: #111827;
+  --text-secondary: #374151;
+  --text-muted: #4B5563;
+  --border-card: #E5E7EB;
+  --border-subcard: #D1D5DB;
+  --bg-card: #FFFFFF;
+  --bg-subcard: #F9FAFB;
+  --surface-primary-bg: #FFFFFF;
+  --surface-secondary-bg: #FFFFFF;
+  --surface-tertiary-bg: #F3F4F6;
+  --surface-tertiary-border: #E5E7EB;
+}
+
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] {
+  --text-primary: #F9FAFB;
+  --text-heading: #F9FAFB;
+  --text-secondary: #E5E7EB;
+  --text-muted: #9CA3AF;
+  --border-card: #374151;
+  --border-subcard: #4B5563;
+  --bg-card: #1F2937;
+  --bg-subcard: #374151;
+  --surface-primary-bg: #1F2937;
+  --surface-secondary-bg: #1F2937;
+  --surface-tertiary-bg: #374151;
+  --surface-tertiary-border: #4B5563;
+}
+
 /* ------------------------------------------------------------------------- */
-/* 1. LEVEL 1 OUTER SHELLS (HEADER / MAIN CARD / FOOTER)                     */
+/* 1. LEVEL 1 OUTER SHELLS (HEADER / MAIN CARD / FOOTER) & HERO BANNERS      */
 /* Kept neutral & clean so all randomized 14-color cards & subcards pop.     */
 /* ------------------------------------------------------------------------- */
 html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] :is(
@@ -114,6 +145,55 @@ html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark
   color: #F9FAFB;
 }
 
+/* Hero Banners across ALL pages (clean Light / Dark Bento banner surface) */
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] body :is(
+  .hero-banner,
+  .banner-card,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner,
+  #contact-hero-banner
+):not([data-banner-compact="true"]) {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F5F3FF 52%, #ECFDF5 100%);
+  border: 1px solid #DDD6FE;
+  box-shadow:
+    0 10px 26px -10px rgba(124, 58, 237, 0.14),
+    0 4px 12px -4px rgba(17, 24, 39, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #111827;
+}
+
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] body :is(
+  .hero-banner,
+  .banner-card,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner,
+  #contact-hero-banner
+):not([data-banner-compact="true"]) {
+  background: linear-gradient(135deg, #1F2937 0%, #27274D 54%, #111827 100%);
+  border: 1px solid #4B5563;
+  box-shadow:
+    0 14px 32px -10px rgba(3, 7, 18, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #F9FAFB;
+}
+
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] body :is(
+  .hero-banner,
+  .banner-card,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner,
+  #contact-hero-banner
+) .project-detail-banner-scrim {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(245, 243, 255, 0.24) 100%);
+}
+
 /* Keep pure video stage frames crisp & unobstructed */
 html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] body :is(
   [data-media-card="video"],
@@ -144,7 +224,7 @@ html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark
 }
 
 /* ------------------------------------------------------------------------- */
-/* 2. UNIFIED CARD & SUBCARD BACKGROUND (MATCHING MAIN CARD)                 */
+/* 2. FALLBACK SURFACE FOR UNCOLORED CARDS (NEVER OVERRIDES [data-bento-color]) */
 /* ------------------------------------------------------------------------- */
 html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] body :is(
   [data-section-card="true"],
@@ -154,85 +234,20 @@ html[data-ums="active"][data-material-id="bento"][data-material-appearance="ligh
   .bento-item,
   .bento-studio-card,
   .glass-card,
-  .service-card,
-  .service-bento-tile,
-  .domain-card,
-  .project-card,
-  .project-detail-section-card,
-  .education-card,
-  .education-course-card,
-  .exp-section-card,
-  .exp-bento-surface-card,
-  .exp-detail-card,
-  .exp-story-card,
-  #experience-job-detail-card,
-  .sys-bento-tile,
-  .edu-bento-tile,
-  .system-card-tile,
-  .drmario-v2-card,
-  .swot-quadrant-card,
-  .theme-preset-card,
-  .material-preset-card,
-  .wallpaper-grid-card,
-  .memory-flip-card-front,
-  .memory-flip-card-back,
-  .home-hero-card,
-  #home-intro-card,
-  #interview-questions-card,
-  #interview-answers-card,
-  #horoscope-page-shell .horoscope-bento-studio-card,
-  #horoscope-empty-state-card,
-  #horoscope-empty-state-card-1,
-  #horoscope-empty-state-card-2,
   .theme-modal-card,
-  .horoscope-cosmic-universe .scroll-parchment,
-  .nht-bento-item,
-  .nht-timeline-container,
-  #letter-career-journey-card,
-  #letter-profile-capability-card,
-  .hero-banner,
-  .banner-card,
-  [id$="-hero-banner"],
-  #project-detail-banner,
-  #contact-hero-banner,
+  .theme-modal-subcard,
   #wallpaper-json-panel,
   #ai-assistant-chat-container,
-  [data-subcard="true"],
-  [data-sub-card="true"],
-  .sub-card,
-  .nested-card,
-  .subcard-drag-handle,
-  [data-mini-card="true"],
-  .mini-card,
-  .metric-mini-card,
-  .exp-bento-item-card,
-  .exp-detail-subcard,
-  .exp-inner-tile,
-  .exp-task-item,
-  .exp-quote-box,
-  .education-subcard,
-  .project-detail-subcard,
-  .system-card-sub,
-  .sys-bento-subtile,
-  .edu-bento-subtile,
-  .service-bento-subtile,
-  .about-stack-card,
-  .about-info-chip,
-  .about-triplet-item,
-  [data-letter-pillar],
-  .nht-timeline-item,
-  .skill-swot-subcard,
-  .theme-modal-subcard,
   .horoscope-cosmic-universe .scroll-sync-block:not(.is-speaking),
   .horoscope-cosmic-universe .compat-input-row,
   .horoscope-cosmic-universe .compat-score-circle
-):not(.page-main-card):not([data-main-card="true"]):not(#pdf-page-container):not(#card-main-letter-content):not(#services-expanded-card):not([data-media-card="video"]):not(.video-stage-surface):not(#letter-page-container *):not(#about-personal-bento-grid *):not(.about-triplet-item) {
-  background: linear-gradient(152deg, #FFFFFF 0%, #F9FAFB 58%, #F3F4F6 100%) !important;
-  border: 1px solid #E5E7EB !important;
-  color: #111827 !important;
-  box-shadow: 0 4px 12px -2px rgba(17, 24, 39, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+):not([data-bento-color]):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]):not(#project-detail-banner):not(#contact-hero-banner):not(#pdf-page-container):not(#card-main-letter-content):not(#services-expanded-card):not([data-media-card="video"]):not(.video-stage-surface):not(.memories-flip-article):not(.memory-flip-card-front):not(#letter-page-container *):not(#about-personal-bento-grid *):not(.about-triplet-item) {
+  background: linear-gradient(152deg, #FFFFFF 0%, #F9FAFB 58%, #F3F4F6 100%);
+  border: 1px solid #E5E7EB;
+  color: #111827;
+  box-shadow: 0 4px 12px -2px rgba(17, 24, 39, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] body :is(
@@ -243,85 +258,20 @@ html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark
   .bento-item,
   .bento-studio-card,
   .glass-card,
-  .service-card,
-  .service-bento-tile,
-  .domain-card,
-  .project-card,
-  .project-detail-section-card,
-  .education-card,
-  .education-course-card,
-  .exp-section-card,
-  .exp-bento-surface-card,
-  .exp-detail-card,
-  .exp-story-card,
-  #experience-job-detail-card,
-  .sys-bento-tile,
-  .edu-bento-tile,
-  .system-card-tile,
-  .drmario-v2-card,
-  .swot-quadrant-card,
-  .theme-preset-card,
-  .material-preset-card,
-  .wallpaper-grid-card,
-  .memory-flip-card-front,
-  .memory-flip-card-back,
-  .home-hero-card,
-  #home-intro-card,
-  #interview-questions-card,
-  #interview-answers-card,
-  #horoscope-page-shell .horoscope-bento-studio-card,
-  #horoscope-empty-state-card,
-  #horoscope-empty-state-card-1,
-  #horoscope-empty-state-card-2,
   .theme-modal-card,
-  .horoscope-cosmic-universe .scroll-parchment,
-  .nht-bento-item,
-  .nht-timeline-container,
-  #letter-career-journey-card,
-  #letter-profile-capability-card,
-  .hero-banner,
-  .banner-card,
-  [id$="-hero-banner"],
-  #project-detail-banner,
-  #contact-hero-banner,
+  .theme-modal-subcard,
   #wallpaper-json-panel,
   #ai-assistant-chat-container,
-  [data-subcard="true"],
-  [data-sub-card="true"],
-  .sub-card,
-  .nested-card,
-  .subcard-drag-handle,
-  [data-mini-card="true"],
-  .mini-card,
-  .metric-mini-card,
-  .exp-bento-item-card,
-  .exp-detail-subcard,
-  .exp-inner-tile,
-  .exp-task-item,
-  .exp-quote-box,
-  .education-subcard,
-  .project-detail-subcard,
-  .system-card-sub,
-  .sys-bento-subtile,
-  .edu-bento-subtile,
-  .service-bento-subtile,
-  .about-stack-card,
-  .about-info-chip,
-  .about-triplet-item,
-  [data-letter-pillar],
-  .nht-timeline-item,
-  .skill-swot-subcard,
-  .theme-modal-subcard,
   .horoscope-cosmic-universe .scroll-sync-block:not(.is-speaking),
   .horoscope-cosmic-universe .compat-input-row,
   .horoscope-cosmic-universe .compat-score-circle
-):not(.page-main-card):not([data-main-card="true"]):not(#pdf-page-container):not(#card-main-letter-content):not(#services-expanded-card):not([data-media-card="video"]):not(.video-stage-surface):not(#letter-page-container *):not(#about-personal-bento-grid *):not(.about-triplet-item) {
-  background: #1F2937 !important;
-  border: 1px solid #374151 !important;
-  color: #F9FAFB !important;
-  box-shadow: 0 6px 16px -4px rgba(3, 7, 18, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+):not([data-bento-color]):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]):not(#project-detail-banner):not(#contact-hero-banner):not(#pdf-page-container):not(#card-main-letter-content):not(#services-expanded-card):not([data-media-card="video"]):not(.video-stage-surface):not(.memories-flip-article):not(.memory-flip-card-front):not(#letter-page-container *):not(#about-personal-bento-grid *):not(.about-triplet-item) {
+  background: #1F2937;
+  border: 1px solid #374151;
+  color: #F9FAFB;
+  box-shadow: 0 6px 16px -4px rgba(3, 7, 18, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -399,22 +349,6 @@ html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="
   color: #FFFFFF !important;
 }
 
-/* Support dynamic 14-color data-bento-color tokens on Letter cards & timeline items */
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container [data-bento-color="purple"] { background: var(--card-purple) !important; border-color: rgba(255, 255, 255, 0.28) !important; }
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container [data-bento-color="indigo"] { background: var(--card-indigo) !important; border-color: rgba(255, 255, 255, 0.28) !important; }
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container [data-bento-color="gray"] { background: var(--card-gray) !important; border-color: rgba(255, 255, 255, 0.24) !important; }
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container [data-bento-color="green"] { background: var(--card-green) !important; border-color: rgba(255, 255, 255, 0.28) !important; }
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container [data-bento-color="emerald"] { background: var(--card-emerald) !important; border-color: rgba(255, 255, 255, 0.28) !important; }
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container [data-bento-color="yellow"] { background: var(--card-yellow) !important; border-color: rgba(17, 24, 39, 0.18) !important; }
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container [data-bento-color="orange"] { background: var(--card-orange) !important; border-color: rgba(17, 24, 39, 0.18) !important; }
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container [data-bento-color="pink"] { background: var(--card-pink) !important; border-color: rgba(255, 255, 255, 0.28) !important; }
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container [data-bento-color="blue"] { background: var(--card-blue) !important; border-color: rgba(255, 255, 255, 0.28) !important; }
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container [data-bento-color="cyan"] { background: var(--card-cyan) !important; border-color: rgba(255, 255, 255, 0.28) !important; }
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container [data-bento-color="teal"] { background: var(--card-teal) !important; border-color: rgba(255, 255, 255, 0.28) !important; }
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container [data-bento-color="rose"] { background: var(--card-rose) !important; border-color: rgba(255, 255, 255, 0.28) !important; }
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container [data-bento-color="lime"] { background: var(--card-lime) !important; border-color: rgba(17, 24, 39, 0.18) !important; }
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container [data-bento-color="red"] { background: var(--card-red) !important; border-color: rgba(255, 255, 255, 0.28) !important; }
-
 /* Readability for text, brand badges, and signature on Letter colorful Bento cards */
 html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container .nht-bento-item:not(#bento-letter-video):not([data-bento-ink="dark"]):not([data-letter-card="partnership"]) :is(p, strong, span, svg):not(.nht-brand-badge):not(.nht-brand-badge *):not(.nht-timeline-icon-box):not(.nht-timeline-icon-box *),
 html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container .nht-timeline-container .nht-timeline-item:not([data-bento-ink="dark"]) :is(p, strong, span, svg):not(.nht-brand-badge):not(.nht-brand-badge *):not(.nht-timeline-icon-box):not(.nht-timeline-icon-box *) {
@@ -449,9 +383,6 @@ html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="
 
 /* ------------------------------------------------------------------------- */
 /* 2C. THẺ THÔNG TIN CÁ NHÂN & THẺ CHÍNH GIỚI THIỆU 2 — SUBCARD BENTO COLORS */
-/* Applies distinct Bento 14-color gradients to every sub-card inside        */
-/* #about-personal-info-card-right & #about-intro-card-2 without altering    */
-/* parent L1/L2 shell parity.                                                */
 /* ------------------------------------------------------------------------- */
 html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #about-personal-info-card-right #about-personal-bento-grid > .about-info-chip:nth-child(1) {
   background: var(--card-blue);
@@ -494,7 +425,6 @@ html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="
   color: #FFFFFF;
 }
 
-/* Deterministic distinct Bento fallback gradients for the 6 subcards inside Thẻ chính Giới thiệu 2 */
 html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #about-intro-card-2 .about-triplet-item[data-pillar-slot="1"] {
   background: var(--card-cyan);
   border: 1px solid rgba(255, 255, 255, 0.28);
@@ -558,12 +488,102 @@ html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="
 }
 
 /* ------------------------------------------------------------------------- */
-/* 5. SCOPED WCAG AA+ INK CONTRAST ENGINE (CARDS & NESTED SUB-CARDS)         */
-/* Custom properties cascade cleanly to the nearest `[data-bento-ink]` scope */
-/* so nested sub-cards with dark ink inside white-ink cards (and vice versa) */
-/* always keep exact readable contrast with zero selector bleed.             */
+/* 3. GLOBAL 14-COLOR ENGINE ACROSS ALL PAGES (BOTH LIGHT & DARK APPEARANCE) */
+/* Every L2 card & L3/L4 subcard with [data-bento-color] receives its crisp  */
+/* Bento gradient on Home, About, Education, Services, Experience, Skills,   */
+/* Projects, ProjectDetail, Interview, Horoscope, Memories, Systems,         */
+/* Wallpaper, Contact, AI Assistant, and Theme Modals.                       */
 /* ------------------------------------------------------------------------- */
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-ink="light"] {
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]):not(#project-detail-banner):not(#contact-hero-banner):not(#pdf-page-container):not(#card-main-letter-content):not(#services-expanded-card):not([data-media-card="video"]):not(.video-stage-surface):not(.memories-flip-article):not(.memory-flip-card-front) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, filter 0.22s ease;
+}
+
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] body [data-bento-color]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]):not(#project-detail-banner):not(#contact-hero-banner):not(#pdf-page-container):not(#card-main-letter-content):not(#services-expanded-card):not([data-media-card="video"]):not(.video-stage-surface):not(.memories-flip-article):not(.memory-flip-card-front) {
+  box-shadow:
+    0 10px 24px -8px rgba(17, 24, 39, 0.16),
+    0 3px 8px -3px rgba(17, 24, 39, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
+}
+
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] body [data-bento-color]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]):not(#project-detail-banner):not(#contact-hero-banner):not(#pdf-page-container):not(#card-main-letter-content):not(#services-expanded-card):not([data-media-card="video"]):not(.video-stage-surface):not(.memories-flip-article):not(.memory-flip-card-front) {
+  box-shadow:
+    0 14px 30px -8px rgba(3, 7, 18, 0.60),
+    0 4px 12px -4px rgba(3, 7, 18, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color="purple"]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]) {
+  background: var(--card-purple) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+}
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color="indigo"]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]) {
+  background: var(--card-indigo) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+}
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color="gray"]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]) {
+  background: var(--card-gray) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color="green"]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]) {
+  background: var(--card-green) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+}
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color="emerald"]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]) {
+  background: var(--card-emerald) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+}
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color="yellow"]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]) {
+  background: var(--card-yellow) !important;
+  border-color: rgba(17, 24, 39, 0.18) !important;
+}
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color="orange"]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]) {
+  background: var(--card-orange) !important;
+  border-color: rgba(17, 24, 39, 0.18) !important;
+}
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color="pink"]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]) {
+  background: var(--card-pink) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+}
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color="blue"]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]) {
+  background: var(--card-blue) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+}
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color="cyan"]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]) {
+  background: var(--card-cyan) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+}
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color="teal"]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]) {
+  background: var(--card-teal) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+}
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color="rose"]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]) {
+  background: var(--card-rose) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+}
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color="lime"]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]) {
+  background: var(--card-lime) !important;
+  border-color: rgba(17, 24, 39, 0.18) !important;
+}
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color="red"]:not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([id$="-hero-banner"]) {
+  background: var(--card-red) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 5. SCOPED WCAG AA+ INK CONTRAST ENGINE (CARDS & NESTED SUB-CARDS)         */
+/* Ink rules ONLY target [data-bento-color] or explicit Bento colored slots  */
+/* so uncolored Light surfaces never inherit white text.                     */
+/* ------------------------------------------------------------------------- */
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body :is(
+  [data-bento-color][data-bento-ink="light"],
+  #letter-page-container [data-bento-ink="light"],
+  #about-personal-info-card-right [data-bento-ink="light"],
+  #about-intro-card-2 [data-bento-ink="light"]
+) {
   color: #FFFFFF;
   --bento-ink-primary: #FFFFFF;
   --bento-ink-secondary: rgba(255, 255, 255, 0.92);
@@ -581,13 +601,19 @@ html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="
   --subcard-accent-color: #FFFFFF;
   --accent-cyan: #FFFFFF;
   --border-subcard: rgba(255, 255, 255, 0.30);
-  --bg-subcard: rgba(15, 23, 42, 0.24);
-  --surface-tertiary-bg: rgba(15, 23, 42, 0.24);
+  --bg-subcard: rgba(15, 23, 42, 0.22);
+  --surface-tertiary-bg: rgba(15, 23, 42, 0.22);
   --surface-tertiary-border: rgba(255, 255, 255, 0.30);
   --bg-nested-badge: rgba(15, 23, 42, 0.32);
+  --pillar-progress-track: rgba(255, 255, 255, 0.26);
 }
 
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-ink="dark"] {
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body :is(
+  [data-bento-color][data-bento-ink="dark"],
+  #letter-page-container [data-bento-ink="dark"],
+  #about-personal-info-card-right [data-bento-ink="dark"],
+  #about-intro-card-2 [data-bento-ink="dark"]
+) {
   color: #111827;
   --bento-ink-primary: #111827;
   --bento-ink-secondary: #1F2937;
@@ -605,28 +631,58 @@ html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="
   --subcard-accent-color: #111827;
   --accent-cyan: #111827;
   --border-subcard: rgba(17, 24, 39, 0.26);
-  --bg-subcard: rgba(17, 24, 39, 0.14);
-  --surface-tertiary-bg: rgba(17, 24, 39, 0.14);
+  --bg-subcard: rgba(17, 24, 39, 0.12);
+  --surface-tertiary-bg: rgba(17, 24, 39, 0.12);
   --surface-tertiary-border: rgba(17, 24, 39, 0.26);
-  --bg-nested-badge: rgba(17, 24, 39, 0.16);
+  --bg-nested-badge: rgba(17, 24, 39, 0.14);
+  --pillar-progress-track: rgba(17, 24, 39, 0.20);
 }
 
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-ink] :is(
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body :is(
+  [data-bento-color][data-bento-ink],
+  #letter-page-container [data-bento-ink],
+  #about-personal-info-card-right [data-bento-ink],
+  #about-intro-card-2 [data-bento-ink]
+) :is(
   h1, h2, h3, h4, h5, h6, p, span, a, strong, em, small, li, dt, dd, label, blockquote, code,
   .bento-unified-title, .bento-card-title, .bento-card-subtitle, .bento-card-body,
   .bento-card-label, .bento-card-caption, .service-title-text, .service-desc-text,
   .card-title-synced, .subcard-title-synced, .subcard-subtitle-text, .subcard-body-text,
   .about-info-title, .about-chip-label, .about-chip-value, .about-lead-paragraph, .about-stat-caption,
   svg
-):not(.u050-btn *):not(.u308-v *):not(.project-card-code-badge):not(.project-card-code-badge *):not(.project-card-group-badge):not(.project-card-group-badge *):not(.nht-brand-badge):not(.nht-brand-badge *):not(.nht-timeline-icon-box):not(.nht-timeline-icon-box *):not(button.bg-white):not(button.bg-white *):not(input):not(textarea):not(select) {
+):not(.u050-btn):not(.u050-btn *):not(.u308-v):not(.u308-v *):not(.project-card-code-badge):not(.project-card-code-badge *):not(.project-card-group-badge):not(.project-card-group-badge *):not(.banner-control-pill):not(.banner-control-pill *):not(.nht-brand-badge):not(.nht-brand-badge *):not(.nht-timeline-icon-box):not(.nht-timeline-icon-box *):not(.company-logo-surface):not(.company-logo-surface *):not(button.bg-white):not(button.bg-white *):not(.luopan-svg *):not(.bento-keep-svg-colors):not(.bento-keep-svg-colors *):not(input):not(textarea):not(select) {
   color: var(--bento-ink-primary, #FFFFFF);
   -webkit-text-fill-color: var(--bento-ink-primary, #FFFFFF);
   text-shadow: var(--bento-ink-shadow, none);
 }
 
+/* Crisp contrast for action pills & read-toggle buttons nested inside colored Bento cards */
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color][data-bento-ink="light"] :is(.service-card-cta-pill, .u050-btn:not([aria-pressed="true"])) {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+  color: #FFFFFF !important;
+}
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color][data-bento-ink="dark"] :is(.service-card-cta-pill, .u050-btn:not([aria-pressed="true"])) {
+  background: rgba(17, 24, 39, 0.14) !important;
+  border: 1px solid rgba(17, 24, 39, 0.26) !important;
+  color: #111827 !important;
+}
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color] .u050-btn[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(17, 24, 39, 0.16) !important;
+  color: #111827 !important;
+}
+
+/* Keep brand logos sharp against vibrant Bento gradients */
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color] .company-logo-surface {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+}
+
 /* Preserve neutral readability on gradient text badges when Bento overrides parent fill */
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-ink] .nht-gradient-text,
-html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-ink] .gradient-text {
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color][data-bento-ink] .nht-gradient-text,
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body [data-bento-color][data-bento-ink] .gradient-text,
+html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="light"], [data-material-appearance="dark"]) body #letter-page-container [data-bento-ink] :is(.nht-gradient-text, .gradient-text) {
   background: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
@@ -662,7 +718,7 @@ html[data-ums="active"][data-material-id="bento"]:is([data-material-appearance="
 }
 
 /* ------------------------------------------------------------------------- */
-/* 6. POPUPS, MODALS, NAV PILLS & FORM CONTROLS                              */
+/* 6. POPUPS, MODALS, BANNER CONTROLS, NAV PILLS & FORM CONTROLS             */
 /* ------------------------------------------------------------------------- */
 html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] body :is(
   #footer-theme-popup,
@@ -673,7 +729,8 @@ html[data-ums="active"][data-material-id="bento"][data-material-appearance="ligh
   .theme-popup,
   .about-toast-card,
   .banner-dropdown-menu,
-  .subcard-reorder-toolbar
+  .subcard-reorder-toolbar,
+  [role="dialog"]:not(.no-bento-modal)
 ) {
   background: #FFFFFF;
   border: 1px solid #E5E7EB;
@@ -695,7 +752,8 @@ html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark
   .theme-popup,
   .about-toast-card,
   .banner-dropdown-menu,
-  .subcard-reorder-toolbar
+  .subcard-reorder-toolbar,
+  [role="dialog"]:not(.no-bento-modal)
 ) {
   background: #1F2937;
   border: 1px solid #4B5563;
@@ -706,6 +764,49 @@ html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   color: #F9FAFB;
+}
+
+/* Light Bento Hero Banner Controls, Dropdown Pills & View Switchers */
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] body :is(
+  .banner-control-pill:not(.is-active):not([aria-pressed="true"]),
+  .edu-room-tab:not(.edu-room-tab--active):not([aria-selected="true"]),
+  .u308-v:not([aria-pressed="true"])
+) {
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  color: #111827;
+  box-shadow: 0 2px 6px rgba(17, 24, 39, 0.06);
+}
+
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] body :is(
+  .banner-control-pill:is(.is-active, [aria-pressed="true"]),
+  .edu-room-tab.edu-room-tab--active,
+  .edu-room-tab[aria-selected="true"],
+  .u308-v[aria-pressed="true"],
+  .theme-dropdown-option[data-selected="true"]
+) {
+  background: var(--card-purple);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+}
+
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] body .u308-vs {
+  background: #F3F4F6;
+  border: 1px solid #D1D5DB;
+}
+
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="light"] body .video-material-capsule {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(229, 231, 235, 0.95);
+  color: #111827;
+  box-shadow: 0 8px 24px -6px rgba(17, 24, 39, 0.24);
+}
+
+html[data-ums="active"][data-material-id="bento"][data-material-appearance="dark"] body .video-material-capsule {
+  background: rgba(31, 41, 55, 0.90);
+  border-color: rgba(75, 85, 99, 0.85);
+  color: #F9FAFB;
+  box-shadow: 0 10px 26px -6px rgba(3, 7, 18, 0.56);
 }
 
 /* Light Bento Header & Footer Nav Pills */

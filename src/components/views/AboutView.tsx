@@ -1418,7 +1418,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       <>
                         <div
                           aria-hidden="true"
-                          className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none z-[5]"
+                          className="absolute inset-x-0 bottom-0 h-32 sm:h-36 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none z-[5]"
                         />
 
                         {/* Nhãn trạng thái góc trên trái (ẩn khi Video 1 ở chế độ chờ) */}
@@ -1440,36 +1440,40 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                           </div>
                         )}
 
-                        {/* TIÊU ĐỀ & MÔ TẢ TRONG CARD */}
-                        <div className="absolute bottom-[68px] sm:bottom-[76px] inset-x-0 px-5 sm:px-6 text-center pointer-events-none z-10">
-                          <p className="typo-badge font-semibold uppercase tracking-[0.14em] text-sky-200/95 drop-shadow m-0 mb-1">
-                            Hồ Sơ Cá Nhân · Interactive Profile
-                          </p>
-                          <h3 className="text-lg sm:text-2xl font-extrabold text-white tracking-tight drop-shadow-md m-0">
-                            Giới thiệu Nguyễn Hùng Thái
-                          </h3>
-                          <p className="text-xs sm:text-sm text-slate-100/95 mt-0.5 max-w-lg mx-auto drop-shadow m-0 line-clamp-2">
-                            Head of CS &amp; CX Operations · 22+ năm kinh nghiệm thực chiến
-                          </p>
-                        </div>
+                        {/* HÀNG ĐÁY 1 DÒNG: TEXT BÊN TRÁI · NÚT ĐIỀU KHIỂN BÊN PHẢI */}
+                        <div
+                          id="intro-video-bottom-bar"
+                          className="absolute bottom-3 sm:bottom-4 inset-x-3.5 sm:inset-x-5 z-20 flex flex-row flex-nowrap items-end sm:items-center justify-between gap-2.5 sm:gap-4 pointer-events-none"
+                        >
+                          <div className="min-w-0 flex-1 text-left">
+                            <p className="typo-badge font-semibold tracking-[0.06em] text-sky-200/95 drop-shadow m-0 mb-0.5 truncate">
+                              Hồ Sơ Cá Nhân · Interactive Profile
+                            </p>
+                            <h3 className="typo-h3 sm:text-xl font-extrabold text-white tracking-tight drop-shadow-md m-0 truncate">
+                              Giới thiệu Nguyễn Hùng Thái
+                            </h3>
+                            <p className="typo-caption sm:text-sm text-slate-100/95 mt-0.5 drop-shadow m-0 truncate">
+                              Head of CS &amp; CX Operations · 22+ năm kinh nghiệm thực chiến
+                            </p>
+                          </div>
 
-                        {/* CỤM NÚT ĐIỀU KHIỂN TRUNG TÂM Ở ĐÁY VIDEO */}
-                        <div className="absolute bottom-4 sm:bottom-5 inset-x-0 flex justify-center px-4 z-20">
-                          <VideoControlCapsule
-                            groupId={isIntroVideo2Active ? 'btn-group-video-2' : 'btn-group-video-1'}
-                            isSecondaryActive={isIntroVideo2Active}
-                            isSecondaryReady={isIntroVid2Ready}
-                            isMuted={isIntroVideo2Active ? isVid2Muted : isVid1Muted}
-                            primaryPlayLabel="Giới thiệu bản thân"
-                            secondaryStopLabel="Dừng nghe"
-                            loadingLabel="Đang tải..."
-                            muteLabel={isIntroVideo2Active ? 'Tắt âm thanh Video 2' : 'Tắt âm thanh Video 1'}
-                            unmuteLabel={isIntroVideo2Active ? 'Bật âm thanh Video 2' : 'Bật âm thanh Video 1'}
-                            onWarmUp={warmUpIntroVideo2}
-                            onToggleMute={isIntroVideo2Active ? toggleVid2Mute : toggleIntroMute}
-                            onPlaySecondary={switchToVideo2}
-                            onStopSecondary={stopAndReturnToVideo1}
-                          />
+                          <div className="shrink-0 pointer-events-auto flex items-center justify-end">
+                            <VideoControlCapsule
+                              groupId={isIntroVideo2Active ? 'btn-group-video-2' : 'btn-group-video-1'}
+                              isSecondaryActive={isIntroVideo2Active}
+                              isSecondaryReady={isIntroVid2Ready}
+                              isMuted={isIntroVideo2Active ? isVid2Muted : isVid1Muted}
+                              primaryPlayLabel="Giới thiệu bản thân"
+                              secondaryStopLabel="Dừng nghe"
+                              loadingLabel="Đang tải..."
+                              muteLabel={isIntroVideo2Active ? 'Tắt âm thanh Video 2' : 'Tắt âm thanh Video 1'}
+                              unmuteLabel={isIntroVideo2Active ? 'Bật âm thanh Video 2' : 'Bật âm thanh Video 1'}
+                              onWarmUp={warmUpIntroVideo2}
+                              onToggleMute={isIntroVideo2Active ? toggleVid2Mute : toggleIntroMute}
+                              onPlaySecondary={switchToVideo2}
+                              onStopSecondary={stopAndReturnToVideo1}
+                            />
+                          </div>
                         </div>
                       </>
                     )}

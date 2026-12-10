@@ -387,7 +387,8 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
   const servicesBannerVideo = getDefaultBannerVideoConfig('services');
   const isEn = language === 'en';
   const resolvedServicesTheme = resolveTheme(cardStyle);
-  const isBentoDark = materialId === 'bento' && isDark;
+  const isBentoMaterial = materialId === 'bento';
+  const isBentoDark = isBentoMaterial && isDark;
   const isFlatSoftLight = resolvedServicesTheme.id === 'flat-soft-ui';
   const isLeatherTheme =
     resolvedServicesTheme.isDark &&
@@ -1376,11 +1377,9 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                       isBentoDark && (bentoSlot === 0 || bentoSlot === 2 || bentoSlot === 5 || bentoSlot === 7);
                     const effectiveIconColor = isFlatSoftLight
                       ? bentoTpl.iconColor
-                      : isBentoDarkAmberSlot
-                        ? '#111827'
-                        : isBentoDarkVividSlot
-                          ? '#FFFFFF'
-                          : accentColor;
+                      : isBentoMaterial
+                        ? 'var(--bento-ink-primary, currentColor)'
+                        : accentColor;
 
                     const isSelectedCard = expanded === domain.id;
                     const isOtherDimmed = isAnyCardExpanded && !isSelectedCard;
@@ -1690,11 +1689,13 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                               borderTop: `1px solid ${
                                 isFlatSoftLight
                                   ? bentoTpl.dividerColor
-                                  : isBentoDarkAmberSlot
-                                    ? 'rgba(17, 24, 39, 0.24)'
-                                    : isBentoDarkVividSlot
-                                      ? 'rgba(255, 255, 255, 0.24)'
-                                      : 'var(--border-subcard, rgba(148, 163, 184, 0.22))'
+                                  : isBentoMaterial
+                                    ? 'var(--border-subcard, rgba(255, 255, 255, 0.28))'
+                                    : isBentoDarkAmberSlot
+                                      ? 'rgba(17, 24, 39, 0.24)'
+                                      : isBentoDarkVividSlot
+                                        ? 'rgba(255, 255, 255, 0.24)'
+                                        : 'var(--border-subcard, rgba(148, 163, 184, 0.22))'
                               }`,
                             }}
                           >

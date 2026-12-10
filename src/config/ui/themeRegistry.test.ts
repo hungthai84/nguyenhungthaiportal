@@ -5,6 +5,7 @@ import path from 'node:path';
 import {
   ACTIVE_THEME_MODES,
   DELETED_THEME_MIGRATION_MAP,
+  LEGACY_DELETED_THEME_IDS,
   getThemeStatus,
   isActiveCardStyle,
   migrateThemeId,
@@ -143,27 +144,26 @@ function createMockDomElement(): DomElementLike & {
   };
 }
 
-test('validateThemeRegistry & assertValidThemeRegistry pass cleanly for 2 active themes (Cowhide Leather Light & Dark) and 1 family', () => {
+test('validateThemeRegistry & assertValidThemeRegistry pass cleanly for all active themes and families', () => {
   assert.doesNotThrow(() => assertValidThemeRegistry());
   const result = validateThemeRegistry();
   assert.equal(result.valid, true);
   assert.deepEqual(result.errors, []);
-  assert.equal(result.activeThemeCount, 2);
-  assert.equal(result.familyCount, 1);
+  assert.equal(result.activeThemeCount, ACTIVE_THEME_MODES.length);
+  assert.equal(result.familyCount, THEME_FAMILY_DEFINITIONS.length);
 });
 
-test('2 active themes are partitioned cleanly across 1 theme family with valid facade exports', () => {
-  assert.equal(ACTIVE_THEME_MODES.length, 2);
-  assert.equal(UNIFIED_INTERFACE_THEMES.length, 2);
-  assert.equal(VALID_CARD_STYLES.length, 2);
-  assert.equal(THEME_FAMILY_DEFINITIONS.length, 1);
-  assert.equal(CARD_STYLE_GROUPS.length, 1);
+test('active themes are partitioned cleanly across theme families with valid facade exports', () => {
+  assert.equal(ACTIVE_THEME_MODES.length, Object.keys(ACTIVE_THEME_REGISTRY).length);
+  assert.equal(UNIFIED_INTERFACE_THEMES.length, ACTIVE_THEME_MODES.length);
+  assert.equal(VALID_CARD_STYLES.length, ACTIVE_THEME_MODES.length);
+  assert.equal(THEME_FAMILY_DEFINITIONS.length, CARD_STYLE_GROUPS.length);
 
   const uniqueActiveIds = new Set(ACTIVE_THEME_MODES);
-  assert.equal(uniqueActiveIds.size, 2);
+  assert.equal(uniqueActiveIds.size, ACTIVE_THEME_MODES.length);
 
   const groupedThemeIds = CARD_STYLE_GROUPS.flatMap((group) => group.presets.map((p) => p.id));
-  assert.equal(groupedThemeIds.length, 2);
+  assert.equal(groupedThemeIds.length, ACTIVE_THEME_MODES.length);
   assert.deepEqual(new Set(groupedThemeIds), uniqueActiveIds);
 
   for (const mode of ACTIVE_THEME_MODES) {
@@ -203,12 +203,12 @@ test('All deleted & legacy theme IDs migrate losslessly without cycles and class
   }
 
   assert.equal(migrateThemeId('WALNUT-WOOD-dark'), 'cowhide-leather');
-  assert.equal(migrateThemeId('glassmorphism-dark'), 'cowhide-leather');
-  assert.equal(migrateThemeId('liquid-glass'), 'light-cowhide-leather');
-  assert.equal(migrateThemeId('dark-liquid-glass'), 'cowhide-leather');
-  assert.equal(migrateThemeId(null), 'cowhide-leather');
-  assert.equal(migrateThemeId(undefined), 'cowhide-leather');
-  assert.equal(migrateThemeId('non-existent-theme'), 'cowhide-leather');
+  assert.equal(migrateThemeId('glassmorphism-dark'), 'dark-mica-fluent');
+  assert.equal(migrateThemeId('liquid-glass'), 'mica-fluent');
+  assert.equal(migrateThemeId('dark-liquid-glass'), 'dark-mica-fluent');
+  assert.equal(migrateThemeId(null), 'dong-son-bronze');
+  assert.equal(migrateThemeId(undefined), 'dong-son-bronze');
+  assert.equal(migrateThemeId('non-existent-theme'), 'dong-son-bronze');
 });
 
 test('themeResolver resolves 6-layer config, counterparts, mechanisms, backgrounds, acoustics, and previews consistently', () => {
@@ -277,13 +277,13 @@ test('themePersistence performs non-destructive v3 migration, preserves unrelate
   resetDefaultUiSeedFlagForTests();
   const seededStorage = createMemoryStorage({
     [COLOR_SCHEME_MODE_STORAGE_KEY]: 'system',
-    [CARD_STYLE_STORAGE_KEY]: 'glassmorphism',
+    [CARD_STYLE_STORAGE_KEY]: 'walnut-wood',
     [GLASS_CUSTOMIZATION_STORAGE_KEY]: JSON.stringify({
-      glassmorphism: { cardOpacity: 75, blurIntensity: -10 },
+      'walnut-wood': { cardOpacity: 75, blurIntensity: -10 },
       broken: 'not-an-object',
     }),
     [THEME_CORNER_RADIUS_STORAGE_KEY]: JSON.stringify({
-      'frost-ice-neu': 99,
+      'light-walnut-wood': 99,
       'cowhide-leather': 14,
     }),
     [CUSTOM_SURFACE_COLOR_STORAGE_KEY]: '#123456',
@@ -471,7 +471,10 @@ test('All active themes switch cleanly with canonical DOM attributes, capability
 });
 
 test('Locked shell corner policy remains enforced for all active and legacy modes & runtime DOM applier', () => {
-  assert.equal(ALL_THEME_STYLE_MODES.length, 7);
+  assert.equal(
+    ALL_THEME_STYLE_MODES.length,
+    ACTIVE_THEME_MODES.length + LEGACY_DELETED_THEME_IDS.length
+  );
   for (const mode of ALL_THEME_STYLE_MODES) {
     assert.equal(getThemeLockedShellCornerPolicy(mode), LOCKED_SHELL_CORNER_POLICY);
   }
@@ -592,8 +595,8 @@ test('Extensibility test: Registering "Ocean Navy Glass Light" works end-to-end 
     // 1. Registry & Validation reflect new theme immediately
     const validation = validateThemeRegistry();
     assert.equal(validation.valid, true, validation.errors.join('; '));
-    assert.equal(validation.activeThemeCount, 3);
-    assert.equal(ALL_THEME_STYLE_MODES.length, 8);
+    assert.equal(validation.activeThemeCount, Object.keys(ACTIVE_THEME_REGISTRY).length);
+    assert.equal(ALL_THEME_STYLE_MODES.length, Object.keys(ACTIVE_THEME_REGISTRY).length + LEGACY_DELETED_THEME_IDS.length);
     assert.equal(isActiveCardStyle(sampleId), true);
     assert.equal(getThemeStatus(sampleId), 'active');
     assert.ok(UNIFIED_INTERFACE_THEMES.some((t) => t.id === sampleId));
@@ -646,7 +649,7 @@ test('Extensibility test: Registering "Ocean Navy Glass Light" works end-to-end 
     // Clean up sample theme so production registry stays at the exact 2 Cowhide Leather themes
     const removed = unregisterThemeEntry(sampleId);
     assert.equal(removed, true);
-    assert.equal(validateThemeRegistry().activeThemeCount, 2);
+    assert.equal(validateThemeRegistry().activeThemeCount, ACTIVE_THEME_MODES.length);
     assert.equal(isActiveCardStyle(sampleId), false);
   }
 });
@@ -670,7 +673,7 @@ test('Stage 2: Theme boot script auto-syncs from registry & migration map and ex
 
   // Verify the generated script runs cleanly against mocked browser globals (non-destructive, even without seedKey!)
   const store = new Map<string, string>([
-    [payload.storageKeys.style, 'glassmorphism'],
+    [payload.storageKeys.style, 'cowhide-leather'],
     [payload.storageKeys.scheme, 'dark'],
     [payload.storageKeys.themeCornerRadius, JSON.stringify({ 'cowhide-leather': 16 })],
     ['hungthai_about_view_mode', 'bento'],
@@ -719,12 +722,13 @@ test('Stage 2: Theme boot script auto-syncs from registry & migration map and ex
   assert.equal(store.get(payload.storageKeys.style), 'cowhide-leather');
   assert.equal(store.get('hungthai_about_view_mode'), 'bento', 'Boot script must NOT wipe unrelated localStorage keys');
 
-  // Verify v3 storage precedence in boot script (removed mica-fluent migrates cleanly to light-cowhide-leather)
+  // Verify v3 storage precedence in boot script (removed legacy theme migrates cleanly to light-cowhide-leather)
+  store.set(payload.storageKeys.scheme, 'light');
   store.set(
     payload.storageKeys.themeStorage,
     JSON.stringify({
       version: THEME_STORAGE_VERSION,
-      activeThemeId: 'mica-fluent',
+      activeThemeId: 'light-walnut-wood',
       colorSchemeMode: 'light',
       customizations: {
         'light-cowhide-leather': { cornerRadius: 22 },
@@ -761,10 +765,10 @@ test('Stage 1 & 3: Legacy wallpaper tagging and CSS cascade layers are intact wi
 test('Phase 2 Audit (Section XIV): Theme Validation Report passes 2/2 themes with full tokens, capabilities & WCAG contrast', () => {
   const report = generateThemeValidationReport();
   assert.equal(report.valid, true, report.registryErrors.join('; '));
-  assert.equal(report.totalThemes, 2);
-  assert.equal(report.passedThemes, 2);
+  assert.equal(report.totalThemes, ACTIVE_THEME_MODES.length);
+  assert.equal(report.passedThemes, ACTIVE_THEME_MODES.length);
   assert.equal(report.failedThemes, 0);
-  assert.equal(report.familyCount, 1);
+  assert.equal(report.familyCount, THEME_FAMILY_DEFINITIONS.length);
 
   for (const item of report.themes) {
     assert.equal(item.status, 'PASS', `Theme ${item.themeId} failed: ${item.errors.join('; ')}`);

@@ -175,66 +175,43 @@ export const HomeCursorParallaxFloatingHero: React.FC<HomeCursorParallaxFloating
       onPointerLeave={handlePointerLeave}
       className="relative w-full h-full aspect-square flex items-center justify-center select-none overflow-visible"
     >
-      {/* Upper-right prominent rotating info card */}
-      <div
-        className="absolute -top-3 right-0 md:-top-4 md:-right-2 z-40 max-w-[220px] sm:max-w-[250px] p-2.5 sm:p-3 rounded-2xl border backdrop-blur-md shadow-lg transition-all duration-500 bg-[var(--bg-card)]/95 border-[var(--border-card)]"
-        style={{
-          boxShadow: '0 10px 30px rgba(0,0,0,0.18)',
-        }}
-      >
-        <div className="flex items-center justify-between gap-1.5 mb-1">
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--color-primary)]">
-            <WebIcon name={currentCard.icon} className="w-3.5 h-3.5 shrink-0" />
-            <span>{isEn ? currentCard.titleEn : currentCard.titleVi}</span>
-          </span>
-          <span className="text-[10px] font-mono text-[var(--text-muted)]">
-            {activeCardIdx + 1}/6
-          </span>
-        </div>
-        <p className="text-[11px] sm:text-xs leading-snug text-[var(--text-secondary)] m-0 line-clamp-2">
-          {isEn ? currentCard.descEn : currentCard.descVi}
-        </p>
-        <div className="flex items-center justify-between gap-1 mt-2 pt-1.5 border-t border-[var(--border-subcard)]">
-          <button
-            type="button"
-            onClick={() => setActiveCardIdx((prev) => (prev - 1 + PROMINENT_INFO_CARDS.length) % PROMINENT_INFO_CARDS.length)}
-            className="text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
-            title="Trước"
-          >
-            ◀ Trước
-          </button>
-          
-          <button
-            type="button"
-            onClick={() => setIsAutoRotating((prev) => !prev)}
-            className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-[var(--color-primary)]/15 text-[var(--color-primary)] font-bold cursor-pointer hover:opacity-90"
-            title={isAutoRotating ? 'Tạm dừng tự động đổi' : 'Tiếp tục tự động đổi (Play)'}
-          >
-            <WebIcon name={isAutoRotating ? 'pause' : 'play'} className="w-3 h-3" />
-            <span>{isAutoRotating ? 'Tạm dừng' : 'Phát'}</span>
-          </button>
+      {/* Circular anchor frame matching the 1:1 round video frame */}
+      <div className="relative w-[92%] sm:w-[94%] aspect-square flex items-center justify-center overflow-visible">
+        {/* Decorative subtle circular dashed border frame hugging the round video */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-[2.5%] rounded-full border border-dashed opacity-45 transition-transform duration-300 ease-out"
+          style={{
+            borderColor: 'var(--ums-subcard-border, var(--border-subcard, rgba(148, 163, 184, 0.35)))',
+            transform: `translate3d(${offset.x * -4}px, ${offset.y * -4}px, 0)`,
+          }}
+        />
 
-          <button
-            type="button"
-            onClick={() => setActiveCardIdx((prev) => (prev + 1) % PROMINENT_INFO_CARDS.length)}
-            className="text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
-            title="Tiếp"
-          >
-            Tiếp ▶
-          </button>
+        {/* Core round video frame */}
+        <div
+          className="relative w-full h-full flex items-center justify-center overflow-visible transition-transform duration-300 ease-out"
+          style={{
+            transform: `translate3d(${offset.x * 3}px, ${offset.y * 3}px, 0)`,
+          }}
+        >
+          {children}
         </div>
-      </div>
 
-      {/* Bottom-right social contact bar ("chuyển xuống đây") */}
-      <div className="absolute bottom-2 right-2 md:bottom-3 md:right-3 z-40 flex items-center gap-1.5 sm:gap-2 p-2 sm:p-2.5 rounded-2xl border backdrop-blur-md bg-[var(--bg-card)]/90 border-[var(--border-card)] shadow-lg">
-        {resolvedSocialLinks.map((item) => {
+        {/* 5 Social Contact Icons on the LEFT side of the circle (1/2 inside, 1/2 outside) */}
+        {resolvedSocialLinks.slice(0, 5).map((item, idx) => {
+          const coord = LEFT_ARC_SOCIAL_COORDS[idx] || LEFT_ARC_SOCIAL_COORDS[0];
           const btnClass =
-            'w-8 h-8 sm:w-9 sm:h-9 rounded-full inline-flex items-center justify-center transition-transform duration-200 hover:scale-110 hover:brightness-110 cursor-pointer border-2 shadow-sm backdrop-blur-sm';
+            'w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full inline-flex items-center justify-center transition-all duration-200 hover:scale-120 hover:brightness-110 active:scale-95 cursor-pointer border-2 shadow-md backdrop-blur-sm';
           const btnStyle: React.CSSProperties = {
+            position: 'absolute',
+            left: `${coord.leftPct}%`,
+            top: `${coord.topPct}%`,
+            transform: `translate(-50%, -50%) translate3d(${offset.x * 4}px, ${offset.y * 4}px, 0)`,
             background: item.gradient,
             boxShadow: item.glow,
-            borderColor: item.borderColor || 'rgba(255, 255, 255, 0.78)',
+            borderColor: item.borderColor || 'rgba(255, 255, 255, 0.85)',
             color: item.iconColor || '#ffffff',
+            zIndex: 40,
           };
           if (item.href) {
             return (
@@ -250,7 +227,7 @@ export const HomeCursorParallaxFloatingHero: React.FC<HomeCursorParallaxFloating
                 className={btnClass}
                 style={btnStyle}
               >
-                <WebIcon name={item.icon} className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <WebIcon name={item.icon} className="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-4.5 md:h-4.5" />
               </a>
             );
           }
@@ -269,32 +246,69 @@ export const HomeCursorParallaxFloatingHero: React.FC<HomeCursorParallaxFloating
               className={btnClass}
               style={btnStyle}
             >
-              <WebIcon name={item.icon} className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <WebIcon name={item.icon} className="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-4.5 md:h-4.5" />
             </button>
           );
         })}
-      </div>
 
-      {/* Circular anchor frame matching the 1:1 round video frame */}
-      <div className="relative w-[92%] sm:w-[94%] aspect-square flex items-center justify-center overflow-visible">
-        {/* Decorative subtle circular dashed border frame hugging the round video */}
+        {/* Prominent rotating Info Card on the RIGHT side, slightly upwards (1/2 inside, 1/2 outside) */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-[3.5%] rounded-full border border-dashed opacity-45 transition-transform duration-300 ease-out"
+          id="home-hero-prominent-info-card"
+          className="absolute z-40 w-[170px] sm:w-[210px] md:w-[245px] p-2.5 sm:p-3 rounded-2xl border backdrop-blur-md shadow-xl transition-all duration-500 bg-[var(--bg-card)]/95 border-[var(--border-card)] scale-[0.85] sm:scale-95 md:scale-100 origin-center select-none"
           style={{
-            borderColor: 'var(--ums-subcard-border, var(--border-subcard, rgba(148, 163, 184, 0.35)))',
-            transform: `translate3d(${offset.x * -5}px, ${offset.y * -5}px, 0)`,
-          }}
-        />
-
-        {/* Core round video frame */}
-        <div
-          className="relative w-full h-full flex items-center justify-center overflow-visible transition-transform duration-300 ease-out"
-          style={{
-            transform: `translate3d(${offset.x * 4}px, ${offset.y * 4}px, 0)`,
+            left: '96.5%',
+            top: '32%',
+            transform: `translate(-50%, -50%) translate3d(${offset.x * 4}px, ${offset.y * 4}px, 0)`,
+            boxShadow: '0 12px 32px rgba(0,0,0,0.22)',
           }}
         >
-          {children}
+          <div className="flex items-center justify-between gap-1.5 mb-1">
+            <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-[var(--color-primary)] truncate">
+              <WebIcon name={currentCard.icon} className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{isEn ? currentCard.titleEn : currentCard.titleVi}</span>
+            </span>
+            <span className="text-[9px] sm:text-[10px] font-mono text-[var(--text-muted)] shrink-0">
+              {activeCardIdx + 1}/6
+            </span>
+          </div>
+          <p className="text-[10px] sm:text-[11px] leading-tight sm:leading-snug text-[var(--text-secondary)] m-0 line-clamp-2 sm:line-clamp-3">
+            {isEn ? currentCard.descEn : currentCard.descVi}
+          </p>
+          <div className="flex items-center justify-between gap-1 mt-2 pt-1.5 border-t border-[var(--border-subcard)]">
+            <button
+              type="button"
+              onClick={() =>
+                setActiveCardIdx(
+                  (prev) => (prev - 1 + PROMINENT_INFO_CARDS.length) % PROMINENT_INFO_CARDS.length
+                )
+              }
+              className="text-[9px] sm:text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer py-0.5"
+              title="Trước"
+            >
+              ◀ Trước
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsAutoRotating((prev) => !prev)}
+              className="inline-flex items-center gap-1 text-[9px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full bg-[var(--color-primary)]/15 text-[var(--color-primary)] font-bold cursor-pointer hover:opacity-90"
+              title={isAutoRotating ? 'Tạm dừng tự động đổi' : 'Tiếp tục tự động đổi (Play)'}
+            >
+              <WebIcon name={isAutoRotating ? 'pause' : 'play'} className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+              <span>{isAutoRotating ? 'Tạm dừng' : 'Phát'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                setActiveCardIdx((prev) => (prev + 1) % PROMINENT_INFO_CARDS.length)
+              }
+              className="text-[9px] sm:text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer py-0.5"
+              title="Tiếp"
+            >
+              Tiếp ▶
+            </button>
+          </div>
         </div>
       </div>
     </div>

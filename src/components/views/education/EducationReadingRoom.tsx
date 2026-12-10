@@ -1,13 +1,16 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { AnimatePresence } from 'motion/react';
 import type { EducationCourse, CredentialVerifyInfo } from '@/data/education';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { EducationBookCoverGraphic, getEditorialCoverMeta } from './EducationBookCoverArtwork';
-import { formatCardTitle } from '@/lib/utils';
-
-import { PageBannerCard } from '@/components/common/PageBannerCard';
+import { cn, formatCardTitle } from '@/lib/utils';
+import { VideoBanner } from '@/components/common/VideoBanner';
+import { getDefaultBannerVideoConfig } from '@/data/driveBannerDefaults';
+import { CompactBannerMenu } from '@/components/ui/CompactBannerMenu';
+import { SpringDropdownMenu, SpringTick } from '@/components/ui/SpringDropdown';
 
 export interface EducationReadingRoomProps {
   courses: EducationCourse[];
@@ -39,7 +42,30 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
   const [filterDecade, setFilterDecade] = useState<string>('all');
   const [filterMaxYear, setFilterMaxYear] = useState<number>(2026);
   const [filterMinYear, setFilterMinYear] = useState<number>(1999);
+  const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState<boolean>(false);
   const [readCourses, setReadCourses] = useState<Record<number, boolean>>({});
+  const categoryMenuRef = useRef<HTMLDivElement | null>(null);
+  const educationBannerVideo = getDefaultBannerVideoConfig('education');
+
+  useEffect(() => {
+    if (!isCategoryDropdownOpen) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (categoryMenuRef.current && !categoryMenuRef.current.contains(event.target as Node)) {
+        setIsCategoryDropdownOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsCategoryDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isCategoryDropdownOpen]);
 
   const activeCourse = useMemo(
     () => courses.find((c) => c.id === activeCourseId) || null,
@@ -152,99 +178,292 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
       {/* 1. BOOKSHELF VIEW                                                         */}
       {/* ========================================================================= */}
       {!isReaderOpen && (
-        <div className="relative w-full h-full min-h-0 flex-1 flex flex-col justify-between p-3 sm:p-5 lg:p-6 overflow-y-auto no-scrollbar gap-3">
-          <PageBannerCard
+        <div className="relative w-full h-full min-h-0 flex-1 flex flex-col justify-between p-[var(--main-card-padding,15px)] overflow-y-auto no-scrollbar gap-[var(--space-card-gap,12px)] box-border">
+          <section
             id="education-hero-banner"
-            pageKey="education"
-            elementName="Banner card Học vấn"
-            icon="graduation-cap"
-            title={isEn ? 'Academic Portfolio & Credentials' : 'Hồ Sơ Học Vấn & Bằng Cấp'}
-            quote={isEn ? '"Continuous learning, foundational mastery ♡"' : '"Học tập không ngừng, vững vàng chuyên môn ♡"'}
+            data-element-name="Banner card Học vấn"
+            data-element-type="banner-card"
+            data-element-page="education"
+            data-section-card="true"
+            data-card-level="2"
+            data-card-type="hero"
+            data-card-surface="glass"
+            data-card-elevation="elevated"
+            data-card-interaction="static"
+            data-has-compact-menu="true"
+            className="banner-card hero-banner group w-full max-w-full min-h-[156px] h-auto lg:h-[200px] lg:min-h-[200px] lg:max-h-[200px] mx-0 rounded-[var(--radius-banner,14px)] overflow-visible relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 p-[var(--space-card-padding,16px)] z-30 transition-all duration-300 box-border"
+            style={{
+              padding: 'var(--space-card-padding, 16px)',
+              width: '100%',
+              maxWidth: '100%',
+              borderRadius: 'var(--radius-banner, 14px)',
+              boxSizing: 'border-box',
+            }}
           >
-            <div className="flex flex-col gap-2.5 w-full">
-              {/* Header Controls: Title, Category Filter & Counter */}
-              <div className="edu-room-header-anim flex flex-wrap items-center justify-between gap-3 shrink-0 pb-2 border-b border-[var(--border-subcard,rgba(148,163,184,0.25))]">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-xl flex items-center justify-center bg-[var(--color-primary,#2563EB)] text-white shadow-xs">
-                    <WebIcon name="book-open" className="w-3.5 h-3.5" />
-                  </span>
-                  <div>
-                    <h3 className="text-sm sm:text-base font-bold leading-tight m-0 text-[var(--text-primary)]">
-                      {isEn ? 'Accredited Programs & Credentials' : 'Chương Trình & Chứng Chỉ'}
-                    </h3>
-                    <p className="text-[11px] text-[var(--text-secondary)] m-0">
-                      {isEn
-                        ? `3D Bookshelf · ${filteredCourses.length} accredited programs`
-                        : `Tủ sách 3D tương tác · ${filteredCourses.length} khóa học & chứng chỉ số`}
-                    </p>
-                  </div>
-                </div>
+            <div className="project-detail-banner-media absolute inset-0 z-0 rounded-[inherit] overflow-hidden pointer-events-none">
+              <VideoBanner
+                videoId={educationBannerVideo.videoId}
+                title={educationBannerVideo.title}
+                className="rounded-[inherit]"
+              />
+            </div>
+            <div className="project-detail-banner-scrim absolute inset-0 pointer-events-none rounded-[inherit] z-0" />
 
-                {/* Category Filter Pills */}
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      SoundEngine.playTap();
-                      setFilterCategory('all');
-                    }}
-                    className={`edu-room-tab px-3 py-1 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
-                      filterCategory === 'all' ? 'edu-room-tab--active' : ''
-                    }`}
-                  >
-                    {isEn ? 'All Programs' : 'Tất cả'} ({courses.length})
-                  </button>
-
-                  {categories.map((cat) => (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => {
-                        SoundEngine.playTap();
-                        setFilterCategory(cat);
-                      }}
-                      className={`edu-room-tab px-3 py-1 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
-                        filterCategory === cat ? 'edu-room-tab--active' : ''
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
+            <div
+              id="education-hero-banner-header"
+              className="banner-header-row relative z-10 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4 w-full min-w-0"
+            >
+              <div
+                className="card-header-sync flex items-center gap-2 min-w-0"
+                style={{ color: 'var(--text-link, var(--color-primary))' }}
+              >
+                <WebIcon name="graduation-cap" className="banner-header-icon w-[22px] h-[22px] shrink-0" />
+                <h1
+                  className="typo-h3 card-title-synced font-bold font-play not-italic tracking-tight truncate"
+                  data-card-title="true"
+                  style={{ fontWeight: 700, textTransform: 'none', fontStyle: 'normal', transform: 'none' }}
+                >
+                  {isEn ? 'Academic Portfolio & Credentials' : 'Hồ Sơ Học Vấn & Bằng Cấp'}
+                </h1>
               </div>
 
-              {/* Decade Quick Filters & Timeline Range Slider (2000 - 2026) */}
-              <div className="edu-room-header-anim flex flex-wrap items-center justify-between gap-2.5 py-1 px-2.5 rounded-xl bg-[var(--surface-tertiary-bg,var(--bg-subcard))] border border-[var(--border-subcard)] text-xs">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="font-bold flex items-center gap-1 text-[var(--color-primary)]">
-                    <WebIcon name="calendar" className="w-3.5 h-3.5" />
-                    <span>{isEn ? 'Decades:' : 'Thập kỷ:'}</span>
+              <p
+                className="banner-quote typo-h3 font-handwriting font-quote not-italic font-semibold select-none text-left sm:text-right sm:ml-auto whitespace-normal break-words overflow-visible max-w-full sm:max-w-[58%]"
+                style={{
+                  color: 'var(--text-secondary)',
+                  fontFamily: "var(--font-quote, 'Dancing Script', cursive)",
+                  fontWeight: 600,
+                  fontStyle: 'normal',
+                }}
+              >
+                {isEn ? '"Continuous learning, foundational mastery ♡"' : '"Học tập không ngừng, vững vàng chuyên môn ♡"'}
+              </p>
+
+              <span className="edu-header-timeline-slot hidden items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[var(--border-subcard)] typo-badge font-mono font-semibold text-[var(--text-secondary)] shrink-0 ml-auto">
+                <WebIcon name="calendar" className="w-3 h-3 shrink-0" />
+                <span>{filterMinYear}–{filterMaxYear}</span>
+              </span>
+
+              <CompactBannerMenu
+                id="education-compact-menu-btn"
+                label={isEn ? 'Filters' : 'Bộ lọc'}
+                ariaLabel={isEn ? 'Filter courses & timeline' : 'Bộ lọc khóa học và mốc thời gian'}
+                activeCount={(filterCategory !== 'all' ? 1 : 0) + (filterDecade !== 'all' || filterMaxYear < 2026 ? 1 : 0)}
+              >
+                {(closeMenu) => (
+                  <>
+                    <div className="flex flex-col gap-1">
+                      <span className="typo-label text-[var(--text-muted)] px-1">
+                        {isEn ? 'Program Categories' : 'Nhóm chương trình'}
+                      </span>
+                      <button
+                        type="button"
+                        data-selected={filterCategory === 'all' ? 'true' : undefined}
+                        onClick={() => {
+                          SoundEngine.playTap();
+                          setFilterCategory('all');
+                          closeMenu();
+                        }}
+                        className="theme-dropdown-option w-full flex items-center justify-between px-3 py-1.5 rounded-[12px] typo-nav font-play transition-all cursor-pointer text-left"
+                      >
+                        <span className="truncate">
+                          {isEn ? 'All Programs' : 'Tất cả'} ({courses.length})
+                        </span>
+                        {filterCategory === 'all' && <WebIcon name="check" className="w-3.5 h-3.5 text-current shrink-0" />}
+                      </button>
+                      {categories.map((cat) => {
+                        const isSelected = filterCategory === cat;
+                        return (
+                          <button
+                            key={cat}
+                            type="button"
+                            data-selected={isSelected ? 'true' : undefined}
+                            onClick={() => {
+                              SoundEngine.playTap();
+                              setFilterCategory(cat);
+                              closeMenu();
+                            }}
+                            className="theme-dropdown-option w-full flex items-center justify-between px-3 py-1.5 rounded-[12px] typo-nav font-play transition-all cursor-pointer text-left"
+                          >
+                            <span className="truncate">{cat}</span>
+                            {isSelected && <WebIcon name="check" className="w-3.5 h-3.5 text-current shrink-0" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex flex-col gap-1.5 pt-1 border-t border-[var(--border-subcard)]">
+                      <span className="typo-label text-[var(--text-muted)] px-1">
+                        {isEn ? 'Timeline & Decades' : 'Mốc thời gian'}
+                      </span>
+                      <div className="flex flex-wrap gap-1">
+                        {[
+                          { id: 'all', label: isEn ? 'All' : 'Tất cả' },
+                          { id: '2020s', label: '2020–2026' },
+                          { id: '2010s', label: '2010–2019' },
+                          { id: '2000s', label: '2000–2009' },
+                          { id: '1990s', label: '1999' },
+                        ].map((d) => (
+                          <button
+                            key={d.id}
+                            type="button"
+                            onClick={() => handleSetDecade(d.id)}
+                            className={cn(
+                              'px-2.5 py-1 rounded-full typo-badge font-semibold transition-colors cursor-pointer border',
+                              filterDecade === d.id
+                                ? 'bg-[var(--color-primary)] text-white border-transparent'
+                                : 'bg-transparent border-[var(--border-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                            )}
+                          >
+                            {d.label}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="flex items-center justify-between gap-2 pt-1">
+                        <span className="typo-badge font-mono font-semibold text-[var(--text-secondary)] whitespace-nowrap">
+                          {filterMinYear} — {filterMaxYear}
+                        </span>
+                        <input
+                          type="range"
+                          min={1999}
+                          max={2026}
+                          value={filterMaxYear}
+                          onChange={(e) => {
+                            const yr = Number(e.target.value);
+                            setFilterMaxYear(yr);
+                            setFilterDecade('custom');
+                            SoundEngine.playTap();
+                          }}
+                          className="w-32 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[var(--color-primary)]"
+                          aria-label={isEn ? `Max year: ${filterMaxYear}` : `Đến năm: ${filterMaxYear}`}
+                        />
+                      </div>
+                    </div>
+                  </>
+                )}
+              </CompactBannerMenu>
+            </div>
+
+            <div
+              id="education-hero-banner-filter-row"
+              className="banner-desktop-controls relative z-30 flex flex-wrap items-center justify-between gap-2 mt-auto w-full min-w-0"
+            >
+              {/* Left: Category Dropdown + Active Count */}
+              <div ref={categoryMenuRef} className="relative inline-flex items-center gap-2 text-left shrink-0">
+                <button
+                  id="education-filter-toggle-btn"
+                  type="button"
+                  onClick={() => {
+                    SoundEngine.playTap();
+                    setIsCategoryDropdownOpen((prev) => !prev);
+                  }}
+                  className="banner-control-pill h-9 inline-flex items-center gap-2 px-3.5 py-0 rounded-full transition-colors cursor-pointer typo-button font-bold font-play"
+                  title={isEn ? 'Filter by category' : 'Lọc theo lĩnh vực học vấn'}
+                  aria-label={isEn ? 'Filter by category' : 'Lọc theo lĩnh vực học vấn'}
+                  aria-expanded={isCategoryDropdownOpen}
+                  aria-haspopup="listbox"
+                >
+                  <WebIcon name="sliders" className="w-4 h-4 shrink-0" />
+                  <span>{filterCategory === 'all' ? (isEn ? 'All Programs' : 'Tất cả chương trình') : filterCategory}</span>
+                  <span className="banner-count-pill px-2 py-0.5 rounded-full border typo-badge font-mono font-semibold tabular-nums">
+                    {filteredCourses.length}/{courses.length}
                   </span>
+                  <WebIcon
+                    name="chevron-down"
+                    className={cn(
+                      'w-3.5 h-3.5 transition-transform duration-200 shrink-0',
+                      isCategoryDropdownOpen && 'rotate-180'
+                    )}
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {isCategoryDropdownOpen && (
+                    <SpringDropdownMenu
+                      id="education-filter-listbox"
+                      data-element-type="card"
+                      placement="down"
+                      origin="0% 0%"
+                      role="listbox"
+                      className="banner-dropdown-menu bento-card glass-card absolute left-0 top-[calc(100%+8px)] w-max min-w-[14rem] max-w-full rounded-[14px] py-2 px-2 z-50 flex flex-col gap-1"
+                    >
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={filterCategory === 'all'}
+                        data-selected={filterCategory === 'all' ? 'true' : undefined}
+                        onClick={() => {
+                          SoundEngine.playTap();
+                          setFilterCategory('all');
+                          setIsCategoryDropdownOpen(false);
+                        }}
+                        className={cn(
+                          'theme-dropdown-option w-full flex items-center justify-between px-3 py-1.5 rounded-[14px] typo-nav font-semibold font-play transition-all cursor-pointer text-left',
+                          filterCategory === 'all' ? 'shadow-xs font-bold' : ''
+                        )}
+                      >
+                        <span className="truncate">
+                          {isEn ? 'All Programs' : 'Tất cả'} ({courses.length})
+                        </span>
+                        {filterCategory === 'all' && <SpringTick active />}
+                      </button>
+                      {categories.map((cat) => {
+                        const isSelected = filterCategory === cat;
+                        return (
+                          <button
+                            key={cat}
+                            type="button"
+                            role="option"
+                            aria-selected={isSelected}
+                            data-selected={isSelected ? 'true' : undefined}
+                            onClick={() => {
+                              SoundEngine.playTap();
+                              setFilterCategory(cat);
+                              setIsCategoryDropdownOpen(false);
+                            }}
+                            className={cn(
+                              'theme-dropdown-option w-full flex items-center justify-between px-3 py-1.5 rounded-[14px] typo-nav font-semibold font-play transition-all cursor-pointer text-left',
+                              isSelected ? 'shadow-xs font-bold' : ''
+                            )}
+                          >
+                            <span className="truncate">{cat}</span>
+                            {isSelected && <SpringTick active />}
+                          </button>
+                        );
+                      })}
+                    </SpringDropdownMenu>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Right: Decade Quick Pills + Year Range Slider */}
+              <div className="flex items-center gap-1.5 flex-wrap justify-end ml-auto min-w-0">
+                <div className="hidden md:flex items-center gap-1 flex-wrap">
                   {[
-                    { id: 'all', label: isEn ? 'All (1999-2026)' : 'Tất cả (1999 - 2026)' },
-                    { id: '2020s', label: '2020 - 2026' },
-                    { id: '2010s', label: '2010 - 2019' },
-                    { id: '2000s', label: '2000 - 2009' },
+                    { id: 'all', label: isEn ? 'All' : 'Tất cả' },
+                    { id: '2020s', label: '2020–2026' },
+                    { id: '2010s', label: '2010–2019' },
+                    { id: '2000s', label: '2000–2009' },
                     { id: '1990s', label: '1999' },
                   ].map((d) => (
                     <button
                       key={d.id}
                       type="button"
                       onClick={() => handleSetDecade(d.id)}
-                      className={`px-2 py-0.5 rounded-full text-[11px] font-semibold transition-colors cursor-pointer border ${
-                        filterDecade === d.id
-                          ? 'bg-[var(--color-primary)] text-white border-transparent'
-                          : 'bg-transparent border-[var(--border-subcard)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                      }`}
+                      aria-pressed={filterDecade === d.id}
+                      className={cn(
+                        'banner-control-pill h-8 px-2.5 rounded-full typo-badge font-semibold transition-colors cursor-pointer border whitespace-nowrap',
+                        filterDecade === d.id && 'is-active bg-[var(--color-primary)] text-white border-transparent'
+                      )}
                     >
                       {d.label}
                     </button>
                   ))}
                 </div>
 
-                {/* Interactive Timeline Range Slider */}
-                <div className="flex items-center gap-2 min-w-[190px] flex-1 sm:flex-initial justify-end">
-                  <span className="text-[11px] font-semibold text-[var(--text-secondary)] whitespace-nowrap">
+                <div className="banner-control-pill h-9 inline-flex items-center gap-2 px-3 rounded-full border shrink-0">
+                  <WebIcon name="calendar" className="w-3.5 h-3.5 shrink-0 text-[var(--color-primary)]" />
+                  <span className="typo-badge font-mono font-semibold whitespace-nowrap tabular-nums">
                     {filterMinYear} — {filterMaxYear}
                   </span>
                   <input
@@ -258,13 +477,14 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
                       setFilterDecade('custom');
                       SoundEngine.playTap();
                     }}
-                    className="w-28 sm:w-36 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[var(--color-primary)]"
+                    className="w-20 sm:w-28 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[var(--color-primary)]"
                     title={isEn ? `Max year: ${filterMaxYear}` : `Đến năm: ${filterMaxYear}`}
+                    aria-label={isEn ? `Max year: ${filterMaxYear}` : `Đến năm: ${filterMaxYear}`}
                   />
                 </div>
               </div>
             </div>
-          </PageBannerCard>
+          </section>
 
           {/* 3D Interactive Bookshelf Grid */}
           <div className="edu-room-shelf my-auto py-2 flex flex-col justify-center">

@@ -8,6 +8,7 @@ import { resolveTheme } from '@/config/ui/themeResolver';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { evaluateOverallLayoutTypography } from '@/config/typographyScale';
+import { BentoCard } from '@/components/ui/BentoCard';
 import { HoroscopeScrollExperience } from './horoscope/HoroscopeScrollExperience';
 import {
   HOST_PROFILE,

@@ -28,7 +28,7 @@ export const RectangularBrandLogo: React.FC<RectangularBrandLogoProps> = React.m
     <div
       className={cn(
         sizeClass,
-        'rounded-[8px] bg-white/95 border border-slate-200/90 shadow-xs px-2.5 py-1 flex items-center justify-center overflow-hidden shrink-0',
+        'rounded-[8px] bg-[var(--bg-card)] border border-[var(--border-subcard)] shadow-xs px-2.5 py-1 flex items-center justify-center overflow-hidden shrink-0',
         className
       )}
     >

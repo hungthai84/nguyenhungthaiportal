@@ -500,7 +500,8 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
   const projectsBannerVideo = getDefaultBannerVideoConfig('projects');
   const isDark = themeIsDark;
   const isLight = !isDark;
-  const isBentoDark = materialId === 'bento' && isDark;
+  const isBentoMaterial = materialId === 'bento';
+  const isBentoDark = isBentoMaterial && isDark;
 
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -1338,10 +1339,22 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
                         <div className="flex-1 h-1.5 rounded-full bg-[var(--pillar-progress-track,rgba(148,163,184,0.28))] overflow-hidden">
                           <div
                             className="h-full rounded-full transition-all duration-500"
-                            style={{ width: `${progressPct}%`, backgroundColor: cardColor }}
+                            style={{
+                              width: `${progressPct}%`,
+                              backgroundColor: isBentoMaterial
+                                ? 'var(--bento-ink-primary, currentColor)'
+                                : cardColor,
+                            }}
                           />
                         </div>
-                        <span className="typo-badge font-mono font-bold tabular-nums shrink-0" style={{ color: cardColor }}>
+                        <span
+                          className="typo-badge font-mono font-bold tabular-nums shrink-0"
+                          style={{
+                            color: isBentoMaterial
+                              ? 'var(--bento-ink-primary, currentColor)'
+                              : cardColor,
+                          }}
+                        >
                           {progressPct}%
                         </span>
                       </div>
@@ -1364,10 +1377,22 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
 
                         <span
                           className="inline-flex items-center gap-1 typo-caption font-bold shrink-0 whitespace-nowrap"
-                          style={{ color: cardColor }}
+                          style={{
+                            color: isBentoMaterial
+                              ? 'var(--bento-ink-primary, currentColor)'
+                              : cardColor,
+                          }}
                         >
                           <span>Chi tiết</span>
-                          <WebIcon name="arrow-right" className="w-3.5 h-3.5 shrink-0" style={{ color: cardColor }} />
+                          <WebIcon
+                            name="arrow-right"
+                            className="w-3.5 h-3.5 shrink-0"
+                            style={{
+                              color: isBentoMaterial
+                                ? 'var(--bento-ink-primary, currentColor)'
+                                : cardColor,
+                            }}
+                          />
                         </span>
                       </div>
                     </div>

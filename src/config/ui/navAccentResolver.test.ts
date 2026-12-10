@@ -44,7 +44,8 @@ test('navAccentResolver: switching UMS materialId immediately updates Header & F
   });
 
   assert.notEqual(glassFooter.lang.accent, porcelainFooter.lang.accent);
-  assert.equal(porcelainFooter.lang.accent, '#1D4ED8');
+  assert.equal(porcelainFooter.lang.accent, '#2563EB');
+  assert.equal(porcelainFooter.appearance.accent, '#1D4ED8');
 });
 
 test('navAccentResolver: all 10 UMS materials produce readable Light & Dark luminance & valid CSS vars for Header and Footer', () => {

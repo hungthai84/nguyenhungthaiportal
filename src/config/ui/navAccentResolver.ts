@@ -358,6 +358,92 @@ export function resolveMaterialNavPillColors(params: {
   return buildSpectrumSpec(lightHex, darkHex, isDark, effectiveFamily === 'mica-fluent');
 }
 
+
+
+interface FooterMaterialUtilityPalette {
+  lang: [string, string];
+  wallpaper: [string, string];
+  appearance: [string, string];
+  pdf: [string, string];
+  ai: [string, string];
+}
+
+const FOOTER_MATERIAL_UTILITIES: Record<string, FooterMaterialUtilityPalette> = {
+  'dong-son-bronze': {
+    lang: ['#0D9488', '#2DD4BF'],
+    wallpaper: ['#D97706', '#FBBF24'],
+    appearance: ['#8B5E1A', '#E2B857'],
+    pdf: ['#C2410C', '#FB923C'],
+    ai: ['#059669', '#34D399'],
+  },
+  'cowhide-leather': {
+    lang: ['#16A34A', '#4ADE80'],
+    wallpaper: ['#D97706', '#FBBF24'],
+    appearance: ['#8B4513', '#FDE68A'],
+    pdf: ['#C2410C', '#FB923C'],
+    ai: ['#0284C7', '#38BDF8'],
+  },
+  'walnut-wood': {
+    lang: ['#16A34A', '#4ADE80'],
+    wallpaper: ['#D97706', '#FBBF24'],
+    appearance: ['#7C4115', '#F5C478'],
+    pdf: ['#C2410C', '#FB923C'],
+    ai: ['#0284C7', '#38BDF8'],
+  },
+  'porcelain-ceramic': {
+    lang: ['#2563EB', '#60A5FA'],
+    wallpaper: ['#4F46E5', '#818CF8'],
+    appearance: ['#1D4ED8', '#93C5FD'],
+    pdf: ['#0284C7', '#38BDF8'],
+    ai: ['#1E40AF', '#3B82F6'],
+  },
+  'brushed-metal': {
+    lang: ['#0EA5E9', '#38BDF8'],
+    wallpaper: ['#E11D48', '#FDA4AF'],
+    appearance: ['#334155', '#E2E8F0'],
+    pdf: ['#D97706', '#FCD34D'],
+    ai: ['#2563EB', '#93C5FD'],
+  },
+  'mirror-reflective': {
+    lang: ['#0EA5E9', '#38BDF8'],
+    wallpaper: ['#E11D48', '#FDA4AF'],
+    appearance: ['#1E293B', '#CBD5E1'],
+    pdf: ['#D97706', '#FCD34D'],
+    ai: ['#2563EB', '#93C5FD'],
+  },
+  'velvet-fabric': {
+    lang: ['#059669', '#34D399'],
+    wallpaper: ['#E11D48', '#FB7185'],
+    appearance: ['#9E3B68', '#F3CFA8'],
+    pdf: ['#DB2777', '#F472B6'],
+    ai: ['#7C3AED', '#A78BFA'],
+  },
+  'marble-stone': {
+    lang: ['#0D9488', '#2DD4BF'],
+    wallpaper: ['#D97706', '#FDE047'],
+    appearance: ['#8C5E22', '#E5C687'],
+    pdf: ['#C2410C', '#FB923C'],
+    ai: ['#0284C7', '#38BDF8'],
+  },
+  'deep-ocean': {
+    lang: ['#059669', '#34D399'],
+    wallpaper: ['#0EA5E9', '#38BDF8'],
+    appearance: ['#0B4DC8', '#38BDF8'],
+    pdf: ['#F59E0B', '#FCD34D'],
+    ai: ['#2563EB', '#60A5FA'],
+  },
+};
+
+function buildUtilitySpec(lightHex: string, darkHex: string, isDark: boolean): NavPillColorSpec {
+  const accent = isDark ? darkHex : lightHex;
+  const rgb = toRgbTriplet(accent);
+  const lightStop = shiftHex(lightHex, 24);
+  const darkStop = shiftHex(lightHex, -26);
+  const activeBg = `linear-gradient(135deg, ${lightStop} 0%, ${lightHex} 55%, ${darkStop} 100%)`;
+  const activeInk = computeContrastInk(lightHex);
+  return { accent, rgb, activeBg, activeInk };
+}
+
 export function resolveFooterRightPillColors(params: {
   materialId?: MaterialId | null;
   cardStyle?: CardStyleMode | null;
@@ -372,19 +458,20 @@ export function resolveFooterRightPillColors(params: {
     customPrimaryColor !== 'default' &&
     Boolean(parseHexRgb(customPrimaryColor));
 
-  const craftedPreset = CRAFTED_MATERIAL_ACCENTS[effectiveFamily];
-  if (craftedPreset) {
-    const spec =
-      hasCustomPrimary && customPrimaryColor
-        ? buildCustomPrimarySpec(customPrimaryColor, isDark)
-        : buildCraftedSpec(craftedPreset, isDark);
+  const palette = FOOTER_MATERIAL_UTILITIES[effectiveFamily];
+  if (palette && !hasCustomPrimary) {
+    const lang = buildUtilitySpec(palette.lang[0], palette.lang[1], isDark);
+    const wallpaper = buildUtilitySpec(palette.wallpaper[0], palette.wallpaper[1], isDark);
+    const appearance = buildUtilitySpec(palette.appearance[0], palette.appearance[1], isDark);
+    const pdf = buildUtilitySpec(palette.pdf[0], palette.pdf[1], isDark);
+    const ai = buildUtilitySpec(palette.ai[0], palette.ai[1], isDark);
     return {
-      lang: spec,
-      appearance: spec,
-      wallpaper: spec,
-      pdf: spec,
-      ai: spec,
-      counterAccent: spec.accent,
+      lang,
+      wallpaper,
+      appearance,
+      pdf,
+      ai,
+      counterAccent: appearance.accent,
     };
   }
 

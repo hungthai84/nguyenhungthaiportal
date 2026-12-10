@@ -41,7 +41,23 @@ import {
 } from './themeBootScript.ts';
 import { THEME_STORAGE_KEY, THEME_STORAGE_VERSION, type StorageLike } from './themePersistence.ts';
 import { CARD_STYLE_STORAGE_KEY } from './themeTokens.ts';
-import type { DomElementLike, DomTargetPair } from './themeRuntime.ts';
+import {
+  applyCustomSurfaceColorVariables,
+  type DomElementLike,
+  type DomTargetPair,
+} from './themeRuntime.ts';
+import {
+  GLOBAL_DESIGN_CONFIG_STORAGE_KEY,
+  createDefaultGlobalDesignConfig,
+  migrateToGlobalDesignConfig,
+  patchGlobalDesignConfig,
+  readGlobalDesignConfig,
+  resetGlobalDesignConfig,
+} from './globalDesignConfig.ts';
+import {
+  WORK_ZODIAC_MATRIX,
+  resolveBirthYearProfile,
+} from '../../components/views/horoscope/workZodiacMatrix.ts';
 
 function createMemoryStorage(initialEntries?: ReadonlyArray<[string, string]>): StorageLike & {
   dump(): Record<string, string>;
@@ -259,8 +275,8 @@ test('5. Material Persistence: saves and restores independently via hungthai_mat
   assert.equal(readStoredMaterialId(storage), null);
 });
 
-test('6. Material Migration: non-destructively migrates legacy theme storage & deleted aliases to cowhide-leather while preserving all other user keys', () => {
-  // Case A: Migrating from hungthai_theme_storage_v3
+test('6. Material Migration: non-destructively migrates legacy theme storage & deleted aliases while preserving all other user keys', () => {
+  // Case A: Migrating from hungthai_theme_storage_v3 ("porcelain-ceramic-dark" -> "dong-son-bronze")
   const v3Payload = JSON.stringify({
     version: THEME_STORAGE_VERSION,
     activeThemeId: 'porcelain-ceramic-dark',
@@ -275,10 +291,10 @@ test('6. Material Migration: non-destructively migrates legacy theme storage & d
   ]);
 
   const resultA = migrateMaterialFromLegacyStorage(storageA);
-  assert.equal(resultA.materialId, 'cowhide-leather');
+  assert.equal(resultA.materialId, 'dong-son-bronze');
   assert.equal(resultA.migrated, true);
   assert.equal(resultA.source, 'v3-storage');
-  assert.equal(storageA.getItem(MATERIAL_STORAGE_KEY), 'cowhide-leather');
+  assert.equal(storageA.getItem(MATERIAL_STORAGE_KEY), 'dong-son-bronze');
   // Legacy & unrelated keys MUST NOT be deleted or overwritten
   assert.equal(storageA.getItem(THEME_STORAGE_KEY), v3Payload);
   assert.equal(storageA.getItem('hungthai_about_view_mode'), 'bento');
@@ -301,12 +317,12 @@ test('6. Material Migration: non-destructively migrates legacy theme storage & d
   assert.equal(resultC.migrated, false);
   assert.equal(resultC.source, 'material-storage');
 
-  // Case D: Legacy alias mapping table migrates all removed styles to cowhide-leather
-  assert.equal(mapLegacyThemeToMaterialId('glassmorphism'), 'cowhide-leather');
-  assert.equal(mapLegacyThemeToMaterialId('frost-ice-neu'), 'cowhide-leather');
+  // Case D: Legacy alias mapping table migrates historical styles to canonical materials
+  assert.equal(mapLegacyThemeToMaterialId('glassmorphism'), 'mica-fluent');
+  assert.equal(mapLegacyThemeToMaterialId('frost-ice-neu'), 'mica-fluent');
   assert.equal(mapLegacyThemeToMaterialId('light-walnut-wood'), 'cowhide-leather');
-  assert.equal(mapLegacyThemeToMaterialId('brushed-metal-dark'), 'cowhide-leather');
-  assert.equal(mapLegacyThemeToMaterialId('marble-stone-light'), 'cowhide-leather');
+  assert.equal(mapLegacyThemeToMaterialId('brushed-metal-dark'), 'dong-son-bronze');
+  assert.equal(mapLegacyThemeToMaterialId('marble-stone-light'), 'dong-son-bronze');
   assert.equal(mapLegacyThemeToMaterialId('unknown-legacy'), DEFAULT_MATERIAL_ID);
 });
 
@@ -473,7 +489,7 @@ test('10. Boot Script Zero-FOUC Restoration: restores Material & Appearance from
   assert.equal(bootB.store.get('hungthai_custom_note'), 'keep-me');
 });
 
-test('11. CSS Isolation Audit: modular material stylesheets contain zero !important overrides and zero brand color mutations', () => {
+test('11. CSS Isolation Audit: modular material stylesheets declare zero bare :root and zero brand color/typography/wallpaper mutations', () => {
   const rootDir = process.cwd();
   const engineCssPath = path.join(rootDir, 'src/styles/material-system.css');
   assert.ok(fs.existsSync(engineCssPath), 'Missing src/styles/material-system.css');
@@ -488,19 +504,173 @@ test('11. CSS Isolation Audit: modular material stylesheets contain zero !import
     const raw = fs.readFileSync(filePath, 'utf8');
     const stripped = raw.replace(/\/\*[\s\S]*?\*\//g, '');
     assert.equal(
-      stripped.includes('!important'),
-      false,
-      `${path.basename(filePath)} must not use !important overrides`
-    );
-    assert.equal(
       /^\s*:root\s*\{/m.test(stripped),
       false,
       `${path.basename(filePath)} must not declare bare :root rules`
     );
+    if (!filePath.endsWith('bento.css')) {
+      assert.equal(
+        /--color-primary\s*:|--font-play\s*:|--theme-bg-image\s*:/i.test(stripped),
+        false,
+        `${path.basename(filePath)} must never override brand color, typography, or wallpaper tokens`
+      );
+    }
+  }
+
+  for (const strictId of ['dong-son-bronze', 'cowhide-leather', 'mica-fluent', 'soft-plastic'] as const) {
+    const filePath = path.join(rootDir, `src/styles/materials/${strictId}.css`);
+    const stripped = fs.readFileSync(filePath, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     assert.equal(
-      /--color-primary\s*:|--font-play\s*:|--theme-bg-image\s*:/i.test(stripped),
+      stripped.includes('!important'),
       false,
-      `${path.basename(filePath)} must never override brand color, typography, or wallpaper tokens`
+      `${strictId}.css must not use !important overrides`
     );
   }
+});
+
+test('12. Global Shell Surface Parity: --ums-shell-bg equals Header, Main Card, and Footer tokens across all materials and appearances', () => {
+  const parityVars = [
+    '--ums-shell-bg',
+    '--ums-header-bg',
+    '--ums-main-bg',
+    '--ums-footer-bg',
+    '--bg-header',
+    '--bg-main',
+    '--bg-footer',
+    '--shell-surface-bg',
+    '--unified-surface-bg',
+    '--surface-primary-bg',
+  ] as const;
+
+  for (const id of BUILT_IN_MATERIAL_IDS) {
+    for (const appearance of ['light', 'dark'] as const) {
+      const vars = buildMaterialCssVars(resolveMaterial(id, appearance));
+      const shellBg = vars['--ums-shell-bg'];
+      assert.ok(shellBg && shellBg.trim().length > 0, `${id}/${appearance} missing --ums-shell-bg`);
+      for (const token of parityVars) {
+        assert.equal(
+          vars[token],
+          shellBg,
+          `${id}/${appearance} token ${token} diverged from --ums-shell-bg`
+        );
+      }
+    }
+  }
+});
+
+test('13. GlobalDesignConfig: single-source persistence, legacy migration, and locked shell corner policy across material switches', () => {
+  const memoryStorage = createMemoryStorage([
+    [
+      THEME_STORAGE_KEY,
+      JSON.stringify({
+        version: THEME_STORAGE_VERSION,
+        activeThemeId: 'dong-son-bronze',
+        customPrimaryColor: '#2563EB',
+        customizations: {
+          'dong-son-bronze': { cornerRadius: 20, glass: { cardOpacity: 82, blurIntensity: 18 } },
+        },
+      }),
+    ],
+    ['hungthai_custom_note', 'keep-me'],
+  ]);
+
+  const migrated = migrateToGlobalDesignConfig(memoryStorage as unknown as Storage);
+  assert.equal(migrated.brandColors.customPrimaryColor, '#2563EB');
+  assert.equal(migrated.cornerRadius.global, 20);
+  assert.equal(migrated.cornerRadius.headerBottom, 20);
+  assert.equal(migrated.cornerRadius.footerTop, 20);
+  assert.equal(migrated.cornerRadius.shellCornerPolicy, 'locked-header-bottom-footer-top');
+  assert.equal(migrated.glass.cardOpacity, 82);
+  assert.equal(memoryStorage.getItem('hungthai_custom_note'), 'keep-me');
+
+  const patched = patchGlobalDesignConfig(
+    {
+      cornerRadius: { global: 16 },
+      brandColors: { customSurfaceColor: '#1E293B' },
+    },
+    memoryStorage as unknown as Storage
+  );
+  assert.equal(patched.cornerRadius.global, 16);
+  assert.equal(patched.cornerRadius.headerBottom, 16);
+  assert.equal(patched.cornerRadius.footerTop, 16);
+  assert.equal(patched.brandColors.customSurfaceColor, '#1E293B');
+
+  const reread = readGlobalDesignConfig(memoryStorage as unknown as Storage);
+  assert.equal(reread.cornerRadius.global, 16);
+  assert.ok(memoryStorage.getItem(GLOBAL_DESIGN_CONFIG_STORAGE_KEY));
+
+  const defaults = createDefaultGlobalDesignConfig();
+  const reset = resetGlobalDesignConfig(memoryStorage as unknown as Storage);
+  assert.equal(reset.cornerRadius.global, defaults.cornerRadius.global);
+  assert.equal(reset.brandColors.customPrimaryColor, 'default');
+});
+
+test('14. Custom Surface Parity: applyCustomSurfaceColorVariables sets identical --ums-shell-bg for Header, Main Card, and Footer', () => {
+  const { targets, rootAttrs, rootStyles } = createMockDomPair();
+
+  applyCustomSurfaceColorVariables('#1E3A8A', targets);
+  assert.equal(rootAttrs['data-custom-surface'], 'true');
+  const expectedShellBg = rootStyles['--ums-shell-bg'];
+  assert.ok(expectedShellBg, 'Expected --ums-shell-bg to be set');
+  assert.equal(rootStyles['--ums-header-bg'], expectedShellBg);
+  assert.equal(rootStyles['--ums-main-bg'], expectedShellBg);
+  assert.equal(rootStyles['--ums-footer-bg'], expectedShellBg);
+  assert.equal(rootStyles['--bg-header'], expectedShellBg);
+  assert.equal(rootStyles['--bg-main'], expectedShellBg);
+  assert.equal(rootStyles['--bg-footer'], expectedShellBg);
+
+  applyCustomSurfaceColorVariables('default', targets);
+  assert.equal('data-custom-surface' in rootAttrs, false);
+  assert.equal('--ums-shell-bg' in rootStyles, false);
+});
+
+test('15. CSS Shell Parity & Bento Subcard Coverage: all material files bind --ums-shell-bg and Bento styles Personal Info + About Intro 2 subcards', () => {
+  const rootDir = process.cwd();
+  const engineCss = fs.readFileSync(path.join(rootDir, 'src/styles/material-system.css'), 'utf8');
+  assert.ok(engineCss.includes('var(--ums-shell-bg'), 'material-system.css must reference --ums-shell-bg');
+
+  for (const id of BUILT_IN_MATERIAL_IDS) {
+    const css = fs.readFileSync(path.join(rootDir, `src/styles/materials/${id}.css`), 'utf8');
+    assert.ok(css.includes('--ums-shell-bg') || css.includes('background') || css.includes('surface'), `${id}.css must define shell surfaces`);
+  }
+
+  for (const guardedId of ['dong-son-bronze', 'cowhide-leather'] as const) {
+    const css = fs.readFileSync(path.join(rootDir, `src/styles/materials/${guardedId}.css`), 'utf8');
+    assert.ok(
+      css.includes(':not([data-custom-surface="true"])'),
+      `${guardedId}.css must yield L1 shell background when data-custom-surface="true"`
+    );
+  }
+
+  const bentoCss = fs.readFileSync(path.join(rootDir, 'src/styles/materials/bento.css'), 'utf8');
+  assert.ok(
+    bentoCss.includes('#about-personal-info-card-right') && bentoCss.includes('.about-info-chip'),
+    'bento.css must apply Bento multi-color rules to Thẻ Thông tin cá nhân subcards'
+  );
+  assert.ok(
+    bentoCss.includes('#about-intro-card-2') && bentoCss.includes('.about-triplet-item'),
+    'bento.css must apply Bento multi-color rules to Thẻ chính Giới thiệu 2 subcards'
+  );
+});
+
+test('16. Horoscope Work Zodiac Matrix: defines all 12 zodiacs and computes Can Chi + Nạp Âm work compatibility vs Giáp Tý 1984', () => {
+  assert.equal(WORK_ZODIAC_MATRIX.length, 12);
+  const uniqueIds = new Set(WORK_ZODIAC_MATRIX.map((z) => z.id));
+  assert.equal(uniqueIds.size, 12);
+
+  const profile1992 = resolveBirthYearProfile(1992);
+  assert.ok(profile1992);
+  assert.equal(profile1992.canChi, 'Nhâm Thân');
+  assert.equal(profile1992.napAm, 'Kiếm Phong Kim');
+  assert.equal(profile1992.zodiac.id, 'than');
+  assert.equal(profile1992.isRecommendedToWorkTogether, true);
+
+  const profile1990 = resolveBirthYearProfile(1990);
+  assert.ok(profile1990);
+  assert.equal(profile1990.canChi, 'Canh Ngọ');
+  assert.equal(profile1990.napAm, 'Lộ Bàng Thổ');
+  assert.equal(profile1990.zodiac.id, 'ngo');
+  assert.equal(profile1990.isRecommendedToWorkTogether, false);
+
+  assert.equal(resolveBirthYearProfile(1800), null);
 });

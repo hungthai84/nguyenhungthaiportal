@@ -52,8 +52,8 @@ const FooterComponent: React.FC<FooterProps> = ({
     weatherOnlyW: 168,
     dateDeltaW: 130,
     timeDeltaW: 94,
-    rightFullW: 310,
-    rightIconsW: 176,
+    rightFullW: 370,
+    rightIconsW: 210,
   });
   const langMenuRef = useRef<HTMLDivElement>(null);
   const langPopupRef = useRef<HTMLDivElement>(null);
@@ -150,7 +150,7 @@ const FooterComponent: React.FC<FooterProps> = ({
     setIsLangMenuOpen(false);
     setHoveredRightBtn(null);
     setFocusedRightBtn(null);
-    rightPillBtnRefs.current[2]?.blur();
+    rightPillBtnRefs.current[3]?.blur();
     if (onOpenPdf) {
       onOpenPdf();
     } else {
@@ -158,7 +158,21 @@ const FooterComponent: React.FC<FooterProps> = ({
     }
   };
 
-  const { cardStyle, isDark, customPrimaryColor } = useTheme();
+  const { cardStyle, isDark, customPrimaryColor, toggleLightDark } = useTheme();
+
+  const handleToggleLightDark = () => {
+    SoundEngine.playFooterUtilitySound('appearance');
+    setIsLangMenuOpen(false);
+    setHoveredRightBtn(null);
+    setFocusedRightBtn(null);
+    rightPillBtnRefs.current[2]?.blur();
+    toggleLightDark();
+    onShowNotification(
+      isDark
+        ? (isEn ? 'Switched to Light mode' : 'Đã chuyển sang giao diện Sáng')
+        : (isEn ? 'Switched to Dark mode' : 'Đã chuyển sang giao diện Tối')
+    );
+  };
   const { materialId } = useMaterial();
   const effectiveFooterFamily = resolveEffectiveNavFamily(materialId, cardStyle);
   const footerRightColors = resolveFooterRightPillColors({
@@ -357,9 +371,9 @@ const FooterComponent: React.FC<FooterProps> = ({
     : currentTabIndex === 14
       ? 1
       : currentTabIndex === 16
-        ? 2
+        ? 3
         : currentTabIndex === 13
-          ? 3
+          ? 4
           : null;
 
   const activeHoverOrFocusRightIndex =
@@ -374,7 +388,7 @@ const FooterComponent: React.FC<FooterProps> = ({
   const handleRightBtnPointerEnter = (index: number, e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return;
     setHoveredRightBtn(index);
-    const kindMap = ['lang', 'wallpaper', 'pdf', 'ai'] as const;
+    const kindMap = ['lang', 'wallpaper', 'appearance', 'pdf', 'ai'] as const;
     SoundEngine.playFooterUtilitySound(kindMap[index] || 'lang');
   };
 
@@ -768,9 +782,9 @@ const FooterComponent: React.FC<FooterProps> = ({
             </button>
           </div>
 
-          {/* Button 2: Tải PDF */}
+          {/* Button 2: Đổi Giao Diện Sáng / Tối */}
           <div
-            data-nav-key="footer-pdf"
+            data-nav-key="footer-appearance"
             onPointerEnter={(e) => handleRightBtnPointerEnter(2, e)}
             onPointerLeave={(e) => handleRightBtnPointerLeave(2, e)}
             style={getRightSlotStyle(2)}
@@ -780,6 +794,56 @@ const FooterComponent: React.FC<FooterProps> = ({
               ref={(el) => {
                 rightPillBtnRefs.current[2] = el;
               }}
+              id="footer-appearance-btn"
+              type="button"
+              data-selectable="true"
+              data-nav-key="footer-appearance"
+              aria-label={
+                isDark
+                  ? (isEn ? 'Switch to Light mode' : 'Chuyển sang giao diện Sáng')
+                  : (isEn ? 'Switch to Dark mode' : 'Chuyển sang giao diện Tối')
+              }
+              onFocus={() => setFocusedRightBtn(2)}
+              onClick={(e) => {
+                e.currentTarget.blur();
+                handleToggleLightDark();
+              }}
+              title={
+                isDark
+                  ? (isEn ? 'Switch to Light mode' : 'Chuyển sang giao diện Sáng')
+                  : (isEn ? 'Switch to Dark mode' : 'Chuyển sang giao diện Tối')
+              }
+              style={toNavPillCssVars(footerRightColors.appearance) as React.CSSProperties}
+              className="nav-item-btn"
+            >
+              <span className="nav-item-icon-wrap" aria-hidden="true">
+                <WebIcon
+                  name={isDark ? 'sun' : 'moon'}
+                  isHovered={hoveredRightBtn === 2}
+                  className="nav-pill-icon-svg w-[19px] h-[19px] shrink-0 block"
+                />
+              </span>
+              {!rightIconsOnly && (
+                <span className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate">
+                  {isDark ? (isEn ? 'Light' : 'Sáng') : (isEn ? 'Dark' : 'Tối')}
+                </span>
+              )}
+              <span className="nav-active-indicator" aria-hidden="true" />
+            </button>
+          </div>
+
+          {/* Button 3: Tải PDF */}
+          <div
+            data-nav-key="footer-pdf"
+            onPointerEnter={(e) => handleRightBtnPointerEnter(3, e)}
+            onPointerLeave={(e) => handleRightBtnPointerLeave(3, e)}
+            style={getRightSlotStyle(3)}
+            className={getRightSlotClass(3)}
+          >
+            <button
+              ref={(el) => {
+                rightPillBtnRefs.current[3] = el;
+              }}
               id="footer-pdf-btn"
               type="button"
               data-selectable="true"
@@ -787,7 +851,7 @@ const FooterComponent: React.FC<FooterProps> = ({
               aria-current={currentTabIndex === 16 ? 'page' : undefined}
               data-active={currentTabIndex === 16 ? 'true' : 'false'}
               aria-label={isEn ? 'Open & Download PDF CV' : 'Mở trang Tải PDF hồ sơ'}
-              onFocus={() => setFocusedRightBtn(2)}
+              onFocus={() => setFocusedRightBtn(3)}
               onClick={(e) => {
                 e.currentTarget.blur();
                 handleOpenPdfClick();
@@ -800,7 +864,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                 <WebIcon
                   name="file-text"
                   isActive={currentTabIndex === 16}
-                  isHovered={hoveredRightBtn === 2}
+                  isHovered={hoveredRightBtn === 3}
                   className="nav-pill-icon-svg w-[19px] h-[19px] shrink-0 block"
                 />
               </span>
@@ -813,17 +877,17 @@ const FooterComponent: React.FC<FooterProps> = ({
             </button>
           </div>
 
-          {/* Button 3: AI Hỗ trợ */}
+          {/* Button 4: AI Hỗ trợ */}
           <div
             data-nav-key="footer-ai"
-            onPointerEnter={(e) => handleRightBtnPointerEnter(3, e)}
-            onPointerLeave={(e) => handleRightBtnPointerLeave(3, e)}
-            style={getRightSlotStyle(3)}
-            className={getRightSlotClass(3)}
+            onPointerEnter={(e) => handleRightBtnPointerEnter(4, e)}
+            onPointerLeave={(e) => handleRightBtnPointerLeave(4, e)}
+            style={getRightSlotStyle(4)}
+            className={getRightSlotClass(4)}
           >
             <button
               ref={(el) => {
-                rightPillBtnRefs.current[3] = el;
+                rightPillBtnRefs.current[4] = el;
               }}
               id="footer-ai-btn"
               type="button"
@@ -832,7 +896,7 @@ const FooterComponent: React.FC<FooterProps> = ({
               aria-current={currentTabIndex === 13 ? 'page' : undefined}
               data-active={currentTabIndex === 13 ? 'true' : 'false'}
               aria-label={isEn ? 'Open AI Tri Nhan (24/7 Support)' : 'Mở AI Trí Nhân (Hỗ trợ 24/7)'}
-              onFocus={() => setFocusedRightBtn(3)}
+              onFocus={() => setFocusedRightBtn(4)}
               onClick={(e) => {
                 SoundEngine.playFooterUtilitySound('ai');
                 setIsLangMenuOpen(false);
@@ -849,7 +913,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                 <WebIcon
                   name="bot"
                   isActive={currentTabIndex === 13}
-                  isHovered={hoveredRightBtn === 3}
+                  isHovered={hoveredRightBtn === 4}
                   className="nav-pill-icon-svg w-[19px] h-[19px] shrink-0 block"
                 />
               </span>

@@ -16,6 +16,10 @@
     .u420-unified-surface,
     #app-header,
     #app-footer,
+    .floating-surface--header,
+    .floating-surface--footer,
+    #footer-nav-capsule,
+    #weather-widget-card,
     #mobile-menu-trigger-btn,
     #mobile-floating-page-nav > div,
     [data-shell-surface="header"],
@@ -23,14 +27,21 @@
     [data-shell-surface="footer"],
     .page-main-card,
     [data-main-card="true"],
+    [id$="-main-card"],
     #home-main-card,
+    [id^="home-main-card-"],
     #about-intro-card-1,
     #about-intro-card-2,
+    #about-intro-grid-2,
+    #services-expanded-card,
+    #services-expanded-card.service-expanded-theme-sync,
+    #horoscope-card-1,
+    #horoscope-card-2,
     #contact-main-card,
     #experience-main-card,
     #letter-main-card
   ):not(#pdf-page-container) {
-    background: var(--unified-surface-bg, var(--shell-surface-bg, var(--surface-primary-bg, var(--bg-main))));
+    background: var(--ums-shell-bg, var(--unified-surface-bg, var(--shell-surface-bg, var(--surface-primary-bg, var(--bg-main)))));
     border-color: var(--unified-surface-border, var(--shell-surface-border, var(--surface-primary-border, var(--border-color))));
     box-shadow: var(--unified-surface-shadow, var(--shell-surface-shadow, var(--surface-primary-shadow)));
     transition: var(--unified-surface-transition, var(--shell-surface-transition));
@@ -44,9 +55,15 @@
     [data-shell-surface="main"],
     .page-main-card,
     [data-main-card="true"],
+    [id$="-main-card"],
     #home-main-card,
+    [id^="home-main-card-"],
     #about-intro-card-1,
     #about-intro-card-2,
+    #about-intro-grid-2,
+    #services-expanded-card,
+    #horoscope-card-1,
+    #horoscope-card-2,
     #contact-main-card,
     #experience-main-card,
     #letter-main-card

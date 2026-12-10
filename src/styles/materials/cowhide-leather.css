@@ -6,9 +6,11 @@
 /* ========================================================================= */
 
 /* Light UMS Cowhide Leather (Exact L1 Shell Parity: Header === Main Card === Footer) */
-html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"] :is(
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="light"]:not([data-custom-surface="true"]) :is(
   #app-header,
   #app-footer,
+  .floating-surface--header,
+  .floating-surface--footer,
   #footer-nav-capsule,
   #weather-widget-card,
   #mobile-floating-page-nav > div,
@@ -24,9 +26,14 @@ html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appear
   #about-intro-card-2,
   #about-intro-grid-2,
   #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card,
   #services-expanded-card.service-expanded-theme-sync,
   #horoscope-page-shell .horoscope-bento-main-card,
   #horoscope-card-1,
+  #horoscope-card-2,
+  #horoscope-cards-track > .page-main-card,
+  #horoscope-cards-track > [data-main-card="true"],
+  #horoscope-cards-track > [id^="horoscope-card-"],
   .horoscope-cosmic-universe .luopan-ring-surface,
   [id^="letter-card-"]
 ):not(#pdf-page-container):not(#card-main-letter-content) {
@@ -318,9 +325,14 @@ html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appear
 }
 
 /* 1. PRIMARY SHELLS: Header, Footer & Main Page Cards */
-html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"] :is(
+html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"]:not([data-custom-surface="true"]) :is(
   #app-header,
   #app-footer,
+  .floating-surface--header,
+  .floating-surface--footer,
+  #footer-nav-capsule,
+  #weather-widget-card,
+  #mobile-floating-page-nav > div,
   [data-shell-surface="header"],
   [data-shell-surface="main"],
   [data-shell-surface="footer"],
@@ -333,9 +345,11 @@ html[data-ums="active"][data-material-id="cowhide-leather"][data-material-appear
   #about-intro-card-2,
   #about-intro-grid-2,
   #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card,
   #services-expanded-card.service-expanded-theme-sync,
   #horoscope-page-shell .horoscope-bento-main-card,
   #horoscope-card-1,
+  #horoscope-card-2,
   #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],

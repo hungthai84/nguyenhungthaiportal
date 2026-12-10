@@ -1172,22 +1172,21 @@ html[data-theme-appearance="dark"] {
   flex-direction: row !important;
   flex-wrap: nowrap !important;
   align-items: stretch !important;
-  justify-content: center !important;
+  justify-content: flex-start !important;
   gap: 10px !important;
   row-gap: 10px !important;
   column-gap: 10px !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
+  width: var(--about-card-w, var(--home-main-card-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px)))) !important;
+  max-width: var(--about-card-w, var(--home-main-card-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px)))) !important;
+  min-width: var(--about-card-w, var(--home-main-card-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px)))) !important;
   height: 100% !important;
   min-height: 100% !important;
   max-height: 100% !important;
-  margin: 0 !important;
+  margin: 0 auto !important;
   padding: 0 !important;
   overflow: visible !important;
-  transform: none !important;
   box-sizing: border-box !important;
-  flex: 1 1 0% !important;
+  flex: 0 0 auto !important;
 }
 
 #about-cards-track {
@@ -1235,12 +1234,12 @@ html[data-theme-appearance="dark"] {
 
 #horoscope-cards-track > *,
 #horoscope-cards-track > [data-main-card="true"] {
-  width: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px)))) !important;
-  min-width: 0 !important;
-  max-width: var(--home-main-card-w, var(--header-synced-w, var(--main-card-target-w, 1200px))) !important;
-  flex: 0 0 auto !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  width: var(--about-card-w, var(--home-main-card-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px)))) !important;
+  min-width: var(--about-card-w, var(--home-main-card-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px)))) !important;
+  max-width: var(--about-card-w, var(--home-main-card-w, var(--main-card-target-w, 1200px))) !important;
+  flex: 0 0 var(--about-card-w, var(--home-main-card-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px)))) !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
 }
 
 #about-cards-track > *,

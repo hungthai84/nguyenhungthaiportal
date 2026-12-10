@@ -2,14 +2,23 @@
 
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import type { MilestoneItem, EcosystemLogo, MilestoneIntro, MilestoneKpi, MilestonePhoto } from '@/data/experienceMilestones';
 import { RectangularBrandLogo, SafeImage } from './ExperienceBrandLogo';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { cn } from '@/lib/utils';
 
+export interface ExpandOriginRect {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+}
+
 export interface ExperienceDetailModalProps {
   item: MilestoneItem | null;
+  originRect?: ExpandOriginRect | null;
   totalCount: number;
   currentIndex: number;
   isEn: boolean;
@@ -21,6 +30,7 @@ export interface ExperienceDetailModalProps {
 
 export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React.memo(({
   item,
+  originRect,
   totalCount,
   currentIndex,
   isEn,
@@ -82,36 +92,88 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [item, lightboxIndex, onClose, onNavigateMilestone]);
 
-  if (!item || typeof document === 'undefined') return null;
-
   const activePhoto =
-    lightboxIndex !== null && item.photos[lightboxIndex] ? item.photos[lightboxIndex] : null;
+    item && lightboxIndex !== null && item.photos[lightboxIndex] ? item.photos[lightboxIndex] : null;
 
-  return createPortal(
-    <div
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          SoundEngine.playTap();
-          onClose();
-        }
-      }}
-      style={{
-        background: 'var(--bg-modal-backdrop, rgba(15, 23, 42, 0.55))',
-        backdropFilter: 'blur(var(--blur-modal, 10px))',
-        WebkitBackdropFilter: 'blur(var(--blur-modal, 10px))',
-      }}
-      className="fixed inset-0 z-[1200] p-2.5 sm:p-5 flex items-center justify-center animate-in fade-in duration-200 font-play"
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="exp-modal-heading"
-        data-element-type="card"
-        className="theme-modal-card w-full h-full max-w-[1160px] max-h-[92dvh] sm:max-h-[88dvh] rounded-[16px] border shadow-2xl flex flex-col overflow-hidden"
-        style={{
-          color: 'var(--text-primary)',
-        }}
-      >
+  return (
+    <>
+      <AnimatePresence>
+        {item && (
+          <motion.div
+            key="experience-expanded-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.24, ease: 'easeOut' }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) {
+                SoundEngine.playTap();
+                onClose();
+              }
+            }}
+            style={{
+              background: 'var(--bg-modal-backdrop, rgba(15, 23, 42, 0.36))',
+              backdropFilter: 'blur(6px)',
+              WebkitBackdropFilter: 'blur(6px)',
+            }}
+            className="absolute inset-0 z-40 font-play overflow-hidden"
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="exp-modal-heading"
+              data-element-type="card"
+              initial={
+                originRect
+                  ? {
+                      top: originRect.top,
+                      left: originRect.left,
+                      width: originRect.width,
+                      height: originRect.height,
+                      borderRadius: 16,
+                      opacity: 0.92,
+                    }
+                  : {
+                      top: 0,
+                      left: 0,
+                      width: '100%',
+                      height: '100%',
+                      borderRadius: 14,
+                      scale: 0.94,
+                      opacity: 0,
+                    }
+              }
+              animate={{
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
+                borderRadius: 14,
+                scale: 1,
+                opacity: 1,
+              }}
+              exit={
+                originRect
+                  ? {
+                      top: originRect.top,
+                      left: originRect.left,
+                      width: originRect.width,
+                      height: originRect.height,
+                      borderRadius: 16,
+                      opacity: 0,
+                    }
+                  : {
+                      scale: 0.95,
+                      opacity: 0,
+                    }
+              }
+              transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+              className="theme-modal-card absolute shadow-2xl flex flex-col overflow-hidden"
+              style={{
+                color: 'var(--text-primary)',
+                background: 'var(--bg-modal, var(--bg-card))',
+              }}
+            >
         {/* Modal Top Header */}
         <div
           className="px-4 sm:px-6 py-3.5 border-b flex items-center justify-between gap-3 shrink-0"
@@ -204,7 +266,7 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
         {/* Modal Scrollable Bento Grid Content */}
         <div
           id="experience-bento-grid"
-          className="exp-bento-detail-shell flex-1 overflow-y-auto custom-scroll p-4 sm:p-6 space-y-5"
+          className="exp-bento-detail-shell flex-1 min-h-0 overflow-y-auto overscroll-behavior-contain touch-pan-y custom-scroll p-4 sm:p-6 space-y-5"
         >
           {/* Bento Grid 3-Row Layout */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -468,80 +530,86 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
             </div>
           </div>
         </div>
-      </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {/* Photo Lightbox Overlay */}
-      {activePhoto && (
-        <div
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setLightboxIndex(null);
-          }}
-          className="fixed inset-0 z-[1300] bg-black/85 backdrop-blur-md p-4 flex flex-col items-center justify-center gap-3 animate-in fade-in duration-150"
-        >
-          <div className="w-full max-w-4xl flex items-center justify-between text-white">
-            <div className="min-w-0">
-              <div className="text-[15px] font-bold truncate">{activePhoto.title}</div>
-              <div className="text-[12px] text-white/75 truncate">{activePhoto.desc}</div>
+      {/* Photo Lightbox Overlay (portaled to document.body for full-viewport zoom) */}
+      {item &&
+        activePhoto &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setLightboxIndex(null);
+            }}
+            className="fixed inset-0 z-[1300] bg-black/85 backdrop-blur-md p-4 flex flex-col items-center justify-center gap-3 animate-in fade-in duration-150 font-play"
+          >
+            <div className="w-full max-w-4xl flex items-center justify-between text-white">
+              <div className="min-w-0">
+                <div className="text-[15px] font-bold truncate">{activePhoto.title}</div>
+                <div className="text-[12px] text-white/75 truncate">{activePhoto.desc}</div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="text-[12px] text-white/75">
+                  {(lightboxIndex ?? 0) + 1}/{item.photos.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(null)}
+                  aria-label={isEn ? 'Close image preview' : 'Đóng xem ảnh'}
+                  className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
+                >
+                  <WebIcon name="x" className="w-4 h-4" />
+                </button>
+              </div>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="text-[12px] text-white/75">
-                {(lightboxIndex ?? 0) + 1}/{item.photos.length}
-              </span>
-              <button
-                type="button"
-                onClick={() => setLightboxIndex(null)}
-                aria-label={isEn ? 'Close image preview' : 'Đóng xem ảnh'}
-                className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
-              >
-                <WebIcon name="x" className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
 
-          <div className="relative w-full max-w-4xl max-h-[76dvh] flex items-center justify-center">
-            {item.photos.length > 1 && (
-              <button
-                type="button"
-                onClick={() =>
-                  setLightboxIndex((prev) =>
-                    prev === null ? 0 : (prev - 1 + item.photos.length) % item.photos.length
-                  )
-                }
-                aria-label={isEn ? 'Previous photo' : 'Ảnh trước'}
-                className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center mr-2 shrink-0 cursor-pointer"
-              >
-                <WebIcon name="chevron-left" className="w-5 h-5" />
-              </button>
-            )}
-
-            <img
-              src={activePhoto.src}
-              alt={activePhoto.title}
-              referrerPolicy="no-referrer"
-              className={cn(
-                'max-h-[74dvh] max-w-full rounded-[12px] object-contain shadow-2xl border border-white/15'
+            <div className="relative w-full max-w-4xl max-h-[76dvh] flex items-center justify-center">
+              {item.photos.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxIndex((prev) =>
+                      prev === null ? 0 : (prev - 1 + item.photos.length) % item.photos.length
+                    )
+                  }
+                  aria-label={isEn ? 'Previous photo' : 'Ảnh trước'}
+                  className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center mr-2 shrink-0 cursor-pointer"
+                >
+                  <WebIcon name="chevron-left" className="w-5 h-5" />
+                </button>
               )}
-            />
 
-            {item.photos.length > 1 && (
-              <button
-                type="button"
-                onClick={() =>
-                  setLightboxIndex((prev) =>
-                    prev === null ? 0 : (prev + 1) % item.photos.length
-                  )
-                }
-                aria-label={isEn ? 'Next photo' : 'Ảnh tiếp'}
-                className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center ml-2 shrink-0 cursor-pointer"
-              >
-                <WebIcon name="chevron-right" className="w-5 h-5" />
-              </button>
-            )}
-          </div>
-        </div>
-      )}
-    </div>,
-    document.body
+              <img
+                src={activePhoto.src}
+                alt={activePhoto.title}
+                referrerPolicy="no-referrer"
+                className={cn(
+                  'max-h-[74dvh] max-w-full rounded-[12px] object-contain shadow-2xl border border-white/15'
+                )}
+              />
+
+              {item.photos.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxIndex((prev) =>
+                      prev === null ? 0 : (prev + 1) % item.photos.length
+                    )
+                  }
+                  aria-label={isEn ? 'Next photo' : 'Ảnh tiếp'}
+                  className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center ml-2 shrink-0 cursor-pointer"
+                >
+                  <WebIcon name="chevron-right" className="w-5 h-5" />
+                </button>
+              )}
+            </div>
+          </div>,
+          document.body
+        )}
+    </>
   );
 });
 

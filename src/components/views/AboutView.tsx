@@ -1857,6 +1857,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   <div className="about-triplet-grid flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 items-stretch content-stretch min-w-0">
                     {/* Pillar 1: Hiệu Quả */}
                     <div
+                      data-subcard="true"
                       data-pillar-slot="1"
                       data-card-level="3"
                       onMouseEnter={() => setHoveredPillarOrValue('pillar-1')}
@@ -1914,6 +1915,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
 
                     {/* Pillar 2: Nhân Văn */}
                     <div
+                      data-subcard="true"
                       data-pillar-slot="2"
                       data-card-level="3"
                       onMouseEnter={() => setHoveredPillarOrValue('pillar-2')}
@@ -1971,6 +1973,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
 
                     {/* Pillar 3: Bền Vững */}
                     <div
+                      data-subcard="true"
                       data-pillar-slot="3"
                       data-card-level="3"
                       onMouseEnter={() => setHoveredPillarOrValue('pillar-3')}
@@ -2078,6 +2081,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   <div className="about-triplet-grid flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 items-stretch content-stretch min-w-0">
                     {/* Core Value 1: Tận tâm trách nhiệm */}
                     <div
+                      data-subcard="true"
                       data-value-slot="1"
                       data-card-level="3"
                       onMouseEnter={() => setHoveredPillarOrValue('val-1')}
@@ -2139,6 +2143,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
 
                     {/* Core Value 2: Kịp thời nhanh nhạy */}
                     <div
+                      data-subcard="true"
                       data-value-slot="2"
                       data-card-level="3"
                       onMouseEnter={() => setHoveredPillarOrValue('val-2')}
@@ -2200,6 +2205,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
 
                     {/* Core Value 3: Đồng cảm chân thành */}
                     <div
+                      data-subcard="true"
                       data-value-slot="3"
                       data-card-level="3"
                       onMouseEnter={() => setHoveredPillarOrValue('val-3')}

@@ -300,30 +300,32 @@ export const HomeCursorParallaxFloatingHero: React.FC<HomeCursorParallaxFloating
                 borderRadius: '14px',
                 boxShadow: 'var(--ums-subcard-shadow, 0 12px 26px -6px rgba(15, 23, 42, 0.28))',
               }}
-              className="w-[112px] sm:w-[144px] text-left rounded-[14px] border px-2.5 py-2 sm:px-3 sm:py-2.5 backdrop-blur-md flex flex-col gap-1 cursor-pointer transition-transform duration-200 hover:scale-[1.03]"
+              className="w-[190px] sm:w-[220px] md:w-[240px] text-left rounded-[14px] border px-3 py-2 sm:px-3.5 sm:py-2.5 backdrop-blur-md flex flex-row items-center gap-2.5 sm:gap-3 cursor-pointer transition-transform duration-200 hover:scale-[1.03]"
             >
-              <div className="flex items-center justify-between gap-1.5 min-w-0">
-                <span
-                  className="w-6 h-6 sm:w-7 sm:h-7 rounded-xl inline-flex items-center justify-center shrink-0 text-white shadow-xs"
-                  style={{ background: activeBadge.accent }}
-                >
-                  <WebIcon name={activeBadge.icon} className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
-                </span>
-                <span
-                  className="typo-caption font-mono font-bold tabular-nums opacity-70"
+              <span
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl inline-flex items-center justify-center shrink-0 text-white shadow-xs"
+                style={{ background: activeBadge.accent }}
+              >
+                <WebIcon name={activeBadge.icon} className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" />
+              </span>
+              <div className="flex-1 min-w-0 flex flex-col justify-center">
+                <div className="flex items-center justify-between gap-1.5">
+                  <div className="typo-body-sm font-extrabold leading-tight truncate">
+                    {isEn ? activeBadge.labelEn : activeBadge.labelVi}
+                  </div>
+                  <span
+                    className="typo-caption font-mono font-bold tabular-nums opacity-70 text-[10px] shrink-0"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    {activeBadgeIndex + 1}/{FLOATING_BADGES.length}
+                  </span>
+                </div>
+                <div
+                  className="typo-caption leading-snug line-clamp-1 opacity-85 text-[11px] mt-0.5"
                   style={{ color: 'var(--text-secondary)' }}
                 >
-                  {activeBadgeIndex + 1}/{FLOATING_BADGES.length}
-                </span>
-              </div>
-              <div className="typo-body-sm font-extrabold leading-tight truncate">
-                {isEn ? activeBadge.labelEn : activeBadge.labelVi}
-              </div>
-              <div
-                className="typo-caption leading-snug line-clamp-2 opacity-85"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                {isEn ? activeBadge.descEn : activeBadge.descVi}
+                  {isEn ? activeBadge.descEn : activeBadge.descVi}
+                </div>
               </div>
             </motion.button>
           </AnimatePresence>

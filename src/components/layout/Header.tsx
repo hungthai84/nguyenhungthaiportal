@@ -800,11 +800,10 @@ export const Header: React.FC<HeaderProps> = React.memo(({
 
 
   const resolveMaterialPreviewUrl = (preset: MaterialPreset): string => {
-    const presetIsDark = preset.id === 'cowhide-leather' || preset.id === 'bento';
-    if (preset.id === 'cowhide-leather' && presetIsDark) {
+    if (preset.id === 'cowhide-leather' && isDark) {
       return getMaterialMediaUrl('cowhide-leather-dark-macro');
     }
-    const previewAssetKey = presetIsDark
+    const previewAssetKey = isDark
       ? preset.previewAssetKeyDark || preset.previewAssetKey
       : preset.previewAssetKey;
     return previewAssetKey ? getMaterialMediaUrl(previewAssetKey) : '';

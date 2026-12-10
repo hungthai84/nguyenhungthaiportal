@@ -12,6 +12,8 @@
 html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="light"] :is(
   #app-header,
   #app-footer,
+  .floating-surface--header,
+  .floating-surface--footer,
   #footer-nav-capsule,
   #weather-widget-card,
   #mobile-floating-page-nav > div,
@@ -27,15 +29,18 @@ html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearanc
   #about-intro-card-2,
   #about-intro-grid-2,
   #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card,
   #services-expanded-card.service-expanded-theme-sync,
   #horoscope-page-shell .horoscope-bento-main-card,
   #horoscope-card-1,
+  #horoscope-card-2,
+  #horoscope-cards-track > .page-main-card,
+  #horoscope-cards-track > [data-main-card="true"],
+  #horoscope-cards-track > [id^="horoscope-card-"],
   .horoscope-cosmic-universe .luopan-ring-surface,
   [id^="letter-card-"]
 ):not(#pdf-page-container):not(#card-main-letter-content) {
-  background:
-    radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.75) 0%, transparent 52%),
-    linear-gradient(145deg, #F5F7FB 0%, #EDF1F7 54%, #E4E9F2 100%);
+  background: var(--ums-shell-bg);
   border: 1px solid rgba(255, 255, 255, 0.88);
   outline: none;
   box-shadow:
@@ -265,6 +270,8 @@ html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearanc
 html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearance="dark"] :is(
   #app-header,
   #app-footer,
+  .floating-surface--header,
+  .floating-surface--footer,
   #footer-nav-capsule,
   #weather-widget-card,
   #mobile-floating-page-nav > div,
@@ -280,18 +287,18 @@ html[data-ums="active"][data-material-id="soft-plastic"][data-material-appearanc
   #about-intro-card-2,
   #about-intro-grid-2,
   #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card,
   #services-expanded-card.service-expanded-theme-sync,
   #horoscope-page-shell .horoscope-bento-main-card,
   #horoscope-card-1,
+  #horoscope-card-2,
   #horoscope-cards-track > .page-main-card,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   .horoscope-cosmic-universe .luopan-ring-surface,
   [id^="letter-card-"]
 ):not(#pdf-page-container):not(#card-main-letter-content) {
-  background:
-    radial-gradient(circle at 14% 12%, rgba(79, 125, 243, 0.08) 0%, transparent 50%),
-    linear-gradient(145deg, #272E3D 0%, #212734 54%, #1B202C 100%);
+  background: var(--ums-shell-bg);
   border: 1px solid rgba(255, 255, 255, 0.08);
   outline: none;
   box-shadow:

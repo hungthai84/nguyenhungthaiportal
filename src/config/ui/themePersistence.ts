@@ -1221,3 +1221,29 @@ export function cleanupObsoleteThemeKeys(
   }
 }
 
+export {
+  DEFAULT_GLOBAL_GLASS_SETTINGS,
+  GLOBAL_DESIGN_CONFIG_STORAGE_KEY,
+  GLOBAL_DESIGN_CONFIG_SYNC_EVENT,
+  GLOBAL_DESIGN_MIGRATION_DONE_KEY,
+  createDefaultGlobalDesignConfig,
+  migrateToGlobalDesignConfig,
+  patchGlobalDesignConfig,
+  readGlobalDesignConfig,
+  resetGlobalDesignConfig,
+  resolveEffectiveColorSchemeIsDark,
+  resolveFixedDesignSystemStyle,
+  sanitizeGlobalDesignConfig,
+  writeGlobalDesignConfig,
+  type GlobalBrandColorConfig,
+  type GlobalComponentRulesConfig,
+  type GlobalCornerRadiusConfig,
+  type GlobalDesignConfig,
+  type GlobalDesignConfigPatch,
+  type GlobalEffectConfig,
+  type GlobalLayoutConfig,
+  type GlobalResponsiveRulesConfig,
+  type GlobalTypographyConfig,
+} from './globalDesignConfig.ts';
+
+

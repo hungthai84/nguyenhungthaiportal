@@ -12,7 +12,7 @@ import {
   type MilestoneItem,
 } from '@/data/experienceMilestones';
 import { ExperienceMilestoneCard } from './experience/ExperienceMilestoneCard';
-import { ExperienceDetailModal } from './experience/ExperienceDetailModal';
+import { ExperienceDetailModal, type ExpandOriginRect } from './experience/ExperienceDetailModal';
 
 export type ExperienceSubView = 'overview' | 'timeline' | 'stories';
 
@@ -58,8 +58,74 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
   const [modalMilestone, setModalMilestone] = useState<MilestoneItem | null>(() =>
     showJobCardProp ? EXPERIENCE_CAREER_MILESTONES[resolveIndexFromKey(activeKeyProp)] : null
   );
+  const [experienceViewMode, setExperienceViewMode] = useState<'grid' | 'list'>('grid');
+  const [expandOriginRect, setExpandOriginRect] = useState<ExpandOriginRect | null>(null);
+  const [bgImgStyle, setBgImgStyle] = useState<React.CSSProperties>({
+    inset: 0,
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover',
+    objectPosition: '51% 65%',
+  });
 
+  const mainCardRef = useRef<HTMLDivElement | null>(null);
+  const bgStageRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<Record<number, HTMLElement | null>>({});
   const touchStartXRef = useRef<number | null>(null);
+
+  // Dynamically zoom and center character across all container dimensions
+  useEffect(() => {
+    const stage = bgStageRef.current;
+    if (!stage || typeof ResizeObserver === 'undefined') return;
+
+    const IMG_W = 1280;
+    const IMG_H = 761;
+    const CHAR_X = 0.515;
+    const CHAR_HEAD_TOP = 0.42;
+    const CHAR_HEIGHT_FRAC = 0.51;
+
+    const updateBgFrame = () => {
+      const rect = stage.getBoundingClientRect();
+      const W = rect.width;
+      const H = rect.height;
+      if (W <= 0 || H <= 0) return;
+
+      const coverScale = Math.max(W / IMG_W, H / IMG_H);
+      const isDesktop = W >= 1024;
+      const isPortrait = W < H;
+
+      const targetCharHeightRatio = isPortrait ? 0.52 : isDesktop ? 0.62 : 0.58;
+      const minZoomMult = isPortrait ? 1.18 : isDesktop ? 1.28 : 1.22;
+      const scaleForChar = (targetCharHeightRatio * H) / (CHAR_HEIGHT_FRAC * IMG_H);
+      const scale = Math.min(
+        coverScale * 1.95,
+        Math.max(coverScale * minZoomMult, scaleForChar)
+      );
+
+      const renderW = IMG_W * scale;
+      const renderH = IMG_H * scale;
+
+      const targetHeadY = (isDesktop ? 0.35 : 0.34) * H;
+      const rawTop = targetHeadY - CHAR_HEAD_TOP * renderH;
+      const clampedTop = Math.min(0, Math.max(H - renderH, rawTop));
+
+      const targetCenterX = (isDesktop ? 0.56 : 0.5) * W;
+      const rawLeft = targetCenterX - CHAR_X * renderW;
+      const clampedLeft = Math.min(0, Math.max(W - renderW, rawLeft));
+
+      setBgImgStyle({
+        width: `${Math.round(renderW)}px`,
+        height: `${Math.round(renderH)}px`,
+        left: `${Math.round(clampedLeft)}px`,
+        top: `${Math.round(clampedTop)}px`,
+      });
+    };
+
+    updateBgFrame();
+    const ro = new ResizeObserver(updateBgFrame);
+    ro.observe(stage);
+    return () => ro.disconnect();
+  }, []);
 
   // Sync external activeKey changes (e.g. when returning from ProjectsView or triggered from LetterView)
   useEffect(() => {
@@ -121,17 +187,35 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
     [onActiveKeyChange, totalMilestones]
   );
 
+  const measureOriginFromElement = useCallback((el?: HTMLElement | null): ExpandOriginRect | null => {
+    const mainEl = mainCardRef.current;
+    if (!el || !mainEl) return null;
+    const cardRect = el.getBoundingClientRect();
+    const mainRect = mainEl.getBoundingClientRect();
+    if (cardRect.width <= 0 || cardRect.height <= 0 || mainRect.width <= 0 || mainRect.height <= 0) {
+      return null;
+    }
+    return {
+      top: cardRect.top - mainRect.top,
+      left: cardRect.left - mainRect.left,
+      width: cardRect.width,
+      height: cardRect.height,
+    };
+  }, []);
+
   const openMilestoneModal = useCallback(
-    (item: MilestoneItem) => {
+    (item: MilestoneItem, sourceEl?: HTMLElement | null) => {
       SoundEngine.playTap();
       const idx = EXPERIENCE_CAREER_MILESTONES.findIndex((m) => m.key === item.key);
       if (idx >= 0) {
-        setActiveMilestoneIndex(idx);
+        setActiveMilestoneIndex(idx, false);
       }
+      const targetEl = sourceEl ?? (idx >= 0 ? cardRefs.current[idx] : null);
+      setExpandOriginRect(measureOriginFromElement(targetEl));
       setModalMilestone(item);
       onShowJobCardChange?.(true);
     },
-    [onShowJobCardChange, setActiveMilestoneIndex]
+    [measureOriginFromElement, onShowJobCardChange, setActiveMilestoneIndex]
   );
 
   const closeMilestoneModal = useCallback(() => {
@@ -140,24 +224,22 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
   }, [onShowJobCardChange]);
 
   const handleCardClick = useCallback(
-    (index: number) => {
-      if (currentIndex === index) {
-        openMilestoneModal(EXPERIENCE_CAREER_MILESTONES[index]);
-      } else {
-        SoundEngine.playTap();
-        setActiveMilestoneIndex(index, false);
-      }
+    (index: number, cardEl?: HTMLElement | null) => {
+      const item = EXPERIENCE_CAREER_MILESTONES[index];
+      if (!item) return;
+      openMilestoneModal(item, cardEl);
     },
-    [currentIndex, openMilestoneModal, setActiveMilestoneIndex]
+    [openMilestoneModal]
   );
 
   const handleNavigateInModal = useCallback(
     (direction: number) => {
       const next = (currentIndex + direction + totalMilestones) % totalMilestones;
       setActiveMilestoneIndex(next);
+      setExpandOriginRect(measureOriginFromElement(cardRefs.current[next]));
       setModalMilestone(EXPERIENCE_CAREER_MILESTONES[next]);
     },
-    [currentIndex, setActiveMilestoneIndex, totalMilestones]
+    [currentIndex, measureOriginFromElement, setActiveMilestoneIndex, totalMilestones]
   );
 
   // Keyboard navigation in overview mode (Modal handles its own keys)
@@ -260,6 +342,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
       >
         <div
           id="experience-main-card"
+          ref={mainCardRef}
           data-main-card="true"
           data-shell-surface="main"
           data-floating-surface="main"
@@ -287,8 +370,9 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
             }}
             className="main-card-scroll-viewport relative w-full max-w-full min-w-full h-full min-h-full max-h-full flex-1 flex flex-col justify-between overflow-hidden no-scrollbar box-border"
           >
-            {/* Full-bleed Face-Safe Auto Zoom-In / Zoom-Out Background Layer */}
+            {/* Full-bleed Face-Safe Auto Zoom-In Background Layer */}
             <div
+              ref={bgStageRef}
               aria-hidden="true"
               className="exp-hero-bg-stage absolute inset-0 overflow-hidden pointer-events-none z-0"
             >
@@ -296,7 +380,8 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                 src={EXPERIENCE_HERO_BACKGROUND_URL}
                 alt=""
                 aria-hidden="true"
-                className="exp-hero-bg-zoom-img w-full h-full object-cover select-none"
+                style={bgImgStyle}
+                className="exp-hero-bg-zoom-img select-none"
               />
             </div>
 
@@ -314,7 +399,47 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
             <div className="relative z-10 w-full h-full max-w-full max-h-full min-h-0 flex-1 flex flex-col justify-between overflow-y-auto lg:overflow-hidden no-scrollbar">
 
             {/* OVERVIEW CAROUSEL + HERO FOOTER */}
-            <main className="relative z-20 w-full px-3 sm:px-5 lg:px-6 pt-4 sm:pt-5 lg:pt-6 pb-1 shrink-0">
+            {/* #308 View Switcher Pill Header */}
+            <div className="flex items-center justify-between px-4 sm:px-6 pt-3 pb-2 shrink-0">
+              <div className="text-[13px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+                {isEn ? 'Experience Showcase' : 'Trình bày sự nghiệp'} ({EXPERIENCE_CAREER_MILESTONES.length} {isEn ? 'milestones' : 'cột mốc'})
+              </div>
+              <div className="u308-vs inline-flex p-0.5 rounded-full bg-slate-200/60 dark:bg-slate-800/60 border border-slate-300/40 dark:border-slate-700/40 gap-0.5">
+                <button
+                  type="button"
+                  aria-pressed={experienceViewMode === 'grid'}
+                  onClick={() => {
+                    SoundEngine.playTap();
+                    setExperienceViewMode('grid');
+                  }}
+                  className={cn(
+                    'u308-v h-7 px-3 rounded-full text-[11.5px] font-bold flex items-center gap-1.5 transition-all cursor-pointer border-0',
+                    experienceViewMode === 'grid' ? 'bg-[var(--color-primary)] text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 bg-transparent'
+                  )}
+                >
+                  <WebIcon name="layout-grid" className="w-3.5 h-3.5" />
+                  <span>{isEn ? 'Grid' : 'Lưới'}</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={experienceViewMode === 'list'}
+                  onClick={() => {
+                    SoundEngine.playTap();
+                    setExperienceViewMode('list');
+                  }}
+                  className={cn(
+                    'u308-v h-7 px-3 rounded-full text-[11.5px] font-bold flex items-center gap-1.5 transition-all cursor-pointer border-0',
+                    experienceViewMode === 'list' ? 'bg-[var(--color-primary)] text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 bg-transparent'
+                  )}
+                >
+                  <WebIcon name="list" className="w-3.5 h-3.5" />
+                  <span>{isEn ? 'List' : 'Danh sách'}</span>
+                </button>
+              </div>
+            </div>
+
+            {experienceViewMode === 'grid' ? (
+              <main className="relative z-20 w-full px-3 sm:px-5 lg:px-6 pt-2 sm:pt-3 pb-1 shrink-0">
                   <div className="relative flex items-center justify-center">
                     {/* Left Carousel Navigation Arrow */}
                     <button
@@ -338,7 +463,10 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                             isActive={idx === currentIndex}
                             isEn={isEn}
                             isDarkTheme={materialFlags.isDarkSurface}
-                            onActivateOrOpen={() => handleCardClick(idx)}
+                            cardRef={(el) => {
+                              cardRefs.current[idx] = el;
+                            }}
+                            onActivateOrOpen={(cardEl) => handleCardClick(idx, cardEl)}
                           />
                         );
                       })}
@@ -417,7 +545,25 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                       <WebIcon name="chevron-right" className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                </main>
+              </main>
+            ) : (
+              <main className="relative z-20 w-full px-3 sm:px-5 lg:px-6 pt-2 sm:pt-3 pb-6 flex-1 overflow-y-auto custom-scroll">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 w-full max-w-[1120px] mx-auto">
+                  {EXPERIENCE_CAREER_MILESTONES.map((item, idx) => (
+                    <ExperienceMilestoneCard
+                      key={item.key}
+                      item={item}
+                      isActive={idx === currentIndex}
+                      isEn={isEn}
+                      isDarkTheme={materialFlags.isDarkSurface}
+                      onActivateOrOpen={(cardEl) => handleCardClick(idx, cardEl)}
+                    />
+                  ))}
+                </div>
+              </main>
+            )}
+
+
 
                 {/* Bottom Hero Section: Kinh Nghiệm Làm Việc Typography & Active Milestone Quick Bar */}
                 <section className="relative z-10 w-full mt-auto flex-1 pointer-events-none flex items-end">
@@ -485,27 +631,28 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                 </section>
             </div>
           </div>
+
+          {/* Expanded Work Detail Card filling exact bounds of #experience-main-card */}
+          <ExperienceDetailModal
+            item={modalMilestone}
+            originRect={expandOriginRect}
+            totalCount={totalMilestones}
+            currentIndex={currentIndex}
+            isEn={isEn}
+            isDarkTheme={materialFlags.isDarkSurface}
+            onClose={closeMilestoneModal}
+            onNavigateMilestone={handleNavigateInModal}
+            onOpenProjectFromJob={
+              onOpenProjectFromJob
+                ? (projectId) => {
+                    closeMilestoneModal();
+                    onOpenProjectFromJob(projectId);
+                  }
+                : undefined
+            }
+          />
         </div>
       </div>
-
-      {/* Portal Bento Grid Milestone Detail Modal */}
-      <ExperienceDetailModal
-        item={modalMilestone}
-        totalCount={totalMilestones}
-        currentIndex={currentIndex}
-        isEn={isEn}
-        isDarkTheme={materialFlags.isDarkSurface}
-        onClose={closeMilestoneModal}
-        onNavigateMilestone={handleNavigateInModal}
-        onOpenProjectFromJob={
-          onOpenProjectFromJob
-            ? (projectId) => {
-                closeMilestoneModal();
-                onOpenProjectFromJob(projectId);
-              }
-            : undefined
-        }
-      />
     </div>
   );
 });

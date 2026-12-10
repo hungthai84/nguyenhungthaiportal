@@ -406,7 +406,7 @@ html[data-surface-depth="flat"] :is(
 /* (#home-intro-card, #home-stats-card, #home-capabilities-card,             */
 /*  #home-achievements-card)                                                 */
 /* ========================================================================= */
-html[data-card-style]:not([data-surface-kind="glass"]):not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="mica-fluent"]):not([data-card-style="dark-mica-fluent"]):not([data-card-style="deep-ocean"]):not([data-card-style="light-deep-ocean"]):not([data-card-style="soft-elevated-ui"]):not([data-card-style="dark-soft-elevated-ui"]) :is(
+html[data-card-style]:not([data-ums="active"]):not([data-surface-kind="glass"]):not([data-card-style="liquid-glass"]):not([data-card-style="dark-liquid-glass"]):not([data-card-style="mica-fluent"]):not([data-card-style="dark-mica-fluent"]):not([data-card-style="deep-ocean"]):not([data-card-style="light-deep-ocean"]):not([data-card-style="soft-elevated-ui"]):not([data-card-style="dark-soft-elevated-ui"]) :is(
   .home-hero-card,
   #home-intro-card,
   #home-stats-card,

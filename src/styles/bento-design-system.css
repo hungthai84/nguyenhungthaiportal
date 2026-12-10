@@ -355,7 +355,7 @@ html[data-surface-depth="flat"] [data-card-level="4"] {
 
 /* ------------------------------------------------------------------------- */
 /* 7. STANDARDIZED CARD ANATOMY (Header, Body, Footer) & TYPOGRAPHY CONTRACT */
-/* Driven exclusively by typographyScale.ts tokens (--fs-*, Play font)       */
+/* Driven exclusively by typographyScale.ts tokens (--fs-*, Play font, var(--fs-h4)) */
 /* ------------------------------------------------------------------------- */
 .bento-card-header {
   display: flex;

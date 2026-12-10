@@ -1700,28 +1700,6 @@ html #pdf-hero-banner .project-detail-banner-media :is(img, video) {
 
 
 @media (hover: hover) and (pointer: fine) {
-  html:not([data-surface-depth="flat"]) .hero-banner:not(:has(.banner-dropdown-menu)):hover,
-  html:not([data-surface-depth="flat"]) .banner-card:not(:has(.banner-dropdown-menu)):hover,
-  html:not([data-surface-depth="flat"]) #services-hero-banner:not(:has(.banner-dropdown-menu)):hover,
-  html:not([data-surface-depth="flat"]) #project-detail-banner:not(:has(.banner-dropdown-menu)):hover,
-  html:not([data-surface-depth="flat"]) #contact-hero-banner:not(:has(.banner-dropdown-menu)):hover,
-  html:not([data-surface-depth="flat"]) #ai-assistant-hero-banner:not(:has(.banner-dropdown-menu)):hover,
-  html:not([data-surface-depth="flat"]) #interview-questions-card:not(:has(.banner-dropdown-menu)):hover,
-  html:not([data-surface-depth="flat"])[data-card-style] .hero-banner:not(:has(.banner-dropdown-menu)):hover,
-  html:not([data-surface-depth="flat"])[data-card-style] .banner-card:not(:has(.banner-dropdown-menu)):hover,
-  html:not([data-surface-depth="flat"])[data-card-style] #services-hero-banner:not(:has(.banner-dropdown-menu)):hover,
-  html:not([data-surface-depth="flat"])[data-card-style] #project-detail-banner:not(:has(.banner-dropdown-menu)):hover,
-  html:not([data-surface-depth="flat"])[data-card-style] #contact-hero-banner:not(:has(.banner-dropdown-menu)):hover,
-  html:not([data-surface-depth="flat"])[data-card-style] #ai-assistant-hero-banner:not(:has(.banner-dropdown-menu)):hover,
-  html:not([data-surface-depth="flat"])[data-card-style] #interview-questions-card:not(:has(.banner-dropdown-menu)):hover,
-  html:not([data-surface-depth="flat"]) #contact-main-card #contact-hero-banner:not(:has(.banner-dropdown-menu)):hover,
-  html:not([data-surface-depth="flat"])[data-card-style] #contact-main-card #contact-hero-banner:not(:has(.banner-dropdown-menu)):hover {
-    transform: translate3d(0, -3px, 0) !important;
-    z-index: 60 !important;
-    box-shadow: var(--elev-banner-card-hover, var(--elev-card-l2-hover, 0 20px 40px rgba(0, 0, 0, 0.2))) !important;
-    border-color: color-mix(in srgb, var(--color-primary, #4973FF) 36%, var(--surface-secondary-border, var(--border-color))) !important;
-  }
-
   html :is(.hero-banner, .banner-card, [id$="-hero-banner"]):has(.banner-dropdown-menu) {
     transform: none !important;
     z-index: 250 !important;
@@ -6579,7 +6557,7 @@ html:root body #horoscope-page-shell,
 html:root[data-card-style] body #horoscope-page-shell,
 html:root body #horoscope-page-container,
 html:root[data-card-style] body #horoscope-page-container {
-  --about-card-w: 100%;
+  --about-card-w: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px))));
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
@@ -6587,11 +6565,12 @@ html:root[data-card-style] body #horoscope-page-container {
   max-height: 100% !important;
   min-height: 0 !important;
   flex: 1 1 0% !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
   padding: 0px !important;
-  justify-content: stretch !important;
-  overflow: visible !important;
+  justify-content: center !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
   border: none !important;
   outline: none !important;
   border-radius: 0px !important;
@@ -6605,7 +6584,7 @@ html:root[data-card-style] body #horoscope-page-container {
   html:root[data-card-style] body #horoscope-page-shell,
   html:root body #horoscope-page-container,
   html:root[data-card-style] body #horoscope-page-container {
-    --about-card-w: 100%;
+    --about-card-w: var(--home-main-card-w, calc(100vw - 16px));
   }
 }
 
@@ -6614,7 +6593,7 @@ html:root[data-card-style] body #horoscope-page-container {
   html:root[data-card-style] body #horoscope-page-shell,
   html:root body #horoscope-page-container,
   html:root[data-card-style] body #horoscope-page-container {
-    --about-card-w: 100%;
+    --about-card-w: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px))));
   }
 }
 
@@ -6814,22 +6793,25 @@ html.dark:root[data-card-style] body #experience-main-card #experience-main-scro
   box-sizing: border-box !important;
 }
 
+#experience-main-scroll-viewport .exp-hero-bg-stage {
+  overflow: hidden;
+}
+
 #experience-main-scroll-viewport .exp-hero-bg-zoom-img {
-  width: 100% !important;
-  height: 100% !important;
+  position: absolute;
   max-width: none !important;
-  object-fit: cover !important;
-  object-position: 50% 50% !important;
-  transform: none !important;
+  pointer-events: none;
+  user-select: none;
   animation: none !important;
-  filter: contrast(1.12) saturate(1.08) brightness(1.02);
+  transition: width 160ms ease-out, height 160ms ease-out, left 160ms ease-out, top 160ms ease-out;
+  filter: contrast(1.1) saturate(1.06) brightness(1.02);
   image-rendering: high-quality;
 }
 
 @media (prefers-reduced-motion: reduce) {
   #experience-main-scroll-viewport .exp-hero-bg-zoom-img {
     animation: none !important;
-    transform: none !important;
+    transition: none !important;
   }
 }
 
@@ -7745,8 +7727,8 @@ html:root body [data-main-card="true"]:not(#pdf-page-container):not(#app-header)
 }
 
 html:root body #horoscope-cards-track > :is([data-main-card="true"], [id^="horoscope-card-"]) {
-  margin-left: auto !important;
-  margin-right: auto !important;
+  margin-left: 0px !important;
+  margin-right: 0px !important;
 }
 
 html:root body #about-cards-track > :is([data-main-card="true"], #about-intro-card-1, #about-intro-card-2) {
@@ -12247,11 +12229,7 @@ html:root[data-card-style] body :is(#contact-hero-banner, #ai-assistant-hero-ban
   transition: opacity 0.45s ease, transform 0.7s ease !important;
 }
 
-html:root body :is(#contact-hero-banner, #ai-assistant-hero-banner):hover .project-detail-banner-media :is(img, video),
-html:root[data-card-style] body :is(#contact-hero-banner, #ai-assistant-hero-banner):hover .project-detail-banner-media :is(img, video) {
-  opacity: 1 !important;
-  transform: translateZ(0) scale(1.02) !important;
-}
+/* Hover zoom disabled on contact and AI assistant banner media */
 
 /* ========================================================================= */
 /* AUTHORITATIVE LEVEL-1 SHELL SURFACE PARITY (HEADER · MAIN CARD · FOOTER)  */
@@ -14986,30 +14964,7 @@ html:root:not([data-material-id="bento"]) body .nht-theme-subcard:nth-of-type(3n
   border-color: rgba(255, 255, 255, 0.25) !important;
 }
 
-/* ========================================================================= */
-/* THU NHỎ KÍCH THƯỚC CARD HỆ THỐNG XUỐNG 1/2 KÍCH THƯỚC (DR. MARIO PILL CARDS) */
-/* ========================================================================= */
-#systems-page-container #systems-pill-cards-grid.drmario-v2-container {
-  transform: scale(0.7) !important;
-  transform-origin: top center !important;
-  max-width: 140% !important;
-  width: 140% !important;
-  margin-left: -20% !important;
-  margin-right: -20% !important;
-  margin-bottom: -28% !important;
-}
-
-@media (min-width: 1280px) {
-  #systems-page-container #systems-pill-cards-grid.drmario-v2-container {
-    transform: scale(0.55) !important;
-    transform-origin: top center !important;
-    max-width: 180% !important;
-    width: 180% !important;
-    margin-left: -40% !important;
-    margin-right: -40% !important;
-    margin-bottom: -40% !important;
-  }
-}
+/* Systems pill grid uses native container-query responsive grid tracks in systems-drmario-pills.css */
 
 /* ========================================================================= */
 /* XÓA HIỆU ỨNG RÊ CHUỘT CỦA TẤT CẢ ĐỐI TƯỢNG CARD Ở TẤT CẢ GIAO DIỆN          */
@@ -15072,4 +15027,108 @@ html:root:not([data-material-id="bento"]) body .nht-theme-subcard:nth-of-type(3n
   transform: none !important;
   translate: none !important;
   scale: none !important;
+}
+
+/* ========================================================================= */
+/* XÓA TOÀN BỘ HIỆU ỨNG RÊ CHUỘT VÀO BANNER Ở TẤT CẢ CÁC GIAO DIỆN WEBSITE   */
+/* ========================================================================= */
+html:root body :is(
+  .banner-card,
+  .hero-banner,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner,
+  #contact-hero-banner,
+  #ai-assistant-hero-banner,
+  #quote-banner-slide-1,
+  #about-hero-banner,
+  #interview-questions-card
+):hover,
+html:root[data-card-style] body :is(
+  .banner-card,
+  .hero-banner,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner,
+  #contact-hero-banner,
+  #ai-assistant-hero-banner,
+  #quote-banner-slide-1,
+  #about-hero-banner,
+  #interview-questions-card
+):hover,
+html.dark:root[data-card-style] body :is(
+  .banner-card,
+  .hero-banner,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner,
+  #contact-hero-banner,
+  #ai-assistant-hero-banner,
+  #quote-banner-slide-1,
+  #about-hero-banner,
+  #interview-questions-card
+):hover {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+html:root body :is(
+  .banner-card,
+  .hero-banner,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner,
+  #contact-hero-banner,
+  #ai-assistant-hero-banner,
+  #quote-banner-slide-1,
+  #about-hero-banner,
+  #interview-questions-card
+):hover::before,
+html:root body :is(
+  .banner-card,
+  .hero-banner,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner,
+  #contact-hero-banner,
+  #ai-assistant-hero-banner,
+  #quote-banner-slide-1,
+  #about-hero-banner,
+  #interview-questions-card
+):hover::after {
+  opacity: 0 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+html:root body :is(
+  .banner-card,
+  .hero-banner,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner,
+  #contact-hero-banner,
+  #ai-assistant-hero-banner,
+  #quote-banner-slide-1,
+  #about-hero-banner,
+  #interview-questions-card
+):hover .project-detail-banner-media :is(img, video),
+html:root[data-card-style] body :is(
+  .banner-card,
+  .hero-banner,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner,
+  #contact-hero-banner,
+  #ai-assistant-hero-banner,
+  #quote-banner-slide-1,
+  #about-hero-banner,
+  #interview-questions-card
+):hover .project-detail-banner-media :is(img, video) {
+  transform: none !important;
+  scale: none !important;
+  filter: none !important;
 }

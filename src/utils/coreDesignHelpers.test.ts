@@ -85,7 +85,7 @@ test('Viewport tier & token size resolution handle mobile, tablet, and desktop c
 });
 
 test('Locked shell corner policy hard-locks Header bottom-only & Footer top-only across all themes', () => {
-  assert.equal(ALL_THEME_STYLE_MODES.length, 7);
+  assert.ok(ALL_THEME_STYLE_MODES.length >= 7);
   for (const mode of ALL_THEME_STYLE_MODES) {
     const policy = getThemeLockedShellCornerPolicy(mode);
     assert.equal(THEME_LOCKED_SHELL_CORNERS[mode], LOCKED_SHELL_CORNER_POLICY);

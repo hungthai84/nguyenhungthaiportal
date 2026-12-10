@@ -133,6 +133,12 @@ const STALE_SURFACE_DEPTH_PROPS = [
 ];
 
 const CUSTOM_SURFACE_PROPS = [
+  '--ums-shell-bg',
+  '--ums-header-bg',
+  '--ums-main-bg',
+  '--ums-footer-bg',
+  '--shell-surface-bg',
+  '--unified-surface-bg',
   '--bg-main',
   '--bg-card',
   '--bg-card-hover',
@@ -144,6 +150,7 @@ const CUSTOM_SURFACE_PROPS = [
   '--surface-secondary-bg',
   '--surface-tertiary-bg',
   '--glass-main-bg',
+  '--glass-background',
   '--surface-card-glass',
   '--text-primary',
   '--text-heading',
@@ -337,16 +344,22 @@ export function applySurfaceDepthToDom(
 export function applyGlassCssVariables(
   mode: CardStyleMode,
   settings: GlassCustomization,
-  targets?: DomTargetPair | null
+  targets?: DomTargetPair | null,
+  options?: {
+    supportsBlur?: boolean;
+    supportsCustomization?: boolean;
+  }
 ): void {
   const pair = targets !== undefined ? targets : getBrowserDomTargets();
   if (!pair) return;
   const root = pair.root;
   const resolved = resolveTheme(mode);
   const { capabilities } = resolved;
-  const defaults = THEME_DEFAULT_GLASS_SETTINGS[mode] || { cardOpacity: 13, blurIntensity: 18 };
+  const supportsBlur = options?.supportsBlur ?? capabilities.blur;
+  const supportsCustomization = options?.supportsCustomization ?? capabilities.customization;
+  const defaults = THEME_DEFAULT_GLASS_SETTINGS[mode] || { cardOpacity: 74, blurIntensity: 22 };
   const isCustomOpacity = settings.cardOpacity !== defaults.cardOpacity;
-  const isCustomBlur = capabilities.blur && settings.blurIntensity !== defaults.blurIntensity;
+  const isCustomBlur = supportsBlur && settings.blurIntensity !== defaults.blurIntensity;
 
   if (isCustomBlur) {
     const blur = settings.blurIntensity;
@@ -373,7 +386,7 @@ export function applyGlassCssVariables(
     root.style.removeProperty('--surface-interactive-blur');
   }
 
-  if (capabilities.customization && isCustomOpacity) {
+  if (supportsCustomization && isCustomOpacity) {
     const alpha = Math.max(0.1, Math.min(1, settings.cardOpacity / 100));
     const subcardAlpha = Math.max(0.1, Math.min(1, alpha * 1.02));
     const headerAlpha = alpha;
@@ -595,15 +608,14 @@ export function applyCustomSurfaceColorVariables(
   const neuDarkShadow = darkSurface
     ? `rgba(0, 0, 0, 0.65)`
     : `rgba(${clampByteVal(rgb.r - 61)}, ${clampByteVal(rgb.g - 52)}, ${clampByteVal(rgb.b - 38)}, 0.62)`;
-  const mainBg = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${darkSurface ? 0.78 : 0.72})`;
-  const cardBg = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${darkSurface ? 0.84 : 0.8})`;
+  const shellBg = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${darkSurface ? 0.82 : 0.78})`;
+  const cardBg = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${darkSurface ? 0.86 : 0.82})`;
   const cardHover = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${darkSurface ? 0.92 : 0.9})`;
   const subR = darkSurface ? clampByteVal(rgb.r + 12) : clampByteVal(rgb.r - 4);
   const subG = darkSurface ? clampByteVal(rgb.g + 14) : clampByteVal(rgb.g - 3);
   const subB = darkSurface ? clampByteVal(rgb.b + 18) : clampByteVal(rgb.b - 1);
   const subcardBg = `rgba(${subR}, ${subG}, ${subB}, 0.88)`;
   const subcardHover = `rgba(${subR}, ${subG}, ${subB}, 0.95)`;
-  const chromeBg = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${darkSurface ? 0.86 : 0.84})`;
 
   const textPrimary = darkSurface ? '#F8FAFC' : '#0F172A';
   const textHeading = darkSurface ? '#FFFFFF' : '#0F172A';
@@ -618,9 +630,19 @@ export function applyCustomSurfaceColorVariables(
     el.style.setProperty('--neu-surface', solidHex, 'important');
     el.style.setProperty('--neu-shadow-light', neuLightShadow, 'important');
     el.style.setProperty('--neu-shadow-dark', neuDarkShadow, 'important');
-    el.style.setProperty('--bg-main', mainBg, 'important');
-    el.style.setProperty('--surface-primary-bg', mainBg, 'important');
-    el.style.setProperty('--glass-main-bg', mainBg, 'important');
+    // Strict Shell Parity: Header === Main Card === Footer via --ums-shell-bg
+    el.style.setProperty('--ums-shell-bg', shellBg, 'important');
+    el.style.setProperty('--ums-header-bg', shellBg, 'important');
+    el.style.setProperty('--ums-main-bg', shellBg, 'important');
+    el.style.setProperty('--ums-footer-bg', shellBg, 'important');
+    el.style.setProperty('--shell-surface-bg', shellBg, 'important');
+    el.style.setProperty('--unified-surface-bg', shellBg, 'important');
+    el.style.setProperty('--bg-main', shellBg, 'important');
+    el.style.setProperty('--bg-header', shellBg, 'important');
+    el.style.setProperty('--bg-footer', shellBg, 'important');
+    el.style.setProperty('--surface-primary-bg', shellBg, 'important');
+    el.style.setProperty('--glass-main-bg', shellBg, 'important');
+    el.style.setProperty('--glass-background', shellBg, 'important');
     el.style.setProperty('--bg-card', cardBg, 'important');
     el.style.setProperty('--surface-secondary-bg', cardBg, 'important');
     el.style.setProperty('--surface-card-glass', cardBg, 'important');
@@ -628,8 +650,6 @@ export function applyCustomSurfaceColorVariables(
     el.style.setProperty('--bg-subcard', subcardBg, 'important');
     el.style.setProperty('--surface-tertiary-bg', subcardBg, 'important');
     el.style.setProperty('--bg-subcard-hover', subcardHover, 'important');
-    el.style.setProperty('--bg-header', chromeBg, 'important');
-    el.style.setProperty('--bg-footer', chromeBg, 'important');
     el.style.setProperty('--text-primary', textPrimary, 'important');
     el.style.setProperty('--text-heading', textHeading, 'important');
     el.style.setProperty('--text-secondary', textSecondary, 'important');

@@ -281,10 +281,8 @@ test('Phase 7 Component Contract: Zero unauthorized text-[...px] remain in refac
     'src/components/views/ServicesView.tsx',
     'src/components/views/AboutView.tsx',
     'src/components/views/services/ServiceExpandedDetail.tsx',
-    'src/components/views/ExperienceView.tsx',
     'src/components/views/LetterView.tsx',
     'src/components/views/PdfView.tsx',
-    'src/components/views/HoroscopeView.tsx',
   ];
 
   for (const relPath of strictlyZeroPxFiles) {

@@ -189,6 +189,12 @@ export function buildMaterialCssVars(
     '--material-border': tokens.borderColor,
     '--material-sheen': reflection.sheenGradient,
 
+    // Global Shell Surface Parity Single Source of Truth (Header === Main Card === Footer)
+    '--ums-shell-bg': surfaces.main.background,
+    '--ums-header-bg': surfaces.main.background,
+    '--ums-main-bg': surfaces.main.background,
+    '--ums-footer-bg': surfaces.main.background,
+
     // Shell Parity Tokens (Header === Main Card === Footer)
     '--shell-surface-bg': surfaces.main.background,
     '--shell-surface-border': surfaces.main.borderColor,
@@ -236,8 +242,8 @@ export function buildMaterialCssVars(
 
     // Semantic Component Surface Tokens (non-brand surface only)
     '--bg-main': surfaces.main.background,
-    '--bg-header': surfaces.header.background,
-    '--bg-footer': surfaces.header.background,
+    '--bg-header': surfaces.main.background,
+    '--bg-footer': surfaces.main.background,
     '--bg-card': surfaces.section.background,
     '--bg-card-hover': surfaces.section.background,
     '--bg-subcard': surfaces.subcard.background,
@@ -310,13 +316,18 @@ export function buildMaterialCssVars(
   };
 
   // Emit dedicated per-role tokens for all 12 Surface Hierarchy Roles
+  // Header, Main Card, and Footer are strictly locked to identical --ums-shell-bg parity.
+  const shellRoleBg = surfaces.main.background;
+  const shellRoleBorder = surfaces.main.borderColor;
+  const shellRoleShadow = surfaces.main.shadow;
   for (const role of MATERIAL_SURFACE_ROLES) {
     const r = surfaces[role];
+    const isShellRole = role === 'header' || role === 'main';
     const roleBackdrop = buildBackdropValue(r.blur, r.saturation, supportsBlur);
-    vars[`--ums-${role}-bg`] = r.background;
+    vars[`--ums-${role}-bg`] = isShellRole ? shellRoleBg : r.background;
     vars[`--ums-${role}-tint`] = r.tint;
-    vars[`--ums-${role}-border`] = r.borderColor;
-    vars[`--ums-${role}-shadow`] = r.shadow;
+    vars[`--ums-${role}-border`] = isShellRole ? shellRoleBorder : r.borderColor;
+    vars[`--ums-${role}-shadow`] = isShellRole ? shellRoleShadow : r.shadow;
     if (r.hoverShadow) {
       vars[`--ums-${role}-shadow-hover`] = r.hoverShadow;
     }

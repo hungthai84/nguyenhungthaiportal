@@ -3,9 +3,7 @@
 /* Canonical Card Structural Tokens are owned solely by src/styles/tokens.css */
 /* ========================================================================= */
 
-:root,
-html,
-body {
+:root {
   --card-radius: 14px;
   --subcard-radius: 14px;
   --mini-card-radius: 14px;

@@ -53,6 +53,9 @@ import {
   normalizeCardStyle,
 } from '../config/ui/cardStyles';
 import {
+  DEFAULT_GLOBAL_GLASS_SETTINGS,
+  GLOBAL_DESIGN_CONFIG_SYNC_EVENT,
+  type GlobalDesignConfig,
   type GlassCustomizationMap,
   type ThemeCornerRadiusMap,
   clampCornerRadius,
@@ -61,6 +64,8 @@ import {
   clearLegacyResetKeysForActiveTheme,
   getSystemPrefersDark,
   getThemeCustomizationForId,
+  migrateToGlobalDesignConfig,
+  patchGlobalDesignConfig,
   patchThemeCustomizationForId,
   persistActiveThemeSelection,
   persistActiveWallpaper,
@@ -72,16 +77,14 @@ import {
   persistGlassCustomizationsMap,
   persistVisualThemeMode,
   persistWaveMotion,
+  readGlobalDesignConfig,
   readInitialCardStyle,
   readInitialColorSchemeMode,
   readStoredAutoTimeTheme,
-  readStoredCardEffect,
-  readStoredCustomColor,
-  readStoredGlassCustomizations,
-  readStoredThemeCornerRadii,
-  readStoredWaveMotion,
   resetAllThemeCustomizationsInStorage,
-  resetThemeCustomizationForId,
+  resetGlobalDesignConfig,
+  resolveEffectiveColorSchemeIsDark,
+  resolveFixedDesignSystemStyle,
   sanitizeCardEffect,
   sanitizeWaveMotion,
 } from '../config/ui/themePersistence';
@@ -107,10 +110,7 @@ import type {
 } from '../config/ui/material.types';
 import {
   DEFAULT_MATERIAL_ID,
-  FIXED_DESIGN_SYSTEM_DARK_STYLE,
-  FIXED_DESIGN_SYSTEM_LIGHT_STYLE,
   MATERIAL_SYNC_EVENT,
-  getMaterialNativeAppearance,
 } from '../config/ui/materialTokens';
 import {
   mapLegacyThemeToMaterialId,
@@ -134,27 +134,6 @@ import {
 function getDefaultWallpaperForTheme(mode: CardStyleMode): WallpaperPreset {
   const targetId = THEME_DEFAULT_WALLPAPER_ID[mode];
   return WALLPAPER_PRESETS_LIST.find((w) => w.id === targetId) || WALLPAPER_PRESETS_LIST[0];
-}
-
-const MATERIAL_THEME_STYLE_PAIR: Record<
-  string,
-  { light: CardStyleMode; dark: CardStyleMode }
-> = {
-  'dong-son-bronze': { light: 'light-dong-son-bronze', dark: 'dong-son-bronze' },
-  'cowhide-leather': { light: 'light-cowhide-leather', dark: 'cowhide-leather' },
-  'mica-fluent': { light: 'mica-fluent', dark: 'dark-mica-fluent' },
-  bento: { light: 'mica-fluent', dark: 'dark-mica-fluent' },
-  'soft-plastic': { light: 'mica-fluent', dark: 'dark-mica-fluent' },
-};
-
-function getThemeStyleForMaterial(matId: MaterialId, wantDark: boolean): CardStyleMode {
-  const pair = MATERIAL_THEME_STYLE_PAIR[matId];
-  if (pair) return wantDark ? pair.dark : pair.light;
-  return resolveFixedDesignSystemStyle(wantDark);
-}
-
-function getDefaultWallpaperForMaterial(matId: MaterialId, wantDark: boolean): WallpaperPreset {
-  return getDefaultWallpaperForTheme(getThemeStyleForMaterial(matId, wantDark));
 }
 
 function resolveStoredWallpaperForTheme(
@@ -191,10 +170,6 @@ function resolveStoredWallpaperForTheme(
 
 function resolveCardStyleDark(style: CardStyleMode): boolean {
   return Boolean(CARD_STYLES_MAP[style]?.isDark);
-}
-
-function resolveFixedDesignSystemStyle(isDarkAppearance: boolean): CardStyleMode {
-  return isDarkAppearance ? FIXED_DESIGN_SYSTEM_DARK_STYLE : FIXED_DESIGN_SYSTEM_LIGHT_STYLE;
 }
 
 export interface ThemeContextType {
@@ -256,12 +231,10 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     const rawSchemeMode = readInitialColorSchemeMode();
     const rawCardStyle = readInitialCardStyle(rawSchemeMode);
     const migrated = migrateMaterialFromLegacyStorage();
-    const nativeAppearance = getMaterialNativeAppearance(migrated.materialId);
-    const initialDark = nativeAppearance === 'dark';
-    const schemeMode: ColorSchemeMode = initialDark ? 'dark' : 'light';
-    const canonicalStyle = getThemeStyleForMaterial(migrated.materialId, initialDark);
+    const initialDark = resolveEffectiveColorSchemeIsDark(rawSchemeMode, getSystemPrefersDark());
+    const canonicalStyle = resolveFixedDesignSystemStyle(initialDark);
     initialBootRef.current = {
-      schemeMode,
+      schemeMode: rawSchemeMode,
       rawCardStyle,
       cardStyle: canonicalStyle,
       materialId: migrated.materialId,
@@ -280,11 +253,13 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     initialBootRef.current.materialId
   );
 
+  const [globalDesignConfig, setGlobalDesignConfigState] = useState<GlobalDesignConfig>(() =>
+    migrateToGlobalDesignConfig()
+  );
+
   const [activeWallpaper, setActiveWallpaper] = useState<WallpaperPreset>(() => {
     const initialStyle = initialBootRef.current!.cardStyle;
     const rawStyle = initialBootRef.current!.rawCardStyle;
-    const initialMaterial = initialBootRef.current!.materialId;
-    const initialDark = resolveCardStyleDark(initialStyle);
     const perCanonical = getThemeCustomizationForId(initialStyle);
     if (
       perCanonical.wallpaper &&
@@ -303,12 +278,8 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         return resolveStoredWallpaperForTheme(initialStyle, perLegacy.wallpaper);
       }
     }
-    return getDefaultWallpaperForMaterial(initialMaterial, initialDark);
+    return getDefaultWallpaperForTheme(initialStyle);
   });
-
-  const [glassCustomizations, setGlassCustomizations] = useState<GlassCustomizationMap>(() =>
-    readStoredGlassCustomizations()
-  );
 
   const surfaceDepth: SurfaceDepthMode = getThemeNativeSurfaceDepth(cardStyle);
 
@@ -316,51 +287,12 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     readStoredAutoTimeTheme()
   );
 
-  const [themeCornerRadii, setThemeCornerRadii] = useState<ThemeCornerRadiusMap>(() =>
-    readStoredThemeCornerRadii()
-  );
-
-  const [waveMotion, setWaveMotionState] = useState<WaveMotionMode>(() =>
-    readStoredWaveMotion()
-  );
-
-  const [customSurfaceColor, setCustomSurfaceColorState] = useState<string>(() => {
-    const canonicalColor = readStoredCustomColor(
-      CUSTOM_SURFACE_COLOR_STORAGE_KEY,
-      undefined,
-      initialBootRef.current!.cardStyle
-    );
-    if (canonicalColor !== 'default') return canonicalColor;
-    if (initialBootRef.current!.rawCardStyle !== initialBootRef.current!.cardStyle) {
-      return readStoredCustomColor(
-        CUSTOM_SURFACE_COLOR_STORAGE_KEY,
-        undefined,
-        initialBootRef.current!.rawCardStyle
-      );
-    }
-    return 'default';
-  });
-
-  const [customPrimaryColor, setCustomPrimaryColorState] = useState<string>(() => {
-    const canonicalColor = readStoredCustomColor(
-      CUSTOM_PRIMARY_COLOR_STORAGE_KEY,
-      undefined,
-      initialBootRef.current!.cardStyle
-    );
-    if (canonicalColor !== 'default') return canonicalColor;
-    if (initialBootRef.current!.rawCardStyle !== initialBootRef.current!.cardStyle) {
-      return readStoredCustomColor(
-        CUSTOM_PRIMARY_COLOR_STORAGE_KEY,
-        undefined,
-        initialBootRef.current!.rawCardStyle
-      );
-    }
-    return 'default';
-  });
-
-  const [cardEffect, setCardEffectState] = useState<CardEffectMode>(() =>
-    readStoredCardEffect(initialBootRef.current!.cardStyle)
-  );
+  const glassSettings = globalDesignConfig.glass;
+  const cornerRadius = globalDesignConfig.cornerRadius.global;
+  const waveMotion = globalDesignConfig.effects.waveMotion;
+  const customSurfaceColor = globalDesignConfig.brandColors.customSurfaceColor;
+  const customPrimaryColor = globalDesignConfig.brandColors.customPrimaryColor;
+  const cardEffect = globalDesignConfig.effects.cardEffect;
 
   const activeWallpaperRef = useRef<WallpaperPreset>(activeWallpaper);
   useEffect(() => {
@@ -401,18 +333,12 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   );
 
   /**
-   * UMS Material switcher with native Light/Dark appearance mapping per material:
-   * - 'dong-son-bronze' -> Light ('light-dong-son-bronze')
-   * - 'cowhide-leather' -> Dark ('cowhide-leather')
-   * - 'mica-fluent'     -> Light ('mica-fluent')
-   * - 'bento'           -> Dark ('dark-mica-fluent')
+   * UMS Material switcher ONLY updates surface material preset ID (--ums-shell-bg & 12 roles).
+   * Never mutates Light/Dark appearance, Global Design System settings, brand colors, corner radius, or wallpaper.
    */
   const setMaterial = useCallback((id: MaterialId) => {
     if (!isValidMaterialId(id)) return;
-    const wantDark = getMaterialNativeAppearance(id) === 'dark';
-    const nextScheme: ColorSchemeMode = wantDark ? 'dark' : 'light';
-    const nextStyle = getThemeStyleForMaterial(id, wantDark);
-    if (materialIdRef.current === id && cardStyleRef.current === nextStyle) return;
+    if (materialIdRef.current === id) return;
 
     triggerThemeCrossFade(560);
     triggerMaterialTransition();
@@ -420,51 +346,6 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     setMaterialIdState(id);
     persistMaterialId(id);
     window.dispatchEvent(new CustomEvent(MATERIAL_SYNC_EVENT, { detail: id }));
-
-    const currentWp = activeWallpaperRef.current;
-    const isManualCustomWp =
-      Boolean(currentWp?.id) &&
-      currentWp.id !== 'none' &&
-      !currentWp.id.startsWith('theme-bg-') &&
-      currentWp.id !== THEME_DEFAULT_WALLPAPER_ID[cardStyleRef.current];
-
-    const nextWp =
-      currentWp?.id === 'none' || isManualCustomWp
-        ? currentWp
-        : getDefaultWallpaperForMaterial(id, wantDark);
-
-    const nextDefaultEffect = THEME_CARD_SPECS[nextStyle]?.defaultCardEffect || DEFAULT_CARD_EFFECT;
-    const nextEffect = sanitizeCardEffect(cardEffectRef.current, nextStyle);
-    persistActiveThemeSelection({
-      themeId: nextStyle,
-      colorSchemeMode: nextScheme,
-      isDark: wantDark,
-      isManualSwitch: false,
-      hasCustomWallpaper: isManualCustomWp,
-      customSurfaceColor: customSurfaceColorRef.current,
-      customPrimaryColor: 'default',
-      cardEffect: nextEffect,
-      defaultCardEffect: nextDefaultEffect,
-      wallpaper: nextWp,
-    });
-    cardStyleRef.current = nextStyle;
-    setCardStyleState(nextStyle);
-    setColorSchemeModeState(nextScheme);
-    // Reset any previous custom primary override so the material's own dedicated or 14-color palette takes effect cleanly
-    if (customPrimaryColorRef.current !== 'default') {
-      customPrimaryColorRef.current = 'default';
-      setCustomPrimaryColorState('default');
-      window.dispatchEvent(new CustomEvent(CUSTOM_PRIMARY_COLOR_SYNC_EVENT, { detail: 'default' }));
-    }
-    window.dispatchEvent(new CustomEvent(CARD_STYLE_SYNC_EVENT, { detail: nextStyle }));
-    window.dispatchEvent(new CustomEvent(COLOR_SCHEME_MODE_SYNC_EVENT, { detail: nextScheme }));
-
-    if (nextWp && nextWp.id !== currentWp?.id) {
-      persistActiveWallpaper(nextWp, { isManualCustom: false });
-      activeWallpaperRef.current = nextWp;
-      setActiveWallpaper(nextWp);
-      window.dispatchEvent(new CustomEvent(WALLPAPER_SYNC_EVENT, { detail: nextWp }));
-    }
   }, []);
 
   const resetMaterial = useCallback(() => {
@@ -473,21 +354,24 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
   const setWaveMotion = useCallback((mode: WaveMotionMode) => {
     const valid = sanitizeWaveMotion(mode);
-    setWaveMotionState(valid);
+    const updated = patchGlobalDesignConfig({ effects: { waveMotion: valid } });
+    setGlobalDesignConfigState(updated);
     persistWaveMotion(valid);
     window.dispatchEvent(new CustomEvent(WAVE_MOTION_SYNC_EVENT, { detail: valid }));
   }, []);
 
   const setCustomSurfaceColor = useCallback((rawColor: string) => {
     const nextVal = rawColor !== 'default' && parseHexRgb(rawColor) ? rawColor.toUpperCase() : 'default';
-    setCustomSurfaceColorState(nextVal);
+    const updated = patchGlobalDesignConfig({ brandColors: { customSurfaceColor: nextVal } });
+    setGlobalDesignConfigState(updated);
     persistCustomSurfaceColor(cardStyleRef.current, nextVal);
     window.dispatchEvent(new CustomEvent(CUSTOM_SURFACE_COLOR_SYNC_EVENT, { detail: nextVal }));
   }, []);
 
   const setCustomPrimaryColor = useCallback((rawColor: string) => {
     const nextVal = rawColor !== 'default' && parseHexRgb(rawColor) ? rawColor.toUpperCase() : 'default';
-    setCustomPrimaryColorState(nextVal);
+    const updated = patchGlobalDesignConfig({ brandColors: { customPrimaryColor: nextVal } });
+    setGlobalDesignConfigState(updated);
     persistCustomPrimaryColor(cardStyleRef.current, nextVal);
     window.dispatchEvent(new CustomEvent(CUSTOM_PRIMARY_COLOR_SYNC_EVENT, { detail: nextVal }));
   }, []);
@@ -495,38 +379,47 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   const setCardEffect = useCallback((effect: CardEffectMode) => {
     const active = cardStyleRef.current;
     const valid = sanitizeCardEffect(effect, active);
-    const defaultEffect = THEME_CARD_SPECS[active]?.defaultCardEffect || 'float';
-    setCardEffectState(valid);
+    const defaultEffect = THEME_CARD_SPECS[active]?.defaultCardEffect || 'auto';
+    const updated = patchGlobalDesignConfig({ effects: { cardEffect: valid } });
+    setGlobalDesignConfigState(updated);
     persistCardEffect(active, valid, defaultEffect);
     window.dispatchEvent(new CustomEvent(CARD_EFFECT_SYNC_EVENT, { detail: valid }));
   }, []);
 
   const resetInterfaceCustomColors = useCallback(() => {
-    setCustomSurfaceColor('default');
-    setCustomPrimaryColor('default');
-    setCardEffect(THEME_CARD_SPECS[cardStyleRef.current]?.defaultCardEffect || 'default');
-  }, [setCustomSurfaceColor, setCustomPrimaryColor, setCardEffect]);
+    const defaultEffect: CardEffectMode = DEFAULT_CARD_EFFECT;
+    const updated = patchGlobalDesignConfig({
+      brandColors: { customSurfaceColor: 'default', customPrimaryColor: 'default' },
+      effects: { cardEffect: defaultEffect },
+    });
+    setGlobalDesignConfigState(updated);
+    persistCustomSurfaceColor(cardStyleRef.current, 'default');
+    persistCustomPrimaryColor(cardStyleRef.current, 'default');
+    persistCardEffect(cardStyleRef.current, defaultEffect, defaultEffect);
+    window.dispatchEvent(new CustomEvent(CUSTOM_SURFACE_COLOR_SYNC_EVENT, { detail: 'default' }));
+    window.dispatchEvent(new CustomEvent(CUSTOM_PRIMARY_COLOR_SYNC_EVENT, { detail: 'default' }));
+    window.dispatchEvent(new CustomEvent(CARD_EFFECT_SYNC_EVENT, { detail: defaultEffect }));
+  }, []);
 
   const setCornerRadius = useCallback((rawRadius: number, targetMode?: CardStyleMode) => {
     const mode = targetMode || cardStyleRef.current;
     const clamped = clampCornerRadius(rawRadius);
+    const updated = patchGlobalDesignConfig({
+      cornerRadius: {
+        global: clamped,
+        headerBottom: clamped,
+        footerTop: clamped,
+      },
+    });
+    setGlobalDesignConfigState(updated);
     patchThemeCustomizationForId(mode, {
       cornerRadius: clamped === DEFAULT_CORNER_RADIUS ? undefined : clamped,
     });
-    setThemeCornerRadii((prev) => {
-      const nextMap: ThemeCornerRadiusMap = { ...prev };
-      if (clamped === DEFAULT_CORNER_RADIUS) {
-        delete nextMap[mode];
-      } else {
-        nextMap[mode] = clamped;
-      }
-      persistCornerRadiusMap(nextMap);
-      window.dispatchEvent(new CustomEvent(THEME_CORNER_RADIUS_SYNC_EVENT, { detail: nextMap }));
-      if (mode === cardStyleRef.current) {
-        window.dispatchEvent(new CustomEvent(GLOBAL_CORNER_RADIUS_SYNC_EVENT, { detail: clamped }));
-      }
-      return nextMap;
-    });
+    const nextMap: ThemeCornerRadiusMap =
+      clamped === DEFAULT_CORNER_RADIUS ? {} : { [mode]: clamped };
+    persistCornerRadiusMap(nextMap);
+    window.dispatchEvent(new CustomEvent(THEME_CORNER_RADIUS_SYNC_EVENT, { detail: nextMap }));
+    window.dispatchEvent(new CustomEvent(GLOBAL_CORNER_RADIUS_SYNC_EVENT, { detail: clamped }));
   }, []);
 
   const resetCornerRadius = useCallback(
@@ -536,59 +429,16 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     [setCornerRadius]
   );
 
-  const resetThemeCustomization = useCallback((targetMode?: CardStyleMode) => {
-    const mode = normalizeCardStyle(targetMode || cardStyleRef.current);
-    resetThemeCustomizationForId(mode);
-
-    setGlassCustomizations((prev) => {
-      if (!prev[mode]) return prev;
-      const nextMap = { ...prev };
-      delete nextMap[mode];
-      persistGlassCustomizationsMap(nextMap);
-      window.dispatchEvent(new CustomEvent(GLASS_CUSTOMIZATION_SYNC_EVENT, { detail: nextMap }));
-      return nextMap;
-    });
-
-    setThemeCornerRadii((prev) => {
-      if (prev[mode] === undefined) return prev;
-      const nextMap = { ...prev };
-      delete nextMap[mode];
-      persistCornerRadiusMap(nextMap);
-      window.dispatchEvent(new CustomEvent(THEME_CORNER_RADIUS_SYNC_EVENT, { detail: nextMap }));
-      return nextMap;
-    });
-
-    if (mode === cardStyleRef.current) {
-      const defaultWp = getDefaultWallpaperForMaterial(materialIdRef.current, resolveCardStyleDark(mode));
-      const defaultEffect = THEME_CARD_SPECS[mode]?.defaultCardEffect || DEFAULT_CARD_EFFECT;
-      activeWallpaperRef.current = defaultWp;
-      setActiveWallpaper(defaultWp);
-      setCustomSurfaceColorState('default');
-      setCustomPrimaryColorState('default');
-      setCardEffectState(defaultEffect);
-      clearLegacyResetKeysForActiveTheme(defaultWp, false);
-
-      window.dispatchEvent(new CustomEvent(WALLPAPER_SYNC_EVENT, { detail: defaultWp }));
-      window.dispatchEvent(new CustomEvent(CUSTOM_SURFACE_COLOR_SYNC_EVENT, { detail: 'default' }));
-      window.dispatchEvent(new CustomEvent(CUSTOM_PRIMARY_COLOR_SYNC_EVENT, { detail: 'default' }));
-      window.dispatchEvent(new CustomEvent(CARD_EFFECT_SYNC_EVENT, { detail: defaultEffect }));
-      window.dispatchEvent(new CustomEvent(GLOBAL_CORNER_RADIUS_SYNC_EVENT, { detail: DEFAULT_CORNER_RADIUS }));
-    }
-  }, []);
-
-  const resetAllThemeCustomizations = useCallback((confirmed: boolean) => {
-    if (!confirmed) return;
-    resetAllThemeCustomizationsInStorage(true);
-    setGlassCustomizations({});
-    setThemeCornerRadii({});
+  const resetThemeCustomization = useCallback((_targetMode?: CardStyleMode) => {
     const mode = cardStyleRef.current;
+    const resetConfig = resetGlobalDesignConfig();
+    setGlobalDesignConfigState(resetConfig);
+    persistGlassCustomizationsMap({});
+    persistCornerRadiusMap({});
+
     const defaultWp = getDefaultWallpaperForTheme(mode);
-    const defaultEffect = THEME_CARD_SPECS[mode]?.defaultCardEffect || DEFAULT_CARD_EFFECT;
     activeWallpaperRef.current = defaultWp;
     setActiveWallpaper(defaultWp);
-    setCustomSurfaceColorState('default');
-    setCustomPrimaryColorState('default');
-    setCardEffectState(defaultEffect);
     clearLegacyResetKeysForActiveTheme(defaultWp, true);
 
     window.dispatchEvent(new CustomEvent(GLASS_CUSTOMIZATION_SYNC_EVENT, { detail: {} }));
@@ -596,7 +446,29 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     window.dispatchEvent(new CustomEvent(WALLPAPER_SYNC_EVENT, { detail: defaultWp }));
     window.dispatchEvent(new CustomEvent(CUSTOM_SURFACE_COLOR_SYNC_EVENT, { detail: 'default' }));
     window.dispatchEvent(new CustomEvent(CUSTOM_PRIMARY_COLOR_SYNC_EVENT, { detail: 'default' }));
-    window.dispatchEvent(new CustomEvent(CARD_EFFECT_SYNC_EVENT, { detail: defaultEffect }));
+    window.dispatchEvent(new CustomEvent(CARD_EFFECT_SYNC_EVENT, { detail: DEFAULT_CARD_EFFECT }));
+    window.dispatchEvent(new CustomEvent(WAVE_MOTION_SYNC_EVENT, { detail: 'auto' }));
+    window.dispatchEvent(new CustomEvent(GLOBAL_CORNER_RADIUS_SYNC_EVENT, { detail: DEFAULT_CORNER_RADIUS }));
+  }, []);
+
+  const resetAllThemeCustomizations = useCallback((confirmed: boolean) => {
+    if (!confirmed) return;
+    resetAllThemeCustomizationsInStorage(true);
+    const resetConfig = resetGlobalDesignConfig();
+    setGlobalDesignConfigState(resetConfig);
+    const mode = cardStyleRef.current;
+    const defaultWp = getDefaultWallpaperForTheme(mode);
+    activeWallpaperRef.current = defaultWp;
+    setActiveWallpaper(defaultWp);
+    clearLegacyResetKeysForActiveTheme(defaultWp, true);
+
+    window.dispatchEvent(new CustomEvent(GLASS_CUSTOMIZATION_SYNC_EVENT, { detail: {} }));
+    window.dispatchEvent(new CustomEvent(THEME_CORNER_RADIUS_SYNC_EVENT, { detail: {} }));
+    window.dispatchEvent(new CustomEvent(WALLPAPER_SYNC_EVENT, { detail: defaultWp }));
+    window.dispatchEvent(new CustomEvent(CUSTOM_SURFACE_COLOR_SYNC_EVENT, { detail: 'default' }));
+    window.dispatchEvent(new CustomEvent(CUSTOM_PRIMARY_COLOR_SYNC_EVENT, { detail: 'default' }));
+    window.dispatchEvent(new CustomEvent(CARD_EFFECT_SYNC_EVENT, { detail: DEFAULT_CARD_EFFECT }));
+    window.dispatchEvent(new CustomEvent(WAVE_MOTION_SYNC_EVENT, { detail: 'auto' }));
     window.dispatchEvent(new CustomEvent(GLOBAL_CORNER_RADIUS_SYNC_EVENT, { detail: DEFAULT_CORNER_RADIUS }));
   }, []);
 
@@ -612,11 +484,11 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
   /**
    * Switches ONLY the Fixed Design System Light/Dark appearance while keeping
-   * the active UMS Material, manual Wallpaper, Custom Colors, and Card Effect intact.
+   * the active UMS Material, manual Wallpaper, Custom Colors, Corner Radius, Glass & Effects intact.
    */
   const applyAppearanceInternal = useCallback(
     (wantDark: boolean, schemeOverride?: ColorSchemeMode) => {
-      const normalized = getThemeStyleForMaterial(materialIdRef.current, wantDark);
+      const normalized = resolveFixedDesignSystemStyle(wantDark);
       if (cardStyleRef.current !== normalized) {
         triggerThemeCrossFade(560);
         triggerMaterialTransition();
@@ -624,24 +496,14 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       const resolvedScheme: ColorSchemeMode = schemeOverride || (wantDark ? 'dark' : 'light');
 
       const currentWp = activeWallpaperRef.current;
-      const isCurrentManualWp =
+      const isDefaultAutoWallpaper =
         Boolean(currentWp?.id) &&
-        !currentWp.id.startsWith('theme-bg-') &&
-        currentWp.id !== THEME_DEFAULT_WALLPAPER_ID[cardStyleRef.current];
-
-      const savedForNext = getThemeCustomizationForId(normalized);
-      const savedNextWp = savedForNext.wallpaper as WallpaperPreset | undefined;
-      const hasManualSavedNext = Boolean(
-        savedNextWp?.id && !String(savedNextWp.id).startsWith('theme-bg-')
-      );
-      const nextWp = isCurrentManualWp
-        ? currentWp
-        : hasManualSavedNext
-          ? resolveStoredWallpaperForTheme(normalized, savedNextWp)
-          : getDefaultWallpaperForMaterial(materialIdRef.current, wantDark);
-      const hasCustomWp =
-        isCurrentManualWp ||
-        Boolean(hasManualSavedNext && nextWp.id !== THEME_DEFAULT_WALLPAPER_ID[normalized]);
+        currentWp.id.startsWith('theme-bg-') &&
+        !currentWp.isCustom;
+      const nextWp = isDefaultAutoWallpaper
+        ? getDefaultWallpaperForTheme(normalized)
+        : currentWp;
+      const hasCustomWp = !isDefaultAutoWallpaper;
 
       const nextSurface = customSurfaceColorRef.current;
       const nextPrimary = customPrimaryColorRef.current;
@@ -664,12 +526,14 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       cardStyleRef.current = normalized;
       setCardStyleState(normalized);
       setColorSchemeModeState(resolvedScheme);
-      activeWallpaperRef.current = nextWp;
-      setActiveWallpaper(nextWp);
+      if (nextWp !== currentWp) {
+        activeWallpaperRef.current = nextWp;
+        setActiveWallpaper(nextWp);
+        window.dispatchEvent(new CustomEvent(WALLPAPER_SYNC_EVENT, { detail: nextWp }));
+      }
 
       window.dispatchEvent(new CustomEvent(CARD_STYLE_SYNC_EVENT, { detail: normalized }));
       window.dispatchEvent(new CustomEvent(COLOR_SCHEME_MODE_SYNC_EVENT, { detail: resolvedScheme }));
-      window.dispatchEvent(new CustomEvent(WALLPAPER_SYNC_EVENT, { detail: nextWp }));
     },
     []
   );
@@ -699,7 +563,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     const checkTimeTheme = () => {
       const hour = new Date().getHours();
       const isNight = hour >= 18 || hour < 6;
-      const targetStyle = getThemeStyleForMaterial(materialIdRef.current, isNight);
+      const targetStyle = resolveFixedDesignSystemStyle(isNight);
       if (targetStyle !== cardStyleRef.current) {
         applyAppearanceInternal(isNight);
       }
@@ -710,51 +574,43 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   }, [autoTimeTheme, applyAppearanceInternal]);
 
   const getGlassSettingsForMode = useCallback(
-    (mode: CardStyleMode): GlassCustomization => {
-      const defaults = THEME_DEFAULT_GLASS_SETTINGS[mode] || THEME_DEFAULT_GLASS_SETTINGS[DEFAULT_CARD_STYLE];
-      const custom = glassCustomizations[mode];
-      return custom ? clampGlassSettings(custom, defaults) : { ...defaults };
+    (_mode?: CardStyleMode): GlassCustomization => {
+      return clampGlassSettings(glassSettings, DEFAULT_GLOBAL_GLASS_SETTINGS);
     },
-    [glassCustomizations]
+    [glassSettings]
   );
-
-  const glassSettings = getGlassSettingsForMode(cardStyle);
 
   const getCornerRadiusForMode = useCallback(
-    (mode: CardStyleMode): number => {
-      const custom = themeCornerRadii[mode];
-      return typeof custom === 'number' && Number.isFinite(custom) ? clampCornerRadius(custom) : DEFAULT_CORNER_RADIUS;
+    (_mode?: CardStyleMode): number => {
+      return clampCornerRadius(cornerRadius);
     },
-    [themeCornerRadii]
+    [cornerRadius]
   );
-
-  const cornerRadius = getCornerRadiusForMode(cardStyle);
 
   const getShellCornerRadiiForMode = useCallback(
     (mode?: CardStyleMode): LockedShellCornerRadiusCss => {
       const targetMode = mode || cardStyle;
       getThemeLockedShellCornerPolicy(targetMode);
-      return getLockedShellCornerRadiusCss(`${getCornerRadiusForMode(targetMode)}px`);
+      return getLockedShellCornerRadiusCss(`${cornerRadius}px`);
     },
-    [cardStyle, getCornerRadiusForMode]
+    [cardStyle, cornerRadius]
   );
 
   const isCornerRadiusCustomized = useCallback(
-    (mode?: CardStyleMode): boolean => {
-      const target = mode || cardStyle;
-      return getCornerRadiusForMode(target) !== DEFAULT_CORNER_RADIUS;
+    (_mode?: CardStyleMode): boolean => {
+      return cornerRadius !== DEFAULT_CORNER_RADIUS;
     },
-    [cardStyle, getCornerRadiusForMode]
+    [cornerRadius]
   );
 
   const isGlassCustomized = useCallback(
-    (mode?: CardStyleMode): boolean => {
-      const target = mode || cardStyle;
-      const defaults = THEME_DEFAULT_GLASS_SETTINGS[target] || THEME_DEFAULT_GLASS_SETTINGS[DEFAULT_CARD_STYLE];
-      const current = getGlassSettingsForMode(target);
-      return current.cardOpacity !== defaults.cardOpacity || current.blurIntensity !== defaults.blurIntensity;
+    (_mode?: CardStyleMode): boolean => {
+      return (
+        glassSettings.cardOpacity !== DEFAULT_GLOBAL_GLASS_SETTINGS.cardOpacity ||
+        glassSettings.blurIntensity !== DEFAULT_GLOBAL_GLASS_SETTINGS.blurIntensity
+      );
     },
-    [cardStyle, getGlassSettingsForMode]
+    [glassSettings]
   );
 
   // Ordered Fixed Design System + Universal Material System DOM Adapter pass
@@ -773,15 +629,20 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     // 3. Clear stale glass blur overrides BEFORE applying Material tokens when inactive/non-blur
     const glassIsCustom = isGlassCustomized(cardStyle);
     if (!activeMaterial.supportsBlur || !glassIsCustom) {
-      const defaults = THEME_DEFAULT_GLASS_SETTINGS[cardStyle] || THEME_DEFAULT_GLASS_SETTINGS[DEFAULT_CARD_STYLE];
-      applyGlassCssVariables(cardStyle, defaults);
+      applyGlassCssVariables(cardStyle, DEFAULT_GLOBAL_GLASS_SETTINGS, undefined, {
+        supportsBlur: activeMaterial.supportsBlur,
+        supportsCustomization: true,
+      });
     }
     // 4. Universal Material System (UMS) — applies all 12 surface roles & material physics
     const textureImageUrl = getMaterialMediaUrl(activeMaterial.tokens.texture.imageAssetKey);
     applyMaterialToDom(activeMaterial, { textureImageUrl });
-    // 5. Overlay user's custom glass blur/opacity ONLY when the active Material supports blur
-    if (activeMaterial.supportsBlur && glassIsCustom) {
-      applyGlassCssVariables(cardStyle, glassSettings);
+    // 5. Overlay user's custom glass blur/opacity when active Material supports blur or custom opacity is active
+    if (glassIsCustom) {
+      applyGlassCssVariables(cardStyle, glassSettings, undefined, {
+        supportsBlur: activeMaterial.supportsBlur,
+        supportsCustomization: true,
+      });
     }
     // 6. Preserve user's explicit custom surface color & primary color across Material switches
     if (customSurfaceColor !== 'default') {
@@ -852,7 +713,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     };
     const handleCardStyleSync = (e: Event) => {
       const nextStyle = normalizeCardStyle((e as CustomEvent<string>).detail);
-      const canonical = getThemeStyleForMaterial(materialIdRef.current, resolveCardStyleDark(nextStyle));
+      const canonical = resolveFixedDesignSystemStyle(resolveCardStyleDark(nextStyle));
       setCardStyleState((prev) => (prev === canonical ? prev : canonical));
     };
     const handleMaterialSync = (e: Event) => {
@@ -862,10 +723,12 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         setMaterialIdState((prev) => (prev === detail ? prev : detail));
       }
     };
-    const handleGlassSync = (e: Event) => {
-      const detail = (e as CustomEvent<GlassCustomizationMap>).detail;
+    const handleGlobalConfigSync = (e: Event) => {
+      const detail = (e as CustomEvent<GlobalDesignConfig>).detail;
       if (detail && typeof detail === 'object') {
-        setGlassCustomizations(detail);
+        setGlobalDesignConfigState(detail);
+      } else {
+        setGlobalDesignConfigState(readGlobalDesignConfig());
       }
     };
     const handleAutoTimeThemeSync = (e: Event) => {
@@ -880,24 +743,21 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         setColorSchemeModeState((prev) => (prev === detail ? prev : detail));
       }
     };
-    const handleThemeCornerRadiusSync = (e: Event) => {
-      const detail = (e as CustomEvent<ThemeCornerRadiusMap>).detail;
-      if (detail && typeof detail === 'object') {
-        setThemeCornerRadii(detail);
-      }
-    };
     const handleCornerRadiusSync = (e: Event) => {
       const detail = (e as CustomEvent<number>).detail;
       if (typeof detail === 'number' && Number.isFinite(detail)) {
         const clamped = clampCornerRadius(detail);
-        const active = cardStyleRef.current;
-        setThemeCornerRadii((prev) => {
-          const currentVal = prev[active] ?? DEFAULT_CORNER_RADIUS;
-          if (currentVal === clamped) return prev;
-          const next = { ...prev };
-          if (clamped === DEFAULT_CORNER_RADIUS) delete next[active];
-          else next[active] = clamped;
-          return next;
+        setGlobalDesignConfigState((prev) => {
+          if (prev.cornerRadius.global === clamped) return prev;
+          return {
+            ...prev,
+            cornerRadius: {
+              ...prev.cornerRadius,
+              global: clamped,
+              headerBottom: clamped,
+              footerTop: clamped,
+            },
+          };
         });
       }
     };
@@ -905,35 +765,46 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       const detail = (e as CustomEvent<WaveMotionMode>).detail;
       const valid = sanitizeWaveMotion(detail);
       if (detail === valid) {
-        setWaveMotionState((prev) => (prev === valid ? prev : valid));
+        setGlobalDesignConfigState((prev) =>
+          prev.effects.waveMotion === valid ? prev : { ...prev, effects: { ...prev.effects, waveMotion: valid } }
+        );
       }
     };
     const handleCustomSurfaceSync = (e: Event) => {
       const detail = (e as CustomEvent<string>).detail;
       if (typeof detail === 'string') {
-        setCustomSurfaceColorState((prev) => (prev === detail ? prev : detail));
+        setGlobalDesignConfigState((prev) =>
+          prev.brandColors.customSurfaceColor === detail
+            ? prev
+            : { ...prev, brandColors: { ...prev.brandColors, customSurfaceColor: detail } }
+        );
       }
     };
     const handleCustomPrimarySync = (e: Event) => {
       const detail = (e as CustomEvent<string>).detail;
       if (typeof detail === 'string') {
-        setCustomPrimaryColorState((prev) => (prev === detail ? prev : detail));
+        setGlobalDesignConfigState((prev) =>
+          prev.brandColors.customPrimaryColor === detail
+            ? prev
+            : { ...prev, brandColors: { ...prev.brandColors, customPrimaryColor: detail } }
+        );
       }
     };
     const handleCardEffectSync = (e: Event) => {
       const detail = (e as CustomEvent<CardEffectMode>).detail;
       const valid = sanitizeCardEffect(detail);
       if (detail === valid) {
-        setCardEffectState((prev) => (prev === valid ? prev : valid));
+        setGlobalDesignConfigState((prev) =>
+          prev.effects.cardEffect === valid ? prev : { ...prev, effects: { ...prev.effects, cardEffect: valid } }
+        );
       }
     };
     window.addEventListener(WALLPAPER_SYNC_EVENT, handleSync);
     window.addEventListener(CARD_STYLE_SYNC_EVENT, handleCardStyleSync);
     window.addEventListener(MATERIAL_SYNC_EVENT, handleMaterialSync);
-    window.addEventListener(GLASS_CUSTOMIZATION_SYNC_EVENT, handleGlassSync);
+    window.addEventListener(GLOBAL_DESIGN_CONFIG_SYNC_EVENT, handleGlobalConfigSync);
     window.addEventListener(AUTO_TIME_THEME_SYNC_EVENT, handleAutoTimeThemeSync);
     window.addEventListener(COLOR_SCHEME_MODE_SYNC_EVENT, handleColorSchemeModeSync);
-    window.addEventListener(THEME_CORNER_RADIUS_SYNC_EVENT, handleThemeCornerRadiusSync);
     window.addEventListener(GLOBAL_CORNER_RADIUS_SYNC_EVENT, handleCornerRadiusSync);
     window.addEventListener(WAVE_MOTION_SYNC_EVENT, handleWaveMotionSync);
     window.addEventListener(CUSTOM_SURFACE_COLOR_SYNC_EVENT, handleCustomSurfaceSync);
@@ -943,10 +814,9 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       window.removeEventListener(WALLPAPER_SYNC_EVENT, handleSync);
       window.removeEventListener(CARD_STYLE_SYNC_EVENT, handleCardStyleSync);
       window.removeEventListener(MATERIAL_SYNC_EVENT, handleMaterialSync);
-      window.removeEventListener(GLASS_CUSTOMIZATION_SYNC_EVENT, handleGlassSync);
+      window.removeEventListener(GLOBAL_DESIGN_CONFIG_SYNC_EVENT, handleGlobalConfigSync);
       window.removeEventListener(AUTO_TIME_THEME_SYNC_EVENT, handleAutoTimeThemeSync);
       window.removeEventListener(COLOR_SCHEME_MODE_SYNC_EVENT, handleColorSchemeModeSync);
-      window.removeEventListener(THEME_CORNER_RADIUS_SYNC_EVENT, handleThemeCornerRadiusSync);
       window.removeEventListener(GLOBAL_CORNER_RADIUS_SYNC_EVENT, handleCornerRadiusSync);
       window.removeEventListener(WAVE_MOTION_SYNC_EVENT, handleWaveMotionSync);
       window.removeEventListener(CUSTOM_SURFACE_COLOR_SYNC_EVENT, handleCustomSurfaceSync);
@@ -1080,7 +950,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     }
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const syncWithSystem = (matchesDark: boolean) => {
-      const targetStyle = getThemeStyleForMaterial(materialIdRef.current, matchesDark);
+      const targetStyle = resolveFixedDesignSystemStyle(matchesDark);
       if (targetStyle !== cardStyleRef.current) {
         applyAppearanceInternal(matchesDark, 'system');
       }
@@ -1114,50 +984,40 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   const updateGlassSettings = useCallback(
     (patch: Partial<GlassCustomization>, targetMode?: CardStyleMode) => {
       const mode = targetMode || cardStyle;
-      const defaults = THEME_DEFAULT_GLASS_SETTINGS[mode] || THEME_DEFAULT_GLASS_SETTINGS[DEFAULT_CARD_STYLE];
-      setGlassCustomizations((prev) => {
-        const current = prev[mode] || defaults;
-        const nextForMode = clampGlassSettings({ ...current, ...patch }, defaults);
-        const nextMap: GlassCustomizationMap = { ...prev };
-        if (
-          nextForMode.cardOpacity === defaults.cardOpacity &&
-          nextForMode.blurIntensity === defaults.blurIntensity
-        ) {
-          delete nextMap[mode];
-          patchThemeCustomizationForId(mode, {
-            cardOpacity: undefined,
-            blurIntensity: undefined,
-          });
-        } else {
-          nextMap[mode] = nextForMode;
-          patchThemeCustomizationForId(mode, {
-            cardOpacity: nextForMode.cardOpacity === defaults.cardOpacity ? undefined : nextForMode.cardOpacity,
-            blurIntensity: nextForMode.blurIntensity === defaults.blurIntensity ? undefined : nextForMode.blurIntensity,
-          });
-        }
-        persistGlassCustomizationsMap(nextMap);
-        window.dispatchEvent(new CustomEvent(GLASS_CUSTOMIZATION_SYNC_EVENT, { detail: nextMap }));
-        return nextMap;
+      const nextGlass = clampGlassSettings(
+        { ...globalDesignConfig.glass, ...patch },
+        DEFAULT_GLOBAL_GLASS_SETTINGS
+      );
+      const updated = patchGlobalDesignConfig({ glass: nextGlass });
+      setGlobalDesignConfigState(updated);
+      patchThemeCustomizationForId(mode, {
+        cardOpacity:
+          nextGlass.cardOpacity === DEFAULT_GLOBAL_GLASS_SETTINGS.cardOpacity
+            ? undefined
+            : nextGlass.cardOpacity,
+        blurIntensity:
+          nextGlass.blurIntensity === DEFAULT_GLOBAL_GLASS_SETTINGS.blurIntensity
+            ? undefined
+            : nextGlass.blurIntensity,
       });
+      const nextMap: GlassCustomizationMap = { [mode]: nextGlass };
+      persistGlassCustomizationsMap(nextMap);
+      window.dispatchEvent(new CustomEvent(GLASS_CUSTOMIZATION_SYNC_EVENT, { detail: nextMap }));
     },
-    [cardStyle]
+    [cardStyle, globalDesignConfig.glass]
   );
 
   const resetGlassSettings = useCallback(
     (targetMode?: CardStyleMode) => {
       const mode = targetMode || cardStyle;
+      const updated = patchGlobalDesignConfig({ glass: { ...DEFAULT_GLOBAL_GLASS_SETTINGS } });
+      setGlobalDesignConfigState(updated);
       patchThemeCustomizationForId(mode, {
         cardOpacity: undefined,
         blurIntensity: undefined,
       });
-      setGlassCustomizations((prev) => {
-        if (!prev[mode]) return prev;
-        const nextMap: GlassCustomizationMap = { ...prev };
-        delete nextMap[mode];
-        persistGlassCustomizationsMap(nextMap);
-        window.dispatchEvent(new CustomEvent(GLASS_CUSTOMIZATION_SYNC_EVENT, { detail: nextMap }));
-        return nextMap;
-      });
+      persistGlassCustomizationsMap({});
+      window.dispatchEvent(new CustomEvent(GLASS_CUSTOMIZATION_SYNC_EVENT, { detail: {} }));
     },
     [cardStyle]
   );

@@ -203,10 +203,13 @@ html[data-ums="active"][data-material-transitioning="true"] :is(
 html[data-ums="active"][data-material-id] :is(
   #app-header,
   #app-footer,
+  .floating-surface--header,
+  .floating-surface--footer,
   #header-pin-bars-btn,
   #header-material-toggle-btn,
   #mobile-menu-trigger-btn,
   #mobile-floating-page-nav > div,
+  #footer-nav-capsule,
   #el-p0-div-16,
   #weather-widget-card,
   .u420-unified-surface,
@@ -219,14 +222,24 @@ html[data-ums="active"][data-material-id] :is(
   [id^="home-main-card-"],
   #about-intro-card-1,
   #about-intro-card-2,
+  #about-intro-grid-2,
   #education-main-card,
   #experience-main-card,
+  #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card,
+  #services-expanded-card.service-expanded-theme-sync,
   #contact-main-card,
   [id$="-main-card"],
   [id^="letter-card-"],
+  #horoscope-page-shell .horoscope-bento-main-card,
+  #horoscope-card-1,
+  #horoscope-card-2,
+  #horoscope-cards-track > .page-main-card,
+  #horoscope-cards-track > [data-main-card="true"],
+  #horoscope-cards-track > [id^="horoscope-card-"],
   .horoscope-cosmic-universe .luopan-ring-surface
 ):not(#pdf-page-container):not(#card-main-letter-content) {
-  background: var(--ums-main-bg, var(--shell-surface-bg));
+  background: var(--ums-shell-bg, var(--ums-main-bg, var(--shell-surface-bg)));
   border-color: var(--ums-main-border, var(--shell-surface-border));
   box-shadow: var(--ums-main-shadow, var(--shell-surface-shadow));
   backdrop-filter: var(--ums-main-backdrop, none);
@@ -234,20 +247,59 @@ html[data-ums="active"][data-material-id] :is(
 }
 
 /* Header & Footer share exact Material surface identity & plane */
-html[data-ums="active"][data-material-id] :is(#app-header, [data-shell-surface="header"]) {
-  background: var(--ums-header-bg, var(--ums-main-bg));
+html[data-ums="active"][data-material-id] :is(#app-header, [data-shell-surface="header"], .floating-surface--header) {
+  background: var(--ums-shell-bg, var(--ums-header-bg, var(--ums-main-bg)));
   border-color: var(--ums-header-border, var(--ums-main-border));
   box-shadow: var(--ums-header-shadow, var(--ums-main-shadow));
   backdrop-filter: var(--ums-header-backdrop, none);
   -webkit-backdrop-filter: var(--ums-header-backdrop, none);
 }
 
-html[data-ums="active"][data-material-id] :is(#app-footer, [data-shell-surface="footer"]) {
-  background: var(--ums-header-bg, var(--ums-main-bg));
+html[data-ums="active"][data-material-id] :is(#app-footer, [data-shell-surface="footer"], .floating-surface--footer) {
+  background: var(--ums-shell-bg, var(--ums-footer-bg, var(--ums-header-bg, var(--ums-main-bg))));
   border-color: var(--ums-header-border, var(--ums-main-border));
   box-shadow: var(--ums-header-shadow, var(--ums-main-shadow));
   backdrop-filter: var(--ums-header-backdrop, none);
   -webkit-backdrop-filter: var(--ums-header-backdrop, none);
+}
+
+/* Custom Surface Color override keeps Header === Main Card === Footer unified */
+html[data-ums="active"][data-custom-surface="true"][data-material-id] body :is(
+  #app-header,
+  #app-footer,
+  .floating-surface--header,
+  .floating-surface--footer,
+  #footer-nav-capsule,
+  #weather-widget-card,
+  #mobile-floating-page-nav > div,
+  .u420-unified-surface,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .page-main-card,
+  [data-main-card="true"],
+  #home-main-card,
+  [id^="home-main-card-"],
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #education-main-card,
+  #experience-main-card,
+  #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card,
+  #services-expanded-card.service-expanded-theme-sync,
+  #contact-main-card,
+  [id$="-main-card"],
+  [id^="letter-card-"],
+  #horoscope-page-shell .horoscope-bento-main-card,
+  #horoscope-card-1,
+  #horoscope-card-2,
+  #horoscope-cards-track > .page-main-card,
+  #horoscope-cards-track > [data-main-card="true"],
+  #horoscope-cards-track > [id^="horoscope-card-"],
+  .horoscope-cosmic-universe .luopan-ring-surface
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background: var(--ums-shell-bg);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -752,17 +804,17 @@ html[data-ums="active"][data-material-blur-capable="false"] :is(
 /* 8. SUBTLE TEXTURE OVERLAY LAYER ON SHELL & SECTION SURFACES               */
 /*    Strictly excluded from media, photos, videos, logos, charts & banners  */
 /* ------------------------------------------------------------------------- */
-html[data-ums="active"][data-material-id] :is(
+html[data-ums="active"][data-material-id]:not([data-custom-surface="true"]):not([data-material-id="bento"]):not([data-material-id="mica-fluent"]):not([data-material-id="soft-plastic"]) :is(
   #app-header,
   #app-footer,
+  .floating-surface--header,
+  .floating-surface--footer,
   [data-shell-surface="main"],
   .page-main-card,
   [data-main-card="true"],
   .horoscope-cosmic-universe .luopan-ring-surface
 ):not(#pdf-page-container):not(#card-main-letter-content) {
-  background-image:
-    var(--ums-ambient-light, none),
-    var(--ums-main-bg, none);
+  background: var(--ums-shell-bg, var(--ums-main-bg));
 }
 
 /* Media protection: never bleed surface texture onto visual media elements */
@@ -1378,12 +1430,12 @@ html[data-ums="active"][data-material-id] body #contact-hero-banner {
 /* ------------------------------------------------------------------------- */
 html:root body :is(#app-content-wrapper, #global-content-viewport) > .tab-content-host:has(#horoscope-card-1),
 html:root[data-card-style] body :is(#app-content-wrapper, #global-content-viewport) > .tab-content-host:has(#horoscope-card-1),
+html:root body #horoscope-page-shell,
+html:root[data-card-style] body #horoscope-page-shell,
 html:root body #horoscope-page-root,
 html:root[data-card-style] body #horoscope-page-root,
 html:root body #horoscope-page-container,
-html:root[data-card-style] body #horoscope-page-container,
-html:root body #horoscope-cards-track,
-html:root[data-card-style] body #horoscope-cards-track {
+html:root[data-card-style] body #horoscope-page-container {
   display: flex !important;
   flex-direction: row !important;
   align-items: stretch !important;
@@ -1401,33 +1453,55 @@ html:root[data-card-style] body #horoscope-cards-track {
   box-sizing: border-box !important;
 }
 
-html:root body #horoscope-cards-track > #horoscope-card-1,
-html:root[data-card-style] body #horoscope-cards-track > #horoscope-card-1,
-html:root body #horoscope-card-1,
-html:root[data-card-style] body #horoscope-card-1 {
-  width: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px)))) !important;
-  max-width: var(--home-main-card-w, var(--header-synced-w, var(--main-card-target-w, 1200px))) !important;
-  min-width: 0 !important;
+html:root body #horoscope-cards-track,
+html:root[data-card-style] body #horoscope-cards-track {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  align-self: stretch !important;
+  flex: 0 0 auto !important;
+  width: var(--about-card-w, var(--home-main-card-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px)))) !important;
+  max-width: var(--about-card-w, var(--home-main-card-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px)))) !important;
+  min-width: var(--about-card-w, var(--home-main-card-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px)))) !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html:root body #horoscope-cards-track > :is(#horoscope-card-1, #horoscope-card-2),
+html:root[data-card-style] body #horoscope-cards-track > :is(#horoscope-card-1, #horoscope-card-2),
+html:root body :is(#horoscope-card-1, #horoscope-card-2),
+html:root[data-card-style] body :is(#horoscope-card-1, #horoscope-card-2) {
+  width: var(--about-card-w, var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px))))) !important;
+  max-width: var(--about-card-w, var(--home-main-card-w, var(--header-synced-w, var(--main-card-target-w, 1200px)))) !important;
+  min-width: var(--about-card-w, var(--home-main-card-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px)))) !important;
   height: 100% !important;
   min-height: 0 !important;
   max-height: 100% !important;
   align-self: stretch !important;
-  flex: 0 0 auto !important;
+  flex: 0 0 var(--about-card-w, var(--home-main-card-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px)))) !important;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
 }
 
 @media (min-width: 768px) {
-  html:root body #horoscope-cards-track > #horoscope-card-1,
-  html:root[data-card-style] body #horoscope-cards-track > #horoscope-card-1,
-  html:root body #horoscope-card-1,
-  html:root[data-card-style] body #horoscope-card-1 {
-    width: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px)))) !important;
-    max-width: var(--home-main-card-w, var(--header-synced-w, var(--main-card-target-w, 1200px))) !important;
+  html:root body #horoscope-cards-track > :is(#horoscope-card-1, #horoscope-card-2),
+  html:root[data-card-style] body #horoscope-cards-track > :is(#horoscope-card-1, #horoscope-card-2),
+  html:root body :is(#horoscope-card-1, #horoscope-card-2),
+  html:root[data-card-style] body :is(#horoscope-card-1, #horoscope-card-2) {
+    width: var(--about-card-w, var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px))))) !important;
+    max-width: var(--about-card-w, var(--home-main-card-w, var(--header-synced-w, var(--main-card-target-w, 1200px)))) !important;
+    min-width: var(--about-card-w, var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px))))) !important;
+    flex: 0 0 var(--about-card-w, var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px))))) !important;
   }
 }
 
@@ -1438,10 +1512,10 @@ html:root[data-card-style] body #horoscope-card-1 {
   html:root[data-card-style] body #horoscope-page-container,
   html:root body #horoscope-cards-track,
   html:root[data-card-style] body #horoscope-cards-track,
-  html:root body #horoscope-cards-track > #horoscope-card-1,
-  html:root[data-card-style] body #horoscope-cards-track > #horoscope-card-1,
-  html:root body #horoscope-card-1,
-  html:root[data-card-style] body #horoscope-card-1 {
+  html:root body #horoscope-cards-track > :is(#horoscope-card-1, #horoscope-card-2),
+  html:root[data-card-style] body #horoscope-cards-track > :is(#horoscope-card-1, #horoscope-card-2),
+  html:root body :is(#horoscope-card-1, #horoscope-card-2),
+  html:root[data-card-style] body :is(#horoscope-card-1, #horoscope-card-2) {
     height: 100% !important;
     min-height: 100% !important;
     max-height: 100% !important;
@@ -1449,17 +1523,19 @@ html:root[data-card-style] body #horoscope-card-1 {
 }
 
 @media (max-width: 639px) {
-  html:root body #horoscope-cards-track > #horoscope-card-1,
-  html:root[data-card-style] body #horoscope-cards-track > #horoscope-card-1,
-  html:root body #horoscope-card-1,
-  html:root[data-card-style] body #horoscope-card-1 {
-    width: var(--home-main-card-w, calc(100vw - 16px)) !important;
-    max-width: var(--home-main-card-w, calc(100vw - 16px)) !important;
+  html:root body #horoscope-cards-track > :is(#horoscope-card-1, #horoscope-card-2),
+  html:root[data-card-style] body #horoscope-cards-track > :is(#horoscope-card-1, #horoscope-card-2),
+  html:root body :is(#horoscope-card-1, #horoscope-card-2),
+  html:root[data-card-style] body :is(#horoscope-card-1, #horoscope-card-2) {
+    width: var(--about-card-w, var(--home-main-card-w, calc(100vw - 16px))) !important;
+    max-width: var(--about-card-w, var(--home-main-card-w, calc(100vw - 16px))) !important;
+    min-width: var(--about-card-w, var(--home-main-card-w, calc(100vw - 16px))) !important;
+    flex: 0 0 var(--about-card-w, var(--home-main-card-w, calc(100vw - 16px))) !important;
   }
 }
 
-html:root body #horoscope-card-1 > .horoscope-cosmic-universe,
-html:root[data-card-style] body #horoscope-card-1 > .horoscope-cosmic-universe {
+html:root body :is(#horoscope-card-1, #horoscope-card-2) > .horoscope-cosmic-universe,
+html:root[data-card-style] body :is(#horoscope-card-1, #horoscope-card-2) > .horoscope-cosmic-universe {
   flex: 1 1 0% !important;
   width: 100% !important;
   height: 100% !important;

@@ -70,10 +70,21 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
 
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [viewLayoutMode, setViewLayoutMode] = useState<'grid' | 'list'>(() => {
+    try {
+      return typeof window !== 'undefined' &&
+        window.localStorage.getItem('hungthai_systems_view_layout') === 'list'
+        ? 'list'
+        : 'grid';
+    } catch {
+      return 'grid';
+    }
+  });
   const [isFilterDropdownOpen, setIsFilterDropdownOpen] = useState<boolean>(false);
   const [isEcosystemDiagramOpen, setIsEcosystemDiagramOpen] = useState<boolean>(false);
   const systemsBannerVideo = getDefaultBannerVideoConfig('systems');
   const filterDropdownRef = useRef<HTMLDivElement>(null);
+  const systemsGridRef = useRef<HTMLDivElement | null>(null);
 
   // Floating Intro Video Circle
   const introStageVideoRef = useRef<HTMLVideoElement>(null);
@@ -84,6 +95,82 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
   // Refs for layout
   const systemsMainRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<Record<string, HTMLElement | null>>({});
+
+  const handleSwitchViewLayout = useCallback(
+    (nextMode: 'grid' | 'list') => {
+      if (nextMode !== viewLayoutMode) {
+        SoundEngine.playTap();
+      }
+      if (nextMode === viewLayoutMode) return;
+
+      try {
+        window.localStorage.setItem('hungthai_systems_view_layout', nextMode);
+      } catch {
+        // Ignore storage errors
+      }
+
+      const gridEl = systemsGridRef.current;
+      if (!gridEl) {
+        setViewLayoutMode(nextMode);
+        return;
+      }
+
+      const photos = Array.from(gridEl.querySelectorAll<HTMLElement>('.u308-ph'));
+      const firstRects = photos.map((p) => p.getBoundingClientRect());
+      setViewLayoutMode(nextMode);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const currentGrid = systemsGridRef.current;
+          if (!currentGrid) return;
+          const nextPhotos = Array.from(currentGrid.querySelectorAll<HTMLElement>('.u308-ph'));
+          nextPhotos.forEach((p, i) => {
+            const first = firstRects[i];
+            if (!first || first.width === 0 || first.height === 0) return;
+            const last = p.getBoundingClientRect();
+            if (last.width === 0 || last.height === 0) return;
+            const dx = first.left - last.left;
+            const dy = first.top - last.top;
+            const sx = first.width / last.width;
+            const sy = first.height / last.height;
+            if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) {
+              return;
+            }
+            p.animate(
+              [
+                { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
+                { transform: 'translate(0, 0) scale(1, 1)' },
+              ],
+              {
+                duration: 560,
+                delay: i * 25,
+                easing: 'cubic-bezier(.3,1.15,.4,1)',
+              }
+            );
+          });
+
+          if (nextMode === 'list') {
+            const texts = Array.from(currentGrid.querySelectorAll<HTMLElement>('.u308-tx'));
+            texts.forEach((t, i) => {
+              t.animate(
+                [
+                  { opacity: 0, transform: 'translateX(-8px)' },
+                  { opacity: 1, transform: 'translateX(0)' },
+                ],
+                {
+                  duration: 320,
+                  delay: 300 + i * 30,
+                  easing: 'cubic-bezier(.2,.8,.2,1)',
+                  fill: 'both',
+                }
+              );
+            });
+          }
+        });
+      });
+    },
+    [viewLayoutMode]
+  );
 
   useEffect(() => {
     return () => {
@@ -546,6 +633,38 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
                               : 'Video giới thiệu'}
                         </span>
                       </button>
+
+                      <div className="flex flex-col gap-1 pt-1">
+                        <span className="typo-label text-[var(--text-muted)] px-1">
+                          {isEn ? 'View mode' : 'Chế độ hiển thị'}
+                        </span>
+                        <div className="u308-vs w-full grid grid-cols-2">
+                          <button
+                            type="button"
+                            className="u308-v w-full"
+                            aria-pressed={viewLayoutMode !== 'list'}
+                            onClick={() => {
+                              handleSwitchViewLayout('grid');
+                              closeMenu();
+                            }}
+                          >
+                            <WebIcon name="layout-grid" className="w-3.5 h-3.5 shrink-0" />
+                            <span>{isEn ? 'Grid' : 'Dạng lưới'}</span>
+                          </button>
+                          <button
+                            type="button"
+                            className="u308-v w-full"
+                            aria-pressed={viewLayoutMode === 'list'}
+                            onClick={() => {
+                              handleSwitchViewLayout('list');
+                              closeMenu();
+                            }}
+                          >
+                            <WebIcon name="list" className="w-3.5 h-3.5 shrink-0" />
+                            <span>{isEn ? 'List' : 'Danh sách'}</span>
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   </>
                 )}
@@ -676,6 +795,40 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
                       <WebIcon name="cancel" className="w-3.5 h-3.5" />
                     </button>
                   )}
+                </div>
+
+                {/* Lucian UX/UI #308 Grid / List switcher */}
+                <div
+                  className="u308-vs shrink-0 relative"
+                  role="group"
+                  aria-label={isEn ? 'Switch Grid or List view' : 'Chuyển đổi chế độ hiển thị Lưới hoặc Danh sách'}
+                >
+                  <button
+                    id="systems-view-grid-btn"
+                    type="button"
+                    className="u308-v"
+                    data-v="grid"
+                    aria-pressed={viewLayoutMode !== 'list'}
+                    aria-label={isEn ? 'Grid view' : 'Chế độ dạng lưới (Grid view)'}
+                    title={isEn ? 'Grid view' : 'Hiển thị dạng lưới (Grid)'}
+                    onClick={() => handleSwitchViewLayout('grid')}
+                  >
+                    <WebIcon name="layout-grid" className="w-3.5 h-3.5 shrink-0" />
+                    <span className="hidden sm:inline">{isEn ? 'Grid' : 'Dạng lưới'}</span>
+                  </button>
+                  <button
+                    id="systems-view-list-btn"
+                    type="button"
+                    className="u308-v"
+                    data-v="list"
+                    aria-pressed={viewLayoutMode === 'list'}
+                    aria-label={isEn ? 'List view' : 'Chế độ dạng danh sách (List view)'}
+                    title={isEn ? 'List view' : 'Hiển thị dạng danh sách'}
+                    onClick={() => handleSwitchViewLayout('list')}
+                  >
+                    <WebIcon name="list" className="w-3.5 h-3.5 shrink-0" />
+                    <span className="hidden sm:inline">{isEn ? 'List' : 'Danh sách'}</span>
+                  </button>
                 </div>
 
                 <div
@@ -963,10 +1116,13 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
               </button>
             </div>
           ) : (
-            /* CHẾ ĐỘ XEM DR. MARIO PILL CARDS (V2) */
+            /* CHẾ ĐỘ XEM THẺ CARD ĐỒNG BỘ DỰ ÁN (#308 & #050) */
             <SystemDrMarioPillView
               systems={filteredSystems}
               isEn={isEn}
+              isDark={isDark}
+              viewLayoutMode={viewLayoutMode}
+              gridRef={systemsGridRef}
               onOpenExternalUrl={handleOpenExternalUrl}
               cardRef={(id, el) => {
                 cardRefs.current[id] = el;

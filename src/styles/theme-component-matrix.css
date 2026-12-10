@@ -3480,8 +3480,7 @@ html:root:is(
 /* Shells: Header, Footer & Main Cards */
 html:root:is(
   [data-card-style="mica-fluent"]:not([data-ums="active"]),
-  [data-theme="mica-fluent"]:not([data-ums="active"]),
-  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
+  [data-theme="mica-fluent"]:not([data-ums="active"])
 ) body :is(
   #app-header,
   #app-footer,
@@ -3513,8 +3512,7 @@ html:root:is(
 
 html:root:is(
   [data-card-style="dark-mica-fluent"]:not([data-ums="active"]),
-  [data-theme="dark-mica-fluent"]:not([data-ums="active"]),
-  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+  [data-theme="dark-mica-fluent"]:not([data-ums="active"])
 ) body :is(
   #app-header,
   #app-footer,
@@ -3547,8 +3545,7 @@ html:root:is(
 /* Circular Home Video Frame & Level-2 Cards in Mica Fluent */
 html:root:is(
   [data-card-style="mica-fluent"]:not([data-ums="active"]),
-  [data-theme="mica-fluent"]:not([data-ums="active"]),
-  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="light"]
+  [data-theme="mica-fluent"]:not([data-ums="active"])
 ) body :is(#home-video-card, #el-p0-div-109 #weather-widget-card, #app-footer #footer-nav-capsule, #mobile-floating-page-nav > div) {
   background: rgba(248, 251, 255, 0.72) !important;
   border: 1px solid rgba(255, 255, 255, 0.84) !important;
@@ -3560,8 +3557,7 @@ html:root:is(
 
 html:root:is(
   [data-card-style="dark-mica-fluent"]:not([data-ums="active"]),
-  [data-theme="dark-mica-fluent"]:not([data-ums="active"]),
-  [data-ums="active"][data-material-id="mica-fluent"][data-material-appearance="dark"]
+  [data-theme="dark-mica-fluent"]:not([data-ums="active"])
 ) body :is(#home-video-card, #el-p0-div-109 #weather-widget-card, #app-footer #footer-nav-capsule, #mobile-floating-page-nav > div) {
   background: rgba(24, 34, 58, 0.72) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
@@ -4050,8 +4046,7 @@ html:root:is(
 /* B. Primary Shells: Header, Footer & Main Page Cards across ALL pages */
 html:root:is(
   [data-card-style="cowhide-leather"]:not([data-ums="active"]),
-  [data-theme="cowhide-leather"]:not([data-ums="active"]),
-  [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"]
+  [data-theme="cowhide-leather"]:not([data-ums="active"])
 ) body :is(
   #app-header,
   #app-footer,

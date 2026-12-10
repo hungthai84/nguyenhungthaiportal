@@ -137,7 +137,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
 }) => {
   const { language, setLanguageMode, t } = useLanguage();
   const isEn = language === 'en';
-  const { cardStyle, setCardStyle, cardEffect, setCardEffect, isDark, colorSchemeMode, setColorSchemeMode } = useTheme();
+  const { cardStyle, setCardStyle, cardEffect, setCardEffect, isDark, toggleLightDark, colorSchemeMode, setColorSchemeMode } = useTheme();
 
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -366,19 +366,7 @@ export const MobileTopBarAndFloatingNav: React.FC<MobileTopBarAndFloatingNavProp
 
   const handleToggleLightDarkQuick = () => {
     SoundEngine.playFooterUtilitySound('appearance');
-    const activeGroup =
-      CARD_STYLE_GROUPS.find(
-        (g) => g.lightMode === cardStyle || g.darkMode === cardStyle || g.defaultMode === cardStyle
-      ) || CARD_STYLE_GROUPS[0];
-    const nextStyle =
-      isDark && activeGroup.lightMode
-        ? activeGroup.lightMode
-        : !isDark && activeGroup.darkMode
-          ? activeGroup.darkMode
-          : isDark
-            ? 'liquid-glass'
-            : 'dark-liquid-glass';
-    setCardStyle(nextStyle);
+    toggleLightDark();
   };
 
   const handleToggleAudioMute = () => {

@@ -11,7 +11,8 @@ export interface ExperienceMilestoneCardProps {
   isActive: boolean;
   isEn: boolean;
   isDarkTheme: boolean;
-  onActivateOrOpen: () => void;
+  onActivateOrOpen: (cardEl?: HTMLElement | null) => void;
+  cardRef?: (el: HTMLElement | null) => void;
 }
 
 export const ExperienceMilestoneCard: React.FC<ExperienceMilestoneCardProps> = React.memo(({
@@ -20,23 +21,25 @@ export const ExperienceMilestoneCard: React.FC<ExperienceMilestoneCardProps> = R
   isEn,
   isDarkTheme,
   onActivateOrOpen,
+  cardRef,
 }) => {
   const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      onActivateOrOpen();
+      onActivateOrOpen(e.currentTarget);
     }
   };
 
   return (
     <article
+      ref={cardRef}
       role="button"
       tabIndex={0}
       aria-pressed={isActive}
       aria-label={`${item.subCompanies} (${item.period}) — ${item.roleTitle}`}
       data-section-card="true"
       data-active={isActive ? 'true' : 'false'}
-      onClick={onActivateOrOpen}
+      onClick={(e) => onActivateOrOpen(e.currentTarget)}
       onKeyDown={handleKeyDown}
       style={
         isActive

@@ -15,7 +15,8 @@ export type BuiltInMaterialId =
   | 'cowhide-leather'
   | 'mica-fluent'
   | 'bento'
-  | 'soft-plastic';
+  | 'soft-plastic'
+  | 'mirror';
 
 /**
  * Extensible Material identifier.
@@ -80,7 +81,9 @@ export type MaterialMediaAssetKey =
   | 'bento-light'
   | 'bento-dark'
   | 'soft-plastic-light'
-  | 'soft-plastic-dark';
+  | 'soft-plastic-dark'
+  | 'mirror-light'
+  | 'mirror-dark';
 
 export interface MaterialSurfaceRoleTokens {
   /** Surface background color or multi-layered CSS gradient */

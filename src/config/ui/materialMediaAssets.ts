@@ -30,6 +30,8 @@ import wpBentoLight from '@/assets/images/bento_grid_light_wallpaper_17969241649
 import wpBentoDark from '@/assets/images/bento_grid_dark_wallpaper_1796924165919.jpg';
 import wpSoftPlasticLight from '@/assets/images/soft_plastic_light_wallpaper_1796924167883.jpg';
 import wpSoftPlasticDark from '@/assets/images/soft_plastic_dark_wallpaper_1796924167687.jpg';
+import wpMirrorLight from '@/assets/images/mirror_light_wallpaper_1796932683866.jpg';
+import wpMirrorDark from '@/assets/images/mirror_dark_wallpaper_1796932684830.jpg';
 import type { MaterialMediaAssetKey } from './material.types';
 
 export const MATERIAL_MEDIA_URL_BY_KEY: Record<MaterialMediaAssetKey, string> = {
@@ -60,6 +62,8 @@ export const MATERIAL_MEDIA_URL_BY_KEY: Record<MaterialMediaAssetKey, string> = 
   'bento-dark': wpBentoDark,
   'soft-plastic-light': wpSoftPlasticLight,
   'soft-plastic-dark': wpSoftPlasticDark,
+  'mirror-light': wpMirrorLight,
+  'mirror-dark': wpMirrorDark,
 };
 
 export function getMaterialMediaUrl(key?: MaterialMediaAssetKey): string {

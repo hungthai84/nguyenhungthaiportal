@@ -900,7 +900,7 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
                                 borderColor: 'rgba(255,255,255,0.72)',
                               }
                         }
-                        className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center border shadow-md backdrop-blur-sm transition-transform duration-300 group-hover:scale-110 ${
+                        className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center border shadow-md backdrop-blur-sm transition-colors duration-300 ${
                           isCircleVideoPlaying ? 'text-white' : ''
                         }`}
                       >

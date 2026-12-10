@@ -960,16 +960,12 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
 
         @media (hover: hover) and (pointer: fine) {
           html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card.u420-t[data-multicolor-bento="true"]:not([data-expanded-active="true"]):hover {
-            transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-8px) scale(1.018) !important;
+            transform: none !important;
             border-color: var(--bento-card-border, rgba(99, 102, 241, 0.36)) !important;
             border-top: none !important;
             box-shadow:
               0 22px 42px -12px rgba(15, 23, 42, 0.16),
               0 10px 20px -6px rgba(15, 23, 42, 0.09) !important;
-          }
-
-          html:not(.dark) #services-page-container.services-flat-soft-bento-studio .service-card.domain-card:hover .service-card-header svg {
-            transform: scale(1.14) rotate(-5deg);
           }
         }
 
@@ -1682,7 +1678,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                                 priority={idx < 3 ? 'eager' : 'lazy'}
                                 variant="contain"
                                 fetchPriority={idx < 3 ? 'high' : 'auto'}
-                                className="service-img-pop relative z-10 max-h-[104px] w-auto max-w-full object-contain select-none pointer-events-none transition-transform duration-500 ease-out group-hover:scale-120 group-hover:-translate-y-2 drop-shadow-lg group-hover:drop-shadow-2xl"
+                                className="service-img-pop relative z-10 max-h-[104px] w-auto max-w-full object-contain select-none pointer-events-none drop-shadow-lg"
                               />
                             </div>
                           </div>

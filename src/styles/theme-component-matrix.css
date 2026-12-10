@@ -1960,7 +1960,7 @@ html[data-theme-mode="dark"] body :is(
     [id$="-hero-banner"],
     .card-shadow
   ):not([data-main-card="true"]):not(.page-main-card):not(.memories-flip-article):not(.banner-dropdown-menu):not(.theme-modal-card):not(#app-header):not(#app-footer):not(#pdf-page-container):not(#footer-nav-capsule):not(:has(.fixed)):not(:has(.banner-dropdown-menu)):hover {
-    transform: translate3d(0, -3px, 0);
+    transform: none !important;
     border-color: color-mix(in srgb, var(--color-primary, #4973FF) 30%, var(--tc-card-border, var(--surface-secondary-border, var(--border-color)))) !important;
   }
 }

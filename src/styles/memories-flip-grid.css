@@ -151,7 +151,7 @@
 }
 
 .memories-flip-article:not(.is-details):hover .memories-flip-media img {
-  transform: scale(1.04);
+  transform: none;
   filter: contrast(1.04) saturate(1.05) brightness(0.92);
 }
 

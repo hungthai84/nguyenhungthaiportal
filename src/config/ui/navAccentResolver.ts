@@ -85,6 +85,7 @@ export const MATERIAL_PILL_LIGHT_COLORS: Record<string, string> = {
   'mica-fluent': '#0E7EB3',
   bento: '#168772',
   'soft-plastic': '#8B2EB0',
+  mirror: '#334155',
 };
 
 export const MATERIAL_PILL_DARK_COLORS: Record<string, string> = {
@@ -93,6 +94,7 @@ export const MATERIAL_PILL_DARK_COLORS: Record<string, string> = {
   'mica-fluent': '#67E8F9',
   bento: '#6EE7B7',
   'soft-plastic': '#D8B4FE',
+  mirror: '#CBD5E1',
 };
 
 interface CraftedMaterialAccentPreset {

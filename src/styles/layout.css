@@ -466,6 +466,12 @@ html[data-theme-appearance="dark"] {
     --btn-dark: #6a1b8a;
     --btn-rgb: 139, 46, 176;
   }
+  [data-nav-key="material-mirror"] {
+    --btn-color: #334155;
+    --btn-light: #475569;
+    --btn-dark: #1E293B;
+    --btn-rgb: 51, 65, 85;
+  }
 
   [data-btn-style="pill-flat"] .nav-item-slot,
   [data-btn-style="pill-flat"][data-material-bar="true"] .nav-item-slot {
@@ -3094,7 +3100,7 @@ html[data-active-page="pdf"] #global-content-viewport,
   }
 
   .exp-showcase-card:hover {
-    transform: translateY(-4px);
+    transform: none;
     box-shadow: var(--ums-section-shadow-hover, var(--shadow-card-hover, 0 20px 40px -12px rgba(24, 78, 185, 0.2)));
   }
 
@@ -3134,4 +3140,80 @@ html[data-active-page="pdf"] #global-content-viewport,
       transform: none;
     }
   }
+}
+
+/* ==========================================================================
+   TRIỆT TIÊU TOÀN BỘ HIỆU ỨNG RÊ CHUỘT (HOVER TRANSFORMS / JITTER) VÀO CARD
+   ========================================================================== */
+.card:hover,
+.bento-card:hover,
+.bento-item:hover,
+.bento-studio-card:hover,
+.glass-card:hover,
+.sub-card:hover,
+.nested-card:hover,
+.mini-card:hover,
+[data-card-level]:hover,
+[data-card-level="1"]:hover,
+[data-card-level="2"]:hover,
+[data-card-level="3"]:hover,
+[data-section-card="true"]:hover,
+[data-subcard="true"]:hover,
+[data-sub-card="true"]:hover,
+[data-mini-card="true"]:hover,
+[data-ui="card"]:hover,
+.project-card:hover,
+.project-card:focus-visible,
+.project-card:active,
+.exp-section-card:hover,
+.exp-bento-surface-card:hover,
+.exp-bento-item-card:hover,
+.exp-detail-card:hover,
+.exp-detail-subcard:hover,
+.exp-story-card:hover,
+.exp-showcase-card:hover,
+.edu-room-book:hover,
+.edu-room-stage-book:hover,
+.education-card:hover,
+.education-course-card:hover,
+.education-subcard:hover,
+.skill-card:hover,
+.swot-quadrant-card:hover,
+.skill-swot-subcard:hover,
+.service-card:hover,
+.service-bento-tile:hover,
+.service-bento-subtile:hover,
+.domain-card:hover,
+.system-card:hover,
+.system-card-tile:hover,
+.drmario-v2-card:hover,
+.letter-bento-card:hover,
+.nht-bento-item:hover,
+.nht-timeline-item:hover,
+.wallpaper-grid-card:hover,
+.theme-preset-card:hover,
+.material-preset-card:hover,
+.theme-modal-subcard:hover,
+.banner-card:hover,
+.hero-banner:hover,
+[id$="-hero-banner"]:hover,
+[data-element-type="card"]:hover,
+article[role="button"]:hover {
+  transform: none !important;
+  scale: none !important;
+  -webkit-transform: none !important;
+}
+
+/* Triệt tiêu transform khi hover vào banner ảnh bên trong card */
+.project-card:hover img,
+.project-card:hover .project-card-banner-frame,
+.group:hover .group-hover\:scale-105,
+.group:hover .group-hover\:scale-110,
+.group:hover .group-hover\:scale-120,
+.group:hover .group-hover\:-translate-y-2,
+.group:hover .group-hover\:scale-\[1\.02\],
+.group:hover .group-hover\:scale-\[1\.01\] {
+  transform: none !important;
+  scale: none !important;
+  -webkit-transform: none !important;
 }

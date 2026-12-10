@@ -1589,7 +1589,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                       );
 
                       const commonClass = cn(
-                        'about-info-chip about-bento-tile sub-card group/info-tile relative overflow-hidden flex flex-col justify-start gap-1.5 p-3 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 h-auto self-start transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
+                        'about-info-chip about-bento-tile sub-card group/info-tile relative overflow-hidden flex flex-col justify-start gap-1.5 p-3 rounded-[var(--subcard-radius,14px)] border cursor-pointer min-w-0 h-auto self-start transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-1',
                         item.chipCls
                       );
 

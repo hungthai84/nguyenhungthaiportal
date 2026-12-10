@@ -36,6 +36,8 @@ const INTERFACE_WALLPAPER_SHORT_LABELS: Record<string, { vi: string; en: string 
   'theme-bg-bento-dark': { vi: 'Bento Sắc Màu · Tối', en: 'Bento Grid · Dark' },
   'theme-bg-soft-plastic-light': { vi: 'Nhựa Dẻo · Sáng', en: 'Soft Plastic · Light' },
   'theme-bg-soft-plastic-dark': { vi: 'Nhựa Dẻo · Tối', en: 'Soft Plastic · Dark' },
+  'theme-bg-mirror-light': { vi: 'Gương · Sáng', en: 'Mirror · Light' },
+  'theme-bg-mirror-dark': { vi: 'Gương · Tối', en: 'Mirror · Dark' },
 };
 
 const LazyWallpaperVideo: React.FC<{ src: string }> = React.memo(({ src }) => {

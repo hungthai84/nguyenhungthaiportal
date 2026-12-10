@@ -725,7 +725,7 @@ export const ExperienceStoryGalleryView: React.FC<ExperienceStoryGalleryViewProp
                             variant="cover"
                             priority={isCenter ? 'eager' : 'lazy'}
                             draggable={false}
-                            className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 select-none pointer-events-none"
+                            className="w-full h-full object-cover object-center select-none pointer-events-none"
                           />
                         </div>
                       </div>

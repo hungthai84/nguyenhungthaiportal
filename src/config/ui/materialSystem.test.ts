@@ -520,7 +520,7 @@ test('11. CSS Isolation Audit: modular material stylesheets declare zero bare :r
     }
   }
 
-  for (const strictId of ['dong-son-bronze', 'cowhide-leather', 'mica-fluent', 'soft-plastic'] as const) {
+  for (const strictId of ['dong-son-bronze', 'cowhide-leather', 'mica-fluent', 'soft-plastic', 'mirror'] as const) {
     const filePath = path.join(rootDir, `src/styles/materials/${strictId}.css`);
     const stripped = fs.readFileSync(filePath, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     assert.equal(

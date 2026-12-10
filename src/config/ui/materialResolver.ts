@@ -30,9 +30,9 @@ const LEGACY_THEME_TO_MATERIAL_MAP: Record<string, BuiltInMaterialId> = {
   'marble-stone': 'dong-son-bronze',
   'marble-stone-light': 'dong-son-bronze',
   'marble-stone-dark': 'dong-son-bronze',
-  'mirror-reflective': 'dong-son-bronze',
-  mirror: 'dong-son-bronze',
-  chrome: 'dong-son-bronze',
+  'mirror-reflective': 'mirror',
+  mirror: 'mirror',
+  chrome: 'mirror',
   // Da Bò Thủ Công
   'cowhide-leather': 'cowhide-leather',
   'light-cowhide-leather': 'cowhide-leather',

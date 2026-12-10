@@ -72,7 +72,25 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
   const cardRefs = useRef<Record<number, HTMLElement | null>>({});
   const touchStartXRef = useRef<number | null>(null);
 
-  // Dynamically zoom and center character across all container dimensions
+  const [cardsToShow, setCardsToShow] = useState<number>(3);
+
+  useEffect(() => {
+    const updateCardsToShow = () => {
+      const w = window.innerWidth;
+      if (w < 640) {
+        setCardsToShow(1);
+      } else if (w < 1024) {
+        setCardsToShow(2);
+      } else {
+        setCardsToShow(3);
+      }
+    };
+    updateCardsToShow();
+    window.addEventListener('resize', updateCardsToShow, { passive: true });
+    return () => window.removeEventListener('resize', updateCardsToShow);
+  }, []);
+
+  // Dynamically scale and center character across all container dimensions (thu nhỏ hình nền)
   useEffect(() => {
     const stage = bgStageRef.current;
     if (!stage || typeof ResizeObserver === 'undefined') return;
@@ -93,22 +111,19 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
       const isDesktop = W >= 1024;
       const isPortrait = W < H;
 
-      const targetCharHeightRatio = isPortrait ? 0.52 : isDesktop ? 0.62 : 0.58;
-      const minZoomMult = isPortrait ? 1.18 : isDesktop ? 1.28 : 1.22;
+      // Thu nhỏ hình nền xuống 1/3 kích thước so với độ zoom trước
+      const targetCharHeightRatio = isPortrait ? 0.38 : isDesktop ? 0.44 : 0.40;
       const scaleForChar = (targetCharHeightRatio * H) / (CHAR_HEIGHT_FRAC * IMG_H);
-      const scale = Math.min(
-        coverScale * 1.95,
-        Math.max(coverScale * minZoomMult, scaleForChar)
-      );
+      const scale = Math.max(coverScale, scaleForChar);
 
       const renderW = IMG_W * scale;
       const renderH = IMG_H * scale;
 
-      const targetHeadY = (isDesktop ? 0.35 : 0.34) * H;
+      const targetHeadY = (isDesktop ? 0.38 : 0.36) * H;
       const rawTop = targetHeadY - CHAR_HEAD_TOP * renderH;
       const clampedTop = Math.min(0, Math.max(H - renderH, rawTop));
 
-      const targetCenterX = (isDesktop ? 0.56 : 0.5) * W;
+      const targetCenterX = (isDesktop ? 0.54 : 0.5) * W;
       const rawLeft = targetCenterX - CHAR_X * renderW;
       const clampedLeft = Math.min(0, Math.max(W - renderW, rawLeft));
 
@@ -269,14 +284,20 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [modalMilestone, navigateCard]);
 
-  // Compute the 3 visible cards in the carousel
+  // Compute visible cards based on screen dimension: 3 on desktop/laptop, 2 on tablet, 1 on mobile
   const visibleIndices = useMemo(() => {
-    const indices: number[] = [];
-    for (let i = 0; i < 3; i++) {
-      indices.push((windowStart + i) % totalMilestones);
+    if (cardsToShow === 1) {
+      return [currentIndex];
     }
-    return indices;
-  }, [windowStart, totalMilestones]);
+    if (cardsToShow === 2) {
+      return [currentIndex, (currentIndex + 1) % totalMilestones];
+    }
+    return [
+      (currentIndex - 1 + totalMilestones) % totalMilestones,
+      currentIndex,
+      (currentIndex + 1) % totalMilestones,
+    ];
+  }, [cardsToShow, currentIndex, totalMilestones]);
 
   const activeItem = EXPERIENCE_CAREER_MILESTONES[currentIndex] || EXPERIENCE_CAREER_MILESTONES[0];
 
@@ -410,8 +431,17 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                   <WebIcon name="chevron-left" className="w-4 h-4" />
                 </button>
 
-                {/* 3 Visible Experience Cards Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 lg:gap-4 w-full max-w-[1020px]">
+                {/* Visible Experience Cards Grid: Desktop/Laptop 3 cards, Tablet 2 cards, Mobile 1 card */}
+                <div
+                  className={cn(
+                    'grid gap-3.5 lg:gap-4 w-full transition-all duration-300',
+                    cardsToShow === 1
+                      ? 'grid-cols-1 max-w-[420px]'
+                      : cardsToShow === 2
+                      ? 'grid-cols-2 max-w-[720px]'
+                      : 'grid-cols-3 max-w-[1020px]'
+                  )}
+                >
                   {visibleIndices.map((idx: number) => {
                     const item = EXPERIENCE_CAREER_MILESTONES[idx];
                     if (!item) return null;

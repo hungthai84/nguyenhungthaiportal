@@ -135,12 +135,11 @@ html[data-theme-mode="dark"] .edu-room-shelf-row::before {
 }
 
 .edu-room-book:hover {
-  --tilt: rotateY(calc((var(--mx, 0.5) - 0.5) * 22deg))
-    rotateX(calc((0.5 - var(--my, 0.5)) * 14deg));
+  --tilt: none;
 }
 
 .edu-room-book:is(:hover, :focus-visible) :is(.edu-room-cover, .edu-room-marks, .edu-room-under) {
-  translate: 0 -6%;
+  translate: none;
 }
 
 .edu-room-book:focus-visible {
@@ -160,19 +159,18 @@ html[data-theme-mode="dark"] .edu-room-shelf-row::before {
 }
 
 .edu-room-stage-book:hover {
-  --tilt: rotateY(calc((var(--mx, 0.5) - 0.5) * 22deg))
-    rotateX(calc((0.5 - var(--my, 0.5)) * 14deg));
+  --tilt: none;
 }
 
 .edu-room-stage-book:hover :is(.edu-room-cover, .edu-room-marks, .edu-room-under) {
-  translate: 0 -6%;
+  translate: none;
 }
 
 .edu-room-stage-book:hover .edu-room-cover {
   box-shadow:
     inset 0 0 0 1px oklch(0% 0 0 / 0.08),
-    0 26px 30px -14px oklch(30% 0.03 250 / 0.5),
-    0 2px 4px oklch(30% 0.03 250 / 0.2);
+    0 20px 26px -14px oklch(30% 0.03 250 / 0.38),
+    0 2px 4px oklch(30% 0.03 250 / 0.16);
 }
 
 .edu-room-cover,

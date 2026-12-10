@@ -209,14 +209,15 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
       };
     }, []);
 
-    // Split systems into 3 rows (4 cards each for 12 systems)
-    const { rowOne, rowTwo, rowThree } = useMemo(() => {
-      if (systems.length === 0) return { rowOne: [], rowTwo: [], rowThree: [] };
-      const perRow = Math.ceil(systems.length / 3);
+    // Split systems into 4 rows
+    const { rowOne, rowTwo, rowThree, rowFour } = useMemo(() => {
+      if (systems.length === 0) return { rowOne: [], rowTwo: [], rowThree: [], rowFour: [] };
+      const perRow = Math.ceil(systems.length / 4);
       return {
         rowOne: systems.slice(0, perRow),
         rowTwo: systems.slice(perRow, perRow * 2),
-        rowThree: systems.slice(perRow * 2),
+        rowThree: systems.slice(perRow * 2, perRow * 3),
+        rowFour: systems.slice(perRow * 3),
       };
     }, [systems]);
 
@@ -277,7 +278,7 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
             data-view={viewLayoutMode}
             className={cn('marquee-stage', expandedSystem && 'is-expanded')}
           >
-            {/* Three static rows of systems (no running marquee animation) */}
+            {/* Four static rows of systems (no running marquee animation) */}
             <div id="marquee-wrapper" className="marquee-wrapper w-full">
               {rowOne.length > 0 && (
                 <div
@@ -335,6 +336,28 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
                         key={`r3-${sys.id}`}
                         sys={sys}
                         orderNumber={getOrderNumber(sys, idx + rowOne.length + rowTwo.length)}
+                        isEn={isEn}
+                        isDark={isDark}
+                        onExpand={openExpandedCard}
+                        tileRef={(el) => cardRef?.(sys.id, el)}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {rowFour.length > 0 && (
+                <div
+                  className="marquee-row w-full"
+                  role="region"
+                  aria-label={isEn ? 'Enterprise systems row 4' : 'Hệ thống doanh nghiệp hàng 4'}
+                >
+                  <div id="marquee-row-4" className="marquee-track">
+                    {rowFour.map((sys, idx) => (
+                      <SystemMarqueeCard
+                        key={`r4-${sys.id}`}
+                        sys={sys}
+                        orderNumber={getOrderNumber(sys, idx + rowOne.length + rowTwo.length + rowThree.length)}
                         isEn={isEn}
                         isDark={isDark}
                         onExpand={openExpandedCard}

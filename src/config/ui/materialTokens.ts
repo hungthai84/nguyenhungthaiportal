@@ -24,6 +24,7 @@ export const DEFAULT_MATERIAL_ID: BuiltInMaterialId = 'dong-son-bronze';
  * - Mica Fluent ('mica-fluent'): Giao diện Sáng ('light')
  * - Bento Sắc Màu ('bento'): Giao diện Tối ('dark')
  * - Nhựa Dẻo Cao Cấp ('soft-plastic'): Giao diện Sáng ('light')
+ * - Gương Phản Chiếu ('mirror'): Giao diện Sáng ('light')
  */
 export const MATERIAL_NATIVE_APPEARANCE: Readonly<Record<BuiltInMaterialId, MaterialAppearance>> =
   Object.freeze({
@@ -32,6 +33,7 @@ export const MATERIAL_NATIVE_APPEARANCE: Readonly<Record<BuiltInMaterialId, Mate
     'mica-fluent': 'light',
     bento: 'dark',
     'soft-plastic': 'light',
+    mirror: 'light',
   });
 
 export function getMaterialNativeAppearance(
@@ -50,13 +52,14 @@ export const FIXED_DESIGN_SYSTEM_DARK_STYLE = 'dong-son-bronze' as const;
 /** GPU-safe smooth transition duration when switching Materials (crossfade + sheen sweep) */
 export const MATERIAL_TRANSITION_DURATION_MS = 560;
 
-/** Curated built-in Materials: Trống Đồng Đông Sơn, Da Bò Thủ Công, Mica Fluent, Bento, Nhựa Dẻo Cao Cấp */
+/** Curated built-in Materials: Trống Đồng Đông Sơn, Da Bò Thủ Công, Mica Fluent, Bento, Nhựa Dẻo Cao Cấp, Gương Phản Chiếu */
 export const BUILT_IN_MATERIAL_IDS: readonly BuiltInMaterialId[] = [
   'dong-son-bronze',
   'cowhide-leather',
   'mica-fluent',
   'bento',
   'soft-plastic',
+  'mirror',
 ] as const;
 
 /** Default Light & Dark Wallpaper Preset IDs mapped to each built-in Material interface */
@@ -82,6 +85,10 @@ export const MATERIAL_DEFAULT_WALLPAPER_IDS: Readonly<
   'soft-plastic': Object.freeze({
     light: 'theme-bg-soft-plastic-light',
     dark: 'theme-bg-soft-plastic-dark',
+  }),
+  mirror: Object.freeze({
+    light: 'theme-bg-mirror-light',
+    dark: 'theme-bg-mirror-dark',
   }),
 });
 

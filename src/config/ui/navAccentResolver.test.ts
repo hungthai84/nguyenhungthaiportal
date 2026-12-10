@@ -74,7 +74,11 @@ test('navAccentResolver: all 10 UMS materials produce readable Light & Dark lumi
         }
 
         assert.ok(spec.activeBg.includes('linear-gradient'));
-        assert.ok(spec.activeInk === '#FFFFFF' || spec.activeInk === '#07111E');
+        assert.ok(
+          spec.activeInk === '#FFFFFF' ||
+            spec.activeInk === '#FFFDF5' ||
+            spec.activeInk === '#07111E'
+        );
 
         const vars = toNavPillCssVars(spec);
         assert.equal(vars['--nav-pill-accent'], spec.accent);
@@ -106,7 +110,11 @@ test('navAccentResolver: all 10 UMS materials produce readable Light & Dark lumi
             `Light Footer ${key} accent ${spec.accent} for ${materialId} too bright (lum=${lum.toFixed(3)})`
           );
         }
-        assert.ok(spec.activeInk === '#FFFFFF' || spec.activeInk === '#07111E');
+        assert.ok(
+          spec.activeInk === '#FFFFFF' ||
+            spec.activeInk === '#FFFDF5' ||
+            spec.activeInk === '#07111E'
+        );
       }
     }
   }
@@ -131,7 +139,7 @@ test('navAccentResolver: Dark Mode spectrum Header pages never fall back to low-
 });
 
 test('navAccentResolver: resolveMaterialNavPillColors returns accessible distinct spectrum & crafted colors', () => {
-  const materialKeys = ['dong-son-bronze', 'cowhide-leather', 'mica-fluent', 'bento', 'soft-plastic'];
+  const materialKeys = ['dong-son-bronze', 'cowhide-leather', 'mica-fluent', 'bento', 'soft-plastic', 'mirror'];
 
   for (const isDark of [false, true]) {
     const spectrumAccents = new Set<string>();

@@ -629,7 +629,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
 
         @media (hover: hover) and (pointer: fine) {
           html #services-page-container #services-expanded-card:not(.service-expanded-theme-sync) .bento-item.u420-t:hover {
-            transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px) scale(1.008) !important;
+            transform: none !important;
             border-color: rgba(255, 255, 255, 0.24) !important;
           }
         }
@@ -637,82 +637,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
 
       {typeof document !== 'undefined' && copyToast ? createPortal(copyToast, document.body) : copyToast}
 
-      {/* Top Modal Action Bar */}
-      <div className="relative z-40 pb-3 mb-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <span
-            data-bento-styled={useStudioPastel ? 'true' : undefined}
-            className="px-2.5 py-1 rounded-lg bg-purple-900/60 border border-purple-500/40 text-purple-200 text-xs font-bold tracking-wide uppercase truncate max-w-full"
-          >
-            {isEn
-              ? `SERVICE ${serviceCode} • ${fullTitle}`
-              : `MÃ DỊCH VỤ ${serviceCode} • ${expandedDomain.title}`}
-          </span>
-          <span className="text-xs font-medium text-slate-400 hidden sm:inline-flex items-center gap-1">
-            <span>{isEn ? 'Press' : 'Nhấn'}</span>
-            <kbd className="px-1.5 py-0.5 bg-slate-800/80 border border-white/15 rounded text-slate-200 font-semibold text-xs">
-              ESC
-            </kbd>
-            <span>{isEn ? 'or close to return' : 'hoặc nút đóng để quay lại'}</span>
-          </span>
-          <SubcardReorderToolbar
-            isEn={isEn}
-            isReorderMode={subcardLayout.isReorderMode}
-            isDirty={subcardLayout.isDirty}
-            isCustomLayout={subcardLayout.isCustomLayout}
-            saveNotice={subcardLayout.saveNotice}
-            onStartReorder={() => subcardLayout.setIsReorderMode(true)}
-            onSave={() =>
-              subcardLayout.saveLayout(
-                isEn ? 'Saved service layout!' : 'Đã lưu bố cục sub-card!'
-              )
-            }
-            onCancel={subcardLayout.cancelReorder}
-            onReset={() =>
-              subcardLayout.resetLayout(
-                isEn ? 'Restored default layout' : 'Đã đặt lại vị trí mặc định'
-              )
-            }
-          />
-        </div>
 
-        <div className="flex items-center gap-2 ml-auto shrink-0">
-          {allDomains.length > 1 && (
-            <button
-              type="button"
-              onClick={handleSwitchNext}
-              data-bento-styled={useStudioPastel ? 'true' : undefined}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/85 hover:bg-slate-700 text-white border border-white/15 text-xs font-semibold transition-colors cursor-pointer"
-            >
-              <RefreshCw className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-              <span>{isEn ? 'Next Service' : 'Chuyển dịch vụ tiếp theo'}</span>
-            </button>
-          )}
-
-          <motion.button
-            ref={closeButtonRef}
-            type="button"
-            onClick={onClose}
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.84 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={
-              prefersReducedMotion
-                ? { opacity: 0 }
-                : { opacity: 0, scale: 0.84, transition: { duration: 0.22, ease: smoothEase } }
-            }
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.4,
-              delay: prefersReducedMotion ? 0 : 0.26,
-              ease: smoothEase,
-            }}
-            className="pointer-events-auto theme-modal-close nav-arrow-btn w-8 h-8 rounded-lg inline-flex items-center justify-center shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer bg-slate-800/90 hover:bg-rose-600 text-slate-200 hover:text-white border border-white/15 shadow-lg backdrop-blur-md"
-            aria-label={isEn ? 'Close service detail' : 'Đóng chi tiết dịch vụ'}
-            title={isEn ? 'Close (Esc)' : 'Đóng (Esc)'}
-          >
-            <X className="w-4 h-4 shrink-0" />
-          </motion.button>
-        </div>
-      </div>
 
       {/* Bento Detail Grid */}
       <motion.div

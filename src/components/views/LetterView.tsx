@@ -995,11 +995,14 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           height: auto;
           min-height: 0;
           border-radius: var(--radius-subcard, 16px);
-          transition: transform 0.22s ease, box-shadow 0.22s ease;
+          transition: box-shadow 0.22s ease, border-color 0.22s ease;
         }
 
-        .nht-bento-item:hover {
-          transform: translateY(-2px);
+        .nht-timeline-item {
+          padding: 10px 12px;
+          border-radius: var(--radius-subcard, 12px);
+          border: 1px solid var(--border-subcard, rgba(148, 163, 184, 0.24));
+          background: var(--surface-tertiary-bg, var(--bg-subcard));
         }
 
         .nht-gradient-text {
@@ -1667,8 +1670,12 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           color: var(--text-primary) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container #letter-profile-capability-card :is(span, svg) {
-          color: var(--text-primary);
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container #letter-profile-capability-card :is(span, svg, strong, .text-white, .text-purple-100, .text-yellow-300, .text-amber-300, .text-pink-200) {
+          color: var(--text-primary) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container #letter-profile-capability-card :is(.text-yellow-300, .text-amber-300) {
+          color: var(--text-link, var(--color-primary)) !important;
         }
 
         html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-timeline-item :is(p, strong) {
@@ -1682,10 +1689,24 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
 
         html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-card="quote"] :is(.text-yellow-300, .text-yellow-200) {
           color: var(--text-link, var(--color-primary)) !important;
+          fill: var(--text-link, var(--color-primary)) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-card="tech"] svg {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-card="quote"] .text-white {
+          color: var(--text-primary) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-card="quote"] .text-white\/10,
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-pillar] svg {
+          color: color-mix(in srgb, var(--text-primary) 10%, transparent) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-card="tech"] :is(.text-amber-200, .text-amber-300, svg) {
           color: var(--text-link, var(--color-primary)) !important;
+        }
+
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container :is([data-letter-card="philosophy"], [data-letter-card="tech"]) :is(.text-blue-50, .text-emerald-50, .text-white) {
+          color: var(--text-primary) !important;
         }
       `}</style>
 
@@ -1779,15 +1800,15 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                 </svg>
 
                 {/* Letter Inner Content Padding */}
-                <div className="px-4 sm:px-6 lg:px-7 py-3.5 sm:py-5 lg:py-6 relative z-10">
+                <div className="px-3.5 sm:px-5 lg:px-6 py-3.5 sm:py-4 lg:py-5 relative z-10">
                   <div
                     id="contentGrid"
-                    className="grid grid-cols-1 lg:grid-cols-2 items-start gap-y-[15px] lg:gap-0 typo-body-sm"
+                    className="grid grid-cols-1 lg:grid-cols-2 items-stretch gap-3.5 lg:gap-4 typo-body-sm"
                   >
-                    {/* LEFT COLUMN (1/2 symmetric): Thư chào + Dòng thời gian sự nghiệp */}
+                    {/* LEFT BENTO COLUMN: Hồ sơ năng lực + Dòng thời gian sự nghiệp */}
                     <div
                       id="leftCol"
-                      className="lg:border-r lg:border-dashed lg:border-[var(--border-subcard)] lg:pr-[15px] w-full min-w-0 flex flex-col justify-start items-stretch gap-[15px] box-border"
+                      className="w-full min-w-0 h-full flex flex-col justify-start items-stretch gap-3.5 box-border"
                     >
                       {/* TOP BENTO HERO CARD: Vibrant Purple-Indigo Letterhead (Mẫu Thẻ 1: Bento Studio Hero Card) */}
                       <BentoCard
@@ -1843,8 +1864,8 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                         </div>
                       </BentoCard>
 
-                      {/* TIMELINE SECTION (8 Cột mốc doanh nghiệp) */}
-                      <div className="nht-timeline-container flex flex-col justify-start gap-[15px]">
+                      {/* TIMELINE BENTO CARD (8 Cột mốc doanh nghiệp) */}
+                      <div className="nht-timeline-container flex-1 flex flex-col justify-between gap-2.5">
                         <div className="nht-timeline-line" />
 
                         {/* 2002 */}
@@ -2083,11 +2104,11 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                       </div>
                     </div>
 
-                    {/* RIGHT COLUMN (1/2 symmetric): Card Video Thư Ngỏ + Triết lý + Nguyên tắc + Chữ ký */}
+                    {/* RIGHT BENTO COLUMN: Card Video Thư Ngỏ + Bento Grid Triết lý, Nguyên tắc, Công nghệ, Con người, Chữ ký */}
                     <div
                       ref={rightColRef}
                       id="rightCol"
-                      className="lg:pl-[15px] w-full min-w-0 flex flex-col justify-start items-stretch h-fit min-h-0 self-start gap-[15px] box-border"
+                      className="w-full min-w-0 h-full flex flex-col justify-start items-stretch gap-3.5 box-border"
                     >
                       {/* 0. CARD VIDEO THƯ NGỎ ĐỒNG BỘ VỚI CARD VIDEO GIỚI THIỆU */}
                       <div
@@ -2392,237 +2413,240 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                         </div>
                       </div>
 
-                      {/* 1. Philosophy Highlight Bento Card (Mẫu Thẻ 52: Triết Lý Tối Giản) */}
-                      <BentoCard
-                        as="div"
-                        variant="gradient"
-                        fxMode="minimal"
-                        isDarkText={false}
-                        data-letter-card="philosophy"
-                        className="nht-bento-item h-fit min-h-0 flex-none bg-gradient-to-br from-blue-600 via-indigo-600 to-indigo-800 !px-4 !py-3 relative overflow-hidden shadow-lg text-white rounded-[var(--radius-subcard,16px)] border border-white/20"
-                      >
-                        <div className="absolute -right-8 -bottom-8 w-32 h-32 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-                        <p className="relative z-10 typo-body-sm text-blue-50 text-left">
-                          Qua mỗi môi trường làm việc, tôi nhận ra rằng{' '}
-                          <strong className="font-bold text-white drop-shadow-xs">
-                            chăm sóc khách hàng không chỉ là giải quyết vấn đề, mà còn là xây dựng một hệ thống giúp doanh nghiệp phát triển bền vững.
-                          </strong>
-                        </p>
-                      </BentoCard>
-
-                      {/* 2. 3 Core Principles Bento Card (Synced dimensions 1:1 with card 5) */}
-                      <BentoCard
-                        as="div"
-                        variant="info"
-                        fxMode="minimal"
-                        isDarkText={true}
-                        data-letter-card="pillars"
-                        className="nht-bento-item min-h-0 flex-none bg-[var(--bg-subcard)] !px-3.5 !py-2 border border-[var(--border-subcard)] rounded-[var(--radius-subcard,16px)] shadow-md flex flex-col justify-center gap-1.5"
-                      >
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <Target className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
-                          <p className="typo-caption sm:typo-body-sm font-bold text-[var(--text-primary)] truncate">
-                            Tôi luôn làm việc với ba nguyên tắc cốt lõi:
-                          </p>
-                        </div>
-
-                        <div className="grid grid-cols-3 gap-1.5 sm:gap-2 text-center">
-                          {/* Pillar 1 */}
-                          <div
-                            data-letter-pillar="1"
-                            className="relative overflow-hidden py-1.5 px-1.5 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 flex flex-col items-center justify-center group shadow-xs transition-all duration-300 hover:scale-[1.02]"
-                          >
-                            <Settings className="w-8 h-8 text-white/10 absolute -right-1 -bottom-1 transform group-hover:rotate-45 transition-transform duration-500 pointer-events-none" />
-                            <span className="relative z-10 typo-caption sm:typo-body-sm font-bold text-white leading-tight truncate max-w-full">
-                              Quy trình
-                            </span>
-                            <span className="relative z-10 typo-badge text-blue-100 leading-tight truncate max-w-full">
-                              tạo nền tảng.
-                            </span>
-                          </div>
-
-                          {/* Pillar 2 */}
-                          <div
-                            data-letter-pillar="2"
-                            className="relative overflow-hidden py-1.5 px-1.5 rounded-lg bg-gradient-to-br from-amber-400 via-amber-500 to-orange-500 text-slate-950 flex flex-col items-center justify-center group shadow-xs transition-all duration-300 hover:scale-[1.02]"
-                          >
-                            <Users className="w-8 h-8 text-slate-950/15 absolute -right-1 -bottom-1 transform group-hover:scale-110 transition-transform duration-500 pointer-events-none" />
-                            <span className="relative z-10 typo-caption sm:typo-body-sm font-bold text-slate-950 leading-tight truncate max-w-full">
-                              Con người
-                            </span>
-                            <span className="relative z-10 typo-badge text-slate-950/90 font-bold leading-tight truncate max-w-full">
-                              tạo giá trị.
-                            </span>
-                          </div>
-
-                          {/* Pillar 3 */}
-                          <div
-                            data-letter-pillar="3"
-                            className="relative overflow-hidden py-1.5 px-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-600 flex flex-col items-center justify-center group shadow-xs transition-all duration-300 hover:scale-[1.02]"
-                          >
-                            <TrendingUp className="w-8 h-8 text-white/10 absolute -right-1 -bottom-1 transform group-hover:scale-110 transition-transform duration-500 pointer-events-none" />
-                            <span className="relative z-10 typo-caption sm:typo-body-sm font-bold text-white leading-tight truncate max-w-full">
-                              Công nghệ
-                            </span>
-                            <span className="relative z-10 typo-badge text-emerald-50 leading-tight truncate max-w-full">
-                              tạo đòn bẩy.
-                            </span>
-                          </div>
-                        </div>
-                      </BentoCard>
-
-                      {/* 3. Tech Focus Bento Card */}
-                      <BentoCard
-                        as="div"
-                        variant="gradient"
-                        fxMode="minimal"
-                        isDarkText={false}
-                        data-letter-card="tech"
-                        className="nht-bento-item h-fit min-h-0 flex-none bg-gradient-to-r from-emerald-600 to-teal-700 !px-4 !py-3 shadow-md flex items-center gap-3 text-white rounded-[var(--radius-subcard,16px)] border border-emerald-400/25"
-                      >
-                        <Cpu className="w-5 h-5 text-amber-300 shrink-0" />
-                        <p className="typo-body-sm text-emerald-50">
-                          Từ những nguyên tắc đó, tôi tập trung xây dựng các hệ thống{' '}
-                          <strong className="font-bold text-white">
-                            CRM, Dashboard quản trị, AI Chatbot
-                          </strong>{' '}
-                          cùng các giải pháp{' '}
-                          <strong className="font-bold text-amber-200">
-                            tự động hóa
-                          </strong>{' '}
-                          nhằm nâng cao hiệu quả vận hành.
-                        </p>
-                      </BentoCard>
-
-                      {/* 4. People & Training Bento Card */}
-                      <BentoCard
-                        as="div"
-                        variant="info"
-                        fxMode="minimal"
-                        isDarkText={true}
-                        data-letter-card="people"
-                        className="nht-bento-item h-fit min-h-0 flex-none bg-[var(--bg-subcard)] !px-4 !py-3 border border-[var(--border-subcard)] relative overflow-hidden flex items-center gap-3 rounded-[var(--radius-subcard,16px)] shadow-sm"
-                      >
-                        <Users className="w-5 h-5 text-[var(--color-primary)] shrink-0 relative z-10" />
-                        <p className="typo-body-sm text-[var(--text-secondary)] relative z-10">
-                          Bên cạnh công nghệ, tôi luôn chú trọng{' '}
-                          <strong className="font-bold text-[var(--text-primary)]">
-                            đào tạo đội ngũ
-                          </strong>{' '}
-                          biết{' '}
-                          <strong className="font-bold text-amber-600 dark:text-amber-400">
-                            lắng nghe, thấu hiểu
-                          </strong>{' '}
-                          và mang đến những{' '}
-                          <strong className="font-bold text-purple-600 dark:text-purple-400">
-                            trải nghiệm vượt mong đợi
-                          </strong>{' '}
-                          cho khách hàng.
-                        </p>
-                      </BentoCard>
-
-                      {/* 5. Standalone Quote Bento Card (Mẫu Thẻ 51: Trích Dẫn Bento Studio) */}
-                      <BentoCard
-                        as="div"
-                        variant="gradient"
-                        fxMode="minimal"
-                        isDarkText={false}
-                        data-letter-card="quote"
-                        className="nht-bento-item h-fit min-h-0 flex-none bg-gradient-to-br from-pink-600 via-rose-600 to-purple-800 !px-4 !py-3 overflow-hidden relative shadow-xl flex items-center gap-3.5 text-white rounded-[var(--radius-subcard,16px)] border border-white/25"
-                      >
-                        <Quote className="w-16 h-16 text-white/10 absolute right-2 -bottom-2 pointer-events-none" />
-
-                        <div className="w-10 h-10 rounded-full bg-white/15 border border-white/25 flex items-center justify-center shrink-0 shadow-sm">
-                          <Quote className="w-5 h-5 text-yellow-300 shrink-0 rotate-180" />
-                        </div>
-                        <div className="flex-grow relative z-10">
-                          <p className="typo-overline font-bold tracking-wider text-yellow-200 mb-1 flex items-center gap-1.5">
-                            <Heart className="w-3 h-3 text-yellow-300 fill-yellow-300 shrink-0" />{' '}
-                            Triết lý tâm niệm
-                          </p>
-                          <p className="typo-body-sm italic font-bold text-white drop-shadow-xs">
-                            “Sự hài lòng của khách hàng không đến từ sự hoàn hảo, mà đến từ sự đồng cảm kịp thời.”
-                          </p>
-                        </div>
-                      </BentoCard>
-
-                      {/* 6. Standalone Partnership Callout Bento Card (Mẫu Thẻ 38: Kết Nối Thiện Chí) */}
-                      <BentoCard
-                        as="div"
-                        variant="info"
-                        fxMode="minimal"
-                        isDarkText={true}
-                        data-letter-card="partnership"
-                        className="nht-bento-item h-fit min-h-0 flex-none bg-[var(--bg-subcard)] !px-4 !py-3 border border-[var(--border-subcard)] relative overflow-hidden flex items-center gap-3.5 rounded-[var(--radius-subcard,16px)] shadow-md"
-                      >
-                        <div className="w-10 h-10 rounded-full bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0 shadow-sm">
-                          <Handshake className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0" />
-                        </div>
-                        <div className="flex-grow relative z-10">
-                          <p className="typo-overline font-bold text-amber-700 dark:text-amber-400 mb-1 flex items-center gap-1.5 tracking-wide">
-                            <Star className="w-3 h-3 text-amber-500 fill-amber-500 shrink-0" />{' '}
-                            Mục tiêu &amp; thiện chí hợp tác
-                          </p>
-                          <p className="typo-body-sm text-[var(--text-secondary)]">
-                            Tôi mong muốn được{' '}
-                            <strong className="font-bold text-[var(--text-primary)]">
-                              đồng hành cùng Quý Công ty
-                            </strong>{' '}
-                            để xây dựng một hệ thống chăm sóc khách hàng hiện đại,{' '}
-                            <strong className="font-bold text-emerald-600 dark:text-emerald-400">
-                              lấy khách hàng làm trung tâm
+                      {/* RESPONSIVE BENTO GRID FOR LETTER PILLARS, TECH, PEOPLE, QUOTE, PARTNERSHIP & SIGNOFF */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 items-stretch content-start">
+                        {/* 1. Philosophy Highlight Bento Card */}
+                        <BentoCard
+                          as="div"
+                          variant="gradient"
+                          fxMode="minimal"
+                          isDarkText={false}
+                          data-letter-card="philosophy"
+                          className="nht-bento-item sm:col-span-2 h-full min-h-0 bg-gradient-to-br from-blue-600 via-indigo-600 to-indigo-800 !px-4 !py-3 relative overflow-hidden shadow-lg text-white rounded-[var(--radius-subcard,16px)] border border-white/20 flex items-center"
+                        >
+                          <div className="absolute -right-8 -bottom-8 w-32 h-32 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+                          <p className="relative z-10 typo-body-sm text-blue-50 text-left">
+                            Qua mỗi môi trường làm việc, tôi nhận ra rằng{' '}
+                            <strong className="font-bold text-white drop-shadow-xs">
+                              chăm sóc khách hàng không chỉ là giải quyết vấn đề, mà còn là xây dựng một hệ thống giúp doanh nghiệp phát triển bền vững.
                             </strong>
-                            , tối ưu hiệu quả vận hành và tạo ra{' '}
-                            <strong className="font-bold text-amber-600 dark:text-amber-400">
-                              giá trị phát triển bền vững
-                            </strong>
-                            .
                           </p>
-                        </div>
-                      </BentoCard>
+                        </BentoCard>
 
-                      {/* 7. Closing Letter Sign-off Section */}
-                      <BentoCard
-                        as="div"
-                        variant="info"
-                        fxMode="minimal"
-                        isDarkText={true}
-                        data-letter-card="signoff"
-                        className="nht-bento-item h-fit min-h-0 flex-none bg-[var(--bg-subcard)] !px-4 !py-3 border border-[var(--border-subcard)] rounded-[var(--radius-subcard,16px)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-sm"
-                      >
-                        <div className="max-w-[290px]">
-                          <p className="typo-body-sm font-bold text-[var(--text-primary)] leading-snug">
-                            Xin trân trọng cảm ơn Quý Công ty đã dành thời gian lắng nghe!
-                          </p>
-                        </div>
+                        {/* 2. 3 Core Principles Bento Card */}
+                        <BentoCard
+                          as="div"
+                          variant="info"
+                          fxMode="minimal"
+                          isDarkText={true}
+                          data-letter-card="pillars"
+                          className="nht-bento-item sm:col-span-2 h-full min-h-0 bg-[var(--bg-subcard)] !px-3.5 !py-2.5 border border-[var(--border-subcard)] rounded-[var(--radius-subcard,16px)] shadow-md flex flex-col justify-center gap-2"
+                        >
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <Target className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
+                            <p className="typo-caption sm:typo-body-sm font-bold text-[var(--text-primary)] truncate">
+                              Tôi luôn làm việc với ba nguyên tắc cốt lõi:
+                            </p>
+                          </div>
 
-                        <div className="flex flex-col items-end text-right shrink-0">
-                          <p className="typo-caption text-[var(--text-muted)]">
-                            Trân trọng,
-                          </p>
-                          <div className="my-0.5 flex justify-end min-h-[36px] items-center">
-                            {!signatureError ? (
-                              <BlurUpImage
-                                src="https://i.ibb.co/JWsPFKrh/Ch-k.png"
-                                alt="Chữ ký Nguyễn Hùng Thái"
-                                variant="contain"
-                                className="h-9 max-w-[150px] object-contain dark:brightness-0 dark:invert"
-                                onError={() => setSignatureError(true)}
-                              />
-                            ) : (
-                              <span
-                                style={{ fontFamily: "'Dancing Script', cursive" }}
-                                className="text-2xl font-bold text-[var(--text-primary)] pr-1"
-                              >
-                                Nguyễn Hùng Thái
+                          <div className="grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-2 text-center">
+                            {/* Pillar 1 */}
+                            <div
+                              data-letter-pillar="1"
+                              className="relative overflow-hidden py-2 px-2 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 flex flex-col items-center justify-center shadow-xs"
+                            >
+                              <Settings className="w-8 h-8 text-white/10 absolute -right-1 -bottom-1 pointer-events-none" />
+                              <span className="relative z-10 typo-caption sm:typo-body-sm font-bold text-white leading-tight truncate max-w-full">
+                                Quy trình
                               </span>
-                            )}
+                              <span className="relative z-10 typo-badge text-blue-100 leading-tight truncate max-w-full">
+                                tạo nền tảng.
+                              </span>
+                            </div>
+
+                            {/* Pillar 2 */}
+                            <div
+                              data-letter-pillar="2"
+                              className="relative overflow-hidden py-2 px-2 rounded-lg bg-gradient-to-br from-amber-400 via-amber-500 to-orange-500 text-slate-950 flex flex-col items-center justify-center shadow-xs"
+                            >
+                              <Users className="w-8 h-8 text-slate-950/15 absolute -right-1 -bottom-1 pointer-events-none" />
+                              <span className="relative z-10 typo-caption sm:typo-body-sm font-bold text-slate-950 leading-tight truncate max-w-full">
+                                Con người
+                              </span>
+                              <span className="relative z-10 typo-badge text-slate-950/90 font-bold leading-tight truncate max-w-full">
+                                tạo giá trị.
+                              </span>
+                            </div>
+
+                            {/* Pillar 3 */}
+                            <div
+                              data-letter-pillar="3"
+                              className="relative overflow-hidden py-2 px-2 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-600 flex flex-col items-center justify-center shadow-xs"
+                            >
+                              <TrendingUp className="w-8 h-8 text-white/10 absolute -right-1 -bottom-1 pointer-events-none" />
+                              <span className="relative z-10 typo-caption sm:typo-body-sm font-bold text-white leading-tight truncate max-w-full">
+                                Công nghệ
+                              </span>
+                              <span className="relative z-10 typo-badge text-emerald-50 leading-tight truncate max-w-full">
+                                tạo đòn bẩy.
+                              </span>
+                            </div>
                           </div>
-                          <p className="typo-body-sm font-bold text-[var(--text-primary)] mt-0.5">
-                            Nguyễn Hùng Thái
+                        </BentoCard>
+
+                        {/* 3. Tech Focus Bento Card */}
+                        <BentoCard
+                          as="div"
+                          variant="gradient"
+                          fxMode="minimal"
+                          isDarkText={false}
+                          data-letter-card="tech"
+                          className="nht-bento-item h-full min-h-0 bg-gradient-to-r from-emerald-600 to-teal-700 !px-4 !py-3 shadow-md flex items-center gap-3 text-white rounded-[var(--radius-subcard,16px)] border border-emerald-400/25"
+                        >
+                          <Cpu className="w-5 h-5 text-amber-300 shrink-0" />
+                          <p className="typo-body-sm text-emerald-50">
+                            Từ những nguyên tắc đó, tôi tập trung xây dựng các hệ thống{' '}
+                            <strong className="font-bold text-white">
+                              CRM, Dashboard quản trị, AI Chatbot
+                            </strong>{' '}
+                            cùng các giải pháp{' '}
+                            <strong className="font-bold text-amber-200">
+                              tự động hóa
+                            </strong>{' '}
+                            nhằm nâng cao hiệu quả vận hành.
                           </p>
-                        </div>
-                      </BentoCard>
+                        </BentoCard>
+
+                        {/* 4. People & Training Bento Card */}
+                        <BentoCard
+                          as="div"
+                          variant="info"
+                          fxMode="minimal"
+                          isDarkText={true}
+                          data-letter-card="people"
+                          className="nht-bento-item h-full min-h-0 bg-[var(--bg-subcard)] !px-4 !py-3 border border-[var(--border-subcard)] relative overflow-hidden flex items-center gap-3 rounded-[var(--radius-subcard,16px)] shadow-sm"
+                        >
+                          <Users className="w-5 h-5 text-[var(--color-primary)] shrink-0 relative z-10" />
+                          <p className="typo-body-sm text-[var(--text-secondary)] relative z-10">
+                            Bên cạnh công nghệ, tôi luôn chú trọng{' '}
+                            <strong className="font-bold text-[var(--text-primary)]">
+                              đào tạo đội ngũ
+                            </strong>{' '}
+                            biết{' '}
+                            <strong className="font-bold text-amber-600 dark:text-amber-400">
+                              lắng nghe, thấu hiểu
+                            </strong>{' '}
+                            và mang đến những{' '}
+                            <strong className="font-bold text-purple-600 dark:text-purple-400">
+                              trải nghiệm vượt mong đợi
+                            </strong>{' '}
+                            cho khách hàng.
+                          </p>
+                        </BentoCard>
+
+                        {/* 5. Standalone Quote Bento Card */}
+                        <BentoCard
+                          as="div"
+                          variant="gradient"
+                          fxMode="minimal"
+                          isDarkText={false}
+                          data-letter-card="quote"
+                          className="nht-bento-item h-full min-h-0 bg-gradient-to-br from-pink-600 via-rose-600 to-purple-800 !px-4 !py-3 overflow-hidden relative shadow-xl flex items-center gap-3 text-white rounded-[var(--radius-subcard,16px)] border border-white/25"
+                        >
+                          <Quote className="w-16 h-16 text-white/10 absolute right-2 -bottom-2 pointer-events-none" />
+
+                          <div className="w-9 h-9 rounded-full bg-white/15 border border-white/25 flex items-center justify-center shrink-0 shadow-sm">
+                            <Quote className="w-4 h-4 text-yellow-300 shrink-0 rotate-180" />
+                          </div>
+                          <div className="flex-grow relative z-10 min-w-0">
+                            <p className="typo-overline font-bold tracking-wider text-yellow-200 mb-1 flex items-center gap-1.5">
+                              <Heart className="w-3 h-3 text-yellow-300 fill-yellow-300 shrink-0" />{' '}
+                              Triết lý tâm niệm
+                            </p>
+                            <p className="typo-body-sm italic font-bold text-white drop-shadow-xs">
+                              “Sự hài lòng của khách hàng không đến từ sự hoàn hảo, mà đến từ sự đồng cảm kịp thời.”
+                            </p>
+                          </div>
+                        </BentoCard>
+
+                        {/* 6. Standalone Partnership Callout Bento Card */}
+                        <BentoCard
+                          as="div"
+                          variant="info"
+                          fxMode="minimal"
+                          isDarkText={true}
+                          data-letter-card="partnership"
+                          className="nht-bento-item h-full min-h-0 bg-[var(--bg-subcard)] !px-4 !py-3 border border-[var(--border-subcard)] relative overflow-hidden flex items-center gap-3 rounded-[var(--radius-subcard,16px)] shadow-md"
+                        >
+                          <div className="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0 shadow-sm">
+                            <Handshake className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                          </div>
+                          <div className="flex-grow relative z-10 min-w-0">
+                            <p className="typo-overline font-bold text-amber-700 dark:text-amber-400 mb-1 flex items-center gap-1.5 tracking-wide">
+                              <Star className="w-3 h-3 text-amber-500 fill-amber-500 shrink-0" />{' '}
+                              Mục tiêu &amp; thiện chí hợp tác
+                            </p>
+                            <p className="typo-body-sm text-[var(--text-secondary)]">
+                              Tôi mong muốn được{' '}
+                              <strong className="font-bold text-[var(--text-primary)]">
+                                đồng hành cùng Quý Công ty
+                              </strong>{' '}
+                              để xây dựng một hệ thống chăm sóc khách hàng hiện đại,{' '}
+                              <strong className="font-bold text-emerald-600 dark:text-emerald-400">
+                                lấy khách hàng làm trung tâm
+                              </strong>
+                              , tối ưu hiệu quả vận hành và tạo ra{' '}
+                              <strong className="font-bold text-amber-600 dark:text-amber-400">
+                                giá trị phát triển bền vững
+                              </strong>
+                              .
+                            </p>
+                          </div>
+                        </BentoCard>
+
+                        {/* 7. Closing Letter Sign-off Bento Card */}
+                        <BentoCard
+                          as="div"
+                          variant="info"
+                          fxMode="minimal"
+                          isDarkText={true}
+                          data-letter-card="signoff"
+                          className="nht-bento-item sm:col-span-2 h-fit min-h-0 bg-[var(--bg-subcard)] !px-4 !py-3 border border-[var(--border-subcard)] rounded-[var(--radius-subcard,16px)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-sm"
+                        >
+                          <div className="max-w-[320px]">
+                            <p className="typo-body-sm font-bold text-[var(--text-primary)] leading-snug">
+                              Xin trân trọng cảm ơn Quý Công ty đã dành thời gian lắng nghe!
+                            </p>
+                          </div>
+
+                          <div className="flex flex-col items-end text-right shrink-0">
+                            <p className="typo-caption text-[var(--text-muted)]">
+                              Trân trọng,
+                            </p>
+                            <div className="my-0.5 flex justify-end min-h-[36px] items-center">
+                              {!signatureError ? (
+                                <BlurUpImage
+                                  src="https://i.ibb.co/JWsPFKrh/Ch-k.png"
+                                  alt="Chữ ký Nguyễn Hùng Thái"
+                                  variant="contain"
+                                  className="h-9 max-w-[150px] object-contain dark:brightness-0 dark:invert"
+                                  onError={() => setSignatureError(true)}
+                                />
+                              ) : (
+                                <span
+                                  style={{ fontFamily: "'Dancing Script', cursive" }}
+                                  className="text-2xl font-bold text-[var(--text-primary)] pr-1"
+                                >
+                                  Nguyễn Hùng Thái
+                                </span>
+                              )}
+                            </div>
+                            <p className="typo-body-sm font-bold text-[var(--text-primary)] mt-0.5">
+                              Nguyễn Hùng Thái
+                            </p>
+                          </div>
+                        </BentoCard>
+                      </div>
                     </div>
                   </div>
                 </div>

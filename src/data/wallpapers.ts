@@ -27,6 +27,8 @@ const bentoLightWallpaper = getMaterialMediaUrl('bento-light');
 const bentoDarkWallpaper = getMaterialMediaUrl('bento-dark');
 const softPlasticLightWallpaper = getMaterialMediaUrl('soft-plastic-light');
 const softPlasticDarkWallpaper = getMaterialMediaUrl('soft-plastic-dark');
+const mirrorLightWallpaper = getMaterialMediaUrl('mirror-light');
+const mirrorDarkWallpaper = getMaterialMediaUrl('mirror-dark');
 const porcelainCeramicWallpaper = getThemeMediaUrl('porcelain-ceramic');
 const porcelainCeramicDarkWallpaper = getThemeMediaUrl('porcelain-ceramic-dark');
 const brushedMetalWallpaper = getThemeMediaUrl('brushed-metal');
@@ -566,6 +568,38 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     },
     isCustom: false,
     createdAt: 1796924167687,
+  },
+  {
+    id: 'theme-bg-mirror-light',
+    name: '🪞 Nền Gương Phản Chiếu Sáng (Giao diện riêng)',
+    type: 'image',
+    value: mirrorLightWallpaper,
+    bg: `url('${mirrorLightWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 45%, #F8FAFC 70%, #CBD5E1 100%)',
+      backgroundImage: `url('${mirrorLightWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1796932683866,
+  },
+  {
+    id: 'theme-bg-mirror-dark',
+    name: '🪞 Nền Gương Đen Obsidian Phản Chiếu (Giao diện riêng)',
+    type: 'image',
+    value: mirrorDarkWallpaper,
+    bg: `url('${mirrorDarkWallpaper}') center/cover no-repeat`,
+    previewStyle: {
+      background:
+        'linear-gradient(135deg, #334155 0%, #0F172A 48%, #475569 72%, #070B14 100%)',
+      backgroundImage: `url('${mirrorDarkWallpaper}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    isCustom: false,
+    createdAt: 1796932684830,
   },
   {
     id: 'theme-bg-iridescent-liquid-glass',

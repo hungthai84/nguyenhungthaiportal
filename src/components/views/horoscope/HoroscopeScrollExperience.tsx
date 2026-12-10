@@ -4074,6 +4074,19 @@ export const HoroscopeScrollExperience: React.FC<HoroscopeScrollExperienceProps>
                         🔮 Tra Cứu Hợp Tuổi
                       </button>
                       <button
+                        id="footerOpenCard2Btn"
+                        type="button"
+                        className="footer-btn"
+                        style={{ borderColor: 'var(--scroll-accent)', color: 'var(--scroll-title)' }}
+                        onClick={() => {
+                          window.dispatchEvent(
+                            new CustomEvent('app:set-slide', { detail: { tabIndex: 10, slide: 1 } })
+                          );
+                        }}
+                      >
+                        🧩 Ma Trận 12 Con Giáp ▶
+                      </button>
+                      <button
                         id="footerAutoSyncBtn"
                         type="button"
                         className="footer-btn"

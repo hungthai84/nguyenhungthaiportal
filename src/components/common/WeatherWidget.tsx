@@ -38,7 +38,7 @@ interface MaterialWeatherVisualPreset {
 }
 
 const MATERIAL_WEATHER_PRESETS: Record<
-  'dong-son-bronze' | 'cowhide-leather' | 'mica-fluent' | 'bento' | 'soft-plastic',
+  'dong-son-bronze' | 'cowhide-leather' | 'mica-fluent' | 'bento' | 'soft-plastic' | 'mirror',
   Record<MaterialAppearance, MaterialWeatherVisualPreset>
 > = {
   'dong-son-bronze': {
@@ -313,6 +313,60 @@ const MATERIAL_WEATHER_PRESETS: Record<
       },
     },
   },
+  mirror: {
+    light: {
+      fontFamily: "'Play', 'Segoe UI', system-ui, sans-serif",
+      timeFontWeight: 700,
+      letterSpacing: '-0.01em',
+      timeColor: '#0F172A',
+      tempColor: '#0F172A',
+      conditionColor: '#334155',
+      locationTextColor: '#334155',
+      locationIconColor: '#475569',
+      datePrimaryColor: '#0F172A',
+      dateSecondaryColor: '#475569',
+      dividerColor: 'rgba(148, 163, 184, 0.52)',
+      badgeShapeClass: 'rounded-[11px]',
+      badgeBg: 'linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 52%, #FFFFFF 100%)',
+      badgeBorder: '1px solid rgba(255, 255, 255, 0.96)',
+      badgeShadow: '0 4px 12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1)',
+      iconStrokeWidth: 2.15,
+      iconGlyphShadow: 'drop-shadow(0 1px 3px rgba(15, 23, 42, 0.22))',
+      toneColors: {
+        sun: '#D97706',
+        cloud: '#334155',
+        rain: '#0284C7',
+        storm: '#6D28D9',
+        night: '#1E293B',
+      },
+    },
+    dark: {
+      fontFamily: "'Play', 'Segoe UI', system-ui, sans-serif",
+      timeFontWeight: 700,
+      letterSpacing: '-0.01em',
+      timeColor: '#F8FAFC',
+      tempColor: '#FFFFFF',
+      conditionColor: '#CBD5E1',
+      locationTextColor: '#E2E8F0',
+      locationIconColor: '#94A3B8',
+      datePrimaryColor: '#F8FAFC',
+      dateSecondaryColor: '#94A3B8',
+      dividerColor: 'rgba(226, 232, 240, 0.28)',
+      badgeShapeClass: 'rounded-[11px]',
+      badgeBg: 'linear-gradient(135deg, rgba(71, 85, 105, 0.85) 0%, rgba(15, 23, 42, 0.94) 100%)',
+      badgeBorder: '1px solid rgba(226, 232, 240, 0.38)',
+      badgeShadow: '0 4px 14px rgba(2, 6, 23, 0.56), inset 0 1px 0 rgba(248, 250, 252, 0.34)',
+      iconStrokeWidth: 2.15,
+      iconGlyphShadow: 'drop-shadow(0 2px 5px rgba(2, 6, 23, 0.65))',
+      toneColors: {
+        sun: '#FDE047',
+        cloud: '#F8FAFC',
+        rain: '#7DD3FC',
+        storm: '#E2E8F0',
+        night: '#CBD5E1',
+      },
+    },
+  },
 };
 
 function resolveMaterialWeatherVisual(
@@ -330,6 +384,8 @@ function resolveMaterialWeatherVisual(
       return MATERIAL_WEATHER_PRESETS['bento'][appearance];
     case 'soft-plastic':
       return MATERIAL_WEATHER_PRESETS['soft-plastic'][appearance];
+    case 'mirror':
+      return MATERIAL_WEATHER_PRESETS.mirror[appearance];
     default:
       return null;
   }

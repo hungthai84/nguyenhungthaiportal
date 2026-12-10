@@ -417,59 +417,7 @@ const HoroscopeViewComponent: React.FC<HoroscopeViewProps> = ({
         data-no-wheel-horizontal="true"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        onClick={(e) => {
-          const target = e.target as HTMLElement | null;
-          if (target?.closest('[data-active-slide="true"]')) {
-            return;
-          }
-          const rect = e.currentTarget.getBoundingClientRect();
-          const clickX = e.clientX - rect.left;
-          const containerW = rect.width;
-          if (activeCardIndex === 0 && clickX > containerW * 0.55) {
-            SoundEngine.playTap();
-            scrollToHoroscopeCard(1);
-          } else if (activeCardIndex === 1 && clickX < containerW * 0.45) {
-            SoundEngine.playTap();
-            scrollToHoroscopeCard(0);
-          }
-        }}
         className="main-card relative w-full max-w-full min-w-0 h-full mx-0 flex-1 flex flex-row items-stretch justify-center p-0 font-play text-left text-[var(--text-primary)] rounded-none overflow-x-clip overflow-y-visible no-scrollbar box-border"
-      >
-        {/* Vùng bấm trực tiếp vào phần nhỏ hiện ra bên phải để xem Thẻ tử vi 2 */}
-        {activeCardIndex === 0 && (
-          <button
-            type="button"
-            id="horoscope-peek-right-target"
-            aria-label="Nhấn để xem Thẻ chính Tử vi 2"
-            title="Nhấn để xem Thẻ chính Tử vi 2"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              SoundEngine.playTap();
-              scrollToHoroscopeCard(1);
-            }}
-            className="absolute top-0 bottom-0 right-0 z-40 cursor-pointer bg-transparent border-0 outline-none"
-            style={{ width: 'max(48px, calc((100% - var(--about-card-w)) / 2 + 50px))' }}
-          />
-        )}
-
-        {/* Vùng bấm trực tiếp vào phần nhỏ bên trái để quay lại Thẻ tử vi 1 */}
-        {activeCardIndex === 1 && (
-          <button
-            type="button"
-            id="horoscope-peek-left-target"
-            aria-label="Nhấn để quay lại Thẻ chính Tử vi 1"
-            title="Nhấn để quay lại Thẻ chính Tử vi 1"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              SoundEngine.playTap();
-              scrollToHoroscopeCard(0);
-            }}
-            className="absolute top-0 bottom-0 left-0 z-40 cursor-pointer bg-transparent border-0 outline-none"
-            style={{ width: 'max(48px, calc((100% - var(--about-card-w)) / 2 + 50px))' }}
-          />
-        )}
       >
         <div
           id="horoscope-cards-track"
@@ -540,21 +488,6 @@ const HoroscopeViewComponent: React.FC<HoroscopeViewProps> = ({
               activeCardIndex === 0 ? 'opacity-100' : 'cursor-pointer opacity-70 hover:opacity-95'
             )}
           >
-            {activeCardIndex === 1 && (
-              <div
-                role="button"
-                tabIndex={0}
-                aria-label="Nhấn để quay lại Thẻ chính Tử vi 1"
-                title="Nhấn để quay lại Thẻ chính Tử vi 1"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  SoundEngine.playTap();
-                  scrollToHoroscopeCard(0);
-                }}
-                className="absolute inset-0 z-50 cursor-pointer bg-transparent"
-              />
-            )}
             <div
               id="horoscope-card-1-scroll-viewport"
               className={cn(
@@ -602,21 +535,6 @@ const HoroscopeViewComponent: React.FC<HoroscopeViewProps> = ({
               activeCardIndex === 1 ? 'opacity-100' : 'cursor-pointer opacity-70 hover:opacity-95'
             )}
           >
-            {activeCardIndex === 0 && (
-              <div
-                role="button"
-                tabIndex={0}
-                aria-label="Nhấn để chuyển sang Thẻ chính Tử vi 2"
-                title="Nhấn để chuyển sang Thẻ chính Tử vi 2"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  SoundEngine.playTap();
-                  scrollToHoroscopeCard(1);
-                }}
-                className="absolute inset-0 z-50 cursor-pointer bg-transparent"
-              />
-            )}
             <div
               id="horoscope-card-2-scroll-viewport"
               className={cn(
@@ -644,9 +562,22 @@ const HoroscopeViewComponent: React.FC<HoroscopeViewProps> = ({
                     </span>
                   </div>
 
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-[var(--surface-tertiary-bg,var(--bg-subcard))] border border-[var(--border-subcard)] text-[var(--text-secondary)] whitespace-nowrap">
-                    Ma trận 12 Con Giáp
-                  </span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        SoundEngine.playTap();
+                        scrollToHoroscopeCard(0);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-[var(--surface-tertiary-bg,var(--bg-subcard))] border border-[var(--border-subcard)] text-[var(--color-primary)] hover:border-[var(--color-primary)] cursor-pointer whitespace-nowrap transition-colors"
+                    >
+                      <WebIcon name="chevron-left" className="w-3.5 h-3.5" />
+                      <span>Cuộn Giấy Thiên Thư</span>
+                    </button>
+                    <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-[var(--surface-tertiary-bg,var(--bg-subcard))] border border-[var(--border-subcard)] text-[var(--text-secondary)] whitespace-nowrap">
+                      Ma trận 12 Con Giáp
+                    </span>
+                  </div>
                 </header>
 
                 {/* Two-column Work Zodiac Matrix & Compatibility Detail */}

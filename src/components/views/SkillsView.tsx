@@ -721,7 +721,7 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
                               }}
                               className={cn(
                                 "skill-swot-subcard sub-card group/item relative z-10 w-full min-w-0 max-w-full box-border flex flex-col gap-1.5 rounded-[var(--radius-subcard,var(--radius-global,14px))] p-2.5 transition-all duration-200 cursor-pointer select-none",
-                                "shadow-xs hover:shadow-md hover:-translate-y-0.5",
+                                "shadow-xs hover:shadow-md",
                                 highlightedSkillId === item.id && "ring-2 ring-cyan-500 scale-[1.01]"
                               )}
                               title={
@@ -868,7 +868,7 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
                     data-element-name={`Thẻ ngôn ngữ: ${langItem.nameVi}`}
                     data-element-page="skills"
                     style={{ borderRadius: 'var(--radius-subcard, 16px)', padding: '15px', height: 'auto' }}
-                    className="sub-card card exp-detail-subcard w-full h-auto min-h-0 self-start min-w-0 flex flex-col justify-start gap-[12px] p-[15px] rounded-[var(--radius-subcard,16px)] transition-all duration-300 hover:scale-[1.012] hover:shadow-md cursor-default select-none box-border"
+                    className="sub-card card exp-detail-subcard w-full h-auto min-h-0 self-start min-w-0 flex flex-col justify-start gap-[12px] p-[15px] rounded-[var(--radius-subcard,16px)] transition-all duration-300 hover:shadow-md cursor-default select-none box-border"
                   >
                     <div className="skills-lang-main-row flex flex-row items-center gap-[14px] w-full min-w-0">
                       <div className="relative w-14 h-14 flex items-center justify-center shrink-0">

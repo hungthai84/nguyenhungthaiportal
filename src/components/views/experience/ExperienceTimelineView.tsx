@@ -67,7 +67,7 @@ export const ExperienceTimelineView: React.FC<ExperienceTimelineViewProps> = Rea
                 }
                 className={cn(
                   'exp-detail-subcard rounded-[12px] p-2.5 flex flex-col items-start text-left transition-all duration-200 cursor-pointer border',
-                  'hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]',
                   isSelected && 'ring-1 ring-[var(--color-primary)]'
                 )}
               >

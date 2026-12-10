@@ -900,45 +900,44 @@ function createBentoDark(): MaterialAppearancePreset {
   const shadowCard =
     '0 12px 26px -8px rgba(3, 7, 18, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.07)';
   const shadowCardHover =
-    '0 18px 36px -8px rgba(124, 58, 237, 0.28), 0 6px 16px -4px rgba(3, 7, 18, 0.68)';
+    '0 18px 36px -8px rgba(147, 51, 234, 0.28), 0 6px 16px -4px rgba(3, 7, 18, 0.68)';
   const shadowSubcard =
     '0 6px 14px -4px rgba(3, 7, 18, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06)';
   const shadowSubcardHover =
-    '0 10px 20px -4px rgba(124, 58, 237, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.10)';
+    '0 10px 20px -4px rgba(147, 51, 234, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.10)';
   const shadowFloating =
     '0 26px 56px -12px rgba(3, 7, 18, 0.84), inset 0 1px 0 rgba(255, 255, 255, 0.10)';
-  const bentoDarkShell =
-    'radial-gradient(circle at 12% 14%, rgba(124, 58, 237, 0.18) 0%, transparent 46%), radial-gradient(circle at 88% 84%, rgba(55, 48, 163, 0.18) 0%, transparent 48%), linear-gradient(150deg, #1F2937 0%, #171F2E 58%, #111827 100%)';
+  const bentoDarkShell = '#1F2937';
 
   return {
     baseColor: '#111827',
-    tintColor: 'rgba(124, 58, 237, 0.10)',
-    overlayColor: 'linear-gradient(150deg, rgba(139, 92, 246, 0.08) 0%, transparent 56%)',
+    tintColor: 'rgba(147, 51, 234, 0.10)',
+    overlayColor: 'linear-gradient(150deg, rgba(147, 51, 234, 0.08) 0%, transparent 56%)',
     borderColor: '#374151',
-    edgeDetailColor: 'rgba(139, 92, 246, 0.34)',
+    edgeDetailColor: 'rgba(167, 139, 250, 0.34)',
     supportsBlur: false,
     defaultBlur: '0px',
     defaultSaturation: '100%',
     surfaceOpacity: 1,
     embossStyle: 'subtle-bevel',
-    previewSwatches: ['#1F2937', '#7C3AED', '#22C55E'],
-    previewBackground: bentoDarkShell,
+    previewSwatches: ['#1F2937', '#9333EA', '#FACC15'],
+    previewBackground:
+      'linear-gradient(135deg, #9333EA 0%, #3730A3 38%, #1F2937 68%, #22C55E 100%)',
     previewBorder: '#4B5563',
     surfaces: buildSurfaceHierarchy({
       pageBg: '#111827',
       headerBg: bentoDarkShell,
       mainBg: bentoDarkShell,
-      sectionBg:
-        'radial-gradient(circle at 14% 10%, rgba(124, 58, 237, 0.14) 0%, transparent 52%), linear-gradient(152deg, #1F2937 0%, #19212F 100%)',
+      sectionBg: '#1F2937',
       subcardBg: '#374151',
-      miniBg: '#2B3544',
+      miniBg: '#374151',
       navBg: '#1F2937',
       buttonBg: '#374151',
       inputBg: '#111827',
-      modalBg: 'linear-gradient(152deg, #1F2937 0%, #111827 100%)',
-      popupBg: 'linear-gradient(152deg, #1F2937 0%, #111827 100%)',
+      modalBg: '#1F2937',
+      popupBg: '#1F2937',
       tooltipBg: '#111827',
-      tint: 'rgba(124, 58, 237, 0.08)',
+      tint: 'rgba(147, 51, 234, 0.08)',
       borderShell: '#374151',
       borderSection: '#374151',
       borderSubcard: '#4B5563',
@@ -958,10 +957,10 @@ function createBentoDark(): MaterialAppearancePreset {
       highlightShell: 'inset 0 1px 0 rgba(255, 255, 255, 0.08)',
       highlightCard: 'inset 0 1px 0 rgba(255, 255, 255, 0.07)',
       highlightSubcard: 'inset 0 1px 0 rgba(255, 255, 255, 0.06)',
-      baseTexOpacity: 0.06,
+      baseTexOpacity: 0.04,
     }),
     lighting: {
-      ambientGradient: 'radial-gradient(circle at 18% 12%, rgba(124, 58, 237, 0.16) 0%, transparent 54%)',
+      ambientGradient: 'radial-gradient(circle at 18% 12%, rgba(147, 51, 234, 0.14) 0%, transparent 54%)',
       rimHighlight: 'rgba(255, 255, 255, 0.08)',
       innerDepth: 'inset 0 -2px 5px rgba(3, 7, 18, 0.45)',
       glossLevel: 'satin',
@@ -981,15 +980,15 @@ function createBentoDark(): MaterialAppearancePreset {
     },
     texture: {
       cssPattern:
-        'radial-gradient(rgba(167, 139, 250, 0.06) 1px, transparent 1px), radial-gradient(rgba(52, 211, 153, 0.04) 1px, transparent 1px)',
+        'radial-gradient(rgba(167, 139, 250, 0.05) 1px, transparent 1px), radial-gradient(rgba(34, 197, 94, 0.04) 1px, transparent 1px)',
       size: '24px 24px',
       position: '0 0, 12px 12px',
       repeat: 'repeat',
       blendMode: 'normal',
-      opacity: 0.07,
+      opacity: 0.05,
     },
     interaction: {
-      hoverBorderColor: '#8B5CF6',
+      hoverBorderColor: '#9333EA',
       hoverSurfaceOverlay: 'rgba(75, 85, 99, 0.35)',
       activeInsetShadow: 'inset 0 2px 6px rgba(3, 7, 18, 0.65)',
       hoverSheenOpacity: 0.36,

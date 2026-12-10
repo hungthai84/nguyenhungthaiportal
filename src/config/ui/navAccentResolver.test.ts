@@ -5,6 +5,7 @@ import {
   getRelativeLuminance,
   resolveFooterRightPillColors,
   resolveHeaderNavPillColors,
+  resolveMaterialNavPillColors,
   toNavPillCssVars,
 } from './navAccentResolver.ts';
 
@@ -127,4 +128,36 @@ test('navAccentResolver: Dark Mode spectrum Header pages never fall back to low-
 
   assert.notEqual(lightHome.accent, darkHome.accent);
   assert.ok(getRelativeLuminance(darkHome.accent) > getRelativeLuminance(lightHome.accent));
+});
+
+test('navAccentResolver: resolveMaterialNavPillColors returns accessible distinct spectrum & crafted colors', () => {
+  const materialKeys = ['dong-son-bronze', 'cowhide-leather', 'mica-fluent', 'bento', 'soft-plastic'];
+
+  for (const isDark of [false, true]) {
+    const spectrumAccents = new Set<string>();
+    for (const presetId of materialKeys) {
+      const spec = resolveMaterialNavPillColors({
+        presetId,
+        materialId: 'bento',
+        cardStyle: 'liquid-glass',
+        isDark,
+      });
+      const lum = getRelativeLuminance(spec.accent);
+      if (isDark) {
+        assert.ok(lum >= 0.25, `Dark material pill ${presetId} too dark (${spec.accent})`);
+      } else {
+        assert.ok(lum <= 0.32, `Light material pill ${presetId} too bright (${spec.accent})`);
+      }
+      spectrumAccents.add(spec.accent);
+
+      const craftedSpec = resolveMaterialNavPillColors({
+        presetId,
+        materialId: 'dong-son-bronze',
+        cardStyle: 'liquid-glass',
+        isDark,
+      });
+      assert.ok(craftedSpec.activeBg.includes('linear-gradient'));
+    }
+    assert.equal(spectrumAccents.size, materialKeys.length);
+  }
 });

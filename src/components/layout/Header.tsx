@@ -14,6 +14,7 @@ import { getMaterialMediaUrl } from '@/config/ui/materialMediaAssets';
 import {
   resolveEffectiveNavFamily,
   resolveHeaderNavPillColors,
+  resolveMaterialNavPillColors,
   toNavPillCssVars,
 } from '@/config/ui/navAccentResolver';
 import { RadialContactMenu } from '@/components/layout/RadialContactMenu';
@@ -311,10 +312,12 @@ export const Header: React.FC<HeaderProps> = React.memo(({
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const pillBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const materialBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const contactSlotRef = useRef<HTMLElement | null>(null);
 
   const [focusedNavIndex, setFocusedNavIndex] = useState<number | null>(null);
   const [hoveredNavIndex, setHoveredNavIndex] = useState<number | null>(null);
+  const [hoveredMaterialIndex, setHoveredMaterialIndex] = useState<number | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isContactMenuOpen, setIsContactMenuOpen] = useState(false);
   const [isMaterialBarOpen, setIsMaterialBarOpen] = useState(false);
@@ -348,6 +351,15 @@ export const Header: React.FC<HeaderProps> = React.memo(({
       customPrimaryColor,
     });
 
+  const resolveMaterialPillColors = (presetId: string) =>
+    resolveMaterialNavPillColors({
+      presetId,
+      materialId,
+      cardStyle,
+      isDark,
+      customPrimaryColor,
+    });
+
   const resolvePillAccent = (pageId: number, _paletteIndex?: number) =>
     resolvePillColors(pageId).accent;
 
@@ -375,6 +387,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
     if (typeof window === 'undefined') return;
     const clearNavHoverAndFocus = () => {
       setHoveredNavIndex(null);
+      setHoveredMaterialIndex(null);
       setFocusedNavIndex(null);
     };
     const handleVisibilityChange = () => {
@@ -388,8 +401,9 @@ export const Header: React.FC<HeaderProps> = React.memo(({
     };
   }, []);
 
-  // Đóng thanh chất liệu bằng phím Escape
+  // Đóng thanh chất liệu bằng phím Escape và reset hover state
   useEffect(() => {
+    setHoveredMaterialIndex(null);
     if (!isMaterialBarOpen) {
       setPendingMaterialId(null);
       return;
@@ -458,7 +472,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
   }, [isMobileMenuOpen, isCompactMobile]);
 
   useEffect(() => {
-    if (isCompactMobile) return;
+    if (isCompactMobile || isMaterialBarOpen) return;
     const nav = navRef.current;
     if (!nav) return;
 
@@ -480,12 +494,73 @@ export const Header: React.FC<HeaderProps> = React.memo(({
     });
 
     return () => window.cancelAnimationFrame(rafId);
-  }, [currentPage, viewportWidth, isCompactMobile]);
+  }, [currentPage, viewportWidth, isCompactMobile, isMaterialBarOpen]);
+
+  useEffect(() => {
+    if (!isMaterialBarOpen) return;
+    const nav = navRef.current;
+    if (!nav) return;
+
+    const rafId = window.requestAnimationFrame(() => {
+      const targetId = pendingMaterialId || materialId;
+      const activeEl = nav.querySelector(`#header-material-btn-${targetId}`) as HTMLElement | null;
+      if (!activeEl) return;
+
+      const isScrollable = nav.scrollWidth > nav.clientWidth + 4;
+      if (isScrollable) {
+        const navRect = nav.getBoundingClientRect();
+        const btnRect = activeEl.getBoundingClientRect();
+        const btnCenter = btnRect.left - navRect.left + nav.scrollLeft + btnRect.width / 2;
+        const maxScroll = Math.max(0, nav.scrollWidth - nav.clientWidth);
+        const targetScrollLeft = Math.max(0, Math.min(maxScroll, btnCenter - nav.clientWidth / 2));
+        nav.scrollTo({ left: targetScrollLeft, behavior: 'auto' });
+      } else if (nav.scrollLeft !== 0) {
+        nav.scrollTo({ left: 0, behavior: 'auto' });
+      }
+    });
+
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isMaterialBarOpen, materialId, pendingMaterialId, viewportWidth]);
 
   const selectedNavIndex = useMemo(() => {
     const idx = headerPages.findIndex((p) => p.id === currentPage);
     return idx >= 0 ? idx : null;
   }, [headerPages, currentPage]);
+
+  const selectedMaterialIndex = useMemo(() => {
+    const idx = materials.findIndex((m) => m.id === materialId);
+    return idx >= 0 ? idx : null;
+  }, [materials, materialId]);
+
+  const handleMaterialKeyDown =
+    (index: number, preset: MaterialPreset) => (e: React.KeyboardEvent<HTMLButtonElement>) => {
+      const total = materials.length;
+      if (total <= 0) return;
+
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        const nextIndex = (index + 1) % total;
+        materialBtnRefs.current[nextIndex]?.focus();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prevIndex = (index - 1 + total) % total;
+        materialBtnRefs.current[prevIndex]?.focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        materialBtnRefs.current[0]?.focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        materialBtnRefs.current[total - 1]?.focus();
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (pendingMaterialId === preset.id) {
+          handleApplyMaterialPreset(preset);
+        } else {
+          SoundEngine.playTap();
+          setPendingMaterialId(preset.id);
+        }
+      }
+    };
 
   const handleNavKeyDown =
     (index: number, pageId: number) => (e: React.KeyboardEvent<HTMLButtonElement>) => {
@@ -742,6 +817,8 @@ export const Header: React.FC<HeaderProps> = React.memo(({
       toggleLightDark(appearanceOverride === 'dark');
     }
     setPendingMaterialId(null);
+    setHoveredMaterialIndex(null);
+    setIsMaterialBarOpen(false);
   };
 
   const handleMaterialButtonClick = (
@@ -939,9 +1016,13 @@ export const Header: React.FC<HeaderProps> = React.memo(({
         onPointerLeave={(e) => {
           if (e.pointerType === 'mouse') {
             setHoveredNavIndex(null);
+            setHoveredMaterialIndex(null);
           }
         }}
-        onPointerCancel={() => setHoveredNavIndex(null)}
+        onPointerCancel={() => {
+          setHoveredNavIndex(null);
+          setHoveredMaterialIndex(null);
+        }}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node)) {
             setFocusedNavIndex(null);
@@ -960,13 +1041,17 @@ export const Header: React.FC<HeaderProps> = React.memo(({
             data-btn-style="pill-flat"
             data-material-bar="true"
             data-theme-family={headerFamilyId}
-            className="mx-auto my-0 flex list-none flex-nowrap items-center justify-center gap-2 p-0 shrink-0"
+            className="mx-auto my-0 flex list-none flex-nowrap items-center justify-center p-0 shrink-0"
           >
             {materials.map((preset, mIdx) => {
               const isSelected = materialId === preset.id;
               const isPending = pendingMaterialId === preset.id;
+              const isHovered = hoveredMaterialIndex === mIdx;
+              const isAfterActive = selectedMaterialIndex !== null && mIdx === selectedMaterialIndex + 1;
+              const isAfterHovered = hoveredMaterialIndex !== null && mIdx === hoveredMaterialIndex + 1;
+              const isAfterPending =
+                pendingMaterialId !== null && mIdx > 0 && materials[mIdx - 1]?.id === pendingMaterialId;
               const materialLabel = isEn ? preset.nameEn : preset.nameVi;
-              const previewTextureUrl = resolveMaterialPreviewUrl(preset);
 
               return (
                 <li
@@ -974,12 +1059,34 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                   id={`header-material-slot-${preset.id}`}
                   data-nav-key={`material-${preset.id}`}
                   style={{ '--stack-z': mIdx + 10 } as React.CSSProperties}
-                  className="nav-item-slot header-material-slot shrink-0 list-none"
+                  className={cn(
+                    'nav-item-slot header-material-slot shrink-0 list-none',
+                    isAfterActive && 'is-after-active',
+                    isAfterHovered && 'is-after-hovered',
+                    isAfterPending && 'is-after-pending'
+                  )}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === 'mouse') {
+                      setHoveredMaterialIndex(mIdx);
+                    }
+                  }}
+                  onPointerLeave={(e) => {
+                    if (e.pointerType === 'mouse') {
+                      setHoveredMaterialIndex((prev) => (prev === mIdx ? null : prev));
+                    }
+                  }}
+                  onPointerCancel={() => {
+                    setHoveredMaterialIndex((prev) => (prev === mIdx ? null : prev));
+                  }}
                 >
                   <button
+                    ref={(el) => {
+                      materialBtnRefs.current[mIdx] = el;
+                    }}
                     id={`header-material-btn-${preset.id}`}
                     type="button"
                     data-selectable="true"
+                    data-nav-key={`material-${preset.id}`}
                     data-preview-material={preset.id}
                     data-pending-apply={isPending ? 'true' : 'false'}
                     data-active={isSelected ? 'true' : 'false'}
@@ -993,13 +1100,17 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                           ? `${preset.nameEn} — click twice to apply`
                           : `${preset.nameVi} — nhấn 2 lần để áp dụng`
                     }
+                    title={
+                      isPending
+                        ? isEn
+                          ? `${materialLabel} · Click again to apply`
+                          : `${materialLabel} · Nhấn lần 2 để áp dụng`
+                        : materialLabel
+                    }
+                    onKeyDown={handleMaterialKeyDown(mIdx, preset)}
                     onClick={(e) => handleMaterialButtonClick(e, preset)}
                     style={
-                      {
-                        '--material-preview-tex': previewTextureUrl
-                          ? `url("${previewTextureUrl}")`
-                          : 'none',
-                      } as React.CSSProperties
+                      toNavPillCssVars(resolveMaterialPillColors(preset.id)) as React.CSSProperties
                     }
                     className={cn(
                       'nav-item-btn header-material-pill-btn',
@@ -1011,13 +1122,13 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                       <WebIcon
                         name={preset.icon || 'layers'}
                         isActive={isSelected}
+                        isHovered={isHovered}
                         className="nav-pill-icon-svg w-[19px] h-[19px] shrink-0 block"
                       />
                     </span>
                     <span className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate">
                       {materialLabel}
                     </span>
-                    <span className="nav-active-indicator" aria-hidden="true" />
                   </button>
                 </li>
               );
@@ -1176,7 +1287,6 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                     <span className="nav-pill-title typo-nav font-bold leading-tight font-play tracking-tight truncate">
                       {pageTitle}
                     </span>
-                    <span className="nav-active-indicator" aria-hidden="true" />
                   </button>
                 </li>
               );

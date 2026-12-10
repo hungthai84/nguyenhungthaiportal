@@ -79,6 +79,22 @@ const FOOTER_UTILITY_DARK_COLORS = {
   ai: '#38BDF8',
 } as const;
 
+export const MATERIAL_PILL_LIGHT_COLORS: Record<string, string> = {
+  'dong-son-bronze': '#8B5E1A',
+  'cowhide-leather': '#8B4513',
+  'mica-fluent': '#0E7EB3',
+  bento: '#168772',
+  'soft-plastic': '#8B2EB0',
+};
+
+export const MATERIAL_PILL_DARK_COLORS: Record<string, string> = {
+  'dong-son-bronze': '#E2B857',
+  'cowhide-leather': '#FDBA74',
+  'mica-fluent': '#67E8F9',
+  bento: '#6EE7B7',
+  'soft-plastic': '#D8B4FE',
+};
+
 interface CraftedMaterialAccentPreset {
   lightAccent: string;
   darkAccent: string;
@@ -309,6 +325,34 @@ export function resolveHeaderNavPillColors(params: {
 
   const lightHex = HEADER_14_LIGHT_COLORS[pageId] || '#4F46E5';
   const darkHex = HEADER_14_DARK_COLORS[pageId] || '#A5B4FC';
+  return buildSpectrumSpec(lightHex, darkHex, isDark, effectiveFamily === 'mica-fluent');
+}
+
+export function resolveMaterialNavPillColors(params: {
+  presetId: string;
+  materialId?: MaterialId | null;
+  cardStyle?: CardStyleMode | null;
+  isDark: boolean;
+  customPrimaryColor?: string | null;
+}): NavPillColorSpec {
+  const { presetId, materialId, cardStyle, isDark, customPrimaryColor } = params;
+  const effectiveFamily = resolveEffectiveNavFamily(materialId, cardStyle);
+
+  const hasCustomPrimary =
+    typeof customPrimaryColor === 'string' &&
+    customPrimaryColor !== 'default' &&
+    Boolean(parseHexRgb(customPrimaryColor));
+
+  const craftedPreset = CRAFTED_MATERIAL_ACCENTS[effectiveFamily];
+  if (craftedPreset) {
+    if (hasCustomPrimary && customPrimaryColor) {
+      return buildCustomPrimarySpec(customPrimaryColor, isDark);
+    }
+    return buildCraftedSpec(craftedPreset, isDark);
+  }
+
+  const lightHex = MATERIAL_PILL_LIGHT_COLORS[presetId] || '#4F46E5';
+  const darkHex = MATERIAL_PILL_DARK_COLORS[presetId] || '#A5B4FC';
   return buildSpectrumSpec(lightHex, darkHex, isDark, effectiveFamily === 'mica-fluent');
 }
 

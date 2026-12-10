@@ -860,36 +860,26 @@ html[data-ums="active"][data-material-id]:not([data-material-id="cowhide-leather
 }
 
 /* ------------------------------------------------------------------------- */
-/* 10. HEADER MATERIAL SWITCHER BUTTONS — AUTHENTIC PER-MATERIAL APPEARANCE  */
-/*     Each button visually renders its OWN material (Bronze, Leather, Mica) */
-/*     regardless of which material is currently active on the page.         */
+/* 10. HEADER MATERIAL SWITCHER BUTTONS — MENU ICON STACKED CAPSULE LAYOUT   */
+/*     Matches Header #header-center Menu Icon overlap, sizing, and reveal   */
+/*     while keeping each pill's authentic preview texture and contrast.     */
 /* ------------------------------------------------------------------------- */
 html body #app-header #header-center #header-material-switcher-list[data-btn-style="pill-flat"] .header-material-slot {
-  margin-left: 0 !important;
+  z-index: var(--stack-z, 10);
 }
 
 html body #app-header #header-center #header-material-switcher-list[data-btn-style="pill-flat"] .header-material-pill-btn {
-  width: auto !important;
-  min-width: max-content !important;
-  max-width: none !important;
-  padding: 0 14px 0 6px !important;
-  gap: 8px !important;
-  overflow: visible !important;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease !important;
-}
-
-html body #app-header #header-center #header-material-switcher-list[data-btn-style="pill-flat"] .header-material-pill-btn .nav-pill-title {
-  opacity: 1 !important;
-  visibility: visible !important;
-  max-width: none !important;
-  transform: none !important;
-  white-space: nowrap !important;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease !important;
 }
 
 html body #app-header #header-center #header-material-switcher-list[data-btn-style="pill-flat"] .header-material-pill-btn .nav-item-icon-wrap {
-  width: 30px !important;
-  height: 30px !important;
-  min-width: 30px !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
   border-radius: 9999px !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -897,12 +887,8 @@ html body #app-header #header-center #header-material-switcher-list[data-btn-sty
   flex-shrink: 0 !important;
 }
 
-/* 10A. TRỐNG ĐỒNG ĐÔNG SƠN — Light & Dark authentic engraved antique bronze */
-html:not(.dark) body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="dong-son-bronze"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
-) {
+/* 10A. TRỐNG ĐỒNG ĐÔNG SƠN — Toggle badge Light & Dark authentic engraved antique bronze */
+html:not(.dark) body #app-header #header-material-toggle-btn[data-preview-material="dong-son-bronze"] {
   background-color: #D8BA80 !important;
   background-image:
     linear-gradient(145deg, rgba(255, 246, 222, 0.28) 0%, rgba(226, 189, 120, 0.22) 52%, rgba(182, 134, 58, 0.36) 100%),
@@ -920,32 +906,17 @@ html:not(.dark) body #app-header :is(
     inset 0 1px 0 rgba(255, 249, 232, 0.85),
     inset 0 -1.5px 3px rgba(92, 62, 14, 0.28) !important;
 }
-html:not(.dark) body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"] .nav-pill-title {
-  color: #241404 !important;
-  -webkit-text-fill-color: #241404 !important;
-  text-shadow: 0 1px 2px rgba(255, 248, 228, 0.88) !important;
-}
-html:not(.dark) body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="dong-son-bronze"] .nav-pill-icon-badge,
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"] .nav-item-icon-wrap
-) {
+html:not(.dark) body #app-header #header-material-toggle-btn[data-preview-material="dong-son-bronze"] .nav-pill-icon-badge {
   background: linear-gradient(145deg, #8B5E1A 0%, #58380A 100%) !important;
   border: 1px solid rgba(255, 236, 190, 0.65) !important;
   color: #FFF4D6 !important;
 }
-html:not(.dark) body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="dong-son-bronze"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"]
-) :is(.nav-pill-icon-svg, svg) {
+html:not(.dark) body #app-header #header-material-toggle-btn[data-preview-material="dong-son-bronze"] :is(.nav-pill-icon-svg, svg) {
   color: #FFF4D6 !important;
   -webkit-text-fill-color: #FFF4D6 !important;
 }
 
-html.dark body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="dong-son-bronze"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
-) {
+html.dark body #app-header #header-material-toggle-btn[data-preview-material="dong-son-bronze"] {
   background-color: #24190C !important;
   background-image:
     linear-gradient(145deg, rgba(64, 44, 16, 0.34) 0%, rgba(28, 20, 10, 0.42) 56%, rgba(16, 11, 5, 0.52) 100%),
@@ -963,33 +934,18 @@ html.dark body #app-header :is(
     inset 0 1px 0 rgba(245, 214, 142, 0.40),
     inset 0 -1.5px 3px rgba(0, 0, 0, 0.60) !important;
 }
-html.dark body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"] .nav-pill-title {
-  color: #FFF4D6 !important;
-  -webkit-text-fill-color: #FFF4D6 !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.90) !important;
-}
-html.dark body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="dong-son-bronze"] .nav-pill-icon-badge,
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"] .nav-item-icon-wrap
-) {
+html.dark body #app-header #header-material-toggle-btn[data-preview-material="dong-son-bronze"] .nav-pill-icon-badge {
   background: linear-gradient(145deg, #DFAC4C 0%, #9E7223 100%) !important;
   border: 1px solid rgba(255, 240, 200, 0.58) !important;
   color: #1F1406 !important;
 }
-html.dark body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="dong-son-bronze"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="dong-son-bronze"]
-) :is(.nav-pill-icon-svg, svg) {
+html.dark body #app-header #header-material-toggle-btn[data-preview-material="dong-son-bronze"] :is(.nav-pill-icon-svg, svg) {
   color: #1F1406 !important;
   -webkit-text-fill-color: #1F1406 !important;
 }
 
-/* 10B. DA BÒ THỦ CÔNG — Light & Dark authentic stitched pebbled cowhide leather */
-html:not(.dark) body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="cowhide-leather"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
-) {
+/* 10B. DA BÒ THỦ CÔNG — Toggle badge Light & Dark authentic stitched pebbled cowhide leather */
+html:not(.dark) body #app-header #header-material-toggle-btn[data-preview-material="cowhide-leather"] {
   background-color: #E3C9A4 !important;
   background-image:
     linear-gradient(145deg, rgba(252, 240, 222, 0.26) 0%, rgba(228, 198, 158, 0.22) 54%, rgba(196, 152, 102, 0.34) 100%),
@@ -1006,32 +962,17 @@ html:not(.dark) body #app-header :is(
     0 3px 10px rgba(92, 46, 14, 0.24),
     inset 0 1px 0 rgba(255, 250, 240, 0.85) !important;
 }
-html:not(.dark) body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"] .nav-pill-title {
-  color: #241105 !important;
-  -webkit-text-fill-color: #241105 !important;
-  text-shadow: 0 1px 2px rgba(255, 247, 234, 0.88) !important;
-}
-html:not(.dark) body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="cowhide-leather"] .nav-pill-icon-badge,
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"] .nav-item-icon-wrap
-) {
+html:not(.dark) body #app-header #header-material-toggle-btn[data-preview-material="cowhide-leather"] .nav-pill-icon-badge {
   background: linear-gradient(145deg, #8B4513 0%, #582808 100%) !important;
   border: 1px solid rgba(253, 230, 188, 0.52) !important;
   color: #FFF7ED !important;
 }
-html:not(.dark) body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="cowhide-leather"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"]
-) :is(.nav-pill-icon-svg, svg) {
+html:not(.dark) body #app-header #header-material-toggle-btn[data-preview-material="cowhide-leather"] :is(.nav-pill-icon-svg, svg) {
   color: #FFF7ED !important;
   -webkit-text-fill-color: #FFF7ED !important;
 }
 
-html.dark body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="cowhide-leather"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
-) {
+html.dark body #app-header #header-material-toggle-btn[data-preview-material="cowhide-leather"] {
   background-color: #4E2A0E !important;
   background-image:
     linear-gradient(145deg, rgba(112, 62, 24, 0.28) 0%, rgba(68, 36, 12, 0.34) 56%, rgba(42, 20, 6, 0.44) 100%),
@@ -1048,33 +989,18 @@ html.dark body #app-header :is(
     0 4px 12px rgba(0, 0, 0, 0.52),
     inset 0 1px 0 rgba(255, 222, 178, 0.34) !important;
 }
-html.dark body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"] .nav-pill-title {
-  color: #FFF7ED !important;
-  -webkit-text-fill-color: #FFF7ED !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.90) !important;
-}
-html.dark body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="cowhide-leather"] .nav-pill-icon-badge,
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"] .nav-item-icon-wrap
-) {
+html.dark body #app-header #header-material-toggle-btn[data-preview-material="cowhide-leather"] .nav-pill-icon-badge {
   background: linear-gradient(145deg, #D99B58 0%, #9E5E24 100%) !important;
   border: 1px solid rgba(255, 240, 214, 0.54) !important;
   color: #241205 !important;
 }
-html.dark body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="cowhide-leather"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="cowhide-leather"]
-) :is(.nav-pill-icon-svg, svg) {
+html.dark body #app-header #header-material-toggle-btn[data-preview-material="cowhide-leather"] :is(.nav-pill-icon-svg, svg) {
   color: #241205 !important;
   -webkit-text-fill-color: #241205 !important;
 }
 
-/* 10C. MICA FLUENT — Light & Dark authentic translucent frosted Fluent glass */
-html:not(.dark) body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="mica-fluent"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
-) {
+/* 10C. MICA FLUENT — Toggle badge Light & Dark authentic translucent frosted Fluent glass */
+html:not(.dark) body #app-header #header-material-toggle-btn[data-preview-material="mica-fluent"] {
   background-color: rgba(244, 249, 255, 0.62) !important;
   background-image: linear-gradient(
     135deg,
@@ -1092,32 +1018,17 @@ html:not(.dark) body #app-header :is(
     inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
     inset 0 -1px 2px rgba(14, 165, 233, 0.14) !important;
 }
-html:not(.dark) body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"] .nav-pill-title {
-  color: #0F172A !important;
-  -webkit-text-fill-color: #0F172A !important;
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85) !important;
-}
-html:not(.dark) body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="mica-fluent"] .nav-pill-icon-badge,
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"] .nav-item-icon-wrap
-) {
+html:not(.dark) body #app-header #header-material-toggle-btn[data-preview-material="mica-fluent"] .nav-pill-icon-badge {
   background: linear-gradient(135deg, #0078D4 0%, #6366F1 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.65) !important;
   color: #FFFFFF !important;
 }
-html:not(.dark) body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="mica-fluent"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"]
-) :is(.nav-pill-icon-svg, svg) {
+html:not(.dark) body #app-header #header-material-toggle-btn[data-preview-material="mica-fluent"] :is(.nav-pill-icon-svg, svg) {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
 
-html.dark body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="mica-fluent"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
-) {
+html.dark body #app-header #header-material-toggle-btn[data-preview-material="mica-fluent"] {
   background-color: rgba(18, 28, 52, 0.56) !important;
   background-image: linear-gradient(
     135deg,
@@ -1135,33 +1046,18 @@ html.dark body #app-header :is(
     inset 0 1.5px 0 rgba(255, 255, 255, 0.30),
     inset 0 -1px 2px rgba(96, 205, 255, 0.16) !important;
 }
-html.dark body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"] .nav-pill-title {
-  color: #F8FAFC !important;
-  -webkit-text-fill-color: #F8FAFC !important;
-  text-shadow: 0 1px 3px rgba(2, 6, 23, 0.85) !important;
-}
-html.dark body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="mica-fluent"] .nav-pill-icon-badge,
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"] .nav-item-icon-wrap
-) {
+html.dark body #app-header #header-material-toggle-btn[data-preview-material="mica-fluent"] .nav-pill-icon-badge {
   background: linear-gradient(135deg, #60CDFF 0%, #818CF8 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.45) !important;
   color: #07111E !important;
 }
-html.dark body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="mica-fluent"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="mica-fluent"]
-) :is(.nav-pill-icon-svg, svg) {
+html.dark body #app-header #header-material-toggle-btn[data-preview-material="mica-fluent"] :is(.nav-pill-icon-svg, svg) {
   color: #07111E !important;
   -webkit-text-fill-color: #07111E !important;
 }
 
-/* 10D. BENTO SẮC MÀU — Light & Dark authentic modular Bento slate/purple/emerald pill */
-html:not(.dark) body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="bento"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
-) {
+/* 10D. BENTO SẮC MÀU — Toggle badge Light & Dark authentic modular Bento slate/purple/emerald pill */
+html:not(.dark) body #app-header #header-material-toggle-btn[data-preview-material="bento"] {
   background-color: #FFFFFF !important;
   background-image: linear-gradient(
     135deg,
@@ -1178,32 +1074,17 @@ html:not(.dark) body #app-header :is(
     0 4px 14px rgba(124, 58, 237, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
 }
-html:not(.dark) body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"] .nav-pill-title {
-  color: #111827 !important;
-  -webkit-text-fill-color: #111827 !important;
-  text-shadow: none !important;
-}
-html:not(.dark) body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="bento"] .nav-pill-icon-badge,
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"] .nav-item-icon-wrap
-) {
+html:not(.dark) body #app-header #header-material-toggle-btn[data-preview-material="bento"] .nav-pill-icon-badge {
   background: linear-gradient(135deg, #7C3AED 0%, #3730A3 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.72) !important;
   color: #FFFFFF !important;
 }
-html:not(.dark) body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="bento"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"]
-) :is(.nav-pill-icon-svg, svg) {
+html:not(.dark) body #app-header #header-material-toggle-btn[data-preview-material="bento"] :is(.nav-pill-icon-svg, svg) {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
 
-html.dark body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="bento"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
-) {
+html.dark body #app-header #header-material-toggle-btn[data-preview-material="bento"] {
   background-color: #1F2937 !important;
   background-image: linear-gradient(
     135deg,
@@ -1220,33 +1101,18 @@ html.dark body #app-header :is(
     0 4px 16px rgba(3, 7, 18, 0.58),
     inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
-html.dark body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"] .nav-pill-title {
-  color: #F9FAFB !important;
-  -webkit-text-fill-color: #F9FAFB !important;
-  text-shadow: 0 1px 3px rgba(3, 7, 18, 0.85) !important;
-}
-html.dark body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="bento"] .nav-pill-icon-badge,
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"] .nav-item-icon-wrap
-) {
+html.dark body #app-header #header-material-toggle-btn[data-preview-material="bento"] .nav-pill-icon-badge {
   background: linear-gradient(135deg, #8B5CF6 0%, #10B981 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.42) !important;
   color: #FFFFFF !important;
 }
-html.dark body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="bento"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="bento"]
-) :is(.nav-pill-icon-svg, svg) {
+html.dark body #app-header #header-material-toggle-btn[data-preview-material="bento"] :is(.nav-pill-icon-svg, svg) {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
 
-/* 10D-2. NHỰA DẺO CAO CẤP — Light & Dark authentic soft matte tactile plastic pill */
-html:not(.dark) body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="soft-plastic"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
-) {
+/* 10D-2. NHỰA DẺO CAO CẤP — Toggle badge Light & Dark authentic soft matte tactile plastic pill */
+html:not(.dark) body #app-header #header-material-toggle-btn[data-preview-material="soft-plastic"] {
   background-color: #EEF2F8 !important;
   background-image: linear-gradient(
     145deg,
@@ -1264,15 +1130,7 @@ html:not(.dark) body #app-header :is(
     4px 4px 11px rgba(174, 187, 206, 0.56),
     inset 1px 1px 1.5px rgba(255, 255, 255, 0.92) !important;
 }
-html:not(.dark) body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"] .nav-pill-title {
-  color: #2B3445 !important;
-  -webkit-text-fill-color: #2B3445 !important;
-  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.9) !important;
-}
-html:not(.dark) body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="soft-plastic"] .nav-pill-icon-badge,
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"] .nav-item-icon-wrap
-) {
+html:not(.dark) body #app-header #header-material-toggle-btn[data-preview-material="soft-plastic"] .nav-pill-icon-badge {
   background: linear-gradient(135deg, #4F7DF3 0%, #E864C6 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.86) !important;
   box-shadow:
@@ -1280,19 +1138,12 @@ html:not(.dark) body #app-header :is(
     2px 2px 6px rgba(174, 187, 206, 0.52) !important;
   color: #FFFFFF !important;
 }
-html:not(.dark) body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="soft-plastic"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"]
-) :is(.nav-pill-icon-svg, svg) {
+html:not(.dark) body #app-header #header-material-toggle-btn[data-preview-material="soft-plastic"] :is(.nav-pill-icon-svg, svg) {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
 
-html.dark body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="soft-plastic"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"]:is(:hover, :focus-visible, .is-active, [data-active="true"], [aria-pressed="true"])
-) {
+html.dark body #app-header #header-material-toggle-btn[data-preview-material="soft-plastic"] {
   background-color: #232936 !important;
   background-image: linear-gradient(
     145deg,
@@ -1310,43 +1161,21 @@ html.dark body #app-header :is(
     4px 4px 12px rgba(10, 13, 20, 0.82),
     inset 1px 1px 1.5px rgba(255, 255, 255, 0.08) !important;
 }
-html.dark body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"] .nav-pill-title {
-  color: #F1F5F9 !important;
-  -webkit-text-fill-color: #F1F5F9 !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
-}
-html.dark body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="soft-plastic"] .nav-pill-icon-badge,
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"] .nav-item-icon-wrap
-) {
+html.dark body #app-header #header-material-toggle-btn[data-preview-material="soft-plastic"] .nav-pill-icon-badge {
   background: linear-gradient(135deg, #4F7DF3 0%, #2DD4BF 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.35) !important;
   color: #FFFFFF !important;
 }
-html.dark body #app-header :is(
-  #header-material-toggle-btn[data-preview-material="soft-plastic"],
-  #header-center #header-material-switcher-list .header-material-pill-btn[data-preview-material="soft-plastic"]
-) :is(.nav-pill-icon-svg, svg) {
+html.dark body #app-header #header-material-toggle-btn[data-preview-material="soft-plastic"] :is(.nav-pill-icon-svg, svg) {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
 
-/* 10E. Active & 1st-Click Pending Confirmation states (2-click apply, no popup) */
-html body #app-header #header-center #header-material-switcher-list .header-material-pill-btn:hover {
-  transform: translateY(-1px) !important;
-}
-
+/* 10E. 1st-Click Pending Confirmation ring on Material Switcher pills (2-click apply, no popup) */
 html body #app-header #header-center #header-material-switcher-list .header-material-pill-btn[data-pending-apply="true"] {
-  transform: translateY(-1px) scale(1.035) !important;
   box-shadow:
-    0 0 0 2.5px var(--color-primary, #D97706),
-    0 8px 20px rgba(0, 0, 0, 0.30) !important;
-}
-
-html body #app-header #header-center #header-material-switcher-list .header-material-pill-btn.is-active .nav-active-indicator {
-  opacity: 1 !important;
-  transform: translateX(-50%) scaleX(1) !important;
-  background: currentColor !important;
+    0 0 0 2px var(--nav-pill-accent, var(--color-primary, #D97706)),
+    0 8px 20px rgba(var(--nav-pill-rgb, 217, 119, 6), 0.34) !important;
 }
 
 /* ------------------------------------------------------------------------- */

@@ -466,6 +466,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
   const [heroCardHeight, setHeroCardHeight] = useState<number | null>(null);
   const letterScrollViewportRef = useRef<HTMLDivElement>(null);
   const profileCardRef = useRef<HTMLDivElement>(null);
+  const rightColRef = useRef<HTMLDivElement>(null);
 
   // Card Video Thư Ngỏ 2 lớp (Video 1: Chế độ chờ tự động phát, lặp · Video 2: Thuyết minh Thư Ngỏ có tiếng)
   const letterVideoCardRef = useRef<HTMLDivElement | null>(null);
@@ -750,6 +751,36 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
     };
   }, [introState]);
 
+  // Sync div#rightCol > div:nth-of-type(3) height to match :nth-of-type(5) cleanly
+  useEffect(() => {
+    const colEl = rightColRef.current;
+    if (!colEl) return;
+    const peopleEl = colEl.querySelector<HTMLElement>(':scope > div.bento-card.bento-studio-card:nth-of-type(5)');
+    if (!peopleEl) return;
+
+    const syncHeights = () => {
+      const h = Math.round(peopleEl.getBoundingClientRect().height);
+      if (h > 40) {
+        colEl.style.setProperty('--letter-people-card-h', `${h}px`);
+      }
+    };
+
+    syncHeights();
+    const rafId = requestAnimationFrame(syncHeights);
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(syncHeights);
+      ro.observe(peopleEl);
+    }
+    window.addEventListener('resize', syncHeights);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener('resize', syncHeights);
+    };
+  }, [introState]);
+
   useEffect(() => {
     window.dispatchEvent(
       new CustomEvent('app:slide-changed', { detail: { tabIndex: 1, slide: 0 } })
@@ -788,6 +819,40 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           touch-action: pan-y !important;
           -webkit-overflow-scrolling: touch !important;
           border-radius: var(--radius-card, 14px) !important;
+        }
+
+        /* Equal horizontal card widths across all Open Letter content cards */
+        #letter-main-scroll-viewport #contentGrid {
+          width: 100% !important;
+          max-width: 100% !important;
+          min-width: 0 !important;
+          box-sizing: border-box !important;
+        }
+
+        #letter-main-scroll-viewport #leftCol,
+        #letter-main-scroll-viewport #rightCol {
+          width: 100% !important;
+          max-width: 100% !important;
+          min-width: 0 !important;
+          box-sizing: border-box !important;
+        }
+
+        #letter-main-scroll-viewport :is(#leftCol, #rightCol) > :is(
+          #letter-profile-capability-card,
+          .nht-timeline-container,
+          #bento-letter-video,
+          [data-letter-card],
+          .nht-bento-item,
+          .bento-card
+        ),
+        #letter-main-scroll-viewport .nht-timeline-container,
+        #letter-main-scroll-viewport .nht-timeline-item {
+          width: 100% !important;
+          min-width: 0 !important;
+          max-width: 100% !important;
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+          box-sizing: border-box !important;
         }
 
         /* Theme-Synchronized Open Letter Sheet inside Card nội dung thư ngỏ */
@@ -1560,7 +1625,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
         /* ===================================================================== */
         /* ALL OTHER 22 THEMES — ĐỒNG BỘ HOÀN TOÀN VỚI THEME SYSTEM TOKENS        */
         /* ===================================================================== */
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container .nht-bento-item:not(#bento-letter-video) {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-bento-item:not(#bento-letter-video) {
           background: var(--surface-secondary-bg, var(--bg-card)) !important;
           background-image: none !important;
           border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card)) !important;
@@ -1568,7 +1633,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           color: var(--text-primary) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container [data-letter-pillar] {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-pillar] {
           background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
           background-image: none !important;
           border: 1px solid var(--surface-tertiary-border, var(--border-subcard)) !important;
@@ -1576,50 +1641,50 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           color: var(--text-primary) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container [data-letter-pillar] span:first-of-type {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-pillar] span:first-of-type {
           color: var(--text-heading, var(--text-primary)) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container [data-letter-pillar] span:last-of-type {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-pillar] span:last-of-type {
           color: var(--text-link, var(--color-primary)) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container .nht-bento-item:not(#bento-letter-video) :is(p, strong) {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-bento-item:not(#bento-letter-video) :is(p, strong) {
           color: var(--text-primary) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container .nht-bento-item:not(#bento-letter-video) .nht-gradient-text {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-bento-item:not(#bento-letter-video) .nht-gradient-text {
           background: none !important;
           -webkit-background-clip: border-box !important;
           background-clip: border-box !important;
           color: var(--text-link, var(--color-primary)) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container #letter-profile-capability-card [class*="border-white/"],
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container #letter-profile-capability-card [class*="bg-white/15"] {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container #letter-profile-capability-card [class*="border-white/"],
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container #letter-profile-capability-card [class*="bg-white/15"] {
           background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
           border-color: var(--border-subcard, var(--surface-tertiary-border)) !important;
           color: var(--text-primary) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container #letter-profile-capability-card :is(span, svg) {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container #letter-profile-capability-card :is(span, svg) {
           color: var(--text-primary);
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container .nht-timeline-item :is(p, strong) {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container .nht-timeline-item :is(p, strong) {
           color: var(--text-primary) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container [data-letter-card="quote"] .bg-white\/15 {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-card="quote"] .bg-white\/15 {
           background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
           border-color: var(--border-subcard) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container [data-letter-card="quote"] :is(.text-yellow-300, .text-yellow-200) {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-card="quote"] :is(.text-yellow-300, .text-yellow-200) {
           color: var(--text-link, var(--color-primary)) !important;
         }
 
-        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]) #letter-page-container [data-letter-card="tech"] svg {
+        html:root[data-card-style]:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #letter-page-container [data-letter-card="tech"] svg {
           color: var(--text-link, var(--color-primary)) !important;
         }
       `}</style>
@@ -1717,12 +1782,12 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                 <div className="px-4 sm:px-6 lg:px-7 py-3.5 sm:py-5 lg:py-6 relative z-10">
                   <div
                     id="contentGrid"
-                    className="grid grid-cols-1 lg:grid-cols-12 items-start gap-4 lg:gap-5 typo-body-sm"
+                    className="grid grid-cols-1 lg:grid-cols-2 items-start gap-y-4 lg:gap-0 typo-body-sm"
                   >
-                    {/* LEFT COLUMN (6 cols): Thư chào + Dòng thời gian sự nghiệp */}
+                    {/* LEFT COLUMN (1/2 symmetric): Thư chào + Dòng thời gian sự nghiệp */}
                     <div
                       id="leftCol"
-                      className="lg:col-span-6 lg:border-r lg:border-dashed lg:border-slate-300 dark:lg:border-slate-700 lg:pr-5 flex flex-col justify-start gap-3"
+                      className="lg:border-r lg:border-dashed lg:border-slate-300 dark:lg:border-slate-700 lg:pr-[19px] w-full min-w-0 flex flex-col justify-start items-stretch gap-3 box-border"
                     >
                       {/* TOP BENTO HERO CARD: Vibrant Purple-Indigo Letterhead (Mẫu Thẻ 1: Bento Studio Hero Card) */}
                       <BentoCard
@@ -2018,10 +2083,11 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                       </div>
                     </div>
 
-                    {/* RIGHT COLUMN (6 cols): Card Video Thư Ngỏ + Triết lý + Nguyên tắc + Chữ ký */}
+                    {/* RIGHT COLUMN (1/2 symmetric): Card Video Thư Ngỏ + Triết lý + Nguyên tắc + Chữ ký */}
                     <div
+                      ref={rightColRef}
                       id="rightCol"
-                      className="lg:col-span-6 flex flex-col justify-start items-stretch h-fit min-h-0 self-start gap-3"
+                      className="lg:pl-5 w-full min-w-0 flex flex-col justify-start items-stretch h-fit min-h-0 self-start gap-3 box-border"
                     >
                       {/* 0. CARD VIDEO THƯ NGỎ ĐỒNG BỘ VỚI CARD VIDEO GIỚI THIỆU */}
                       <div
@@ -2344,35 +2410,33 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                         </p>
                       </BentoCard>
 
-                      {/* 2. 3 Core Principles Bento Card (Mẫu Thẻ 21 & 25: Pipeline Action Grid - Light Mode) */}
+                      {/* 2. 3 Core Principles Bento Card (Synced dimensions 1:1 with card 5) */}
                       <BentoCard
                         as="div"
                         variant="info"
                         fxMode="minimal"
                         isDarkText={true}
                         data-letter-card="pillars"
-                        className="nht-bento-item h-fit min-h-0 flex-none bg-white/95 dark:bg-slate-900/75 !px-4 !py-3 border border-slate-200/85 dark:border-slate-700/60 rounded-[var(--radius-subcard,16px)] shadow-md"
+                        className="nht-bento-item min-h-0 flex-none bg-white/95 dark:bg-slate-900/75 !px-3.5 !py-2 border border-slate-200/85 dark:border-slate-700/60 rounded-[var(--radius-subcard,16px)] shadow-md flex flex-col justify-center gap-1.5"
                       >
-                        <div className="flex items-center justify-between gap-2 mb-2.5 pb-2 border-b border-slate-200/80 dark:border-slate-700/60">
-                          <div className="flex items-center gap-2">
-                            <Target className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                            <p className="typo-body-sm font-bold text-slate-900 dark:text-white">
-                              Tôi luôn làm việc với ba nguyên tắc cốt lõi:
-                            </p>
-                          </div>
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <Target className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                          <p className="typo-caption sm:typo-body-sm font-bold text-slate-900 dark:text-white truncate">
+                            Tôi luôn làm việc với ba nguyên tắc cốt lõi:
+                          </p>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center">
+                        <div className="grid grid-cols-3 gap-1.5 sm:gap-2 text-center">
                           {/* Pillar 1 */}
                           <div
                             data-letter-pillar="1"
-                            className="relative overflow-hidden py-3 px-2.5 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex flex-col items-center justify-center group shadow-md transition-all duration-300 hover:scale-[1.03]"
+                            className="relative overflow-hidden py-1.5 px-1.5 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 flex flex-col items-center justify-center group shadow-xs transition-all duration-300 hover:scale-[1.02]"
                           >
-                            <Settings className="w-14 h-14 text-white/10 absolute -right-2 -bottom-2 transform group-hover:rotate-45 transition-transform duration-500 pointer-events-none" />
-                            <span className="relative z-10 typo-body-sm font-bold text-white tracking-wide">
+                            <Settings className="w-8 h-8 text-white/10 absolute -right-1 -bottom-1 transform group-hover:rotate-45 transition-transform duration-500 pointer-events-none" />
+                            <span className="relative z-10 typo-caption sm:typo-body-sm font-bold text-white leading-tight truncate max-w-full">
                               Quy trình
                             </span>
-                            <span className="relative z-10 typo-caption text-blue-100 mt-0.5">
+                            <span className="relative z-10 typo-badge text-blue-100 leading-tight truncate max-w-full">
                               tạo nền tảng.
                             </span>
                           </div>
@@ -2380,13 +2444,13 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                           {/* Pillar 2 */}
                           <div
                             data-letter-pillar="2"
-                            className="relative overflow-hidden py-3 px-2.5 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-500 text-slate-950 flex flex-col items-center justify-center group shadow-md transition-all duration-300 hover:scale-[1.03]"
+                            className="relative overflow-hidden py-1.5 px-1.5 rounded-lg bg-gradient-to-br from-amber-400 via-amber-500 to-orange-500 text-slate-950 flex flex-col items-center justify-center group shadow-xs transition-all duration-300 hover:scale-[1.02]"
                           >
-                            <Users className="w-14 h-14 text-slate-950/15 absolute -right-2 -bottom-2 transform group-hover:scale-110 transition-transform duration-500 pointer-events-none" />
-                            <span className="relative z-10 typo-body-sm font-bold text-slate-950 tracking-wide">
+                            <Users className="w-8 h-8 text-slate-950/15 absolute -right-1 -bottom-1 transform group-hover:scale-110 transition-transform duration-500 pointer-events-none" />
+                            <span className="relative z-10 typo-caption sm:typo-body-sm font-bold text-slate-950 leading-tight truncate max-w-full">
                               Con người
                             </span>
-                            <span className="relative z-10 typo-caption text-slate-950/90 font-bold mt-0.5">
+                            <span className="relative z-10 typo-badge text-slate-950/90 font-bold leading-tight truncate max-w-full">
                               tạo giá trị.
                             </span>
                           </div>
@@ -2394,13 +2458,13 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                           {/* Pillar 3 */}
                           <div
                             data-letter-pillar="3"
-                            className="relative overflow-hidden py-3 px-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 flex flex-col items-center justify-center group shadow-md transition-all duration-300 hover:scale-[1.03]"
+                            className="relative overflow-hidden py-1.5 px-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-600 flex flex-col items-center justify-center group shadow-xs transition-all duration-300 hover:scale-[1.02]"
                           >
-                            <TrendingUp className="w-14 h-14 text-white/10 absolute -right-2 -bottom-2 transform group-hover:scale-110 transition-transform duration-500 pointer-events-none" />
-                            <span className="relative z-10 typo-body-sm font-bold text-white tracking-wide">
+                            <TrendingUp className="w-8 h-8 text-white/10 absolute -right-1 -bottom-1 transform group-hover:scale-110 transition-transform duration-500 pointer-events-none" />
+                            <span className="relative z-10 typo-caption sm:typo-body-sm font-bold text-white leading-tight truncate max-w-full">
                               Công nghệ
                             </span>
-                            <span className="relative z-10 typo-caption text-emerald-50 mt-0.5">
+                            <span className="relative z-10 typo-badge text-emerald-50 leading-tight truncate max-w-full">
                               tạo đòn bẩy.
                             </span>
                           </div>

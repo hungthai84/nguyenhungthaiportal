@@ -81,7 +81,7 @@ const FlipMemoryCard: React.FC<FlipMemoryCardProps> = React.memo(
     const handleImageLoad = useCallback(
       (e: React.SyntheticEvent<HTMLImageElement>) => {
         const img = e.currentTarget;
-        if (!img.naturalWidth || !img.naturalHeight) return;
+        if (!img || !img.naturalWidth || !img.naturalHeight) return;
         const rawRatio = img.naturalHeight / img.naturalWidth;
         // Giữ nhịp Pinterest sinh động (từ ảnh ngang 4:3 tới ảnh dọc 2:3)
         const clampedRatio = Math.max(0.72, Math.min(1.52, rawRatio));
@@ -330,18 +330,7 @@ export const MemoriesView: React.FC<MemoriesViewProps> = ({ currentTheme = 'liqu
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortMode, setSortMode] = useState<'default' | 'alpha'>('default');
   const [pinnedOrderIds, setPinnedOrderIds] = useState<string[]>([]);
-  const [expandedCardId, setExpandedCardId] = useState<string | null>(() => {
-    const defaultMomoCard = MEMORIES_DATA.find(
-      (item) =>
-        item.id === 'momo-1' ||
-        item.titleVi.includes('MoMo • Gắn kết Đội ngũ Chăm Sóc Khách Hàng')
-    );
-    if (defaultMomoCard) return String(defaultMomoCard.id);
-    const firstValid = MEMORIES_DATA.find(
-      (item) => !/logo_|_logo|\/logo\//i.test(item.imageUrl || '')
-    );
-    return firstValid ? String(firstValid.id) : null;
-  });
+  const [expandedCardId, setExpandedCardId] = useState<string | null>(null);
   const [activeLightboxIdx, setActiveLightboxIdx] = useState<number | null>(null);
   const [isSlideshowPlaying, setIsSlideshowPlaying] = useState<boolean>(false);
   const [isLightboxImgLoaded, setIsLightboxImgLoaded] = useState<boolean>(false);

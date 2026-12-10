@@ -6579,6 +6579,7 @@ html:root body #horoscope-page-shell,
 html:root[data-card-style] body #horoscope-page-shell,
 html:root body #horoscope-page-container,
 html:root[data-card-style] body #horoscope-page-container {
+  --about-card-w: 100%;
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
@@ -6586,18 +6587,35 @@ html:root[data-card-style] body #horoscope-page-container {
   max-height: 100% !important;
   min-height: 0 !important;
   flex: 1 1 0% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
   padding: 0px !important;
-  justify-content: center !important;
-  overflow-x: clip !important;
-  overflow-y: visible !important;
+  justify-content: stretch !important;
+  overflow: visible !important;
   border: none !important;
   outline: none !important;
   border-radius: 0px !important;
   box-sizing: border-box !important;
   background: transparent !important;
   box-shadow: none !important;
+}
+
+@media (max-width: 639px) {
+  html:root body #horoscope-page-shell,
+  html:root[data-card-style] body #horoscope-page-shell,
+  html:root body #horoscope-page-container,
+  html:root[data-card-style] body #horoscope-page-container {
+    --about-card-w: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  html:root body #horoscope-page-shell,
+  html:root[data-card-style] body #horoscope-page-shell,
+  html:root body #horoscope-page-container,
+  html:root[data-card-style] body #horoscope-page-container {
+    --about-card-w: 100%;
+  }
 }
 
 html:root body #about-page-shell,
@@ -6650,20 +6668,22 @@ html:root[data-card-style] body #horoscope-page-container #horoscope-cards-track
   flex-direction: row !important;
   flex-wrap: nowrap !important;
   align-items: stretch !important;
-  justify-content: center !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  flex: 1 1 0% !important;
+  justify-content: flex-start !important;
+  width: var(--about-card-w) !important;
+  max-width: var(--about-card-w) !important;
+  min-width: var(--about-card-w) !important;
+  flex: 0 0 auto !important;
   height: 100% !important;
   max-height: 100% !important;
   min-height: 100% !important;
-  margin: 0px !important;
+  margin-top: 0px !important;
+  margin-bottom: 0px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
   padding: 0px !important;
   gap: 10px !important;
   column-gap: 10px !important;
   overflow: visible !important;
-  transform: none !important;
   border: none !important;
   outline: none !important;
   box-sizing: border-box !important;
@@ -6700,41 +6720,22 @@ html:root[data-card-style] body #about-page-container #about-cards-track {
   box-shadow: none !important;
 }
 
-html:root body #horoscope-cards-track > :is([data-main-card="true"], [id^="horoscope-card-"]),
-html:root[data-card-style] body #horoscope-cards-track > :is([data-main-card="true"], [id^="horoscope-card-"]) {
-  width: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px)))) !important;
-  min-width: 0 !important;
-  max-width: var(--home-main-card-w, var(--header-synced-w, var(--main-card-target-w, 1200px))) !important;
-  flex: 0 0 auto !important;
+html:root body #horoscope-cards-track > :is([data-main-card="true"], #horoscope-card-1, #horoscope-card-2),
+html:root[data-card-style] body #horoscope-cards-track > :is([data-main-card="true"], #horoscope-card-1, #horoscope-card-2) {
+  width: var(--about-card-w) !important;
+  min-width: var(--about-card-w) !important;
+  max-width: var(--about-card-w) !important;
+  flex: 0 0 var(--about-card-w) !important;
   height: 100% !important;
   min-height: 0 !important;
   max-height: 100% !important;
-  margin-top: 0px !important;
-  margin-bottom: 0px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  margin: 0px !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
   border-radius: var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))) !important;
   transform: none !important;
   animation: none !important;
   box-sizing: border-box !important;
-}
-
-@media (max-width: 639px) {
-  html:root body #horoscope-cards-track > :is([data-main-card="true"], [id^="horoscope-card-"]),
-  html:root[data-card-style] body #horoscope-cards-track > :is([data-main-card="true"], [id^="horoscope-card-"]) {
-    width: var(--home-main-card-w, calc(100vw - 16px)) !important;
-    max-width: var(--home-main-card-w, calc(100vw - 16px)) !important;
-  }
-}
-
-@media (min-width: 768px) {
-  html:root body #horoscope-cards-track > :is([data-main-card="true"], [id^="horoscope-card-"]),
-  html:root[data-card-style] body #horoscope-cards-track > :is([data-main-card="true"], [id^="horoscope-card-"]) {
-    width: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 116px), var(--main-card-target-w, 1200px)))) !important;
-    max-width: var(--home-main-card-w, var(--header-synced-w, var(--main-card-target-w, 1200px))) !important;
-  }
 }
 
 html:root body #about-cards-track > :is([data-main-card="true"], #about-intro-card-1, #about-intro-card-2),
@@ -6775,6 +6776,61 @@ html.dark:root[data-card-style] body #experience-main-card {
   border-width: 1px !important;
   border-style: solid !important;
   border-color: var(--surface-primary-border, var(--border-color)) !important;
+}
+
+@keyframes expHeroFaceSafeZoom {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.12) translate3d(0, 0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+html:root body #experience-main-card #experience-main-scroll-viewport,
+html:root[data-card-style] body #experience-main-card #experience-main-scroll-viewport,
+html.dark:root[data-card-style] body #experience-main-card #experience-main-scroll-viewport {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  flex: 1 1 0% !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+#experience-main-scroll-viewport > div.relative.z-10 {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#experience-main-scroll-viewport .exp-hero-bg-zoom-img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: 50% 50% !important;
+  transform: none !important;
+  animation: none !important;
+  filter: contrast(1.12) saturate(1.08) brightness(1.02);
+  image-rendering: high-quality;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #experience-main-scroll-viewport .exp-hero-bg-zoom-img {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
 html:root body #experience-main-card > #experience-timeline-board,
@@ -7053,7 +7109,7 @@ html:root.dark[data-card-style]:not([data-card-style="mica-fluent"]) body :is(#a
   transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease !important;
 }
 
-html:root[data-card-style="mica-fluent"] body :is(#app-footer, #app-footer:hover, #app-footer:focus-within, #el-p0-div-98 footer, #el-p0-div-98 footer:hover) {
+html:root[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body :is(#app-footer, #app-footer:hover, #app-footer:focus-within, #el-p0-div-98 footer, #el-p0-div-98 footer:hover) {
   width: var(--home-main-card-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px))) !important;
   max-width: var(--home-main-card-w, var(--main-card-target-w, 1200px)) !important;
   flex: 1 1 auto !important;
@@ -7602,7 +7658,7 @@ html:root.dark[data-card-style]:not([data-card-style="mica-fluent"]) body :is(
   border-radius: var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))) !important;
 }
 
-html:root[data-card-style="mica-fluent"] body :is(
+html:root[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body :is(
   #letter-main-card,
   [id^="letter-card-"],
   [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
@@ -7645,7 +7701,7 @@ html:root[data-card-style="mica-fluent"] body :is(
 }
 
 @media screen {
-  html:root[data-card-style="mica-fluent"] body #pdf-page-container {
+  html:root[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body #pdf-page-container {
     background: rgba(255, 255, 255, 0.34) !important;
     background-color: rgba(255, 255, 255, 0.34) !important;
     background-image: none !important;
@@ -8934,6 +8990,7 @@ html:root:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-soft-
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
+  #horoscope-card-2,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   #contact-main-card,
@@ -8964,6 +9021,7 @@ html:root.dark:is([data-card-style="flat-soft-ui"], [data-card-style="dark-flat-
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
+  #horoscope-card-2,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   #contact-main-card,
@@ -9003,6 +9061,7 @@ html:root:is([data-card-style="cowhide-leather"], [data-card-style="light-cowhid
   #projects-main-card,
   #interview-main-card,
   #horoscope-card-1,
+  #horoscope-card-2,
   #horoscope-cards-track > [data-main-card="true"],
   #horoscope-cards-track > [id^="horoscope-card-"],
   #pdf-page-container,
@@ -9051,7 +9110,7 @@ html:root.dark:is([data-card-style="cowhide-leather"], [data-card-style="light-c
 }
 
 /* 4. Mica / Fluent Design: đồng nhất lớp kính mờ Windows & bóng mượt */
-html:root[data-card-style="mica-fluent"] body :is(
+html:root[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body :is(
   #app-header,
   #app-footer,
   [data-main-card="true"]:not(#education-main-card),
@@ -9617,11 +9676,12 @@ html:root[data-card-style] body #home-hero-circle-frame .home-circle-video-media
   gap: 15px !important;
 }
 
-/* Thẻ chính Trang Tử Vi: luôn giữ padding 15px ở mọi kích thước màn hình, mọi thẻ con nằm gọn bên trong */
-html:root body #horoscope-card-1,
-html:root[data-card-style] body #horoscope-card-1 {
-  padding: 15px !important;
-  gap: 15px !important;
+/* Thẻ chính Trang Tử Vi 1 & 2: đồng bộ padding, gap và bo góc với thẻ chính Trang Chủ & Giới Thiệu */
+html:root body :is(#horoscope-card-1, #horoscope-card-2),
+html:root[data-card-style] body :is(#horoscope-card-1, #horoscope-card-2) {
+  padding: var(--main-card-padding, clamp(12px, 1.5vw, 20px)) !important;
+  gap: clamp(10px, 1.2vw, 15px) !important;
+  border-radius: var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))) !important;
   box-sizing: border-box !important;
 }
 
@@ -9842,8 +9902,8 @@ html:root[data-card-style] body #letter-main-card #letter-main-scroll-viewport #
   color: var(--text-primary) !important;
 }
 
-html:root body #letter-main-card .nht-bento-item:not(#bento-letter-video),
-html:root[data-card-style] body #letter-main-card .nht-bento-item:not(#bento-letter-video) {
+html:root:not([data-material-id="bento"]) body #letter-main-card .nht-bento-item:not(#bento-letter-video),
+html:root[data-card-style]:not([data-material-id="bento"]) body #letter-main-card .nht-bento-item:not(#bento-letter-video) {
   background: var(--ums-section-bg, var(--surface-secondary-bg, var(--bg-subcard, rgba(255, 255, 255, 0.55)))) !important;
   border: 1px solid var(--ums-section-border, var(--surface-secondary-border, var(--border-subcard, var(--border-color)))) !important;
   box-shadow: var(--ums-section-shadow, var(--surface-secondary-shadow, var(--shadow-subcard))) !important;
@@ -10324,29 +10384,11 @@ html:root[data-card-style] body #app-header button#header-material-toggle-btn {
   }
 }
 
-/* Header Material Switcher Bar: always display material name & Demo button labels */
-html:root body #app-header #header-center ul[data-material-bar="true"] .header-material-pill-btn,
-html:root[data-card-style] body #app-header #header-center ul[data-material-bar="true"] .header-material-pill-btn {
-  width: auto !important;
-  min-width: fit-content !important;
-  max-width: none !important;
-  padding-left: 5px !important;
-  padding-right: 12px !important;
-  gap: 6px !important;
-  overflow: visible !important;
-}
-
-html:root body #app-header #header-center ul[data-material-bar="true"] .header-material-pill-btn .nav-pill-title,
-html:root[data-card-style] body #app-header #header-center ul[data-material-bar="true"] .header-material-pill-btn .nav-pill-title {
-  display: inline-block !important;
-  width: auto !important;
-  max-width: none !important;
+/* Header Material Switcher Bar: mirrors Menu Icon stacked-pill geometry while keeping pending confirm label visible */
+html:root body #app-header #header-center ul[data-material-bar="true"] .header-material-pill-btn[data-pending-apply="true"] .nav-pill-title,
+html:root[data-card-style] body #app-header #header-center ul[data-material-bar="true"] .header-material-pill-btn[data-pending-apply="true"] .nav-pill-title {
   opacity: 1 !important;
   visibility: visible !important;
-  overflow: visible !important;
-  margin-left: 2px !important;
-  white-space: nowrap !important;
-  transform: none !important;
 }
 
 @media (min-width: 768px) {
@@ -10943,14 +10985,25 @@ html:root[data-card-style] body #letter-main-scroll-viewport div#rightCol {
   justify-content: flex-start !important;
 }
 
-html:root body #letter-main-scroll-viewport div#rightCol > div.bento-card.bento-studio-card,
-html:root[data-card-style] body #letter-main-scroll-viewport div#rightCol > div.bento-card.bento-studio-card {
+html:root body #letter-main-scroll-viewport div#rightCol > div.bento-card.bento-studio-card:not(:nth-of-type(3)),
+html:root[data-card-style] body #letter-main-scroll-viewport div#rightCol > div.bento-card.bento-studio-card:not(:nth-of-type(3)) {
   height: fit-content !important;
   min-height: 0 !important;
   max-height: none !important;
   flex: 0 0 auto !important;
   align-self: stretch !important;
   box-sizing: border-box !important;
+}
+
+html:root body #letter-main-scroll-viewport div#rightCol > div.bento-card.bento-studio-card:nth-of-type(3),
+html:root[data-card-style] body #letter-main-scroll-viewport div#rightCol > div.bento-card.bento-studio-card:nth-of-type(3) {
+  height: var(--letter-people-card-h, fit-content) !important;
+  min-height: var(--letter-people-card-h, 0px) !important;
+  max-height: var(--letter-people-card-h, none) !important;
+  flex: 0 0 auto !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
 }
 
 html:root body #letter-main-scroll-viewport div#rightCol > div.bento-card.bento-studio-card p,
@@ -11247,7 +11300,7 @@ html.dark:root[data-card-style] body #services-page-container #services-cards-gr
 /* ========================================================================= */
 
 /* 0. SHELL L1 PARITY (DARK MICA) + EQUAL ELEVATION PRESERVATION */
-html:root[data-card-style="dark-mica-fluent"] body :is(
+html:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body :is(
   #app-header,
   #app-footer,
   [data-shell-surface="header"],
@@ -11275,7 +11328,7 @@ html:root[data-card-style="dark-mica-fluent"] body :is(
   #interface-main-card,
   #memories-main-card
 ):not(#pdf-page-container),
-html.dark:root[data-card-style="dark-mica-fluent"] body :is(
+html.dark:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body :is(
   #app-header,
   #app-footer,
   [data-shell-surface="header"],
@@ -11312,14 +11365,14 @@ html.dark:root[data-card-style="dark-mica-fluent"] body :is(
   color: #F8FAFC !important;
 }
 
-html:root[data-card-style="mica-fluent"] body :is(#app-header, #app-footer, [data-shell-surface="header"], [data-shell-surface="footer"], [data-shell-surface="main"], [data-main-card="true"]):not(#pdf-page-container),
-html:root[data-card-style="dark-mica-fluent"] body :is(#app-header, #app-footer, [data-shell-surface="header"], [data-shell-surface="footer"], [data-shell-surface="main"], [data-main-card="true"]):not(#pdf-page-container),
-html.dark:root[data-card-style="dark-mica-fluent"] body :is(#app-header, #app-footer, [data-shell-surface="header"], [data-shell-surface="footer"], [data-shell-surface="main"], [data-main-card="true"]):not(#pdf-page-container) {
+html:root[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body :is(#app-header, #app-footer, [data-shell-surface="header"], [data-shell-surface="footer"], [data-shell-surface="main"], [data-main-card="true"]):not(#pdf-page-container),
+html:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body :is(#app-header, #app-footer, [data-shell-surface="header"], [data-shell-surface="footer"], [data-shell-surface="main"], [data-main-card="true"]):not(#pdf-page-container),
+html.dark:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body :is(#app-header, #app-footer, [data-shell-surface="header"], [data-shell-surface="footer"], [data-shell-surface="main"], [data-main-card="true"]):not(#pdf-page-container) {
   box-shadow: var(--shell-surface-shadow, var(--layer-l1-shadow, var(--shell-elev-main))) !important;
 }
 
 /* 1. TRANG THƯ NGỎ (OPEN LETTER) — KÍNH MỜ PHÂN LỚP SÁNG & TỐI */
-html:root[data-card-style="mica-fluent"] body #letter-main-card #letter-main-scroll-viewport {
+html:root[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body #letter-main-card #letter-main-scroll-viewport {
   background: rgba(248, 251, 255, 0.56) !important;
   background-color: rgba(248, 251, 255, 0.56) !important;
   border: 1px solid rgba(255, 255, 255, 0.74) !important;
@@ -11331,7 +11384,7 @@ html:root[data-card-style="mica-fluent"] body #letter-main-card #letter-main-scr
   color: #0F172A !important;
 }
 
-html:root[data-card-style="mica-fluent"] body #letter-page-container :is(
+html:root[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body #letter-page-container :is(
   #letter-profile-capability-card,
   #letter-career-journey-card,
   [data-letter-card="career"],
@@ -11355,7 +11408,7 @@ html:root[data-card-style="mica-fluent"] body #letter-page-container :is(
   color: #0F172A !important;
 }
 
-html:root[data-card-style="mica-fluent"] body #letter-page-container :is(.nht-timeline-item, [data-letter-pillar="1"], [data-letter-pillar="2"], [data-letter-pillar="3"]) {
+html:root[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body #letter-page-container :is(.nht-timeline-item, [data-letter-pillar="1"], [data-letter-pillar="2"], [data-letter-pillar="3"]) {
   background: rgba(255, 255, 255, 0.78) !important;
   border: 1px solid rgba(255, 255, 255, 0.84) !important;
   backdrop-filter: blur(14px) saturate(140%) !important;
@@ -11366,16 +11419,16 @@ html:root[data-card-style="mica-fluent"] body #letter-page-container :is(.nht-ti
   color: #0F172A !important;
 }
 
-html:root[data-card-style="mica-fluent"] body #letter-page-container :is([data-letter-card] p, [data-letter-card] li, [data-letter-card="quote"] .text-white, .nht-timeline-item p) {
+html:root[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body #letter-page-container :is([data-letter-card] p, [data-letter-card] li, [data-letter-card="quote"] .text-white, .nht-timeline-item p) {
   color: #334155 !important;
 }
 
-html:root[data-card-style="mica-fluent"] body #letter-page-container :is([data-letter-card] strong, [data-letter-card] h2, [data-letter-card] h3, [data-letter-pillar] span:first-of-type, .nht-timeline-item strong) {
+html:root[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body #letter-page-container :is([data-letter-card] strong, [data-letter-card] h2, [data-letter-card] h3, [data-letter-pillar] span:first-of-type, .nht-timeline-item strong) {
   color: #091124 !important;
 }
 
-html:root[data-card-style="dark-mica-fluent"] body #letter-main-card #letter-main-scroll-viewport,
-html.dark:root[data-card-style="dark-mica-fluent"] body #letter-main-card #letter-main-scroll-viewport {
+html:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #letter-main-card #letter-main-scroll-viewport,
+html.dark:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #letter-main-card #letter-main-scroll-viewport {
   background: rgba(17, 24, 42, 0.58) !important;
   background-color: rgba(17, 24, 42, 0.58) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
@@ -11387,7 +11440,7 @@ html.dark:root[data-card-style="dark-mica-fluent"] body #letter-main-card #lette
   color: #F8FAFC !important;
 }
 
-html:root[data-card-style="dark-mica-fluent"] body #letter-page-container :is(
+html:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #letter-page-container :is(
   #letter-profile-capability-card,
   #letter-career-journey-card,
   [data-letter-card="career"],
@@ -11400,7 +11453,7 @@ html:root[data-card-style="dark-mica-fluent"] body #letter-page-container :is(
   [data-letter-card="signoff"],
   [data-letter-card="cta-footer"]
 ),
-html.dark:root[data-card-style="dark-mica-fluent"] body #letter-page-container :is(
+html.dark:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #letter-page-container :is(
   #letter-profile-capability-card,
   #letter-career-journey-card,
   [data-letter-card="career"],
@@ -11424,8 +11477,8 @@ html.dark:root[data-card-style="dark-mica-fluent"] body #letter-page-container :
   color: #F8FAFC !important;
 }
 
-html:root[data-card-style="dark-mica-fluent"] body #letter-page-container :is(.nht-timeline-item, [data-letter-pillar="1"], [data-letter-pillar="2"], [data-letter-pillar="3"]),
-html.dark:root[data-card-style="dark-mica-fluent"] body #letter-page-container :is(.nht-timeline-item, [data-letter-pillar="1"], [data-letter-pillar="2"], [data-letter-pillar="3"]) {
+html:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #letter-page-container :is(.nht-timeline-item, [data-letter-pillar="1"], [data-letter-pillar="2"], [data-letter-pillar="3"]),
+html.dark:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #letter-page-container :is(.nht-timeline-item, [data-letter-pillar="1"], [data-letter-pillar="2"], [data-letter-pillar="3"]) {
   background: rgba(34, 46, 76, 0.74) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   backdrop-filter: blur(14px) saturate(140%) !important;
@@ -11436,37 +11489,37 @@ html.dark:root[data-card-style="dark-mica-fluent"] body #letter-page-container :
   color: #F8FAFC !important;
 }
 
-html:root[data-card-style="dark-mica-fluent"] body #letter-page-container :is([data-letter-card] p, [data-letter-card] li, .nht-timeline-item p),
-html.dark:root[data-card-style="dark-mica-fluent"] body #letter-page-container :is([data-letter-card] p, [data-letter-card] li, .nht-timeline-item p) {
+html:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #letter-page-container :is([data-letter-card] p, [data-letter-card] li, .nht-timeline-item p),
+html.dark:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #letter-page-container :is([data-letter-card] p, [data-letter-card] li, .nht-timeline-item p) {
   color: #E2E8F0 !important;
 }
 
 /* 2. TRANG DỊCH VỤ (SERVICES) — ĐỒNG BỘ 100% NỀN THẺ LEVEL 2 VỚI CÁC TRANG KHÁC */
-html:root[data-card-style="mica-fluent"] body #services-page-container .service-card.domain-card :is(.service-title-text, .service-title-text > span),
-html:root[data-card-style="mica-fluent"] body #services-page-container #services-expanded-card .service-bento-studio-card :is(h2, h3) {
+html:root[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body #services-page-container .service-card.domain-card :is(.service-title-text, .service-title-text > span),
+html:root[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body #services-page-container #services-expanded-card .service-bento-studio-card :is(h2, h3) {
   color: var(--service-card-active-accent, #0F172A) !important;
   -webkit-text-fill-color: var(--service-card-active-accent, #0F172A) !important;
 }
 
-html:root[data-card-style="mica-fluent"] body #services-page-container .service-card.domain-card .service-desc-text {
+html:root[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body #services-page-container .service-card.domain-card .service-desc-text {
   color: #334155 !important;
 }
 
-html:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card :is(.service-title-text, .service-title-text > span),
-html.dark:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card :is(.service-title-text, .service-title-text > span),
-html:root[data-card-style="dark-mica-fluent"] body #services-page-container #services-expanded-card .service-bento-studio-card :is(h2, h3),
-html.dark:root[data-card-style="dark-mica-fluent"] body #services-page-container #services-expanded-card .service-bento-studio-card :is(h2, h3) {
+html:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #services-page-container .service-card.domain-card :is(.service-title-text, .service-title-text > span),
+html.dark:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #services-page-container .service-card.domain-card :is(.service-title-text, .service-title-text > span),
+html:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #services-page-container #services-expanded-card .service-bento-studio-card :is(h2, h3),
+html.dark:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #services-page-container #services-expanded-card .service-bento-studio-card :is(h2, h3) {
   color: var(--service-card-icon-color, #F8FAFC) !important;
   -webkit-text-fill-color: var(--service-card-icon-color, #F8FAFC) !important;
 }
 
-html:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card .service-desc-text,
-html.dark:root[data-card-style="dark-mica-fluent"] body #services-page-container .service-card.domain-card .service-desc-text {
+html:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #services-page-container .service-card.domain-card .service-desc-text,
+html.dark:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #services-page-container .service-card.domain-card .service-desc-text {
   color: #E2E8F0 !important;
 }
 
 /* 3. TRANG TỬ VI (HOROSCOPE) — KÍNH MỜ PHÂN LỚP L2 & L3 */
-html:root[data-card-style="mica-fluent"] body #horoscope-page-shell .horoscope-bento-studio-card {
+html:root[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body #horoscope-page-shell .horoscope-bento-studio-card {
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.70) 0%, rgba(240, 246, 255, 0.56) 100%) !important;
   background-color: rgba(248, 251, 255, 0.64) !important;
   backdrop-filter: blur(18px) saturate(150%) !important;
@@ -11478,7 +11531,7 @@ html:root[data-card-style="mica-fluent"] body #horoscope-page-shell .horoscope-b
     inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
 }
 
-html:root[data-card-style="mica-fluent"] body #horoscope-page-shell [data-subcard="true"] {
+html:root[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body #horoscope-page-shell [data-subcard="true"] {
   background: rgba(255, 255, 255, 0.76) !important;
   border: 1px solid rgba(255, 255, 255, 0.84) !important;
   backdrop-filter: blur(14px) saturate(140%) !important;
@@ -11486,8 +11539,8 @@ html:root[data-card-style="mica-fluent"] body #horoscope-page-shell [data-subcar
   color: #0F172A !important;
 }
 
-html:root[data-card-style="dark-mica-fluent"] body #horoscope-page-shell .horoscope-bento-studio-card,
-html.dark:root[data-card-style="dark-mica-fluent"] body #horoscope-page-shell .horoscope-bento-studio-card {
+html:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #horoscope-page-shell .horoscope-bento-studio-card,
+html.dark:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #horoscope-page-shell .horoscope-bento-studio-card {
   background: linear-gradient(145deg, rgba(24, 34, 58, 0.70) 0%, rgba(15, 23, 42, 0.62) 100%) !important;
   background-color: rgba(24, 34, 58, 0.66) !important;
   backdrop-filter: blur(18px) saturate(148%) !important;
@@ -11499,8 +11552,8 @@ html.dark:root[data-card-style="dark-mica-fluent"] body #horoscope-page-shell .h
     inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
 
-html:root[data-card-style="dark-mica-fluent"] body #horoscope-page-shell [data-subcard="true"],
-html.dark:root[data-card-style="dark-mica-fluent"] body #horoscope-page-shell [data-subcard="true"] {
+html:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #horoscope-page-shell [data-subcard="true"],
+html.dark:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body #horoscope-page-shell [data-subcard="true"] {
   background: rgba(34, 46, 76, 0.74) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   backdrop-filter: blur(14px) saturate(140%) !important;
@@ -11946,7 +11999,6 @@ html:root body :is(
   #skills-swot-grid,
   #skills-languages-grid,
   #education-main-scroll-viewport,
-  #experience-main-scroll-viewport,
   #experience-bento-grid,
   #contact-main-scroll-viewport,
   #contact-main-content,
@@ -11956,8 +12008,8 @@ html:root body :is(
   #interface-themes-grid,
   #letter-main-scroll-viewport,
   #home-hero-stage-1,
-  .main-card-scroll-viewport,
-  [id$="-scroll-viewport"]
+  .main-card-scroll-viewport:not(#experience-main-scroll-viewport),
+  [id$="-scroll-viewport"]:not(#experience-main-scroll-viewport)
 ),
 html:root[data-card-style] body :is(
   #systems-cards-grid,
@@ -11991,7 +12043,6 @@ html:root[data-card-style] body :is(
   #skills-swot-grid,
   #skills-languages-grid,
   #education-main-scroll-viewport,
-  #experience-main-scroll-viewport,
   #experience-bento-grid,
   #contact-main-scroll-viewport,
   #contact-main-content,
@@ -12001,8 +12052,8 @@ html:root[data-card-style] body :is(
   #interface-themes-grid,
   #letter-main-scroll-viewport,
   #home-hero-stage-1,
-  .main-card-scroll-viewport,
-  [id$="-scroll-viewport"]
+  .main-card-scroll-viewport:not(#experience-main-scroll-viewport),
+  [id$="-scroll-viewport"]:not(#experience-main-scroll-viewport)
 ),
 html.dark:root[data-card-style] body :is(
   #systems-cards-grid,
@@ -12036,7 +12087,6 @@ html.dark:root[data-card-style] body :is(
   #skills-swot-grid,
   #skills-languages-grid,
   #education-main-scroll-viewport,
-  #experience-main-scroll-viewport,
   #experience-bento-grid,
   #contact-main-scroll-viewport,
   #contact-main-content,
@@ -12046,8 +12096,8 @@ html.dark:root[data-card-style] body :is(
   #interface-themes-grid,
   #letter-main-scroll-viewport,
   #home-hero-stage-1,
-  .main-card-scroll-viewport,
-  [id$="-scroll-viewport"]
+  .main-card-scroll-viewport:not(#experience-main-scroll-viewport),
+  [id$="-scroll-viewport"]:not(#experience-main-scroll-viewport)
 ) {
   background: transparent !important;
   background-color: transparent !important;
@@ -12090,7 +12140,6 @@ html:root body :is(
   #skills-swot-grid,
   #skills-languages-grid,
   #education-main-scroll-viewport,
-  #experience-main-scroll-viewport,
   #experience-bento-grid,
   #contact-main-scroll-viewport,
   #contact-main-content,
@@ -12100,8 +12149,8 @@ html:root body :is(
   #interface-themes-grid,
   #letter-main-scroll-viewport,
   #home-hero-stage-1,
-  .main-card-scroll-viewport,
-  [id$="-scroll-viewport"]
+  .main-card-scroll-viewport:not(#experience-main-scroll-viewport),
+  [id$="-scroll-viewport"]:not(#experience-main-scroll-viewport)
 )::before,
 html:root body :is(
   #systems-cards-grid,
@@ -12134,7 +12183,6 @@ html:root body :is(
   #skills-swot-grid,
   #skills-languages-grid,
   #education-main-scroll-viewport,
-  #experience-main-scroll-viewport,
   #experience-bento-grid,
   #contact-main-scroll-viewport,
   #contact-main-content,
@@ -12144,8 +12192,8 @@ html:root body :is(
   #interface-themes-grid,
   #letter-main-scroll-viewport,
   #home-hero-stage-1,
-  .main-card-scroll-viewport,
-  [id$="-scroll-viewport"]
+  .main-card-scroll-viewport:not(#experience-main-scroll-viewport),
+  [id$="-scroll-viewport"]:not(#experience-main-scroll-viewport)
 )::after {
   content: none !important;
   display: none !important;
@@ -12315,7 +12363,7 @@ html:root[data-card-style] body :is([data-shell-surface="main"], [data-main-card
 }
 
 /* Re-apply explicit Dark Mica glass tint consistently across Header, Main Card & Footer */
-html:root[data-card-style="dark-mica-fluent"] body :is(
+html:root[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body :is(
   #app-header,
   #app-footer,
   [data-shell-surface="header"],
@@ -13058,6 +13106,50 @@ html[data-card-style] body :is(#app-header #header-center, #app-footer #el-p0-di
   box-sizing: border-box !important;
 }
 
+/* Material switcher pills match Menu Icon height, width, padding, and stacked overlap geometry */
+html:root body #app-header #header-center ul[data-material-bar="true"] .nav-item-btn,
+html:root body #app-header #header-center ul[data-material-bar="true"] .nav-item-btn:is(:hover, .is-active, [data-pending-apply="true"]),
+html[data-card-style] body #app-header #header-center ul[data-material-bar="true"] .nav-item-btn,
+html[data-card-style] body #app-header #header-center ul[data-material-bar="true"] .nav-item-btn:is(:hover, .is-active, [data-pending-apply="true"]) {
+  width: 162px !important;
+  min-width: 162px !important;
+  max-width: 162px !important;
+  padding: 6px 12px !important;
+  gap: 8px !important;
+}
+
+@media (max-width: 1023px) {
+  html:root body #app-header #header-center ul[data-material-bar="true"] .nav-item-btn,
+  html:root body #app-header #header-center ul[data-material-bar="true"] .nav-item-btn:is(:hover, .is-active, [data-pending-apply="true"]),
+  html[data-card-style] body #app-header #header-center ul[data-material-bar="true"] .nav-item-btn,
+  html[data-card-style] body #app-header #header-center ul[data-material-bar="true"] .nav-item-btn:is(:hover, .is-active, [data-pending-apply="true"]) {
+    width: 152px !important;
+    min-width: 152px !important;
+    max-width: 152px !important;
+    padding: 5px 12px !important;
+    gap: 6px !important;
+  }
+}
+
+@media (max-width: 639.98px) {
+  html:root body #app-header #header-center ul[data-material-bar="true"] .nav-item-btn,
+  html:root body #app-header #header-center ul[data-material-bar="true"] .nav-item-btn:is(:hover, .is-active, [data-pending-apply="true"]),
+  html[data-card-style] body #app-header #header-center ul[data-material-bar="true"] .nav-item-btn,
+  html[data-card-style] body #app-header #header-center ul[data-material-bar="true"] .nav-item-btn:is(:hover, .is-active, [data-pending-apply="true"]) {
+    width: 148px !important;
+    min-width: 148px !important;
+    max-width: 148px !important;
+    padding: 4px 10px !important;
+    gap: 6px !important;
+  }
+
+  html:root body #app-header #header-center ul[data-material-bar="true"] .nav-item-btn .nav-item-icon-wrap,
+  html[data-card-style] body #app-header #header-center ul[data-material-bar="true"] .nav-item-btn .nav-item-icon-wrap {
+    width: 24px !important;
+    height: 24px !important;
+  }
+}
+
 html[data-card-style] body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn {
   background: var(--bg-nav-pill, var(--surface-interactive-bg, var(--surface-secondary-bg)));
   border: 1.5px solid var(--surface-secondary-border, var(--border-card));
@@ -13595,7 +13687,7 @@ html[data-card-style="dark-soft-elevated-ui"] body :is(#app-header #header-cente
 /* ------------------------------------------------------------------------- */
 /* 8. MICA FLUENT (Light & Dark) — 14 Modern Colors Translucent Frosted UI   */
 /* ------------------------------------------------------------------------- */
-html[data-card-style="mica-fluent"] body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn {
+html[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn {
   background: rgba(248, 251, 255, 0.72) !important;
   border: 1px solid rgba(255, 255, 255, 0.80) !important;
   color: #0F172A !important;
@@ -13606,11 +13698,11 @@ html[data-card-style="mica-fluent"] body :is(#app-header #header-center, #app-fo
     0 3px 8px rgba(15, 23, 42, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
 }
-html[data-card-style="mica-fluent"] body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn .nav-item-icon-wrap {
+html[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn .nav-item-icon-wrap {
   background: color-mix(in srgb, var(--nav-pill-accent, #0067C0) 14%, rgba(255, 255, 255, 0.76));
   color: var(--nav-pill-accent, #0067C0);
 }
-html[data-card-style="mica-fluent"] body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
+html[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
   background: var(--nav-pill-active-bg, var(--nav-pill-accent, #0067C0)) !important;
   border: 1px solid rgba(255, 255, 255, 0.44) !important;
   color: var(--nav-pill-active-ink, #FFFFFF) !important;
@@ -13621,16 +13713,16 @@ html[data-card-style="mica-fluent"] body :is(#app-header #header-center, #app-fo
     0 6px 18px color-mix(in srgb, var(--nav-pill-accent, #0067C0) 36%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
 }
-html[data-card-style="mica-fluent"] body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
+html[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
   background: rgba(255, 255, 255, 0.24);
   color: var(--nav-pill-active-ink, #FFFFFF);
 }
-html[data-card-style="mica-fluent"] body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
+html[data-card-style="mica-fluent"]:not([data-material-id="bento"]) body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
   background: var(--nav-pill-active-ink, #FFFFFF) !important;
   box-shadow: 0 0 6px rgba(255, 255, 255, 0.65) !important;
 }
 
-html[data-card-style="dark-mica-fluent"] body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn {
+html[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn {
   background: rgba(24, 34, 58, 0.72) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   color: #F8FAFC !important;
@@ -13640,11 +13732,11 @@ html[data-card-style="dark-mica-fluent"] body :is(#app-header #header-center, #a
     -4px 0 12px rgba(2, 6, 23, 0.48),
     inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
-html[data-card-style="dark-mica-fluent"] body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn .nav-item-icon-wrap {
+html[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn .nav-item-icon-wrap {
   background: color-mix(in srgb, var(--nav-pill-accent, #60CDFF) 18%, rgba(15, 23, 42, 0.62));
   color: var(--nav-pill-accent, #60CDFF);
 }
-html[data-card-style="dark-mica-fluent"] body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
+html[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
   background: var(--nav-pill-active-bg, var(--nav-pill-accent, #60CDFF)) !important;
   border: 1px solid rgba(255, 255, 255, 0.34) !important;
   color: var(--nav-pill-active-ink, #FFFFFF) !important;
@@ -13655,11 +13747,11 @@ html[data-card-style="dark-mica-fluent"] body :is(#app-header #header-center, #a
     0 6px 18px color-mix(in srgb, var(--nav-pill-accent, #60CDFF) 36%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
 }
-html[data-card-style="dark-mica-fluent"] body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
+html[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-item-icon-wrap {
   background: rgba(255, 255, 255, 0.22);
   color: var(--nav-pill-active-ink, #FFFFFF);
 }
-html[data-card-style="dark-mica-fluent"] body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
+html[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn:is(:hover, :focus-visible, .is-active, [aria-current="page"], [data-active="true"], [aria-expanded="true"]) .nav-active-indicator {
   background: var(--nav-pill-active-ink, #FFFFFF) !important;
   box-shadow: 0 0 8px rgba(255, 255, 255, 0.55) !important;
 }
@@ -14862,34 +14954,122 @@ html:root body :is(
 /* ========================================================================= */
 /* VIBRANT MULTI-COLORED BENTO CARD BACKGROUND GRADIENTS                     */
 /* ========================================================================= */
-html:root body .bento-card:nth-of-type(odd),
-html:root body .nht-theme-card:nth-of-type(odd) {
+html:root:not([data-material-id="bento"]) body .bento-card:nth-of-type(odd),
+html:root:not([data-material-id="bento"]) body .nht-theme-card:nth-of-type(odd) {
   background: linear-gradient(135deg, rgba(147, 51, 234, 0.88) 0%, rgba(79, 70, 229, 0.92) 100%) !important;
   color: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.25) !important;
 }
 
-html:root body .bento-card:nth-of-type(even),
-html:root body .nht-theme-card:nth-of-type(even) {
+html:root:not([data-material-id="bento"]) body .bento-card:nth-of-type(even),
+html:root:not([data-material-id="bento"]) body .nht-theme-card:nth-of-type(even) {
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.88) 0%, rgba(4, 120, 87, 0.92) 100%) !important;
   color: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.25) !important;
 }
 
-html:root body .nht-theme-subcard:nth-of-type(3n+1) {
+html:root:not([data-material-id="bento"]) body .nht-theme-subcard:nth-of-type(3n+1) {
   background: linear-gradient(135deg, rgba(59, 130, 246, 0.88) 0%, rgba(79, 70, 229, 0.92) 100%) !important;
   color: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.25) !important;
 }
 
-html:root body .nht-theme-subcard:nth-of-type(3n+2) {
+html:root:not([data-material-id="bento"]) body .nht-theme-subcard:nth-of-type(3n+2) {
   background: linear-gradient(135deg, rgba(236, 72, 153, 0.88) 0%, rgba(147, 51, 234, 0.92) 100%) !important;
   color: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.25) !important;
 }
 
-html:root body .nht-theme-subcard:nth-of-type(3n+3) {
+html:root:not([data-material-id="bento"]) body .nht-theme-subcard:nth-of-type(3n+3) {
   background: linear-gradient(135deg, rgba(245, 158, 11, 0.88) 0%, rgba(234, 88, 12, 0.92) 100%) !important;
   color: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* ========================================================================= */
+/* THU NHỎ KÍCH THƯỚC CARD HỆ THỐNG XUỐNG 1/2 KÍCH THƯỚC (DR. MARIO PILL CARDS) */
+/* ========================================================================= */
+#systems-page-container #systems-pill-cards-grid.drmario-v2-container {
+  transform: scale(0.7) !important;
+  transform-origin: top center !important;
+  max-width: 140% !important;
+  width: 140% !important;
+  margin-left: -20% !important;
+  margin-right: -20% !important;
+  margin-bottom: -28% !important;
+}
+
+@media (min-width: 1280px) {
+  #systems-page-container #systems-pill-cards-grid.drmario-v2-container {
+    transform: scale(0.55) !important;
+    transform-origin: top center !important;
+    max-width: 180% !important;
+    width: 180% !important;
+    margin-left: -40% !important;
+    margin-right: -40% !important;
+    margin-bottom: -40% !important;
+  }
+}
+
+/* ========================================================================= */
+/* XÓA HIỆU ỨNG RÊ CHUỘT CỦA TẤT CẢ ĐỐI TƯỢNG CARD Ở TẤT CẢ GIAO DIỆN          */
+/* ========================================================================= */
+:is(
+  [data-section-card="true"],
+  [data-bento-card="true"],
+  [data-subcard="true"],
+  [data-sub-card="true"],
+  .bento-card,
+  .bento-item,
+  .bento-studio-card,
+  .glass-card,
+  .service-card,
+  .service-bento-tile,
+  .domain-card,
+  .project-card,
+  .project-detail-section-card,
+  .education-card,
+  .education-course-card,
+  .exp-section-card,
+  .exp-bento-surface-card,
+  .exp-detail-card,
+  .exp-story-card,
+  .sys-bento-tile,
+  .edu-bento-tile,
+  .system-card-tile,
+  .drmario-v2-card,
+  .swot-quadrant-card,
+  .theme-preset-card,
+  .material-preset-card,
+  .wallpaper-grid-card,
+  .memory-flip-card-front,
+  .memory-flip-card-back,
+  .home-hero-card,
+  .sub-card,
+  .nested-card,
+  .mini-card,
+  .metric-mini-card,
+  .exp-bento-item-card,
+  .exp-detail-subcard,
+  .exp-inner-tile,
+  .exp-task-item,
+  .exp-quote-box,
+  .education-subcard,
+  .project-detail-subcard,
+  .system-card-sub,
+  .sys-bento-subtile,
+  .edu-bento-subtile,
+  .service-bento-subtile,
+  .about-stack-card,
+  .about-info-chip,
+  .about-triplet-item,
+  .nht-timeline-item,
+  .skill-swot-subcard,
+  .theme-modal-subcard,
+  article,
+  [data-card-level]
+):hover {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
 }

@@ -598,7 +598,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           align-self: stretch !important;
         }
 
-        html #services-page-container #services-expanded-card:not(.service-expanded-theme-sync) .bento-item {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card:not(.service-expanded-theme-sync) .bento-item {
           background: var(--bento-tile-bg, #1e293b) !important;
           border-radius: 16px !important;
           border: 1px solid rgba(255, 255, 255, 0.12) !important;
@@ -616,7 +616,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
         }
 
         /* LIGHT MODE SERVICE EXPANDED BENTO (9 tiles) */
-        html #services-page-container #services-expanded-card.service-bento-light-host {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host {
           background: rgba(255, 255, 255, 0.94) !important;
           border: 1px solid rgba(148, 163, 184, 0.24) !important;
           box-shadow:
@@ -638,53 +638,53 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           border-color: #4f46e5 !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="hero"] {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="hero"] {
           background: var(--service-hero-matched-bg, linear-gradient(145deg, #ffffff 0%, #f5f3ff 54%, #ede9fe 100%)) !important;
           border-color: rgba(124, 58, 237, 0.24) !important;
           color: #0f172a !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="kpis"] {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="kpis"] {
           background: linear-gradient(150deg, #ffffff 0%, #f0fdf4 58%, #dcfce7 100%) !important;
           border-color: rgba(16, 185, 129, 0.24) !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="capability"] {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="capability"] {
           background: linear-gradient(155deg, #ffffff 0%, #fffbeb 58%, #fef3c7 100%) !important;
           border-color: rgba(245, 158, 11, 0.24) !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="focus"] {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="focus"] {
           background: linear-gradient(150deg, #ffffff 0%, #eff6ff 58%, #e0e7ff 100%) !important;
           border-color: rgba(59, 130, 246, 0.22) !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="partners"] {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="partners"] {
           background: linear-gradient(150deg, #ffffff 0%, #f8fafc 60%, #f3e8ff 100%) !important;
           border-color: rgba(139, 92, 246, 0.22) !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="experience"] {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="experience"] {
           background: linear-gradient(150deg, #ffffff 0%, #fdf2f8 58%, #fae8ff 100%) !important;
           border-color: rgba(217, 70, 239, 0.22) !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="tools"] {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="tools"] {
           background: linear-gradient(150deg, #ffffff 0%, #eef2ff 58%, #dbeafe 100%) !important;
           border-color: rgba(79, 70, 229, 0.24) !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="tech"] {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="tech"] {
           background: linear-gradient(150deg, #ffffff 0%, #ecfdf5 58%, #ccfbf1 100%) !important;
           border-color: rgba(16, 185, 129, 0.24) !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="stack"] {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item[data-bento-tile-id="stack"] {
           background: linear-gradient(150deg, #ffffff 0%, #fff7ed 58%, #ffedd5 100%) !important;
           border-color: rgba(249, 115, 22, 0.24) !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item {
           color: #0f172a !important;
           box-shadow:
             0 10px 24px -8px rgba(15, 23, 42, 0.08),
@@ -692,7 +692,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-bento-subtile {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-bento-subtile {
           background: rgba(255, 255, 255, 0.88) !important;
           border: 1px solid rgba(148, 163, 184, 0.26) !important;
           color: #0f172a !important;
@@ -701,48 +701,48 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-bento-subtile:hover {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-bento-subtile:hover {
           background: #ffffff !important;
           border-color: rgba(99, 102, 241, 0.36) !important;
           box-shadow: 0 8px 16px -6px rgba(15, 23, 42, 0.1) !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item :is(h2, h3, h4):not(.gradient-text) {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item :is(h2, h3, h4):not(.gradient-text) {
           color: #0f172a !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item .gradient-text {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .gradient-text {
           background: linear-gradient(90deg, #be123c 0%, #db2777 50%, #7c3aed 100%) !important;
           -webkit-background-clip: text !important;
           background-clip: text !important;
           color: transparent !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-ink {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-ink {
           color: #0f172a !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-muted {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-muted {
           color: #475569 !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-purple {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-purple {
           color: #6d28d9 !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-cyan {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-cyan {
           color: #0369a1 !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-rose {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-rose {
           color: #be123c !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-emerald {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-emerald {
           color: #047857 !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-blue {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-blue {
           color: #1d4ed8 !important;
         }
 
@@ -750,12 +750,12 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           background: rgba(148, 163, 184, 0.24) !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-icon-chip {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-icon-chip {
           background: rgba(16, 185, 129, 0.12) !important;
           color: #047857 !important;
         }
 
-        html #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-hero-chip {
+        html:not([data-material-id="bento"]) #services-page-container #services-expanded-card.service-bento-light-host .bento-item .service-light-hero-chip {
           background: rgba(124, 58, 237, 0.12) !important;
           border-color: rgba(124, 58, 237, 0.26) !important;
           color: #6d28d9 !important;

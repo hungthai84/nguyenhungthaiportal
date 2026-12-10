@@ -24,14 +24,14 @@
   box-sizing: border-box;
 }
 
-/* Desktop (>= 960px inside Main Card): 4 Fluid Tracks for Balanced Capsule Proportions */
+/* Desktop (>= 1060px inside Main Card): 4 Fluid Tracks for Balanced Capsule Proportions */
 #systems-page-container #systems-pill-cards-grid.drmario-v2-container {
   --pill-spacing: clamp(12px, 1.3cqi, 16px);
-  --pill-unit: clamp(176px, calc((100cqi - 10px - (3 * var(--pill-spacing))) / 4 * 0.8), 216px);
-  --pill-row: var(--pill-unit);
-  --pill-radius: clamp(42px, calc(var(--pill-row) * 0.42), 72px);
+  --pill-unit: clamp(208px, calc((100cqi - 10px - (3 * var(--pill-spacing))) / 4 * 0.88), 240px);
+  --pill-row: minmax(var(--pill-unit), auto);
+  --pill-radius: clamp(28px, calc(var(--pill-unit) * 0.24), 48px);
   --pill-pad: clamp(14px, 1.5cqi, 20px);
-  --pill-tip-pad: clamp(20px, calc(var(--pill-row) * 0.145), 30px);
+  --pill-tip-pad: clamp(16px, calc(var(--pill-unit) * 0.11), 24px);
 
   width: 100%;
   max-width: var(--pill-max-width);
@@ -133,7 +133,7 @@
   grid-row: auto / span 1;
 }
 
-/* 50% Media Half (.card-image) */
+/* Media Half (.card-image) */
 .drmario-v2-card .card-image {
   position: relative;
   display: flex;
@@ -144,14 +144,17 @@
 
 .drmario-v2-card.card-top .card-image,
 .drmario-v2-card.card-bottom .card-image {
-  height: 50%;
+  height: 44%;
+  min-height: 152px;
   width: 100%;
 }
 
 .drmario-v2-card.card-left .card-image,
 .drmario-v2-card.card-right .card-image {
-  height: 100%;
-  width: 50%;
+  height: auto;
+  min-height: 100%;
+  align-self: stretch;
+  width: 46%;
 }
 
 .drmario-v2-card .card-image img,
@@ -204,16 +207,17 @@
   border-left: 1px solid var(--pill-border);
 }
 
-/* 50% Content Half (.card-text) with Directional Curved-Tip Clearance */
+/* Content Half (.card-text) with Generous Curved-Tip Clearance & Zero Clipping */
 .drmario-v2-card .card-text {
-  align-self: center;
+  align-self: stretch;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 6px;
   min-width: 0;
   min-height: 0;
-  overflow: hidden;
+  overflow: visible;
   box-sizing: border-box;
   position: relative;
   z-index: 3;
@@ -221,7 +225,7 @@
 }
 
 .drmario-v2-card.card-top .card-text {
-  height: 50%;
+  height: auto;
   width: 100%;
   padding: var(--pill-pad) var(--pill-pad) var(--pill-tip-pad) var(--pill-pad);
   text-align: center;
@@ -229,7 +233,7 @@
 }
 
 .drmario-v2-card.card-bottom .card-text {
-  height: 50%;
+  height: auto;
   width: 100%;
   padding: var(--pill-tip-pad) var(--pill-pad) var(--pill-pad) var(--pill-pad);
   text-align: center;
@@ -237,16 +241,16 @@
 }
 
 .drmario-v2-card.card-right .card-text {
-  height: 100%;
-  width: 50%;
+  height: auto;
+  width: 54%;
   padding: var(--pill-pad) var(--pill-pad) var(--pill-pad) var(--pill-tip-pad);
   text-align: left;
   align-items: flex-start;
 }
 
 .drmario-v2-card.card-left .card-text {
-  height: 100%;
-  width: 50%;
+  height: auto;
+  width: 54%;
   padding: var(--pill-pad) var(--pill-tip-pad) var(--pill-pad) var(--pill-pad);
   text-align: left;
   align-items: flex-start;
@@ -260,13 +264,14 @@
 
 #systems-page-container #systems-pill-cards-grid .drmario-v2-card .card-text h3 {
   margin: 0;
-  font-size: calc(clamp(14px, 1.35cqi, 16.5px) * var(--font-scale, 1));
-  line-height: 1.26;
+  font-size: calc(clamp(14px, 1.3cqi, 16.5px) * var(--font-scale, 1));
+  line-height: 1.28;
+  word-break: break-word;
 }
 
 #systems-page-container #systems-pill-cards-grid .drmario-v2-card .card-text p {
   margin: 0;
-  font-size: calc(clamp(12px, 1.12cqi, 13.5px) * var(--font-scale, 1));
+  font-size: calc(clamp(12px, 1.08cqi, 13.5px) * var(--font-scale, 1));
   line-height: 1.4;
   color: var(--pill-muted);
 }
@@ -274,7 +279,9 @@
 .drmario-v2-meta-row,
 .drmario-v2-actions-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 6px;
   max-width: 100%;
   justify-content: flex-start;
 }
@@ -362,17 +369,24 @@
 /* CONTAINER-QUERY RESPONSIVE BREAKPOINTS (FULL-WIDTH ADAPTIVE GEOMETRY)     */
 /* ========================================================================= */
 
-/* Tablet / Medium Laptop (581px to 959px): 2 Fluid Tracks with Dense Interlocking */
-@container pill-stage (min-width: 581px) and (max-width: 959px) {
+/* Tablet / Medium Laptop (600px to 1059px): 2 Fluid Tracks with Zero Clipping */
+@container pill-stage (min-width: 600px) and (max-width: 1059px) {
   #systems-page-container #systems-pill-cards-grid.drmario-v2-container {
     --pill-spacing: clamp(10px, 1.5cqi, 14px);
-    --pill-row: clamp(168px, 24cqi, 200px);
-    --pill-radius: clamp(38px, calc(var(--pill-row) * 0.42), 66px);
+    --pill-row: minmax(196px, auto);
+    --pill-radius: clamp(26px, 4.2cqi, 42px);
     --pill-pad: clamp(14px, 2cqi, 18px);
-    --pill-tip-pad: clamp(20px, 3cqi, 28px);
+    --pill-tip-pad: clamp(16px, 2.4cqi, 22px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: var(--pill-row);
     gap: var(--pill-spacing);
+  }
+
+  .drmario-v2-card.card-top .card-image,
+  .drmario-v2-card.card-bottom .card-image {
+    height: auto;
+    min-height: 156px;
+    aspect-ratio: 16 / 9;
   }
 
   #systems-page-container #systems-pill-cards-grid .drmario-v2-card .card-text .drmario-v2-meta-row {
@@ -380,11 +394,11 @@
   }
 
   #systems-page-container #systems-pill-cards-grid .drmario-v2-card .card-text h3 {
-    font-size: calc(clamp(14px, 2cqi, 16px) * var(--font-scale, 1));
+    font-size: calc(clamp(14px, 1.9cqi, 16px) * var(--font-scale, 1));
   }
 
   #systems-page-container #systems-pill-cards-grid .drmario-v2-card .card-text p {
-    font-size: calc(clamp(12px, 1.65cqi, 13.5px) * var(--font-scale, 1));
+    font-size: calc(clamp(12px, 1.6cqi, 13.5px) * var(--font-scale, 1));
   }
 
   #systems-page-container #systems-pill-cards-grid .drmario-v2-action {
@@ -394,15 +408,15 @@
   }
 }
 
-/* Narrow / Mobile Container (<= 580px): Alternating Horizontal Split Capsules */
-@container pill-stage (max-width: 580px) {
+/* Mobile Split Capsules (421px to 599px): Alternating Horizontal Split */
+@container pill-stage (max-width: 599px) {
   #systems-page-container #systems-pill-cards-grid.drmario-v2-container {
-    --pill-spacing: 10px;
-    --pill-radius: clamp(24px, 7.5cqi, 40px);
+    --pill-spacing: 12px;
+    --pill-radius: clamp(22px, 6cqi, 32px);
     --pill-pad: 14px;
-    --pill-tip-pad: clamp(16px, 4cqi, 22px);
+    --pill-tip-pad: 16px;
     grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: minmax(144px, auto);
+    grid-auto-rows: auto;
     gap: var(--pill-spacing);
   }
 
@@ -411,6 +425,7 @@
     flex-direction: row;
     grid-column: 1 / -1;
     grid-row: auto / span 1;
+    min-height: 156px;
   }
 
   .drmario-v2-card.card-bottom,
@@ -418,6 +433,7 @@
     flex-direction: row-reverse;
     grid-column: 1 / -1;
     grid-row: auto / span 1;
+    min-height: 156px;
   }
 
   .drmario-v2-card.card-top .card-image,
@@ -425,7 +441,8 @@
   .drmario-v2-card.card-left .card-image,
   .drmario-v2-card.card-right .card-image {
     height: auto;
-    min-height: 132px;
+    min-height: 156px;
+    aspect-ratio: auto;
     align-self: stretch;
     width: 38%;
     border-top: none;
@@ -463,19 +480,12 @@
   }
 
   .drmario-v2-card.card-top .card-text,
-  .drmario-v2-card.card-left .card-text {
-    height: auto;
-    width: 62%;
-    padding: var(--pill-pad) var(--pill-tip-pad) var(--pill-pad) var(--pill-pad);
-    text-align: left;
-    align-items: flex-start;
-  }
-
+  .drmario-v2-card.card-left .card-text,
   .drmario-v2-card.card-bottom .card-text,
   .drmario-v2-card.card-right .card-text {
     height: auto;
     width: 62%;
-    padding: var(--pill-pad) var(--pill-pad) var(--pill-pad) var(--pill-tip-pad);
+    padding: var(--pill-pad);
     text-align: left;
     align-items: flex-start;
   }
@@ -486,17 +496,17 @@
 
   #systems-page-container #systems-pill-cards-grid .drmario-v2-card .card-text h3 {
     font-size: calc(14.5px * var(--font-scale, 1));
-    line-height: 1.26;
+    line-height: 1.28;
   }
 
   #systems-page-container #systems-pill-cards-grid .drmario-v2-card .card-text p {
     font-size: calc(12.5px * var(--font-scale, 1));
-    line-height: 1.38;
+    line-height: 1.4;
   }
 
   #systems-page-container #systems-pill-cards-grid .drmario-v2-action {
-    height: 26px;
-    padding: 0 10px;
+    height: 28px;
+    padding: 0 11px;
     font-size: calc(11.5px * var(--font-scale, 1));
   }
 
@@ -525,37 +535,69 @@
   }
 }
 
-/* Compact Phone (<= 400px inside Main Card): 34% media / 66% text capsule */
-@container pill-stage (max-width: 400px) {
+/* Compact Phone (<= 420px inside Main Card): Full-width Vertical Media-Top Capsule Cards */
+@container pill-stage (max-width: 420px) {
   #systems-page-container #systems-pill-cards-grid.drmario-v2-container {
-    --pill-radius: clamp(22px, 7cqi, 32px);
-    --pill-pad: 12px;
-    --pill-tip-pad: 16px;
-    grid-auto-rows: minmax(136px, auto);
+    --pill-radius: 22px;
+    --pill-pad: 14px;
+    --pill-tip-pad: 14px;
+    grid-auto-rows: auto;
+    gap: 12px;
+  }
+
+  .drmario-v2-card:is(.card-top, .card-bottom, .card-left, .card-right) {
+    flex-direction: column;
+    min-height: 0;
   }
 
   .drmario-v2-card:is(.card-top, .card-bottom, .card-left, .card-right) .card-image {
-    min-height: 120px;
-    width: 34%;
+    width: 100%;
+    height: 148px;
+    min-height: 148px;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    border-bottom: 1px solid var(--pill-border);
+  }
+
+  .drmario-v2-card:is(.card-top, .card-bottom, .card-left, .card-right) .card-image,
+  .drmario-v2-card:is(.card-top, .card-bottom, .card-left, .card-right) .card-image img,
+  .drmario-v2-card:is(.card-top, .card-bottom, .card-left, .card-right) .card-image video {
+    border-radius: var(--pill-radius) var(--pill-radius) 0 0 !important;
   }
 
   .drmario-v2-card:is(.card-top, .card-bottom, .card-left, .card-right) .card-text {
-    width: 66%;
-    gap: 4px;
+    width: 100%;
+    padding: 13px 14px 15px 14px;
+    gap: 7px;
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .drmario-v2-card:is(.card-top, .card-bottom, .card-left, .card-right) .drmario-v2-meta-row,
+  .drmario-v2-card:is(.card-top, .card-bottom, .card-left, .card-right) .drmario-v2-actions-row {
+    justify-content: flex-start;
+  }
+
+  .drmario-v2-card:is(.card-top, .card-bottom, .card-left, .card-right) .drmario-v2-play-btn {
+    top: auto;
+    bottom: 8px;
+    right: 8px;
+    left: auto;
   }
 
   #systems-page-container #systems-pill-cards-grid .drmario-v2-card .card-text h3 {
-    font-size: calc(13.5px * var(--font-scale, 1));
+    font-size: calc(15px * var(--font-scale, 1));
   }
 
   #systems-page-container #systems-pill-cards-grid .drmario-v2-card .card-text p {
-    font-size: calc(12px * var(--font-scale, 1));
+    font-size: calc(12.5px * var(--font-scale, 1));
   }
 
   #systems-page-container #systems-pill-cards-grid .drmario-v2-action {
-    height: 25px;
-    padding: 0 9px;
-    font-size: calc(11px * var(--font-scale, 1));
+    height: 30px;
+    padding: 0 12px;
+    font-size: calc(12px * var(--font-scale, 1));
   }
 }
 

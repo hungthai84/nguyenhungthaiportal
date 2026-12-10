@@ -82,9 +82,9 @@ export const VIDEO_BANNER_CONFIG: Record<
     previewUrl: BANNER_GIF_URLS.memories,
   },
   experience: {
-    videoId: 'https://i.postimg.cc/xTvdBHbY/Hinh-nen-trang-kinh-nghiem.png',
+    videoId: 'https://i.postimg.cc/W1CqbcTg/Hinh-nen-trang-Kinh-nghiem.png',
     title: 'Banner Kinh nghiệm',
-    previewUrl: 'https://i.postimg.cc/xTvdBHbY/Hinh-nen-trang-kinh-nghiem.png',
+    previewUrl: 'https://i.postimg.cc/W1CqbcTg/Hinh-nen-trang-Kinh-nghiem.png',
   },
   systems: {
     videoId: BANNER_GIF_URLS.systems,

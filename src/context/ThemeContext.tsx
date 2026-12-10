@@ -124,6 +124,12 @@ import {
 } from '../config/ui/materialRuntime';
 import { isValidMaterialId } from '../config/ui/materialValidation';
 import { getMaterialMediaUrl } from '../config/ui/materialMediaAssets';
+import {
+  clearBentoRandomColors,
+  startBentoRandomColorObserver,
+  stopBentoRandomColorObserver,
+  syncBentoRandomColors,
+} from '../config/ui/bentoRandomColorEngine';
 
 function getDefaultWallpaperForTheme(mode: CardStyleMode): WallpaperPreset {
   const targetId = THEME_DEFAULT_WALLPAPER_ID[mode];
@@ -795,6 +801,25 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     customPrimaryColor,
     isDark,
   ]);
+
+  useEffect(() => {
+    if (activeMaterial.id !== 'bento') {
+      stopBentoRandomColorObserver();
+      clearBentoRandomColors();
+      return;
+    }
+
+    syncBentoRandomColors({ forceReshuffle: true });
+    const rafId = window.requestAnimationFrame(() => {
+      syncBentoRandomColors({ forceReshuffle: false });
+    });
+    const stopObserver = startBentoRandomColorObserver();
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      stopObserver();
+    };
+  }, [activeMaterial.id, activeMaterial.appearance]);
 
   useEffect(() => {
     applyGlobalCornerRadiusCssVariables(cornerRadius);

@@ -102,7 +102,7 @@ const PAGE_SLIDE_COUNTS: Record<number, number> = {
   1: 1,
   2: 2,
   5: 1,
-  10: 1,
+  10: 2,
 };
 
 const WEBSITE_ROOT_STYLE: React.CSSProperties = {

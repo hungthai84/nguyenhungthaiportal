@@ -495,11 +495,12 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
   requestedProject,
   onReturnToOrigin,
 }) => {
-  const { isDark: themeIsDark } = useTheme();
+  const { isDark: themeIsDark, materialId } = useTheme();
   const { language } = useLanguage();
   const projectsBannerVideo = getDefaultBannerVideoConfig('projects');
   const isDark = themeIsDark;
   const isLight = !isDark;
+  const isBentoDark = materialId === 'bento' && isDark;
 
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -1174,7 +1175,19 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
               const bannerInfo = getProjectCloudinaryBanner(proj);
               const cleanedTitle = proj.title.replace(/^[\d.]+\s*·\s*/, '').trim();
               const orderNumber = proj.code || proj.number || (proj.title.match(/^[\d.]+/)?.[0]) || '';
-              const cardColor = getProjectCardColor(idx);
+              const baseCardColor = getProjectCardColor(idx);
+              const bentoSlot = idx % 8;
+              const cardColor = isBentoDark
+                ? bentoSlot === 4
+                  ? '#111827'
+                  : bentoSlot === 0 || bentoSlot === 2 || bentoSlot === 5 || bentoSlot === 7
+                    ? '#FFFFFF'
+                    : baseCardColor === '#6366F1'
+                      ? '#A5B4FC'
+                      : baseCardColor === '#E11D48'
+                        ? '#FDA4AF'
+                        : baseCardColor
+                : baseCardColor;
               const progressPct = typeof proj.progressPercent === 'number' ? proj.progressPercent : 100;
               const isRead = Boolean(readProjectIds[proj.id]);
 

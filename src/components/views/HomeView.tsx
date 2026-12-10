@@ -357,74 +357,29 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                     <span className="font-extrabold">{isEn ? 'Contact & Booking' : 'Liên Hệ Ngay'}</span>
                   </button>
                 </div>
-
-                <div
-                  className="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-3 sm:pt-5"
-                  aria-label={isEn ? 'Quick contact links' : 'Kênh kết nối nhanh'}
-                >
-                  {contactSocialLinks.map((item) => {
-                    const sharedClasses =
-                      'w-9 h-9 rounded-full inline-flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 cursor-pointer border';
-                    const itemStyle: React.CSSProperties = {
-                      background: item.gradient,
-                      borderColor: item.borderColor,
-                      boxShadow: item.glow,
-                      color: item.iconColor,
-                    };
-
-                    if (item.href) {
-                      return (
-                        <a
-                          key={item.id}
-                          id={item.id}
-                          href={item.href}
-                          target={item.external ? '_blank' : undefined}
-                          rel={item.external ? 'noopener noreferrer' : undefined}
-                          aria-label={item.label}
-                          title={item.label}
-                          onClick={() => SoundEngine.playTap()}
-                          className={sharedClasses}
-                          style={itemStyle}
-                        >
-                          <WebIcon name={item.icon} className="w-[17px] h-[17px] text-current" />
-                        </a>
-                      );
-                    }
-
-                    return (
-                      <button
-                        key={item.id}
-                        id={item.id}
-                        type="button"
-                        aria-label={item.label}
-                        title={item.label}
-                        onClick={item.onClick}
-                        className={sharedClasses}
-                        style={itemStyle}
-                      >
-                        <WebIcon name={item.icon} className="w-[17px] h-[17px] text-current" />
-                      </button>
-                    );
-                  })}
-                </div>
               </div>
 
-              {/* Cột Phải: Khung hình tròn Video 1 & Video 2 đồng tâm & 6 huy hiệu màu nổi cỡ lớn */}
+              {/* Cột Phải: Khung hình tròn Video 1 & Video 2 đồng tâm, 5 icon mạng xã hội cung trên trái & 1 card info xoay vòng 30s */}
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full min-w-0 md:col-span-6 flex items-center justify-center order-1 md:order-2 py-0 sm:py-2"
+                className="w-full min-w-0 md:col-span-6 flex items-center justify-center order-1 md:order-2 py-2 sm:py-3 pr-10 sm:pr-12 md:pr-10"
               >
                 <div
                   id="el-p0-div-96"
                   style={{ aspectRatio: '1 / 1' }}
-                  className="relative flex items-center justify-center w-full max-w-[min(268px,72vw)] sm:max-w-[min(370px,72vw)] md:max-w-[min(390px,40vw,58vh)] lg:max-w-[min(450px,41vw,64vh)] xl:max-w-[min(480px,42vw,68vh)] aspect-square shrink-0 mx-auto"
+                  className="relative flex items-center justify-center w-full max-w-[min(276px,72vw)] sm:max-w-[min(384px,74vw)] md:max-w-[min(404px,42vw,60vh)] lg:max-w-[min(468px,44vw,66vh)] xl:max-w-[min(512px,46vw,70vh)] aspect-square shrink-0 mx-auto"
                 >
-                  <HomeCursorParallaxFloatingHero isEn={isEn} isDark={isDark}>
+                  <HomeCursorParallaxFloatingHero
+                    isEn={isEn}
+                    isDark={isDark}
+                    socialLinks={contactSocialLinks}
+                    onNavigatePdf={handleQuickNavigatePdf}
+                  >
                     <div
                       id="home-hero-circle-frame"
-                      className="relative w-[88%] h-[88%] aspect-square m-auto rounded-full overflow-visible flex items-center justify-center bg-transparent border-0 shadow-none"
+                      className="relative w-full h-full aspect-square m-auto rounded-full overflow-visible flex items-center justify-center bg-transparent border-0 shadow-none"
                       style={{
                         aspectRatio: '1 / 1',
                         borderRadius: '50%',

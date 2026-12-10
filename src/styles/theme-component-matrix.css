@@ -1234,7 +1234,7 @@ html:is(
   [data-card-style="light-cowhide-leather"],
   [data-card-style="mica-fluent"],
   [data-card-style="dark-mica-fluent"]
-) body #services-page-container :is(
+):not([data-material-id="bento"]) body #services-page-container :is(
   .service-card.domain-card.service-card-theme-adaptive,
   #services-expanded-card.service-expanded-theme-sync .bento-item
 ) {
@@ -2082,7 +2082,6 @@ html:root body [data-main-card="true"] :is(
   #skills-swot-grid,
   #skills-languages-grid,
   #education-main-scroll-viewport,
-  #experience-main-scroll-viewport,
   #experience-bento-grid,
   #interview-main-content,
   #memories-grid,
@@ -2123,7 +2122,6 @@ html:root[data-card-style] body [data-main-card="true"] :is(
   #skills-swot-grid,
   #skills-languages-grid,
   #education-main-scroll-viewport,
-  #experience-main-scroll-viewport,
   #experience-bento-grid,
   #interview-main-content,
   #memories-grid,
@@ -2164,7 +2162,6 @@ html.dark:root[data-card-style] body [data-main-card="true"] :is(
   #skills-swot-grid,
   #skills-languages-grid,
   #education-main-scroll-viewport,
-  #experience-main-scroll-viewport,
   #experience-bento-grid,
   #interview-main-content,
   #memories-grid,
@@ -2241,9 +2238,9 @@ html:root[data-card-style] body #letter-main-card #letter-main-scroll-viewport::
 /* their parent card "Thông tin Cá nhân & Liên hệ" while keeping compact     */
 /* chip layout and Shadow Depth hover elevation intact.                      */
 /* ------------------------------------------------------------------------- */
-html:root body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
-html:root[data-card-style] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
-html.dark:root[data-card-style] body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
+html:root:not([data-ums="active"][data-material-id="bento"]) body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html:root[data-card-style]:not([data-ums="active"][data-material-id="bento"]) body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"],
+html.dark:root[data-card-style]:not([data-ums="active"][data-material-id="bento"]) body :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background: var(--surface-secondary-bg, var(--surface-card-glass, var(--bg-card))) !important;
   border-width: var(--card-border-width, 1px) !important;
   border-style: solid !important;

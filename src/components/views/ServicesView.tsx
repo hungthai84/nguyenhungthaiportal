@@ -423,13 +423,14 @@ const getCardDomId = (id: string) => {
 };
 
 export const ServicesView: React.FC<ServicesViewProps> = () => {
-  const { cardStyle, isDark } = useTheme();
+  const { cardStyle, isDark, materialId } = useTheme();
   const { language, t } = useLanguage();
   const prefersReducedMotion = Boolean(useReducedMotion());
   const { serviceAssignments } = useBannerVideo();
   const servicesBannerVideo = getDefaultBannerVideoConfig('services');
   const isEn = language === 'en';
   const resolvedServicesTheme = resolveTheme(cardStyle);
+  const isBentoDark = materialId === 'bento' && isDark;
   const isFlatSoftLight = resolvedServicesTheme.id === 'flat-soft-ui';
   const isLeatherTheme =
     resolvedServicesTheme.isDark &&
@@ -807,18 +808,23 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
         html[data-card-style] #services-page-container .service-card.domain-card[data-multicolor-bento="true"],
         html.dark[data-card-style] #services-page-container .service-card.domain-card[data-multicolor-bento="true"] {
           font-family: 'Play', sans-serif;
+          border-radius: 12px !important;
+          transition:
+            transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1),
+            box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+            border-color 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+        }
+
+        html:not([data-material-id="bento"]) #services-page-container .service-card.domain-card[data-multicolor-bento="true"],
+        html[data-card-style]:not([data-material-id="bento"]) #services-page-container .service-card.domain-card[data-multicolor-bento="true"],
+        html.dark[data-card-style]:not([data-material-id="bento"]) #services-page-container .service-card.domain-card[data-multicolor-bento="true"] {
           background: var(--bento-card-bg) !important;
           color: #ffffff !important;
-          border-radius: 12px !important;
           border: 1px solid rgba(255, 255, 255, 0.12) !important;
           border-top: none !important;
           box-shadow:
             0 12px 26px -8px rgba(0, 0, 0, 0.48),
             0 4px 12px -3px rgba(0, 0, 0, 0.32) !important;
-          transition:
-            transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1),
-            box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-            border-color 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
         }
 
         html #services-page-container .service-card.domain-card::before,
@@ -827,13 +833,13 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
           box-shadow: none !important;
         }
 
-        html #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-title-text,
-        html #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-title-text > span {
+        html:not([data-material-id="bento"]) #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-title-text,
+        html:not([data-material-id="bento"]) #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-title-text > span {
           color: var(--service-card-icon-color, currentColor) !important;
           -webkit-text-fill-color: var(--service-card-icon-color, currentColor) !important;
         }
 
-        html #services-page-container .service-card.domain-card[data-multicolor-bento="true"]:not([data-dark-text-card="true"]) .service-desc-text {
+        html:not([data-material-id="bento"]) #services-page-container .service-card.domain-card[data-multicolor-bento="true"]:not([data-dark-text-card="true"]) .service-desc-text {
           color: rgba(248, 250, 252, 0.94) !important;
         }
 
@@ -939,9 +945,9 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
             0 28px 56px -12px rgba(0, 0, 0, 0.78) !important;
         }
 
-        html #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-title-text,
-        html[data-card-style] #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-title-text,
-        html.dark[data-card-style] #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-title-text > span {
+        html:not([data-material-id="bento"]) #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-title-text,
+        html[data-card-style]:not([data-material-id="bento"]) #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-title-text,
+        html.dark[data-card-style]:not([data-material-id="bento"]) #services-page-container .service-card.domain-card[data-multicolor-bento="true"] .service-title-text > span {
           color: var(--service-card-icon-color, currentColor) !important;
           -webkit-text-fill-color: var(--service-card-icon-color, currentColor) !important;
         }
@@ -1412,7 +1418,17 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                     const bentoTpl = isFlatSoftLight
                       ? DOMAIN_FLAT_LIGHT_TEMPLATES[domain.id] || DOMAIN_FLAT_LIGHT_TEMPLATES['01']
                       : DOMAIN_BENTO_TEMPLATES[domain.id] || DOMAIN_BENTO_TEMPLATES['01'];
-                    const effectiveIconColor = isFlatSoftLight ? bentoTpl.iconColor : accentColor;
+                    const bentoSlot = idx % 8;
+                    const isBentoDarkAmberSlot = isBentoDark && bentoSlot === 4;
+                    const isBentoDarkVividSlot =
+                      isBentoDark && (bentoSlot === 0 || bentoSlot === 2 || bentoSlot === 5 || bentoSlot === 7);
+                    const effectiveIconColor = isFlatSoftLight
+                      ? bentoTpl.iconColor
+                      : isBentoDarkAmberSlot
+                        ? '#111827'
+                        : isBentoDarkVividSlot
+                          ? '#FFFFFF'
+                          : accentColor;
 
                     const isSelectedCard = expanded === domain.id;
                     const isOtherDimmed = isAnyCardExpanded && !isSelectedCard;
@@ -1502,9 +1518,11 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                             ? bentoTpl.isDarkTextCard
                               ? 'true'
                               : 'false'
-                            : !isDark
+                            : isBentoDarkAmberSlot
                               ? 'true'
-                              : 'false'
+                              : !isDark
+                                ? 'true'
+                                : 'false'
                         }
                         data-expanded="false"
                         data-expanded-active={isAnyCardExpanded ? 'true' : 'false'}
@@ -1720,7 +1738,11 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                               borderTop: `1px solid ${
                                 isFlatSoftLight
                                   ? bentoTpl.dividerColor
-                                  : 'var(--border-subcard, rgba(148, 163, 184, 0.22))'
+                                  : isBentoDarkAmberSlot
+                                    ? 'rgba(17, 24, 39, 0.24)'
+                                    : isBentoDarkVividSlot
+                                      ? 'rgba(255, 255, 255, 0.24)'
+                                      : 'var(--border-subcard, rgba(148, 163, 184, 0.22))'
                               }`,
                             }}
                           >

@@ -74,17 +74,45 @@ article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multico
 #contact-calendar-card,
 #contact-info-card,
 #contact-form-card {
-  background: var(--surface-secondary-bg, var(--surface-card-glass, var(--bg-card))) !important;
-  border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--glass-card-border, var(--border-color))) !important;
-  box-shadow: var(--surface-secondary-shadow, var(--shadow-card-glass, var(--shadow-card))) !important;
-  backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, var(--bg-blur, 19px)))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
-  -webkit-backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, var(--bg-blur, 19px)))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
   border-radius: var(--card-radius, var(--radius-card, 14px)) !important;
   padding: var(--card-padding, var(--space-card-padding, 16px));
   gap: var(--card-gap, 14px);
   row-gap: var(--card-gap, 14px);
   column-gap: var(--card-gap, 14px);
   transition: transform var(--card-transition-duration, 260ms) var(--card-transition-ease, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow 280ms ease-in-out, border-color 260ms ease-in-out, background 260ms ease-in-out, background-color 260ms ease-in-out, color 260ms ease-in-out !important;
+}
+
+html:not([data-material-id="bento"]) :is(
+  [data-section-card="true"]:not(.home-hero-card):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container),
+  [data-element-type="card"]:not(.home-hero-card):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container):not(#about-intro-card-1):not(#about-intro-card-2),
+  [data-ui="card"]:not(.home-hero-card):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container),
+  article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.drmario-v2-card):not([id^="drmario-pill-"]):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#contact-info-container),
+  .glass-card:not(.home-hero-card):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container),
+  .bento-card:not(.home-hero-card):not(#home-hero-stage-1):not(.home-split-hero-card):not([id^="home-hero-stage-"]):not(#app-header):not(#app-footer):not(#footer-nav-capsule):not(#el-p0-div-16):not(#weather-widget-card):not(#weather-card):not(.weather-card):not([data-multicolor-bento="true"]):not(.hero-banner):not(.banner-card):not(.pillar-gradient-card):not(.value-gradient-card):not(.project-card):not([id^="project-card-"]):not(.main-card):not(.page-main-card):not([data-main-card="true"]):not([id$="-page-container"]):not([id$="-page-root"]):not(#horoscope-card-management-style):not(#horoscope-card-career-portrait):not(#horoscope-card-five-elements):not(#horoscope-card-leadership-philosophy):not(#horoscope-card-work-synergy-check):not(#contact-info-container),
+  .system-item:not(#app-header):not(#app-footer),
+  #about-unified-bento-card,
+  #about-personal-info-card-right,
+  #about-contact-info-card,
+  #about-career-goal-card,
+  #about-operating-pillars-card,
+  #about-core-values-card,
+  #about-philosophy-card,
+  #skills-languages-section,
+  #systems-admin-card,
+  #systems-workflow-card,
+  #systems-tech-card,
+  #projects-tech-card,
+  #horoscope-lookup-card,
+  #wallpaper-grid-section,
+  #contact-calendar-card,
+  #contact-info-card,
+  #contact-form-card
+) {
+  background: var(--surface-secondary-bg, var(--surface-card-glass, var(--bg-card))) !important;
+  border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--glass-card-border, var(--border-color))) !important;
+  box-shadow: var(--surface-secondary-shadow, var(--shadow-card-glass, var(--shadow-card))) !important;
+  backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, var(--bg-blur, 19px)))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
+  -webkit-backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, var(--bg-blur, 19px)))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
 }
 
 [data-framer-bento="true"] {
@@ -178,14 +206,23 @@ article:not(.home-hero-card):not(#app-header):not(#app-footer):not([data-multico
 #horoscope-card-five-elements,
 #horoscope-card-leadership-philosophy,
 #horoscope-card-work-synergy-check {
+  border-radius: 14px !important;
+  padding: 15px !important;
+  box-sizing: border-box !important;
+}
+
+html:not([data-material-id="bento"]) :is(
+  #horoscope-card-management-style,
+  #horoscope-card-career-portrait,
+  #horoscope-card-five-elements,
+  #horoscope-card-leadership-philosophy,
+  #horoscope-card-work-synergy-check
+) {
   background: var(--surface-primary-bg, var(--bg-main, #FFFFFF)) !important;
   border: var(--surface-primary-border, 1px solid var(--border-color, #DCEAF4)) !important;
-  border-radius: 14px !important;
   backdrop-filter: var(--surface-primary-backdrop, blur(var(--surface-primary-blur, 16px))) !important;
   -webkit-backdrop-filter: var(--surface-primary-backdrop, blur(var(--surface-primary-blur, 16px))) !important;
   box-shadow: var(--layer-l1-shadow, var(--surface-primary-shadow, 0 10px 28px rgba(18, 59, 99, 0.06))) !important;
-  padding: 15px !important;
-  box-sizing: border-box !important;
 }
 
 #horoscope-cards-track > .page-main-card {
@@ -379,103 +416,106 @@ article:not(#app-header):not(#app-footer):not([data-multicolor-bento="true"]):no
 /* MULTICOLOR MICA FLUENT BENTO CARDS (EXPERIENCE DETAIL & MEMORIES) */
 [data-multicolor-bento="true"] {
   border-radius: var(--radius-card) !important;
-  backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
-  -webkit-backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
-  box-shadow: var(--surface-secondary-shadow, var(--shadow-card-glass, var(--shadow-card)));
   padding: var(--space-card-padding, 15px) !important;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
 }
 
-[data-multicolor-bento="true"]:hover {
+html:not([data-material-id="bento"]) [data-multicolor-bento="true"] {
+  backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
+  -webkit-backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
   box-shadow: var(--surface-secondary-shadow, var(--shadow-card-glass, var(--shadow-card)));
 }
 
-.bento-tone-indigo {
+html:not([data-material-id="bento"]) [data-multicolor-bento="true"]:hover {
+  box-shadow: var(--surface-secondary-shadow, var(--shadow-card-glass, var(--shadow-card)));
+}
+
+html:not([data-material-id="bento"]) .bento-tone-indigo {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(238, 242, 255, 0.58) 0%, rgba(224, 231, 255, 0.46) 100%) !important;
   border: 1px solid rgba(165, 180, 252, 0.58) !important;
   box-shadow: var(--shadow-card-glass) !important;
 }
-html.dark .bento-tone-indigo {
+html.dark:not([data-material-id="bento"]) .bento-tone-indigo {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(30, 27, 75, 0.62) 0%, rgba(17, 24, 39, 0.66) 100%) !important;
   border: 1px solid rgba(165, 180, 252, 0.24) !important;
 }
 
-.bento-tone-cyan {
+html:not([data-material-id="bento"]) .bento-tone-cyan {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(236, 254, 255, 0.58) 0%, rgba(207, 250, 254, 0.46) 100%) !important;
   border: 1px solid rgba(103, 232, 249, 0.58) !important;
   box-shadow: var(--shadow-card-glass) !important;
 }
-html.dark .bento-tone-cyan {
+html.dark:not([data-material-id="bento"]) .bento-tone-cyan {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(8, 51, 68, 0.60) 0%, rgba(17, 24, 39, 0.66) 100%) !important;
   border: 1px solid rgba(103, 232, 249, 0.24) !important;
 }
 
-.bento-tone-purple {
+html:not([data-material-id="bento"]) .bento-tone-purple {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(245, 243, 255, 0.58) 0%, rgba(237, 233, 254, 0.46) 100%) !important;
   border: 1px solid rgba(196, 181, 253, 0.58) !important;
   box-shadow: var(--shadow-card-glass) !important;
 }
-html.dark .bento-tone-purple {
+html.dark:not([data-material-id="bento"]) .bento-tone-purple {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(46, 16, 101, 0.58) 0%, rgba(17, 24, 39, 0.66) 100%) !important;
   border: 1px solid rgba(196, 181, 253, 0.24) !important;
 }
 
-.bento-tone-emerald {
+html:not([data-material-id="bento"]) .bento-tone-emerald {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(236, 253, 245, 0.58) 0%, rgba(209, 250, 229, 0.46) 100%) !important;
   border: 1px solid rgba(110, 231, 183, 0.58) !important;
   box-shadow: var(--shadow-card-glass) !important;
 }
-html.dark .bento-tone-emerald {
+html.dark:not([data-material-id="bento"]) .bento-tone-emerald {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(6, 78, 59, 0.58) 0%, rgba(17, 24, 39, 0.66) 100%) !important;
   border: 1px solid rgba(110, 231, 183, 0.24) !important;
 }
 
-.bento-tone-blue {
+html:not([data-material-id="bento"]) .bento-tone-blue {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(239, 246, 255, 0.58) 0%, rgba(219, 234, 254, 0.46) 100%) !important;
   border: 1px solid rgba(147, 197, 253, 0.58) !important;
   box-shadow: var(--shadow-card-glass) !important;
 }
-html.dark .bento-tone-blue {
+html.dark:not([data-material-id="bento"]) .bento-tone-blue {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(23, 37, 84, 0.60) 0%, rgba(17, 24, 39, 0.66) 100%) !important;
   border: 1px solid rgba(125, 211, 252, 0.24) !important;
 }
 
-.bento-tone-amber {
+html:not([data-material-id="bento"]) .bento-tone-amber {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(255, 247, 237, 0.60) 0%, rgba(254, 243, 199, 0.48) 100%) !important;
   border: 1px solid rgba(252, 211, 77, 0.58) !important;
   box-shadow: var(--shadow-card-glass) !important;
 }
-html.dark .bento-tone-amber {
+html.dark:not([data-material-id="bento"]) .bento-tone-amber {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(69, 26, 3, 0.56) 0%, rgba(17, 24, 39, 0.66) 100%) !important;
   border: 1px solid rgba(252, 211, 77, 0.24) !important;
 }
 
-.bento-tone-pink {
+html:not([data-material-id="bento"]) .bento-tone-pink {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(253, 242, 248, 0.58) 0%, rgba(252, 231, 243, 0.46) 100%) !important;
   border: 1px solid rgba(249, 168, 212, 0.58) !important;
   box-shadow: var(--shadow-card-glass) !important;
 }
-html.dark .bento-tone-pink {
+html.dark:not([data-material-id="bento"]) .bento-tone-pink {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(80, 7, 36, 0.56) 0%, rgba(17, 24, 39, 0.66) 100%) !important;
   border: 1px solid rgba(253, 164, 175, 0.24) !important;
 }
 
-.bento-tone-teal {
+html:not([data-material-id="bento"]) .bento-tone-teal {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(240, 253, 250, 0.58) 0%, rgba(204, 251, 241, 0.46) 100%) !important;
   border: 1px solid rgba(94, 234, 212, 0.58) !important;
   box-shadow: var(--shadow-card-glass) !important;
 }
-html.dark .bento-tone-teal {
+html.dark:not([data-material-id="bento"]) .bento-tone-teal {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(19, 78, 74, 0.58) 0%, rgba(17, 24, 39, 0.66) 100%) !important;
   border: 1px solid rgba(94, 234, 212, 0.24) !important;
 }
 
-.bento-tone-sky {
+html:not([data-material-id="bento"]) .bento-tone-sky {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(240, 249, 255, 0.60) 0%, rgba(224, 242, 254, 0.48) 100%) !important;
   border: 1px solid rgba(125, 211, 252, 0.58) !important;
   box-shadow: var(--shadow-card-glass) !important;
 }
-html.dark .bento-tone-sky {
+html.dark:not([data-material-id="bento"]) .bento-tone-sky {
   background: var(--glass-reflection-secondary), linear-gradient(145deg, rgba(12, 74, 110, 0.58) 0%, rgba(17, 24, 39, 0.66) 100%) !important;
   border: 1px solid rgba(56, 189, 248, 0.26) !important;
 }
@@ -832,15 +872,36 @@ html.dark .pillar-gradient-card[data-accent="purple"] .pillar-sub {
 #interface-main-card,
 #ai-assistant-main-card,
 #contact-main-card {
+  border-radius: var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))) !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+  transition: var(--surface-primary-transition, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease) !important;
+}
+
+html:not([data-material-id="bento"]) :is(
+  [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card),
+  #home-main-card-1,
+  [id^="home-main-card-"],
+  #letter-main-card,
+  #about-main-card,
+  #service-main-card,
+  #services-main-card,
+  #experience-main-card,
+  #skills-main-card,
+  #projects-main-card,
+  #systems-main-card,
+  #interview-main-card,
+  #memories-main-card,
+  #wallpaper-main-card,
+  #interface-main-card,
+  #ai-assistant-main-card,
+  #contact-main-card
+) {
   background: var(--surface-primary-bg, var(--glass-background, var(--bg-main, var(--bg-card)))) !important;
   border: var(--card-border-width, var(--glass-border-width, 0.555px)) solid var(--surface-primary-border, var(--glass-border, var(--border-color))) !important;
   backdrop-filter: var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%)))) !important;
   -webkit-backdrop-filter: var(--lg-clear-backdrop, blur(var(--surface-primary-blur, var(--glass-blur, 20px))) saturate(var(--surface-primary-saturate, var(--glass-saturation, 140%)))) !important;
   box-shadow: var(--layer-l1-shadow, var(--elevation-primary-surface, var(--shell-surface-shadow, var(--glass-shadow)))) !important;
-  border-radius: var(--radius-global, var(--radius-primary-surface, var(--radius-main, 14px))) !important;
-  box-sizing: border-box !important;
-  transform: none !important;
-  transition: var(--surface-primary-transition, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease) !important;
 }
 
 /* ========================================================================= */
@@ -1755,6 +1816,24 @@ html[data-card-style="deep-ocean"] .swot-quadrant-card .swot-corner-inner {
 #ai-assistant-hero-banner,
 #pdf-hero-banner,
 [id$="-hero-banner"] {
+  border-radius: var(--radius-card, 14px) !important;
+  outline: var(--outline-card, none);
+  outline-offset: var(--outline-offset-card, -6px);
+  padding: 15px !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease !important;
+}
+
+html:not([data-material-id="bento"]) :is(
+  .hero-banner,
+  .banner-card,
+  [data-element-type="banner-card"],
+  #services-hero-banner,
+  #project-detail-banner,
+  #contact-hero-banner,
+  #ai-assistant-hero-banner,
+  #pdf-hero-banner,
+  [id$="-hero-banner"]
+) {
   background: var(--surface-secondary-bg, var(--surface-card-glass, var(--bg-card))) !important;
   border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--glass-card-border, var(--border-color))) !important;
   box-shadow:
@@ -1765,11 +1844,6 @@ html[data-card-style="deep-ocean"] .swot-quadrant-card .swot-corner-inner {
     inset 0 0 0 1px rgba(255, 255, 255, 0.35) !important;
   backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
   -webkit-backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
-  border-radius: var(--radius-card, 14px) !important;
-  outline: var(--outline-card, none);
-  outline-offset: var(--outline-offset-card, -6px);
-  padding: 15px !important;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease !important;
 }
 
 html[data-card-style="deep-ocean"] :is(
@@ -2341,14 +2415,17 @@ html[data-card-style="cowhide-leather"] .themed-image-card-badge {
 }
 
 #project-detail-banner {
+  border-radius: var(--radius-card, var(--radius-global, 14px)) !important;
+  outline: var(--outline-card, none) !important;
+  outline-offset: var(--outline-offset-card, -6px) !important;
+}
+
+html:not([data-material-id="bento"]) #project-detail-banner {
   background: var(--surface-secondary-bg, var(--surface-card-glass, var(--bg-card))) !important;
   border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--glass-card-border, var(--border-color))) !important;
   box-shadow: var(--surface-secondary-shadow, var(--elev-card-l2, var(--shadow-card))) !important;
   backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
   -webkit-backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
-  border-radius: var(--radius-card, var(--radius-global, 14px)) !important;
-  outline: var(--outline-card, none) !important;
-  outline-offset: var(--outline-offset-card, -6px) !important;
   color: var(--text-primary) !important;
 }
 
@@ -2356,19 +2433,22 @@ html[data-card-style="cowhide-leather"] .themed-image-card-badge {
   height: 100% !important;
   min-height: 100% !important;
   max-height: 100% !important;
+  outline: var(--outline-card, none) !important;
+  outline-offset: var(--outline-offset-card, -6px) !important;
+  border-radius: var(--radius-card, var(--radius-global, 14px)) !important;
+  padding: 15px !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  scroll-snap-align: start;
+}
+
+html:not([data-material-id="bento"]) .project-detail-section-card {
   background: var(--surface-secondary-bg, var(--surface-card-glass, var(--bg-card))) !important;
   border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--glass-card-border, var(--border-color))) !important;
   box-shadow: var(--surface-secondary-shadow, var(--elev-card-l2, var(--shadow-card))) !important;
   backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
   -webkit-backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
-  outline: var(--outline-card, none) !important;
-  outline-offset: var(--outline-offset-card, -6px) !important;
-  border-radius: var(--radius-card, var(--radius-global, 14px)) !important;
   color: var(--text-primary) !important;
-  padding: 15px !important;
-  box-sizing: border-box !important;
-  overflow-y: auto !important;
-  scroll-snap-align: start;
 }
 
 .project-detail-subcard,
@@ -2376,14 +2456,23 @@ html[data-card-style="cowhide-leather"] .themed-image-card-badge {
 .letter-subcard,
 .letter-header-subcard,
 .letter-footer-subcard {
+  border-radius: var(--radius-subcard, var(--radius-card, 14px)) !important;
+  outline: var(--outline-subcard, none);
+  outline-offset: var(--outline-offset-subcard, -5px);
+}
+
+html:not([data-material-id="bento"]) :is(
+  .project-detail-subcard,
+  .education-subcard,
+  .letter-subcard,
+  .letter-header-subcard,
+  .letter-footer-subcard
+) {
   background: var(--surface-tertiary-bg, var(--surface-subcard-glass, var(--bg-subcard))) !important;
   border: var(--card-border-width, 1px) solid var(--surface-tertiary-border, var(--glass-subcard-border, var(--border-subcard, var(--color-border-soft)))) !important;
-  border-radius: var(--radius-subcard, var(--radius-card, 14px)) !important;
   box-shadow: var(--surface-tertiary-shadow, var(--shadow-subcard-glass, var(--shadow-subcard))) !important;
   backdrop-filter: blur(var(--surface-tertiary-blur, var(--glass-subcard-blur, 14px))) saturate(var(--surface-tertiary-saturate, var(--glass-subcard-saturate, 122%))) !important;
   -webkit-backdrop-filter: blur(var(--surface-tertiary-blur, var(--glass-subcard-blur, 14px))) saturate(var(--surface-tertiary-saturate, var(--glass-subcard-saturate, 122%))) !important;
-  outline: var(--outline-subcard, none);
-  outline-offset: var(--outline-offset-subcard, -5px);
 }
 
 .project-detail-chip,
@@ -2420,17 +2509,25 @@ html[data-card-style="cowhide-leather"] .themed-image-card-badge {
 article.project-card,
 #projects-grid article,
 [id^="project-card-"] {
-  background: var(--surface-secondary-bg, var(--surface-card-glass, var(--bg-card))) !important;
-  border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--glass-card-border, var(--border-color))) !important;
-  box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.7) !important;
-  backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
-  -webkit-backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
   border-radius: var(--radius-card, 14px) !important;
   padding: 0 !important;
   gap: 0 !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
   transition: none !important;
+}
+
+html:not([data-material-id="bento"]) :is(
+  .project-card,
+  article.project-card,
+  #projects-grid article,
+  [id^="project-card-"]
+) {
+  background: var(--surface-secondary-bg, var(--surface-card-glass, var(--bg-card))) !important;
+  border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--glass-card-border, var(--border-color))) !important;
+  box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
+  -webkit-backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
 }
 
 .project-card:hover,
@@ -3571,7 +3668,7 @@ html:is([data-card-style="liquid-glass"], [data-card-style="dark-liquid-glass"])
 /* ========================================================================= */
 /* AI ASSISTANT CHAT & THEME SURFACE SYNCHRONIZATION (ALL 6 PRESETS)         */
 /* ========================================================================= */
-#ai-assistant-chat-container {
+html:not([data-material-id="bento"]) #ai-assistant-chat-container {
   background: var(--surface-secondary-bg, var(--bg-card)) !important;
   border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-color)) !important;
   box-shadow: var(--surface-secondary-shadow, var(--shadow-card)) !important;
@@ -3580,7 +3677,7 @@ html:is([data-card-style="liquid-glass"], [data-card-style="dark-liquid-glass"])
   color: var(--text-primary) !important;
 }
 
-#ai-assistant-chat-container .ai-assistant-bubble {
+html:not([data-material-id="bento"]) #ai-assistant-chat-container .ai-assistant-bubble {
   background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
   border: 1px solid var(--surface-tertiary-border, var(--border-subcard)) !important;
   box-shadow: var(--surface-tertiary-shadow, var(--shadow-subcard)) !important;
@@ -3788,7 +3885,7 @@ html[data-card-style="walnut-wood"] #skills-languages-section [id^="skills-langu
 }
 
 /* Frosted Mica Fluent surface & subcard styling for Systems modal/expanded, Detail panels & Languages */
-html[data-card-style="mica-fluent"] :is([id^="services-detail-panel-"], #services-expanded-card, #systems-expanded-card, [id^="system-expanded-card-"], [id^="system-detail-modal-"], #skills-languages-section) {
+html[data-card-style="mica-fluent"]:not([data-material-id="bento"]) :is([id^="services-detail-panel-"], #services-expanded-card, #systems-expanded-card, [id^="system-expanded-card-"], [id^="system-detail-modal-"], #skills-languages-section) {
   background: rgba(248, 251, 255, 0.64) !important;
   border: 1px solid rgba(255, 255, 255, 0.78) !important;
   box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
@@ -3797,9 +3894,9 @@ html[data-card-style="mica-fluent"] :is([id^="services-detail-panel-"], #service
   -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
 }
 
-html[data-card-style="mica-fluent"] :is([id^="services-detail-panel-"], #services-expanded-card, #systems-expanded-card, [id^="system-expanded-card-"], [id^="system-detail-modal-"]) [data-subcard="true"]:not([data-multicolor-bento="true"]):not([data-bento-styled="true"]),
-html[data-card-style="mica-fluent"] #skills-languages-section [id^="skills-language-card-"],
-html[data-card-style="mica-fluent"] #el-p3-div-90 {
+html[data-card-style="mica-fluent"]:not([data-material-id="bento"]) :is([id^="services-detail-panel-"], #services-expanded-card, #systems-expanded-card, [id^="system-expanded-card-"], [id^="system-detail-modal-"]) [data-subcard="true"]:not([data-multicolor-bento="true"]):not([data-bento-styled="true"]),
+html[data-card-style="mica-fluent"]:not([data-material-id="bento"]) #skills-languages-section [id^="skills-language-card-"],
+html[data-card-style="mica-fluent"]:not([data-material-id="bento"]) #el-p3-div-90 {
   background: rgba(255, 255, 255, 0.76) !important;
   border: 1px solid rgba(255, 255, 255, 0.84) !important;
   box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.90) !important;
@@ -3808,7 +3905,7 @@ html[data-card-style="mica-fluent"] #el-p3-div-90 {
   -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
 }
 
-html[data-card-style="dark-mica-fluent"] :is([id^="services-detail-panel-"], #services-expanded-card, #systems-expanded-card, [id^="system-expanded-card-"], [id^="system-detail-modal-"], #skills-languages-section) {
+html[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) :is([id^="services-detail-panel-"], #services-expanded-card, #systems-expanded-card, [id^="system-expanded-card-"], [id^="system-detail-modal-"], #skills-languages-section) {
   background: rgba(24, 34, 58, 0.70) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   box-shadow: 0 14px 30px -8px rgba(2, 6, 23, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
@@ -3817,9 +3914,9 @@ html[data-card-style="dark-mica-fluent"] :is([id^="services-detail-panel-"], #se
   -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
 }
 
-html[data-card-style="dark-mica-fluent"] :is([id^="services-detail-panel-"], #services-expanded-card, #systems-expanded-card, [id^="system-expanded-card-"], [id^="system-detail-modal-"]) [data-subcard="true"]:not([data-multicolor-bento="true"]):not([data-bento-styled="true"]),
-html[data-card-style="dark-mica-fluent"] #skills-languages-section [id^="skills-language-card-"],
-html[data-card-style="dark-mica-fluent"] #el-p3-div-90 {
+html[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) :is([id^="services-detail-panel-"], #services-expanded-card, #systems-expanded-card, [id^="system-expanded-card-"], [id^="system-detail-modal-"]) [data-subcard="true"]:not([data-multicolor-bento="true"]):not([data-bento-styled="true"]),
+html[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) #skills-languages-section [id^="skills-language-card-"],
+html[data-card-style="dark-mica-fluent"]:not([data-material-id="bento"]) #el-p3-div-90 {
   background: rgba(34, 46, 76, 0.74) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   box-shadow: 0 8px 18px -4px rgba(2, 6, 23, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
@@ -4402,11 +4499,6 @@ html .page-main-card #education-courses-grid .education-course-card,
 html #education-courses-grid .education-course-card,
 #education-courses-grid .education-course-card,
 .education-course-card {
-  background: var(--surface-secondary-bg, var(--surface-card-glass, var(--bg-card))) !important;
-  border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--glass-card-border, var(--border-color))) !important;
-  box-shadow: var(--surface-secondary-shadow, var(--shadow-card-glass, var(--shadow-card))) !important;
-  backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
-  -webkit-backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
   border-radius: var(--radius-card, 14px) !important;
   padding: 8px !important;
   gap: 8px !important;
@@ -4417,8 +4509,23 @@ html #education-courses-grid .education-course-card,
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+html:not([data-material-id="bento"]) :is(
+  .page-main-card #education-courses-grid .education-course-card,
+  #education-courses-grid .education-course-card,
+  .education-course-card
+) {
+  background: var(--surface-secondary-bg, var(--surface-card-glass, var(--bg-card))) !important;
+  border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--glass-card-border, var(--border-color))) !important;
+  box-shadow: var(--surface-secondary-shadow, var(--shadow-card-glass, var(--shadow-card))) !important;
+  backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
+  -webkit-backdrop-filter: blur(var(--surface-secondary-blur, var(--glass-card-blur, 19px))) saturate(var(--surface-secondary-saturate, var(--glass-card-saturate, 134%))) !important;
+}
+
 #education-courses-grid .education-course-card:hover {
   transform: none;
+}
+
+html:not([data-material-id="bento"]) #education-courses-grid .education-course-card:hover {
   box-shadow: var(--surface-secondary-shadow, var(--shadow-card-glass, var(--shadow-card))) !important;
 }
 
@@ -5637,67 +5744,67 @@ html[data-card-style] #education-book-view .education-book-paper--right {
 /* ========================================================================= */
 /* DIVERSE MULTICOLOR BENTO CARD PALETTES (TRANG GIỚI THIỆU & BENTO CARDS)    */
 /* ========================================================================= */
-.bento-color-blue {
+html:not([data-material-id="bento"]) .bento-color-blue {
   background: linear-gradient(135deg, rgba(239, 246, 255, 0.78) 0%, rgba(219, 234, 254, 0.62) 100%) !important;
   border: 1px solid rgba(59, 130, 246, 0.38) !important;
   box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.12) !important;
 }
-html.dark .bento-color-blue {
+html.dark:not([data-material-id="bento"]) .bento-color-blue {
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(30, 58, 138, 0.32) 100%) !important;
   border-color: rgba(96, 165, 250, 0.36) !important;
   box-shadow: 0 8px 28px -4px rgba(37, 99, 235, 0.24) !important;
 }
 
-.bento-color-emerald {
+html:not([data-material-id="bento"]) .bento-color-emerald {
   background: linear-gradient(135deg, rgba(236, 253, 245, 0.78) 0%, rgba(209, 250, 229, 0.62) 100%) !important;
   border: 1px solid rgba(16, 185, 129, 0.38) !important;
   box-shadow: 0 8px 24px -4px rgba(16, 185, 129, 0.12) !important;
 }
-html.dark .bento-color-emerald {
+html.dark:not([data-material-id="bento"]) .bento-color-emerald {
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(6, 78, 59, 0.32) 100%) !important;
   border-color: rgba(52, 211, 153, 0.36) !important;
   box-shadow: 0 8px 28px -4px rgba(16, 185, 129, 0.24) !important;
 }
 
-.bento-color-purple {
+html:not([data-material-id="bento"]) .bento-color-purple {
   background: linear-gradient(135deg, rgba(245, 243, 255, 0.78) 0%, rgba(237, 233, 254, 0.62) 100%) !important;
   border: 1px solid rgba(139, 92, 246, 0.38) !important;
   box-shadow: 0 8px 24px -4px rgba(139, 92, 246, 0.12) !important;
 }
-html.dark .bento-color-purple {
+html.dark:not([data-material-id="bento"]) .bento-color-purple {
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(76, 29, 149, 0.32) 100%) !important;
   border-color: rgba(167, 139, 250, 0.36) !important;
   box-shadow: 0 8px 28px -4px rgba(139, 92, 246, 0.24) !important;
 }
 
-.bento-color-amber {
+html:not([data-material-id="bento"]) .bento-color-amber {
   background: linear-gradient(135deg, rgba(254, 243, 199, 0.78) 0%, rgba(253, 230, 138, 0.62) 100%) !important;
   border: 1px solid rgba(245, 158, 11, 0.38) !important;
   box-shadow: 0 8px 24px -4px rgba(245, 158, 11, 0.12) !important;
 }
-html.dark .bento-color-amber {
+html.dark:not([data-material-id="bento"]) .bento-color-amber {
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(120, 53, 15, 0.32) 100%) !important;
   border-color: rgba(251, 191, 36, 0.36) !important;
   box-shadow: 0 8px 28px -4px rgba(245, 158, 11, 0.24) !important;
 }
 
-.bento-color-rose {
+html:not([data-material-id="bento"]) .bento-color-rose {
   background: linear-gradient(135deg, rgba(255, 241, 242, 0.78) 0%, rgba(255, 228, 230, 0.62) 100%) !important;
   border: 1px solid rgba(244, 63, 94, 0.38) !important;
   box-shadow: 0 8px 24px -4px rgba(244, 63, 94, 0.12) !important;
 }
-html.dark .bento-color-rose {
+html.dark:not([data-material-id="bento"]) .bento-color-rose {
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(136, 19, 55, 0.32) 100%) !important;
   border-color: rgba(251, 113, 133, 0.36) !important;
   box-shadow: 0 8px 28px -4px rgba(244, 63, 94, 0.24) !important;
 }
 
-.bento-color-cyan {
+html:not([data-material-id="bento"]) .bento-color-cyan {
   background: linear-gradient(135deg, rgba(236, 254, 255, 0.78) 0%, rgba(207, 250, 254, 0.62) 100%) !important;
   border: 1px solid rgba(6, 182, 212, 0.38) !important;
   box-shadow: 0 8px 24px -4px rgba(6, 182, 212, 0.12) !important;
 }
-html.dark .bento-color-cyan {
+html.dark:not([data-material-id="bento"]) .bento-color-cyan {
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(19, 78, 74, 0.32) 100%) !important;
   border-color: rgba(34, 211, 238, 0.36) !important;
   box-shadow: 0 8px 28px -4px rgba(6, 182, 212, 0.24) !important;
@@ -6932,7 +7039,7 @@ html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experienc
 }
 
 /* ALL OTHER 22 THEMES (Light + Dark): Sync L1 Shell, L2 Masonry Cards, & L3 Inner Tiles */
-html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell {
+html:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell {
   background: var(--surface-primary-bg, var(--bg-card)) !important;
   background-image: none !important;
   border: var(--card-border-width, 1px) solid var(--surface-primary-border, var(--border-card)) !important;
@@ -6942,7 +7049,7 @@ html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-ben
   color: var(--text-primary) !important;
 }
 
-html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card {
+html:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card {
   background: var(--surface-secondary-bg, var(--bg-card)) !important;
   background-image: none !important;
   border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card)) !important;
@@ -6952,14 +7059,14 @@ html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-ben
   color: var(--text-primary) !important;
 }
 
-html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell :is(.exp-inner-tile, .exp-task-item, .exp-quote-box) {
+html:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell :is(.exp-inner-tile, .exp-task-item, .exp-quote-box) {
   background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
   background-image: none !important;
   border: 1px solid var(--surface-tertiary-border, var(--border-subcard)) !important;
   color: var(--text-primary) !important;
 }
 
-html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-task-item:hover {
+html:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-task-item:hover {
   background: var(--surface-hover-bg, var(--surface-tertiary-bg)) !important;
 }
 
@@ -7148,8 +7255,8 @@ html:is([data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"], [
   }
 }
 
-/* Sub-cards inside "Thông tin Cá nhân & Liên hệ" mirror parent L2 card surface */
-:is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
+/* Sub-cards inside "Thông tin Cá nhân & Liên hệ" mirror parent L2 card surface (except in Bento color mode) */
+html:not([data-ums="active"][data-material-id="bento"]) :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"] {
   background: var(--surface-secondary-bg, var(--surface-card-glass, var(--bg-card)));
   border-color: var(--surface-secondary-border, var(--border-card));
   backdrop-filter: blur(var(--surface-secondary-blur, var(--card-blur, 18px))) saturate(var(--surface-secondary-saturate, var(--card-saturate, 160%)));
@@ -7157,7 +7264,7 @@ html:is([data-card-style="dark-liquid-glass"], [data-card-style="deep-ocean"], [
   color: var(--text-primary);
 }
 
-:is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"]:hover {
+html:not([data-ums="active"][data-material-id="bento"]) :is(#about-personal-info-card-right, #about-contact-info-card) .about-info-chip[data-subcard="true"]:hover {
   border-color: var(--border-card-hover, var(--surface-secondary-border, var(--border-card)));
 }
 

@@ -278,95 +278,32 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
             data-view={viewLayoutMode}
             className={cn('marquee-stage', expandedSystem && 'is-expanded')}
           >
-            {/* Four static rows of systems (no running marquee animation) */}
-            <div id="marquee-wrapper" className="marquee-wrapper w-full">
-              {rowOne.length > 0 && (
-                <div
-                  className="marquee-row w-full"
-                  role="region"
-                  aria-label={isEn ? 'Enterprise systems row 1' : 'Hệ thống doanh nghiệp hàng 1'}
-                >
-                  <div id="marquee-row-1" className="marquee-track">
-                    {rowOne.map((sys, idx) => (
-                      <SystemMarqueeCard
-                        key={`r1-${sys.id}`}
-                        sys={sys}
-                        orderNumber={getOrderNumber(sys, idx)}
-                        isEn={isEn}
-                        isDark={isDark}
-                        onExpand={openExpandedCard}
-                        tileRef={(el) => cardRef?.(sys.id, el)}
-                      />
-                    ))}
+            {/* Smart Staggered Bento Grid Layout filling gaps intelligently */}
+            <div
+              id="systems-staggered-bento-grid"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 w-full p-1"
+            >
+              {systems.map((sys, idx) => {
+                const isFeaturedStagger = idx % 5 === 0 || idx % 3 === 0;
+                return (
+                  <div
+                    key={`sys-grid-${sys.id}`}
+                    className={cn(
+                      'flex flex-col transition-all duration-300',
+                      isFeaturedStagger ? 'translate-y-0' : 'md:translate-y-1 lg:translate-y-2'
+                    )}
+                  >
+                    <SystemMarqueeCard
+                      sys={sys}
+                      orderNumber={getOrderNumber(sys, idx)}
+                      isEn={isEn}
+                      isDark={isDark}
+                      onExpand={openExpandedCard}
+                      tileRef={(el) => cardRef?.(sys.id, el)}
+                    />
                   </div>
-                </div>
-              )}
-
-              {rowTwo.length > 0 && (
-                <div
-                  className="marquee-row w-full"
-                  role="region"
-                  aria-label={isEn ? 'Enterprise systems row 2' : 'Hệ thống doanh nghiệp hàng 2'}
-                >
-                  <div id="marquee-row-2" className="marquee-track">
-                    {rowTwo.map((sys, idx) => (
-                      <SystemMarqueeCard
-                        key={`r2-${sys.id}`}
-                        sys={sys}
-                        orderNumber={getOrderNumber(sys, idx + rowOne.length)}
-                        isEn={isEn}
-                        isDark={isDark}
-                        onExpand={openExpandedCard}
-                        tileRef={(el) => cardRef?.(sys.id, el)}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {rowThree.length > 0 && (
-                <div
-                  className="marquee-row w-full"
-                  role="region"
-                  aria-label={isEn ? 'Enterprise systems row 3' : 'Hệ thống doanh nghiệp hàng 3'}
-                >
-                  <div id="marquee-row-3" className="marquee-track">
-                    {rowThree.map((sys, idx) => (
-                      <SystemMarqueeCard
-                        key={`r3-${sys.id}`}
-                        sys={sys}
-                        orderNumber={getOrderNumber(sys, idx + rowOne.length + rowTwo.length)}
-                        isEn={isEn}
-                        isDark={isDark}
-                        onExpand={openExpandedCard}
-                        tileRef={(el) => cardRef?.(sys.id, el)}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {rowFour.length > 0 && (
-                <div
-                  className="marquee-row w-full"
-                  role="region"
-                  aria-label={isEn ? 'Enterprise systems row 4' : 'Hệ thống doanh nghiệp hàng 4'}
-                >
-                  <div id="marquee-row-4" className="marquee-track">
-                    {rowFour.map((sys, idx) => (
-                      <SystemMarqueeCard
-                        key={`r4-${sys.id}`}
-                        sys={sys}
-                        orderNumber={getOrderNumber(sys, idx + rowOne.length + rowTwo.length + rowThree.length)}
-                        isEn={isEn}
-                        isDark={isDark}
-                        onExpand={openExpandedCard}
-                        tileRef={(el) => cardRef?.(sys.id, el)}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
+                );
+              })}
             </div>
 
             {/* Expanded Detail View when a card is clicked */}

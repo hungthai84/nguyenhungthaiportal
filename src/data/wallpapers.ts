@@ -379,7 +379,7 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
   },
   {
     id: 'theme-bg-dong-son-bronze',
-    name: '☀️ Nền Trống Đồng Đông Sơn Cổ Tối (Giao diện riêng)',
+    name: '☀️ Nền Trống Đồng Lạc Việt Cổ Tối (Giao diện riêng)',
     type: 'image',
     value: dongSonBronzeDarkWallpaper,
     bg: `url('${dongSonBronzeDarkWallpaper}') center/cover no-repeat`,
@@ -395,7 +395,7 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
   },
   {
     id: 'theme-bg-light-dong-son-bronze',
-    name: '☀️ Nền Trống Đồng Đông Sơn Sáng (Giao diện riêng)',
+    name: '☀️ Nền Trống Đồng Lạc Việt Sáng (Giao diện riêng)',
     type: 'image',
     value: dongSonBronzeLightWallpaper,
     bg: `url('${dongSonBronzeLightWallpaper}') center/cover no-repeat`,

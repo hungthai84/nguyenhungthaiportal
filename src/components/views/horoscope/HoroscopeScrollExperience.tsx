@@ -880,6 +880,7 @@ export const HoroscopeScrollExperience: React.FC<HoroscopeScrollExperienceProps>
   const [podcastDuration, setPodcastDuration] = useState(0);
   const [autoSyncScroll, setAutoSyncScroll] = useState(true);
   const [fallbackTick, setFallbackTick] = useState(0);
+  const [scrollScale, setScrollScale] = useState<number>(1);
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -3817,24 +3818,14 @@ export const HoroscopeScrollExperience: React.FC<HoroscopeScrollExperienceProps>
 
                   <div className="bagua-twin-fish-video-layer" aria-hidden="true">
                     <svg className="bagua-twin-fish-svg" viewBox="0 0 168 168" width="100%" height="100%">
+                      <circle cx="84" cy="84" r="84" fill="url(#baguaTwinFishGrad)" opacity="0.9" />
                       <defs>
-                        <clipPath id="twinFishClipPath">
-                          <path d="M84 0 A84 84 0 0 1 84 168 A42 42 0 0 1 84 84 A42 42 0 0 0 84 0 Z M84 0 A84 84 0 0 0 84 168 A42 42 0 0 1 84 84 A42 42 0 0 0 84 0 Z" />
-                        </clipPath>
+                        <linearGradient id="baguaTwinFishGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stopColor="#4f46e5" />
+                          <stop offset="50%" stopColor="#06b6d4" />
+                          <stop offset="100%" stopColor="#ec4899" />
+                        </linearGradient>
                       </defs>
-                      <foreignObject x="0" y="0" width="168" height="168" clipPath="url(#twinFishClipPath)">
-                        <video
-                          ref={baguaTwinFishVideoRef}
-                          id="baguaTwinFishVideo"
-                          src={BAGUA_CORE_VIDEO_URL}
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                          preload="auto"
-                          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                        />
-                      </foreignObject>
                       <circle cx="84" cy="84" r="83" fill="none" stroke="#ffffff" strokeWidth="1.8" opacity="0.85" />
                     </svg>
                   </div>
@@ -4019,12 +4010,46 @@ export const HoroscopeScrollExperience: React.FC<HoroscopeScrollExperienceProps>
                         ))
                       )}
                     </div>
+
+                    {/* Smart Scaling / Zoom Controls */}
+                    <div className="flex items-center gap-1 mt-1 px-1">
+                      <span className="text-[10px] font-mono opacity-75">Co giãn:</span>
+                      <button
+                        type="button"
+                        onClick={() => setScrollScale((prev) => Math.max(0.75, prev - 0.1))}
+                        className="px-2 py-0.5 rounded bg-black/15 dark:bg-white/15 text-[11px] font-bold cursor-pointer hover:opacity-100"
+                        title="Thu nhỏ nội dung cuộn giấy"
+                      >
+                        -
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setScrollScale(1)}
+                        className="px-2 py-0.5 rounded bg-black/15 dark:bg-white/15 text-[11px] font-mono cursor-pointer hover:opacity-100"
+                        title="Đặt lại tỷ lệ 100%"
+                      >
+                        {Math.round(scrollScale * 100)}%
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setScrollScale((prev) => Math.min(1.35, prev + 0.1))}
+                        className="px-2 py-0.5 rounded bg-black/15 dark:bg-white/15 text-[11px] font-bold cursor-pointer hover:opacity-100"
+                        title="Phóng to nội dung cuộn giấy"
+                      >
+                        +
+                      </button>
+                    </div>
                   </div>
 
                   <div
                     ref={scrollBodyRef}
                     id="scrollBodyViewport"
                     className={`scroll-body-viewport ${!isScrollOpen ? 'hidden' : ''}`}
+                    style={{
+                      transform: `scale(${scrollScale})`,
+                      transformOrigin: 'top center',
+                      transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+                    }}
                   >
                     {renderChapterBody()}
                   </div>

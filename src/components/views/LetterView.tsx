@@ -304,7 +304,6 @@ const WelcomeEnvelopeIntro: React.FC<WelcomeEnvelopeIntroProps> = ({
                   {themeLetter.title}
                 </h2>
               </div>
-
             </div>
 
             <div
@@ -350,7 +349,6 @@ const WelcomeEnvelopeIntro: React.FC<WelcomeEnvelopeIntroProps> = ({
             </div>
           </div>
 
-          {/* Envelope Front Pocket & Bottom Flap SVG (Crisp proportional geometry, zero protruding corners) */}
           <div className="nht-envelope-front-pocket" aria-hidden="true">
             <svg
               viewBox="0 0 440 275"
@@ -373,15 +371,12 @@ const WelcomeEnvelopeIntro: React.FC<WelcomeEnvelopeIntroProps> = ({
                   <stop offset="100%" stopColor={isFlatSoftLight ? '#ddd6fe' : '#2e1065'} />
                 </linearGradient>
               </defs>
-              {/* Left & Right Side Flaps */}
               <polygon points="0,0 226,142 0,275" fill="url(#nhtEnvLeftFlap)" />
               <polygon points="440,0 214,142 440,275" fill="url(#nhtEnvRightFlap)" />
-              {/* Bottom Triangle Flap with softly rounded peak */}
               <path
                 d="M 0,275 L 204,138 Q 220,127 236,138 L 440,275 Z"
                 fill="url(#nhtEnvBottomFlap)"
               />
-              {/* Crisp Seam Accent Lines */}
               <path
                 d="M 0,275 L 204,138 Q 220,127 236,138 L 440,275"
                 fill="none"
@@ -393,7 +388,6 @@ const WelcomeEnvelopeIntro: React.FC<WelcomeEnvelopeIntroProps> = ({
 
           <div className="nht-envelope-gold-trim" aria-hidden="true" />
 
-          {/* Top Flap 3D Hinge SVG (Smooth rounded upper corners + tapered apex) */}
           <div className="nht-envelope-top-flap" aria-hidden="true">
             <svg
               viewBox="0 0 440 165"
@@ -419,11 +413,9 @@ const WelcomeEnvelopeIntro: React.FC<WelcomeEnvelopeIntroProps> = ({
               />
             </svg>
           </div>
-
-
         </div>
 
-        <div className="nht-envelope-cta-area">
+        <div className="nht-envelope-cta-area mt-4">
           <p
             className="font-semibold text-sm sm:text-base flex items-center justify-center gap-2"
             style={{ color: 'var(--text-primary)' }}
@@ -432,7 +424,7 @@ const WelcomeEnvelopeIntro: React.FC<WelcomeEnvelopeIntroProps> = ({
               className="w-4 h-4 shrink-0"
               style={{ color: 'var(--color-accent, var(--color-primary, #d97706))' }}
             />
-            <span>Bạn có một lá thư mới</span>
+            <span>Bạn có một lá thư mới · Chạm để mở thư</span>
           </p>
           <button
             id="openEnvelopeBtn"

@@ -23,6 +23,7 @@ export interface PageBannerCardProps {
   videoTitle?: string;
   headingAs?: 'h1' | 'h2';
   actions?: React.ReactNode;
+  children?: React.ReactNode;
   className?: string;
 }
 
@@ -46,6 +47,7 @@ export const PageBannerCard: React.FC<PageBannerCardProps> = React.memo(
     videoTitle,
     headingAs = 'h2',
     actions,
+    children,
     className,
   }) => {
     const HeadingTag = headingAs;
@@ -136,6 +138,12 @@ export const PageBannerCard: React.FC<PageBannerCardProps> = React.memo(
             ) : null}
           </div>
         )}
+
+        {children ? (
+          <div className="relative z-10 w-full min-w-0 mt-1.5 pt-1.5 border-t border-[var(--border-subcard)]">
+            {children}
+          </div>
+        ) : null}
       </section>
     );
   }

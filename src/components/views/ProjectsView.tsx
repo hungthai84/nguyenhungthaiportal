@@ -1296,7 +1296,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
                           )}
                           <WebIcon
                             name={getProjectIconByTitle(proj)}
-                            className="project-card-title-icon w-4 h-4 inline align-[-2px] mr-1.5 shrink-0"
+                            className="project-card-title-icon w-[1em] h-[1em] inline align-[-0.1em] mr-1.5 shrink-0"
                             style={{ color: cardColor }}
                           />
                           <span

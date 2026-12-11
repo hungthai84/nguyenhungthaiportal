@@ -48,7 +48,8 @@ const SystemMarqueeCard: React.FC<MarqueeCardProps> = React.memo(
     const category = sys.category || (isEn ? tech.ecosystemLabelEn : tech.ecosystemLabel);
     const title = isEn ? sys.nameEn || sys.name || code : sys.nameVi || sys.name || code;
     const desc = isEn ? sys.descEn || sys.description || '' : sys.descVi || sys.description || '';
-    const subtitle = `${sys.nameEn || sys.fullName || code} · ${sys.metrics}`;
+    const englishSubtitle = sys.nameEn || sys.fullName || code;
+    const metricsLabel = sys.metrics || '';
     const dotColor = isDark ? meta.darkAccent : meta.lightAccent;
     const thumbSrc = sys.imageUrl || meta.illustrationSrc || '';
     const isList = viewLayoutMode === 'list';
@@ -61,10 +62,10 @@ const SystemMarqueeCard: React.FC<MarqueeCardProps> = React.memo(
         data-subcard="true"
         data-card-level="2"
         className={cn(
-          'testimonial-card w-full h-full min-w-0 p-4 flex select-none sm:select-auto text-left box-border',
+          'testimonial-card group w-full h-full min-w-0 p-4 flex select-none sm:select-auto text-left box-border',
           isList
-            ? 'flex-col sm:flex-row sm:items-center sm:justify-between gap-4'
-            : 'flex-col justify-between gap-3.5'
+            ? 'flex-col sm:flex-row sm:items-stretch sm:justify-between gap-4'
+            : 'flex-col justify-between gap-3'
         )}
         aria-hidden={isDuplicate ? 'true' : undefined}
         role={isDuplicate ? undefined : 'button'}
@@ -87,8 +88,15 @@ const SystemMarqueeCard: React.FC<MarqueeCardProps> = React.memo(
               }
         }
       >
-        <div className={cn('flex flex-col gap-2.5 min-w-0', isList ? 'flex-1' : 'flex-1')}>
-          {/* Top label row: system badge + category */}
+        {/* Top / Left block: Top Meta Bar (Badge + Category) + Identity Row (Thumbnail + Title + English Subtitle) */}
+        <div
+          className={cn(
+            'flex flex-col gap-2.5 min-w-0',
+            isList
+              ? 'sm:w-[300px] md:w-[340px] shrink-0 pb-2.5 sm:pb-0 sm:pr-4 border-b sm:border-b-0 sm:border-r border-[var(--border-subcard)] justify-center'
+              : ''
+          )}
+        >
           <div className="flex items-center justify-between gap-2 min-w-0">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-[var(--surface-tertiary-bg,var(--bg-subcard))] border border-[var(--border-subcard)] text-[11px] font-bold text-[var(--text-primary)] shrink-0">
               <span
@@ -98,62 +106,71 @@ const SystemMarqueeCard: React.FC<MarqueeCardProps> = React.memo(
               />
               <span>{badge}</span>
             </span>
-            <span className="text-[11px] font-normal text-[var(--text-muted)] truncate">
+            <span className="text-[11px] font-medium text-[var(--text-muted)] truncate">
               {category}
             </span>
           </div>
 
-          {/* Description */}
+          <div className="flex items-center gap-3 min-w-0">
+            <div
+              aria-hidden="true"
+              className="w-[42px] h-[42px] rounded-full overflow-hidden shrink-0 flex items-center justify-center bg-transparent border-0"
+            >
+              {!imageFailed && thumbSrc ? (
+                <img
+                  src={thumbSrc}
+                  alt=""
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImageFailed(true)}
+                  className="card-thumb w-full h-full object-cover block rounded-full"
+                />
+              ) : (
+                <span
+                  className="w-full h-full flex items-center justify-center text-[11px] font-bold font-mono rounded-full"
+                  style={{
+                    background: meta.vibrantBg,
+                    color: meta.isLightCard ? '#1C1917' : '#FFFFFF',
+                  }}
+                >
+                  {code}
+                </span>
+              )}
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <div className="text-sm font-bold leading-snug line-clamp-2" style={{ color: dotColor }}>
+                {title}
+              </div>
+              <div className="text-[11.5px] font-normal text-[var(--text-muted)] truncate mt-0.5">
+                {englishSubtitle}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom / Right block: Description + Metrics & Detail Action Footer */}
+        <div className={cn('flex flex-col gap-3 min-w-0 flex-1', isList ? 'justify-between' : 'justify-between')}>
           <p
             className={cn(
-              'text-sm font-normal text-[var(--text-primary)] leading-relaxed m-0',
+              'text-[13px] font-normal text-[var(--text-primary)] leading-relaxed m-0',
               isList ? 'line-clamp-2' : 'line-clamp-3'
             )}
           >
             {desc}
           </p>
-        </div>
 
-        {/* Footer / Right block: Thumbnail + Title & operational metrics */}
-        <div
-          className={cn(
-            'flex items-center gap-3 min-w-0',
-            isList ? 'sm:w-[300px] md:w-[340px] shrink-0 pt-2 sm:pt-0 sm:pl-4 sm:border-l border-[var(--border-subcard)]' : 'pt-1 mt-auto'
-          )}
-        >
-          <div
-            aria-hidden="true"
-            className="w-11 h-11 rounded-full overflow-hidden shrink-0 flex items-center justify-center bg-transparent border-0"
-          >
-            {!imageFailed && thumbSrc ? (
-              <img
-                src={thumbSrc}
-                alt=""
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                onError={() => setImageFailed(true)}
-                className="card-thumb w-full h-full object-cover block rounded-full"
-              />
-            ) : (
-              <span
-                className="w-full h-full flex items-center justify-center text-[11px] font-bold font-mono rounded-full"
-                style={{
-                  background: meta.vibrantBg,
-                  color: meta.isLightCard ? '#1C1917' : '#FFFFFF',
-                }}
-              >
-                {code}
+          <div className="pt-2.5 mt-auto border-t border-[var(--border-subcard)] flex items-center justify-between gap-2 min-w-0">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <WebIcon name="activity" className="w-3.5 h-3.5 shrink-0" style={{ color: dotColor }} />
+              <span className="text-[11.5px] font-semibold truncate" style={{ color: dotColor }}>
+                {metricsLabel}
               </span>
-            )}
-          </div>
-
-          <div className="min-w-0 flex-1">
-            <div className="text-sm font-bold truncate" style={{ color: dotColor }}>
-              {title}
             </div>
-            <div className="text-xs font-normal text-[var(--text-muted)] truncate">
-              {subtitle}
-            </div>
+            <WebIcon
+              name="arrow-up-right"
+              className="w-3.5 h-3.5 shrink-0 text-[var(--text-muted)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+            />
           </div>
         </div>
       </article>

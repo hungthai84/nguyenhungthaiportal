@@ -1179,8 +1179,7 @@ html[data-card-style="cowhide-leather"] #contact-hero-banner,
 html[data-card-style="cowhide-leather"] #ai-assistant-hero-banner,
 html[data-card-style="cowhide-leather"] #pdf-hero-banner,
 html[data-card-style="cowhide-leather"] [id$="-hero-banner"] {
-  background: var(--banner-transparent-bg, rgba(101, 58, 23, 0.10)) !important;
-  background-image: none !important;
+  background: var(--ums-section-bg, linear-gradient(145deg, #8B5A2B 0%, #653A17 50%, #7A4A20 100%)) !important;
   border: 2px solid #522E10 !important;
   box-shadow: var(--shadow-card) !important;
   color: #FFFFFF !important;

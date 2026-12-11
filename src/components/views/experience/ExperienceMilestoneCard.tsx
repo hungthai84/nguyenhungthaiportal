@@ -2,7 +2,7 @@
 
 import React from 'react';
 import type { MilestoneItem } from '@/data/experienceMilestones';
-import { RectangularBrandLogo, SafeImage } from './ExperienceBrandLogo';
+import { SafeImage } from './ExperienceBrandLogo';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { SoundEngine } from '@/components/ui/SoundEngine';
 import { cn } from '@/lib/utils';
@@ -80,50 +80,56 @@ export const ExperienceMilestoneCard: React.FC<ExperienceMilestoneCardProps> = R
           : 'bg-[var(--surface-primary-bg,var(--bg-card))] text-[var(--text-primary)] border-[var(--border-subcard)] hover:bg-white hover:text-slate-900 hover:shadow-xl'
       )}
     >
-      {/* 1. News Date (Year & Tenure) */}
-      <div className="news-date flex items-center justify-between pb-3 mb-3 border-b border-current/15 opacity-85 transition-opacity duration-300">
-        <div className="flex items-center gap-2">
-          <span className="news-date__title text-2xl sm:text-3xl font-bold font-mono tracking-tight leading-none">
-            {item.cardYearLabel}
-          </span>
-          <span className="news-date__txt text-xs uppercase tracking-wider font-semibold opacity-80">
-            ({item.tenure})
-          </span>
-        </div>
+      {/* 1. News Date (Period: Từ năm ... đến năm ... & Total Tenure) */}
+      <div className="news-date flex items-center justify-between gap-2 pb-3 mb-3 border-b border-current/15 opacity-85 transition-opacity duration-300">
+        <span className="news-date__title text-[calc(14px*var(--font-scale,1))] font-bold font-play tracking-tight leading-snug min-w-0 truncate">
+          {item.period}
+        </span>
         <span
-          className="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono tracking-wide uppercase border border-current/25"
+          className="px-2.5 py-0.5 rounded-full text-[calc(12px*var(--font-scale,1))] font-bold font-mono tracking-wide uppercase border border-current/25 shrink-0 whitespace-nowrap"
           style={{ color: accentColor }}
         >
-          {item.tag}
+          {item.tenure}
         </span>
       </div>
 
-      {/* 2. News Title (Company & Brand Logo) */}
+      {/* 2. News Title (Company, Circular Borderless Full-Bleed Logo & Service Tag below Title) */}
       <div className="flex items-start gap-2.5 mb-2 min-w-0">
-        <RectangularBrandLogo
-          logoUrl={item.logoUrl}
-          altText={item.subCompanies}
-          sizeClass="w-[76px] sm:w-[88px] h-[28px] shrink-0 mt-0.5"
-        />
+        <div className="w-11 h-11 rounded-full overflow-hidden border-0 shadow-none p-0 bg-transparent shrink-0 mt-0.5 flex items-center justify-center">
+          <SafeImage
+            src={item.logoUrl}
+            alt={item.subCompanies}
+            fallbackText={item.subCompanies}
+            className="w-full h-full object-contain object-center rounded-full border-0"
+          />
+        </div>
         <div className="min-w-0 flex-1">
           <h3
-            className="news__title text-base sm:text-[17px] font-bold font-play leading-snug m-0 line-clamp-1"
+            className="news__title text-[calc(16px*var(--font-scale,1))] font-bold font-play leading-snug m-0 line-clamp-2"
             title={`${item.company} ${item.subCompanies}`}
           >
             {item.company} {item.subCompanies}
           </h3>
-          <div className="text-xs font-semibold opacity-85 truncate mt-0.5">
-            {item.roleTitle}
+          <div
+            className="text-[calc(14px*var(--font-scale,1))] font-semibold opacity-90 line-clamp-2 mt-0.5"
+            style={{ color: accentColor }}
+          >
+            {item.tag}
           </div>
         </div>
       </div>
 
-      {/* 3. News Txt (Highlight summary) */}
-      <p className="news__txt text-xs sm:text-[13px] leading-relaxed line-clamp-2 my-2 opacity-80 transition-opacity duration-300">
-        {item.highlightText}
-      </p>
+      {/* 3. Position & Management (replaces description) */}
+      <div className="news__txt text-[calc(14px*var(--font-scale,1))] leading-relaxed my-2 opacity-90 transition-opacity duration-300 space-y-0.5">
+        <div className="truncate">
+          <span className="font-semibold">Vị trí:</span> {item.roleTitle}
+        </div>
+        <div className="truncate">
+          <span className="font-semibold">Quản lý:</span> {item.scaleDesc}
+        </div>
+      </div>
 
-      {/* 4. News Img (Banner image matching Muhammed Erderm card layout) */}
+      {/* 4. News Img (Banner image) */}
       <div className="news__img relative w-full h-[150px] sm:h-[165px] rounded-[10px] overflow-hidden mt-auto shadow-md transition-all duration-300">
         <SafeImage
           src={item.bannerUrl}
@@ -131,9 +137,6 @@ export const ExperienceMilestoneCard: React.FC<ExperienceMilestoneCardProps> = R
           fallbackText={item.subCompanies}
           className="w-full h-full object-cover object-center"
         />
-        <div className="absolute bottom-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold text-white bg-black/60 backdrop-blur-sm">
-          {item.scaleDesc}
-        </div>
       </div>
     </article>
   );

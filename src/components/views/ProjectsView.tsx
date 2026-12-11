@@ -807,12 +807,21 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
   // Lọc danh sách dự án theo danh mục & từ khóa tìm kiếm
   const filteredProjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
+    const parseCode = (code?: string) => {
+      if (!code) return [999, 999];
+      const parts = code.split('.').map((n) => parseInt(n, 10));
+      return [Number.isFinite(parts[0]) ? parts[0] : 999, Number.isFinite(parts[1]) ? parts[1] : 999];
+    };
     return PROJECTS_DATA.filter((p) => {
       const matchCat = activeCategory === 'all' || p.groupKey === activeCategory;
       if (!matchCat) return false;
       if (!q) return true;
       const haystack = `${p.title} ${p.code} ${p.role} ${p.description} ${(p.hashtags || []).join(' ')}`.toLowerCase();
       return haystack.includes(q);
+    }).sort((a, b) => {
+      const [amaj, amin] = parseCode(a.code);
+      const [bmaj, bmin] = parseCode(b.code);
+      return amaj !== bmaj ? amaj - bmaj : amin - bmin;
     });
   }, [activeCategory, searchQuery]);
 
@@ -1204,7 +1213,6 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
                   data-card-elevation="elevated"
                   data-card-interaction="clickable"
                   data-read={isRead ? '1' : '0'}
-                  role="button"
                   tabIndex={0}
                   onClick={() => {
                     handleOpenGroup(parentGroup, proj);
@@ -1253,7 +1261,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = React.memo(({
                         }}
                       />
                       <span
-                        className="project-card-group-badge absolute top-2.5 left-2.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full typo-badge font-semibold text-white bg-slate-950/60 border border-white/25 backdrop-blur-md max-w-[64%] truncate pointer-events-none"
+                        className="project-card-group-badge absolute top-2.5 left-2.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full typo-badge font-semibold text-[var(--text-primary)] bg-[var(--surface-primary-bg,var(--bg-card))] border border-[var(--border-subcard)] backdrop-blur-md max-w-[64%] truncate pointer-events-none"
                       >
                         <span className="u050-dot" aria-hidden="true" />
                         <WebIcon name="layers" className="w-3 h-3 shrink-0" style={{ color: '#38BDF8' }} />

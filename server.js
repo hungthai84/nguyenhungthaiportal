@@ -6539,16 +6539,19 @@ async function startServer() {
     res.setHeader("Cross-Origin-Resource-Policy", "same-site");
     next();
   });
+  const allowedPreviewOrigins = [process.env.APP_URL, process.env.SHARED_APP_URL].filter(
+    (v) => typeof v === "string" && v.trim().length > 0
+  );
   app.use(
     "/api",
     createCorsMiddleware({
-      allowedOrigins: [],
+      allowedOrigins: allowedPreviewOrigins,
       trustProxy: false,
       isProduction
     })
   );
   const requireAllowedOrigin = (req, res, next) => {
-    if (!isAllowedRequestOrigin(req, [], isProduction, {
+    if (!isAllowedRequestOrigin(req, allowedPreviewOrigins, isProduction, {
       trustProxy: false
     })) {
       res.status(403).json({ error: "Origin kh\xF4ng \u0111\u01B0\u1EE3c ph\xE9p truy c\u1EADp API." });

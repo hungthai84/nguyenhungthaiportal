@@ -111,19 +111,33 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
       const isDesktop = W >= 1024;
       const isPortrait = W < H;
 
-      // Thu nhỏ hình nền xuống 1/3 kích thước so với độ zoom trước
-      const targetCharHeightRatio = isPortrait ? 0.38 : isDesktop ? 0.44 : 0.40;
+      // Measure bottom of the top carousel cards so character's face sits cleanly in the unobstructed zone
+      const mainCarouselEl = stage.parentElement?.querySelector('main');
+      const mainCarouselRect = mainCarouselEl?.getBoundingClientRect();
+      const cardsBottomRatio =
+        mainCarouselRect && mainCarouselRect.height > 0
+          ? Math.min(0.68, Math.max(0.45, (mainCarouselRect.bottom - rect.top) / H))
+          : isPortrait
+          ? 0.56
+          : 0.58;
+
+      // Auto shrink character to fit cleanly below cards without face occlusion
+      const availableBelowH = Math.max(0.24, 0.94 - cardsBottomRatio);
+      const targetCharHeightRatio = Math.min(
+        availableBelowH * 0.92,
+        isPortrait ? 0.28 : isDesktop ? 0.34 : 0.30
+      );
       const scaleForChar = (targetCharHeightRatio * H) / (CHAR_HEIGHT_FRAC * IMG_H);
       const scale = Math.max(coverScale, scaleForChar);
 
       const renderW = IMG_W * scale;
       const renderH = IMG_H * scale;
 
-      const targetHeadY = (isDesktop ? 0.38 : 0.36) * H;
+      const targetHeadY = (cardsBottomRatio + 0.03) * H;
       const rawTop = targetHeadY - CHAR_HEAD_TOP * renderH;
       const clampedTop = Math.min(0, Math.max(H - renderH, rawTop));
 
-      const targetCenterX = (isDesktop ? 0.54 : 0.5) * W;
+      const targetCenterX = (isDesktop ? 0.68 : isPortrait ? 0.52 : 0.62) * W;
       const rawLeft = targetCenterX - CHAR_X * renderW;
       const clampedLeft = Math.min(0, Math.max(W - renderW, rawLeft));
 
@@ -138,6 +152,8 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
     updateBgFrame();
     const ro = new ResizeObserver(updateBgFrame);
     ro.observe(stage);
+    const mainCarouselEl = stage.parentElement?.querySelector('main');
+    if (mainCarouselEl) ro.observe(mainCarouselEl);
     return () => ro.disconnect();
   }, []);
 
@@ -388,13 +404,13 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
               height: '100%',
               minHeight: '100%',
             }}
-            className="main-card-scroll-viewport relative w-full max-w-full min-w-full h-full min-h-full max-h-full flex-1 flex flex-col justify-between overflow-hidden no-scrollbar box-border"
+            className="main-card-scroll-viewport relative w-full max-w-full min-w-full h-full min-h-full max-h-full flex-1 flex flex-col justify-between overflow-hidden rounded-[14px] no-scrollbar box-border"
           >
             {/* Full-bleed Face-Safe Auto Zoom-In Background Layer */}
             <div
               ref={bgStageRef}
               aria-hidden="true"
-              className="exp-hero-bg-stage absolute inset-0 overflow-hidden pointer-events-none z-0"
+              className="exp-hero-bg-stage absolute inset-0 overflow-hidden rounded-[14px] pointer-events-none z-0"
             >
               <img
                 src={EXPERIENCE_HERO_BACKGROUND_URL}
@@ -408,7 +424,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
             {/* Full-bleed Contrast-Adaptive Theme Scrim */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 pointer-events-none z-0 transition-opacity duration-300"
+              className="absolute inset-0 rounded-[14px] pointer-events-none z-0 transition-opacity duration-300"
               style={{
                 background: materialFlags.isDarkSurface
                   ? 'linear-gradient(180deg, rgba(10, 16, 30, 0.38) 0%, rgba(10, 16, 30, 0.20) 45%, rgba(10, 16, 30, 0.58) 100%)'
@@ -419,7 +435,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
             <div className="relative z-10 w-full h-full max-w-full max-h-full min-h-0 flex-1 flex flex-col justify-between overflow-y-auto lg:overflow-hidden no-scrollbar">
 
             {/* OVERVIEW 3-CARD CAROUSEL + HERO FOOTER */}
-            <main className="relative z-20 w-full px-3 sm:px-5 lg:px-6 pt-4 sm:pt-5 pb-1 shrink-0">
+            <section className="relative z-20 w-full px-3 sm:px-5 lg:px-6 pt-4 sm:pt-5 pb-1 shrink-0">
               <div className="relative flex items-center justify-center">
                 {/* Left Carousel Navigation Arrow */}
                 <button
@@ -525,20 +541,20 @@ export const ExperienceView: React.FC<ExperienceViewProps> = React.memo(({
                   <WebIcon name="chevron-right" className="w-3.5 h-3.5" />
                 </button>
               </div>
-            </main>
+            </section>
 
 
 
                 {/* Bottom Hero Section: Kinh Nghiệm Làm Việc Typography & Active Milestone Quick Bar */}
                 <section className="relative z-10 w-full mt-auto flex-1 pointer-events-none flex items-end">
                   <div className="relative lg:absolute lg:left-10 lg:bottom-8 z-30 px-5 sm:px-9 lg:px-0 py-4 lg:py-0 pointer-events-auto max-w-full">
-                    {/* Colorful Rounded Square App Badge */}
+                    {/* Themed Rounded Square App Badge */}
                     <div
                       aria-hidden="true"
-                      className="w-9 h-9 rounded-[10px] mb-2 shadow-md overflow-hidden relative flex items-center justify-center"
+                      className="w-9 h-9 rounded-[10px] mb-2 shadow-md overflow-hidden relative flex items-center justify-center border"
                       style={{
-                        background:
-                          'linear-gradient(135deg, #2563eb 0%, #6366f1 48%, #d946ef 100%)',
+                        background: 'var(--bg-button-primary, var(--color-primary))',
+                        borderColor: 'var(--border-subcard)',
                       }}
                     >
                       <div

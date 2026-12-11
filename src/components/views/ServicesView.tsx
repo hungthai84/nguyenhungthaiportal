@@ -134,7 +134,7 @@ const DOMAIN_UI_META: Record<string, DomainUiMeta> = {
     tagsEn: ['#GameSupport', '#eSports', '#AntiCheat', '#GCafe'],
   },
   '05': {
-    shortTitle: 'Thanh toán ví điện',
+    shortTitle: 'Thanh toán ví điện tử',
     shortTitleEn: 'Fintech digital payment ops',
     iconKey: 'wallet',
     accentLight: '#0d9488',
@@ -153,6 +153,26 @@ const DOMAIN_UI_META: Record<string, DomainUiMeta> = {
     tags: ['#FintechOps', '#EWallet', '#RPA90s', '#WarRoom'],
     tagsEn: ['#FintechOps', '#EWallet', '#RPA90s', '#WarRoom'],
   },
+  '06': {
+    shortTitle: 'Xây dựng hệ thống',
+    shortTitleEn: 'CX system architecture',
+    iconKey: 'cpu',
+    accentLight: '#059669',
+    accentDark: '#34d399',
+    cardGradient: 'linear-gradient(135deg, #059669 0%, #0f766e 52%, #064e3b 100%)',
+    tintBg: 'rgba(5, 150, 105, 0.22)',
+    isLightCard: false,
+    illustrationSrc: 'https://i.postimg.cc/L4NZVHzT/Xay-dung-he-thong.webp',
+    fallbackIllustration: 'https://i.postimg.cc/L4NZVHzT/Xay-dung-he-thong.webp',
+    detailKpis: [
+      { icon: 'layers', value: '100%', label: 'Hệ thống tài liệu SOP/KPI', labelEn: 'SOP/KPI Standardization', percent: 100, trend: 'up' },
+      { icon: 'zap', value: '-65%', label: 'Thời gian Onboarding', labelEn: 'Onboarding Cycle Time', percent: 90, trend: 'down' },
+      { icon: 'trending-up', value: '+40%', label: 'Hiệu suất vận hành', labelEn: 'Operational Efficiency', percent: 92, trend: 'up' },
+      { icon: 'users', value: '10–150+', label: 'Quy mô Contact Center', labelEn: 'Contact Center Seats', percent: 95, trend: 'up' },
+    ],
+    tags: ['#CXArchitecture', '#SOPKPI', '#ValueCenter', '#BOTModel'],
+    tagsEn: ['#CXArchitecture', '#SOPKPI', '#ValueCenter', '#BOTModel'],
+  },
 };
 
 const DOMAIN_U420_VARIANTS: Record<string, U420Variant> = {
@@ -161,6 +181,7 @@ const DOMAIN_U420_VARIANTS: Record<string, U420Variant> = {
   '03': 'c4',
   '04': 'c3',
   '05': 'c4',
+  '06': 'c1',
 };
 
 interface DomainBentoTemplate {
@@ -412,6 +433,9 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
 
   const [activeCategory, setActiveCategory] = useState<string>('ALL');
   const [isFilterOpen, setIsFilterOpen] = useState<boolean>(false);
+  const [introStage, setIntroStage] = useState<'row' | 'orbit' | 'done'>(() =>
+    prefersReducedMotion ? 'done' : 'row'
+  );
 
   const filterMenuRef = useRef<HTMLDivElement | null>(null);
   const mainCardRef = useRef<HTMLDivElement | null>(null);
@@ -434,6 +458,23 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion || expanded) {
+      setIntroStage('done');
+      return;
+    }
+    const toOrbitTimer = window.setTimeout(() => {
+      setIntroStage('orbit');
+    }, 620);
+    const toDoneTimer = window.setTimeout(() => {
+      setIntroStage('done');
+    }, 1520);
+    return () => {
+      window.clearTimeout(toOrbitTimer);
+      window.clearTimeout(toDoneTimer);
+    };
+  }, [prefersReducedMotion, expanded]);
 
   const expandedDomain = expanded
     ? DOMAINS_DATA.find((d) => d.id === expanded) || null
@@ -875,12 +916,17 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
           transform: none !important;
         }
 
-        /* Active expanded CSS class occupying 100% of the 6-card Grid container for FLIP target */
+        /* Active expanded CSS class occupying 90% of #service-main-card & scrolling internally */
         html:root body #services-page-container #services-expanded-card.service-card--expanded,
         html:root[data-card-style] body #services-page-container #services-expanded-card.service-card--expanded {
           grid-column: 1 / -1 !important;
           grid-row: 1 / -1 !important;
-          width: 100% !important;
+          width: 90% !important;
+          height: 90% !important;
+          max-height: 90% !important;
+          margin: auto !important;
+          overflow-y: auto !important;
+          overflow-x: hidden !important;
           z-index: 30 !important;
           transition:
             box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1072,7 +1118,12 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
           <div
             id="services-main-scroll-viewport"
             ref={scrollViewportRef}
-            className="main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col items-center justify-start gap-[var(--space-card-gap,16px)] overflow-y-auto overflow-x-hidden no-scrollbar box-border transition-all duration-500 opacity-100 scale-100"
+            data-scrollable="true"
+            data-no-wheel-horizontal="true"
+            onWheel={(e) => e.stopPropagation()}
+            onTouchStart={(e) => e.stopPropagation()}
+            onTouchMove={(e) => e.stopPropagation()}
+            className="main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col items-center justify-start gap-[var(--space-card-gap,16px)] overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y no-scrollbar box-border transition-all duration-500 opacity-100 scale-100"
           >
           <div
             id="services-main-content"
@@ -1091,7 +1142,10 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
               data-card-elevation="elevated"
               data-card-interaction="static"
               data-has-compact-menu="true"
-              className="banner-card hero-banner group w-full max-w-full min-h-[110px] h-[clamp(120px,17vh,155px)] mx-0 rounded-[var(--radius-banner,14px)] overflow-visible relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 p-[var(--space-card-padding,16px)] z-30 box-border transition-all duration-300"
+              className={cn(
+                'banner-card hero-banner group w-full max-w-full min-h-[110px] h-[clamp(120px,17vh,155px)] mx-0 rounded-[var(--radius-banner,14px)] overflow-visible relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 p-[var(--space-card-padding,16px)] z-30 box-border transition-all duration-300',
+                introStage !== 'done' && !isAnyCardExpanded && 'opacity-0 pointer-events-none'
+              )}
                   style={{
                     padding: 'var(--space-card-padding, 16px)',
                     width: '100%',
@@ -1326,6 +1380,76 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                   isAnyCardExpanded && 'services-flip-stage--expanded'
                 )}
               >
+                {/* Hiệu ứng mở trang Dịch vụ: 6 hình xếp ngang -> gom vào vòng tròn xoay -> bay vào vị trí 6 thẻ */}
+                <AnimatePresence>
+                  {introStage !== 'done' && !isAnyCardExpanded && (
+                    <motion.div
+                      key="services-intro-choreography"
+                      aria-hidden="true"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0, transition: { duration: 0.35, ease: SERVICE_FLIP_EASE } }}
+                      className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none overflow-hidden min-h-[320px]"
+                    >
+                      <motion.div
+                        animate={
+                          introStage === 'orbit'
+                            ? { rotate: 360 }
+                            : { rotate: 0 }
+                        }
+                        transition={{ duration: 0.85, ease: SERVICE_FLIP_EASE }}
+                        className="relative flex items-center justify-center w-full h-full"
+                      >
+                        {DOMAINS_DATA.slice(0, 6).map((domain, idx) => {
+                          const meta = DOMAIN_UI_META[domain.id] || DOMAIN_UI_META['01'];
+                          const driveImg = serviceAssignments[domain.id as ServiceDomainKey]?.directImageUrl;
+                          const imgSrc = driveImg || domain.customIllustrationUrl || meta.illustrationSrc;
+                          const rowX = (idx - 2.5) * 86;
+                          const angleRad = ((idx * 60 - 90) * Math.PI) / 180;
+                          const orbitR = 112;
+                          const orbitX = Math.cos(angleRad) * orbitR;
+                          const orbitY = Math.sin(angleRad) * orbitR;
+                          const slotCol = idx % 3;
+                          const slotRow = Math.floor(idx / 3);
+                          const exitX = (slotCol - 1) * 280;
+                          const exitY = (slotRow === 0 ? -1 : 1) * 120;
+
+                          return (
+                            <motion.div
+                              key={`intro-svc-img-${domain.id}`}
+                              initial={{ x: rowX, y: 24, scale: 0.6, opacity: 0 }}
+                              animate={
+                                introStage === 'row'
+                                  ? { x: rowX, y: 0, scale: 1, opacity: 1 }
+                                  : { x: orbitX, y: orbitY, scale: 0.92, opacity: 1, rotate: -360 }
+                              }
+                              exit={{
+                                x: exitX,
+                                y: exitY,
+                                scale: 0.85,
+                                opacity: 0,
+                                transition: { duration: 0.42, ease: SERVICE_FLIP_EASE },
+                              }}
+                              transition={{
+                                duration: introStage === 'row' ? 0.42 : 0.62,
+                                delay: introStage === 'row' ? idx * 0.04 : 0,
+                                ease: SERVICE_FLIP_EASE,
+                              }}
+                              className="absolute w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shadow-xl border border-[var(--border-subcard)] bg-[var(--surface-primary-bg,var(--bg-card))] flex items-center justify-center p-1.5"
+                            >
+                              <img
+                                src={imgSrc}
+                                alt=""
+                                className="w-full h-full object-contain select-none"
+                              />
+                            </motion.div>
+                          );
+                        })}
+                      </motion.div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
                 <div
                   id="services-cards-grid"
                   ref={cardsGridRef}
@@ -1341,9 +1465,7 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                   {DOMAINS_DATA.map((domain, idx) => {
                     const meta = DOMAIN_UI_META[domain.id] || DOMAIN_UI_META['01'];
                     const fullTitle = isEn && domain.titleEn ? domain.titleEn : domain.title;
-                    const displayTitle = formatFourWordSentenceCase(
-                      isEn ? meta.shortTitleEn : meta.shortTitle
-                    );
+                    const displayTitle = isEn ? meta.shortTitleEn : meta.shortTitle;
                     const summaryText = isEn
                       ? domain.descEn || domain.subtitleEn || domain.desc
                       : domain.desc || domain.subtitle || domain.coreCompetency;
@@ -1493,7 +1615,9 @@ export const ServicesView: React.FC<ServicesViewProps> = () => {
                             : undefined
                         }
                         animate={
-                          isOtherDimmed
+                          introStage !== 'done' && !isAnyCardExpanded
+                            ? { opacity: 0, scale: 0.88, y: 12 }
+                            : isOtherDimmed
                             ? {
                                 opacity: 0,
                                 scale: prefersReducedMotion ? 1 : 0.88,

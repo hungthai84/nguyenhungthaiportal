@@ -119,7 +119,7 @@ const SwotCornerQuadrant: React.FC<SwotCornerQuadrantProps> = ({
         '--swot-fallback-outer': outerColor,
       } as React.CSSProperties}
       className={cn(
-        'swot-corner-quadrant absolute w-20 h-20 sm:w-32 sm:h-32 z-0 select-none pointer-events-none overflow-hidden',
+        'swot-corner-quadrant absolute w-14 h-14 sm:w-20 sm:h-20 z-0 select-none pointer-events-none overflow-hidden opacity-75',
         anchorClass
       )}
     >
@@ -142,7 +142,7 @@ const SwotCornerQuadrant: React.FC<SwotCornerQuadrantProps> = ({
       {/* Ký tự S / W / O / T */}
       <span
         className={cn(
-          'swot-corner-letter absolute z-10 font-play font-black leading-none select-none text-[22px] sm:text-[34px] tracking-tight',
+          'swot-corner-letter absolute z-10 font-play font-black leading-none select-none text-[18px] sm:text-[24px] tracking-tight',
           letterPosClass
         )}
       >
@@ -168,8 +168,22 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
   const [expandedSkillIds, setExpandedSkillIds] = useState<Set<string>>(new Set());
   const [highlightedSkillId, setHighlightedSkillId] = useState<string | null>(null);
   const [isFilterOpen, setIsFilterOpen] = useState<boolean>(false);
+  const [swotIntroPhase, setSwotIntroPhase] = useState<'circle' | 'expand'>(() => {
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return 'expand';
+    }
+    return 'circle';
+  });
   const filterMenuRef = useRef<HTMLDivElement>(null);
   const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (swotIntroPhase === 'expand') return;
+    const timer = window.setTimeout(() => {
+      setSwotIntroPhase('expand');
+    }, 920);
+    return () => window.clearTimeout(timer);
+  }, [swotIntroPhase]);
 
   const focusSwotTarget = (skillId?: string) => {
     if (!skillId) return;
@@ -357,9 +371,12 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
           data-section-card="true"
           data-has-compact-menu="true"
           initial={{ opacity: 0, y: -15 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={swotIntroPhase === 'circle' ? { opacity: 0, y: -15 } : { opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="banner-card hero-banner group w-full max-w-full min-h-[156px] h-auto lg:h-[200px] lg:min-h-[200px] lg:max-h-[200px] mx-auto rounded-[var(--radius-banner,14px)] overflow-visible relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 p-[15px] z-30 transition-all duration-300"
+          className={cn(
+            "banner-card hero-banner group w-full max-w-full min-h-[156px] h-auto lg:h-[200px] lg:min-h-[200px] lg:max-h-[200px] mx-auto rounded-[var(--radius-banner,14px)] overflow-visible relative border text-[var(--text-primary)] shrink-0 flex flex-col justify-between gap-2 p-[15px] z-30 transition-all duration-300",
+            swotIntroPhase === 'circle' && "pointer-events-none"
+          )}
           style={{
             padding: "15px",
             width: "100%",
@@ -581,7 +598,7 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
               "grid grid-cols-1 md:grid-cols-2 gap-[15px] items-stretch w-full",
               selectedSwot
                 ? "flex-1 min-h-0 h-full grid-rows-[minmax(0,1fr)]"
-                : "md:auto-rows-fr"
+                : "auto-rows-fr"
             )}
             style={{ gap: selectedSwot ? "0px" : "15px" }}
           >
@@ -589,6 +606,14 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
               .filter((quad) => !selectedSwot || selectedSwot === quad.key)
               .map((quad, qIdx) => {
                 const isSelected = selectedSwot === quad.key;
+                const expandOrigin =
+                  quad.key === 'S'
+                    ? '100% 100%'
+                    : quad.key === 'W'
+                      ? '0% 100%'
+                      : quad.key === 'O'
+                        ? '100% 0%'
+                        : '0% 0%';
 
                 return (
                   <motion.div
@@ -600,9 +625,18 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
                     data-card-level="2"
                     data-element-page="skills"
                     data-swot={quad.key}
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35, delay: qIdx * 0.05 }}
+                    initial={{ opacity: 0, scale: 0.18 }}
+                    animate={
+                      swotIntroPhase === 'circle' && !selectedSwot
+                        ? { opacity: 0, scale: 0.18 }
+                        : { opacity: 1, scale: 1 }
+                    }
+                    transition={{
+                      duration: 0.55,
+                      delay: swotIntroPhase === 'expand' ? qIdx * 0.06 : 0,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    style={{ transformOrigin: expandOrigin }}
                     className={cn(
                       "swot-quadrant-card bento-card glass-card w-full h-full relative text-[var(--text-primary)] transition-all duration-300 flex flex-col justify-start p-[15px] gap-[15px] min-h-[300px]",
                       isSelected
@@ -846,9 +880,12 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
             data-section-card="true"
             data-element-page="skills"
             initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={swotIntroPhase === 'circle' ? { opacity: 0, y: 15 } : { opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
-            className="bento-card glass-card w-full h-auto min-h-0 shrink-0 p-[15px] rounded-[var(--radius-card,24px)] text-[var(--text-primary)] flex flex-col gap-[15px] text-left min-w-0 box-border"
+            className={cn(
+              "bento-card glass-card w-full h-auto min-h-0 shrink-0 p-[15px] rounded-[var(--radius-card,24px)] text-[var(--text-primary)] flex flex-col gap-[15px] text-left min-w-0 box-border",
+              swotIntroPhase === 'circle' && "pointer-events-none"
+            )}
             style={{ borderRadius: 'var(--radius-card, 24px)', padding: '15px', height: 'auto' }}
           >
             <div id="skills-languages-header" className="card-header-sync flex items-center gap-2 text-blue-600 dark:text-sky-400 border-b border-[var(--border-subcard)] pb-3">
@@ -858,7 +895,7 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
               </h2>
             </div>
 
-            <div id="skills-languages-grid" className="card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[15px] items-start w-full min-w-0" style={{ gap: "15px" }}>
+            <div id="skills-languages-grid" className="card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[15px] items-stretch w-full min-w-0" style={{ gap: "15px" }}>
               {LANGUAGES_DATA.map((langItem) => {
                 return (
                   <div 
@@ -867,8 +904,8 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
                     data-subcard="true"
                     data-element-name={`Thẻ ngôn ngữ: ${langItem.nameVi}`}
                     data-element-page="skills"
-                    style={{ borderRadius: 'var(--radius-subcard, 16px)', padding: '15px', height: 'auto' }}
-                    className="sub-card card exp-detail-subcard w-full h-auto min-h-0 self-start min-w-0 flex flex-col justify-start gap-[12px] p-[15px] rounded-[var(--radius-subcard,16px)] transition-all duration-300 hover:shadow-md cursor-default select-none box-border"
+                    style={{ borderRadius: 'var(--radius-subcard, 16px)', padding: '15px' }}
+                    className="sub-card card exp-detail-subcard w-full h-full min-h-0 self-stretch min-w-0 flex flex-col justify-start gap-[12px] p-[15px] rounded-[var(--radius-subcard,16px)] transition-all duration-300 hover:shadow-md cursor-default select-none box-border"
                   >
                     <div className="skills-lang-main-row flex flex-row items-center gap-[14px] w-full min-w-0">
                       <div className="relative w-14 h-14 flex items-center justify-center shrink-0">
@@ -996,7 +1033,43 @@ export function Skills({ currentTheme, embedded = false }: SkillsViewProps = {})
             id="skills-main-scroll-viewport"
             className="main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col items-center justify-start gap-[15px] overflow-y-auto overflow-x-hidden no-scrollbar box-border"
           >
-            {skillsMainBody}
+            {swotIntroPhase === 'circle' && !selectedSwot ? (
+              <div
+                aria-hidden="true"
+                className="w-full h-full flex-1 min-h-[360px] flex items-center justify-center pointer-events-none"
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.42, rotate: 0 }}
+                  animate={{ opacity: 1, scale: 1, rotate: 360 }}
+                  transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative w-[220px] h-[220px] sm:w-[260px] sm:h-[260px] rounded-full p-2.5 grid grid-cols-2 grid-rows-2 gap-1.5 shadow-2xl border border-[var(--border-subcard)] bg-[var(--surface-primary-bg,var(--bg-card))]"
+                >
+                  {[
+                    { letter: 'S', bg: '#1480C0', ring: '#BAE6FD', cls: 'rounded-tl-full items-end justify-end pb-5 pr-6' },
+                    { letter: 'W', bg: '#16A34A', ring: '#D9F99D', cls: 'rounded-tr-full items-end justify-start pb-5 pl-6' },
+                    { letter: 'O', bg: '#EA580C', ring: '#FEF08A', cls: 'rounded-bl-full items-start justify-end pt-5 pr-6' },
+                    { letter: 'T', bg: '#E11D48', ring: '#FBCFE8', cls: 'rounded-br-full items-start justify-start pt-5 pl-6' },
+                  ].map((q) => (
+                    <div
+                      key={q.letter}
+                      className={cn('flex font-play font-extrabold text-2xl sm:text-3xl text-white shadow-inner', q.cls)}
+                      style={{
+                        background: `linear-gradient(135deg, ${q.bg} 0%, ${q.ring} 165%)`,
+                      }}
+                    >
+                      <span className="drop-shadow-sm">{q.letter}</span>
+                    </div>
+                  ))}
+                  <div className="absolute inset-0 m-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center border-2 border-[var(--border-subcard)] bg-[var(--surface-primary-bg,var(--bg-card))] shadow-lg">
+                    <span className="typo-label font-play font-extrabold tracking-wider text-[var(--text-primary)]">
+                      SWOT
+                    </span>
+                  </div>
+                </motion.div>
+              </div>
+            ) : (
+              skillsMainBody
+            )}
           </div>
         </div>
       </div>

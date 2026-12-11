@@ -697,24 +697,43 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
           width: 100% !important;
           max-width: 100% !important;
           min-width: 0 !important;
+          align-items: stretch !important;
           box-sizing: border-box !important;
         }
 
         #letter-main-scroll-viewport #contentGrid .nht-letter-bento-card {
-          height: 100% !important;
-          min-height: 100% !important;
+          min-height: 0 !important;
           align-self: stretch !important;
         }
 
-        .nht-letter-exp-grid {
+        .nht-letter-exp-grid,
+        .nht-letter-pillars-row {
           display: grid !important;
           align-items: stretch !important;
         }
 
+        @media (min-width: 768px) {
+          .nht-letter-exp-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            grid-auto-rows: auto !important;
+          }
+
+          .nht-letter-pillars-row {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            grid-auto-rows: auto !important;
+          }
+        }
+
+        html:root body #letter-page-container #letter-main-card #letter-main-scroll-viewport #contentGrid .nht-letter-exp-grid > .nht-letter-exp-card,
+        html:root[data-card-style] body #letter-page-container #letter-main-card #letter-main-scroll-viewport #contentGrid .nht-letter-exp-grid > .nht-letter-exp-card,
+        html:root body #letter-page-container #letter-main-card #letter-main-scroll-viewport #contentGrid .nht-letter-pillars-row > .nht-letter-bento-card,
+        html:root[data-card-style] body #letter-page-container #letter-main-card #letter-main-scroll-viewport #contentGrid .nht-letter-pillars-row > .nht-letter-bento-card,
         .nht-letter-exp-grid > .nht-letter-exp-card,
-        .nht-letter-exp-grid > div {
+        .nht-letter-exp-grid > div,
+        .nht-letter-pillars-row > .nht-letter-bento-card,
+        .nht-letter-pillars-row > div {
           height: 100% !important;
-          min-height: 100% !important;
+          min-height: 0 !important;
           align-self: stretch !important;
           display: flex !important;
           flex-direction: column !important;
@@ -1399,14 +1418,17 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                       className="md:col-span-7 lg:col-span-8 bg-gradient-to-br from-purple-600 to-indigo-800 text-white border border-white/15 flex flex-col justify-between relative overflow-hidden"
                     >
                       <div className="relative z-10">
-                        <div className="nht-letter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-purple-100 text-xs font-bold mb-4">
+                        <div className="nht-letter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-purple-100 typo-badge font-bold mb-3.5">
                           <Mail className="w-3.5 h-3.5 shrink-0" />
                           <span>Thư Ngỏ Hợp Tác · 22+ Năm Kinh Nghiệm CX</span>
                         </div>
-                        <h1 className="nht-letter-heading text-2xl sm:text-3xl lg:text-4xl font-bold mb-3.5 leading-tight text-white">
+                        <h1
+                          data-card-title="true"
+                          className="nht-letter-heading card-title-synced typo-h3 font-bold mb-3 leading-tight text-white"
+                        >
                           Kính chào Quý Công ty!
                         </h1>
-                        <p className="nht-letter-body text-sm sm:text-base lg:text-lg text-purple-100 leading-relaxed max-w-2xl">
+                        <p className="nht-letter-body typo-body-sm text-purple-100 leading-relaxed max-w-2xl">
                           Tôi là{' '}
                           <strong className="text-white font-bold">Nguyễn Hùng Thái</strong>,
                           Trưởng phòng Chăm sóc Khách hàng với hơn{' '}
@@ -1416,15 +1438,15 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                         </p>
                       </div>
 
-                      <div className="nht-letter-accent-divider relative z-10 mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
-                        <p className="font-quote text-xl sm:text-2xl text-amber-200 font-bold leading-snug">
+                      <div className="nht-letter-accent-divider relative z-10 mt-4 pt-3.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+                        <p className="font-quote typo-quote text-amber-200 font-bold leading-snug">
                           &ldquo;Thành công không chỉ đến từ năng lực, mà từ sự chân thành và tinh
                           thần phụng sự.&rdquo;
                         </p>
                         <button
                           type="button"
                           onClick={handleScrollToMilestones}
-                          className="nht-letter-cta-btn inline-flex items-center text-white bg-purple-700 hover:bg-purple-600 transition-colors duration-200 text-sm font-semibold py-2 px-4 rounded-xl w-max shrink-0 cursor-pointer border border-white/20"
+                          className="nht-letter-cta-btn inline-flex items-center text-white bg-purple-700 hover:bg-purple-600 transition-colors duration-200 typo-button font-semibold py-2 px-4 rounded-xl w-max shrink-0 cursor-pointer border border-white/20"
                         >
                           <span className="nht-letter-cta-label">Hành trình 22 năm</span>
                           <ArrowRight className="ml-2 w-4 h-4 shrink-0" />
@@ -1573,181 +1595,106 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                       </div>
                     </div>
 
-                    {/* DÒNG THỜI GIAN SỰ NGHIỆP (GIAO DIỆN TIMELINE THANH TIẾN TRÌNH TƯƠNG TÁC) */}
+                    {/* DÒNG THỜI GIAN SỰ NGHIỆP (CHỈ HIỂN THỊ TIMELINE LOGO VỚI ĐƯỜNG LINE CHÍNH GIỮA LOGO) */}
                     <LetterBentoCard
                       id="career-milestones"
                       dataLetterCard="career"
                       className="md:col-span-12 bg-gray-800/95 border border-white/10 text-white overflow-hidden relative flex flex-col justify-between"
                     >
-                      <div className="relative z-10 flex flex-col justify-between h-full">
-                        <div>
-                          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                            <div className="flex items-center gap-3">
-                              <span className="w-9 h-9 rounded-xl bg-blue-500/20 border border-blue-400/35 flex items-center justify-center text-blue-400 shrink-0">
-                                <TrendingUp className="w-4 h-4" />
-                              </span>
-                              <div>
-                                <h2 className="nht-letter-heading text-xl sm:text-2xl font-bold text-white leading-tight">
-                                  Dòng Thời Gian Sự Nghiệp (2002 – 2023+)
-                                </h2>
-                                <p className="nht-letter-muted text-xs text-gray-300 mt-0.5">
-                                  Hành trình 22+ năm phát triển hệ thống dịch vụ khách hàng đa
-                                  ngành
-                                </p>
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <span className="nht-letter-eyebrow text-xs font-bold text-blue-300 px-3 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 tabular-nums">
-                                Giai đoạn {selectedMilestoneIndex + 1} /{' '}
-                                {LETTER_CAREER_MILESTONES.length}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() => stepMilestone(-1)}
-                                aria-label="Cột mốc trước"
-                                className="nht-letter-stepper-btn p-2 rounded-lg bg-gray-900/80 hover:bg-white/15 border border-white/15 text-gray-200 transition-colors cursor-pointer"
-                              >
-                                <ChevronLeft className="w-4 h-4" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => stepMilestone(1)}
-                                aria-label="Cột mốc tiếp theo"
-                                className="nht-letter-stepper-btn p-2 rounded-lg bg-gray-900/80 hover:bg-white/15 border border-white/15 text-gray-200 transition-colors cursor-pointer"
-                              >
-                                <ChevronRight className="w-4 h-4" />
-                              </button>
-                            </div>
+                      <div className="relative z-10 flex flex-col justify-between h-full gap-4">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex items-center gap-3">
+                            <span className="w-9 h-9 rounded-xl bg-blue-500/20 border border-blue-400/35 flex items-center justify-center text-blue-400 shrink-0">
+                              <TrendingUp className="w-4 h-4" />
+                            </span>
+                            <h2
+                              data-card-title="true"
+                              className="nht-letter-heading card-title-synced typo-h3 font-bold text-white leading-tight m-0"
+                            >
+                              Dòng Thời Gian Sự Nghiệp (2002 – 2023+)
+                            </h2>
                           </div>
-
-                          {/* Thanh tiến trình trục ngang có vạch nối sáng đi qua chính giữa tâm cột mốc */}
-                          <div className="relative pt-2 pb-4 mb-2">
-                            <div className="hidden md:block absolute left-[7.14%] right-[7.14%] top-[62px] h-1 -translate-y-1/2 pointer-events-none">
-                              <div className="nht-letter-timeline-track-bg w-full h-full rounded-full bg-gray-700/80" />
-                              <div
-                                className="absolute left-0 top-0 h-full rounded-full bg-gradient-to-r from-sky-400 via-amber-400 to-emerald-400 transition-all duration-300"
-                                style={{ width: `${progressPercentage}%` }}
-                              />
-                            </div>
-                            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 sm:gap-2.5 relative z-10">
-                              {LETTER_CAREER_MILESTONES.map((item, idx) => {
-                                const isActive = idx === selectedMilestoneIndex;
-                                const isPassed = idx <= selectedMilestoneIndex;
-                                return (
-                                  <button
-                                    key={item.year}
-                                    type="button"
-                                    data-active={isActive ? 'true' : 'false'}
-                                    style={{
-                                      ['--step-brand-color' as string]: `#${item.fallbackColor}`,
-                                    }}
-                                    onClick={() => {
-                                      SoundEngine.playTap();
-                                      setSelectedMilestoneIndex(idx);
-                                    }}
-                                    className={cn(
-                                      'nht-letter-timeline-step-btn group flex flex-col items-center text-center p-2.5 rounded-xl transition-all cursor-pointer border',
-                                      isActive
-                                        ? 'bg-white/10 border-white/30 shadow-sm'
-                                        : 'border-transparent hover:bg-white/5 opacity-85 hover:opacity-100'
-                                    )}
-                                  >
-                                    <div className="relative mb-2">
-                                      <img
-                                        src={item.logo}
-                                        alt={item.company}
-                                        referrerPolicy="no-referrer"
-                                        onError={(e) => {
-                                          e.currentTarget.src = createLetterMonogramFallback(
-                                            item.year.slice(-2),
-                                            item.fallbackColor
-                                          );
-                                        }}
-                                        className={cn(
-                                          'w-9 h-9 rounded-full object-cover border-2 bg-white transition-transform',
-                                          isActive
-                                            ? 'border-amber-300 scale-110 shadow-md'
-                                            : 'border-white/25'
-                                        )}
-                                      />
-                                    </div>
-                                    <span
-                                      className={cn(
-                                        'nht-letter-step-dot w-3 h-3 rounded-full border-2 border-gray-900 mb-1.5 transition-all',
-                                        isActive
-                                          ? 'bg-amber-400 ring-4 ring-amber-400/35 scale-125'
-                                          : isPassed
-                                            ? item.dotColor
-                                            : 'bg-gray-500'
-                                      )}
-                                    />
-                                    <span
-                                      className={cn(
-                                        'nht-letter-step-year text-xs font-bold leading-none mb-1 tabular-nums',
-                                        isActive ? 'text-amber-300' : item.textColor
-                                      )}
-                                    >
-                                      {item.year}
-                                    </span>
-                                    <span className="nht-letter-heading typo-badge font-semibold text-white line-clamp-1">
-                                      {item.company}
-                                    </span>
-                                  </button>
-                                );
-                              })}
-                            </div>
+                          <div className="flex items-center gap-2">
+                            <span className="nht-letter-eyebrow typo-badge font-bold text-blue-300 px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 tabular-nums">
+                              {activeMilestone.year} · {activeMilestone.company}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => stepMilestone(-1)}
+                              aria-label="Cột mốc trước"
+                              className="nht-letter-stepper-btn p-2 rounded-lg bg-gray-900/80 border border-white/15 text-gray-200 cursor-pointer"
+                            >
+                              <ChevronLeft className="w-4 h-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => stepMilestone(1)}
+                              aria-label="Cột mốc tiếp theo"
+                              className="nht-letter-stepper-btn p-2 rounded-lg bg-gray-900/80 border border-white/15 text-gray-200 cursor-pointer"
+                            >
+                              <ChevronRight className="w-4 h-4" />
+                            </button>
                           </div>
                         </div>
 
-                        {/* Active Milestone Detail Box */}
-                        <div
-                          className={cn(
-                            'nht-letter-milestone-detail p-4 rounded-xl border text-xs sm:text-sm leading-relaxed text-gray-100 transition-all',
-                            activeMilestone.boxBg
-                          )}
-                        >
-                          <div className="flex flex-col sm:flex-row sm:items-center gap-3.5">
-                            <img
-                              src={activeMilestone.logo}
-                              alt={activeMilestone.company}
-                              referrerPolicy="no-referrer"
-                              onError={(e) => {
-                                e.currentTarget.src = createLetterMonogramFallback(
-                                  activeMilestone.year.slice(-2),
-                                  activeMilestone.fallbackColor
-                                );
-                              }}
-                              className="w-12 h-12 rounded-xl object-cover border border-white/25 bg-white shrink-0 shadow-sm"
+                        {/* Timeline chỉ hiển thị logo hình tròn với đường line đi chính giữa tâm logo */}
+                        <div className="relative py-2">
+                          <div className="hidden md:block absolute left-[7.14%] right-[7.14%] top-1/2 h-1 -translate-y-1/2 pointer-events-none z-0">
+                            <div className="nht-letter-timeline-track-bg w-full h-full rounded-full bg-gray-700/80" />
+                            <div
+                              className="absolute left-0 top-0 h-full rounded-full bg-gradient-to-r from-sky-400 via-amber-400 to-emerald-400 transition-all duration-300"
+                              style={{ width: `${progressPercentage}%` }}
                             />
-                            <div className="min-w-0 flex-1">
-                              <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                <div className="flex flex-wrap items-center gap-2">
-                                  <span
-                                    className="px-2.5 py-0.5 rounded-md font-bold text-xs text-white tabular-nums"
-                                    style={{ backgroundColor: `#${activeMilestone.fallbackColor}` }}
-                                  >
-                                    {activeMilestone.year}
-                                  </span>
-                                  <span className="nht-letter-heading font-bold text-white text-sm sm:text-base">
-                                    {activeMilestone.company}
-                                  </span>
-                                  <span className="nht-letter-muted text-xs font-medium text-gray-300">
-                                    · {activeMilestone.role}
-                                  </span>
-                                </div>
-                              </div>
-                              <p className="nht-letter-body text-gray-200 text-xs sm:text-sm leading-relaxed">
-                                {activeMilestone.summary}
-                              </p>
-                            </div>
+                          </div>
+                          <div className="grid grid-cols-4 sm:grid-cols-7 gap-2 sm:gap-3 relative z-10 items-center">
+                            {LETTER_CAREER_MILESTONES.map((item, idx) => {
+                              const isActive = idx === selectedMilestoneIndex;
+                              return (
+                                <button
+                                  key={item.year}
+                                  type="button"
+                                  data-active={isActive ? 'true' : 'false'}
+                                  title={`${item.year} · ${item.company} — ${item.role}`}
+                                  aria-label={`${item.year} ${item.company}`}
+                                  style={{
+                                    ['--step-brand-color' as string]: `#${item.fallbackColor}`,
+                                  }}
+                                  onClick={() => {
+                                    SoundEngine.playTap();
+                                    setSelectedMilestoneIndex(idx);
+                                  }}
+                                  className="nht-letter-timeline-step-btn flex items-center justify-center p-1.5 rounded-full cursor-pointer border-0 bg-transparent mx-auto"
+                                >
+                                  <img
+                                    src={item.logo}
+                                    alt={item.company}
+                                    referrerPolicy="no-referrer"
+                                    onError={(e) => {
+                                      e.currentTarget.src = createLetterMonogramFallback(
+                                        item.year.slice(-2),
+                                        item.fallbackColor
+                                      );
+                                    }}
+                                    className={cn(
+                                      'w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover bg-white transition-all duration-200',
+                                      isActive
+                                        ? 'border-2 border-amber-400 ring-4 ring-amber-400/40 scale-110 shadow-md'
+                                        : 'border-2 border-white/30 opacity-90 hover:opacity-100 hover:scale-105'
+                                    )}
+                                  />
+                                </button>
+                              );
+                            })}
                           </div>
                         </div>
                       </div>
                     </LetterBentoCard>
 
-                    {/* KHỐI CÁC THẺ NĂM BỐ CỤC 2 CỘT ĐỀU NHAU (8 THẺ) */}
+                    {/* KHỐI CÁC THẺ NĂM BỐ CỤC BENTO THÔNG MINH (2 CỘT ĐỀU NHAU + THẺ NỔI BẬT TOÀN HÀNG) */}
                     <div className="nht-letter-exp-grid md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
-                      {LETTER_EXPERIENCE_CARDS.map((card) => (
+                      {LETTER_EXPERIENCE_CARDS.map((card) => {
+                        const isWideFeatured = card.id === '2014' || card.id === '2023';
+                        return (
                         <LetterBentoCard
                           key={card.id}
                           dataLetterCard="experience"
@@ -1755,14 +1702,18 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                             ['--exp-brand-color' as string]: `#${card.fallbackColor}`,
                           }}
                           className={cn(
-                            'nht-letter-exp-card bg-gradient-to-br text-white border border-white/15 flex flex-col justify-between relative overflow-hidden h-full min-h-full self-stretch',
+                            'nht-letter-exp-card bg-gradient-to-br text-white border border-white/15 flex flex-col justify-between relative overflow-hidden h-full self-stretch',
+                            isWideFeatured && 'md:col-span-2',
                             card.gradient
                           )}
                         >
                           <div className="nht-letter-exp-card-inner relative z-10 flex flex-col justify-between h-full flex-1 w-full">
                             <div className="flex-1 flex flex-col">
                               <div className="nht-letter-accent-divider flex items-start justify-between gap-3 pb-3 mb-3 border-b border-white/15">
-                                <h2 className="nht-letter-heading text-lg sm:text-xl font-bold text-white leading-snug">
+                                <h2
+                                  data-card-title="true"
+                                  className="nht-letter-heading card-title-synced typo-h3 font-bold text-white leading-snug"
+                                >
                                   {card.title}
                                 </h2>
                                 <img
@@ -1780,7 +1731,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                               </div>
                               <p
                                 className={cn(
-                                  'nht-letter-body text-sm leading-relaxed mb-4 flex-1',
+                                  'nht-letter-body typo-body-sm leading-relaxed mb-4 flex-1',
                                   card.bodyTextColor
                                 )}
                               >
@@ -1802,7 +1753,10 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
 
                             <div
                               className={cn(
-                                'nht-letter-accent-divider nht-letter-body pt-3 border-t border-white/15 space-y-2 text-xs mt-auto shrink-0',
+                                'nht-letter-accent-divider nht-letter-body pt-3 border-t border-white/15 typo-caption mt-auto shrink-0',
+                                isWideFeatured
+                                  ? 'grid grid-cols-1 sm:grid-cols-3 gap-2.5'
+                                  : 'space-y-2',
                                 card.bodyTextColor
                               )}
                             >
@@ -1842,11 +1796,12 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                             </div>
                           </div>
                         </LetterBentoCard>
-                      ))}
+                        );
+                      })}
                     </div>
 
                     {/* HÀNG TIẾP THEO (2 CỘT ĐỀU CHIỀU CAO): NGUYÊN TẮC CỐT LÕI & TRIẾT LÝ QUẢN TRỊ */}
-                    <div className="md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
+                    <div className="nht-letter-pillars-row md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
                       {/* CARD: BA NGUYÊN TẮC CỐT LÕI */}
                       <LetterBentoCard
                         dataLetterCard="pillars"
@@ -1855,24 +1810,27 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                         <div>
                           <div className="flex items-center gap-2 mb-2.5">
                             <Compass className="w-5 h-5 text-amber-700 shrink-0" />
-                            <span className="nht-letter-muted text-xs font-bold tracking-wide text-gray-900/85">
+                            <span className="nht-letter-muted typo-badge font-bold tracking-wide text-gray-900/85">
                               Nền tảng vận hành
                             </span>
                           </div>
-                          <h2 className="nht-letter-heading text-xl sm:text-2xl font-bold mb-4 text-gray-950">
+                          <h2
+                            data-card-title="true"
+                            className="nht-letter-heading card-title-synced typo-h3 font-bold mb-4 text-gray-950"
+                          >
                             Ba Nguyên Tắc Cốt Lõi
                           </h2>
-                          <div className="space-y-3 text-sm">
+                          <div className="space-y-3 typo-body-sm">
                             {LETTER_CORE_PILLARS.map((pillar) => (
                               <div
                                 key={pillar.id}
                                 data-letter-pillar={pillar.id}
                                 className="nht-letter-pillar-box p-3.5 rounded-xl bg-black/10 border border-black/10"
                               >
-                                <p className="nht-letter-heading font-bold text-gray-950 mb-0.5">
+                                <p className="nht-letter-heading typo-body-sm font-bold text-gray-950 mb-0.5">
                                   {pillar.title}
                                 </p>
-                                <p className="nht-letter-body text-gray-900/90 text-xs leading-relaxed">
+                                <p className="nht-letter-body text-gray-900/90 typo-caption leading-relaxed">
                                   {pillar.desc}
                                 </p>
                               </div>
@@ -1889,14 +1847,17 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                         <div>
                           <div className="flex items-center gap-2 mb-2.5">
                             <Layers className="w-5 h-5 text-emerald-300 shrink-0" />
-                            <span className="nht-letter-muted text-xs font-bold tracking-wide text-emerald-200">
+                            <span className="nht-letter-muted typo-badge font-bold tracking-wide text-emerald-200">
                               Tư duy quản trị
                             </span>
                           </div>
-                          <h2 className="nht-letter-heading text-xl sm:text-2xl font-bold mb-4 text-white">
+                          <h2
+                            data-card-title="true"
+                            className="nht-letter-heading card-title-synced typo-h3 font-bold mb-4 text-white"
+                          >
                             Triết Lý Quản Trị &amp; Lãnh Đạo
                           </h2>
-                          <p className="nht-letter-body text-emerald-50 text-sm leading-relaxed mb-5">
+                          <p className="nht-letter-body text-emerald-50 typo-body-sm leading-relaxed mb-5">
                             Quản trị dịch vụ khách hàng bền vững không chỉ nằm ở việc giải quyết sự
                             cố, mà là chủ động kiến tạo trải nghiệm nhất quán thông qua{' '}
                             <strong className="text-white">dữ liệu vận hành minh bạch</strong>,{' '}
@@ -1930,11 +1891,14 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <div className="flex items-center gap-2.5">
                           <Briefcase className="w-5 h-5 text-indigo-400 shrink-0" />
-                          <h2 className="nht-letter-heading text-xl sm:text-2xl font-bold text-white">
+                          <h2
+                            data-card-title="true"
+                            className="nht-letter-heading card-title-synced typo-h3 font-bold text-white"
+                          >
                             Thương Hiệu Đồng Hành
                           </h2>
                         </div>
-                        <span className="nht-letter-eyebrow text-xs font-bold px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+                        <span className="nht-letter-eyebrow typo-badge font-bold px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
                           8 Tập đoàn &amp; Doanh nghiệp tiêu biểu
                         </span>
                       </div>
@@ -2001,14 +1965,17 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                     >
                       <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
                         <div className="max-w-2xl">
-                          <div className="nht-letter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-yellow-200 text-xs font-bold mb-3">
+                          <div className="nht-letter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-yellow-200 typo-badge font-bold mb-3">
                             <Award className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                             <span>Cam kết đồng hành bền vững</span>
                           </div>
-                          <h2 className="nht-letter-heading text-2xl sm:text-3xl font-bold mb-2.5 nht-gradient-text bg-gradient-to-r from-yellow-300 to-pink-200">
+                          <h2
+                            data-card-title="true"
+                            className="nht-letter-heading card-title-synced typo-h3 font-bold mb-2.5 nht-gradient-text bg-gradient-to-r from-yellow-300 to-pink-200"
+                          >
                             Đồng Hành &amp; Phát Triển Bền Vững
                           </h2>
-                          <p className="nht-letter-body text-blue-100 text-sm sm:text-base leading-relaxed">
+                          <p className="nht-letter-body text-blue-100 typo-body-sm leading-relaxed">
                             Tôi mong muốn được đồng hành cùng Quý Công ty trong việc xây dựng một hệ
                             thống chăm sóc khách hàng hiện đại, lấy khách hàng làm trung tâm, tối
                             ưu hiệu quả vận hành và tạo ra giá trị phát triển bền vững. Xin trân

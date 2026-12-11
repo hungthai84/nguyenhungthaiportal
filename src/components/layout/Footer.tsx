@@ -366,16 +366,6 @@ const FooterComponent: React.FC<FooterProps> = ({
     };
   }, [viewportWidth, weatherCollapseStage, rightIconsOnly, hoveredRightBtn, focusedRightBtn, language]);
 
-  const activeRightIndex = isLangMenuOpen
-    ? 0
-    : currentTabIndex === 14
-      ? 1
-      : currentTabIndex === 16
-        ? 3
-        : currentTabIndex === 13
-          ? 4
-          : null;
-
   const activeHoverOrFocusRightIndex =
     hoveredRightBtn !== null ? hoveredRightBtn : focusedRightBtn;
   // Chỉ tạm ẩn thanh trang ở giữa khi nút phải đang ở dạng bung tiêu đề (chưa icon-only) và hover bị lấn vào giữa
@@ -398,12 +388,10 @@ const FooterComponent: React.FC<FooterProps> = ({
   };
 
   const getRightSlotClass = (index: number) => {
-    const isAfterActive = activeRightIndex !== null && index === activeRightIndex + 1;
     const isAfterHovered =
       activeHoverOrFocusRightIndex !== null && index === activeHoverOrFocusRightIndex + 1;
     return cn(
       'nav-item-slot relative pointer-events-auto shrink-0',
-      isAfterActive && 'is-after-active',
       isAfterHovered && 'is-after-hovered'
     );
   };

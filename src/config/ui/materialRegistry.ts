@@ -473,7 +473,7 @@ function createDongSonBronzeLight(): MaterialAppearancePreset {
       position: 'center',
       repeat: 'no-repeat',
       blendMode: 'soft-light',
-      opacity: 0.15,
+      opacity: 0.26,
     },
     interaction: {
       hoverBorderColor: '#9A6B1E',
@@ -576,7 +576,7 @@ function createDongSonBronzeDark(): MaterialAppearancePreset {
       position: 'center',
       repeat: 'no-repeat',
       blendMode: 'overlay',
-      opacity: 0.22,
+      opacity: 0.34,
     },
     interaction: {
       hoverBorderColor: 'rgba(240, 207, 123, 0.62)',

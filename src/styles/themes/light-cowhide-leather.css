@@ -566,8 +566,7 @@ html[data-card-style="light-cowhide-leather"] :is(
   #pdf-hero-banner,
   [id$="-hero-banner"]
 ) {
-  background: var(--banner-transparent-bg, rgba(242, 226, 204, 0.48)) !important;
-  background-image: none !important;
+  background: var(--ums-section-bg, var(--surface-secondary-bg, var(--bg-card))) !important;
   border: 2px solid #B6895B !important;
   box-shadow: var(--shadow-card) !important;
   outline: 1.5px dashed rgba(139, 69, 19, 0.44) !important;

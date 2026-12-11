@@ -261,15 +261,15 @@ export const HomeCursorParallaxFloatingHero: React.FC<HomeCursorParallaxFloating
           );
         })}
 
-        {/* Prominent rotating Info Card on the RIGHT side, slightly upwards (1/2 inside, 1/2 outside) */}
+        {/* Prominent rotating Info Card at bottom-right, keeping portrait face clear */}
         <div
           id="home-hero-prominent-info-card"
-          className="absolute z-40 w-[170px] sm:w-[210px] md:w-[245px] p-2.5 sm:p-3 rounded-2xl border backdrop-blur-md shadow-xl transition-all duration-500 bg-[var(--bg-card)]/95 border-[var(--border-card)] scale-[0.85] sm:scale-95 md:scale-100 origin-center select-none"
+          className="absolute z-40 right-0 sm:right-2 bottom-2 sm:bottom-3 w-[176px] sm:w-[216px] md:w-[244px] max-w-[calc(100%-12px)] p-2.5 sm:p-3 rounded-2xl border backdrop-blur-xl shadow-xl transition-all duration-500 border-[var(--border-card)] scale-[0.88] sm:scale-95 md:scale-100 origin-bottom-right select-none"
           style={{
-            left: '96.5%',
-            top: '32%',
-            transform: `translate(-50%, -50%) translate3d(${offset.x * 4}px, ${offset.y * 4}px, 0)`,
-            boxShadow: '0 12px 32px rgba(0,0,0,0.22)',
+            background: 'var(--bg-card-solid, var(--theme-surface-solid, var(--bg-card, rgba(15, 23, 42, 0.92))))',
+            color: 'var(--text-primary)',
+            transform: `translate3d(${offset.x * 3}px, ${offset.y * 3}px, 0)`,
+            boxShadow: '0 12px 32px rgba(0,0,0,0.28)',
           }}
         >
           <div className="flex items-center justify-between gap-1.5 mb-1">

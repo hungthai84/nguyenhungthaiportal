@@ -33,14 +33,14 @@ export const ExperienceTimelineView: React.FC<ExperienceTimelineViewProps> = Rea
           <div className="flex items-center gap-2">
             <WebIcon name="git-commit-horizontal" className="w-4 h-4 text-[var(--color-primary)]" />
             <h2
-              className="text-[14px] sm:text-[15px] font-bold"
+              className="text-[calc(16px*var(--font-scale,1))] font-bold"
               style={{ color: 'var(--text-primary)' }}
             >
               {isEn ? 'Career Timeline (2002 – 2026+)' : 'Lịch trình phát triển sự nghiệp (2002 – 2026+)'}
             </h2>
           </div>
           <span
-            className="text-[11.5px] font-medium"
+            className="text-[calc(12px*var(--font-scale,1))] font-medium"
             style={{ color: 'var(--text-secondary)' }}
           >
             {isEn ? `${milestones.length} career milestones` : `${milestones.length} cột mốc công tác`}
@@ -73,26 +73,26 @@ export const ExperienceTimelineView: React.FC<ExperienceTimelineViewProps> = Rea
               >
                 <div className="w-full flex items-center justify-between gap-1 mb-1.5">
                   <span
-                    className="px-2 py-0.5 rounded-full text-[10.5px] font-bold text-white"
+                    className="px-2 py-0.5 rounded-full text-[calc(12px*var(--font-scale,1))] font-bold text-white"
                     style={{ backgroundColor: item.hexColor }}
                   >
                     {item.year}
                   </span>
                   <span
-                    className="text-[10px] font-semibold"
+                    className="text-[calc(12px*var(--font-scale,1))] font-semibold"
                     style={{ color: 'var(--text-secondary)' }}
                   >
                     {item.tenure}
                   </span>
                 </div>
                 <div
-                  className="text-[12px] font-bold line-clamp-1 w-full"
+                  className="text-[calc(14px*var(--font-scale,1))] font-bold line-clamp-1 w-full"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   {item.subCompanies}
                 </div>
                 <div
-                  className="text-[10.5px] line-clamp-1 w-full mt-0.5"
+                  className="text-[calc(12px*var(--font-scale,1))] line-clamp-1 w-full mt-0.5"
                   style={{ color: 'var(--text-secondary)' }}
                 >
                   {item.roleTitle}
@@ -148,13 +148,13 @@ export const ExperienceTimelineView: React.FC<ExperienceTimelineViewProps> = Rea
                   </span>
                   <div className="min-w-0">
                     <div
-                      className="text-[12.5px] font-bold truncate"
+                      className="text-[calc(14px*var(--font-scale,1))] font-bold truncate"
                       style={{ color: 'var(--text-primary)' }}
                     >
                       {item.subCompanies}
                     </div>
                     <div
-                      className="text-[11px] truncate"
+                      className="text-[calc(12px*var(--font-scale,1))] truncate"
                       style={{ color: 'var(--text-secondary)' }}
                     >
                       {item.roleTitle} • {item.tenure}
@@ -187,13 +187,13 @@ export const ExperienceTimelineView: React.FC<ExperienceTimelineViewProps> = Rea
 
           <div>
             <h3
-              className="text-[17px] sm:text-[19px] font-bold leading-snug"
+              className="text-[calc(16px*var(--font-scale,1))] font-bold leading-snug"
               style={{ color: 'var(--text-primary)' }}
             >
               {activeItem.company} {activeItem.subCompanies}
             </h3>
             <p
-              className="text-[12.5px] font-medium mt-0.5"
+              className="text-[calc(14px*var(--font-scale,1))] font-medium mt-0.5"
               style={{ color: 'var(--text-secondary)' }}
             >
               {activeItem.roleTitle} • {activeItem.scaleDesc}
@@ -201,7 +201,7 @@ export const ExperienceTimelineView: React.FC<ExperienceTimelineViewProps> = Rea
           </div>
 
           <p
-            className="text-[12.5px] leading-relaxed line-clamp-3"
+            className="text-[calc(14px*var(--font-scale,1))] leading-relaxed line-clamp-3"
             style={{ color: 'var(--text-primary)' }}
           >
             {activeItem.highlightText}

@@ -30,6 +30,7 @@
 
 /* Explicit row-gap override against global `[data-main-card="true"] .grid { gap: 15px !important; }` */
 .edu-room-shelf {
+  --size: clamp(88px, 10.2vw, 138px);
   display: grid !important;
   gap: calc(var(--size, 140px) * 0.36) !important;
   row-gap: calc(var(--size, 140px) * 0.36) !important;

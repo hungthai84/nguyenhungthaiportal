@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { AnimatePresence } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { EducationCourse, CredentialVerifyInfo } from '@/data/education';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { SoundEngine } from '@/components/ui/SoundEngine';
@@ -103,11 +103,34 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isReaderOpen, disableEscapeKey]);
 
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const [isOpening3D, setIsOpening3D] = useState(false);
+  const openingTimerRef = useRef<number | null>(null);
+
   const handleOpenBook = useCallback((course: EducationCourse) => {
     SoundEngine.playBookOpen();
     setActiveCourseId(course.id);
     setCurrentPage(0);
     setReadCourses((prev) => ({ ...prev, [course.id]: true }));
+    if (openingTimerRef.current) {
+      window.clearTimeout(openingTimerRef.current);
+      openingTimerRef.current = null;
+    }
+    if (!prefersReducedMotion) {
+      setIsOpening3D(true);
+      openingTimerRef.current = window.setTimeout(() => {
+        setIsOpening3D(false);
+        openingTimerRef.current = null;
+      }, 720);
+    } else {
+      setIsOpening3D(false);
+    }
+  }, [prefersReducedMotion]);
+
+  useEffect(() => {
+    return () => {
+      if (openingTimerRef.current) window.clearTimeout(openingTimerRef.current);
+    };
   }, []);
 
   const handleCloseBook = useCallback(() => {
@@ -334,7 +357,7 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
                             setFilterDecade('custom');
                             SoundEngine.playTap();
                           }}
-                          className="w-32 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[var(--color-primary)]"
+                          className="w-32 h-1.5 bg-[var(--border-subcard)] rounded-lg appearance-none cursor-pointer accent-[var(--text-link,var(--color-primary))]"
                           aria-label={isEn ? `Max year: ${filterMaxYear}` : `Đến năm: ${filterMaxYear}`}
                         />
                       </div>
@@ -477,7 +500,7 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
                       setFilterDecade('custom');
                       SoundEngine.playTap();
                     }}
-                    className="w-20 sm:w-28 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[var(--color-primary)]"
+                    className="w-20 sm:w-28 h-1.5 bg-[var(--border-subcard)] rounded-lg appearance-none cursor-pointer accent-[var(--text-link,var(--color-primary))]"
                     title={isEn ? `Max year: ${filterMaxYear}` : `Đến năm: ${filterMaxYear}`}
                     aria-label={isEn ? `Max year: ${filterMaxYear}` : `Đến năm: ${filterMaxYear}`}
                   />
@@ -486,8 +509,18 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
             </div>
           </section>
 
-          {/* 3D Interactive Bookshelf Grid */}
-          <div className="edu-room-shelf my-auto py-2 flex flex-col justify-center">
+          {/* Card nội dung học vấn chứa 2 kệ sách */}
+          <div
+            id="education-bookshelf-card"
+            data-element-name="Card nội dung học vấn chứa 2 kệ sách"
+            data-element-type="card"
+            data-section-card="true"
+            data-card-level="2"
+            data-card-surface="glass"
+            className="bento-card glass-card w-full flex-1 min-h-0 rounded-[var(--radius-card,14px)] border border-[var(--border-subcard)] p-[15px] flex flex-col justify-between gap-3 box-border"
+          >
+            {/* 3D Interactive Bookshelf Grid */}
+            <div className="edu-room-shelf my-auto py-2 flex flex-col justify-center">
             {shelfRows.map((rowCourses, rowIdx) => (
               <div
                 key={`shelf-row-${rowIdx}`}
@@ -556,9 +589,10 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
                   : 'Nhấn vào cuốn sách bất kỳ để lật mở toàn bộ hồ sơ, hình ảnh & bằng cấp'}
               </span>
             </span>
-            <span className="font-semibold tabular-nums">
-              {Object.keys(readCourses).length}/{courses.length} {isEn ? 'viewed' : 'đã xem'}
-            </span>
+              <span className="font-semibold tabular-nums">
+                {Object.keys(readCourses).length}/{courses.length} {isEn ? 'viewed' : 'đã xem'}
+              </span>
+            </div>
           </div>
         </div>
       )}
@@ -661,9 +695,51 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
             </div>
           </div>
 
-          {/* Book Pages Container */}
-          <div className="relative flex-1 min-h-0 w-full flex items-center justify-center p-1 sm:p-3 overflow-hidden">
-            <div className="relative w-full max-w-[820px] aspect-[4/3] sm:aspect-[16/10] max-h-[82vh] rounded-[16px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border border-stone-700/60 overflow-hidden flex flex-col bg-[#FAF9F5] text-stone-900">
+          {/* Book Pages Container (3D Book Opening Stage) */}
+          <div
+            className="relative flex-1 min-h-0 w-full flex items-center justify-center p-1 sm:p-3 overflow-hidden"
+            style={{ perspective: '1800px' }}
+          >
+            <motion.div
+              key={`book-3d-shell-${activeCourse.id}`}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.45, rotateY: -26, rotateX: 10 }
+              }
+              animate={{ opacity: 1, scale: 1, rotateY: 0, rotateX: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0.12 : 0.56, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformStyle: 'preserve-3d' }}
+              className="relative w-full max-w-[820px] aspect-[4/3] sm:aspect-[16/10] max-h-[82vh] rounded-[16px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border border-stone-700/60 overflow-hidden flex flex-col bg-[#FAF9F5] text-stone-900"
+            >
+              {/* 3D Flipping Front Cover Leaf when opening a book */}
+              <AnimatePresence>
+                {isOpening3D && !prefersReducedMotion && (
+                  <motion.div
+                    key={`book-3d-cover-${activeCourse.id}`}
+                    aria-hidden="true"
+                    initial={{ rotateY: 0, opacity: 1 }}
+                    animate={{ rotateY: -162, opacity: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
+                    style={{
+                      transformOrigin: 'left center',
+                      transformStyle: 'preserve-3d',
+                      backfaceVisibility: 'hidden',
+                      backgroundColor: activeCoverMeta.paperBg,
+                    }}
+                    className="absolute inset-0 z-40 pointer-events-none rounded-[16px] shadow-2xl overflow-hidden"
+                  >
+                    <div
+                      className="edu-room-cover edu-editorial-cover !relative !inset-auto w-full h-full"
+                      data-cover-placement={activeCoverMeta.placement}
+                      data-cover-tone={activeCoverMeta.tone}
+                    >
+                      <EducationBookCoverGraphic courseId={activeCourse.id} />
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
               {/* PAGE 0: BÌA TRƯỚC (EDITORIAL COVER) */}
               {currentPage === 0 && (
                 <div
@@ -1081,7 +1157,7 @@ export const EducationReadingRoom: React.FC<EducationReadingRoomProps> = ({
                   </div>
                 </div>
               )}
-            </div>
+            </motion.div>
           </div>
         </div>
       )}

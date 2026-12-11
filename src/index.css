@@ -371,7 +371,7 @@ html #horoscope-card-1-grid {
   gap: 15px !important;
   row-gap: 15px !important;
   column-gap: 15px !important;
-  align-items: start !important;
+  align-items: stretch !important;
   align-content: start !important;
   grid-auto-rows: auto !important;
   background: var(--surface-primary-bg, var(--bg-main, var(--bg-card))) !important;
@@ -407,7 +407,7 @@ html .card-grid:not(#projects-grid):not(#services-cards-grid):not(.unified-cards
   gap: 15px !important;
   row-gap: 15px !important;
   column-gap: 15px !important;
-  align-items: start !important;
+  align-items: stretch !important;
   align-content: start !important;
   grid-auto-rows: auto !important;
   background: transparent !important;
@@ -602,7 +602,7 @@ html #el-p1-div-85 #card-core-values-pursued #core-values-grid {
   display: grid !important;
   grid-auto-flow: row !important;
   grid-auto-rows: auto !important;
-  align-items: start !important;
+  align-items: stretch !important;
   align-content: start !important;
   height: auto !important;
   min-height: 0 !important;
@@ -2064,13 +2064,12 @@ html[data-card-style] :is(
   [id$="-hero-banner"]
 ) {
   border-radius: var(--radius-banner, var(--radius-card, 14px)) !important;
-  background: var(--banner-transparent-bg, rgba(255, 255, 255, 0.10)) !important;
-  background-image: none !important;
-  border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--banner-border, var(--border-color))) !important;
+  background: var(--ums-section-bg, var(--surface-secondary-bg, var(--bg-card, #ffffff))) !important;
+  border: var(--card-border-width, 1px) solid var(--ums-section-border, var(--surface-secondary-border, var(--banner-border, var(--border-color)))) !important;
   outline: var(--outline-card, var(--banner-outline, none));
   outline-offset: var(--outline-offset-card, var(--banner-outline-offset, -6px));
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  backdrop-filter: var(--ums-section-backdrop, none);
+  -webkit-backdrop-filter: var(--ums-section-backdrop, none);
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, outline-color 220ms ease, background 220ms ease !important;
 }
 
@@ -6793,6 +6792,15 @@ html.dark:root[data-card-style] body #experience-main-card {
   }
 }
 
+html:root body #experience-main-card,
+html:root[data-card-style] body #experience-main-card,
+html.dark:root[data-card-style] body #experience-main-card,
+html:root body #experience-main-card #experience-main-scroll-viewport,
+html:root[data-card-style] body #experience-main-card #experience-main-scroll-viewport,
+html.dark:root[data-card-style] body #experience-main-card #experience-main-scroll-viewport {
+  border-radius: 14px !important;
+}
+
 html:root body #experience-main-card #experience-main-scroll-viewport,
 html:root[data-card-style] body #experience-main-card #experience-main-scroll-viewport,
 html.dark:root[data-card-style] body #experience-main-card #experience-main-scroll-viewport {
@@ -6805,6 +6813,7 @@ html.dark:root[data-card-style] body #experience-main-card #experience-main-scro
   flex: 1 1 0% !important;
   margin: 0 !important;
   overflow: hidden !important;
+  border-radius: 14px !important;
   background: transparent !important;
   background-image: none !important;
 }
@@ -6818,7 +6827,8 @@ html.dark:root[data-card-style] body #experience-main-card #experience-main-scro
 }
 
 #experience-main-scroll-viewport .exp-hero-bg-stage {
-  overflow: hidden;
+  overflow: hidden !important;
+  border-radius: 14px !important;
 }
 
 #experience-main-scroll-viewport .exp-hero-bg-zoom-img {
@@ -8161,15 +8171,40 @@ html.dark:root[data-card-style] body #experience-main-card[data-detail-open="tru
 
 html:root body #experience-main-card[data-detail-open="true"] .theme-modal-card,
 html:root[data-card-style] body #experience-main-card[data-detail-open="true"] .theme-modal-card {
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-height: 100% !important;
+  position: relative !important;
+  inset: auto !important;
+  width: min(100%, 1170px) !important;
+  min-width: 0 !important;
+  max-width: min(100%, 1170px) !important;
+  height: min(100%, 594px) !important;
+  min-height: 0 !important;
+  max-height: min(100%, 594px) !important;
+  margin: auto !important;
   padding: 0px !important;
   gap: 0px !important;
+  border-radius: var(--radius-main, 14px) !important;
+  box-sizing: border-box !important;
   overflow: hidden !important;
   display: flex !important;
   flex-direction: column !important;
+}
+
+@media (min-width: 1180px) {
+  html:root body #experience-main-card[data-detail-open="true"] .theme-modal-card,
+  html:root[data-card-style] body #experience-main-card[data-detail-open="true"] .theme-modal-card {
+    height: min(100%, 442px) !important;
+    max-height: min(100%, 442px) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  html:root body #experience-main-card[data-detail-open="true"] .theme-modal-card,
+  html:root[data-card-style] body #experience-main-card[data-detail-open="true"] .theme-modal-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+  }
 }
 
 html:root body #experience-main-card #experience-bento-grid.exp-bento-detail-shell,
@@ -8303,7 +8338,7 @@ html:root[data-card-style] body #letter-page-container #card-core-values-pursued
   max-height: none !important;
   flex: 0 0 auto !important;
   grid-auto-rows: auto !important;
-  align-items: start !important;
+  align-items: stretch !important;
   align-content: start !important;
 }
 
@@ -9362,7 +9397,7 @@ html[data-card-style="light-cowhide-leather"] body :is(
 
 html[data-card-style="light-cowhide-leather"] body #app-header:is(*, :hover, :focus-within) {
   background-color: #F2E2CC !important;
-  background-image: var(--bg-header) !important;
+  background-image: var(--bg-footer, var(--bg-header)) !important;
   background-size: 160px 160px, 100% 100% !important;
   background-position: center, center !important;
   background-repeat: repeat, no-repeat !important;
@@ -10643,7 +10678,7 @@ html:root body :is(
   pointer-events: none !important;
 }
 
-/* Chiều cao thẻ & thẻ con vừa khít nội dung bên trong (không ép giãn thừa chiều cao) */
+/* Thẻ cùng hàng luôn kéo giãn bằng chiều cao nhau */
 html:root body :is(
   #systems-cards-grid > .sys-bento-studio-card:not([data-expanded="true"]),
   #horoscope-page-container .horoscope-bento-studio-card:not(#horoscope-card-6),
@@ -10664,22 +10699,15 @@ html:root[data-card-style] body :is(
   #letter-page-container .nht-timeline-container,
   #letter-page-container .nht-timeline-item
 ) {
-  height: auto !important;
   min-height: 0 !important;
-  align-self: start !important;
+  align-self: stretch !important;
 }
 
-/* 4 thẻ kỹ năng SWOT có chiều cao bằng nhau ở mọi theme & chế độ */
+/* 4 thẻ kỹ năng SWOT có chiều cao bằng nhau ở mọi theme, chế độ & mọi kích thước màn hình */
 html:root body #skills-page-container #skills-swot-grid[data-single-selected="false"],
 html:root[data-card-style] body #skills-page-container #skills-swot-grid[data-single-selected="false"] {
   align-items: stretch !important;
-}
-
-@media (min-width: 768px) {
-  html:root body #skills-page-container #skills-swot-grid[data-single-selected="false"],
-  html:root[data-card-style] body #skills-page-container #skills-swot-grid[data-single-selected="false"] {
-    grid-auto-rows: 1fr !important;
-  }
+  grid-auto-rows: 1fr !important;
 }
 
 html:root body #skills-page-container .swot-quadrant-card,
@@ -12423,7 +12451,7 @@ html:root[data-card-style="light-cowhide-leather"] body :is(
   #education-main-card
 ):not(#pdf-page-container) {
   background-color: #F2E2CC !important;
-  background-image: var(--surface-primary-bg) !important;
+  background-image: var(--bg-footer, var(--surface-primary-bg)) !important;
   background-size: 160px 160px, 100% 100% !important;
   background-position: center, center !important;
   background-repeat: repeat, no-repeat !important;
@@ -12434,7 +12462,7 @@ html:root[data-card-style="light-cowhide-leather"] body :is(
   [data-shell-surface="header"]
 ) {
   background-color: #F2E2CC !important;
-  background-image: var(--bg-header) !important;
+  background-image: var(--bg-footer, var(--bg-header)) !important;
   background-size: 160px 160px, 100% 100% !important;
   background-position: center, center !important;
   background-repeat: repeat, no-repeat !important;
@@ -13118,13 +13146,15 @@ html[data-card-style]:not([data-card-style="flat-soft-ui"]) body #services-page-
 html:root body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn,
 html:root body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn:is(:hover, .is-active),
 html[data-card-style] body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn,
-html[data-card-style] body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn:is(:hover, .is-active) {
+html[data-card-style] body :is(#app-header #header-center, #app-footer #el-p0-div-112) [data-btn-style="pill-flat"] .nav-item-btn:is(:hover, .is-active),
+html:root body #app-footer #footer-ai-btn,
+html[data-card-style] body #app-footer #footer-ai-btn {
   width: 162px !important;
   min-width: 162px !important;
   max-width: 162px !important;
-  height: auto !important;
-  min-height: 0px !important;
-  max-height: none !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
   padding: 6px 12px !important;
   gap: 8px !important;
   box-sizing: border-box !important;
@@ -14642,7 +14672,6 @@ html:root body :is(
   .sys-bento-studio-card,
   .education-card,
   .education-course-card,
-  .swot-quadrant-card,
   .exp-section-card,
   .exp-detail-card,
   .exp-detail-subcard,
@@ -14650,11 +14679,60 @@ html:root body :is(
   .bento-studio-card,
   .about-info-chip,
   [data-letter-pillar]
-):not(#home-video-card):not(#intro-video-card):not(#about-personal-info-card-right):not(#experience-2026-video-card):not(#experience-video-card-2026):not(#bento-letter-video):not([data-media-card="video"]):not([data-interview-video-card="true"]):not(#interview-questions-card):not(#contact-info-container):not(#contact-hero-banner):not(#about-career-goal-card):not(#about-operating-pillars-card):not(#about-core-values-card):not(#about-philosophy-card):not(#ai-assistant-chat-card):not(.banner-card):not(.hero-banner):not(.service-card-grid-slot):not(.service-card):not(.service-bento-tile):not(.service-bento-subtile):not(.exp-bento-grid-item):not(.exp-bento-subtile) {
-  height: auto !important;
+):not(#home-video-card):not(#intro-video-card):not(#about-personal-info-card-right):not(#experience-2026-video-card):not(#experience-video-card-2026):not(#bento-letter-video):not([data-media-card="video"]):not([data-interview-video-card="true"]):not(#interview-questions-card):not(#interview-answers-card):not(.nht-letter-bento-card):not(.nht-letter-exp-card):not(.exp-bento-card-equal):not(.swot-quadrant-card):not(#services-expanded-card):not(#contact-info-container):not(#contact-hero-banner):not(#about-career-goal-card):not(#about-operating-pillars-card):not(#about-core-values-card):not(#about-philosophy-card):not(#ai-assistant-chat-card):not(.banner-card):not(.hero-banner):not(.service-card-grid-slot):not(.service-card):not(.service-bento-tile):not(.service-bento-subtile):not(.exp-bento-grid-item):not(.exp-bento-subtile) {
   min-height: 0 !important;
   max-height: none !important;
-  align-self: start !important;
+  align-self: stretch !important;
+}
+
+/* Mọi card nằm cùng hàng trong lưới (Grid) luôn kéo giãn chiều cao bằng nhau ở mọi kích thước */
+html:root body :is(
+  #projects-grid,
+  #services-cards-grid,
+  #systems-cards-grid,
+  #skills-languages-grid,
+  #wallpaper-cards-grid,
+  #interface-themes-grid,
+  #about-personal-bento-grid,
+  .card-grid,
+  [data-card-layout]
+),
+html:root[data-card-style] body :is(
+  #projects-grid,
+  #services-cards-grid,
+  #systems-cards-grid,
+  #skills-languages-grid,
+  #wallpaper-cards-grid,
+  #interface-themes-grid,
+  #about-personal-bento-grid,
+  .card-grid,
+  [data-card-layout]
+) {
+  align-items: stretch !important;
+}
+
+html:root body :is(
+  #projects-grid,
+  #services-cards-grid,
+  #systems-cards-grid,
+  #skills-languages-grid,
+  #wallpaper-cards-grid,
+  #interface-themes-grid,
+  #about-personal-bento-grid,
+  .card-grid
+) > *,
+html:root[data-card-style] body :is(
+  #projects-grid,
+  #services-cards-grid,
+  #systems-cards-grid,
+  #skills-languages-grid,
+  #wallpaper-cards-grid,
+  #interface-themes-grid,
+  #about-personal-bento-grid,
+  .card-grid
+) > * {
+  height: 100% !important;
+  align-self: stretch !important;
 }
 
 /* Chiều cao thẻ Thông tin Cá nhân (#about-personal-info-card-right) luôn bằng chiều cao thẻ Video giới thiệu (#intro-video-card) ở mọi kích thước thay đổi */
@@ -14775,6 +14853,11 @@ html:root body :is(.card-header-sync, .subcard-header-sync) {
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 html:root body :is(.card-header-sync, .subcard-header-sync) :is(svg, .web-icon, i, [data-icon]) {
@@ -15225,5 +15308,91 @@ html:root[data-card-style] body :is(
     #orbit-social-email, #orbit-social-phone, #orbit-social-linkedin, #orbit-social-website, #orbit-social-pdf) :is(svg, .web-icon, i) {
   color: #ffffff !important;
   stroke: #ffffff !important;
+}
+
+/* ========================================================================= */
+/* ALL THEMES: HEADER & MAIN CARDS MATCH FOOTER BACKGROUND IDENTICALLY       */
+/* ========================================================================= */
+html:root:not([data-material-id="cowhide-leather"]):not([data-material-id="dong-son-bronze"]):not([data-card-style="cowhide-leather"]):not([data-card-style="light-cowhide-leather"]):not([data-card-style="walnut-wood"]):not([data-card-style="light-walnut-wood"]):not([data-card-style="brushed-metal-light"]):not([data-card-style="brushed-metal-dark"]) body :is(
+  #app-header,
+  #app-footer,
+  [data-shell-surface="header"],
+  [data-shell-surface="main"],
+  [data-shell-surface="footer"],
+  .floating-surface--header,
+  .floating-surface--main,
+  .floating-surface--footer,
+  .page-main-card,
+  [data-main-card="true"],
+  #home-main-card,
+  [id^="home-main-card-"],
+  #about-intro-card-1,
+  #about-intro-card-2,
+  #about-intro-grid-2,
+  #education-main-card,
+  #experience-main-card,
+  #experience-bento-grid.exp-bento-detail-shell,
+  #services-expanded-card,
+  #contact-main-card,
+  [id$="-main-card"],
+  [id^="letter-card-"],
+  #horoscope-page-shell .horoscope-bento-main-card,
+  #horoscope-cards-track > .page-main-card,
+  #horoscope-cards-track > [data-main-card="true"],
+  #horoscope-cards-track > [id^="horoscope-card-"]
+):not(#pdf-page-container):not(#card-main-letter-content) {
+  background: var(--ums-shell-bg, var(--ums-footer-bg, var(--bg-footer, var(--surface-footer-bg, var(--surface-primary-bg))))) !important;
+}
+
+/* ========================================================================= */
+/* THẺ CHI TIẾT DỊCH VỤ: 90% KÍCH THƯỚC THẺ CHÍNH & CUỘN DỌC ĐỘC LẬP       */
+/* ========================================================================= */
+html:root body #service-main-card[data-detail-open="true"],
+html:root[data-card-style] body #service-main-card[data-detail-open="true"] {
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+html:root body #service-main-card[data-detail-open="true"] #services-main-scroll-viewport,
+html:root[data-card-style] body #service-main-card[data-detail-open="true"] #services-main-scroll-viewport,
+html:root body #service-main-card[data-detail-open="true"] #services-main-content,
+html:root[data-card-style] body #service-main-card[data-detail-open="true"] #services-main-content,
+html:root body #service-main-card[data-detail-open="true"] #services-cards-wrapper,
+html:root[data-card-style] body #service-main-card[data-detail-open="true"] #services-cards-wrapper {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  flex: 1 1 100% !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html:root body #service-main-card[data-detail-open="true"] #services-cards-grid,
+html:root[data-card-style] body #service-main-card[data-detail-open="true"] #services-cards-grid {
+  display: none !important;
+}
+
+html:root body #service-main-card[data-detail-open="true"] #services-expanded-card,
+html:root[data-card-style] body #service-main-card[data-detail-open="true"] #services-expanded-card {
+  position: relative !important;
+  width: 90% !important;
+  min-width: 90% !important;
+  max-width: 90% !important;
+  height: 90% !important;
+  min-height: 90% !important;
+  max-height: 90% !important;
+  margin: auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+  -webkit-overflow-scrolling: touch !important;
+  pointer-events: auto !important;
+  box-sizing: border-box !important;
 }
 

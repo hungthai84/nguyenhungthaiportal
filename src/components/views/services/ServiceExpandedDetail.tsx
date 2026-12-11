@@ -557,15 +557,19 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
       data-bento-layout="v2-4row"
       data-locked-grid-height={lockToGridHeight ? 'true' : 'false'}
       data-interaction-state={interactionState}
+      data-scrollable="true"
+      data-no-wheel-horizontal="true"
+      onWheel={(e) => e.stopPropagation()}
+      onTouchStart={(e) => e.stopPropagation()}
+      onTouchMove={(e) => e.stopPropagation()}
       role="region"
       aria-label={fullTitle}
-      className={`u420-scope service-expanded-bento-shell service-card--expanded service-card-flip-surface col-start-1 row-start-1 bento-card glass-card relative w-full min-w-0 rounded-[var(--radius-card,var(--radius-global,16px))] p-3 sm:p-4 md:p-5 box-border text-[var(--text-primary)] shadow-2xl no-scrollbar ${
+      className={`u420-scope service-expanded-bento-shell service-card--expanded service-card-flip-surface col-start-1 row-start-1 bento-card glass-card relative w-full min-w-0 rounded-[var(--radius-card,var(--radius-global,16px))] p-3 sm:p-4 md:p-5 box-border text-[var(--text-primary)] shadow-2xl touch-pan-y overscroll-y-contain no-scrollbar ${
         useStudioPastel
           ? 'service-bento-light-host service-flat-soft-bento-studio'
           : 'service-expanded-theme-sync'
       }`}
       style={{
-        minHeight: minHeightPx && !isMobileExpand ? `${minHeightPx}px` : undefined,
         borderRadius: useStudioPastel ? 16 : undefined,
         transformOrigin: `${originX} ${originY}`,
         willChange: 'transform, opacity',
@@ -767,7 +771,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 shrink-0 pr-9 lg:pr-0">
                 <span
                   data-card-level="3"
                   data-bento-styled={useStudioPastel ? 'true' : undefined}
@@ -850,7 +854,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           )}
 
           <div className="relative z-10 flex flex-col gap-3 flex-1">
-            <div className="flex items-center justify-between gap-2 min-w-0">
+            <div className="flex items-center justify-between gap-2 min-w-0 lg:pr-9">
               <div className="flex items-center gap-2 min-w-0">
                 <Zap className="w-5 h-5 shrink-0" style={{ color: iconColor }} />
                 <h3
@@ -871,7 +875,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
               </span>
             </div>
 
-            <div className="bento-kpi-grid bento-subgrid-equal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 flex-1">
+            <div className="bento-kpi-grid bento-subgrid-equal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 auto-rows-fr gap-2.5 flex-1">
               {expandedMeta.detailKpis.map((kpi, kIdx) => {
                 const kpiTone = KPI_ACCENT_HEX[kIdx % KPI_ACCENT_HEX.length];
                 const kpiColor = isBentoMaterial
@@ -966,7 +970,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           </div>
 
           {scaleItems.length > 0 && (
-            <div className="bento-subgrid-equal relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1">
+            <div className="bento-subgrid-equal relative z-10 grid grid-cols-1 sm:grid-cols-2 auto-rows-fr gap-2 flex-1">
               {scaleItems.map((item, sIdx) => {
                 const iconName =
                   item.icon || DEFAULT_SCALE_ICONS[sIdx % DEFAULT_SCALE_ICONS.length];
@@ -976,14 +980,24 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                     data-subcard="true"
                     data-card-level="3"
                     data-bento-styled={useStudioPastel ? 'true' : undefined}
-                    className="service-bento-subtile bg-[var(--surface-tertiary-bg,var(--bg-subcard))] border border-[var(--surface-tertiary-border,var(--border-subcard))] rounded-lg p-2.5 flex items-start gap-2 h-full"
+                    className="service-bento-subtile bg-[var(--surface-tertiary-bg,var(--bg-subcard))] border border-[var(--surface-tertiary-border,var(--border-subcard))] rounded-lg p-3 flex items-start gap-2.5 h-full"
                   >
-                    <WebIcon
-                      name={iconName}
-                      className="w-3.5 h-3.5 shrink-0 mt-0.5"
-                      style={{ color: iconColor }}
-                    />
-                    <div className="min-w-0">
+                    <span
+                      className="w-7 h-7 rounded-md flex items-center justify-center shrink-0"
+                      style={{
+                        backgroundColor: isBentoMaterial
+                          ? 'rgba(255, 255, 255, 0.14)'
+                          : `${accessibleAccent}16`,
+                        color: iconColor,
+                      }}
+                    >
+                      <WebIcon
+                        name={iconName}
+                        className="w-3.5 h-3.5 shrink-0"
+                        style={{ color: iconColor }}
+                      />
+                    </span>
+                    <div className="min-w-0 flex-1">
                       <h4
                         data-subcard-title="true"
                         className="subcard-title-synced text-xs font-bold leading-snug m-0"
@@ -1036,13 +1050,23 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                       data-subcard="true"
                       data-card-level="3"
                       data-bento-styled={useStudioPastel ? 'true' : undefined}
-                      className="service-bento-subtile flex-1 flex items-start gap-2.5 bg-[var(--surface-tertiary-bg,var(--bg-subcard))] rounded-lg px-3 py-2.5 border border-[var(--surface-tertiary-border,var(--border-subcard))]"
+                      className="service-bento-subtile flex-1 flex items-center gap-2.5 bg-[var(--surface-tertiary-bg,var(--bg-subcard))] rounded-lg px-3 py-2.5 border border-[var(--surface-tertiary-border,var(--border-subcard))]"
                     >
-                      <WebIcon
-                        name={iconName}
-                        className="w-3.5 h-3.5 shrink-0 mt-0.5"
-                        style={{ color: iconColor }}
-                      />
+                      <span
+                        className="w-7 h-7 rounded-md flex items-center justify-center shrink-0"
+                        style={{
+                          backgroundColor: isBentoMaterial
+                            ? 'rgba(255, 255, 255, 0.14)'
+                            : `${accessibleAccent}16`,
+                          color: iconColor,
+                        }}
+                      >
+                        <WebIcon
+                          name={iconName}
+                          className="w-3.5 h-3.5 shrink-0"
+                          style={{ color: iconColor }}
+                        />
+                      </span>
                       <span
                         data-subcard-title="true"
                         className="subcard-title-synced typo-body-sm font-medium leading-snug"
@@ -1099,7 +1123,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
 
             <div
               className={`bento-partners-grid bento-subgrid-equal grid gap-2 mb-1 ${
-                partners.length <= 1 ? 'grid-cols-1' : 'grid-cols-2'
+                partners.length <= 1 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2'
               }`}
             >
               {partners.map((partner, pIdx) => {
@@ -1206,14 +1230,17 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
           </div>
 
           {rolesHeld.length > 0 && (
-            <div className="service-light-divider relative z-10 space-y-1.5 pt-2.5 border-t border-[var(--border-subcard,rgba(148,163,184,0.22))]">
+            <div className="service-light-divider relative z-10 flex flex-col gap-2 pt-2.5 border-t border-[var(--border-subcard,rgba(148,163,184,0.22))] mt-auto">
               {rolesHeld.map((role, rIdx) => (
                 <div
                   key={rIdx}
-                  className="flex items-center gap-2 typo-body-sm font-semibold text-[var(--text-primary)]"
+                  data-subcard="true"
+                  data-card-level="3"
+                  data-bento-styled={useStudioPastel ? 'true' : undefined}
+                  className="service-bento-subtile flex items-center gap-2.5 px-3 py-2 rounded-lg bg-[var(--surface-tertiary-bg,var(--bg-subcard))] border border-[var(--surface-tertiary-border,var(--border-subcard))] typo-body-sm font-semibold text-[var(--text-primary)]"
                 >
                   <span
-                    className="w-1.5 h-1.5 rounded-full shrink-0"
+                    className="w-2 h-2 rounded-full shrink-0"
                     style={{ backgroundColor: iconColor }}
                   />
                   <span className="leading-snug">{role}</span>
@@ -1264,7 +1291,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             </p>
 
             {tools.length > 0 && (
-              <div className="bento-subgrid-equal grid grid-cols-2 gap-1.5">
+              <div className="bento-subgrid-equal grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2 gap-2 mt-auto">
                 {tools.map((tool, tIdx) => (
                   <button
                     key={tIdx}
@@ -1279,7 +1306,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
                     <Copy className="w-3 h-3 shrink-0" style={{ color: iconColor }} />
                     <span
                       data-subcard-title="true"
-                      className="subcard-title-synced text-xs font-semibold truncate"
+                      className="subcard-title-synced text-xs font-semibold leading-snug"
                       style={{ color: iconColor }}
                     >
                       {tool}
@@ -1322,7 +1349,7 @@ export const ServiceExpandedDetail: React.FC<ServiceExpandedDetailProps> = ({
             </span>
           </div>
 
-          <div className="bento-tech-grid bento-subgrid-equal relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1">
+          <div className="bento-tech-grid bento-subgrid-equal relative z-10 grid grid-cols-1 sm:grid-cols-3 auto-rows-fr gap-2.5 flex-1">
             {techSolutions.map((sol, solIdx) => {
               const techTone = TECH_ACCENT_HEX[solIdx % TECH_ACCENT_HEX.length];
               const solColor = isBentoMaterial

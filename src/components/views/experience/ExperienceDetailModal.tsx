@@ -232,9 +232,10 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
               backdropFilter: 'blur(6px)',
               WebkitBackdropFilter: 'blur(6px)',
             }}
-            className="absolute inset-0 z-40 font-play overflow-hidden"
+            className="absolute inset-0 z-40 font-play overflow-hidden flex items-center justify-center p-2.5 sm:p-[15px]"
           >
             <motion.div
+              id="experience-job-detail-card"
               role="dialog"
               aria-modal="true"
               aria-labelledby="exp-modal-heading"
@@ -242,16 +243,12 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
               initial={
                 originRect
                   ? {
-                      top: originRect.top,
-                      left: originRect.left,
                       width: originRect.width,
                       height: originRect.height,
                       borderRadius: 16,
                       opacity: 0.92,
                     }
                   : {
-                      top: 0,
-                      left: 0,
                       width: '100%',
                       height: '100%',
                       borderRadius: 14,
@@ -260,8 +257,6 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                     }
               }
               animate={{
-                top: 0,
-                left: 0,
                 width: '100%',
                 height: '100%',
                 borderRadius: 14,
@@ -271,8 +266,6 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
               exit={
                 originRect
                   ? {
-                      top: originRect.top,
-                      left: originRect.left,
                       width: originRect.width,
                       height: originRect.height,
                       borderRadius: 16,
@@ -284,15 +277,29 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                     }
               }
               transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-              className="theme-modal-card absolute inset-0 w-full h-full max-h-full !p-0 !gap-0 shadow-2xl flex flex-col overflow-hidden"
+              className="theme-modal-card relative w-full h-full !p-0 !m-0 !gap-0 shadow-2xl flex flex-col overflow-hidden box-border"
               style={{
                 color: 'var(--text-primary)',
                 background: 'var(--surface-primary-bg, var(--bg-modal, var(--bg-card)))',
               }}
             >
-              {/* TOP HEADER BAR */}
+              {/* SCROLLABLE CONTENT BODY (Header scrolls with content, not fixed) */}
               <div
-                className="px-4 sm:px-6 py-3 border-b flex flex-wrap items-center justify-between gap-3 shrink-0"
+                id="experience-bento-grid"
+                data-no-wheel-horizontal="true"
+                data-scrollable="true"
+                style={{
+                  flex: '1 1 0%',
+                  minHeight: 0,
+                  overflowY: 'auto',
+                  overflowX: 'hidden',
+                  touchAction: 'pan-y',
+                }}
+                className="exp-bento-detail-shell flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y custom-scroll p-3.5 sm:p-5 space-y-4"
+              >
+              {/* TOP HEADER BAR (Non-fixed, scrolls inside #experience-bento-grid) */}
+              <div
+                className="px-3.5 sm:px-5 py-3 rounded-[14px] border flex flex-col lg:flex-row lg:items-center justify-between gap-3 shrink-0"
                 style={{
                   borderColor: 'var(--border-subcard, rgba(148, 163, 184, 0.25))',
                   background: 'var(--surface-secondary-bg, var(--bg-modal-header, var(--bg-subcard)))',
@@ -302,40 +309,38 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                   <RectangularBrandLogo
                     logoUrl={item.logoUrl}
                     altText={item.subCompanies}
-                    sizeClass="w-[104px] sm:w-[126px] h-[42px]"
+                    sizeClass="w-[92px] sm:w-[116px] h-[40px] shrink-0"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="card-header-sync flex items-center gap-2 min-w-0" style={{ color: headingAccent }}>
                       <span
-                        className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                        className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center shrink-0"
                         style={{
                           backgroundColor: `${headingAccent}1A`,
                           color: headingAccent,
                         }}
                       >
-                        <WebIcon name="briefcase" className="w-4 h-4" />
+                        <WebIcon name="briefcase" className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </span>
                       <h3
                         id="exp-modal-heading"
                         data-card-title="true"
-                        className="card-title-synced text-sm sm:text-lg font-bold truncate m-0"
+                        className="card-title-synced text-[calc(15px*var(--font-scale,1))] sm:text-[calc(17px*var(--font-scale,1))] font-bold truncate m-0"
                         style={{ color: headingAccent }}
                       >
                         {item.company} {item.subCompanies}
                       </h3>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 mt-1 text-xs">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-1 text-xs">
                       <span
                         className="font-medium truncate max-w-full"
                         style={{ color: 'var(--text-secondary)' }}
                       >
-                        {item.ecosystemLogos.length > 1
-                          ? `(${item.ecosystemLogos.map((e) => e.name).join(', ')})`
-                          : `${item.roleTitle} · ${item.location}`}
+                        {item.roleTitle} · {item.location}
                       </span>
                       <span
-                        className="px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0 uppercase tracking-wide border"
+                        className="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 uppercase tracking-wide border"
                         style={{
                           backgroundColor: `${headingAccent}1F`,
                           borderColor: `${headingAccent}45`,
@@ -349,7 +354,7 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                 </div>
 
                 {/* Right Controls: Xem Lộ trình Timeline + Period + Milestone Prev/Next + Close */}
-                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+                <div className="flex flex-wrap items-center justify-between lg:justify-end gap-1.5 sm:gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => {
@@ -363,7 +368,7 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                   </button>
 
                   <div
-                    className="hidden md:inline-flex items-center gap-1.5 h-9 px-3 rounded-full border text-xs font-semibold whitespace-nowrap"
+                    className="hidden sm:inline-flex items-center gap-1.5 h-8 sm:h-9 px-3 rounded-full border text-xs font-semibold whitespace-nowrap"
                     style={{
                       background: 'var(--surface-tertiary-bg, var(--bg-subcard))',
                       borderColor: 'var(--border-subcard)',
@@ -372,11 +377,12 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                   >
                     <WebIcon name="calendar" className="w-3.5 h-3.5 shrink-0" style={{ color: headingAccent }} />
                     <span>{item.period}</span>
+                    <span className="opacity-60">({item.tenure})</span>
                   </div>
 
                   <div className="flex items-center gap-1 shrink-0">
                     <span
-                      className="hidden sm:inline-block text-[11px] font-bold tabular-nums px-2 py-0.5 rounded-full border"
+                      className="text-[11px] font-bold tabular-nums px-2 py-0.5 rounded-full border"
                       style={{
                         color: 'var(--text-secondary)',
                         borderColor: 'var(--border-subcard, rgba(148, 163, 184, 0.3))',
@@ -423,25 +429,11 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                 </div>
               </div>
 
-              {/* SCROLLABLE CONTENT BODY */}
-              <div
-                id="experience-bento-grid"
-                data-no-wheel-horizontal="true"
-                data-scrollable="true"
-                style={{
-                  flex: '1 1 0%',
-                  minHeight: 0,
-                  overflowY: 'auto',
-                  overflowX: 'hidden',
-                  touchAction: 'pan-y',
-                }}
-                className="exp-bento-detail-shell flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y custom-scroll p-3.5 sm:p-5 space-y-4"
-              >
-                {/* 1. TOP BANNER HEADER (Matching mockup layout) */}
+                {/* 1. TOP BANNER HEADER (Compact balanced height inside detail card) */}
                 <div
                   data-section-card="true"
                   data-card-level="2"
-                  className="exp-section-card rounded-[16px] border border-[var(--border-subcard)] relative overflow-hidden p-4 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4"
+                  className="exp-section-card rounded-[16px] border border-[var(--border-subcard)] relative overflow-hidden p-3.5 sm:p-5 min-h-[116px] sm:min-h-[136px] flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4"
                   style={{
                     background: 'var(--surface-secondary-bg, var(--bg-subcard))',
                   }}
@@ -451,26 +443,26 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                       src={item.bannerUrl}
                       alt={item.subCompanies}
                       fallbackText={item.subCompanies}
-                      className="w-full h-full object-cover object-center opacity-30 md:opacity-90"
+                      className="w-full h-full object-cover object-center opacity-25 md:opacity-90"
                     />
                     <div
                       aria-hidden="true"
                       className="absolute inset-0"
                       style={{
                         background:
-                          'linear-gradient(90deg, color-mix(in srgb, var(--bg-card, #0f172a) 95%, transparent) 0%, color-mix(in srgb, var(--bg-card, #0f172a) 70%, transparent) 50%, transparent 100%)',
+                          'linear-gradient(90deg, color-mix(in srgb, var(--bg-card, #0f172a) 95%, transparent) 0%, color-mix(in srgb, var(--bg-card, #0f172a) 72%, transparent) 52%, transparent 100%)',
                       }}
                     />
                   </div>
 
-                  <div className="relative z-10 flex flex-col gap-3 max-w-2xl w-full">
-                    <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="relative z-10 flex flex-col gap-2.5 max-w-2xl w-full">
+                    <div className="flex flex-wrap items-center gap-2">
                       {item.ecosystemLogos.map((eco: EcosystemLogo, idx: number) => (
                         <RectangularBrandLogo
                           key={idx}
                           logoUrl={eco.src}
                           altText={eco.name}
-                          sizeClass="w-[84px] sm:w-[98px] h-[28px]"
+                          sizeClass="w-[80px] sm:w-[94px] h-[26px]"
                         />
                       ))}
                     </div>
@@ -478,7 +470,7 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                     <div className="card-header-sync" style={{ color: headingAccent }}>
                       <h2
                         data-card-title="true"
-                        className="card-title-synced text-base sm:text-2xl font-bold leading-tight m-0 [text-wrap:balance]"
+                        className="card-title-synced text-[calc(15px*var(--font-scale,1))] sm:text-[calc(17px*var(--font-scale,1))] font-bold leading-snug m-0 [text-wrap:balance]"
                         style={{ color: headingAccent }}
                       >
                         {isEn
@@ -487,11 +479,11 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                       </h2>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                       {industryChips.map((chip, idx) => (
                         <span
                           key={idx}
-                          className="px-3 py-1 rounded-full text-xs font-bold border shadow-xs inline-flex items-center gap-1.5"
+                          className="px-2.5 py-0.5 rounded-full text-xs font-bold border shadow-xs inline-flex items-center gap-1.5"
                           style={{
                             backgroundColor: `${headingAccent}1A`,
                             borderColor: `${headingAccent}45`,
@@ -506,124 +498,168 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                   </div>
                 </div>
 
-                {/* 2. SECTION 1: DỰ ÁN TIÊU BIỂU TRONG LĨNH VỰC */}
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 px-1">
-                    <span
-                      className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                      style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}
-                    >
-                      <WebIcon name="building-2" className="w-4 h-4" />
-                    </span>
-                    <h3
-                      className="text-sm sm:text-base font-bold m-0"
-                      style={{ color: headingAccent }}
-                    >
-                      {isEn ? 'Featured Project in Domain' : 'Dự án tiêu biểu trong lĩnh vực'}
-                    </h3>
-                  </div>
-
+                {/* 2. OVERVIEW BENTO ROW: HÀNH TRÌNH SỰ NGHIỆP (7 cols) + HỆ SINH THÁI & LĨNH VỰC (5 cols) */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
+                  {/* Left 7 cols: Career Journey & Milestones */}
                   <div
                     data-section-card="true"
                     data-card-level="2"
-                    className="exp-section-card rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                    className="lg:col-span-7 exp-section-card rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] flex flex-col justify-between gap-3.5"
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <RectangularBrandLogo
-                        logoUrl={item.logoUrl}
-                        altText={item.subCompanies}
-                        sizeClass="w-[96px] sm:w-[112px] h-[38px] shrink-0"
-                      />
-                      <div className="min-w-0">
-                        <div
-                          className="text-sm sm:text-base font-bold truncate"
-                          style={{ color: 'var(--text-primary)' }}
+                    <div className="space-y-3">
+                      <div className="card-header-sync flex items-center justify-between gap-2 pb-2 border-b border-[var(--border-subcard)]">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                            style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}
+                          >
+                            <WebIcon name="milestone" className="w-4 h-4" />
+                          </span>
+                          <h3
+                            data-card-title="true"
+                            className="card-title-synced text-[calc(15px*var(--font-scale,1))] sm:text-[calc(16px*var(--font-scale,1))] font-bold m-0"
+                            style={{ color: headingAccent }}
+                          >
+                            {isEn ? 'Career Journey & Milestones' : 'Hành trình sự nghiệp & Cột mốc'}
+                          </h3>
+                        </div>
+                        <span
+                          className="text-[11px] font-bold px-2.5 py-0.5 rounded-full border shrink-0"
+                          style={{
+                            backgroundColor: `${headingAccent}14`,
+                            borderColor: `${headingAccent}38`,
+                            color: headingAccent,
+                          }}
                         >
-                          {item.company} ({item.subCompanies})
-                        </div>
-                        <div className="text-xs truncate mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-                          {item.roleTitle} • {item.period} ({item.tenure})
-                        </div>
+                          {item.period}
+                        </span>
                       </div>
+
+                      <ul className="space-y-2.5 m-0 p-0 list-none">
+                        {item.intro.map((pillar: MilestoneIntro, idx: number) => (
+                          <li key={idx} className="flex items-start gap-2.5">
+                            <span
+                              className="w-2 h-2 rounded-full shrink-0 mt-2"
+                              style={{ backgroundColor: headingAccent }}
+                            />
+                            <div className="min-w-0 flex-1 leading-relaxed">
+                              <span className="font-bold text-[calc(14px*var(--font-scale,1))]" style={{ color: headingAccent }}>
+                                {pillar.title}:{' '}
+                              </span>
+                              <span className="text-[calc(14px*var(--font-scale,1))]" style={{ color: 'var(--text-primary)' }}>
+                                {pillar.desc}
+                              </span>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
+                    {/* Highlighted Quote Box */}
+                    <div
+                      data-subcard="true"
+                      data-card-level="3"
+                      className="exp-inner-tile rounded-xl p-3 border border-dashed border-[var(--border-subcard)] flex items-start gap-2.5"
+                      style={{ backgroundColor: `${headingAccent}0D` }}
+                    >
+                      <WebIcon name="quote" className="w-4 h-4 shrink-0 mt-0.5" style={{ color: headingAccent }} />
+                      <p className="text-[calc(13.5px*var(--font-scale,1))] leading-relaxed m-0 italic font-medium" style={{ color: 'var(--text-primary)' }}>
+                        {item.highlightText}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Right 5 cols: Featured Project & Ecosystem */}
+                  <div
+                    data-section-card="true"
+                    data-card-level="2"
+                    className="lg:col-span-5 exp-section-card rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] flex flex-col justify-between gap-3"
+                  >
+                    <div className="card-header-sync flex items-center justify-between gap-2 pb-2 border-b border-[var(--border-subcard)]">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span
+                          className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                          style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}
+                        >
+                          <WebIcon name="building-2" className="w-4 h-4" />
+                        </span>
+                        <h3
+                          data-card-title="true"
+                          className="card-title-synced text-[calc(15px*var(--font-scale,1))] sm:text-[calc(16px*var(--font-scale,1))] font-bold m-0 truncate"
+                          style={{ color: headingAccent }}
+                        >
+                          {isEn ? 'Domain & Ecosystem' : 'Dự án tiêu biểu & Hệ sinh thái'}
+                        </h3>
+                      </div>
                       <span
-                        className="px-3 py-1 rounded-full text-xs font-bold border"
-                        style={{
-                          backgroundColor: `${headingAccent}15`,
-                          borderColor: `${headingAccent}40`,
-                          color: headingAccent,
-                        }}
-                      >
-                        {item.tag}
-                      </span>
-                      <span
-                        className="px-3 py-1 rounded-full text-xs font-bold border"
+                        className="px-2 py-0.5 rounded-full text-[11px] font-bold border shrink-0"
                         style={{
                           backgroundColor: 'var(--surface-tertiary-bg, var(--bg-subcard))',
                           borderColor: 'var(--border-subcard)',
                           color: 'var(--text-secondary)',
                         }}
                       >
-                        {item.location}
+                        {item.tenure}
                       </span>
                     </div>
-                  </div>
-                </div>
 
-                {/* 3. SECTION 2: HÀNH TRÌNH SỰ NGHIỆP & CỘT MỐC */}
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 px-1">
-                    <span
-                      className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                      style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}
-                    >
-                      <WebIcon name="milestone" className="w-4 h-4" />
-                    </span>
-                    <h3
-                      className="text-sm sm:text-base font-bold m-0"
-                      style={{ color: headingAccent }}
-                    >
-                      {isEn ? 'Career Journey & Milestones' : 'Hành trình sự nghiệp & Cột mốc'}
-                    </h3>
-                  </div>
-
-                  <div
-                    data-section-card="true"
-                    data-card-level="2"
-                    className="exp-section-card rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] space-y-3.5"
-                  >
-                    <ul className="space-y-2.5 m-0 p-0 list-none">
-                      {item.intro.map((pillar: MilestoneIntro, idx: number) => (
-                        <li key={idx} className="flex items-start gap-3">
-                          <span
-                            className="w-2 h-2 rounded-full shrink-0 mt-2"
-                            style={{ backgroundColor: headingAccent }}
-                          />
-                          <div className="min-w-0 flex-1">
-                            <span className="font-bold text-xs sm:text-[13px]" style={{ color: headingAccent }}>
-                              {pillar.title}:{' '}
-                            </span>
-                            <span className="text-xs sm:text-[13px] leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                              {pillar.desc}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 flex-1 content-start">
+                      {activityItems.slice(0, 4).map((act) => {
+                        const actColor = getAccessibleHex(act.accentColor, resolvedIsDark);
+                        return (
+                          <div
+                            key={act.id}
+                            data-subcard="true"
+                            data-card-level="3"
+                            className="exp-inner-tile rounded-xl px-3 py-2.5 border border-[var(--border-subcard)] flex items-center justify-between gap-2.5"
+                          >
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              {act.logoSrc ? (
+                                <RectangularBrandLogo
+                                  logoUrl={act.logoSrc}
+                                  altText={act.name}
+                                  sizeClass="w-[56px] h-[24px] shrink-0"
+                                />
+                              ) : (
+                                <span
+                                  className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                                  style={{ backgroundColor: `${actColor}1A`, color: actColor }}
+                                >
+                                  <WebIcon name={act.iconName} className="w-3.5 h-3.5" />
+                                </span>
+                              )}
+                              <div className="min-w-0">
+                                <div className="text-[calc(13.5px*var(--font-scale,1))] font-bold truncate" style={{ color: 'var(--text-primary)' }}>
+                                  {act.name}
+                                </div>
+                                <div className="text-[calc(12px*var(--font-scale,1))] truncate" style={{ color: 'var(--text-secondary)' }}>
+                                  {act.subtitle}
+                                </div>
+                              </div>
+                            </div>
+                            <span
+                              className="px-2 py-0.5 rounded-full text-[10.5px] font-bold border shrink-0 max-w-[110px] truncate"
+                              style={{
+                                backgroundColor: `${actColor}14`,
+                                borderColor: `${actColor}38`,
+                                color: actColor,
+                              }}
+                            >
+                              {act.badge}
                             </span>
                           </div>
-                        </li>
-                      ))}
-                    </ul>
+                        );
+                      })}
+                    </div>
 
-                    {/* Highlighted Quote Box */}
-                    <div
-                      data-subcard="true"
-                      data-card-level="3"
-                      className="exp-inner-tile rounded-xl p-3.5 border border-dashed border-[var(--border-subcard)] flex items-start gap-3"
-                      style={{ backgroundColor: `${headingAccent}0D` }}
-                    >
-                      <WebIcon name="quote" className="w-5 h-5 shrink-0 mt-0.5" style={{ color: headingAccent }} />
-                      <p className="text-xs sm:text-[13px] leading-relaxed m-0 italic font-medium" style={{ color: 'var(--text-primary)' }}>
-                        {item.highlightText}
-                      </p>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                      <span className="inline-flex items-center gap-1.5 font-medium">
+                        <WebIcon name="map-pin" className="w-3.5 h-3.5 shrink-0" style={{ color: headingAccent }} />
+                        {item.location}
+                      </span>
+                      <span className="font-semibold" style={{ color: headingAccent }}>
+                        {item.roleTitle}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -642,7 +678,7 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                           01
                         </span>
                         <WebIcon name="briefcase" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
-                        <h4 data-card-title="true" className="card-title-synced text-sm sm:text-base font-bold m-0" style={{ color: headingAccent }}>
+                        <h4 data-card-title="true" className="card-title-synced text-[calc(16px*var(--font-scale,1))] font-bold m-0" style={{ color: headingAccent }}>
                           {isEn ? 'OPERATIONAL MANAGEMENT' : 'QUẢN LÝ VẬN HÀNH'}
                         </h4>
                       </div>
@@ -655,10 +691,10 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                           <WebIcon name="headphones" className="w-4 h-4" />
                         </span>
                         <div>
-                          <div data-subcard-title="true" className="subcard-title-synced text-xs font-bold leading-snug" style={{ color: 'var(--text-primary)' }}>
+                          <div data-subcard-title="true" className="subcard-title-synced text-[calc(14px*var(--font-scale,1))] font-bold leading-snug" style={{ color: 'var(--text-primary)' }}>
                             {isEn ? 'Customer Service Operations Center' : 'Quản lý và vận hành Trung tâm dịch vụ khách hàng'}
                           </div>
-                          <div className="text-[11px] text-[var(--text-secondary)] mt-1">
+                          <div className="text-[calc(12px*var(--font-scale,1))] text-[var(--text-secondary)] mt-1">
                             {item.scaleDesc}
                           </div>
                         </div>
@@ -669,10 +705,10 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                           <WebIcon name="users" className="w-4 h-4" />
                         </span>
                         <div>
-                          <div data-subcard-title="true" className="subcard-title-synced text-xs font-bold leading-snug" style={{ color: 'var(--text-primary)' }}>
+                          <div data-subcard-title="true" className="subcard-title-synced text-[calc(14px*var(--font-scale,1))] font-bold leading-snug" style={{ color: 'var(--text-primary)' }}>
                             {isEn ? 'Team scale 20+ members' : 'Quản trị nhân sự với quy mô từ 20 nhân sự trở lên'}
                           </div>
-                          <div className="text-[11px] text-[var(--text-secondary)] mt-1">
+                          <div className="text-[calc(12px*var(--font-scale,1))] text-[var(--text-secondary)] mt-1">
                             {item.roleTitle}
                           </div>
                         </div>
@@ -692,7 +728,7 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                           02
                         </span>
                         <WebIcon name="bar-chart-3" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
-                        <h4 data-card-title="true" className="card-title-synced text-sm sm:text-base font-bold m-0" style={{ color: headingAccent }}>
+                        <h4 data-card-title="true" className="card-title-synced text-[calc(16px*var(--font-scale,1))] font-bold m-0" style={{ color: headingAccent }}>
                           {isEn ? 'KPI RESULTS' : 'KẾT QUẢ KPI'}
                         </h4>
                       </div>
@@ -705,10 +741,10 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                         return (
                           <div key={idx} data-subcard="true" data-card-level="3" className="exp-inner-tile rounded-xl p-2.5 border border-[var(--border-subcard)] flex flex-col justify-between gap-1.5">
                             <div className="flex items-center justify-between gap-2">
-                              <span data-subcard-title="true" className="subcard-title-synced text-xs font-semibold truncate" style={{ color: barColor }}>
+                              <span data-subcard-title="true" className="subcard-title-synced text-[calc(14px*var(--font-scale,1))] font-semibold truncate" style={{ color: barColor }}>
                                 {kpi.label}
                               </span>
-                              <span className="font-bold font-mono tabular-nums shrink-0 px-2 py-0.5 rounded-full text-[11px]" style={{ backgroundColor: `${barColor}18`, color: barColor }}>
+                              <span className="font-bold font-mono tabular-nums shrink-0 px-2 py-0.5 rounded-full text-[calc(12px*var(--font-scale,1))]" style={{ backgroundColor: `${barColor}18`, color: barColor }}>
                                 {kpi.displayValue}
                               </span>
                             </div>
@@ -733,20 +769,25 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                           03
                         </span>
                         <WebIcon name="list-checks" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
-                        <h4 data-card-title="true" className="card-title-synced text-sm sm:text-base font-bold m-0" style={{ color: headingAccent }}>
+                        <h4 data-card-title="true" className="card-title-synced text-[calc(16px*var(--font-scale,1))] font-bold m-0" style={{ color: headingAccent }}>
                           {isEn ? 'OPERATED TASKS' : 'CÔNG VIỆC ĐÃ VẬN HÀNH'}
                         </h4>
                       </div>
                       <WebIcon name="chevron-right" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
                     </div>
 
-                    <div className="flex flex-col gap-1.5 flex-1 justify-center">
+                    <div
+                      className={cn(
+                        'grid gap-2 flex-1 content-start',
+                        item.tasks.length > 3 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
+                      )}
+                    >
                       {item.tasks.map((task: string, idx: number) => (
-                        <div key={idx} data-subcard="true" data-card-level="3" className="exp-inner-tile rounded-lg px-2.5 py-1.5 border border-[var(--border-subcard)] flex items-center gap-2">
-                          <span className="w-4 h-4 rounded flex items-center justify-center shrink-0" style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}>
+                        <div key={idx} data-subcard="true" data-card-level="3" className="exp-inner-tile rounded-xl px-3 py-2 border border-[var(--border-subcard)] flex items-start gap-2">
+                          <span className="w-4 h-4 rounded flex items-center justify-center shrink-0 mt-0.5" style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}>
                             <WebIcon name="check" className="w-3 h-3" />
                           </span>
-                          <span className="text-xs font-medium truncate" style={{ color: 'var(--text-primary)' }}>
+                          <span className="text-[calc(13.5px*var(--font-scale,1))] font-medium leading-snug" style={{ color: 'var(--text-primary)' }}>
                             {cleanTaskLabel(task)}
                           </span>
                         </div>
@@ -766,14 +807,14 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                           04
                         </span>
                         <WebIcon name="flag" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
-                        <h4 data-card-title="true" className="card-title-synced text-sm sm:text-base font-bold m-0" style={{ color: headingAccent }}>
+                        <h4 data-card-title="true" className="card-title-synced text-[calc(16px*var(--font-scale,1))] font-bold m-0" style={{ color: headingAccent }}>
                           {isEn ? 'KEY PROJECTS' : 'DỰ ÁN TRỌNG ĐIỂM'}
                         </h4>
                       </div>
                       <WebIcon name="chevron-right" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
                     </div>
 
-                    <div className="flex flex-col gap-1.5 flex-1 justify-center">
+                    <div className="flex flex-col gap-2 flex-1 justify-start">
                       {item.projects.map((proj: string, idx: number) =>
                         onOpenProjectFromJob ? (
                           <button
@@ -785,20 +826,20 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                               SoundEngine.playTap();
                               onOpenProjectFromJob(proj);
                             }}
-                            className="exp-inner-tile w-full rounded-lg px-2.5 py-2 border border-[var(--border-subcard)] hover:border-[var(--color-primary)] flex items-center justify-between gap-2 text-left transition-colors cursor-pointer"
+                            className="exp-inner-tile w-full rounded-xl px-3 py-2.5 border border-[var(--border-subcard)] hover:border-[var(--color-primary)] flex items-center justify-between gap-2 text-left transition-colors cursor-pointer"
                           >
-                            <span className="subcard-header-sync flex items-center gap-2 min-w-0" style={{ color: headingAccent }}>
-                              <WebIcon name="folder" className="w-3.5 h-3.5 shrink-0" style={{ color: headingAccent }} />
-                              <span data-subcard-title="true" className="subcard-title-synced text-xs font-medium truncate" style={{ color: headingAccent }}>
+                            <span className="subcard-header-sync flex items-start gap-2 min-w-0" style={{ color: headingAccent }}>
+                              <WebIcon name="folder" className="w-4 h-4 shrink-0 mt-0.5" style={{ color: headingAccent }} />
+                              <span data-subcard-title="true" className="subcard-title-synced text-[calc(13.5px*var(--font-scale,1))] font-medium leading-snug" style={{ color: headingAccent }}>
                                 {proj}
                               </span>
                             </span>
-                            <WebIcon name="arrow-up-right" className="w-3.5 h-3.5 shrink-0" style={{ color: headingAccent }} />
+                            <WebIcon name="arrow-up-right" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
                           </button>
                         ) : (
-                          <div key={idx} data-subcard="true" data-card-level="3" className="exp-inner-tile rounded-lg px-2.5 py-2 border border-[var(--border-subcard)] flex items-center gap-2">
-                            <WebIcon name="folder" className="w-3.5 h-3.5 shrink-0" style={{ color: headingAccent }} />
-                            <span data-subcard-title="true" className="subcard-title-synced text-xs font-medium truncate" style={{ color: headingAccent }}>
+                          <div key={idx} data-subcard="true" data-card-level="3" className="exp-inner-tile rounded-xl px-3 py-2.5 border border-[var(--border-subcard)] flex items-start gap-2">
+                            <WebIcon name="folder" className="w-4 h-4 shrink-0 mt-0.5" style={{ color: headingAccent }} />
+                            <span data-subcard-title="true" className="subcard-title-synced text-[calc(13.5px*var(--font-scale,1))] font-medium leading-snug" style={{ color: headingAccent }}>
                               {proj}
                             </span>
                           </div>
@@ -819,28 +860,28 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                           05
                         </span>
                         <WebIcon name="shield-check" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
-                        <h4 data-card-title="true" className="card-title-synced text-sm sm:text-base font-bold m-0" style={{ color: headingAccent }}>
+                        <h4 data-card-title="true" className="card-title-synced text-[calc(16px*var(--font-scale,1))] font-bold m-0" style={{ color: headingAccent }}>
                           {isEn ? 'QUALITY COMMITMENT' : 'CAM KẾT CHẤT LƯỢNG'}
                         </h4>
                       </div>
                       <WebIcon name="chevron-right" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
                     </div>
 
-                    <div className="flex flex-col gap-2 flex-1 justify-center">
-                      <div data-subcard="true" data-card-level="3" className="exp-inner-tile rounded-xl p-3 border border-[var(--border-subcard)] flex items-start gap-2.5">
-                        <span className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5" style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}>
+                    <div className="flex flex-col gap-2.5 flex-1">
+                      <div data-subcard="true" data-card-level="3" className="exp-inner-tile flex-1 rounded-xl p-3.5 border border-[var(--border-subcard)] flex items-center gap-3">
+                        <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}>
                           <WebIcon name="check-circle" className="w-4 h-4" />
                         </span>
-                        <div className="text-xs sm:text-[13px] leading-relaxed font-medium" style={{ color: 'var(--text-primary)' }}>
+                        <div className="text-[calc(14px*var(--font-scale,1))] leading-relaxed font-medium" style={{ color: 'var(--text-primary)' }}>
                           {isEn ? 'Sustainable customer service quality excellence.' : 'Giao quan điểm dịch vụ khách hàng bền vững.'}
                         </div>
                       </div>
 
-                      <div data-subcard="true" data-card-level="3" className="exp-inner-tile rounded-xl p-3 border border-[var(--border-subcard)] flex items-start gap-2.5">
-                        <span className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5" style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}>
+                      <div data-subcard="true" data-card-level="3" className="exp-inner-tile flex-1 rounded-xl p-3.5 border border-[var(--border-subcard)] flex items-center gap-3">
+                        <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}>
                           <WebIcon name="shield" className="w-4 h-4" />
                         </span>
-                        <div className="text-xs sm:text-[13px] leading-relaxed font-medium" style={{ color: 'var(--text-primary)' }}>
+                        <div className="text-[calc(14px*var(--font-scale,1))] leading-relaxed font-medium" style={{ color: 'var(--text-primary)' }}>
                           {isEn ? 'Preserve & grow core business values alongside customers.' : 'Bảo toàn & phát triển giá trị cốt lõi cùng khách hàng và doanh nghiệp.'}
                         </div>
                       </div>
@@ -859,11 +900,38 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                           06
                         </span>
                         <WebIcon name="camera" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
-                        <h4 data-card-title="true" className="card-title-synced text-sm sm:text-base font-bold m-0" style={{ color: headingAccent }}>
+                        <h4 data-card-title="true" className="card-title-synced text-[calc(16px*var(--font-scale,1))] font-bold m-0" style={{ color: headingAccent }}>
                           {isEn ? 'WORKPLACE MEMORIES' : 'KỶ NIỆM TRONG CÔNG VIỆC'}
                         </h4>
                       </div>
-                      <WebIcon name="chevron-right" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
+                      {carouselPhotos.length > 1 ? (
+                        <div className="flex items-center gap-1 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              SoundEngine.playTap();
+                              setCarouselPhotoIndex((prev) => (prev - 1 + carouselPhotos.length) % carouselPhotos.length);
+                            }}
+                            aria-label={isEn ? 'Previous photo' : 'Ảnh trước'}
+                            className="ums-surface-btn w-7 h-7 rounded-full border flex items-center justify-center cursor-pointer hover:scale-105 transition-transform"
+                          >
+                            <WebIcon name="chevron-left" className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              SoundEngine.playTap();
+                              setCarouselPhotoIndex((prev) => (prev + 1) % carouselPhotos.length);
+                            }}
+                            aria-label={isEn ? 'Next photo' : 'Ảnh tiếp'}
+                            className="ums-surface-btn w-7 h-7 rounded-full border flex items-center justify-center cursor-pointer hover:scale-105 transition-transform"
+                          >
+                            <WebIcon name="chevron-right" className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      ) : (
+                        <WebIcon name="chevron-right" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
+                      )}
                     </div>
 
                     {featuredPhoto && (
@@ -881,7 +949,7 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                             setLightboxIndex(safeCarouselIndex);
                           }
                         }}
-                        className="relative w-full h-[180px] sm:h-[210px] rounded-[10px] overflow-hidden cursor-pointer group"
+                        className="relative flex-1 w-full min-h-[190px] sm:min-h-[220px] rounded-[12px] overflow-hidden cursor-pointer group"
                       >
                         <SafeImage
                           src={featuredPhoto.src}
@@ -889,13 +957,13 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                           fallbackText={featuredPhoto.title}
                           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                         />
-                        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none" />
-                        <div className="absolute bottom-0 inset-x-0 p-3 z-10 flex items-center justify-between text-white">
+                        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none" />
+                        <div className="absolute bottom-0 inset-x-0 p-3 z-10 flex items-end justify-between gap-2 text-white">
                           <div className="min-w-0">
-                            <div className="text-xs font-bold truncate">{featuredPhoto.title}</div>
-                            <div className="text-[11px] text-white/80 truncate">{featuredPhoto.desc}</div>
+                            <div className="text-[calc(14px*var(--font-scale,1))] font-bold truncate">{featuredPhoto.title}</div>
+                            <div className="text-[calc(12px*var(--font-scale,1))] text-white/80 truncate">{featuredPhoto.desc}</div>
                           </div>
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/20 backdrop-blur-xs shrink-0">
+                          <span className="px-2 py-0.5 rounded-full text-[calc(12px*var(--font-scale,1))] font-bold bg-white/20 backdrop-blur-xs shrink-0 tabular-nums">
                             {safeCarouselIndex + 1}/{carouselPhotos.length}
                           </span>
                         </div>

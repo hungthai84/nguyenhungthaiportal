@@ -699,7 +699,7 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
           data-video-id={activeVideoId}
           className="bento-card glass-card relative flex flex-col w-full h-full min-h-[260px] md:min-h-0 max-h-full min-w-0 self-stretch rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 z-30 text-left overflow-hidden"
         >
-          <div className="relative flex-1 w-full h-full min-h-[260px] rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
+          <div className="relative flex-1 w-full h-full min-h-[260px] rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-[var(--bg-card)]">
             {/* Lớp nền Video Phỏng vấn: Video 1 (mặc định tắt tiếng, vòng lặp) & Video 2 (phát mở tiếng khi bấm Phát Video) */}
             <div
               id="interview-video-background-layer"

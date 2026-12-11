@@ -1443,16 +1443,28 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                         {/* HÀNG ĐÁY 1 DÒNG: TEXT BÊN TRÁI · NÚT ĐIỀU KHIỂN BÊN PHẢI */}
                         <div
                           id="intro-video-bottom-bar"
-                          className="absolute bottom-3 sm:bottom-4 inset-x-3.5 sm:inset-x-5 z-20 flex flex-row flex-nowrap items-end sm:items-center justify-between gap-2.5 sm:gap-4 pointer-events-none"
+                          className="absolute bottom-0 inset-x-0 px-3.5 sm:px-5 pt-10 pb-3 sm:pb-4 z-20 flex flex-row flex-nowrap items-end sm:items-center justify-between gap-2.5 sm:gap-4 pointer-events-none rounded-b-[inherit]"
+                          style={{
+                            background: 'linear-gradient(to top, rgba(2, 6, 23, 0.88) 0%, rgba(2, 6, 23, 0.52) 58%, transparent 100%)',
+                          }}
                         >
                           <div className="min-w-0 flex-1 text-left">
-                            <p className="typo-badge font-semibold tracking-[0.06em] text-sky-200/95 drop-shadow m-0 mb-0.5 truncate">
+                            <p
+                              className="typo-badge font-semibold tracking-[0.06em] drop-shadow m-0 mb-0.5 truncate"
+                              style={{ color: '#bae6fd' }}
+                            >
                               Hồ Sơ Cá Nhân · Interactive Profile
                             </p>
-                            <h3 className="typo-h3 sm:text-xl font-extrabold text-white tracking-tight drop-shadow-md m-0 truncate">
+                            <h3
+                              className="typo-h3 sm:text-xl font-extrabold tracking-tight drop-shadow-md m-0 truncate"
+                              style={{ color: '#ffffff' }}
+                            >
                               Giới thiệu Nguyễn Hùng Thái
                             </h3>
-                            <p className="typo-caption sm:text-sm text-slate-100/95 mt-0.5 drop-shadow m-0 truncate">
+                            <p
+                              className="typo-caption sm:text-sm mt-0.5 drop-shadow m-0 truncate"
+                              style={{ color: '#f1f5f9' }}
+                            >
                               Head of CS &amp; CX Operations · 22+ năm kinh nghiệm thực chiến
                             </p>
                           </div>
@@ -1538,7 +1550,7 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                   <div
                     id="about-personal-bento-grid"
                     data-view-mode="bento-grid-card"
-                    className="about-info-grid about-personal-bento-grid grid grid-cols-6 gap-2.5 w-full min-w-0 flex-1 min-h-0 overflow-y-auto overflow-x-hidden glass-scrollbar pr-0.5 content-start items-start relative z-10"
+                    className="about-info-grid about-personal-bento-grid grid grid-cols-6 gap-2.5 w-full min-w-0 flex-1 min-h-0 overflow-y-auto overflow-x-hidden glass-scrollbar pr-0.5 content-start items-stretch relative z-10"
                   >
                     {personalBentoItems.map((item) => {
                       const IconComp = item.icon;

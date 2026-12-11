@@ -456,25 +456,21 @@ export const ContactView: React.FC<ContactViewProps> = React.memo(
                       src={GOOGLE_CALENDAR_BOOKING_URL}
                       onLoad={() => setIsCalendarLoaded(true)}
                       loading="eager"
-                      scrolling="no"
+                      scrolling="yes"
                       allow="clipboard-write"
                       referrerPolicy="no-referrer-when-downgrade"
                       style={{
                         position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        right: '-24px',
-                        bottom: '-76px',
+                        inset: 0,
                         display: 'block',
                         border: 0,
                         borderRadius: 'var(--subcard-radius, 14px)',
-                        width: 'calc(100% + 24px)',
-                        height: 'calc(100% + 76px)',
+                        width: '100%',
+                        height: '100%',
                         minWidth: 0,
                         minHeight: 0,
                         padding: '0px',
                         margin: '0px',
-                        overflow: 'hidden',
                         backgroundColor: '#ffffff',
                       }}
                       width="100%"

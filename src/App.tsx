@@ -5,7 +5,9 @@ import { Footer } from './components/layout/Footer';
 import { MobileTopBarAndFloatingNav } from './components/layout/MobileTopBarAndFloatingNav';
 import { HomeView } from './components/views/HomeView';
 import { GlobalLoadingOverlay } from './components/common/GlobalLoadingOverlay';
+import { PageIntroReveal } from './components/common/PageIntroReveal';
 import { MaterialBackgroundTransition } from './components/layout/MaterialBackgroundTransition';
+import { useLanguage } from './context/LanguageContext';
 
 import { MapLocation } from './data/aboutData';
 import { ExperienceMilestone } from './data/experience';
@@ -102,7 +104,7 @@ const PAGE_SLIDE_COUNTS: Record<number, number> = {
   1: 1,
   2: 2,
   5: 1,
-  10: 2,
+  10: 1,
 };
 
 const WEBSITE_ROOT_STYLE: React.CSSProperties = {
@@ -167,6 +169,7 @@ const MOTION_PAGE_TRANSITION = {
 };
 
 export default function App() {
+  const { language } = useLanguage();
   const [currentTabIndex, setCurrentTabIndex] = useState<number>(0);
 
   const [mapLocation, setMapLocation] = useState<MapLocation | null>(null);
@@ -1369,7 +1372,9 @@ export default function App() {
             className="tab-content-host w-full h-full flex flex-col items-center flex-1 min-h-0 overflow-visible"
           >
             <Suspense fallback={<GlobalLoadingOverlay />}>
-              {activeViewElement}
+              <PageIntroReveal key={currentTabIndex} tabIndex={currentTabIndex} isEn={language === 'en'}>
+                {activeViewElement}
+              </PageIntroReveal>
             </Suspense>
           </motion.div>
         </AnimatePresence>

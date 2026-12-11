@@ -550,10 +550,10 @@ export const Header: React.FC<HeaderProps> = React.memo(({
           );
           const titleEnd = titleEl.offsetLeft + titleWidth;
           const targetX = Math.min(
-            btnWidth - 14,
+            btnWidth - 4,
             Math.max(52, Math.round(titleEnd + clearancePx))
           );
-          const overlapMl = -Math.max(14, Math.round(btnWidth - targetX));
+          const overlapMl = -Math.max(4, Math.round(btnWidth - targetX));
           slotEl.style.setProperty('--after-prev-ml', `${overlapMl}px`);
         }
       };

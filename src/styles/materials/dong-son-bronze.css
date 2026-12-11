@@ -63,13 +63,14 @@ html[data-ums="active"][data-material-id="dong-son-bronze"][data-material-appear
   .horoscope-cosmic-universe .luopan-ring-surface,
   [id^="letter-card-"]
 ):not(#pdf-page-container):not(#card-main-letter-content) {
-  background-color: #EFE3C8;
+  background-color: #D8B778;
   background-image:
-    linear-gradient(148deg, rgba(252, 246, 232, 0.88) 0%, rgba(239, 224, 192, 0.85) 54%, rgba(226, 206, 164, 0.86) 100%),
+    radial-gradient(circle at 50% 35%, rgba(255, 240, 198, 0.34) 0%, rgba(214, 174, 102, 0.14) 52%, rgba(145, 104, 42, 0.24) 100%),
+    linear-gradient(148deg, rgba(246, 227, 182, 0.62) 0%, rgba(224, 191, 128, 0.56) 54%, rgba(206, 168, 100, 0.60) 100%),
     var(--dongson-light-tex);
-  background-size: 100% 100%, 440px auto;
-  background-position: center, center;
-  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 100% 100%, 440px auto;
+  background-position: center, center, center;
+  background-repeat: no-repeat, no-repeat, repeat;
   border: 1.5px solid var(--dongson-light-border);
   outline: 1px solid var(--dongson-light-etch);
   outline-offset: -5px;
@@ -122,16 +123,22 @@ html[data-ums="active"][data-material-id="dong-son-bronze"][data-material-appear
   .theme-modal-card,
   .horoscope-cosmic-universe .scroll-parchment,
   .nht-bento-item,
-  #letter-career-journey-card
-):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):not(#project-detail-banner):not(#card-main-letter-content):not([data-multicolor-bento="true"]),
+  #letter-career-journey-card,
+  .hero-banner,
+  .banner-card,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner
+):not(.page-main-card):not([data-main-card="true"]):not(#card-main-letter-content):not([data-multicolor-bento="true"]),
 html[data-ums="active"][data-material-id="dong-son-bronze"][data-material-appearance="light"] #contact-hero-banner {
-  background-color: #F6EEDB;
+  background-color: #E2C58B;
   background-image:
-    linear-gradient(148deg, rgba(255, 251, 240, 0.90) 0%, rgba(245, 234, 208, 0.87) 56%, rgba(235, 219, 184, 0.88) 100%),
+    radial-gradient(circle at 50% 30%, rgba(255, 244, 210, 0.36) 0%, rgba(222, 186, 118, 0.14) 55%, rgba(154, 112, 46, 0.22) 100%),
+    linear-gradient(148deg, rgba(250, 234, 196, 0.64) 0%, rgba(232, 202, 144, 0.58) 56%, rgba(214, 178, 114, 0.62) 100%),
     var(--dongson-light-tex);
-  background-size: 100% 100%, 380px auto;
-  background-position: center, center;
-  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 100% 100%, 380px auto;
+  background-position: center, center, center;
+  background-repeat: no-repeat, no-repeat, repeat;
   border: 1.5px solid var(--dongson-light-border-soft);
   outline: 1px solid var(--dongson-light-etch-soft);
   outline-offset: -4px;
@@ -185,9 +192,9 @@ html[data-ums="active"][data-material-id="dong-son-bronze"][data-material-appear
   .nht-timeline-item,
   [data-letter-pillar]
 ):not(#card-main-letter-content):not([data-multicolor-bento="true"]):not(#pdf-page-container):not(#pdf-page-container *) {
-  background-color: #FBF6EA;
+  background-color: #ECD49F;
   background-image:
-    linear-gradient(150deg, rgba(255, 253, 247, 0.92) 0%, rgba(248, 240, 222, 0.90) 100%),
+    linear-gradient(150deg, rgba(252, 239, 206, 0.72) 0%, rgba(238, 212, 158, 0.68) 100%),
     var(--dongson-light-tex);
   background-size: 100% 100%, 320px auto;
   border: 1px solid rgba(184, 147, 74, 0.56);
@@ -406,13 +413,14 @@ html[data-ums="active"][data-material-id="dong-son-bronze"][data-material-appear
   .horoscope-cosmic-universe .luopan-ring-surface,
   [id^="letter-card-"]
 ):not(#pdf-page-container):not(#card-main-letter-content) {
-  background-color: #241D13;
+  background-color: #2B2011;
   background-image:
-    linear-gradient(148deg, rgba(52, 40, 21, 0.80) 0%, rgba(28, 22, 13, 0.88) 54%, rgba(38, 30, 17, 0.84) 100%),
+    radial-gradient(circle at 50% 35%, rgba(226, 184, 87, 0.16) 0%, rgba(68, 49, 22, 0.24) 55%, rgba(18, 13, 6, 0.56) 100%),
+    linear-gradient(148deg, rgba(72, 52, 23, 0.56) 0%, rgba(38, 27, 12, 0.62) 54%, rgba(52, 37, 16, 0.58) 100%),
     var(--dongson-dark-tex);
-  background-size: 100% 100%, 440px auto;
-  background-position: center, center;
-  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 100% 100%, 440px auto;
+  background-position: center, center, center;
+  background-repeat: no-repeat, no-repeat, repeat;
   border: 1.5px solid var(--dongson-dark-border);
   outline: 1px solid var(--dongson-dark-etch);
   outline-offset: -5px;
@@ -465,16 +473,22 @@ html[data-ums="active"][data-material-id="dong-son-bronze"][data-material-appear
   .theme-modal-card,
   .horoscope-cosmic-universe .scroll-parchment,
   .nht-bento-item,
-  #letter-career-journey-card
-):not(.page-main-card):not([data-main-card="true"]):not(.hero-banner):not(.banner-card):not([data-element-type="banner-card"]):not([id$="-hero-banner"]):not(#project-detail-banner):not(#card-main-letter-content):not([data-multicolor-bento="true"]),
+  #letter-career-journey-card,
+  .hero-banner,
+  .banner-card,
+  [data-element-type="banner-card"],
+  [id$="-hero-banner"],
+  #project-detail-banner
+):not(.page-main-card):not([data-main-card="true"]):not(#card-main-letter-content):not([data-multicolor-bento="true"]),
 html[data-ums="active"][data-material-id="dong-son-bronze"][data-material-appearance="dark"] #contact-hero-banner {
-  background-color: #2F2517;
+  background-color: #362815;
   background-image:
-    linear-gradient(148deg, rgba(66, 51, 27, 0.78) 0%, rgba(39, 30, 17, 0.86) 56%, rgba(52, 40, 22, 0.82) 100%),
+    radial-gradient(circle at 50% 30%, rgba(226, 184, 87, 0.18) 0%, rgba(74, 54, 24, 0.22) 55%, rgba(20, 15, 7, 0.52) 100%),
+    linear-gradient(148deg, rgba(80, 58, 26, 0.54) 0%, rgba(44, 32, 14, 0.62) 56%, rgba(60, 43, 19, 0.58) 100%),
     var(--dongson-dark-tex);
-  background-size: 100% 100%, 380px auto;
-  background-position: center, center;
-  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 100% 100%, 380px auto;
+  background-position: center, center, center;
+  background-repeat: no-repeat, no-repeat, repeat;
   border: 1.5px solid var(--dongson-dark-border-soft);
   outline: 1px solid var(--dongson-dark-etch);
   outline-offset: -5px;
@@ -527,9 +541,9 @@ html[data-ums="active"][data-material-id="dong-son-bronze"][data-material-appear
   .nht-timeline-item,
   [data-letter-pillar]
 ):not(#card-main-letter-content):not([data-multicolor-bento="true"]) {
-  background-color: #211A10;
+  background-color: #291F11;
   background-image:
-    linear-gradient(148deg, rgba(48, 37, 20, 0.84) 0%, rgba(25, 20, 11, 0.92) 100%),
+    linear-gradient(148deg, rgba(62, 45, 20, 0.64) 0%, rgba(32, 23, 10, 0.74) 100%),
     var(--dongson-dark-tex);
   background-size: 100% 100%, 300px auto;
   border: 1px solid var(--dongson-dark-border-soft);

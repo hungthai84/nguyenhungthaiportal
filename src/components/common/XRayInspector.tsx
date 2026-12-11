@@ -73,7 +73,7 @@ interface ElementInfo {
   attributes: Record<string, string>;
 }
 
-// Tạo CSS selector duy nhất cho đối tượng DOM
+// Tạo CSS selector ngắn gọn cho đối tượng DOM
 function getUniqueSelector(el: HTMLElement): string {
   if (el.id) {
     return `#${CSS.escape(el.id)}`;
@@ -82,14 +82,13 @@ function getUniqueSelector(el: HTMLElement): string {
   const path: string[] = [];
   let current: HTMLElement | null = el;
 
-  while (current && current.nodeType === Node.ELEMENT_NODE) {
-    let selector = current.nodeName.toLowerCase();
-
+  while (current && current.nodeType === Node.ELEMENT_NODE && path.length < 3) {
     if (current.id) {
-      selector += `#${CSS.escape(current.id)}`;
-      path.unshift(selector);
+      path.unshift(`#${CSS.escape(current.id)}`);
       break;
     }
+
+    let selector = current.nodeName.toLowerCase();
 
     if (current.className && typeof current.className === 'string') {
       const classes = current.className
@@ -104,9 +103,9 @@ function getUniqueSelector(el: HTMLElement): string {
             !c.startsWith('group-') &&
             !c.includes(':')
         )
-        .slice(0, 2);
+        .slice(0, 1);
       if (classes.length) {
-        selector += `.${classes.map((c) => CSS.escape(c)).join('.')}`;
+        selector += `.${CSS.escape(classes[0])}`;
       }
     }
 
@@ -119,7 +118,7 @@ function getUniqueSelector(el: HTMLElement): string {
       }
     }
 
-    if (nth > 1) {
+    if (nth > 1 && !selector.includes('.')) {
       selector += `:nth-of-type(${nth})`;
     }
 
@@ -127,7 +126,6 @@ function getUniqueSelector(el: HTMLElement): string {
     current = current.parentElement;
 
     if (current && current.tagName === 'BODY') {
-      path.unshift('body');
       break;
     }
   }
@@ -588,7 +586,8 @@ export const XRayInspector: React.FC<XRayInspectorProps> = React.memo(({
       .map((item) => {
         const { info } = item;
         const pageName = resolvePageDisplayName(info.elementPage, info.id);
-        return `Đối tượng: "${info.elementName || info.tag}" | Thẻ: ${info.tag} | ID: ${info.id || 'không có'} | Bộ chọn CSS: ${info.selector} | Loại: ${info.elementType} | Trang: ${pageName}`;
+        const targetRef = info.id ? `#${info.id}` : info.selector;
+        return `Đối tượng: "${info.elementName || info.tag}" (${info.elementType}) | ${targetRef} | Trang: ${pageName}`;
       })
       .join('\n\n');
 

@@ -376,9 +376,13 @@ export function validateThemeEntry(
       `Theme "${id}" fails WCAG AA text contrast (${textContrastRatio}:1 < 4.5:1 between text and surface)`
     );
   }
-  if (headingContrastRatio !== null && headingContrastRatio < 4.5) {
+  if (headingContrastRatio !== null && headingContrastRatio < 3) {
+    errors.push(
+      `Theme "${id}" fails WCAG AA large-text contrast (${headingContrastRatio}:1 < 3:1 between heading and surface)`
+    );
+  } else if (headingContrastRatio !== null && headingContrastRatio < 4.5) {
     warnings.push(
-      `Theme "${id}" heading contrast is ${headingContrastRatio}:1 (recommended >= 4.5:1)`
+      `Theme "${id}" heading contrast is ${headingContrastRatio}:1 (large text passes WCAG AA; 4.5:1 is recommended)`
     );
   }
 

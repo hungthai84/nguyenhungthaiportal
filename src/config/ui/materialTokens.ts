@@ -15,61 +15,45 @@ export const MATERIAL_STORAGE_KEY = 'hungthai_material_id_v1';
 export const MATERIAL_SYNC_EVENT = 'hungthai-material-sync';
 
 /** Default Material ID when no valid preference or legacy migration exists */
-export const DEFAULT_MATERIAL_ID: BuiltInMaterialId = 'dong-son-bronze';
+export const DEFAULT_MATERIAL_ID: BuiltInMaterialId = 'cowhide-leather';
 
 /**
  * Authoritative native Light/Dark appearance for each built-in Material preset:
- * - Trống Đồng Đông Sơn ('dong-son-bronze'): Giao diện Sáng ('light')
  * - Da Bò Thủ Công ('cowhide-leather'): Giao diện Tối ('dark')
  * - Mica Fluent ('mica-fluent'): Giao diện Sáng ('light')
- * - Bento Sắc Màu ('bento'): Giao diện Tối ('dark')
- * - Nhựa Dẻo Cao Cấp ('soft-plastic'): Giao diện Sáng ('light')
- * - Gương Phản Chiếu ('mirror'): Giao diện Sáng ('light')
  */
 export const MATERIAL_NATIVE_APPEARANCE: Readonly<Record<BuiltInMaterialId, MaterialAppearance>> =
   Object.freeze({
-    'dong-son-bronze': 'light',
     'cowhide-leather': 'dark',
     'mica-fluent': 'light',
-    bento: 'dark',
-    'soft-plastic': 'light',
-    mirror: 'light',
   });
 
 export function getMaterialNativeAppearance(
   id: string | null | undefined
 ): MaterialAppearance {
-  if (id === 'cowhide-leather' || id === 'bento') {
+  if (id === 'cowhide-leather') {
     return 'dark';
   }
   return 'light';
 }
 
 /** Canonical Fixed Design System base cardStyle IDs (Light & Dark) */
-export const FIXED_DESIGN_SYSTEM_LIGHT_STYLE = 'light-dong-son-bronze' as const;
-export const FIXED_DESIGN_SYSTEM_DARK_STYLE = 'dong-son-bronze' as const;
+export const FIXED_DESIGN_SYSTEM_LIGHT_STYLE = 'light-cowhide-leather' as const;
+export const FIXED_DESIGN_SYSTEM_DARK_STYLE = 'cowhide-leather' as const;
 
 /** GPU-safe smooth transition duration when switching Materials (crossfade + sheen sweep) */
 export const MATERIAL_TRANSITION_DURATION_MS = 560;
 
-/** Curated built-in Materials: Trống Đồng Đông Sơn, Da Bò Thủ Công, Mica Fluent, Bento, Nhựa Dẻo Cao Cấp, Gương Phản Chiếu */
+/** Curated built-in Materials: Da Bò Thủ Công, Mica Fluent */
 export const BUILT_IN_MATERIAL_IDS: readonly BuiltInMaterialId[] = [
-  'dong-son-bronze',
   'cowhide-leather',
   'mica-fluent',
-  'bento',
-  'soft-plastic',
-  'mirror',
 ] as const;
 
 /** Default Light & Dark Wallpaper Preset IDs mapped to each built-in Material interface */
 export const MATERIAL_DEFAULT_WALLPAPER_IDS: Readonly<
   Record<BuiltInMaterialId, Readonly<{ light: string; dark: string }>>
 > = Object.freeze({
-  'dong-son-bronze': Object.freeze({
-    light: 'theme-bg-light-dong-son-bronze',
-    dark: 'theme-bg-dong-son-bronze',
-  }),
   'cowhide-leather': Object.freeze({
     light: 'theme-bg-light-cowhide-leather',
     dark: 'theme-bg-cowhide-leather',
@@ -77,18 +61,6 @@ export const MATERIAL_DEFAULT_WALLPAPER_IDS: Readonly<
   'mica-fluent': Object.freeze({
     light: 'theme-bg-mica-fluent',
     dark: 'theme-bg-dark-mica-fluent',
-  }),
-  bento: Object.freeze({
-    light: 'theme-bg-bento-light',
-    dark: 'theme-bg-bento-dark',
-  }),
-  'soft-plastic': Object.freeze({
-    light: 'theme-bg-soft-plastic-light',
-    dark: 'theme-bg-soft-plastic-dark',
-  }),
-  mirror: Object.freeze({
-    light: 'theme-bg-mirror-light',
-    dark: 'theme-bg-mirror-dark',
   }),
 });
 

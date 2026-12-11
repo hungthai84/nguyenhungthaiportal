@@ -241,6 +241,29 @@
   background: transparent !important;
 }
 
+/* Keep the global header's horizontal continuation discoverable. */
+#header-center {
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--color-primary, #d97706) transparent !important;
+}
+
+#header-center::-webkit-scrollbar {
+  display: block !important;
+  width: 0 !important;
+  height: 4px !important;
+}
+
+#header-center::-webkit-scrollbar-track {
+  display: block !important;
+  background: transparent !important;
+}
+
+#header-center::-webkit-scrollbar-thumb {
+  display: block !important;
+  background: color-mix(in srgb, var(--color-primary, #d97706) 76%, transparent) !important;
+  border-radius: 999px;
+}
+
 /* 3D Transform Utility Classes */
 .perspective-1000 {
   perspective: 1000px;

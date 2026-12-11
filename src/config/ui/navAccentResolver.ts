@@ -382,7 +382,7 @@ export function resolveEffectiveNavFamily(
 ): string {
   if (materialId) return materialId;
   if (cardStyle) return resolveTheme(cardStyle).familyId;
-  return 'dong-son-bronze';
+  return 'cowhide-leather';
 }
 
 export function resolveHeaderNavPillColors(params: {

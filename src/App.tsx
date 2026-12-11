@@ -106,6 +106,7 @@ const PAGE_SLIDE_COUNTS: Record<number, number> = {
   5: 1,
   10: 1,
 };
+const MAIN_CARD_DEFAULT_PAGES = new Set([2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14]);
 
 const WEBSITE_ROOT_STYLE: React.CSSProperties = {
   padding: '0px',
@@ -202,6 +203,16 @@ export default function App() {
   const wallpaperImgRef = useRef<HTMLImageElement | null>(null);
   const wallpaperVideoRef = useRef<HTMLVideoElement | null>(null);
   const [wallpaperVideoError, setWallpaperVideoError] = useState<boolean>(false);
+
+  const resetPageToMainCard = useCallback((tabIndex: number) => {
+    if (!MAIN_CARD_DEFAULT_PAGES.has(tabIndex)) return;
+    setPageSlides((prev) => (prev[tabIndex] === 0 ? prev : { ...prev, [tabIndex]: 0 }));
+    setPendingSlideTarget({ tabIndex, slide: 0 });
+    if (tabIndex === 5) {
+      setExperienceActiveKey('2013');
+      setExperienceShowJobCard(false);
+    }
+  }, []);
   const activeImageUrl =
     activeWallpaper?.type === 'image' && activeWallpaper?.id !== 'none'
       ? getCleanImageUrl(activeWallpaper.value || activeWallpaper.bg || '')
@@ -296,6 +307,7 @@ export default function App() {
 
   const handleSelectTabWithSound = useCallback((nextIndex: number) => {
     setProjectNavigationRequest(null);
+    resetPageToMainCard(nextIndex);
     setCurrentTabIndex((prev) => {
       if (prev !== nextIndex) {
         SoundEngine.playPageFlip();
@@ -304,7 +316,7 @@ export default function App() {
       }
       return nextIndex;
     });
-  }, []);
+  }, [resetPageToMainCard]);
 
   const handleOpenProjectFromJob = useCallback((projectId?: string) => {
     setExperienceShowJobCard(true);
@@ -326,9 +338,10 @@ export default function App() {
   const handleReturnFromProjectDetail = useCallback(() => {
     const targetTab = projectNavigationRequest?.returnTabIndex ?? 5;
     setProjectNavigationRequest(null);
+    resetPageToMainCard(targetTab);
     SoundEngine.playPageFlip();
     setCurrentTabIndex(targetTab);
-  }, [projectNavigationRequest]);
+  }, [projectNavigationRequest, resetPageToMainCard]);
 
   // Lắng nghe sự kiện thay đổi slide từ các trang con (Thư Ngỏ, Giới thiệu, Kinh nghiệm, Tử vi)
   useEffect(() => {
@@ -698,7 +711,9 @@ export default function App() {
           ? MENU_ICON_ORDER[0]
           : MENU_ICON_ORDER[MENU_ICON_ORDER.length - 1];
       const fallbackSlides = PAGE_SLIDE_COUNTS[fallbackTab] || 1;
-      if (fallbackSlides > 1) {
+      if (MAIN_CARD_DEFAULT_PAGES.has(fallbackTab)) {
+        resetPageToMainCard(fallbackTab);
+      } else if (fallbackSlides > 1) {
         setPendingSlideTarget({
           tabIndex: fallbackTab,
           slide: direction >= 0 ? 0 : fallbackSlides - 1,
@@ -729,7 +744,9 @@ export default function App() {
       SoundEngine.playPageFlip();
       const nextPos = (currentPos + 1) % MENU_ICON_ORDER.length;
       const nextTab = MENU_ICON_ORDER[nextPos];
-      if ((PAGE_SLIDE_COUNTS[nextTab] || 1) > 1) {
+      if (MAIN_CARD_DEFAULT_PAGES.has(nextTab)) {
+        resetPageToMainCard(nextTab);
+      } else if ((PAGE_SLIDE_COUNTS[nextTab] || 1) > 1) {
         setPendingSlideTarget({ tabIndex: nextTab, slide: 0 });
       }
       setCurrentTabIndex(nextTab);
@@ -752,12 +769,14 @@ export default function App() {
       const prevPos = (currentPos - 1 + MENU_ICON_ORDER.length) % MENU_ICON_ORDER.length;
       const prevTab = MENU_ICON_ORDER[prevPos];
       const prevTotalSlides = PAGE_SLIDE_COUNTS[prevTab] || 1;
-      if (prevTotalSlides > 1) {
+      if (MAIN_CARD_DEFAULT_PAGES.has(prevTab)) {
+        resetPageToMainCard(prevTab);
+      } else if (prevTotalSlides > 1) {
         setPendingSlideTarget({ tabIndex: prevTab, slide: prevTotalSlides - 1 });
       }
       setCurrentTabIndex(prevTab);
     }
-  }, []);
+  }, [resetPageToMainCard]);
 
   const activeTheme = cardStyle || (isDark ? 'dark-liquid-glass' : 'liquid-glass');
 

@@ -8,6 +8,7 @@ import { SoundEngine } from '@/components/ui/SoundEngine';
 const FastForward = createFaIcon('fast-forward');
 
 export type PageIntroMotionType =
+  | 'envelope'
   | 'book-open'
   | 'flap-lift'
   | 'twin-doors'
@@ -32,7 +33,9 @@ interface PageIntroConfig {
   motif:
     | 'about'
     | 'education'
+    | 'services'
     | 'experience'
+    | 'skills'
     | 'projects'
     | 'systems'
     | 'interview'
@@ -58,9 +61,9 @@ const PAGE_INTRO_CONFIGS: Record<number, PageIntroConfig> = {
       'Explore core competencies, leadership values, and 22+ years of customer experience excellence.',
     quoteVi: '“Lấy chân lý làm gốc, thấu cảm làm cầu nối và kết quả làm thước đo.”',
     quoteEn: '“Rooted in truth, connected by empathy, measured by results.”',
-    ctaHintVi: 'Hồ sơ Giới Thiệu · Chạm để mở tập hồ sơ',
-    ctaHintEn: 'About Dossier · Tap to open',
-    motionType: 'book-open',
+    ctaHintVi: 'Hồ sơ Giới Thiệu · Chạm để mở thư',
+    ctaHintEn: 'About Dossier · Tap to open the letter',
+    motionType: 'envelope',
     motif: 'about',
   },
   3: {
@@ -77,10 +80,29 @@ const PAGE_INTRO_CONFIGS: Record<number, PageIntroConfig> = {
       'A curated shelf of academic degrees, management credentials, BI analytics, and AI certifications.',
     quoteVi: '“Học tập trọn đời là nền móng giúp hệ thống vận hành luôn tiến hóa.”',
     quoteEn: '“Lifelong learning keeps operational architecture evolving.”',
-    ctaHintVi: 'Tủ sách Học Vấn · Chạm để mở bìa sách',
-    ctaHintEn: 'Education Library · Tap to open',
-    motionType: 'book-open',
+    ctaHintVi: 'Hồ sơ Học Vấn · Chạm để mở thư',
+    ctaHintEn: 'Education Library · Tap to open the letter',
+    motionType: 'envelope',
     motif: 'education',
+  },
+  4: {
+    tabIndex: 4,
+    pageNameVi: 'Dịch Vụ',
+    pageNameEn: 'Services',
+    eyebrowVi: 'Giải pháp chuyên sâu · Chương IV',
+    eyebrowEn: 'Specialized Solutions · Chapter IV',
+    headlineVi: 'Giải Pháp Vận Hành & Trải Nghiệm CX',
+    headlineEn: 'Operations & CX Solutions',
+    descVi:
+      'Tư vấn kiến trúc Contact Center, chuẩn hóa SOP/KPI, tự động hóa RPA và chuyển đổi bộ phận CSKH thành Value Center.',
+    descEn:
+      'Contact Center architecture, SOP/KPI standardization, RPA automation, and transforming CS into a Value Center.',
+    quoteVi: '“Giải pháp dịch vụ chuyên sâu kiến tạo trải nghiệm vượt trội.”',
+    quoteEn: '“Specialized service solutions creating exceptional experiences.”',
+    ctaHintVi: 'Hồ sơ Dịch Vụ · Chạm để mở thư',
+    ctaHintEn: 'Services Portfolio · Tap to open the letter',
+    motionType: 'envelope',
+    motif: 'services',
   },
   5: {
     tabIndex: 5,
@@ -96,10 +118,29 @@ const PAGE_INTRO_CONFIGS: Record<number, PageIntroConfig> = {
       'Spanning Telecom, Cable TV, Gaming, E-Commerce, Life Insurance, and Digital FinTech.',
     quoteVi: '“Mỗi cột mốc là một bài toán quy mô lớn được chuẩn hóa bằng dữ liệu.”',
     quoteEn: '“Every milestone represents large-scale operations standardized by data.”',
-    ctaHintVi: 'Hồ sơ Kinh Nghiệm · Chạm để mở cặp tài liệu',
-    ctaHintEn: 'Experience Portfolio · Tap to open',
-    motionType: 'flap-lift',
+    ctaHintVi: 'Hồ sơ Kinh Nghiệm · Chạm để mở thư',
+    ctaHintEn: 'Experience Portfolio · Tap to open the letter',
+    motionType: 'envelope',
     motif: 'experience',
+  },
+  6: {
+    tabIndex: 6,
+    pageNameVi: 'Kỹ Năng',
+    pageNameEn: 'Skills',
+    eyebrowVi: 'Ma trận năng lực · SWOT CX',
+    eyebrowEn: 'Competency Matrix · SWOT CX',
+    headlineVi: 'Năng Lực Cốt Lõi & Tư Duy Chiến Lược',
+    headlineEn: 'Core Competencies & Strategic Mindset',
+    descVi:
+      'Hệ thống hóa thế mạnh vận hành, quản trị rủi ro, cơ hội chuyển đổi số và năng lực lãnh đạo đa kênh.',
+    descEn:
+      'Structured strengths in operations, risk governance, digital transformation, and omnichannel leadership.',
+    quoteVi: '“Kỹ năng là nền tảng nâng tầm dịch vụ và tạo nên sự khác biệt bền vững.”',
+    quoteEn: '“Skills are the foundation that elevates service excellence.”',
+    ctaHintVi: 'Hồ sơ Kỹ Năng · Chạm để mở thư',
+    ctaHintEn: 'Skills Matrix · Tap to open the letter',
+    motionType: 'envelope',
+    motif: 'skills',
   },
   7: {
     tabIndex: 7,
@@ -117,7 +158,7 @@ const PAGE_INTRO_CONFIGS: Record<number, PageIntroConfig> = {
     quoteEn: '“Sound architecture enables scalable growth and clear measurable outcomes.”',
     ctaHintVi: 'Bản vẽ Dự Án · Chạm để mở tập bản thiết kế',
     ctaHintEn: 'Project Blueprints · Tap to unfold',
-    motionType: 'unfold',
+    motionType: 'envelope',
     motif: 'projects',
   },
   8: {
@@ -134,9 +175,9 @@ const PAGE_INTRO_CONFIGS: Record<number, PageIntroConfig> = {
       'Real-time CRM, Omnichannel Contact Center, BI Dashboards, and 24/7 AI Agent workflows.',
     quoteVi: '“Công nghệ đúng lúc biến quy trình phức tạp thành trải nghiệm mượt mà.”',
     quoteEn: '“The right technology turns complex workflows into seamless experiences.”',
-    ctaHintVi: 'Kiến trúc Hệ Thống · Chạm để mở cửa hệ thống',
-    ctaHintEn: 'Systems Architecture · Tap to open',
-    motionType: 'twin-doors',
+    ctaHintVi: 'Kiến trúc Hệ Thống · Chạm để mở thư',
+    ctaHintEn: 'Systems Architecture · Tap to open the letter',
+    motionType: 'envelope',
     motif: 'systems',
   },
   9: {
@@ -153,10 +194,29 @@ const PAGE_INTRO_CONFIGS: Record<number, PageIntroConfig> = {
       'Candid insights on crisis leadership, succession coaching, and CX cost optimization.',
     quoteVi: '“Câu trả lời thuyết phục nhất luôn bắt nguồn từ trải nghiệm thực chiến.”',
     quoteEn: '“The most compelling answers always come from real-world execution.”',
-    ctaHintVi: 'Kịch bản Phỏng Vấn · Chạm để mở thẻ đối thoại',
-    ctaHintEn: 'Interview Studio · Tap to open',
-    motionType: 'flap-lift',
+    ctaHintVi: 'Kịch bản Phỏng Vấn · Chạm để mở thư',
+    ctaHintEn: 'Interview Studio · Tap to open the letter',
+    motionType: 'envelope',
     motif: 'interview',
+  },
+  10: {
+    tabIndex: 10,
+    pageNameVi: 'Tử Vi',
+    pageNameEn: 'Horoscope',
+    eyebrowVi: 'Bản mệnh & định hướng · Chương VIII',
+    eyebrowEn: 'Personal Profile & Direction · Chapter VIII',
+    headlineVi: 'Tử Vi Ứng Dụng Trong Công Việc',
+    headlineEn: 'Practical Astrology for Work',
+    descVi:
+      'Khám phá hồ sơ bản mệnh và ma trận định hướng công việc qua góc nhìn tham khảo, tích cực và thực tế.',
+    descEn:
+      'Explore a personal profile and career direction matrix through a practical, positive lens.',
+    quoteVi: '“Hiểu mình để chọn hướng đi phù hợp và phát huy thế mạnh.”',
+    quoteEn: '“Know yourself, choose a fitting direction, and build on your strengths.”',
+    ctaHintVi: 'Hồ sơ Tử Vi · Chạm để mở thư',
+    ctaHintEn: 'Horoscope Profile · Tap to open the letter',
+    motionType: 'envelope',
+    motif: 'about',
   },
   11: {
     tabIndex: 11,
@@ -172,9 +232,9 @@ const PAGE_INTRO_CONFIGS: Record<number, PageIntroConfig> = {
       'Preserving team milestones, peak-season collaborations, and shared achievements.',
     quoteVi: '“Thành tựu lớn nhất luôn gắn liền với những con người đã đồng hành.”',
     quoteEn: '“Greatest achievements are always tied to the people beside you.”',
-    ctaHintVi: 'Album Kỷ Niệm · Chạm để rút khung ảnh',
-    ctaHintEn: 'Memories Album · Tap to slide out',
-    motionType: 'pocket-slide',
+    ctaHintVi: 'Album Kỷ Niệm · Chạm để mở thư',
+    ctaHintEn: 'Memories Album · Tap to open the letter',
+    motionType: 'envelope',
     motif: 'memories',
   },
   12: {
@@ -191,9 +251,9 @@ const PAGE_INTRO_CONFIGS: Record<number, PageIntroConfig> = {
       'Ready to discuss strategic leadership roles, operations advisory, and CX transformation.',
     quoteVi: '“Mọi hợp tác bền vững đều khởi đầu từ một cuộc đối thoại chân thành.”',
     quoteEn: '“Every lasting partnership begins with a sincere conversation.”',
-    ctaHintVi: 'Danh thiếp Liên Hệ · Chạm để mở thiệp kết nối',
-    ctaHintEn: 'Contact Card · Tap to open',
-    motionType: 'flap-lift',
+    ctaHintVi: 'Đặt lịch & Liên hệ · Chạm để mở thư',
+    ctaHintEn: 'Booking & Contact · Tap to open the letter',
+    motionType: 'envelope',
     motif: 'contact',
   },
   13: {
@@ -210,9 +270,9 @@ const PAGE_INTRO_CONFIGS: Record<number, PageIntroConfig> = {
       'Ask AI Tri Nhan directly for tailored summaries of experience, KPIs, and capabilities.',
     quoteVi: '“Dữ liệu được kết nối thông minh giúp quyết định nhân sự nhanh và chuẩn xác.”',
     quoteEn: '“Intelligently connected data enables faster, sharper talent decisions.”',
-    ctaHintVi: 'AI Trí Nhân · Chạm để kích hoạt không gian AI',
-    ctaHintEn: 'AI Tri Nhan · Tap to activate',
-    motionType: 'twin-doors',
+    ctaHintVi: 'AI Trí Nhân · Chạm để mở thư',
+    ctaHintEn: 'AI Tri Nhan · Tap to open the letter',
+    motionType: 'envelope',
     motif: 'ai',
   },
   14: {
@@ -229,9 +289,9 @@ const PAGE_INTRO_CONFIGS: Record<number, PageIntroConfig> = {
       'Curate background scenes harmonized with your active interface material.',
     quoteVi: '“Ánh sáng và chất liệu hài hòa tôn vinh từng chi tiết nội dung.”',
     quoteEn: '“Harmonized light and texture elevate every content detail.”',
-    ctaHintVi: 'Khung Hình Nền · Chạm để mở phòng trưng bày',
-    ctaHintEn: 'Wallpaper Studio · Tap to open',
-    motionType: 'unfold',
+    ctaHintVi: 'Khung Hình Nền · Chạm để mở thư',
+    ctaHintEn: 'Wallpaper Studio · Tap to open the letter',
+    motionType: 'envelope',
     motif: 'wallpaper',
   },
   16: {
@@ -250,7 +310,7 @@ const PAGE_INTRO_CONFIGS: Record<number, PageIntroConfig> = {
     quoteEn: '“Precision from content structure to every typographic detail.”',
     ctaHintVi: 'Bìa Hồ Sơ PDF · Chạm để mở bản in',
     ctaHintEn: 'PDF Portfolio · Tap to open',
-    motionType: 'pocket-slide',
+    motionType: 'envelope',
     motif: 'pdf',
   },
 };
@@ -285,6 +345,24 @@ const renderMotifLineArt = (
           <path d="M128 84c28-10 64-10 92 6 28-16 64-16 92-6v104c-28-10-64-10-92 6-28-16-64-16-92-6z" />
           <line x1="220" y1="90" x2="220" y2="194" stroke={accentStroke} />
           <path d="M154 114h42M154 134h36M244 114h42M244 134h36" stroke={accentStroke} />
+        </g>
+      );
+    case 'services':
+      return (
+        <g fill="none" stroke={strokeColor} strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="220" cy="130" r="32" />
+          <circle cx="220" cy="130" r="14" stroke={accentStroke} />
+          <path d="M220 82v14M220 164v14M172 130h14M254 130h14M186 96l10 10M244 154l10 10M254 96l-10 10M196 154l-10 10" stroke={accentStroke} />
+        </g>
+      );
+    case 'skills':
+      return (
+        <g fill="none" stroke={strokeColor} strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="148" y="72" width="66" height="52" rx="10" />
+          <rect x="226" y="72" width="66" height="52" rx="10" stroke={accentStroke} />
+          <rect x="148" y="136" width="66" height="52" rx="10" stroke={accentStroke} />
+          <rect x="226" y="136" width="66" height="52" rx="10" />
+          <circle cx="220" cy="130" r="14" fill="none" stroke={accentStroke} />
         </g>
       );
     case 'experience':
@@ -406,6 +484,8 @@ export const PageIntroReveal: React.FC<PageIntroRevealProps> = ({
     }, 360);
   }, [clearTimers]);
 
+  const isEnvelopeMode = config?.motionType === 'envelope';
+
   const handleOpenArtifact = useCallback(() => {
     if (isOpenedRef.current || isClosedRef.current) return;
     isOpenedRef.current = true;
@@ -413,17 +493,20 @@ export const PageIntroReveal: React.FC<PageIntroRevealProps> = ({
     if (autoOpenTimerRef.current) clearTimeout(autoOpenTimerRef.current);
     setIsOpened(true);
 
+    const revealDelay = isEnvelopeMode ? 1500 : 1050;
+    const hideDelay = isEnvelopeMode ? 2150 : 1520;
+
     crossFadeTimerRef.current = setTimeout(() => {
       if (isClosedRef.current) return;
       isClosedRef.current = true;
       setIntroState('revealed');
       setIsClosing(true);
-    }, 1050);
+    }, revealDelay);
 
     hideOverlayTimerRef.current = setTimeout(() => {
       setIsVisible(false);
-    }, 1520);
-  }, []);
+    }, hideDelay);
+  }, [isEnvelopeMode]);
 
   useEffect(() => {
     clearTimers();
@@ -455,7 +538,7 @@ export const PageIntroReveal: React.FC<PageIntroRevealProps> = ({
 
     autoOpenTimerRef.current = setTimeout(() => {
       handleOpenArtifact();
-    }, 420);
+    }, isEnvelopeMode ? 1200 : 420);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !isClosedRef.current) {
@@ -474,8 +557,9 @@ export const PageIntroReveal: React.FC<PageIntroRevealProps> = ({
     return <>{children}</>;
   }
 
-  const lineStroke = isLight ? 'rgba(99, 102, 241, 0.55)' : 'rgba(253, 224, 71, 0.55)';
-  const accentStroke = isLight ? 'rgba(14, 165, 233, 0.6)' : 'rgba(165, 180, 252, 0.68)';
+  // Keep the page-opening artwork in sync with whichever material is active.
+  const lineStroke = 'color-mix(in srgb, var(--color-primary, #d97706) 62%, transparent)';
+  const accentStroke = 'color-mix(in srgb, var(--color-secondary, var(--color-primary, #d97706)) 70%, transparent)';
 
   return (
     <div className="relative w-full h-full flex-1 flex flex-col min-h-0">
@@ -504,28 +588,30 @@ export const PageIntroReveal: React.FC<PageIntroRevealProps> = ({
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          width: 100%;
-          max-width: 480px;
+          width: var(--home-main-card-w, var(--header-synced-w, min(calc(100vw - 32px), var(--main-card-target-w, 1200px))));
+          max-width: 100%;
           opacity: 0;
-          transform: scale(0.92) translateY(12px);
-          animation: nhtPageIntroEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          transform: scale(0.9) translateY(14px);
+          animation: nhtPageIntroEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         @keyframes nhtPageIntroEnter {
           to { opacity: 1; transform: scale(1) translateY(0); }
         }
         .nht-page-intro-wrapper {
           position: relative;
-          width: min(410px, 88%, 80vw);
+          width: 100%;
+          max-width: 100%;
+          max-height: 100%;
           aspect-ratio: 16 / 10;
           transform-style: preserve-3d;
-          transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+          transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .nht-page-intro-base {
           position: absolute;
           inset: 0;
           border-radius: 18px;
-          background: linear-gradient(145deg, #312e81 0%, #1e1b4b 100%);
-          box-shadow: 0 24px 48px -12px rgba(30, 27, 75, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.24) inset;
+          background: linear-gradient(145deg, color-mix(in srgb, var(--color-surface-elevated, #8b5a2b) 84%, var(--color-primary, #d97706) 16%) 0%, var(--color-surface, #653a17) 100%);
+          box-shadow: var(--shadow-primary-surface, 0 24px 48px -12px rgba(30, 27, 75, 0.38)), 0 0 0 1px color-mix(in srgb, var(--color-primary, #d97706) 24%, transparent) inset;
           z-index: 1;
           overflow: hidden;
         }
@@ -537,15 +623,15 @@ export const PageIntroReveal: React.FC<PageIntroRevealProps> = ({
             -45deg,
             rgba(255, 255, 255, 0.04),
             rgba(255, 255, 255, 0.04) 8px,
-            rgba(251, 191, 36, 0.06) 8px,
-            rgba(251, 191, 36, 0.06) 16px
+            color-mix(in srgb, var(--color-secondary, var(--color-primary, #d97706)) 6%, transparent) 8px,
+            color-mix(in srgb, var(--color-secondary, var(--color-primary, #d97706)) 6%, transparent) 16px
           );
         }
         .nht-page-intro-trim {
           position: absolute;
           inset: 0;
           border-radius: 18px;
-          border: 1.5px solid rgba(253, 224, 71, 0.45);
+          border: 1.5px solid color-mix(in srgb, var(--color-primary, #d97706) 52%, transparent);
           z-index: 8;
           pointer-events: none;
         }
@@ -553,8 +639,11 @@ export const PageIntroReveal: React.FC<PageIntroRevealProps> = ({
           position: absolute;
           left: 50%;
           top: 50%;
-          width: min(400px, 94%);
+          width: min(410px, 94%);
+          max-height: min(56vh, 330px);
+          overflow-y: auto;
           transform: translate(-50%, -44%) translateZ(2px) scale(0.84);
+          transform-origin: center center;
           opacity: 0;
           background: var(--surface-primary-bg, var(--bg-card, #ffffff));
           color: var(--text-primary);
@@ -563,12 +652,13 @@ export const PageIntroReveal: React.FC<PageIntroRevealProps> = ({
           box-shadow: var(--shadow-card-hover, 0 22px 48px -10px rgba(15, 23, 42, 0.3));
           backdrop-filter: blur(var(--glass-card-blur, 18px)) saturate(140%);
           -webkit-backdrop-filter: blur(var(--glass-card-blur, 18px)) saturate(140%);
-          padding: 1.1rem 1.3rem;
+          padding: 1.15rem 1.35rem;
+          will-change: transform, opacity;
           z-index: 4;
           pointer-events: none;
           transition:
-            transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
-            opacity 0.45s ease 0.16s;
+            transform 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.34s,
+            opacity 0.55s ease 0.32s;
         }
         .nht-page-intro-stage.is-opened .nht-page-intro-sheet {
           transform: translate(-50%, -50%) translateZ(30px) scale(1);
@@ -657,6 +747,72 @@ export const PageIntroReveal: React.FC<PageIntroRevealProps> = ({
           transform: rotateX(-115deg) scale(0.96);
           opacity: 0;
         }
+
+        /* Variant 6: envelope (exact match to LetterView WelcomeEnvelopeIntro) */
+        .nht-page-intro-stage.is-envelope-mode.is-opened .nht-page-intro-wrapper {
+          transform: translateY(14px) scale(0.98);
+        }
+        .nht-page-intro-stage.is-envelope-mode .nht-page-intro-sheet {
+          transform: translate(-50%, -44%) translateZ(2px) scale(0.84);
+          transition:
+            transform 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.34s,
+            opacity 0.55s ease 0.32s;
+        }
+        .nht-page-intro-stage.is-envelope-mode.is-opened .nht-page-intro-sheet {
+          transform: translate(-50%, -50%) translateZ(28px) scale(1);
+        }
+        .nht-intro-stagger {
+          opacity: 0;
+          transform: translateY(8px);
+          transition:
+            opacity 0.45s ease,
+            transform 0.45s ease;
+        }
+        .nht-page-intro-stage.is-opened .nht-intro-stagger {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        .nht-page-intro-stage.is-opened .nht-intro-stagger-1 { transition-delay: 0.55s; }
+        .nht-page-intro-stage.is-opened .nht-intro-stagger-2 { transition-delay: 0.68s; }
+        .nht-page-intro-stage.is-opened .nht-intro-stagger-3 { transition-delay: 0.8s; }
+        .nht-page-intro-stage.is-opened .nht-intro-stagger-4 { transition-delay: 0.92s; }
+        .nht-page-intro-stage.is-opened .nht-intro-stagger-5 { transition-delay: 1.04s; }
+        .nht-intro-env-front-pocket {
+          position: absolute;
+          inset: 0;
+          border-radius: 18px;
+          overflow: hidden;
+          z-index: 5;
+          pointer-events: none;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) inset;
+        }
+        .nht-intro-env-top-flap {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 60%;
+          z-index: 10;
+          transform-origin: top center;
+          transform: translateZ(3px) rotateX(0deg);
+          transition:
+            transform 0.78s cubic-bezier(0.34, 1.35, 0.64, 1),
+            z-index 0s linear 0.28s;
+          pointer-events: none;
+          filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.22));
+        }
+        .nht-page-intro-stage.is-opened .nht-intro-env-top-flap {
+          transform: translateZ(2px) rotateX(176deg);
+          z-index: 2;
+        }
+        .nht-intro-cta-area {
+          transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .nht-page-intro-stage.is-opened .nht-intro-cta-area {
+          opacity: 0;
+          transform: translateY(10px);
+          pointer-events: none;
+        }
       `}</style>
 
       {isVisible && (
@@ -680,21 +836,23 @@ export const PageIntroReveal: React.FC<PageIntroRevealProps> = ({
             <FastForward className="w-3 h-3" />
           </button>
 
-          <div className={`nht-page-intro-stage ${isOpened ? 'is-opened' : ''}`}>
+          <div className={`nht-page-intro-stage ${isEnvelopeMode ? 'is-envelope-mode' : ''} ${isOpened ? 'is-opened' : ''}`}>
             <div
               className="nht-page-intro-wrapper cursor-pointer"
               onClick={handleOpenArtifact}
             >
               <div className="nht-page-intro-base">
                 <div className="nht-page-intro-lining" />
-                <svg
-                  viewBox="0 0 440 275"
-                  preserveAspectRatio="none"
-                  className="w-full h-full block relative z-10"
-                  aria-hidden="true"
-                >
-                  {renderMotifLineArt(config.motif, lineStroke, accentStroke)}
-                </svg>
+                {!isEnvelopeMode && (
+                  <svg
+                    viewBox="0 0 440 275"
+                    preserveAspectRatio="none"
+                    className="w-full h-full block relative z-10"
+                    aria-hidden="true"
+                  >
+                    {renderMotifLineArt(config.motif, lineStroke, accentStroke)}
+                  </svg>
+                )}
               </div>
 
               {/* Inner revealed sheet matching WelcomeEnvelopeIntro */}
@@ -710,25 +868,25 @@ export const PageIntroReveal: React.FC<PageIntroRevealProps> = ({
                   }}
                 />
                 <p
-                  className="typo-overline font-bold tracking-wide mb-0.5"
+                  className={`typo-overline font-bold tracking-wide mb-0.5 ${isEnvelopeMode ? 'nht-intro-stagger nht-intro-stagger-1' : ''}`}
                   style={{ color: 'var(--color-accent, var(--color-primary, #d97706))' }}
                 >
                   {isEn ? config.eyebrowEn : config.eyebrowVi}
                 </p>
                 <h2
-                  className="text-lg sm:text-xl font-bold tracking-tight mb-2"
+                  className={`text-lg sm:text-xl font-bold tracking-tight mb-2 ${isEnvelopeMode ? 'nht-intro-stagger nht-intro-stagger-2' : ''}`}
                   style={{ color: 'var(--text-primary)' }}
                 >
                   {isEn ? config.headlineEn : config.headlineVi}
                 </h2>
                 <p
-                  className="typo-body-sm mb-2.5"
+                  className={`typo-body-sm mb-2.5 ${isEnvelopeMode ? 'nht-intro-stagger nht-intro-stagger-3' : ''}`}
                   style={{ color: 'var(--text-secondary, var(--text-primary))' }}
                 >
                   {isEn ? config.descEn : config.descVi}
                 </p>
                 <p
-                  className="italic font-semibold pl-3 py-0.5 text-xs sm:text-sm"
+                  className={`italic font-semibold pl-3 py-0.5 text-xs sm:text-sm ${isEnvelopeMode ? 'nht-intro-stagger nht-intro-stagger-4' : ''}`}
                   style={{
                     color: 'var(--text-primary)',
                     borderLeft: '2px solid var(--color-accent, var(--color-primary, #f59e0b))',
@@ -736,9 +894,79 @@ export const PageIntroReveal: React.FC<PageIntroRevealProps> = ({
                 >
                   {isEn ? config.quoteEn : config.quoteVi}
                 </p>
+                {isEnvelopeMode && (
+                  <div
+                    className="mt-3 pt-2.5 border-t border-dashed flex items-end justify-between gap-3 nht-intro-stagger nht-intro-stagger-5"
+                    style={{ borderColor: 'var(--border-subcard, var(--border-color))' }}
+                  >
+                    <div>
+                      <p className="text-xs" style={{ color: 'var(--text-muted, var(--text-secondary))' }}>
+                        {isEn ? 'Sincerely,' : 'Trân trọng,'}
+                      </p>
+                      <p className="font-bold text-sm mt-0.5" style={{ color: 'var(--text-primary)' }}>
+                        Nguyễn Hùng Thái
+                      </p>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Motion-specific crafted SVG covers */}
+              {config.motionType === 'envelope' && (
+                <>
+                  <div className="nht-intro-env-front-pocket" aria-hidden="true">
+                    <svg viewBox="0 0 440 275" preserveAspectRatio="none" className="w-full h-full block">
+                      <defs>
+                        <linearGradient id={`nhtIntroEnvLeft-${tabIndex}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stopColor="var(--color-surface-elevated, #8b5a2b)" />
+                          <stop offset="100%" stopColor="var(--color-surface, #653a17)" />
+                        </linearGradient>
+                        <linearGradient id={`nhtIntroEnvRight-${tabIndex}`} x1="100%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stopColor="var(--color-surface, #653a17)" />
+                          <stop offset="100%" stopColor="var(--color-surface-elevated, #8b5a2b)" />
+                        </linearGradient>
+                        <linearGradient id={`nhtIntroEnvBottom-${tabIndex}`} x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stopColor="var(--color-surface-elevated, #8b5a2b)" />
+                          <stop offset="55%" stopColor="var(--color-surface, #653a17)" />
+                          <stop offset="100%" stopColor="var(--color-surface-indigo, #522e10)" />
+                        </linearGradient>
+                      </defs>
+                      <polygon points="0,0 226,142 0,275" fill={`url(#nhtIntroEnvLeft-${tabIndex})`} />
+                      <polygon points="440,0 214,142 440,275" fill={`url(#nhtIntroEnvRight-${tabIndex})`} />
+                      <path
+                        d="M 0,275 L 204,138 Q 220,127 236,138 L 440,275 Z"
+                        fill={`url(#nhtIntroEnvBottom-${tabIndex})`}
+                      />
+                      <path
+                        d="M 0,275 L 204,138 Q 220,127 236,138 L 440,275"
+                        fill="none"
+                        stroke="var(--color-border-soft, rgba(245, 222, 179, 0.45))"
+                        strokeWidth="1.2"
+                      />
+                    </svg>
+                  </div>
+                  <div className="nht-intro-env-top-flap" aria-hidden="true">
+                    <svg viewBox="0 0 440 165" preserveAspectRatio="none" className="w-full h-full block">
+                      <defs>
+                        <linearGradient id={`nhtIntroEnvTop-${tabIndex}`} x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stopColor="var(--color-surface-elevated, #8b5a2b)" />
+                          <stop offset="100%" stopColor="var(--color-surface, #653a17)" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M 18,0 L 422,0 Q 440,0 434,14 L 234,151 Q 220,161 206,151 L 6,14 Q 0,0 18,0 Z"
+                        fill={`url(#nhtIntroEnvTop-${tabIndex})`}
+                      />
+                      <path
+                        d="M 8,14 L 206,151 Q 220,161 234,151 L 432,14"
+                        fill="none"
+                        stroke="var(--color-border-soft, rgba(245, 222, 179, 0.45))"
+                        strokeWidth="1.25"
+                      />
+                    </svg>
+                  </div>
+                </>
+              )}
               {config.motionType === 'book-open' && (
                 <div className="nht-intro-cover-book" aria-hidden="true">
                   <svg viewBox="0 0 440 275" preserveAspectRatio="none" className="w-full h-full block">
@@ -842,7 +1070,7 @@ export const PageIntroReveal: React.FC<PageIntroRevealProps> = ({
               <div className="nht-page-intro-trim" aria-hidden="true" />
             </div>
 
-            <div className="mt-4 text-center">
+            <div className={`mt-4 text-center ${isEnvelopeMode ? 'nht-intro-cta-area' : ''}`}>
               <p
                 className="font-semibold text-sm sm:text-base"
                 style={{ color: 'var(--text-primary)' }}

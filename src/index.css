@@ -1310,8 +1310,8 @@ html :is(
 /* ========================================================================= */
 /* ULTRA-CRISP PURE BLACK (#000000) / PURE WHITE (#FFFFFF) FONT SHARPNESS    */
 /* ========================================================================= */
-html[data-card-style="cowhide-leather"],
-html[data-card-style="walnut-wood"] {
+html:is(.dark, [data-theme-mode="dark"], [data-theme-appearance="dark"])[data-card-style="cowhide-leather"],
+html:is(.dark, [data-theme-mode="dark"], [data-theme-appearance="dark"])[data-card-style="walnut-wood"] {
   --color-heading: #FFFFFF !important;
   --color-text: #FFFFFF !important;
   --color-text-secondary: #F4F4F5 !important;
@@ -1329,13 +1329,13 @@ html[data-card-style="walnut-wood"] {
 }
 
 /* Override low-contrast legacy slate/gray classes inside content cards using active theme readability tokens */
-html:not(.dark) .main-card :is(p, li, td, th, dd, dt):not(.hero-banner *):not([class*="text-blue-"]):not([class*="text-sky-"]):not([class*="text-cyan-"]):not([class*="text-emerald-"]):not([class*="text-green-"]):not([class*="text-amber-"]):not([class*="text-orange-"]):not([class*="text-rose-"]):not([class*="text-red-"]):not([class*="text-purple-"]):not([class*="text-violet-"]):not([class*="text-indigo-"]):not([class*="text-teal-"]):not([class*="text-pink-"]):not([class*="text-white"]),
-html:not(.dark) [role="dialog"] :is(p, li, td, th, dd, dt):not([class*="text-blue-"]):not([class*="text-sky-"]):not([class*="text-cyan-"]):not([class*="text-emerald-"]):not([class*="text-green-"]):not([class*="text-amber-"]):not([class*="text-orange-"]):not([class*="text-rose-"]):not([class*="text-red-"]):not([class*="text-purple-"]):not([class*="text-violet-"]):not([class*="text-indigo-"]):not([class*="text-teal-"]):not([class*="text-pink-"]):not([class*="text-white"]) {
+html:not(.dark):not([data-theme-mode="dark"]):not([data-theme-appearance="dark"]) .main-card :is(p, li, td, th, dd, dt):not(.hero-banner *):not([class*="text-blue-"]):not([class*="text-sky-"]):not([class*="text-cyan-"]):not([class*="text-emerald-"]):not([class*="text-green-"]):not([class*="text-amber-"]):not([class*="text-orange-"]):not([class*="text-rose-"]):not([class*="text-red-"]):not([class*="text-purple-"]):not([class*="text-violet-"]):not([class*="text-indigo-"]):not([class*="text-teal-"]):not([class*="text-pink-"]):not([class*="text-white"]),
+html:not(.dark):not([data-theme-mode="dark"]):not([data-theme-appearance="dark"]) [role="dialog"] :is(p, li, td, th, dd, dt):not([class*="text-blue-"]):not([class*="text-sky-"]):not([class*="text-cyan-"]):not([class*="text-emerald-"]):not([class*="text-green-"]):not([class*="text-amber-"]):not([class*="text-orange-"]):not([class*="text-rose-"]):not([class*="text-red-"]):not([class*="text-purple-"]):not([class*="text-violet-"]):not([class*="text-indigo-"]):not([class*="text-teal-"]):not([class*="text-pink-"]):not([class*="text-white"]) {
   color: var(--text-primary, #2D3850);
 }
 
-html.dark .main-card :is(p, li, td, th, dd, dt):not(.hero-banner *):not([class*="text-blue-"]):not([class*="text-sky-"]):not([class*="text-cyan-"]):not([class*="text-emerald-"]):not([class*="text-green-"]):not([class*="text-amber-"]):not([class*="text-orange-"]):not([class*="text-rose-"]):not([class*="text-red-"]):not([class*="text-purple-"]):not([class*="text-violet-"]):not([class*="text-indigo-"]):not([class*="text-teal-"]):not([class*="text-pink-"]):not([class*="text-black"]),
-html.dark [role="dialog"] :is(p, li, td, th, dd, dt):not([class*="text-blue-"]):not([class*="text-sky-"]):not([class*="text-cyan-"]):not([class*="text-emerald-"]):not([class*="text-green-"]):not([class*="text-amber-"]):not([class*="text-orange-"]):not([class*="text-rose-"]):not([class*="text-red-"]):not([class*="text-purple-"]):not([class*="text-violet-"]):not([class*="text-indigo-"]):not([class*="text-teal-"]):not([class*="text-pink-"]):not([class*="text-black"]) {
+html:is(.dark, [data-theme-mode="dark"], [data-theme-appearance="dark"]) .main-card :is(p, li, td, th, dd, dt):not(.hero-banner *):not([class*="text-blue-"]):not([class*="text-sky-"]):not([class*="text-cyan-"]):not([class*="text-emerald-"]):not([class*="text-green-"]):not([class*="text-amber-"]):not([class*="text-orange-"]):not([class*="text-rose-"]):not([class*="text-red-"]):not([class*="text-purple-"]):not([class*="text-violet-"]):not([class*="text-indigo-"]):not([class*="text-teal-"]):not([class*="text-pink-"]):not([class*="text-black"]),
+html:is(.dark, [data-theme-mode="dark"], [data-theme-appearance="dark"]) [role="dialog"] :is(p, li, td, th, dd, dt):not([class*="text-blue-"]):not([class*="text-sky-"]):not([class*="text-cyan-"]):not([class*="text-emerald-"]):not([class*="text-green-"]):not([class*="text-amber-"]):not([class*="text-orange-"]):not([class*="text-rose-"]):not([class*="text-red-"]):not([class*="text-purple-"]):not([class*="text-violet-"]):not([class*="text-indigo-"]):not([class*="text-teal-"]):not([class*="text-pink-"]):not([class*="text-black"]) {
   color: var(--text-primary, #F2F4FC);
 }
 

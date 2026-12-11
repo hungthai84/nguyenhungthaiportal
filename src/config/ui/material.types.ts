@@ -11,12 +11,8 @@
  */
 
 export type BuiltInMaterialId =
-  | 'dong-son-bronze'
   | 'cowhide-leather'
-  | 'mica-fluent'
-  | 'bento'
-  | 'soft-plastic'
-  | 'mirror';
+  | 'mica-fluent';
 
 /**
  * Extensible Material identifier.

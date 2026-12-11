@@ -1432,26 +1432,6 @@ function createMirrorDark(): MaterialAppearancePreset {
 }
 
 const BUILT_IN_MATERIAL_PRESETS: Record<BuiltInMaterialId, MaterialPreset> = {
-  'dong-son-bronze': {
-    id: 'dong-son-bronze',
-    nameVi: 'Trống Đồng Lạc Việt',
-    nameEn: 'Lac Viet Bronze',
-    shortLabelVi: 'Trống Lạc Việt',
-    shortLabelEn: 'Lac Viet',
-    descriptionVi:
-      'Chất liệu đồng đúc cổ Lạc Việt chạm khắc hoa văn mặt trời và chim Lạc tinh xảo, ánh kim đồng vàng cổ kết hợp sắc xanh ngọc gỉ đồng đặc trưng.',
-    descriptionEn:
-      'Ancient Vietnamese Lac Viet cast bronze surface with sun-star and Lac bird motifs, burnished antique gold sheen, and dedicated bronze-patina palette.',
-    category: 'metallic',
-    icon: 'sun',
-    previewAssetKey: 'dong-son-bronze-light',
-    previewAssetKeyDark: 'dong-son-bronze-dark',
-    traitsVi: ['Đồng cổ Lạc Việt', 'Hoa văn Lạc Việt', 'Nhóm màu riêng'],
-    traitsEn: ['Cast Bronze', 'Lac Viet Motifs', 'Dedicated Palette'],
-    isTranslucent: false,
-    light: createDongSonBronzeLight(),
-    dark: createDongSonBronzeDark(),
-  },
   'cowhide-leather': {
     id: 'cowhide-leather',
     nameVi: 'Da Bò Thủ Công',
@@ -1491,66 +1471,6 @@ const BUILT_IN_MATERIAL_PRESETS: Record<BuiltInMaterialId, MaterialPreset> = {
     isTranslucent: true,
     light: createMicaFluentLight(),
     dark: createMicaFluentDark(),
-  },
-  bento: {
-    id: 'bento',
-    nameVi: 'Bento Sắc Màu',
-    nameEn: 'Bento Grid',
-    shortLabelVi: 'Bento',
-    shortLabelEn: 'Bento',
-    descriptionVi:
-      'Chất liệu thẻ Bento mô-đun sắc nét lấy cảm hứng từ bảng màu Tím-Chàm, Ngọc Lục Bảo, Hổ Phách & Xám Slate đậm hiện đại với viền gọn và điểm nhấn đa sắc.',
-    descriptionEn:
-      'Modular crisp Bento card surface inspired by dark Slate-800/700 layers accented with vibrant Indigo-Purple, Emerald, Amber, Pink, and Cobalt washes.',
-    category: 'matte',
-    icon: 'layout-grid',
-    previewAssetKey: 'bento-light',
-    previewAssetKeyDark: 'bento-dark',
-    traitsVi: ['Slate Bento', 'Sắc tím-ngọc-cam', '14 màu hiện đại'],
-    traitsEn: ['Crisp Bento', 'Multi-Accent', '14 Modern Colors'],
-    isTranslucent: false,
-    light: createBentoLight(),
-    dark: createBentoDark(),
-  },
-  'soft-plastic': {
-    id: 'soft-plastic',
-    nameVi: 'Nhựa Dẻo Cao Cấp',
-    nameEn: 'Soft Matte Plastic',
-    shortLabelVi: 'Nhựa Dẻo',
-    shortLabelEn: 'Soft Plastic',
-    descriptionVi:
-      'Chất liệu nhựa mờ cao cấp, bề mặt mềm mịn đàn hồi chuẩn Soft UI với bóng đổ nổi khối êm ái, rãnh lõm thanh trượt tinh tế cùng sắc xanh lam, tím hồng, ngọc lam & xanh bạc hà tươi sáng.',
-    descriptionEn:
-      'Premium soft-touch matte elastomeric plastic surface with tactile neumorphic extruded pillows, recessed tracks, and vibrant sky-blue, cobalt, magenta-pink, cyan, and mint accents.',
-    category: 'matte',
-    icon: 'layers',
-    previewAssetKey: 'soft-plastic-light',
-    previewAssetKeyDark: 'soft-plastic-dark',
-    traitsVi: ['Nhựa mờ mềm mịn', 'Nổi khối êm ái', 'Sắc màu Soft UI'],
-    traitsEn: ['Soft-Touch Matte', 'Tactile Pillow', 'Vibrant Soft UI'],
-    isTranslucent: false,
-    light: createSoftPlasticLight(),
-    dark: createSoftPlasticDark(),
-  },
-  mirror: {
-    id: 'mirror',
-    nameVi: 'Gương Phản Chiếu',
-    nameEn: 'Reflective Mirror',
-    shortLabelVi: 'Gương',
-    shortLabelEn: 'Mirror',
-    descriptionVi:
-      'Chất liệu mặt gương thủy tinh tráng bạc phản chiếu cao cấp với đường cắt vát kim cương sắc sảo, ánh phản quang chéo sang trọng cùng bộ 14 sắc màu hiện đại tương phản rõ nét.',
-    descriptionEn:
-      'High-gloss silvered optical mirror surface with diamond-cut bevel highlights, diagonal specular reflections, and full 14-color modern spectrum contrast.',
-    category: 'optical',
-    icon: 'gem',
-    previewAssetKey: 'mirror-light',
-    previewAssetKeyDark: 'mirror-dark',
-    traitsVi: ['Gương tráng bạc', 'Phản chiếu vát cạnh', '14 màu hiện đại'],
-    traitsEn: ['Silvered Mirror', 'Diamond Bevel', '14 Modern Colors'],
-    isTranslucent: true,
-    light: createMirrorLight(),
-    dark: createMirrorDark(),
   },
 };
 

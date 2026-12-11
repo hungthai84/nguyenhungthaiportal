@@ -374,18 +374,10 @@ function resolveMaterialWeatherVisual(
   appearance: MaterialAppearance = 'light'
 ): MaterialWeatherVisualPreset | null {
   switch (materialId) {
-    case 'dong-son-bronze':
-      return MATERIAL_WEATHER_PRESETS['dong-son-bronze'][appearance];
     case 'cowhide-leather':
       return MATERIAL_WEATHER_PRESETS['cowhide-leather'][appearance];
     case 'mica-fluent':
       return MATERIAL_WEATHER_PRESETS['mica-fluent'][appearance];
-    case 'bento':
-      return MATERIAL_WEATHER_PRESETS['bento'][appearance];
-    case 'soft-plastic':
-      return MATERIAL_WEATHER_PRESETS['soft-plastic'][appearance];
-    case 'mirror':
-      return MATERIAL_WEATHER_PRESETS.mirror[appearance];
     default:
       return null;
   }

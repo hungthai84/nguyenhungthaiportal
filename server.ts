@@ -292,10 +292,14 @@ async function startServer() {
     next();
   });
 
+  const allowedPreviewOrigins = [process.env.APP_URL, process.env.SHARED_APP_URL].filter(
+    (v): v is string => typeof v === 'string' && v.trim().length > 0
+  );
+
   app.use(
     '/api',
     createCorsMiddleware({
-      allowedOrigins: [],
+      allowedOrigins: allowedPreviewOrigins,
       trustProxy: false,
       isProduction,
     })
@@ -303,7 +307,7 @@ async function startServer() {
 
   const requireAllowedOrigin: express.RequestHandler = (req, res, next) => {
     if (
-      !isAllowedRequestOrigin(req, [], isProduction, {
+      !isAllowedRequestOrigin(req, allowedPreviewOrigins, isProduction, {
         trustProxy: false,
       })
     ) {

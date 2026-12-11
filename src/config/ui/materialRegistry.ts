@@ -605,16 +605,16 @@ function createMicaFluentLight(): MaterialAppearancePreset {
 
   return {
     baseColor: '#EEF3FB',
-    tintColor: 'rgba(255, 255, 255, 0.56)',
-    overlayColor: 'linear-gradient(145deg, rgba(255, 255, 255, 0.52) 0%, rgba(238, 244, 255, 0.22) 100%)',
-    borderColor: 'rgba(255, 255, 255, 0.78)',
-    edgeDetailColor: 'rgba(148, 163, 184, 0.28)',
+    tintColor: 'rgba(33, 150, 243, 0.08)',
+    overlayColor: 'linear-gradient(145deg, rgba(255, 255, 255, 0.56) 0%, rgba(33, 150, 243, 0.10) 52%, rgba(233, 30, 99, 0.08) 100%)',
+    borderColor: 'rgba(255, 255, 255, 0.80)',
+    edgeDetailColor: 'rgba(63, 81, 181, 0.28)',
     supportsBlur: true,
     defaultBlur: '22px',
     defaultSaturation: '165%',
     surfaceOpacity: 0.82,
     embossStyle: 'subtle-bevel',
-    previewSwatches: ['#FFFFFF', '#EAF1FB', '#4F46E5'],
+    previewSwatches: ['#2196F3', '#E91E63', '#4CAF50'],
     previewBackground: micaLightShell,
     previewBorder: 'rgba(255, 255, 255, 0.86)',
     surfaces: buildSurfaceHierarchy({
@@ -630,7 +630,7 @@ function createMicaFluentLight(): MaterialAppearancePreset {
       modalBg: 'linear-gradient(150deg, rgba(255, 255, 255, 0.92) 0%, rgba(243, 247, 255, 0.88) 100%)',
       popupBg: 'linear-gradient(150deg, rgba(255, 255, 255, 0.92) 0%, rgba(243, 247, 255, 0.88) 100%)',
       tooltipBg: 'rgba(255, 255, 255, 0.94)',
-      tint: 'rgba(255, 255, 255, 0.40)',
+      tint: 'rgba(33, 150, 243, 0.14)',
       borderShell: 'rgba(255, 255, 255, 0.82)',
       borderSection: 'rgba(203, 213, 225, 0.62)',
       borderSubcard: 'rgba(203, 213, 225, 0.55)',
@@ -653,13 +653,13 @@ function createMicaFluentLight(): MaterialAppearancePreset {
       baseTexOpacity: 0.04,
     }),
     lighting: {
-      ambientGradient: 'radial-gradient(circle at 16% 10%, rgba(255, 255, 255, 0.72) 0%, transparent 56%)',
+      ambientGradient: 'radial-gradient(circle at 16% 10%, rgba(33, 150, 243, 0.18) 0%, rgba(233, 30, 99, 0.10) 42%, transparent 66%)',
       rimHighlight: 'rgba(255, 255, 255, 0.92)',
       innerDepth: 'inset 0 -1px 0 rgba(15, 23, 42, 0.06)',
       glossLevel: 'specular',
     },
     reflection: {
-      sheenGradient: 'linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, transparent 50%)',
+      sheenGradient: 'linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(0, 188, 212, 0.12) 48%, transparent 72%)',
       insetReflection: 'inset 0 1px 0 rgba(255, 255, 255, 0.92)',
       sheenOpacity: 0.36,
     },
@@ -681,7 +681,7 @@ function createMicaFluentLight(): MaterialAppearancePreset {
       opacity: 0.04,
     },
     interaction: {
-      hoverBorderColor: 'rgba(79, 70, 229, 0.38)',
+      hoverBorderColor: 'rgba(33, 150, 243, 0.45)',
       hoverSurfaceOverlay: 'rgba(255, 255, 255, 0.45)',
       activeInsetShadow: 'inset 0 2px 4px rgba(15, 23, 42, 0.10)',
       hoverSheenOpacity: 0.48,
@@ -707,7 +707,7 @@ function createMicaFluentDark(): MaterialAppearancePreset {
 
   return {
     baseColor: '#0E1424',
-    tintColor: 'rgba(129, 140, 248, 0.08)',
+    tintColor: 'rgba(33, 150, 243, 0.10)',
     overlayColor: 'linear-gradient(148deg, rgba(255, 255, 255, 0.07) 0%, transparent 56%)',
     borderColor: 'rgba(255, 255, 255, 0.14)',
     edgeDetailColor: 'rgba(148, 163, 184, 0.22)',
@@ -716,7 +716,7 @@ function createMicaFluentDark(): MaterialAppearancePreset {
     defaultSaturation: '170%',
     surfaceOpacity: 0.80,
     embossStyle: 'subtle-bevel',
-    previewSwatches: ['#1E293B', '#11182B', '#60CDFF'],
+    previewSwatches: ['#2196F3', '#E91E63', '#00BCD4'],
     previewBackground: micaDarkShell,
     previewBorder: 'rgba(255, 255, 255, 0.16)',
     surfaces: buildSurfaceHierarchy({
@@ -732,7 +732,7 @@ function createMicaFluentDark(): MaterialAppearancePreset {
       modalBg: 'linear-gradient(150deg, rgba(22, 31, 52, 0.90) 0%, rgba(13, 19, 34, 0.94) 100%)',
       popupBg: 'linear-gradient(150deg, rgba(22, 31, 52, 0.90) 0%, rgba(13, 19, 34, 0.94) 100%)',
       tooltipBg: 'rgba(15, 22, 38, 0.94)',
-      tint: 'rgba(129, 140, 248, 0.06)',
+      tint: 'rgba(3, 169, 244, 0.08)',
       borderShell: 'rgba(255, 255, 255, 0.14)',
       borderSection: 'rgba(255, 255, 255, 0.12)',
       borderSubcard: 'rgba(255, 255, 255, 0.10)',
@@ -755,7 +755,8 @@ function createMicaFluentDark(): MaterialAppearancePreset {
       baseTexOpacity: 0.04,
     }),
     lighting: {
-      ambientGradient: 'radial-gradient(circle at 18% 12%, rgba(96, 205, 255, 0.12) 0%, transparent 56%)',
+      ambientGradient:
+        'radial-gradient(circle at 18% 12%, rgba(3, 169, 244, 0.14) 0%, transparent 56%), radial-gradient(circle at 82% 84%, rgba(233, 30, 99, 0.10) 0%, transparent 52%)',
       rimHighlight: 'rgba(255, 255, 255, 0.16)',
       innerDepth: 'inset 0 -2px 5px rgba(2, 6, 23, 0.45)',
       glossLevel: 'specular',
@@ -783,7 +784,7 @@ function createMicaFluentDark(): MaterialAppearancePreset {
       opacity: 0.04,
     },
     interaction: {
-      hoverBorderColor: 'rgba(129, 140, 248, 0.44)',
+      hoverBorderColor: 'rgba(3, 169, 244, 0.46)',
       hoverSurfaceOverlay: 'rgba(255, 255, 255, 0.06)',
       activeInsetShadow: 'inset 0 2px 6px rgba(2, 6, 23, 0.56)',
       hoverSheenOpacity: 0.40,
@@ -1216,89 +1217,84 @@ function createSoftPlasticDark(): MaterialAppearancePreset {
 
 function createMirrorLight(): MaterialAppearancePreset {
   const shadowShell =
-    '0 14px 36px -8px rgba(15, 23, 42, 0.14), 0 3px 10px -2px rgba(71, 85, 105, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 0.98), inset 0 -1.5px 0 rgba(148, 163, 184, 0.36)';
+    '0 25px 45px rgba(0, 0, 0, 0.06), 0 4px 14px rgba(100, 70, 81, 0.08), inset 1px 1px 0 rgba(255, 255, 255, 0.75)';
   const shadowCard =
-    '0 10px 26px -6px rgba(15, 23, 42, 0.11), 0 2px 6px rgba(100, 116, 139, 0.10), inset 0 1.5px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(148, 163, 184, 0.30)';
+    '0 25px 45px rgba(0, 0, 0, 0.05), inset 1px 1px 0 rgba(255, 255, 255, 0.75)';
   const shadowCardHover =
-    '0 14px 32px -6px rgba(15, 23, 42, 0.15), 0 4px 12px rgba(100, 116, 139, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 1)';
+    '0 28px 52px rgba(100, 70, 81, 0.14), inset 1px 1px 0 rgba(255, 255, 255, 0.88)';
   const shadowSubcard =
-    '0 5px 14px -4px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(148, 163, 184, 0.24)';
+    '0 14px 30px rgba(0, 0, 0, 0.05), inset 1px 1px 0 rgba(255, 255, 255, 0.72)';
   const shadowSubcardHover =
-    '0 8px 18px -4px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1)';
+    '0 18px 36px rgba(100, 70, 81, 0.12), inset 1px 1px 0 rgba(255, 255, 255, 0.86)';
   const shadowFloating =
-    '0 24px 54px -10px rgba(15, 23, 42, 0.22), 0 6px 18px -4px rgba(71, 85, 105, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.98)';
+    '0 28px 56px rgba(0, 0, 0, 0.14), inset 1px 1px 0 rgba(255, 255, 255, 0.85)';
   const mirrorLightShell =
-    'linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(235, 242, 250, 0.72) 28%, rgba(255, 255, 255, 0.92) 52%, rgba(218, 228, 240, 0.74) 76%, rgba(248, 251, 255, 0.88) 100%)';
+    'linear-gradient(135deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.12) 55%, rgba(255, 255, 255, 0.22) 100%)';
 
   return {
-    baseColor: '#EEF3F9',
-    tintColor: 'rgba(148, 163, 184, 0.10)',
+    baseColor: '#F3EFF2',
+    tintColor: 'rgba(255, 255, 255, 0.10)',
     overlayColor:
-      'linear-gradient(128deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.12) 48%, rgba(226, 232, 240, 0.35) 100%)',
-    borderColor: 'rgba(255, 255, 255, 0.95)',
-    edgeDetailColor: 'rgba(148, 163, 184, 0.55)',
+      'linear-gradient(128deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(100, 70, 81, 0.06) 100%)',
+    borderColor: 'rgba(255, 255, 255, 0.50)',
+    edgeDetailColor: 'rgba(255, 255, 255, 0.75)',
     supportsBlur: true,
-    defaultBlur: '22px',
-    defaultSaturation: '175%',
-    surfaceOpacity: 0.84,
+    defaultBlur: '12px',
+    defaultSaturation: '155%',
+    surfaceOpacity: 0.22,
     embossStyle: 'mirror-bevel',
-    previewSwatches: ['#FFFFFF', '#CBD5E1', '#334155'],
+    previewSwatches: ['#FFFFFF', '#E5DCE0', '#644651'],
     previewBackground: mirrorLightShell,
-    previewBorder: 'rgba(255, 255, 255, 0.96)',
+    previewBorder: 'rgba(255, 255, 255, 0.75)',
     surfaces: buildSurfaceHierarchy({
-      pageBg: '#E9EFF6',
+      pageBg: '#EDE7EB',
       headerBg: mirrorLightShell,
       mainBg: mirrorLightShell,
-      sectionBg:
-        'linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(232, 239, 248, 0.74) 48%, rgba(255, 255, 255, 0.86) 100%)',
-      subcardBg:
-        'linear-gradient(138deg, rgba(255, 255, 255, 0.86) 0%, rgba(236, 242, 250, 0.72) 100%)',
-      miniBg:
-        'linear-gradient(135deg, rgba(248, 250, 252, 0.92) 0%, rgba(226, 232, 240, 0.78) 100%)',
-      navBg:
-        'linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(226, 234, 244, 0.80) 100%)',
-      buttonBg:
-        'linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(226, 232, 240, 0.82) 100%)',
-      inputBg: 'rgba(248, 250, 252, 0.86)',
+      sectionBg: 'rgba(255, 255, 255, 0.14)',
+      subcardBg: 'rgba(255, 255, 255, 0.18)',
+      miniBg: 'rgba(255, 255, 255, 0.22)',
+      navBg: 'rgba(255, 255, 255, 0.22)',
+      buttonBg: 'rgba(255, 255, 255, 0.24)',
+      inputBg: 'rgba(255, 255, 255, 0.42)',
       modalBg:
-        'linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(236, 242, 249, 0.88) 100%)',
+        'linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(248, 242, 245, 0.76) 100%)',
       popupBg:
-        'linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(236, 242, 249, 0.88) 100%)',
-      tooltipBg: 'rgba(255, 255, 255, 0.96)',
-      tint: 'rgba(148, 163, 184, 0.08)',
-      borderShell: 'rgba(255, 255, 255, 0.95)',
-      borderSection: 'rgba(255, 255, 255, 0.92)',
-      borderSubcard: 'rgba(203, 213, 225, 0.78)',
-      borderInput: 'rgba(148, 163, 184, 0.45)',
-      borderFloating: 'rgba(255, 255, 255, 0.96)',
+        'linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(248, 242, 245, 0.78) 100%)',
+      tooltipBg: 'rgba(255, 255, 255, 0.90)',
+      tint: 'rgba(255, 255, 255, 0.10)',
+      borderShell: 'rgba(255, 255, 255, 0.52)',
+      borderSection: 'rgba(255, 255, 255, 0.50)',
+      borderSubcard: 'rgba(255, 255, 255, 0.50)',
+      borderInput: 'rgba(100, 70, 81, 0.28)',
+      borderFloating: 'rgba(255, 255, 255, 0.75)',
       shadowShell,
       shadowCard,
       shadowCardHover,
       shadowSubcard,
       shadowSubcardHover,
       shadowFloating,
-      blurShell: '22px',
-      blurCard: '18px',
-      blurSubcard: '12px',
-      blurFloating: '24px',
-      saturation: '175%',
-      highlightShell: 'inset 0 1.5px 0 rgba(255, 255, 255, 0.98)',
-      highlightCard: 'inset 0 1.5px 0 rgba(255, 255, 255, 0.96)',
-      highlightSubcard: 'inset 0 1px 0 rgba(255, 255, 255, 0.92)',
+      blurShell: '14px',
+      blurCard: '10px',
+      blurSubcard: '10px',
+      blurFloating: '18px',
+      saturation: '155%',
+      highlightShell: 'inset 1px 1px 0 rgba(255, 255, 255, 0.75)',
+      highlightCard: 'inset 1px 1px 0 rgba(255, 255, 255, 0.75)',
+      highlightSubcard: 'inset 1px 1px 0 rgba(255, 255, 255, 0.75)',
       baseTexOpacity: 0.03,
     }),
     lighting: {
       ambientGradient:
-        'linear-gradient(125deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(203, 213, 225, 0.28) 100%)',
-      rimHighlight: 'rgba(255, 255, 255, 0.98)',
-      innerDepth: 'inset 0 -1.5px 0 rgba(148, 163, 184, 0.34)',
+        'linear-gradient(125deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(100, 70, 81, 0.08) 100%)',
+      rimHighlight: 'rgba(255, 255, 255, 0.75)',
+      innerDepth: 'inset 0 -1px 0 rgba(100, 70, 81, 0.12)',
       glossLevel: 'mirror',
     },
     reflection: {
       sheenGradient:
-        'linear-gradient(132deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0.45) 68%, transparent 100%)',
-      insetReflection: 'inset 0 1.5px 0 rgba(255, 255, 255, 0.98)',
-      sheenOpacity: 0.56,
+        'linear-gradient(132deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.08) 42%, rgba(255, 255, 255, 0.34) 72%, transparent 100%)',
+      insetReflection: 'inset 1px 1px 0 rgba(255, 255, 255, 0.75)',
+      sheenOpacity: 0.48,
     },
     shadow: {
       shell: shadowShell,
@@ -1310,108 +1306,103 @@ function createMirrorLight(): MaterialAppearancePreset {
     },
     texture: {
       cssPattern:
-        'linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, transparent 42%, rgba(226, 232, 240, 0.24) 72%, transparent 100%)',
+        'linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, transparent 45%, rgba(255, 255, 255, 0.16) 76%, transparent 100%)',
       imageAssetKey: 'mirror-light',
       size: 'cover',
       position: 'center',
       repeat: 'no-repeat',
       blendMode: 'screen',
-      opacity: 0.04,
+      opacity: 0.03,
     },
     interaction: {
-      hoverBorderColor: 'rgba(100, 116, 139, 0.55)',
-      hoverSurfaceOverlay: 'rgba(255, 255, 255, 0.52)',
-      activeInsetShadow: 'inset 0 2px 5px rgba(15, 23, 42, 0.12)',
-      hoverSheenOpacity: 0.68,
+      hoverBorderColor: 'rgba(255, 255, 255, 0.85)',
+      hoverSurfaceOverlay: 'rgba(255, 255, 255, 0.24)',
+      activeInsetShadow: 'inset 0 2px 5px rgba(100, 70, 81, 0.14)',
+      hoverSheenOpacity: 0.64,
     },
   };
 }
 
 function createMirrorDark(): MaterialAppearancePreset {
   const shadowShell =
-    '0 18px 44px -10px rgba(2, 6, 23, 0.74), 0 4px 14px -2px rgba(15, 23, 42, 0.55), inset 0 1.5px 0 rgba(248, 250, 252, 0.34), inset 0 -1px 0 rgba(148, 163, 184, 0.16)';
+    '0 25px 45px rgba(2, 6, 23, 0.56), inset 1px 1px 0 rgba(255, 255, 255, 0.34)';
   const shadowCard =
-    '0 14px 32px -8px rgba(2, 6, 23, 0.64), inset 0 1px 0 rgba(248, 250, 252, 0.26), inset 0 -1px 0 rgba(148, 163, 184, 0.12)';
+    '0 25px 45px rgba(2, 6, 23, 0.44), inset 1px 1px 0 rgba(255, 255, 255, 0.32)';
   const shadowCardHover =
-    '0 18px 40px -8px rgba(2, 6, 23, 0.76), inset 0 1px 0 rgba(248, 250, 252, 0.36)';
+    '0 28px 54px rgba(2, 6, 23, 0.60), inset 1px 1px 0 rgba(255, 255, 255, 0.44)';
   const shadowSubcard =
-    '0 8px 20px -5px rgba(2, 6, 23, 0.52), inset 0 1px 0 rgba(248, 250, 252, 0.22)';
+    '0 14px 28px rgba(2, 6, 23, 0.38), inset 1px 1px 0 rgba(255, 255, 255, 0.26)';
   const shadowSubcardHover =
-    '0 12px 26px -5px rgba(2, 6, 23, 0.62), inset 0 1px 0 rgba(248, 250, 252, 0.30)';
+    '0 18px 34px rgba(2, 6, 23, 0.52), inset 1px 1px 0 rgba(255, 255, 255, 0.38)';
   const shadowFloating =
-    '0 28px 60px -12px rgba(2, 6, 23, 0.85), inset 0 1.5px 0 rgba(248, 250, 252, 0.32)';
+    '0 28px 60px rgba(2, 6, 23, 0.78), inset 1px 1px 0 rgba(255, 255, 255, 0.36)';
   const mirrorDarkShell =
-    'linear-gradient(135deg, rgba(51, 65, 85, 0.74) 0%, rgba(20, 28, 44, 0.84) 30%, rgba(71, 85, 105, 0.62) 52%, rgba(15, 23, 42, 0.88) 76%, rgba(30, 41, 59, 0.82) 100%)';
+    'linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(15, 23, 42, 0.48) 52%, rgba(30, 41, 59, 0.42) 100%)';
 
   return {
-    baseColor: '#0B1120',
-    tintColor: 'rgba(203, 213, 225, 0.08)',
+    baseColor: '#090F1E',
+    tintColor: 'rgba(255, 255, 255, 0.08)',
     overlayColor:
-      'linear-gradient(128deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(148, 163, 184, 0.10) 100%)',
-    borderColor: 'rgba(226, 232, 240, 0.30)',
-    edgeDetailColor: 'rgba(226, 232, 240, 0.38)',
+      'linear-gradient(128deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(148, 163, 184, 0.08) 100%)',
+    borderColor: 'rgba(255, 255, 255, 0.24)',
+    edgeDetailColor: 'rgba(255, 255, 255, 0.42)',
     supportsBlur: true,
-    defaultBlur: '22px',
-    defaultSaturation: '175%',
-    surfaceOpacity: 0.82,
+    defaultBlur: '14px',
+    defaultSaturation: '165%',
+    surfaceOpacity: 0.44,
     embossStyle: 'mirror-bevel',
-    previewSwatches: ['#0F172A', '#64748B', '#E2E8F0'],
+    previewSwatches: ['#090F1E', '#644651', '#F8FAFC'],
     previewBackground: mirrorDarkShell,
-    previewBorder: 'rgba(226, 232, 240, 0.34)',
+    previewBorder: 'rgba(255, 255, 255, 0.42)',
     surfaces: buildSurfaceHierarchy({
-      pageBg: '#070B14',
+      pageBg: '#060A15',
       headerBg: mirrorDarkShell,
       mainBg: mirrorDarkShell,
-      sectionBg:
-        'linear-gradient(135deg, rgba(51, 65, 85, 0.68) 0%, rgba(18, 26, 42, 0.84) 50%, rgba(45, 58, 78, 0.72) 100%)',
-      subcardBg:
-        'linear-gradient(138deg, rgba(56, 70, 92, 0.64) 0%, rgba(20, 29, 46, 0.82) 100%)',
-      miniBg:
-        'linear-gradient(135deg, rgba(45, 58, 78, 0.74) 0%, rgba(15, 23, 42, 0.86) 100%)',
-      navBg:
-        'linear-gradient(135deg, rgba(51, 65, 85, 0.76) 0%, rgba(18, 26, 42, 0.86) 100%)',
-      buttonBg:
-        'linear-gradient(135deg, rgba(56, 70, 92, 0.80) 0%, rgba(22, 31, 49, 0.88) 100%)',
-      inputBg: 'rgba(11, 17, 32, 0.86)',
+      sectionBg: 'rgba(15, 23, 42, 0.38)',
+      subcardBg: 'rgba(30, 41, 59, 0.38)',
+      miniBg: 'rgba(30, 41, 59, 0.44)',
+      navBg: 'rgba(20, 29, 48, 0.42)',
+      buttonBg: 'rgba(30, 41, 59, 0.48)',
+      inputBg: 'rgba(11, 17, 32, 0.68)',
       modalBg:
-        'linear-gradient(135deg, rgba(40, 52, 72, 0.90) 0%, rgba(13, 19, 34, 0.94) 100%)',
+        'linear-gradient(135deg, rgba(24, 34, 54, 0.86) 0%, rgba(10, 16, 30, 0.90) 100%)',
       popupBg:
-        'linear-gradient(135deg, rgba(40, 52, 72, 0.90) 0%, rgba(13, 19, 34, 0.94) 100%)',
-      tooltipBg: 'rgba(15, 23, 42, 0.96)',
-      tint: 'rgba(203, 213, 225, 0.08)',
-      borderShell: 'rgba(226, 232, 240, 0.30)',
-      borderSection: 'rgba(226, 232, 240, 0.24)',
-      borderSubcard: 'rgba(203, 213, 225, 0.20)',
-      borderInput: 'rgba(148, 163, 184, 0.32)',
-      borderFloating: 'rgba(226, 232, 240, 0.34)',
+        'linear-gradient(135deg, rgba(24, 34, 54, 0.86) 0%, rgba(10, 16, 30, 0.90) 100%)',
+      tooltipBg: 'rgba(15, 23, 42, 0.94)',
+      tint: 'rgba(255, 255, 255, 0.08)',
+      borderShell: 'rgba(255, 255, 255, 0.24)',
+      borderSection: 'rgba(255, 255, 255, 0.22)',
+      borderSubcard: 'rgba(255, 255, 255, 0.20)',
+      borderInput: 'rgba(255, 255, 255, 0.26)',
+      borderFloating: 'rgba(255, 255, 255, 0.38)',
       shadowShell,
       shadowCard,
       shadowCardHover,
       shadowSubcard,
       shadowSubcardHover,
       shadowFloating,
-      blurShell: '22px',
-      blurCard: '18px',
+      blurShell: '16px',
+      blurCard: '12px',
       blurSubcard: '12px',
-      blurFloating: '24px',
-      saturation: '175%',
-      highlightShell: 'inset 0 1.5px 0 rgba(248, 250, 252, 0.32)',
-      highlightCard: 'inset 0 1px 0 rgba(248, 250, 252, 0.26)',
-      highlightSubcard: 'inset 0 1px 0 rgba(248, 250, 252, 0.20)',
+      blurFloating: '20px',
+      saturation: '165%',
+      highlightShell: 'inset 1px 1px 0 rgba(255, 255, 255, 0.36)',
+      highlightCard: 'inset 1px 1px 0 rgba(255, 255, 255, 0.32)',
+      highlightSubcard: 'inset 1px 1px 0 rgba(255, 255, 255, 0.26)',
       baseTexOpacity: 0.04,
     }),
     lighting: {
       ambientGradient:
-        'linear-gradient(125deg, rgba(248, 250, 252, 0.16) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(148, 163, 184, 0.10) 100%)',
-      rimHighlight: 'rgba(248, 250, 252, 0.34)',
-      innerDepth: 'inset 0 -1.5px 0 rgba(2, 6, 23, 0.55)',
+        'linear-gradient(125deg, rgba(248, 250, 252, 0.16) 0%, rgba(255, 255, 255, 0.03) 45%, rgba(148, 163, 184, 0.10) 100%)',
+      rimHighlight: 'rgba(255, 255, 255, 0.42)',
+      innerDepth: 'inset 0 -1px 0 rgba(2, 6, 23, 0.48)',
       glossLevel: 'mirror',
     },
     reflection: {
       sheenGradient:
-        'linear-gradient(132deg, rgba(248, 250, 252, 0.22) 0%, rgba(255, 255, 255, 0.02) 40%, rgba(203, 213, 225, 0.14) 70%, transparent 100%)',
-      insetReflection: 'inset 0 1.5px 0 rgba(248, 250, 252, 0.30)',
-      sheenOpacity: 0.42,
+        'linear-gradient(132deg, rgba(248, 250, 252, 0.22) 0%, rgba(255, 255, 255, 0.03) 42%, rgba(203, 213, 225, 0.14) 70%, transparent 100%)',
+      insetReflection: 'inset 1px 1px 0 rgba(255, 255, 255, 0.36)',
+      sheenOpacity: 0.44,
     },
     shadow: {
       shell: shadowShell,
@@ -1432,10 +1423,10 @@ function createMirrorDark(): MaterialAppearancePreset {
       opacity: 0.04,
     },
     interaction: {
-      hoverBorderColor: 'rgba(248, 250, 252, 0.45)',
-      hoverSurfaceOverlay: 'rgba(255, 255, 255, 0.08)',
-      activeInsetShadow: 'inset 0 2px 6px rgba(2, 6, 23, 0.65)',
-      hoverSheenOpacity: 0.54,
+      hoverBorderColor: 'rgba(255, 255, 255, 0.48)',
+      hoverSurfaceOverlay: 'rgba(255, 255, 255, 0.09)',
+      activeInsetShadow: 'inset 0 2px 6px rgba(2, 6, 23, 0.60)',
+      hoverSheenOpacity: 0.56,
     },
   };
 }
@@ -1488,15 +1479,15 @@ const BUILT_IN_MATERIAL_PRESETS: Record<BuiltInMaterialId, MaterialPreset> = {
     shortLabelVi: 'Mica Fluent',
     shortLabelEn: 'Mica Fluent',
     descriptionVi:
-      'Bề mặt kính mờ Mica Fluent xuyên thấu hiện đại chuẩn Fluent Design, kết hợp trọn bộ 14 sắc màu hiện đại riêng biệt cho toàn website.',
+      'Bề mặt kính mờ Mica Fluent xuyên thấu hiện đại chuẩn Fluent Design, kết hợp trọn bộ 16 sắc màu Material Design cho toàn website.',
     descriptionEn:
-      'Modern translucent Mica Fluent surface with luminous frosted depth paired with the full 14-color modern website spectrum.',
+      'Modern translucent Mica Fluent surface with luminous frosted depth paired with the full 16-color Material Design spectrum.',
     category: 'optical',
     icon: 'sparkles',
     previewAssetKey: 'mica-fluent',
     previewAssetKeyDark: 'mica-fluent-dark',
-    traitsVi: ['Kính mờ Mica', '14 màu hiện đại', 'Ánh sáng viền'],
-    traitsEn: ['Frosted Mica', '14 Modern Colors', 'Specular Rim'],
+    traitsVi: ['Kính mờ Mica', '16 sắc màu Material', 'Ánh sáng viền'],
+    traitsEn: ['Frosted Mica', '16 Material Colors', 'Specular Rim'],
     isTranslucent: true,
     light: createMicaFluentLight(),
     dark: createMicaFluentDark(),

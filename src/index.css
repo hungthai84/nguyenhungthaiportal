@@ -15177,3 +15177,53 @@ html:root[data-card-style] body :is(
   scale: none !important;
   filter: none !important;
 }
+
+/* ========================================================================= */
+/* AUTHENTIC BRAND COLORS FOR HOME SOCIAL CONTACT ICONS                      */
+/* ========================================================================= */
+:is(#home-social-email, #orbit-social-email) {
+  background: linear-gradient(135deg, #EA4335 0%, #D93025 100%) !important;
+  background-color: #EA4335 !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 4px 14px rgba(234, 67, 53, 0.45) !important;
+  color: #ffffff !important;
+}
+
+:is(#home-social-phone, #orbit-social-phone) {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+  background-color: #10B981 !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45) !important;
+  color: #ffffff !important;
+}
+
+:is(#home-social-linkedin, #orbit-social-linkedin) {
+  background: linear-gradient(135deg, #0A66C2 0%, #004182 100%) !important;
+  background-color: #0A66C2 !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 4px 14px rgba(10, 102, 194, 0.45) !important;
+  color: #ffffff !important;
+}
+
+:is(#home-social-website, #orbit-social-website) {
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%) !important;
+  background-color: #8B5CF6 !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.45) !important;
+  color: #ffffff !important;
+}
+
+:is(#home-social-pdf, #orbit-social-pdf) {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+  background-color: #F59E0B !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45) !important;
+  color: #ffffff !important;
+}
+
+:is(#home-social-email, #home-social-phone, #home-social-linkedin, #home-social-website, #home-social-pdf,
+    #orbit-social-email, #orbit-social-phone, #orbit-social-linkedin, #orbit-social-website, #orbit-social-pdf) :is(svg, .web-icon, i) {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+

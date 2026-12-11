@@ -97,6 +97,43 @@ export const MATERIAL_PILL_DARK_COLORS: Record<string, string> = {
   mirror: '#CBD5E1',
 };
 
+/**
+ * Mica Fluent 16-color Material spectrum (#F44336 .. #FF5722).
+ */
+export const MICA_FLUENT_16_HEADER_MAP: Record<number, string> = {
+  0: '#3F51B5',  // Trang chủ (Indigo)
+  1: '#2196F3',  // Thư ngỏ (Blue)
+  2: '#03A9F4',  // Cá nhân (Light Blue)
+  3: '#00BCD4',  // Học vấn (Cyan)
+  6: '#009688',  // Kỹ năng (Teal)
+  5: '#4CAF50',  // Kinh nghiệm (Green)
+  8: '#8BC34A',  // Hệ thống (Light Green)
+  4: '#CDDC39',  // Dịch vụ (Lime)
+  7: '#FFC107',  // Dự án (Amber)
+  9: '#FF9800',  // Phỏng vấn (Orange)
+  10: '#FF5722', // Tử vi (Deep Orange)
+  11: '#F44336', // Kỷ niệm (Red)
+  16: '#E91E63', // Tài liệu PDF (Pink)
+  12: '#9C27B0', // Liên hệ (Purple)
+};
+
+export const MICA_FLUENT_16_MATERIAL_PILLS: Record<string, string> = {
+  'dong-son-bronze': '#FFEB3B',
+  'cowhide-leather': '#FF5722',
+  'mica-fluent': '#2196F3',
+  bento: '#009688',
+  'soft-plastic': '#673AB7',
+  mirror: '#E91E63',
+};
+
+export const MICA_FLUENT_16_FOOTER_UTILITIES = {
+  lang: '#4CAF50',
+  appearance: '#673AB7',
+  wallpaper: '#E91E63',
+  pdf: '#FF5722',
+  ai: '#00BCD4',
+} as const;
+
 interface CraftedMaterialAccentPreset {
   lightAccent: string;
   darkAccent: string;
@@ -234,6 +271,52 @@ function toRgbTriplet(hex: string, fallback = '79, 70, 229'): string {
   return `${rgb.r}, ${rgb.g}, ${rgb.b}`;
 }
 
+function ensureMicaAccentContrast(baseHex: string, isDark: boolean): string {
+  const rgb = parseHexRgb(baseHex);
+  if (!rgb) return baseHex;
+  let { r, g, b } = rgb;
+  let hex = rgbToHex(r, g, b);
+  let lum = getRelativeLuminance(hex);
+
+  if (isDark) {
+    let step = 0;
+    while (lum < 0.31 && step < 12) {
+      r = r + (255 - r) * 0.16;
+      g = g + (255 - g) * 0.16;
+      b = b + (255 - b) * 0.16;
+      hex = rgbToHex(r, g, b);
+      lum = getRelativeLuminance(hex);
+      step++;
+    }
+  } else {
+    let step = 0;
+    while (lum > 0.27 && step < 16) {
+      r = r * 0.84;
+      g = g * 0.84;
+      b = b * 0.84;
+      hex = rgbToHex(r, g, b);
+      lum = getRelativeLuminance(hex);
+      step++;
+    }
+  }
+  return hex;
+}
+
+function buildMica16Spec(baseHex: string, isDark: boolean): NavPillColorSpec {
+  const accent = ensureMicaAccentContrast(baseHex, isDark);
+  const rgb = toRgbTriplet(baseHex);
+  const lightStop = shiftHex(baseHex, 18);
+  const darkStop = shiftHex(baseHex, -20);
+  const activeBg = `linear-gradient(135deg, ${lightStop} 0%, ${baseHex} 55%, ${darkStop} 100%)`;
+  const activeInk: '#FFFFFF' | '#07111E' = getRelativeLuminance(baseHex) > 0.36 ? '#07111E' : '#FFFFFF';
+  return {
+    accent,
+    rgb,
+    activeBg,
+    activeInk,
+  };
+}
+
 function buildSpectrumSpec(
   lightHex: string,
   darkHex: string,
@@ -325,9 +408,17 @@ export function resolveHeaderNavPillColors(params: {
     return buildCraftedSpec(craftedPreset, isDark);
   }
 
+  if (effectiveFamily === 'mica-fluent') {
+    if (hasCustomPrimary && customPrimaryColor) {
+      return buildCustomPrimarySpec(customPrimaryColor, isDark);
+    }
+    const baseHex = MICA_FLUENT_16_HEADER_MAP[pageId] || '#2196F3';
+    return buildMica16Spec(baseHex, isDark);
+  }
+
   const lightHex = HEADER_14_LIGHT_COLORS[pageId] || '#4F46E5';
   const darkHex = HEADER_14_DARK_COLORS[pageId] || '#A5B4FC';
-  return buildSpectrumSpec(lightHex, darkHex, isDark, effectiveFamily === 'mica-fluent');
+  return buildSpectrumSpec(lightHex, darkHex, isDark, false);
 }
 
 export function resolveMaterialNavPillColors(params: {
@@ -353,9 +444,17 @@ export function resolveMaterialNavPillColors(params: {
     return buildCraftedSpec(craftedPreset, isDark);
   }
 
+  if (effectiveFamily === 'mica-fluent') {
+    if (hasCustomPrimary && customPrimaryColor) {
+      return buildCustomPrimarySpec(customPrimaryColor, isDark);
+    }
+    const baseHex = MICA_FLUENT_16_MATERIAL_PILLS[presetId] || '#2196F3';
+    return buildMica16Spec(baseHex, isDark);
+  }
+
   const lightHex = MATERIAL_PILL_LIGHT_COLORS[presetId] || '#4F46E5';
   const darkHex = MATERIAL_PILL_DARK_COLORS[presetId] || '#A5B4FC';
-  return buildSpectrumSpec(lightHex, darkHex, isDark, effectiveFamily === 'mica-fluent');
+  return buildSpectrumSpec(lightHex, darkHex, isDark, false);
 }
 
 
@@ -457,6 +556,22 @@ export function resolveFooterRightPillColors(params: {
     typeof customPrimaryColor === 'string' &&
     customPrimaryColor !== 'default' &&
     Boolean(parseHexRgb(customPrimaryColor));
+
+  if (effectiveFamily === 'mica-fluent' && !hasCustomPrimary) {
+    const lang = buildMica16Spec(MICA_FLUENT_16_FOOTER_UTILITIES.lang, isDark);
+    const wallpaper = buildMica16Spec(MICA_FLUENT_16_FOOTER_UTILITIES.wallpaper, isDark);
+    const appearance = buildMica16Spec(MICA_FLUENT_16_FOOTER_UTILITIES.appearance, isDark);
+    const pdf = buildMica16Spec(MICA_FLUENT_16_FOOTER_UTILITIES.pdf, isDark);
+    const ai = buildMica16Spec(MICA_FLUENT_16_FOOTER_UTILITIES.ai, isDark);
+    return {
+      lang,
+      wallpaper,
+      appearance,
+      pdf,
+      ai,
+      counterAccent: appearance.accent,
+    };
+  }
 
   const palette = FOOTER_MATERIAL_UTILITIES[effectiveFamily];
   if (palette && !hasCustomPrimary) {

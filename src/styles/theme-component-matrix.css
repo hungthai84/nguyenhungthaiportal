@@ -4825,7 +4825,7 @@ html:root:is(
   [data-card-style="cowhide-leather"]:not([data-ums="active"]),
   [data-theme="cowhide-leather"]:not([data-ums="active"]),
   [data-ums="active"][data-material-id="cowhide-leather"][data-material-appearance="dark"]
-) body :is([id^="home-orbit-icon-"], [id^="home-social-"]) {
+) body [id^="home-orbit-icon-"] {
   background-color: #4A2913 !important;
   background-image:
     linear-gradient(148deg, rgba(102, 59, 26, 0.82) 0%, rgba(56, 30, 12, 0.90) 100%),

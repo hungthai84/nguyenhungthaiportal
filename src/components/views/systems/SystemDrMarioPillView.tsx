@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { SystemData } from '@/types';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { SoundEngine } from '@/components/ui/SoundEngine';
@@ -23,6 +23,7 @@ export interface SystemDrMarioPillViewProps {
   gridRef?: React.RefObject<HTMLDivElement | null>;
   onOpenExternalUrl: (e: React.MouseEvent, url: string) => void;
   cardRef?: (id: string, el: HTMLElement | null) => void;
+  onExpandedChange?: (expanded: boolean) => void;
 }
 
 interface MarqueeCardProps {
@@ -30,13 +31,14 @@ interface MarqueeCardProps {
   orderNumber: string;
   isEn: boolean;
   isDark: boolean;
+  viewLayoutMode: 'grid' | 'list';
   isDuplicate?: boolean;
   onExpand: (sys: SystemData, triggerEl: HTMLElement | null) => void;
   tileRef?: (el: HTMLElement | null) => void;
 }
 
 const SystemMarqueeCard: React.FC<MarqueeCardProps> = React.memo(
-  ({ sys, orderNumber, isEn, isDark, isDuplicate = false, onExpand, tileRef }) => {
+  ({ sys, orderNumber, isEn, isDark, viewLayoutMode, isDuplicate = false, onExpand, tileRef }) => {
     const meta = SYSTEM_DESIGN_MAP[sys.id] || SYSTEM_DESIGN_MAP.sdp;
     const tech = SYSTEM_TECH_SPECS_MAP[sys.id] || SYSTEM_TECH_SPECS_MAP.sdp;
     const [imageFailed, setImageFailed] = useState(false);
@@ -47,8 +49,9 @@ const SystemMarqueeCard: React.FC<MarqueeCardProps> = React.memo(
     const title = isEn ? sys.nameEn || sys.name || code : sys.nameVi || sys.name || code;
     const desc = isEn ? sys.descEn || sys.description || '' : sys.descVi || sys.description || '';
     const subtitle = `${sys.nameEn || sys.fullName || code} · ${sys.metrics}`;
-    const dotColor = sys.themeColor || (isDark ? meta.darkAccent : meta.lightAccent);
+    const dotColor = isDark ? meta.darkAccent : meta.lightAccent;
     const thumbSrc = sys.imageUrl || meta.illustrationSrc || '';
+    const isList = viewLayoutMode === 'list';
 
     return (
       <article
@@ -56,7 +59,13 @@ const SystemMarqueeCard: React.FC<MarqueeCardProps> = React.memo(
         id={isDuplicate ? undefined : `system-card-${sys.id}`}
         data-system-pill-id={sys.id}
         data-subcard="true"
-        className="testimonial-card p-4 flex flex-col justify-between gap-3.5 select-none sm:select-auto text-left"
+        data-card-level="2"
+        className={cn(
+          'testimonial-card w-full h-full min-w-0 p-4 flex select-none sm:select-auto text-left box-border',
+          isList
+            ? 'flex-col sm:flex-row sm:items-center sm:justify-between gap-4'
+            : 'flex-col justify-between gap-3.5'
+        )}
         aria-hidden={isDuplicate ? 'true' : undefined}
         role={isDuplicate ? undefined : 'button'}
         tabIndex={isDuplicate ? undefined : 0}
@@ -78,31 +87,43 @@ const SystemMarqueeCard: React.FC<MarqueeCardProps> = React.memo(
               }
         }
       >
-        {/* Top label row: system badge + category */}
-        <div className="flex items-center justify-between gap-2 min-w-0">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-[var(--surface-tertiary-bg,var(--bg-subcard))] border border-[var(--border-subcard)] text-[11px] font-bold text-[var(--text-primary)] shrink-0">
-            <span
-              className="w-2 h-2 rounded-full inline-block shrink-0"
-              style={{ backgroundColor: dotColor }}
-              aria-hidden="true"
-            />
-            <span>{badge}</span>
-          </span>
-          <span className="text-[11px] font-normal text-[var(--text-muted)] truncate">
-            {category}
-          </span>
+        <div className={cn('flex flex-col gap-2.5 min-w-0', isList ? 'flex-1' : 'flex-1')}>
+          {/* Top label row: system badge + category */}
+          <div className="flex items-center justify-between gap-2 min-w-0">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-[var(--surface-tertiary-bg,var(--bg-subcard))] border border-[var(--border-subcard)] text-[11px] font-bold text-[var(--text-primary)] shrink-0">
+              <span
+                className="w-2 h-2 rounded-full inline-block shrink-0"
+                style={{ backgroundColor: dotColor }}
+                aria-hidden="true"
+              />
+              <span>{badge}</span>
+            </span>
+            <span className="text-[11px] font-normal text-[var(--text-muted)] truncate">
+              {category}
+            </span>
+          </div>
+
+          {/* Description */}
+          <p
+            className={cn(
+              'text-sm font-normal text-[var(--text-primary)] leading-relaxed m-0',
+              isList ? 'line-clamp-2' : 'line-clamp-3'
+            )}
+          >
+            {desc}
+          </p>
         </div>
 
-        {/* Description */}
-        <p className="text-sm font-normal text-[var(--text-primary)] leading-relaxed m-0 line-clamp-3">
-          {desc}
-        </p>
-
-        {/* Footer: Circular icon thumbnail + Title & operational metrics */}
-        <div className="flex items-center gap-3 pt-1 min-w-0">
+        {/* Footer / Right block: Thumbnail + Title & operational metrics */}
+        <div
+          className={cn(
+            'flex items-center gap-3 min-w-0',
+            isList ? 'sm:w-[300px] md:w-[340px] shrink-0 pt-2 sm:pt-0 sm:pl-4 sm:border-l border-[var(--border-subcard)]' : 'pt-1 mt-auto'
+          )}
+        >
           <div
             aria-hidden="true"
-            className="w-11 h-11 rounded-full overflow-hidden shrink-0 border border-[var(--border-subcard)] bg-[var(--surface-tertiary-bg,var(--bg-subcard))] flex items-center justify-center"
+            className="w-11 h-11 rounded-full overflow-hidden shrink-0 flex items-center justify-center bg-transparent border-0"
           >
             {!imageFailed && thumbSrc ? (
               <img
@@ -111,11 +132,11 @@ const SystemMarqueeCard: React.FC<MarqueeCardProps> = React.memo(
                 loading="lazy"
                 referrerPolicy="no-referrer"
                 onError={() => setImageFailed(true)}
-                className="card-thumb w-full h-full object-cover block"
+                className="card-thumb w-full h-full object-cover block rounded-full"
               />
             ) : (
               <span
-                className="w-full h-full flex items-center justify-center text-[11px] font-bold font-mono"
+                className="w-full h-full flex items-center justify-center text-[11px] font-bold font-mono rounded-full"
                 style={{
                   background: meta.vibrantBg,
                   color: meta.isLightCard ? '#1C1917' : '#FFFFFF',
@@ -127,7 +148,7 @@ const SystemMarqueeCard: React.FC<MarqueeCardProps> = React.memo(
           </div>
 
           <div className="min-w-0 flex-1">
-            <div className="text-sm font-bold text-[var(--text-primary)] truncate">
+            <div className="text-sm font-bold truncate" style={{ color: dotColor }}>
               {title}
             </div>
             <div className="text-xs font-normal text-[var(--text-muted)] truncate">
@@ -151,6 +172,7 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
     gridRef,
     onOpenExternalUrl,
     cardRef,
+    onExpandedChange,
   }) => {
     const [expandedSystem, setExpandedSystem] = useState<SystemData | null>(null);
     const [showingVideo, setShowingVideo] = useState<boolean>(false);
@@ -166,10 +188,11 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
       resetVideoElement(detailVideoRef.current);
       setShowingVideo(false);
       setExpandedSystem(null);
+      onExpandedChange?.(false);
       window.setTimeout(() => {
         lastFocusedCardRef.current?.focus?.();
       }, 0);
-    }, []);
+    }, [onExpandedChange]);
 
     const openExpandedCard = useCallback((sys: SystemData, triggerEl: HTMLElement | null) => {
       lastFocusedCardRef.current = triggerEl;
@@ -177,10 +200,11 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
       setShowingVideo(false);
       setVideoSrc(sys.videoUrl ? normalizePlayableMp4Src(sys.videoUrl) : '');
       setExpandedSystem(sys);
+      onExpandedChange?.(true);
       window.setTimeout(() => {
         closeBtnRef.current?.focus();
       }, 0);
-    }, []);
+    }, [onExpandedChange]);
 
     // Close expanded detail view if filtered systems change and no longer include it
     useEffect(() => {
@@ -208,18 +232,6 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
         resetVideoElement(detailVideoRef.current);
       };
     }, []);
-
-    // Split systems into 4 rows
-    const { rowOne, rowTwo, rowThree, rowFour } = useMemo(() => {
-      if (systems.length === 0) return { rowOne: [], rowTwo: [], rowThree: [], rowFour: [] };
-      const perRow = Math.ceil(systems.length / 4);
-      return {
-        rowOne: systems.slice(0, perRow),
-        rowTwo: systems.slice(perRow, perRow * 2),
-        rowThree: systems.slice(perRow * 2, perRow * 3),
-        rowFour: systems.slice(perRow * 3),
-      };
-    }, [systems]);
 
     const getOrderNumber = useCallback((sys: SystemData, fallbackIdx = 0) => {
       const globalIndex = SYSTEMS_DATA.findIndex((s) => s.id === sys.id);
@@ -263,14 +275,17 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
           : expandedSystem.featuresVi ?? expandedSystem.features) ?? []
       : [];
     const expandedThemeColor =
-      expandedSystem?.themeColor ||
-      (expandedMeta ? (isDark ? expandedMeta.darkAccent : expandedMeta.lightAccent) : '#4F46E5');
+      expandedMeta
+        ? isDark
+          ? expandedMeta.darkAccent
+          : expandedMeta.lightAccent
+        : expandedSystem?.themeColor || '#4F46E5';
 
     return (
       <div id="systems-pill-cards-wrapper" data-view-mode={viewLayoutMode}>
         <section
           aria-label={isEn ? 'Enterprise Systems Ecosystem' : 'Hệ sinh thái nền tảng doanh nghiệp'}
-          className="w-full"
+          className="w-full min-w-0"
         >
           <div
             id="marquee-stage"
@@ -278,33 +293,32 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
             data-view={viewLayoutMode}
             className={cn('marquee-stage', expandedSystem && 'is-expanded')}
           >
-            {/* Smart Staggered Bento Grid Layout filling gaps intelligently */}
-            <div
-              id="systems-staggered-bento-grid"
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 w-full p-1"
-            >
-              {systems.map((sys, idx) => {
-                const isFeaturedStagger = idx % 5 === 0 || idx % 3 === 0;
-                return (
-                  <div
+            {/* Responsive Card Grid (Equal-height rows in grid mode, full-width horizontal cards in list mode) */}
+            {!expandedSystem && (
+              <div
+                id="systems-staggered-bento-grid"
+                data-layout-mode={viewLayoutMode}
+                className={cn(
+                  'w-full min-w-0 gap-3.5 items-stretch',
+                  viewLayoutMode === 'list'
+                    ? 'grid grid-cols-1'
+                    : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+                )}
+              >
+                {systems.map((sys, idx) => (
+                  <SystemMarqueeCard
                     key={`sys-grid-${sys.id}`}
-                    className={cn(
-                      'flex flex-col transition-all duration-300',
-                      isFeaturedStagger ? 'translate-y-0' : 'md:translate-y-1 lg:translate-y-2'
-                    )}
-                  >
-                    <SystemMarqueeCard
-                      sys={sys}
-                      orderNumber={getOrderNumber(sys, idx)}
-                      isEn={isEn}
-                      isDark={isDark}
-                      onExpand={openExpandedCard}
-                      tileRef={(el) => cardRef?.(sys.id, el)}
-                    />
-                  </div>
-                );
-              })}
-            </div>
+                    sys={sys}
+                    orderNumber={getOrderNumber(sys, idx)}
+                    isEn={isEn}
+                    isDark={isDark}
+                    viewLayoutMode={viewLayoutMode}
+                    onExpand={openExpandedCard}
+                    tileRef={(el) => cardRef?.(sys.id, el)}
+                  />
+                ))}
+              </div>
+            )}
 
             {/* Expanded Detail View when a card is clicked */}
             {expandedSystem && expandedMeta && (
@@ -315,9 +329,19 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
                 aria-modal="true"
                 aria-label={isEn ? 'System details' : 'Chi tiết hệ thống'}
               >
-                <article className="expanded-detail-card p-5 sm:p-6 md:p-8 flex flex-col justify-between gap-6 text-left">
-                  {/* Top Header Bar: Code Avatar + System Name + Collapse Button */}
-                  <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subcard)] pb-5">
+                <article className="expanded-detail-card relative p-5 sm:p-6 md:p-8 flex flex-col justify-between gap-6 text-left min-h-[580px] lg:min-h-[680px] h-full w-full">
+                  <button
+                    ref={closeBtnRef}
+                    type="button"
+                    onClick={closeExpandedCard}
+                    aria-label={isEn ? 'Close details' : 'Đóng chi tiết'}
+                    className="theme-modal-close absolute top-4 right-4 z-30 w-8 h-8 rounded-full border border-[var(--border-subcard)] bg-[var(--surface-primary-bg,var(--bg-card))] text-[var(--text-primary)] flex items-center justify-center transition-colors hover:text-rose-500 hover:border-rose-500 shadow-md cursor-pointer"
+                  >
+                    <WebIcon name="x" className="w-4 h-4" />
+                  </button>
+
+                  {/* Top Header Bar: Code Avatar + System Name */}
+                  <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subcard)] pb-5 pr-10">
                     <div className="flex items-center gap-4 min-w-0">
                       <div
                         className="w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold tracking-tight shrink-0 border border-[var(--border-subcard)]"
@@ -349,7 +373,10 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
                           )}
                         </div>
 
-                        <h2 className="text-xl md:text-2xl font-bold text-[var(--text-primary)] leading-snug m-0">
+                        <h2
+                          className="text-xl md:text-2xl font-bold leading-snug m-0"
+                          style={{ color: expandedThemeColor }}
+                        >
                           {expandedTitle}
                         </h2>
                         <p className="text-xs md:text-sm text-[var(--text-muted)] m-0 mt-0.5">
@@ -357,23 +384,12 @@ export const SystemDrMarioPillView: React.FC<SystemDrMarioPillViewProps> = React
                         </p>
                       </div>
                     </div>
-
-                    <button
-                      ref={closeBtnRef}
-                      type="button"
-                      onClick={closeExpandedCard}
-                      aria-label={isEn ? 'Collapse details' : 'Thu gọn chi tiết'}
-                      className="px-3.5 py-2 rounded-xl border border-[var(--border-subcard)] bg-[var(--surface-tertiary-bg,var(--bg-subcard))] hover:border-[var(--color-primary)] text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
-                    >
-                      <WebIcon name="x" className="w-4 h-4" />
-                      <span>{isEn ? 'Collapse' : 'Thu gọn'}</span>
-                    </button>
                   </div>
 
                   {/* Main 2-Column Content: Media Left & Description + Core Features Right */}
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center flex-1">
-                    <div className="md:col-span-5 flex flex-col gap-2.5">
-                      <div className="w-full aspect-video rounded-xl overflow-hidden border border-[var(--border-subcard)] bg-[var(--surface-tertiary-bg,var(--bg-subcard))] relative">
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch flex-1">
+                    <div className="md:col-span-5 flex flex-col gap-2.5 h-full">
+                      <div className="w-full aspect-video md:aspect-auto md:h-full min-h-[260px] lg:min-h-[340px] rounded-xl overflow-hidden border border-[var(--border-subcard)] bg-[var(--surface-tertiary-bg,var(--bg-subcard))] relative flex items-center justify-center">
                         {showingVideo && expandedSystem.videoUrl ? (
                           <video
                             ref={(el) => {

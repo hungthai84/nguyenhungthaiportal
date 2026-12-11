@@ -702,7 +702,32 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
 
         #letter-main-scroll-viewport #contentGrid .nht-letter-bento-card {
           height: 100% !important;
+          min-height: 100% !important;
           align-self: stretch !important;
+        }
+
+        .nht-letter-exp-grid {
+          display: grid !important;
+          align-items: stretch !important;
+        }
+
+        .nht-letter-exp-grid > .nht-letter-exp-card,
+        .nht-letter-exp-grid > div {
+          height: 100% !important;
+          min-height: 100% !important;
+          align-self: stretch !important;
+          display: flex !important;
+          flex-direction: column !important;
+          justify-content: space-between !important;
+        }
+
+        .nht-letter-exp-card-inner {
+          display: flex !important;
+          flex-direction: column !important;
+          justify-content: space-between !important;
+          flex: 1 1 0% !important;
+          height: 100% !important;
+          width: 100% !important;
         }
 
         .nht-letter-sheet {
@@ -1721,7 +1746,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                     </LetterBentoCard>
 
                     {/* KHỐI CÁC THẺ NĂM BỐ CỤC 2 CỘT ĐỀU NHAU (8 THẺ) */}
-                    <div className="md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
+                    <div className="nht-letter-exp-grid md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
                       {LETTER_EXPERIENCE_CARDS.map((card) => (
                         <LetterBentoCard
                           key={card.id}
@@ -1730,12 +1755,12 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                             ['--exp-brand-color' as string]: `#${card.fallbackColor}`,
                           }}
                           className={cn(
-                            'nht-letter-exp-card bg-gradient-to-br text-white border border-white/15 flex flex-col justify-between relative overflow-hidden h-full',
+                            'nht-letter-exp-card bg-gradient-to-br text-white border border-white/15 flex flex-col justify-between relative overflow-hidden h-full min-h-full self-stretch',
                             card.gradient
                           )}
                         >
-                          <div className="relative z-10 flex flex-col justify-between h-full">
-                            <div>
+                          <div className="nht-letter-exp-card-inner relative z-10 flex flex-col justify-between h-full flex-1 w-full">
+                            <div className="flex-1 flex flex-col">
                               <div className="nht-letter-accent-divider flex items-start justify-between gap-3 pb-3 mb-3 border-b border-white/15">
                                 <h2 className="nht-letter-heading text-lg sm:text-xl font-bold text-white leading-snug">
                                   {card.title}
@@ -1755,7 +1780,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
                               </div>
                               <p
                                 className={cn(
-                                  'nht-letter-body text-sm leading-relaxed mb-4',
+                                  'nht-letter-body text-sm leading-relaxed mb-4 flex-1',
                                   card.bodyTextColor
                                 )}
                               >
@@ -1777,7 +1802,7 @@ export const LetterView: React.FC<LetterViewProps> = React.memo(() => {
 
                             <div
                               className={cn(
-                                'nht-letter-accent-divider nht-letter-body pt-3 border-t border-white/15 space-y-2 text-xs',
+                                'nht-letter-accent-divider nht-letter-body pt-3 border-t border-white/15 space-y-2 text-xs mt-auto shrink-0',
                                 card.bodyTextColor
                               )}
                             >

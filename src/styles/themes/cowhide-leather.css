@@ -1437,10 +1437,9 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is
   stroke-width: 1.8 !important;
 }
 
-/* 2. HUY HIỆU ICON VÀ LIÊN KẾT NHANH TRANG CHỦ (ORBIT BADGES & SOCIAL ICONS) */
+/* 2. HUY HIỆU ICON TRANG CHỦ (ORBIT BADGES) */
 html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
-  [id^="home-orbit-icon-"],
-  [id^="home-social-"]
+  [id^="home-orbit-icon-"]
 ) {
   background: linear-gradient(145deg, #7A4A20 0%, #4E2B10 100%) !important;
   background-color: #522E10 !important;
@@ -1451,8 +1450,7 @@ html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is
 }
 
 html:is([data-card-style="cowhide-leather"], [data-theme="cowhide-leather"]) :is(
-  [id^="home-orbit-icon-"],
-  [id^="home-social-"]
+  [id^="home-orbit-icon-"]
 ) :is(svg, .web-icon, i) {
   color: #FDE68A !important;
   stroke: #FDE68A !important;

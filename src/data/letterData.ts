@@ -1,4 +1,5 @@
 import { EXPERIENCE_MILESTONES, ExperienceMilestone } from './experience';
+import { COMPANY_LOGOS } from '@/utils/companyBrandAssets';
 
 export interface CareerMilestoneItem extends ExperienceMilestone {
   id: string;
@@ -344,3 +345,389 @@ export const CORE_VALUES_DATA: CoreValueItem[] = [
     },
   },
 ];
+
+
+export interface LetterCareerMilestone {
+  year: string;
+  company: string;
+  role: string;
+  summary: string;
+  logo: string;
+  fallbackColor: string;
+  dotColor: string;
+  textColor: string;
+  boxBg: string;
+}
+
+export interface LetterDescriptionSegment {
+  text: string;
+  highlight?: 'amber' | 'white';
+}
+
+export interface LetterExperienceCard {
+  id: string;
+  title: string;
+  logo: string;
+  alt: string;
+  fallbackText: string;
+  fallbackColor: string;
+  gradient: string;
+  bodyTextColor: string;
+  iconColor: string;
+  descriptionSegments: LetterDescriptionSegment[];
+  role: string;
+  management: string;
+  work: string;
+}
+
+export interface LetterCorePillar {
+  id: string;
+  title: string;
+  desc: string;
+}
+
+export interface LetterLeadershipStat {
+  value: string;
+  label: string;
+}
+
+export interface LetterPartnerBrand {
+  name: string;
+  logo: string;
+  fallbackText: string;
+  fallbackColor: string;
+  borderClass: string;
+  imgBorderClass: string;
+  textClass: string;
+}
+
+export function createLetterMonogramFallback(text: string, hexColor: string): string {
+  const cleanHex = (hexColor || '0284c7').replace(/^#/, '');
+  const cleanText = (text || 'NHT').slice(0, 5);
+  const fontSize = cleanText.length >= 4 ? 14 : cleanText.length === 3 ? 16 : 20;
+  const svg = [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">`,
+    `<circle cx="32" cy="32" r="30" fill="#${cleanHex}"/>`,
+    `<text x="32" y="33" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="800" font-size="${fontSize}">${cleanText}</text>`,
+    `</svg>`,
+  ].join('');
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
+function parseLetterDescriptionSegments(
+  raw: string,
+  highlightTone: 'amber' | 'white' = 'amber'
+): LetterDescriptionSegment[] {
+  const parts = raw.split(/(\*\*[^*]+\*\*)/g);
+  return parts
+    .filter((part) => part.length > 0)
+    .map((part) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        return { text: part.slice(2, -2), highlight: highlightTone };
+      }
+      return { text: part };
+    });
+}
+
+export const LETTER_CAREER_MILESTONES: LetterCareerMilestone[] = [
+  {
+    year: '2002',
+    company: 'MobiFone',
+    role: 'Nhân viên CSKH',
+    summary:
+      'Khởi đầu sự nghiệp trong ngành viễn thông di động, được đào tạo bài bản về tổng đài, xử lý sự cố và chuẩn mực phục vụ khách hàng.',
+    logo: COMPANY_LOGOS.mobifone,
+    fallbackColor: '0062B8',
+    dotColor: 'bg-blue-400',
+    textColor: 'text-blue-300',
+    boxBg: 'bg-blue-950/55 border-blue-400/25',
+  },
+  {
+    year: '2007',
+    company: 'Viễn Liên V247',
+    role: 'Giám sát CSKH',
+    summary:
+      'Phát triển năng lực điều phối đội ngũ đa kênh 24/7, chấm điểm QA và duy trì SLA viễn thông quốc tế.',
+    logo: COMPANY_LOGOS.v247,
+    fallbackColor: 'EA580C',
+    dotColor: 'bg-violet-400',
+    textColor: 'text-violet-300',
+    boxBg: 'bg-violet-950/55 border-violet-400/25',
+  },
+  {
+    year: '2011',
+    company: 'LBC – HTVC',
+    role: 'Trưởng phòng CSKH',
+    summary:
+      'Lần đầu đảm nhiệm vai trò Trưởng phòng CSKH toàn diện: chuẩn hóa SOP, xây dựng KPI và điều hành ngân sách phòng ban.',
+    logo: COMPANY_LOGOS.htvc,
+    fallbackColor: '059669',
+    dotColor: 'bg-emerald-400',
+    textColor: 'text-emerald-300',
+    boxBg: 'bg-emerald-950/55 border-emerald-400/25',
+  },
+  {
+    year: '2013',
+    company: 'Garena & eSports',
+    role: 'Trưởng phòng CSKH cấp cao',
+    summary:
+      'Điều hành bộ máy 129 nhân sự trực tiếp cho Garena, Liên Minh Huyền Thoại, Shopee, AirPay và Gcafe từ giai đoạn khởi đầu.',
+    logo: COMPANY_LOGOS.garena,
+    fallbackColor: 'DC2626',
+    dotColor: 'bg-rose-400',
+    textColor: 'text-rose-300',
+    boxBg: 'bg-rose-950/55 border-rose-400/25',
+  },
+  {
+    year: '2016',
+    company: 'Prudential VN',
+    role: 'Trưởng phòng Call Center',
+    summary:
+      'Chuẩn hóa quy trình tư vấn Video Call, kết nối E-commerce và hoàn thiện BCP trong ngành bảo hiểm nhân thọ đòi hỏi tin cậy cao.',
+    logo: COMPANY_LOGOS.prudential,
+    fallbackColor: 'B91C1C',
+    dotColor: 'bg-red-400',
+    textColor: 'text-red-300',
+    boxBg: 'bg-red-950/55 border-red-400/25',
+  },
+  {
+    year: '2018',
+    company: 'Ví MoMo',
+    role: 'Trưởng phòng CSKH (FinTech)',
+    summary:
+      'Quản trị 60 nhân sự nội bộ cùng hàng trăm nhân sự BPO, tối ưu CRM thời gian thực và tự động hóa quy trình hỗ trợ thanh toán số.',
+    logo: COMPANY_LOGOS.momo,
+    fallbackColor: 'A50064',
+    dotColor: 'bg-pink-400',
+    textColor: 'text-pink-300',
+    boxBg: 'bg-pink-950/55 border-pink-400/25',
+  },
+  {
+    year: '2023',
+    company: 'Ví ECO · Finviet',
+    role: 'Trưởng phòng CSKH',
+    summary:
+      'Hoàn thiện kiến trúc dịch vụ khách hàng FinTech hiện đại kết hợp Omnichannel, AI Bot 24/7 và trải nghiệm minh bạch.',
+    logo: COMPANY_LOGOS.finviet,
+    fallbackColor: 'D97706',
+    dotColor: 'bg-amber-400',
+    textColor: 'text-amber-300',
+    boxBg: 'bg-amber-950/55 border-amber-400/25',
+  },
+];
+
+const CARD_THEME_STYLES: Record<
+  string,
+  {
+    logo: string;
+    alt: string;
+    fallbackText: string;
+    fallbackColor: string;
+    gradient: string;
+    bodyTextColor: string;
+    iconColor: string;
+    highlightTone: 'amber' | 'white';
+  }
+> = {
+  '2002': {
+    logo: COMPANY_LOGOS.mobifone,
+    alt: 'MobiFone',
+    fallbackText: 'MF',
+    fallbackColor: '0062B8',
+    gradient: 'from-blue-700/95 via-blue-800/95 to-indigo-950/95',
+    bodyTextColor: 'text-blue-100',
+    iconColor: 'text-sky-300',
+    highlightTone: 'amber',
+  },
+  '2007': {
+    logo: COMPANY_LOGOS.v247,
+    alt: 'Viễn Liên V247',
+    fallbackText: 'V247',
+    fallbackColor: 'EA580C',
+    gradient: 'from-violet-700/95 via-purple-800/95 to-indigo-950/95',
+    bodyTextColor: 'text-violet-100',
+    iconColor: 'text-violet-300',
+    highlightTone: 'amber',
+  },
+  '2011': {
+    logo: COMPANY_LOGOS.htvc,
+    alt: 'LBC – HTVC',
+    fallbackText: 'HTVC',
+    fallbackColor: '059669',
+    gradient: 'from-emerald-700/95 via-teal-800/95 to-slate-950/95',
+    bodyTextColor: 'text-emerald-100',
+    iconColor: 'text-emerald-300',
+    highlightTone: 'amber',
+  },
+  '2013': {
+    logo: COMPANY_LOGOS.garena,
+    alt: 'Garena & eSports',
+    fallbackText: 'G',
+    fallbackColor: 'DC2626',
+    gradient: 'from-rose-700/95 via-red-800/95 to-slate-950/95',
+    bodyTextColor: 'text-rose-100',
+    iconColor: 'text-rose-300',
+    highlightTone: 'amber',
+  },
+  '2014': {
+    logo: COMPANY_LOGOS.shopee,
+    alt: 'Shopee & Hệ sinh thái số',
+    fallbackText: 'SP',
+    fallbackColor: 'EE4D2D',
+    gradient: 'from-orange-700/95 via-amber-800/95 to-slate-950/95',
+    bodyTextColor: 'text-orange-100',
+    iconColor: 'text-amber-300',
+    highlightTone: 'white',
+  },
+  '2016': {
+    logo: COMPANY_LOGOS.prudential,
+    alt: 'Prudential Việt Nam',
+    fallbackText: 'PRU',
+    fallbackColor: 'B91C1C',
+    gradient: 'from-red-700/95 via-rose-900/95 to-slate-950/95',
+    bodyTextColor: 'text-red-100',
+    iconColor: 'text-red-300',
+    highlightTone: 'amber',
+  },
+  '2018': {
+    logo: COMPANY_LOGOS.momo,
+    alt: 'Ví MoMo',
+    fallbackText: 'MoMo',
+    fallbackColor: 'A50064',
+    gradient: 'from-pink-700/95 via-fuchsia-900/95 to-slate-950/95',
+    bodyTextColor: 'text-pink-100',
+    iconColor: 'text-pink-300',
+    highlightTone: 'amber',
+  },
+  '2023': {
+    logo: COMPANY_LOGOS.finviet,
+    alt: 'Ví ECO · Finviet',
+    fallbackText: 'ECO',
+    fallbackColor: 'D97706',
+    gradient: 'from-amber-700/95 via-yellow-800/95 to-slate-950/95',
+    bodyTextColor: 'text-amber-100',
+    iconColor: 'text-amber-300',
+    highlightTone: 'white',
+  },
+};
+
+export const LETTER_EXPERIENCE_CARDS: LetterExperienceCard[] = LETTER_MILESTONE_DEFINITIONS.map(
+  (def) => {
+    const style = CARD_THEME_STYLES[def.id] || CARD_THEME_STYLES['2002'];
+    return {
+      id: def.id,
+      title: `${def.yearLabelVi} · ${def.milestoneTitleVi}`,
+      logo: style.logo,
+      alt: style.alt,
+      fallbackText: style.fallbackText,
+      fallbackColor: style.fallbackColor,
+      gradient: style.gradient,
+      bodyTextColor: style.bodyTextColor,
+      iconColor: style.iconColor,
+      descriptionSegments: parseLetterDescriptionSegments(def.descVi, style.highlightTone),
+      role: def.roleVi,
+      management: def.managementVi,
+      work: def.workVi,
+    };
+  }
+);
+
+export const LETTER_CORE_PILLARS: LetterCorePillar[] = [
+  {
+    id: '1',
+    title: '1. Quy trình tạo nền tảng',
+    desc: 'Chuẩn hóa hệ thống SOP, SLA và KPI rõ ràng trước khi mở rộng quy mô vận hành.',
+  },
+  {
+    id: '2',
+    title: '2. Con người tạo giá trị',
+    desc: 'Phát triển đội ngũ kế thừa vững chuyên môn, lắng nghe tận tâm và thấu cảm với khách hàng.',
+  },
+  {
+    id: '3',
+    title: '3. Công nghệ tạo đòn bẩy',
+    desc: 'Ứng dụng CRM thời gian thực, dữ liệu BI và tự động hóa AI để nâng cao trải nghiệm dịch vụ.',
+  },
+];
+
+export const LETTER_LEADERSHIP_STATS: LetterLeadershipStat[] = [
+  { value: '22+', label: 'Năm Thực Chiến' },
+  { value: '130+', label: 'Nhân Sự Điều Hành' },
+  { value: '98.6%', label: 'SLA & CSAT Chuẩn' },
+];
+
+export const LETTER_PARTNER_BRANDS: LetterPartnerBrand[] = [
+  {
+    name: 'MobiFone',
+    logo: COMPANY_LOGOS.mobifone,
+    fallbackText: 'MF',
+    fallbackColor: '0062B8',
+    borderClass: 'border-sky-400/35 hover:border-sky-300/70',
+    imgBorderClass: 'border-sky-300/60',
+    textClass: 'text-sky-200',
+  },
+  {
+    name: 'Viễn Liên V247',
+    logo: COMPANY_LOGOS.v247,
+    fallbackText: 'V247',
+    fallbackColor: 'EA580C',
+    borderClass: 'border-orange-400/35 hover:border-orange-300/70',
+    imgBorderClass: 'border-orange-300/60',
+    textClass: 'text-orange-200',
+  },
+  {
+    name: 'LBC – HTVC',
+    logo: COMPANY_LOGOS.htvc,
+    fallbackText: 'HTVC',
+    fallbackColor: '1D4ED8',
+    borderClass: 'border-emerald-400/35 hover:border-emerald-300/70',
+    imgBorderClass: 'border-emerald-300/60',
+    textClass: 'text-emerald-200',
+  },
+  {
+    name: 'Garena · VED',
+    logo: COMPANY_LOGOS.garena,
+    fallbackText: 'G',
+    fallbackColor: 'DC2626',
+    borderClass: 'border-rose-400/35 hover:border-rose-300/70',
+    imgBorderClass: 'border-rose-300/60',
+    textClass: 'text-rose-200',
+  },
+  {
+    name: 'Shopee',
+    logo: COMPANY_LOGOS.shopee,
+    fallbackText: 'S',
+    fallbackColor: 'EE4D2D',
+    borderClass: 'border-amber-400/35 hover:border-amber-300/70',
+    imgBorderClass: 'border-amber-300/60',
+    textClass: 'text-amber-200',
+  },
+  {
+    name: 'Prudential VN',
+    logo: COMPANY_LOGOS.prudential,
+    fallbackText: 'PRU',
+    fallbackColor: 'B91C1C',
+    borderClass: 'border-red-400/35 hover:border-red-300/70',
+    imgBorderClass: 'border-red-300/60',
+    textClass: 'text-red-200',
+  },
+  {
+    name: 'Ví MoMo',
+    logo: COMPANY_LOGOS.momo,
+    fallbackText: 'MoMo',
+    fallbackColor: 'A50064',
+    borderClass: 'border-pink-400/35 hover:border-pink-300/70',
+    imgBorderClass: 'border-pink-300/60',
+    textClass: 'text-pink-200',
+  },
+  {
+    name: 'Ví ECO · Finviet',
+    logo: COMPANY_LOGOS.finviet,
+    fallbackText: 'ECO',
+    fallbackColor: 'D97706',
+    borderClass: 'border-yellow-400/35 hover:border-yellow-300/70',
+    imgBorderClass: 'border-yellow-300/60',
+    textClass: 'text-yellow-200',
+  },
+];
+

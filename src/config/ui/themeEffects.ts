@@ -565,18 +565,18 @@ export const THEME_EFFECT_DEFINITIONS: Record<ThemeEffectId, ThemeEffectDefiniti
     },
     footerAccents: {
       light: {
-        langPillAccent: '#059669',
-        appearancePillAccent: '#0067C0',
-        wallpaperPillAccent: '#2563EB',
-        aiPillAccent: '#0891B2',
-        rightPillAccent: '#4F46E5',
+        langPillAccent: '#2E7D32',
+        appearancePillAccent: '#673AB7',
+        wallpaperPillAccent: '#E91E63',
+        aiPillAccent: '#00838F',
+        rightPillAccent: '#3F51B5',
       },
       dark: {
-        langPillAccent: '#34D399',
-        appearancePillAccent: '#60CDFF',
-        wallpaperPillAccent: '#38BDF8',
-        aiPillAccent: '#22D3EE',
-        rightPillAccent: '#818CF8',
+        langPillAccent: '#8BC34A',
+        appearancePillAccent: '#03A9F4',
+        wallpaperPillAccent: '#E91E63',
+        aiPillAccent: '#00BCD4',
+        rightPillAccent: '#FFC107',
       },
     },
   },
@@ -1132,24 +1132,24 @@ function buildWeatherIconPaletteForEffect(
 
     case 'mica-fluent':
       return {
-        sunCoreStops: ['#FFF59D', '#FACC15', '#38BDF8', '#0067C0'],
-        sunCoronaStop: isDark ? '#60CDFF' : '#0078D4',
-        sunStroke: isDark ? '#BAE6FD' : '#E0F2FE',
-        cloudWarmStops: isDark ? ['#E2E8F0', '#93C5FD', '#38BDF8'] : ['#FFFFFF', '#F0F7FF', '#DBEAFE'],
-        cloudCoolStops: isDark ? ['#F8FAFC', '#BAE6FD', '#60CDFF'] : ['#FFFFFF', '#E0F2FE', '#BFDBFE'],
-        boltStops: ['#FEF08A', '#60CDFF', '#0078D4'],
-        boltStroke: '#E0F2FE',
-        rainDrops: ['#93C5FD', '#38BDF8', '#0078D4'],
-        ambientGlow: isDark ? 'rgba(96, 205, 255, 0.34)' : 'rgba(0, 120, 212, 0.22)',
+        sunCoreStops: ['#FFEB3B', '#FFC107', '#FF9800', '#2196F3'],
+        sunCoronaStop: isDark ? '#03A9F4' : '#2196F3',
+        sunStroke: isDark ? '#00BCD4' : '#03A9F4',
+        cloudWarmStops: isDark ? ['#E2E8F0', '#90CAF9', '#03A9F4'] : ['#FFFFFF', '#F0F7FF', '#BBDEFB'],
+        cloudCoolStops: isDark ? ['#F8FAFC', '#80DEEA', '#00BCD4'] : ['#FFFFFF', '#E1F5FE', '#B3E5FC'],
+        boltStops: ['#FFEB3B', '#FFC107', '#FF5722'],
+        boltStroke: '#E1F5FE',
+        rainDrops: ['#03A9F4', '#2196F3', '#00BCD4'],
+        ambientGlow: isDark ? 'rgba(3, 169, 244, 0.34)' : 'rgba(33, 150, 243, 0.22)',
         pedestalBg: isDark
           ? 'linear-gradient(145deg, rgba(24, 34, 58, 0.86) 0%, rgba(17, 24, 42, 0.90) 100%)'
           : 'linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(234, 241, 251, 0.82) 100%)',
         pedestalBorder: isDark
-          ? '1px solid rgba(96, 205, 255, 0.24)'
+          ? '1px solid rgba(3, 169, 244, 0.28)'
           : '1px solid rgba(255, 255, 255, 0.88)',
         pedestalShadow: isDark
-          ? '0 7px 15px -4px rgba(2, 6, 23, 0.56), 0 0 10px rgba(96, 205, 255, 0.18), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.20)'
-          : '0 7px 14px -4px rgba(15, 23, 42, 0.14), 0 0 8px rgba(0, 120, 212, 0.14), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96)',
+          ? '0 7px 15px -4px rgba(2, 6, 23, 0.56), 0 0 10px rgba(3, 169, 244, 0.18), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.20)'
+          : '0 7px 14px -4px rgba(15, 23, 42, 0.14), 0 0 8px rgba(33, 150, 243, 0.14), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96)',
         glyphShadow: isDark
           ? 'drop-shadow(0 5px 8px rgba(2, 6, 23, 0.54))'
           : 'drop-shadow(0 4px 7px rgba(15, 23, 42, 0.22))',
@@ -3167,24 +3167,24 @@ export function buildThemeColorPalette(
             pageBgSecondary: '#E3ECFA',
             pageBgGradient:
               ctx?.fallbackGradient ||
-              'radial-gradient(circle at 18% 18%, rgba(79, 70, 229, 0.14) 0%, transparent 48%), radial-gradient(circle at 82% 24%, rgba(2, 132, 199, 0.14) 0%, transparent 48%), radial-gradient(circle at 52% 84%, rgba(219, 39, 119, 0.10) 0%, transparent 50%), linear-gradient(145deg, #EEF3FB 0%, #E3ECFA 52%, #DAE6F8 100%)',
+              'radial-gradient(circle at 18% 18%, rgba(33, 150, 243, 0.14) 0%, transparent 48%), radial-gradient(circle at 82% 24%, rgba(0, 188, 212, 0.14) 0%, transparent 48%), radial-gradient(circle at 52% 84%, rgba(233, 30, 99, 0.10) 0%, transparent 50%), linear-gradient(145deg, #EEF3FB 0%, #E3ECFA 52%, #DAE6F8 100%)',
             pageOverlay: 'transparent',
-            ambientColor: 'rgba(79, 70, 229, 0.12)',
+            ambientColor: 'rgba(33, 150, 243, 0.12)',
             wallpaperOverlay: 'transparent',
           },
           brand: {
-            primary: '#4F46E5',
-            primaryHover: '#4338CA',
-            primaryActive: '#3730A3',
-            primarySoft: 'rgba(79, 70, 229, 0.12)',
+            primary: '#1976D2',
+            primaryHover: '#1565C0',
+            primaryActive: '#0D47A1',
+            primarySoft: 'rgba(33, 150, 243, 0.14)',
             primaryContrast: '#FFFFFF',
-            secondary: '#0284C7',
-            secondaryHover: '#0369A1',
-            secondarySoft: 'rgba(2, 132, 199, 0.12)',
+            secondary: '#00838F',
+            secondaryHover: '#006064',
+            secondarySoft: 'rgba(0, 188, 212, 0.14)',
             secondaryContrast: '#FFFFFF',
-            accent: '#DB2777',
-            accentHover: '#BE185D',
-            accentSoft: 'rgba(219, 39, 119, 0.14)',
+            accent: '#E91E63',
+            accentHover: '#C2185B',
+            accentSoft: 'rgba(233, 30, 99, 0.14)',
             accentContrast: '#FFFFFF',
           },
           surface: {

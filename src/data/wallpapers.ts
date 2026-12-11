@@ -34,6 +34,8 @@ const porcelainCeramicDarkWallpaper = getThemeMediaUrl('porcelain-ceramic-dark')
 const brushedMetalWallpaper = getThemeMediaUrl('brushed-metal');
 const velvetFabricWallpaper = getThemeMediaUrl('velvet-fabric');
 const marbleStoneWallpaper = getThemeMediaUrl('marble-stone');
+const MIRROR_LIGHT_WALLPAPER_URL =
+  'https://github.com/Khyes/image_dump/blob/main/bg.jpg?raw=true';
 
 export type WallpaperType = 'image' | 'video' | 'css' | 'gradient' | 'webgl';
 
@@ -573,12 +575,12 @@ export const WALLPAPER_PRESETS_LIST: WallpaperPreset[] = [
     id: 'theme-bg-mirror-light',
     name: '🪞 Nền Gương Phản Chiếu Sáng (Giao diện riêng)',
     type: 'image',
-    value: mirrorLightWallpaper,
-    bg: `url('${mirrorLightWallpaper}') center/cover no-repeat`,
+    value: MIRROR_LIGHT_WALLPAPER_URL,
+    bg: `url('${MIRROR_LIGHT_WALLPAPER_URL}') center/cover no-repeat`,
     previewStyle: {
       background:
-        'linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 45%, #F8FAFC 70%, #CBD5E1 100%)',
-      backgroundImage: `url('${mirrorLightWallpaper}')`,
+        'linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(100, 70, 81, 0.22) 100%)',
+      backgroundImage: `url('${MIRROR_LIGHT_WALLPAPER_URL}')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },

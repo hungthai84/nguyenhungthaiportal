@@ -13,6 +13,7 @@ import type {
 import { RectangularBrandLogo, SafeImage } from './ExperienceBrandLogo';
 import { WebIcon } from '@/components/ui/WebIcon';
 import { SoundEngine } from '@/components/ui/SoundEngine';
+import { useTheme } from '@/hooks/useTheme';
 import { cn } from '@/lib/utils';
 
 export interface ExpandOriginRect {
@@ -38,6 +39,26 @@ function cleanTaskLabel(raw: string): string {
   return raw.replace(/^\s*\d+\.\s*/, '').replace(/;\s*$/, '').trim();
 }
 
+function getAccessibleHex(hex: string, isDark: boolean): string {
+  const match = /^#([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!match) return hex;
+  const num = parseInt(match[1], 16);
+  let r = (num >> 16) & 255;
+  let g = (num >> 8) & 255;
+  let b = num & 255;
+  const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  if (!isDark && lum > 0.34) {
+    r = Math.round(r * 0.64);
+    g = Math.round(g * 0.64);
+    b = Math.round(b * 0.64);
+  } else if (isDark && lum < 0.3) {
+    r = Math.round(r + (255 - r) * 0.38);
+    g = Math.round(g + (255 - g) * 0.38);
+    b = Math.round(b + (255 - b) * 0.38);
+  }
+  return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+}
+
 export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React.memo(({
   item,
   originRect,
@@ -49,6 +70,9 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
   onNavigateMilestone,
   onOpenProjectFromJob,
 }) => {
+  const { isDark } = useTheme();
+  const resolvedIsDark = isDark ?? isDarkTheme;
+  const headingAccent = item ? getAccessibleHex(item.hexColor, resolvedIsDark) : '#6366F1';
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [carouselPhotoIndex, setCarouselPhotoIndex] = useState<number>(0);
 
@@ -263,7 +287,7 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
               className="theme-modal-card absolute inset-0 w-full h-full max-h-full !p-0 !gap-0 shadow-2xl flex flex-col overflow-hidden"
               style={{
                 color: 'var(--text-primary)',
-                background: 'var(--bg-modal, var(--bg-card))',
+                background: 'var(--surface-primary-bg, var(--bg-modal, var(--bg-card)))',
               }}
             >
               {/* TOP HEADER BAR */}
@@ -271,7 +295,7 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                 className="px-4 sm:px-6 py-3 border-b flex flex-wrap items-center justify-between gap-3 shrink-0"
                 style={{
                   borderColor: 'var(--border-subcard, rgba(148, 163, 184, 0.25))',
-                  background: 'var(--bg-modal-header, var(--bg-header, var(--bg-subcard)))',
+                  background: 'var(--surface-secondary-bg, var(--bg-modal-header, var(--bg-subcard)))',
                 }}
               >
                 <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -281,21 +305,21 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                     sizeClass="w-[104px] sm:w-[126px] h-[42px]"
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 min-w-0">
+                    <div className="card-header-sync flex items-center gap-2 min-w-0" style={{ color: headingAccent }}>
                       <span
-                        className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border"
+                        className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
                         style={{
-                          backgroundColor: `${item.hexColor}18`,
-                          borderColor: `${item.hexColor}40`,
-                          color: item.hexColor,
+                          backgroundColor: `${headingAccent}1A`,
+                          color: headingAccent,
                         }}
                       >
                         <WebIcon name="briefcase" className="w-4 h-4" />
                       </span>
                       <h3
                         id="exp-modal-heading"
-                        className="text-sm sm:text-lg font-bold truncate m-0"
-                        style={{ color: 'var(--text-primary)' }}
+                        data-card-title="true"
+                        className="card-title-synced text-sm sm:text-lg font-bold truncate m-0"
+                        style={{ color: headingAccent }}
                       >
                         {item.company} {item.subCompanies}
                       </h3>
@@ -311,8 +335,12 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                           : `${item.roleTitle} · ${item.location}`}
                       </span>
                       <span
-                        className="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white shrink-0 uppercase tracking-wide"
-                        style={{ backgroundColor: item.hexColor }}
+                        className="px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0 uppercase tracking-wide border"
+                        style={{
+                          backgroundColor: `${headingAccent}1F`,
+                          borderColor: `${headingAccent}45`,
+                          color: headingAccent,
+                        }}
                       >
                         {item.tag}
                       </span>
@@ -342,7 +370,7 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                       color: 'var(--text-primary)',
                     }}
                   >
-                    <WebIcon name="calendar" className="w-3.5 h-3.5 shrink-0" style={{ color: item.hexColor }} />
+                    <WebIcon name="calendar" className="w-3.5 h-3.5 shrink-0" style={{ color: headingAccent }} />
                     <span>{item.period}</span>
                   </div>
 
@@ -409,345 +437,433 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                 }}
                 className="exp-bento-detail-shell flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y custom-scroll p-3.5 sm:p-5 space-y-4"
               >
-                {/* ===================================================================== */}
-                {/* ROW 1: THÔNG TIN VỊ TRÍ (LEFT) + LĨNH VỰC HOẠT ĐỘNG (RIGHT)          */}
-                {/* ===================================================================== */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-                  {/* LEFT CARD: Thông Tin Vị Trí + 4 ô thông số ngang bằng nhau */}
-                  <div className="exp-detail-subcard lg:col-span-7 rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] flex flex-col justify-between gap-4 relative overflow-hidden">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <span
-                          className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border"
-                          style={{
-                            backgroundColor: `${item.hexColor}15`,
-                            borderColor: `${item.hexColor}35`,
-                            color: item.hexColor,
-                          }}
-                        >
-                          <WebIcon name="building-2" className="w-5 h-5" />
-                        </span>
-                        <div className="leading-tight">
-                          <div
-                            className="text-base sm:text-xl font-bold"
-                            style={{ color: 'var(--text-primary)' }}
-                          >
-                            {isEn ? 'Position' : 'Thông Tin'}
-                          </div>
-                          <div
-                            className="text-base sm:text-xl font-bold"
-                            style={{ color: item.hexColor }}
-                          >
-                            {isEn ? 'Overview' : 'Vị Trí'}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="min-w-0 flex-1 text-left sm:text-right">
-                        <div
-                          className="text-xs sm:text-sm font-bold uppercase tracking-tight leading-snug"
-                          style={{ color: 'var(--text-primary)' }}
-                        >
-                          {item.company} {item.subCompanies}
-                        </div>
-                        <div
-                          className="text-xs mt-0.5 truncate"
-                          style={{ color: 'var(--text-secondary)' }}
-                        >
-                          {isEn
-                            ? 'Operational metrics & leadership role details'
-                            : 'Chi tiết thông số & vai trò điều hành'}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* 4 equal-height metadata cards */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 items-stretch">
-                      <div className="exp-inner-tile rounded-xl p-3 border border-[var(--border-subcard)] flex flex-col justify-between gap-2 h-full">
-                        <span
-                          className="w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0"
-                          style={{ backgroundColor: '#0EA5E9' }}
-                        >
-                          <WebIcon name="users" className="w-4 h-4" />
-                        </span>
-                        <div>
-                          <div
-                            className="text-[10px] font-bold uppercase tracking-wider"
-                            style={{ color: 'var(--text-muted)' }}
-                          >
-                            {isEn ? 'TEAM SCALE' : 'QUY MÔ QUẢN LÝ'}
-                          </div>
-                          <div
-                            className="text-xs sm:text-sm font-bold mt-0.5 leading-snug line-clamp-2"
-                            style={{ color: 'var(--text-primary)' }}
-                          >
-                            {item.scaleDesc}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="exp-inner-tile rounded-xl p-3 border border-[var(--border-subcard)] flex flex-col justify-between gap-2 h-full">
-                        <span
-                          className="w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0"
-                          style={{ backgroundColor: '#F43F5E' }}
-                        >
-                          <WebIcon name="award" className="w-4 h-4" />
-                        </span>
-                        <div>
-                          <div
-                            className="text-[10px] font-bold uppercase tracking-wider"
-                            style={{ color: 'var(--text-muted)' }}
-                          >
-                            {isEn ? 'KEY ROLE' : 'VAI TRÒ CHÍNH'}
-                          </div>
-                          <div
-                            className="text-xs sm:text-sm font-bold mt-0.5 leading-snug line-clamp-2"
-                            style={{ color: 'var(--text-primary)' }}
-                          >
-                            {item.roleTitle}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="exp-inner-tile rounded-xl p-3 border border-[var(--border-subcard)] flex flex-col justify-between gap-2 h-full">
-                        <span
-                          className="w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0"
-                          style={{ backgroundColor: '#6366F1' }}
-                        >
-                          <WebIcon name="clock" className="w-4 h-4" />
-                        </span>
-                        <div>
-                          <div
-                            className="text-[10px] font-bold uppercase tracking-wider"
-                            style={{ color: 'var(--text-muted)' }}
-                          >
-                            {isEn ? 'TIMELINE' : 'THỜI GIAN'}
-                          </div>
-                          <div
-                            className="text-xs sm:text-sm font-bold tabular-nums mt-0.5 leading-snug"
-                            style={{ color: 'var(--text-primary)' }}
-                          >
-                            {item.cardYearLabel}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="exp-inner-tile rounded-xl p-3 border border-[var(--border-subcard)] flex flex-col justify-between gap-2 h-full">
-                        <span
-                          className="w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0"
-                          style={{ backgroundColor: '#A855F7' }}
-                        >
-                          <WebIcon name="map-pin" className="w-4 h-4" />
-                        </span>
-                        <div>
-                          <div
-                            className="text-[10px] font-bold uppercase tracking-wider"
-                            style={{ color: 'var(--text-muted)' }}
-                          >
-                            {isEn ? 'LOCATION' : 'ĐỊA ĐIỂM'}
-                          </div>
-                          <div
-                            className="text-xs sm:text-sm font-bold mt-0.5 leading-snug line-clamp-2"
-                            style={{ color: 'var(--text-primary)' }}
-                          >
-                            {item.location}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* RIGHT CARD: Lĩnh Vực Hoạt Động */}
-                  <div className="exp-detail-subcard lg:col-span-5 rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] flex flex-col gap-2.5">
-                    <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--border-subcard)]">
-                      <h4
-                        className="text-sm sm:text-base font-bold m-0 flex items-center gap-2"
-                        style={{ color: 'var(--text-primary)' }}
-                      >
-                        <WebIcon
-                          name="layers"
-                          className="w-4 h-4 shrink-0"
-                          style={{ color: item.hexColor }}
-                        />
-                        <span>{isEn ? 'Business Domains' : 'Lĩnh Vực Hoạt Động'}</span>
-                      </h4>
-                      <span
-                        className="text-[11px] font-semibold"
-                        style={{ color: 'var(--text-muted)' }}
-                      >
-                        {item.tenure}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-col gap-1.5 flex-1 justify-center">
-                      {activityItems.map((act) => (
-                        <div
-                          key={act.id}
-                          className="exp-inner-tile rounded-xl px-2.5 py-2 border border-[var(--border-subcard)] flex items-center gap-2.5"
-                        >
-                          {act.logoSrc ? (
-                            <div className="w-8 h-8 rounded-full bg-white border border-slate-200/80 p-1 flex items-center justify-center shrink-0 overflow-hidden">
-                              <img
-                                src={act.logoSrc}
-                                alt={act.name}
-                                referrerPolicy="no-referrer"
-                                className="w-full h-full object-contain"
-                              />
-                            </div>
-                          ) : (
-                            <span
-                              className="w-8 h-8 rounded-full flex items-center justify-center text-white shrink-0"
-                              style={{ backgroundColor: act.accentColor }}
-                            >
-                              <WebIcon name={act.iconName} className="w-3.5 h-3.5" />
-                            </span>
-                          )}
-
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-2 min-w-0">
-                              <span
-                                className="text-xs sm:text-[13px] font-bold truncate"
-                                style={{ color: 'var(--text-primary)' }}
-                              >
-                                {act.name}
-                              </span>
-                              <span
-                                className="text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0"
-                                style={{
-                                  backgroundColor: `${act.accentColor}16`,
-                                  color: act.accentColor,
-                                }}
-                              >
-                                {act.badge}
-                              </span>
-                            </div>
-                            <div
-                              className="text-[11px] truncate"
-                              style={{ color: 'var(--text-secondary)' }}
-                            >
-                              {act.subtitle}
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* ===================================================================== */}
-                {/* ROW 2: SHOWCASE BANNER CARD                                           */}
-                {/* ===================================================================== */}
-                <div className="exp-detail-subcard rounded-[14px] border border-[var(--border-subcard)] relative overflow-hidden min-h-[175px] flex flex-col justify-between p-4 sm:p-5">
-                  {/* Right-aligned Banner Visual with Gradient Scrim */}
-                  <div className="absolute inset-y-0 right-0 w-full md:w-[52%] pointer-events-none z-0 overflow-hidden">
+                {/* 1. TOP BANNER HEADER (Matching mockup layout) */}
+                <div
+                  data-section-card="true"
+                  data-card-level="2"
+                  className="exp-section-card rounded-[16px] border border-[var(--border-subcard)] relative overflow-hidden p-4 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4"
+                  style={{
+                    background: 'var(--surface-secondary-bg, var(--bg-subcard))',
+                  }}
+                >
+                  <div className="absolute inset-y-0 right-0 w-full md:w-[48%] pointer-events-none z-0 overflow-hidden">
                     <SafeImage
                       src={item.bannerUrl}
                       alt={item.subCompanies}
                       fallbackText={item.subCompanies}
-                      className="w-full h-full object-cover object-center opacity-35 md:opacity-90"
+                      className="w-full h-full object-cover object-center opacity-30 md:opacity-90"
                     />
                     <div
                       aria-hidden="true"
                       className="absolute inset-0"
                       style={{
-                        background: isDarkTheme
-                          ? 'linear-gradient(90deg, rgba(15, 23, 42, 0.98) 0%, rgba(15, 23, 42, 0.72) 45%, rgba(15, 23, 42, 0.18) 100%)'
-                          : 'linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.78) 45%, rgba(255, 255, 255, 0.12) 100%)',
+                        background:
+                          'linear-gradient(90deg, color-mix(in srgb, var(--bg-card, #0f172a) 95%, transparent) 0%, color-mix(in srgb, var(--bg-card, #0f172a) 70%, transparent) 50%, transparent 100%)',
                       }}
                     />
                   </div>
 
-                  <div className="relative z-10 flex flex-col justify-between gap-3 max-w-2xl">
-                    {/* Ecosystem Brand Logos Row */}
-                    <div className="flex flex-wrap items-center gap-2">
+                  <div className="relative z-10 flex flex-col gap-3 max-w-2xl w-full">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       {item.ecosystemLogos.map((eco: EcosystemLogo, idx: number) => (
                         <RectangularBrandLogo
                           key={idx}
                           logoUrl={eco.src}
                           altText={eco.name}
-                          sizeClass="w-[88px] sm:w-[102px] h-[28px]"
+                          sizeClass="w-[84px] sm:w-[98px] h-[28px]"
                         />
                       ))}
                     </div>
 
-                    <div>
-                      <div
-                        className="text-xs font-bold uppercase tracking-wider mb-0.5"
-                        style={{ color: item.hexColor }}
+                    <div className="card-header-sync" style={{ color: headingAccent }}>
+                      <h2
+                        data-card-title="true"
+                        className="card-title-synced text-base sm:text-2xl font-bold leading-tight m-0 [text-wrap:balance]"
+                        style={{ color: headingAccent }}
                       >
-                        {item.roleTitle} · {item.cardYearLabel}
-                      </div>
-                      <h4
-                        className="text-base sm:text-xl font-bold leading-snug m-0"
-                        style={{ color: 'var(--text-primary)' }}
-                      >
-                        {item.subCompanies} — {item.tag}
-                      </h4>
+                        {isEn
+                          ? `Implementation and rollout of pioneering projects in ${item.industry}`
+                          : `Thực hiện và triển khai nhiều dự án TIÊN PHONG trong lĩnh vực ${item.industry}`}
+                      </h2>
                     </div>
 
-                    {/* Industry highlights */}
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
                       {industryChips.map((chip, idx) => (
                         <span
                           key={idx}
-                          className="exp-inner-tile inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[var(--border-subcard)] text-xs font-bold"
-                          style={{ color: 'var(--text-primary)' }}
+                          className="px-3 py-1 rounded-full text-xs font-bold border shadow-xs inline-flex items-center gap-1.5"
+                          style={{
+                            backgroundColor: `${headingAccent}1A`,
+                            borderColor: `${headingAccent}45`,
+                            color: headingAccent,
+                          }}
                         >
-                          <WebIcon
-                            name={idx === 0 ? 'layers' : idx === 1 ? 'zap' : 'award'}
-                            className="w-3.5 h-3.5 shrink-0"
-                            style={{ color: item.hexColor }}
-                          />
+                          <WebIcon name={idx === 0 ? 'layers' : idx === 1 ? 'zap' : 'award'} className="w-3.5 h-3.5 shrink-0" />
                           <span>{chip}</span>
                         </span>
                       ))}
                     </div>
+                  </div>
+                </div>
 
-                    {/* Bottom Banner Strip */}
-                    <div className="pt-1">
+                {/* 2. SECTION 1: DỰ ÁN TIÊU BIỂU TRONG LĨNH VỰC */}
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 px-1">
+                    <span
+                      className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                      style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}
+                    >
+                      <WebIcon name="building-2" className="w-4 h-4" />
+                    </span>
+                    <h3
+                      className="text-sm sm:text-base font-bold m-0"
+                      style={{ color: headingAccent }}
+                    >
+                      {isEn ? 'Featured Project in Domain' : 'Dự án tiêu biểu trong lĩnh vực'}
+                    </h3>
+                  </div>
+
+                  <div
+                    data-section-card="true"
+                    data-card-level="2"
+                    className="exp-section-card rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <RectangularBrandLogo
+                        logoUrl={item.logoUrl}
+                        altText={item.subCompanies}
+                        sizeClass="w-[96px] sm:w-[112px] h-[38px] shrink-0"
+                      />
+                      <div className="min-w-0">
+                        <div
+                          className="text-sm sm:text-base font-bold truncate"
+                          style={{ color: 'var(--text-primary)' }}
+                        >
+                          {item.company} ({item.subCompanies})
+                        </div>
+                        <div className="text-xs truncate mt-0.5" style={{ color: 'var(--text-secondary)' }}>
+                          {item.roleTitle} • {item.period} ({item.tenure})
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold text-white shadow-xs"
-                        style={{ backgroundColor: item.hexColor }}
+                        className="px-3 py-1 rounded-full text-xs font-bold border"
+                        style={{
+                          backgroundColor: `${headingAccent}15`,
+                          borderColor: `${headingAccent}40`,
+                          color: headingAccent,
+                        }}
                       >
-                        <span>
-                          {item.company} {item.subCompanies} • {item.period}
-                        </span>
+                        {item.tag}
+                      </span>
+                      <span
+                        className="px-3 py-1 rounded-full text-xs font-bold border"
+                        style={{
+                          backgroundColor: 'var(--surface-tertiary-bg, var(--bg-subcard))',
+                          borderColor: 'var(--border-subcard)',
+                          color: 'var(--text-secondary)',
+                        }}
+                      >
+                        {item.location}
                       </span>
                     </div>
                   </div>
                 </div>
 
-                {/* ===================================================================== */}
-                {/* ROW 3: HÌNH KỶ NIỆM (LEFT) + TỔNG QUAN GIAI ĐOẠN (RIGHT)              */}
-                {/* ===================================================================== */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-                  {/* LEFT: Hình Kỷ Niệm Interactive Carousel */}
-                  <div className="exp-detail-subcard lg:col-span-5 rounded-[14px] p-4 border border-[var(--border-subcard)] flex flex-col gap-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <h4
-                        className="text-sm sm:text-base font-bold m-0 flex items-center gap-2"
-                        style={{ color: 'var(--text-primary)' }}
-                      >
-                        <WebIcon
-                          name="camera"
-                          className="w-4 h-4 shrink-0"
-                          style={{ color: item.hexColor }}
-                        />
-                        <span>{isEn ? 'Memory Gallery' : 'Hình Kỷ Niệm'}</span>
-                      </h4>
+                {/* 3. SECTION 2: HÀNH TRÌNH SỰ NGHIỆP & CỘT MỐC */}
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 px-1">
+                    <span
+                      className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                      style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}
+                    >
+                      <WebIcon name="milestone" className="w-4 h-4" />
+                    </span>
+                    <h3
+                      className="text-sm sm:text-base font-bold m-0"
+                      style={{ color: headingAccent }}
+                    >
+                      {isEn ? 'Career Journey & Milestones' : 'Hành trình sự nghiệp & Cột mốc'}
+                    </h3>
+                  </div>
 
-                      <button
-                        type="button"
-                        onClick={() => {
-                          SoundEngine.playTap();
-                          setLightboxIndex(safeCarouselIndex);
-                        }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-[var(--border-subcard)] text-xs font-semibold hover:border-[var(--color-primary)] transition-colors cursor-pointer"
-                        style={{ color: 'var(--color-primary)' }}
-                      >
-                        <span>{isEn ? 'View all' : 'Xem thêm'}</span>
-                        <WebIcon name="chevron-right" className="w-3.5 h-3.5" />
-                      </button>
+                  <div
+                    data-section-card="true"
+                    data-card-level="2"
+                    className="exp-section-card rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] space-y-3.5"
+                  >
+                    <ul className="space-y-2.5 m-0 p-0 list-none">
+                      {item.intro.map((pillar: MilestoneIntro, idx: number) => (
+                        <li key={idx} className="flex items-start gap-3">
+                          <span
+                            className="w-2 h-2 rounded-full shrink-0 mt-2"
+                            style={{ backgroundColor: headingAccent }}
+                          />
+                          <div className="min-w-0 flex-1">
+                            <span className="font-bold text-xs sm:text-[13px]" style={{ color: headingAccent }}>
+                              {pillar.title}:{' '}
+                            </span>
+                            <span className="text-xs sm:text-[13px] leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                              {pillar.desc}
+                            </span>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {/* Highlighted Quote Box */}
+                    <div
+                      data-subcard="true"
+                      data-card-level="3"
+                      className="exp-inner-tile rounded-xl p-3.5 border border-dashed border-[var(--border-subcard)] flex items-start gap-3"
+                      style={{ backgroundColor: `${headingAccent}0D` }}
+                    >
+                      <WebIcon name="quote" className="w-5 h-5 shrink-0 mt-0.5" style={{ color: headingAccent }} />
+                      <p className="text-xs sm:text-[13px] leading-relaxed m-0 italic font-medium" style={{ color: 'var(--text-primary)' }}>
+                        {item.highlightText}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 4. SECTION 3: BENTO GRID 6 CARDS (Matching mockup 01 to 06) */}
+                <div className="exp-bento-equal-row grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+                  {/* CARD 01: QUẢN LÝ VẬN HÀNH */}
+                  <div
+                    data-section-card="true"
+                    data-card-level="2"
+                    className="exp-section-card exp-bento-card-equal h-full rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] flex flex-col justify-between gap-3"
+                  >
+                    <div className="card-header-sync flex items-center justify-between gap-2.5 pb-2 border-b border-[var(--border-subcard)]">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-xl sm:text-2xl font-bold font-mono tabular-nums leading-none" style={{ color: headingAccent }}>
+                          01
+                        </span>
+                        <WebIcon name="briefcase" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
+                        <h4 data-card-title="true" className="card-title-synced text-sm sm:text-base font-bold m-0" style={{ color: headingAccent }}>
+                          {isEn ? 'OPERATIONAL MANAGEMENT' : 'QUẢN LÝ VẬN HÀNH'}
+                        </h4>
+                      </div>
+                      <WebIcon name="chevron-right" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1 items-stretch">
+                      <div data-subcard="true" data-card-level="3" className="exp-inner-tile rounded-xl p-3 border border-[var(--border-subcard)] flex flex-col justify-between gap-2">
+                        <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}>
+                          <WebIcon name="headphones" className="w-4 h-4" />
+                        </span>
+                        <div>
+                          <div data-subcard-title="true" className="subcard-title-synced text-xs font-bold leading-snug" style={{ color: 'var(--text-primary)' }}>
+                            {isEn ? 'Customer Service Operations Center' : 'Quản lý và vận hành Trung tâm dịch vụ khách hàng'}
+                          </div>
+                          <div className="text-[11px] text-[var(--text-secondary)] mt-1">
+                            {item.scaleDesc}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div data-subcard="true" data-card-level="3" className="exp-inner-tile rounded-xl p-3 border border-[var(--border-subcard)] flex flex-col justify-between gap-2">
+                        <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}>
+                          <WebIcon name="users" className="w-4 h-4" />
+                        </span>
+                        <div>
+                          <div data-subcard-title="true" className="subcard-title-synced text-xs font-bold leading-snug" style={{ color: 'var(--text-primary)' }}>
+                            {isEn ? 'Team scale 20+ members' : 'Quản trị nhân sự với quy mô từ 20 nhân sự trở lên'}
+                          </div>
+                          <div className="text-[11px] text-[var(--text-secondary)] mt-1">
+                            {item.roleTitle}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* CARD 02: KẾT QUẢ KPI */}
+                  <div
+                    data-section-card="true"
+                    data-card-level="2"
+                    className="exp-section-card exp-bento-card-equal h-full rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] flex flex-col justify-between gap-3"
+                  >
+                    <div className="card-header-sync flex items-center justify-between gap-2.5 pb-2 border-b border-[var(--border-subcard)]">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-xl sm:text-2xl font-bold font-mono tabular-nums leading-none" style={{ color: headingAccent }}>
+                          02
+                        </span>
+                        <WebIcon name="bar-chart-3" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
+                        <h4 data-card-title="true" className="card-title-synced text-sm sm:text-base font-bold m-0" style={{ color: headingAccent }}>
+                          {isEn ? 'KPI RESULTS' : 'KẾT QUẢ KPI'}
+                        </h4>
+                      </div>
+                      <WebIcon name="chevron-right" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1 items-stretch">
+                      {item.kpis.slice(0, 4).map((kpi: MilestoneKpi, idx: number) => {
+                        const barColor = getAccessibleHex(kpiBarColors[idx % kpiBarColors.length], resolvedIsDark);
+                        return (
+                          <div key={idx} data-subcard="true" data-card-level="3" className="exp-inner-tile rounded-xl p-2.5 border border-[var(--border-subcard)] flex flex-col justify-between gap-1.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <span data-subcard-title="true" className="subcard-title-synced text-xs font-semibold truncate" style={{ color: barColor }}>
+                                {kpi.label}
+                              </span>
+                              <span className="font-bold font-mono tabular-nums shrink-0 px-2 py-0.5 rounded-full text-[11px]" style={{ backgroundColor: `${barColor}18`, color: barColor }}>
+                                {kpi.displayValue}
+                              </span>
+                            </div>
+                            <div className="w-full h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: 'color-mix(in srgb, var(--text-primary) 10%, transparent)' }}>
+                              <div className="h-full rounded-full transition-all duration-500" style={{ width: `${Math.min(100, Math.max(0, kpi.percent))}%`, backgroundColor: barColor }} />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* CARD 03: CÔNG VIỆC ĐÃ VẬN HÀNH */}
+                  <div
+                    data-section-card="true"
+                    data-card-level="2"
+                    className="exp-section-card exp-bento-card-equal h-full rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] flex flex-col justify-between gap-3"
+                  >
+                    <div className="card-header-sync flex items-center justify-between gap-2.5 pb-2 border-b border-[var(--border-subcard)]">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-xl sm:text-2xl font-bold font-mono tabular-nums leading-none" style={{ color: headingAccent }}>
+                          03
+                        </span>
+                        <WebIcon name="list-checks" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
+                        <h4 data-card-title="true" className="card-title-synced text-sm sm:text-base font-bold m-0" style={{ color: headingAccent }}>
+                          {isEn ? 'OPERATED TASKS' : 'CÔNG VIỆC ĐÃ VẬN HÀNH'}
+                        </h4>
+                      </div>
+                      <WebIcon name="chevron-right" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
+                    </div>
+
+                    <div className="flex flex-col gap-1.5 flex-1 justify-center">
+                      {item.tasks.map((task: string, idx: number) => (
+                        <div key={idx} data-subcard="true" data-card-level="3" className="exp-inner-tile rounded-lg px-2.5 py-1.5 border border-[var(--border-subcard)] flex items-center gap-2">
+                          <span className="w-4 h-4 rounded flex items-center justify-center shrink-0" style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}>
+                            <WebIcon name="check" className="w-3 h-3" />
+                          </span>
+                          <span className="text-xs font-medium truncate" style={{ color: 'var(--text-primary)' }}>
+                            {cleanTaskLabel(task)}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* CARD 04: DỰ ÁN TRỌNG ĐIỂM */}
+                  <div
+                    data-section-card="true"
+                    data-card-level="2"
+                    className="exp-section-card exp-bento-card-equal h-full rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] flex flex-col justify-between gap-3"
+                  >
+                    <div className="card-header-sync flex items-center justify-between gap-2.5 pb-2 border-b border-[var(--border-subcard)]">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-xl sm:text-2xl font-bold font-mono tabular-nums leading-none" style={{ color: headingAccent }}>
+                          04
+                        </span>
+                        <WebIcon name="flag" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
+                        <h4 data-card-title="true" className="card-title-synced text-sm sm:text-base font-bold m-0" style={{ color: headingAccent }}>
+                          {isEn ? 'KEY PROJECTS' : 'DỰ ÁN TRỌNG ĐIỂM'}
+                        </h4>
+                      </div>
+                      <WebIcon name="chevron-right" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
+                    </div>
+
+                    <div className="flex flex-col gap-1.5 flex-1 justify-center">
+                      {item.projects.map((proj: string, idx: number) =>
+                        onOpenProjectFromJob ? (
+                          <button
+                            key={idx}
+                            type="button"
+                            data-subcard="true"
+                            data-card-level="3"
+                            onClick={() => {
+                              SoundEngine.playTap();
+                              onOpenProjectFromJob(proj);
+                            }}
+                            className="exp-inner-tile w-full rounded-lg px-2.5 py-2 border border-[var(--border-subcard)] hover:border-[var(--color-primary)] flex items-center justify-between gap-2 text-left transition-colors cursor-pointer"
+                          >
+                            <span className="subcard-header-sync flex items-center gap-2 min-w-0" style={{ color: headingAccent }}>
+                              <WebIcon name="folder" className="w-3.5 h-3.5 shrink-0" style={{ color: headingAccent }} />
+                              <span data-subcard-title="true" className="subcard-title-synced text-xs font-medium truncate" style={{ color: headingAccent }}>
+                                {proj}
+                              </span>
+                            </span>
+                            <WebIcon name="arrow-up-right" className="w-3.5 h-3.5 shrink-0" style={{ color: headingAccent }} />
+                          </button>
+                        ) : (
+                          <div key={idx} data-subcard="true" data-card-level="3" className="exp-inner-tile rounded-lg px-2.5 py-2 border border-[var(--border-subcard)] flex items-center gap-2">
+                            <WebIcon name="folder" className="w-3.5 h-3.5 shrink-0" style={{ color: headingAccent }} />
+                            <span data-subcard-title="true" className="subcard-title-synced text-xs font-medium truncate" style={{ color: headingAccent }}>
+                              {proj}
+                            </span>
+                          </div>
+                        )
+                      )}
+                    </div>
+                  </div>
+
+                  {/* CARD 05: CAM KẾT CHẤT LƯỢNG */}
+                  <div
+                    data-section-card="true"
+                    data-card-level="2"
+                    className="exp-section-card exp-bento-card-equal h-full rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] flex flex-col justify-between gap-3"
+                  >
+                    <div className="card-header-sync flex items-center justify-between gap-2.5 pb-2 border-b border-[var(--border-subcard)]">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-xl sm:text-2xl font-bold font-mono tabular-nums leading-none" style={{ color: headingAccent }}>
+                          05
+                        </span>
+                        <WebIcon name="shield-check" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
+                        <h4 data-card-title="true" className="card-title-synced text-sm sm:text-base font-bold m-0" style={{ color: headingAccent }}>
+                          {isEn ? 'QUALITY COMMITMENT' : 'CAM KẾT CHẤT LƯỢNG'}
+                        </h4>
+                      </div>
+                      <WebIcon name="chevron-right" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
+                    </div>
+
+                    <div className="flex flex-col gap-2 flex-1 justify-center">
+                      <div data-subcard="true" data-card-level="3" className="exp-inner-tile rounded-xl p-3 border border-[var(--border-subcard)] flex items-start gap-2.5">
+                        <span className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5" style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}>
+                          <WebIcon name="check-circle" className="w-4 h-4" />
+                        </span>
+                        <div className="text-xs sm:text-[13px] leading-relaxed font-medium" style={{ color: 'var(--text-primary)' }}>
+                          {isEn ? 'Sustainable customer service quality excellence.' : 'Giao quan điểm dịch vụ khách hàng bền vững.'}
+                        </div>
+                      </div>
+
+                      <div data-subcard="true" data-card-level="3" className="exp-inner-tile rounded-xl p-3 border border-[var(--border-subcard)] flex items-start gap-2.5">
+                        <span className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5" style={{ backgroundColor: `${headingAccent}1A`, color: headingAccent }}>
+                          <WebIcon name="shield" className="w-4 h-4" />
+                        </span>
+                        <div className="text-xs sm:text-[13px] leading-relaxed font-medium" style={{ color: 'var(--text-primary)' }}>
+                          {isEn ? 'Preserve & grow core business values alongside customers.' : 'Bảo toàn & phát triển giá trị cốt lõi cùng khách hàng và doanh nghiệp.'}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* CARD 06: KỶ NIỆM TRONG CÔNG VIỆC */}
+                  <div
+                    data-section-card="true"
+                    data-card-level="2"
+                    className="exp-section-card exp-bento-card-equal h-full rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] flex flex-col justify-between gap-3"
+                  >
+                    <div className="card-header-sync flex items-center justify-between gap-2.5 pb-2 border-b border-[var(--border-subcard)]">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-xl sm:text-2xl font-bold font-mono tabular-nums leading-none" style={{ color: headingAccent }}>
+                          06
+                        </span>
+                        <WebIcon name="camera" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
+                        <h4 data-card-title="true" className="card-title-synced text-sm sm:text-base font-bold m-0" style={{ color: headingAccent }}>
+                          {isEn ? 'WORKPLACE MEMORIES' : 'KỶ NIỆM TRONG CÔNG VIỆC'}
+                        </h4>
+                      </div>
+                      <WebIcon name="chevron-right" className="w-4 h-4 shrink-0" style={{ color: headingAccent }} />
                     </div>
 
                     {featuredPhoto && (
@@ -765,416 +881,26 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                             setLightboxIndex(safeCarouselIndex);
                           }
                         }}
-                        aria-label={`${featuredPhoto.title} — ${featuredPhoto.desc}`}
-                        className="relative flex-1 min-h-[250px] sm:min-h-[300px] rounded-[12px] overflow-hidden border border-[var(--border-subcard)] bg-slate-950 group cursor-pointer"
+                        className="relative w-full h-[180px] sm:h-[210px] rounded-[10px] overflow-hidden cursor-pointer group"
                       >
                         <SafeImage
                           src={featuredPhoto.src}
                           alt={featuredPhoto.title}
                           fallbackText={featuredPhoto.title}
-                          className="w-full h-full object-cover object-center"
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                         />
-
-                        {/* Top/Bottom Contrast Scrim */}
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/15 pointer-events-none"
-                        />
-
-                        {/* Left/Right Carousel Buttons */}
-                        {carouselPhotos.length > 1 && (
-                          <>
-                            <button
-                              type="button"
-                              aria-label={isEn ? 'Previous photo' : 'Ảnh trước'}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                SoundEngine.playTap();
-                                setCarouselPhotoIndex(
-                                  (prev) => (prev - 1 + carouselPhotos.length) % carouselPhotos.length
-                                );
-                              }}
-                              className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 border border-white/25 text-white flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
-                            >
-                              <WebIcon name="chevron-left" className="w-4 h-4" />
-                            </button>
-
-                            <button
-                              type="button"
-                              aria-label={isEn ? 'Next photo' : 'Ảnh tiếp theo'}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                SoundEngine.playTap();
-                                setCarouselPhotoIndex(
-                                  (prev) => (prev + 1) % carouselPhotos.length
-                                );
-                              }}
-                              className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 border border-white/25 text-white flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
-                            >
-                              <WebIcon name="chevron-right" className="w-4 h-4" />
-                            </button>
-                          </>
-                        )}
-
-                        {/* Bottom Caption & Dots */}
-                        <div className="absolute bottom-0 inset-x-0 p-3.5 z-10 flex flex-col gap-1.5">
-                          <div className="flex items-center justify-between gap-2">
-                            <span
-                              className="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white shadow-xs"
-                              style={{ backgroundColor: item.hexColor }}
-                            >
-                              {isEn
-                                ? `Memory ${safeCarouselIndex + 1}/${carouselPhotos.length}`
-                                : `Kỷ niệm ${safeCarouselIndex + 1}/${carouselPhotos.length}`}
-                            </span>
-
-                            {carouselPhotos.length > 1 && (
-                              <div className="flex items-center gap-1.5">
-                                {carouselPhotos.map((_, idx) => (
-                                  <button
-                                    key={idx}
-                                    type="button"
-                                    aria-label={`Photo ${idx + 1}`}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      SoundEngine.playTap();
-                                      setCarouselPhotoIndex(idx);
-                                    }}
-                                    className={cn(
-                                      'h-2 rounded-full transition-all cursor-pointer',
-                                      idx === safeCarouselIndex
-                                        ? 'w-5 bg-white'
-                                        : 'w-2 bg-white/55 hover:bg-white/85'
-                                    )}
-                                  />
-                                ))}
-                              </div>
-                            )}
+                        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none" />
+                        <div className="absolute bottom-0 inset-x-0 p-3 z-10 flex items-center justify-between text-white">
+                          <div className="min-w-0">
+                            <div className="text-xs font-bold truncate">{featuredPhoto.title}</div>
+                            <div className="text-[11px] text-white/80 truncate">{featuredPhoto.desc}</div>
                           </div>
-
-                          <div className="text-sm font-bold text-white truncate">
-                            {featuredPhoto.title}
-                          </div>
-                          <div className="text-xs text-white/85 truncate">
-                            {featuredPhoto.desc}
-                          </div>
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/20 backdrop-blur-xs shrink-0">
+                            {safeCarouselIndex + 1}/{carouselPhotos.length}
+                          </span>
                         </div>
                       </div>
                     )}
-                  </div>
-
-                  {/* RIGHT: Tổng Quan Giai Đoạn */}
-                  <div className="exp-detail-subcard lg:col-span-7 rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] flex flex-col justify-between gap-3">
-                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border-subcard)]">
-                      <h4
-                        className="text-sm sm:text-base font-bold m-0 flex items-center gap-2"
-                        style={{ color: 'var(--text-primary)' }}
-                      >
-                        <WebIcon
-                          name="target"
-                          className="w-4 h-4 shrink-0"
-                          style={{ color: item.hexColor }}
-                        />
-                        <span>{isEn ? 'Period Overview' : 'Tổng Quan Giai Đoạn'}</span>
-                      </h4>
-
-                      <span
-                        className="px-2.5 py-0.5 rounded-full text-[11px] font-bold border shrink-0"
-                        style={{
-                          backgroundColor: `${item.hexColor}15`,
-                          borderColor: `${item.hexColor}35`,
-                          color: item.hexColor,
-                        }}
-                      >
-                        {isEn ? `Period ${item.cardYearLabel}` : `Giai Đoạn ${item.cardYearLabel}`}
-                      </span>
-                    </div>
-
-                    {/* Main Summary Narrative */}
-                    <p
-                      className="text-xs sm:text-sm leading-relaxed m-0"
-                      style={{ color: 'var(--text-primary)' }}
-                    >
-                      {item.highlightText}
-                    </p>
-
-                    {/* First 2 Pillars side-by-side */}
-                    {item.intro.length > 0 && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-stretch">
-                        {item.intro.slice(0, 2).map((pillar: MilestoneIntro, idx: number) => (
-                          <div
-                            key={idx}
-                            className="exp-inner-tile rounded-xl p-3 border border-[var(--border-subcard)] flex flex-col gap-1.5"
-                          >
-                            <div className="flex items-center gap-1.5">
-                              <span
-                                className="w-2.5 h-2.5 rounded-full shrink-0"
-                                style={{
-                                  backgroundColor: idx === 0 ? item.hexColor : '#F59E0B',
-                                }}
-                                aria-hidden="true"
-                              />
-                              <span
-                                className="text-xs font-bold uppercase tracking-wide"
-                                style={{ color: 'var(--text-primary)' }}
-                              >
-                                {pillar.title}
-                              </span>
-                            </div>
-                            <p
-                              className="text-xs leading-relaxed m-0"
-                              style={{ color: 'var(--text-secondary)' }}
-                            >
-                              {pillar.desc}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* 3rd Pillar Full-Width Callout */}
-                    {item.intro[2] && (
-                      <div className="exp-inner-tile rounded-xl p-3 border border-[var(--border-subcard)] flex items-start gap-3">
-                        <span
-                          className="w-9 h-9 rounded-lg flex items-center justify-center text-white shrink-0 mt-0.5"
-                          style={{ backgroundColor: item.hexColor }}
-                        >
-                          <WebIcon name="users" className="w-4 h-4" />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2 mb-0.5">
-                            <span
-                              className="text-[11px] font-bold uppercase tracking-wide"
-                              style={{ color: item.hexColor }}
-                            >
-                              {item.intro[2].title}
-                            </span>
-                            <span
-                              className="text-xs font-bold"
-                              style={{ color: 'var(--text-primary)' }}
-                            >
-                              · {item.scaleDesc}
-                            </span>
-                          </div>
-                          <p
-                            className="text-xs leading-relaxed m-0"
-                            style={{ color: 'var(--text-secondary)' }}
-                          >
-                            {item.intro[2].desc}
-                          </p>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Management Philosophy Quote */}
-                    <div className="exp-inner-tile rounded-xl px-3.5 py-2.5 border border-[var(--border-subcard)] flex items-start gap-2.5">
-                      <WebIcon
-                        name="quote"
-                        className="w-4 h-4 shrink-0 mt-0.5"
-                        style={{ color: item.hexColor }}
-                      />
-                      <p
-                        className="text-xs leading-relaxed m-0"
-                        style={{ color: 'var(--text-secondary)' }}
-                      >
-                        <strong style={{ color: 'var(--text-primary)' }}>
-                          {isEn ? 'MANAGEMENT PHILOSOPHY: ' : 'TRIẾT LÝ QUẢN TRỊ: '}
-                        </strong>
-                        {item.philosophy}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* ===================================================================== */}
-                {/* ROW 4: 01 NHIỆM VỤ TRỌNG TÂM | 02 DỰ ÁN TRIỂN KHAI | 03 HIỆU QUẢ & KPI */}
-                {/* ===================================================================== */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-                  {/* 01: Nhiệm Vụ Trọng Tâm */}
-                  <div className="exp-detail-subcard rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] flex flex-col gap-3">
-                    <div className="flex items-center gap-2.5 pb-2 border-b border-[var(--border-subcard)]">
-                      <span
-                        className="text-xl sm:text-2xl font-bold font-mono tabular-nums leading-none"
-                        style={{ color: '#2563EB' }}
-                      >
-                        01
-                      </span>
-                      <WebIcon name="list-checks" className="w-4 h-4 text-rose-500 shrink-0" />
-                      <h4
-                        className="text-sm sm:text-base font-bold m-0"
-                        style={{ color: 'var(--text-primary)' }}
-                      >
-                        {isEn ? 'Core Responsibilities' : 'Nhiệm Vụ Trọng Tâm'}
-                      </h4>
-                    </div>
-
-                    <ul className="space-y-2.5 m-0 p-0 list-none flex-1">
-                      {item.tasks.map((task: string, idx: number) => (
-                        <li key={idx} className="flex items-start gap-2.5">
-                          <span
-                            className="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold tabular-nums shrink-0 mt-0.5"
-                            style={{
-                              backgroundColor: `${item.hexColor}18`,
-                              color: item.hexColor,
-                            }}
-                          >
-                            {idx + 1}
-                          </span>
-                          <span
-                            className="text-xs sm:text-[13px] leading-snug"
-                            style={{ color: 'var(--text-primary)' }}
-                          >
-                            {cleanTaskLabel(task)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* 02: Dự Án Triển Khai */}
-                  <div className="exp-detail-subcard rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] flex flex-col gap-3">
-                    <div className="flex items-center gap-2.5 pb-2 border-b border-[var(--border-subcard)]">
-                      <span
-                        className="text-xl sm:text-2xl font-bold font-mono tabular-nums leading-none"
-                        style={{ color: '#F59E0B' }}
-                      >
-                        02
-                      </span>
-                      <WebIcon name="folder-kanban" className="w-4 h-4 text-rose-500 shrink-0" />
-                      <h4
-                        className="text-sm sm:text-base font-bold m-0"
-                        style={{ color: 'var(--text-primary)' }}
-                      >
-                        {isEn ? 'Key Projects' : 'Dự Án Triển Khai'}
-                      </h4>
-                    </div>
-
-                    <div className="flex flex-col gap-2 flex-1">
-                      {item.projects.map((proj: string, idx: number) =>
-                        onOpenProjectFromJob ? (
-                          <button
-                            key={idx}
-                            type="button"
-                            onClick={() => {
-                              SoundEngine.playTap();
-                              onOpenProjectFromJob(proj);
-                            }}
-                            title={isEn ? 'View related project' : 'Mở dự án liên quan'}
-                            className="exp-inner-tile w-full rounded-lg px-2.5 py-2 border border-[var(--border-subcard)] hover:border-[var(--color-primary)] flex items-center justify-between gap-2 text-left transition-colors cursor-pointer"
-                          >
-                            <span className="flex items-center gap-2 min-w-0">
-                              <WebIcon
-                                name="folder"
-                                className="w-3.5 h-3.5 text-amber-500 shrink-0"
-                              />
-                              <span
-                                className="text-xs sm:text-[13px] font-medium truncate"
-                                style={{ color: 'var(--text-primary)' }}
-                              >
-                                {proj}
-                              </span>
-                            </span>
-                            <WebIcon
-                              name="arrow-up-right"
-                              className="w-3.5 h-3.5 shrink-0 text-[var(--color-primary)]"
-                            />
-                          </button>
-                        ) : (
-                          <div
-                            key={idx}
-                            className="exp-inner-tile rounded-lg px-2.5 py-2 border border-[var(--border-subcard)] flex items-center gap-2"
-                          >
-                            <WebIcon
-                              name="folder"
-                              className="w-3.5 h-3.5 text-amber-500 shrink-0"
-                            />
-                            <span
-                              className="text-xs sm:text-[13px] font-medium"
-                              style={{ color: 'var(--text-primary)' }}
-                            >
-                              {proj}
-                            </span>
-                          </div>
-                        )
-                      )}
-                    </div>
-                  </div>
-
-                  {/* 03: Hiệu Quả & KPI */}
-                  <div className="exp-detail-subcard rounded-[14px] p-4 sm:p-5 border border-[var(--border-subcard)] flex flex-col gap-3">
-                    <div className="flex items-center gap-2.5 pb-2 border-b border-[var(--border-subcard)]">
-                      <span
-                        className="text-xl sm:text-2xl font-bold font-mono tabular-nums leading-none"
-                        style={{ color: '#06B6D4' }}
-                      >
-                        03
-                      </span>
-                      <WebIcon name="award" className="w-4 h-4 text-purple-500 shrink-0" />
-                      <h4
-                        className="text-sm sm:text-base font-bold m-0"
-                        style={{ color: 'var(--text-primary)' }}
-                      >
-                        {isEn ? 'Performance & KPIs' : 'Hiệu Quả & KPI'}
-                      </h4>
-                    </div>
-
-                    <div className="flex flex-col gap-2.5 flex-1">
-                      {item.kpis.map((kpi: MilestoneKpi, idx: number) => {
-                        const barColor = kpiBarColors[idx % kpiBarColors.length];
-                        const iconName = kpiIcons[idx % kpiIcons.length];
-                        return (
-                          <div
-                            key={idx}
-                            className="exp-inner-tile rounded-xl p-2.5 border border-[var(--border-subcard)] flex items-center gap-2.5"
-                          >
-                            <span
-                              className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                              style={{
-                                backgroundColor: `${barColor}1A`,
-                                color: barColor,
-                              }}
-                            >
-                              <WebIcon name={iconName} className="w-4 h-4" />
-                            </span>
-
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center justify-between gap-2 text-xs mb-1">
-                                <span
-                                  className="font-semibold truncate"
-                                  style={{ color: 'var(--text-primary)' }}
-                                >
-                                  {kpi.label}
-                                </span>
-                                <span
-                                  className="font-bold font-mono tabular-nums shrink-0 px-2 py-0.5 rounded-full text-[11px]"
-                                  style={{
-                                    backgroundColor: `${barColor}18`,
-                                    color: barColor,
-                                  }}
-                                >
-                                  {kpi.displayValue}
-                                </span>
-                              </div>
-                              <div
-                                className="w-full h-1.5 rounded-full overflow-hidden"
-                                style={{
-                                  backgroundColor:
-                                    'color-mix(in srgb, var(--text-primary) 10%, transparent)',
-                                }}
-                              >
-                                <div
-                                  className="h-full rounded-full transition-all duration-500"
-                                  style={{
-                                    width: `${Math.min(100, Math.max(0, kpi.percent))}%`,
-                                    backgroundColor: barColor,
-                                  }}
-                                />
-                              </div>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
                   </div>
                 </div>
               </div>
@@ -1235,7 +961,7 @@ export const ExperienceDetailModal: React.FC<ExperienceDetailModalProps> = React
                 alt={activePhoto.title}
                 referrerPolicy="no-referrer"
                 className={cn(
-                  'max-h-[74dvh] max-w-full rounded-[12px] object-contain shadow-2xl border border-white/15'
+                  'max-h-[74dvh] max-w-full rounded-[12px] object-contain shadow-2xl border-0'
                 )}
               />
 

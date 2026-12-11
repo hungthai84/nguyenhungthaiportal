@@ -91,6 +91,7 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
   const [isCircleVideoPlaying, setIsCircleVideoPlaying] = useState<boolean>(false);
   const [isIntroStageMuted, setIsIntroStageMuted] = useState<boolean>(false);
   const [isVideoAudioNoticeOpen, setIsVideoAudioNoticeOpen] = useState<boolean>(false);
+  const [isSystemExpanded, setIsSystemExpanded] = useState<boolean>(false);
 
   // Refs for layout
   const systemsMainRef = useRef<HTMLDivElement | null>(null);
@@ -466,8 +467,8 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
             id="systems-main-scroll-viewport"
             className="main-card-scroll-viewport w-full h-full flex-1 min-h-0 flex flex-col items-center justify-start gap-[15px] overflow-y-auto overflow-x-hidden no-scrollbar box-border transition-all duration-500 opacity-100 scale-100"
           >
-          {/* 1. HERO BANNER ĐẦU TRANG HỆ THỐNG — ẨN KHI PHÁT VIDEO */}
-          {!isCircleVideoPlaying && (
+          {/* 1. HERO BANNER ĐẦU TRANG HỆ THỐNG — ẨN KHI PHÁT VIDEO HOẶC MỞ CHI TIẾT THẺ */}
+          {!isCircleVideoPlaying && !isSystemExpanded && (
           <motion.section
             id="systems-hero-banner"
             data-element-name="Banner card"
@@ -1127,6 +1128,7 @@ export const SystemsView: React.FC<SystemsViewProps> = React.memo(({ currentThem
               cardRef={(id, el) => {
                 cardRefs.current[id] = el;
               }}
+              onExpandedChange={setIsSystemExpanded}
             />
           )}
           </div>

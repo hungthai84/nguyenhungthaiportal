@@ -812,16 +812,46 @@ html.dark .pillar-gradient-card[data-accent="purple"] .pillar-sub {
   column-gap: 15px !important;
 }
 
-#interview-questions-card,
-#interview-answers-card {
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  max-height: 100% !important;
-  align-self: stretch !important;
-  box-sizing: border-box !important;
+@media (min-width: 768px) {
+  #interview-main-content {
+    display: grid !important;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    align-items: stretch !important;
+  }
+
+  #interview-main-content > #interview-questions-card,
+  #interview-main-content > #interview-answers-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #interview-main-content {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+  }
+
+  #interview-main-content > #interview-questions-card {
+    flex: 0 0 auto !important;
+    height: 280px !important;
+    min-height: 260px !important;
+    max-height: 320px !important;
+  }
+
+  #interview-main-content > #interview-answers-card {
+    flex: 1 1 0% !important;
+    min-height: 220px !important;
+    height: auto !important;
+  }
 }
 
 [data-main-card="true"]:not(#pdf-page-container):not(#app-header):not(#app-footer):not(#education-main-card):not(#horoscope-cards-track > *):not(#about-cards-track > *):not([id^="home-main-card-"]),
@@ -7010,6 +7040,7 @@ html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experienc
 }
 
 html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell :is(
+  .exp-section-card,
   .exp-section-card--hero,
   .exp-section-card--rose,
   .exp-section-card--purple,
@@ -7025,20 +7056,20 @@ html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experienc
 }
 
 html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-inner-tile {
-  background: #F8F7F3 !important;
-  border-color: #E6E4DC !important;
+  background: #F4F2EC !important;
+  border-color: #E2DFD5 !important;
   color: #1C1917 !important;
 }
 
 html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-quote-box {
-  background: #F8F7F3 !important;
+  background: #F4F2EC !important;
   background-image: none !important;
   border-color: #DCD9D0 !important;
   color: #1C1917 !important;
 }
 
-/* ALL OTHER 22 THEMES (Light + Dark): Sync L1 Shell, L2 Masonry Cards, & L3 Inner Tiles */
-html:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell {
+/* ALL OTHER THEMES (Light + Dark, including Bento & Glass & Crafted): Sync L1 Shell, L2 Cards, & L3 Sub-cards */
+html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell {
   background: var(--surface-primary-bg, var(--bg-card)) !important;
   background-image: none !important;
   border: var(--card-border-width, 1px) solid var(--surface-primary-border, var(--border-card)) !important;
@@ -7048,7 +7079,7 @@ html:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #expe
   color: var(--text-primary) !important;
 }
 
-html:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card {
+html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-section-card {
   background: var(--surface-secondary-bg, var(--bg-card)) !important;
   background-image: none !important;
   border: var(--card-border-width, 1px) solid var(--surface-secondary-border, var(--border-card)) !important;
@@ -7058,14 +7089,14 @@ html:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #expe
   color: var(--text-primary) !important;
 }
 
-html:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell :is(.exp-inner-tile, .exp-task-item, .exp-quote-box) {
+html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell :is(.exp-inner-tile, .exp-task-item, .exp-quote-box) {
   background: var(--surface-tertiary-bg, var(--bg-subcard)) !important;
   background-image: none !important;
   border: 1px solid var(--surface-tertiary-border, var(--border-subcard)) !important;
   color: var(--text-primary) !important;
 }
 
-html:not([data-card-style="flat-soft-ui"]):not([data-material-id="bento"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-task-item:hover {
+html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-task-item:hover {
   background: var(--surface-hover-bg, var(--surface-tertiary-bg)) !important;
 }
 
@@ -7076,13 +7107,13 @@ html:not([data-card-style="flat-soft-ui"]) #experience-main-card #experience-ben
 }
 
 html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-task-item {
-  background: #F8F7F3 !important;
-  border-color: #E6E4DC !important;
+  background: #F4F2EC !important;
+  border-color: #E2DFD5 !important;
   color: #1C1917 !important;
 }
 
 html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-task-item:hover {
-  background: #F1EFE8 !important;
+  background: #ECEAE2 !important;
 }
 
 html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-search-input {
@@ -7091,13 +7122,24 @@ html:not(.dark)[data-card-style="flat-soft-ui"] #experience-main-card #experienc
   color: #1C1917 !important;
 }
 
+/* Equal height for Job Detail Bento cards sharing a grid row */
+#experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-bento-equal-row {
+  align-items: stretch !important;
+}
+
+#experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-bento-equal-row > .exp-bento-card-equal {
+  height: 100% !important;
+  min-height: 0 !important;
+  align-self: stretch !important;
+}
+
 /* Shared Light-Mode Readability across Light Crafted Materials, Glass, Mica, Flat & Matte Neu */
 html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell .exp-bento-header-row {
   border-bottom-color: var(--border-subcard, rgba(15, 23, 42, 0.12)) !important;
 }
 
-html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell :is(h1, h2, h3, h4, h5, blockquote) {
-  color: var(--text-heading, #0F172A) !important;
+html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell :is(h1, h2, h3, h4, h5, blockquote):not([data-card-title="true"]):not([data-subcard-title="true"]):not(.card-title-synced):not(.subcard-title-synced) {
+  color: var(--text-heading, #0F172A);
 }
 
 html:not(.dark) #experience-main-card #experience-bento-grid.exp-bento-detail-shell :is(.text-white, .text-gray-100, .text-gray-200, .text-purple-100\/95):not(#experience-memories-card *) {

@@ -651,7 +651,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                   /* Image mode view */
                   <div className="space-y-2.5 flex-1 min-h-0 flex flex-col justify-between">
                     <div
-                      className="w-full flex-1 min-h-[300px] rounded-[14px] overflow-hidden bg-slate-950 border border-fuchsia-300/60 dark:border-fuchsia-500/30 relative group cursor-pointer shadow-md"
+                      className="w-full flex-1 min-h-[300px] rounded-[14px] overflow-hidden bg-transparent border-0 relative group cursor-pointer"
                       onClick={() => onOpenMindmap(selectedArticle)}
                     >
                       <BlurUpImage
@@ -659,7 +659,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                         fallbackSrc={selectedArticle.image}
                         alt={`Sơ đồ tư duy ${selectedArticle.code}`}
                         variant="contain"
-                        className="w-full h-full object-contain bg-slate-900 rounded-[14px]"
+                        className="w-full h-full object-contain bg-transparent rounded-[14px]"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-[15px]">
                         <span className="typo-caption font-bold text-white flex items-center gap-1.5">
@@ -748,13 +748,13 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="min-w-0 lg:col-span-4 rounded-[14px] overflow-hidden border border-blue-200/80 dark:border-blue-500/30 bg-slate-950 relative group shadow-xs flex flex-col justify-between min-h-[190px]">
+                  <div className="min-w-0 lg:col-span-4 rounded-[14px] overflow-hidden border-0 bg-transparent relative group flex flex-col justify-between min-h-[190px]">
                     <BlurUpImage
                       src={selectedArticle.image}
                       fallbackSrc="https://i.postimg.cc/fRLM4D4K/1-1-Xay-dung-Phong-Dich-vu-Khach-hang.webp"
                       alt={selectedArticle.title}
                       variant="cover"
-                      className="w-full h-full object-cover rounded-[14px] opacity-90 transition-transform duration-500"
+                      className="w-full h-full object-cover rounded-[14px] opacity-95 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/45 to-transparent flex flex-col justify-end p-[15px]">
                       <span className="typo-label font-mono font-bold text-cyan-300 tracking-wider">

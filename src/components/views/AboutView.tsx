@@ -1699,27 +1699,6 @@ const AboutViewComponent: React.FC<AboutViewProps> = ({
                 activeCardIndex !== 1 && 'pointer-events-none select-none'
               )}
             >
-                <PageBannerCard
-                  id="about-hero-banner"
-                  pageKey="about"
-                  elementName="Banner card Giới thiệu cá nhân"
-                  icon="user-round"
-                  title={
-                    language === 'en'
-                      ? 'Executive Expert Career Profile'
-                      : 'Hồ sơ chuyên gia'
-                  }
-                  quote={
-                    language === 'en'
-                      ? 'Excellence in operations, empathy at every touchpoint ♡'
-                      : 'Chuẩn mực trong vận hành, tận tâm trong từng điểm chạm ♡'
-                  }
-                  badges={[
-                    { icon: 'briefcase', label: language === 'en' ? 'Head of CS & CX' : 'Trưởng phòng CSKH & CX' },
-                    { icon: 'map-pin', label: 'TP. Hồ Chí Minh' },
-                  ]}
-                  className="col-span-1 md:col-span-2 lg:col-span-12"
-                />
 
                 {/* ------------------------------------------------------------------- */}
 

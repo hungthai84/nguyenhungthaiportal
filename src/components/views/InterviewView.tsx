@@ -76,6 +76,7 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
   const isInterviewCardVisibleRef = useRef<boolean>(true);
 
   const [currentQIdx, setCurrentQIdx] = useState<number>(0);
+  const [syncedInterviewVideoHeight, setSyncedInterviewVideoHeight] = useState<number | null>(null);
   const [video1Stage, setVideo1Stage] = useState<InterviewStreamStage>('primary');
   const [video2Stage, setVideo2Stage] = useState<InterviewStreamStage>('primary');
   const [video1PlaySrc, setVideo1PlaySrc] = useState<string>(INTERVIEW_VIDEO_1_PLAYABLE_URL);
@@ -236,6 +237,37 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
       14000
     );
   }, [isPlayingVideo2, isVideo2Ready, showToast, tryStartVideo1, video2PlaySrc]);
+
+  useEffect(() => {
+    const videoEl = interviewCardRef.current;
+    if (!videoEl) return;
+
+    const measureVideoHeight = () => {
+      const h = Math.round(videoEl.getBoundingClientRect().height);
+      if (h > 0) {
+        setSyncedInterviewVideoHeight((prev) => (prev === h ? prev : h));
+      }
+    };
+
+    let rafId: number | null = null;
+    const scheduleMeasure = () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        measureVideoHeight();
+      });
+    };
+
+    measureVideoHeight();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleMeasure) : null;
+    if (ro) ro.observe(videoEl);
+    window.addEventListener('resize', scheduleMeasure, { passive: true });
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', scheduleMeasure);
+    };
+  }, []);
 
   useEffect(() => {
     return observeVideoVisibility(interviewCardRef.current, (visible) => {
@@ -643,10 +675,10 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
           data-element-parent="interview-cards-track"
           className="page-main-card floating-glass-surface floating-surface--main relative flex flex-col p-[15px] rounded-[var(--radius-global,var(--radius-main,14px))] gap-[12px] justify-start select-none text-[var(--text-primary)] overflow-hidden font-play text-left box-border"
         >
-      {/* Main Content Row: Video + Answer Detail always on 1 row & equal height at all sizes */}
+      {/* Main Content Row: Video + Answer Detail always on 1 row & equal height at md+ */}
       <div
         id="interview-main-content"
-        className="w-full max-w-full min-w-0 flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:grid-rows-[minmax(0,1fr)] items-stretch gap-[15px] overflow-hidden bg-transparent border-0 shadow-none"
+        className="w-full max-w-full min-w-0 flex-1 min-h-0 flex flex-col md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] md:grid-rows-[minmax(0,1fr)] items-stretch gap-[15px] overflow-hidden bg-transparent border-0 shadow-none"
       >
         
         {/* 1. CARD VIDEO PHỎNG VẤN (Đồng bộ giao diện Card Video Giới Thiệu) */}
@@ -665,7 +697,7 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
           data-element-parent="interview-main-content"
           data-video-slot={activeVideoSlot}
           data-video-id={activeVideoId}
-          className="bento-card glass-card relative flex flex-col w-full h-full min-h-[280px] sm:min-h-[320px] lg:min-h-0 max-h-full min-w-0 self-stretch rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 z-30 text-left overflow-hidden"
+          className="bento-card glass-card relative flex flex-col w-full h-full min-h-[260px] md:min-h-0 max-h-full min-w-0 self-stretch rounded-[var(--radius-card,14px)] p-[5px] transition-all duration-300 z-30 text-left overflow-hidden"
         >
           <div className="relative flex-1 w-full h-full min-h-[260px] rounded-[var(--radius-card-inner,10px)] overflow-hidden bg-slate-950">
             {/* Lớp nền Video Phỏng vấn: Video 1 (mặc định tắt tiếng, vòng lặp) & Video 2 (phát mở tiếng khi bấm Phát Video) */}
@@ -958,6 +990,7 @@ export const InterviewView: React.FC<InterviewViewProps> = ({ currentTheme = 'li
           data-element-name="Thẻ Chi Tiết Trả Lời Phỏng Vấn"
           data-element-type="card"
           data-section-card="true"
+          data-card-level="2"
           style={{ borderRadius: '14px' }}
           className="w-full h-full min-h-0 max-h-full min-w-0 self-stretch flex flex-col rounded-[14px] bento-card glass-card border p-[15px] transition-all duration-300 text-left justify-start gap-3 relative overflow-hidden"
         >
